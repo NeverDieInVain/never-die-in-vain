@@ -43,7 +43,7 @@ Best for a fork, or if the old reports aren't needed. This is the only one that 
 1. Make a free Sentry account and a project. Choose Godot as the platform.
 2. Copy the DSN from the project's **Client Keys (DSN)** settings.
 3. Paste it into `const DSN := ""` in `scripts/bug_send.gd`.
-4. In the project's security settings, turn on the option that stops IP addresses being stored. The player guide promises they aren't.
+4. In the project's security settings, turn on the option that stops IP addresses being stored. The original project has it on, and players are told that no personal information is collected.
 5. Export and release. **Copies already downloaded keep sending to the old project** until the player updates.
 
 A DSN can only add reports, never read them, so it's safe inside the game. Leave it in the script, not in `data/`: a mod can replace data files and could redirect players' reports. `tools/public_snapshot.py` empties it in the public copy on purpose, and its own pattern relies on that line staying as it is.
