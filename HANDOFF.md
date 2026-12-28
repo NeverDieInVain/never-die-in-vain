@@ -32,6 +32,7 @@ When you need them:
 - [docs/handoff/ASSETS_AND_LICENCES.md](docs/handoff/ASSETS_AND_LICENCES.md): whose assets these are, and which aren't in the public repo.
 - [PERMISSIONS.md](PERMISSIONS.md): who let the project use what, and how to take it out if they change their mind.
 - [docs/handoff/SERVICES_AND_RELEASES.md](docs/handoff/SERVICES_AND_RELEASES.md): the online services, and how to build a release.
+- [docs/handoff/REPORTS_AND_ACCOUNTS.md](docs/handoff/REPORTS_AND_ACCOUNTS.md): the Del key's bug reports, and handing over Sentry and Cloudflare.
 - [docs/MISSION_RULES.md](docs/MISSION_RULES.md): binding rules for any mission, route or wave.
 - [docs/MODDING.md](docs/MODDING.md) and [docs/MOD_REFERENCE.md](docs/MOD_REFERENCE.md): every data file and key. Also the best reference for the JSON formats.
 

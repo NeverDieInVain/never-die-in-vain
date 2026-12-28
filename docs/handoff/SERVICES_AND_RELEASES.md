@@ -1,6 +1,8 @@
 # Online services and releases
 
 ## Services
+Step by step, for handing over Sentry, the Del key reports and Cloudflare: [REPORTS_AND_ACCOUNTS.md](REPORTS_AND_ACCOUNTS.md).
+
 None is needed to play solo, on a LAN, or by typing a host's address.
 
 | Service | What it does | Where | To take it over |
