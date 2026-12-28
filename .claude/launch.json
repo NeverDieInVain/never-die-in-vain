@@ -1,0 +1,24 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "rooms",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/gpt-room/web.mjs",
+        "5184"
+      ],
+      "port": 5184
+    },
+    {
+      "name": "lobby-editor",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "tools/lobby_editor/serve.py",
+        "5190",
+        "--no-browser"
+      ],
+      "port": 5190
+    }
+  ]
+}

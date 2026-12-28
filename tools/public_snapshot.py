@@ -31,8 +31,21 @@ CREATORS = {
     "by-xinba": ("xinba/",),
     "by-depibon": ("assets/beta/fort_laser/",),
 }
-INTERNAL = (".claude/", ".mcp.json", "archive/", "mothball/", "gait-versions/", "deliverables/", "recordings/", "shots/",
-            "docs/gpt/", "docs/rooms/", "docs/drafts/", "docs/bugs/", "tools/_dbg/", "tools/youtube/", "tools/mod_review/", "Black Marrow - ")
+# Private chats with AI tools (and the reference pictures pasted into them), and the scanner for players' mods.
+INTERNAL = ("docs/gpt/", "docs/rooms/", "tools/mod_review/")
+# Not needed to run or change the game: old models, retired files, progress pictures. They go in the ndiv-extras zips.
+EXTRAS = ("archive/", "mothball/", "deliverables/", "recordings/", "shots/")
+# Pictures that are, or show, someone else's work (official Muv-Luv art, reference photos, bought packs), and models whose source
+# isn't recorded. Looked through by eye, 2026-12-28.
+NOT_OURS = re.compile(r"""(?xi)^(?:
+    docs/beta_store_plan\.pdf
+  | docs/(?:ref|excalibur_ref|art/concept|art/beta/refs|art/beta/overhaul|media/char_packs|terminal_docs/pics/photos)/
+  | docs/terminal_docs/art/(?:old|spare)_
+  | docs/art/(?:apu_|destroyer_|collage_|title_bg_original|tsf/(?:t89_|type89_|v3_type))
+  | assets/pilots/vroid/ | assets/pilots/outfits/[^/]*vroid
+  | deliverables/hive_map/(?:naval_spire(?:_v2)?/|.*contact_sheet)
+  | (?:docs|deliverables|shots|recordings)/(?:.*[/_.-])?(?:refs?|reference|concepts?|paintover|vs_sheet)(?:[/_.-]|\d).*
+)""")
 BINARY = set("glb gltf fbx obj blend png jpg jpeg webp gif tga exr hdr psd ico wav mp3 ogg ogv mp4 res scn bin pdf zip vrm "
              "ttf otf npy npz".split())
 KEEP_IN_GIT = ("native/swarm/bin/", "assets/ui/icon")
@@ -62,6 +75,8 @@ def clean(path, d):
         raw, pack = unpack(d)
         new = HOME.sub(lambda m: m.group(1) + b"x" * len(m.group(2)), raw)
         return (pack(new) if new != raw else d), new
+    if path.startswith(EXTRAS) and path.rsplit(".", 1)[-1].lower() not in BINARY:
+        d = HOME.sub(lambda m: m.group(1) + b"x" * len(m.group(2)), d)
     if path == "scripts/bug_send.gd":
         d, n = DSN.subn(rb'\1""', d)
         if n != 1:
@@ -93,8 +108,8 @@ def verify(folder):
             have.add(name)
     bad = n = 0
     for name in sorted({r[1] for r in rows} - have):
-        print("NOT UNPACKED", name, "(only needed to edit models)" if name.startswith("ndiv-sources") else "(NEEDED)")
-        bad += not name.startswith("ndiv-sources")
+        print("NOT UNPACKED", name, "(only needed to edit models)" if name.startswith("ndiv-sources") else "(old work, not needed)" if name.startswith("ndiv-extras") else "(NEEDED)")
+        bad += not name.startswith(("ndiv-sources", "ndiv-extras"))
     for sha, name, path in rows:
         if name not in have:
             continue
@@ -114,12 +129,16 @@ def main():
     a.add_argument("--out", type=Path)
     a.add_argument("--forbid", type=Path)
     a.add_argument("--repo-only", action="store_true")
+    a.add_argument("--only", help="make only this kind of zip (e.g. extras); needs --old-manifest for the other zips' rows")
+    a.add_argument("--old-manifest", type=Path)
     a.add_argument("--verify-assets", type=Path)
     o = a.parse_args()
     if o.verify_assets:
         return verify(o.verify_assets)
     if not o.out:
         a.error("--out is needed")
+    if bool(o.only) != bool(o.old_manifest):
+        a.error("--only and --old-manifest go together")
     if o.out.exists() and any(o.out.iterdir()):
         sys.exit(f"PUBLIC SNAPSHOT: FAIL {o.out} isn't empty")
     words = [w.strip() for w in o.forbid.read_text(encoding="utf-8").splitlines() if w.strip()] if o.forbid else []
@@ -127,7 +146,7 @@ def main():
     preset = git("show", f"{o.ref}:export_presets.cfg").decode("utf-8")
     unused = [p.strip() for p in re.search(r'exclude_filter="([^"]*)"', preset).group(1).split(",")]
     unused = re.compile("|".join(fnmatch.translate(p) for p in unused if p.startswith("assets/")))
-    text, zips, left = [], {"assets": [], "sources": [], **{c: [] for c in CREATORS}}, 0
+    text, zips, left = [], {"assets": [], "sources": [], "extras": [], **{c: [] for c in CREATORS}}, 0
     for row in git("ls-tree", "-r", "-l", "-z", o.ref).decode("utf-8").split("\0"):
         if not row:
             continue
@@ -136,9 +155,12 @@ def main():
         ext = path.rsplit(".", 1)[-1].lower() if "." in path.rsplit("/", 1)[-1] else ""
         binary = ext in BINARY and not path.startswith(KEEP_IN_GIT)
         source = binary and (ext == "blend" or "/src/" in path or path.startswith("tools/"))
-        if path.startswith(HELD_BACK + INTERNAL) or path == "png" or (binary and path.startswith("docs/")) \
-                or (unused.match(path.removesuffix(".import")) and not source):
+        extra = path.startswith(EXTRAS) or (binary and path.startswith("docs/")) \
+            or (unused.match(path.removesuffix(".import")) and not source)
+        if path.startswith(HELD_BACK + INTERNAL) or path == "png" or (binary or extra) and NOT_OURS.match(path):
             left += 1
+        elif extra:
+            zips["extras"].append((sha, path, int(size)))
         elif binary:
             who = next((c for c, dirs in CREATORS.items() if path.startswith(dirs)), None)
             zips[who or ("sources" if source else "assets")].append((sha, path, int(size)))
@@ -181,6 +203,8 @@ def main():
     if not o.repo_only:
         parts = []
         for kind, items in zips.items():
+            if o.only and kind != o.only:
+                continue
             cur, size = [], 0
             for it in items:
                 if cur and size + it[2] > ZIP_MAX:
@@ -198,6 +222,10 @@ def main():
         with ThreadPoolExecutor(4) as ex:
             for rows in ex.map(lambda j: make_zip(*j), jobs):
                 manifest += rows
+        if o.only:
+            for ln in o.old_manifest.read_text(encoding="utf-8").splitlines():
+                if ln and not ln.startswith("#") and not ln.split("  ", 3)[2].startswith(f"ndiv-{o.only}-"):
+                    manifest.append((ln.split("  ", 3)[3], ln))
         body = "# sha256  bytes  zip  path (made by tools/public_snapshot.py)\n" + "\n".join(r for _, r in sorted(manifest)) + "\n"
         (repo / "ASSET_MANIFEST.txt").write_text(body, encoding="utf-8", newline="\n")
     if hits:

@@ -33,7 +33,17 @@ These are in the released game but held back here. They come from shops and serv
 | `assets/sidearms/` | From a bought asset pack | Pistols work but have no model |
 | `assets/anim/dance/` | Made from Mixamo motion capture, which may not be passed on as files | No dances, and no sprint animation in the base |
 
-Also left out: the scanner for players' mods (`tools/mod_review`: publishing it would show what it looks for), old and unused pilot models, pictures in `docs/`, chat logs with AI tools, retired files, raw inputs, builds and the git history.
+Also left out:
+- Pictures that are, or show, someone else's work: official Muv-Luv art, reference photos, pictures of bought packs.
+- A few old pilot models made from VRoid characters, because the repo doesn't record where those came from.
+- Private chats with AI tools (`docs/gpt/`, `docs/rooms/`).
+- The scanner for players' mods (`tools/mod_review/`): publishing it would show what it looks for.
+- Raw inputs, builds and the git history.
+
+Old models, retired files and progress pictures are in the `ndiv-extras-*` zips. The game doesn't need them.
+
+## Check before going public: sound effects
+`tools/make_modkit.py` records that most of the game's sound effects contain pieces made with ElevenLabs' sound effects tool, and that its terms (read 2026-12-16) don't allow handing those out as loose audio files. The asset zips hold the sounds as loose files. Read the current terms, and take `audio/sfx/` out of the public zips if they still say so. Sounds inside the built game are a different matter from loose files.
 
 If you get permission for one of these, add the files, take the entry out of `HELD_BACK` in `tools/public_snapshot.py`, and record the terms here.
 

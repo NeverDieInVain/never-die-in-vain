@@ -153,7 +153,28 @@ All are recorded with the model `eleven_v4`, stability 0.5, similarity 0.75. New
 | Clare Whitfield, BWS World News | Claude Actors - BWS Anchor Clare Whitfield (clear warm British mid, 30s) | `zptuAtbSUqIqq8ElZHOH` | Designed |
 | Drill sergeant (not used yet) | Claude Actors - Drill sergeant (gruff gravel, 50s) | `axXkXhVpg61kbQ1q1XWk` | Designed |
 
-Not listed here: the lounge radio's hosts and callers, the Volk pilots, the townspeople in REFUGEE EXTRACTION, and voices that were tried or retired. Their recordings are in the game. [voices.md](../voices.md) has the casting history.
+### Lounge radio, Volk and townspeople
+| Who | Voice's name on the author's account | Voice ID | Kind |
+|---|---|---|---|
+| May Day, host of the lounge radio's phone-in | Radio (Zoey) | `ROkSP7oeR0SRS2aHJXMo` | Library |
+| Phone-in caller | Radio (Gerald) | `kWP9IFjxDUQBEVUpJcnm` | Designed |
+| Phone-in caller, a mother | Radio (Mother) | `Lz2ZNRCELtOTtUyhOFRv` | Designed |
+| Phone-in caller, a husband | Radio (Husband) | `HpYzLAl74Ae28CHOhg4Y` | Designed |
+| Volk flight 1, commander | Volk Commander | `aJC9di73GYKqRpVCR663` | Library |
+| Volk flight 2, sergeant | Volk Sergeant | `lS2dOWEY3p813guFg8oB` | Library |
+| Volk flight 3 | Volk Three | `gRp20jh5cr1dR3Lhhapi` | Library |
+| Volk flight 4, rookie | Volk Rookie | `g1G73EpCIdK4HUyDiLYF` | Library |
+| REFUGEE EXTRACTION, military police | Town MP (Goda) | `oqOicxjDU0kIuAKcwIpQ` | Designed |
+| REFUGEE EXTRACTION, military police | Town MP (Arima) | `f7o10AcUtf3zlVHybpkW` | Designed |
+| REFUGEE EXTRACTION, military police | Town MP (Kiriko) | `uVzBEf7Lujojc2NBm4QK` | Designed |
+| REFUGEE EXTRACTION, townsperson | Town (Haruka) | `QXZLB3zLUwz21OLvI2Bu` | Designed |
+| REFUGEE EXTRACTION, townsperson | Town (Isamu) | `qpXnv8hPAniAmrdd3HPi` | Designed |
+| REFUGEE EXTRACTION, townsperson | Town (Michiko) | `Ltb3IESQruBSV6ucHN29` | Designed |
+| REFUGEE EXTRACTION, townsperson | Town (Shota) | `KybCU9tDKSoMYhXyFIZ7` | Designed |
+| REFUGEE EXTRACTION, townsperson | Town (Tetsuji) | `v9szy6fXF6qtxTXaNwJ2` | Designed |
+| REFUGEE EXTRACTION, townsperson | Town (Tome) | `DpkHKFc9yv7g9GeX9z1q` | Designed |
+
+Not listed here: the radio phone-in's other callers, and voices that were tried or retired. [voices.md](../voices.md) has the casting history.
 
 ## Can another account use them?
 **The designed voices: not by ID alone.** The author wants others to be able to use them. On 2026-12-28 none of the 16 pilot voices was shared, and [ElevenLabs' help page](https://elevenlabs.io/docs/help-center/product/voices/my-voices/how-do-i-share-a-voice) said that Voice Design voices can only be shared with members of the same workspace. It said they can't be put in the Voice Library or shared by link. Check that page again, as the rule may change.
@@ -207,5 +228,10 @@ A redesigned voice won't match lines already recorded with the old one. Either r
 | Tonatsu-Japanese Deep & Calm Male | `ft4S7uJtotXoBiXBLkzh` | `ca83a4cb2421b0dd6f3e754a273119a845ee48bfd5d99b7816ef25bd4333c789` |
 | Yashiro (Kinako) | `t3iNwCjYhE9IEQPVBlys` | `cef4f34d1ac633887ad5e2d6b366846b7862bc4c629aea9aa66af5eda6e72081` |
 | Yashiro (Saori) | `ozfS3gQtjFX3kQyJ12dX` | `b4f589411e53b88985aa091d63dfbd1f7f9a4378fb86ceb9b2f924a0d40d637c` |
+| Radio (Zoey) | `ROkSP7oeR0SRS2aHJXMo` | `e33eb547f8af39719b57253a6230915455d19c17d3f7781cabe273337a2e5df2` |
+| Volk Commander | `aJC9di73GYKqRpVCR663` | `f4a5ff41a42c7b0bec32c38d60fdfbd8cff626d1972d015411cdfe0ac3ab7991` |
+| Volk Sergeant | `lS2dOWEY3p813guFg8oB` | `041472d2b67932fdaec9d4bb6ad6a9f8e4f41ec29d0dabf0cc534cd5f7879035` |
+| Volk Three | `gRp20jh5cr1dR3Lhhapi` | `9fa361014598fdbb240304952b950dc6d752933cd711916c66ad4e505d914c81` |
+| Volk Rookie | `g1G73EpCIdK4HUyDiLYF` | `0eabac8faaa9bda174bdfc68458950267caf25a5b5daf5151fd1a2c8df1d7a38` |
 
 If the designed voices are ever shared, the same command adds them. It prints the voice's ID on your account: if that differs from the ID here, change it in the three files above.
