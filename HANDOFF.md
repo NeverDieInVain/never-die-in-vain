@@ -33,7 +33,7 @@ When you need them:
 - [PERMISSIONS.md](PERMISSIONS.md): who let the project use what, and how to take it out if they change their mind.
 - [docs/handoff/SERVICES_AND_RELEASES.md](docs/handoff/SERVICES_AND_RELEASES.md): the online services, and how to build a release.
 - [docs/handoff/REPORTS_AND_ACCOUNTS.md](docs/handoff/REPORTS_AND_ACCOUNTS.md): the Del key's bug reports, and handing over Sentry and Cloudflare.
-- [docs/handoff/VOICES.md](docs/handoff/VOICES.md): the pilots' ElevenLabs voice IDs, and how another account can use or remake them.
+- [docs/handoff/VOICES.md](docs/handoff/VOICES.md): every character's ElevenLabs voice ID, and how another account can use or remake them.
 - [docs/MISSION_RULES.md](docs/MISSION_RULES.md): binding rules for any mission, route or wave.
 - [docs/MODDING.md](docs/MODDING.md) and [docs/MOD_REFERENCE.md](docs/MOD_REFERENCE.md): every data file and key. Also the best reference for the JSON formats.
 
