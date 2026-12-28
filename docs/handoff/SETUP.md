@@ -41,7 +41,7 @@ Keys come from environment variables and are never stored in the repo.
 | `ELEVENLABS_API_KEY` | Recording voice lines (`tools/voice/`) |
 | `MESHY_API_KEY` | Generating models (`tools/gpt-room/meshy.mjs`) |
 
-The voice tools refer to voices by ElevenLabs ID. Voices designed in the original account won't exist in yours, so recast those characters or keep the recorded files.
+The voice tools refer to voices by ElevenLabs ID. Voices designed in the original account won't exist in yours: [VOICES.md](VOICES.md) lists the pilots' voice IDs and what you can do about it.
 
 ## Running tests
 | Command | Does | Takes |
