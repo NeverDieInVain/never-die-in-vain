@@ -1,0 +1,9 @@
+Edit the reference image (a five-view pixel-art character sheet of a woman in a dark pilot bodysuit). Make a NEW sheet, 3 panels side by side on the same flat dark slate-grey background, separated by two thin light-grey vertical divider lines: LEFT panel = the FRONT view, MIDDLE panel = the SIDE view facing screen LEFT, RIGHT panel = the BACK view. One full-body figure per panel, the same size and the same height in all three, feet on the same line, standing straight in a relaxed A-pose (arms a little away from the body, hands open), legs slightly apart.
+
+THE FIGURE: exactly the woman's body and suit from the reference: the same proportions, the same tight black bodysuit with the thin red piping lines, the light-grey armour pieces (shoulder caps with red marks, collar, waist plates, forearm cuffs, knee plates, ankle cuffs), the black gloves, the same pixel-art style, colours and shading.
+
+HEADLESS: remove the head and all the hair completely. Leave only a short bare-skin neck stump rising out of the suit's collar, cut off flat and level just under where the jaw was. Nothing above the neck stump: no head, no hair, no ahoge.
+
+ONE CHANGE TO THE SUIT: the boots get FLAT soles: no heels and no platforms; plain flat black suit boots with the grey ankle cuffs.
+
+Keep everything else exactly as in the reference. Do NOT draw: text, labels, shadows on the background, weapons, headsets, extra items.

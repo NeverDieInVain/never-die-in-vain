@@ -1,0 +1,131 @@
+{
+ "_doc": "How THE SEAWALL is varied by a GAME OPERATION (scripts/custom_missions/variant.gd). HOLD OUT: no scripted breach; THE WALL and THE SURGE share the hold time (60 / 40), its countdown on the HUD; Shiomi's evacuation is ordered as the hold starts and paced to finish with a minute to spare, so holding the whole time is what gets the town away; then THE WALL HELD (the evacuation closed, CP's 'well done') and RTB with the evacuation's verdict. No grief line on the way home. At least 10 minutes: Shiomi's evacuation needs about the stock mission's 450 s to get the town onto the buses. Kept by hand (tools/sortie/gen_seawall.py doesn't write it). NO END (\"no_end\": true): THE WALL runs its stock 8 minutes, then THE SURGE never ends; the flight's withdrawal or its deaths end it.",
+ "breach": {
+  "beats": [
+   "town_breach",
+   "exit_wall_last",
+   "exit_wall_go"
+  ],
+  "drop_brief": [
+   "the wall falls"
+  ],
+  "steps": {
+   "THE BREACH": "THE WALL HELD",
+   "THE WITHDRAWAL": "SHIOMI AWAY"
+  }
+ },
+ "hold": {
+  "beats": [
+   "town_hold",
+   "town_surge"
+  ],
+  "split": [
+   0.6,
+   0.4
+  ],
+  "default_s": 900,
+  "min_s": 600,
+  "max_s": 3600,
+  "needs_no_breach": true,
+  "fact": {
+   "en": "HOLD THE WALL FOR {min} MINUTES WHILE SHIOMI EVACUATES",
+   "ja": "市民避難完了まで{min}分間、防潮壁を死守せよ"
+  },
+  "drop_cues": [
+   "evac_when"
+  ],
+  "start_cues": [
+   [
+    20.0,
+    "evac_start"
+   ],
+   [
+    20.0,
+    "evac_alerts",
+    true
+   ],
+   [
+    20.2,
+    "evac_cam",
+    "muster",
+    "EVAC CONTROL - SHIOMI",
+    "THE SHELTERS ARE OPENING - SOUTH BY THE EXPRESSWAY"
+   ],
+   [
+    23.0,
+    "urgent",
+    "st_sw_ev_start"
+   ],
+   [
+    40.0,
+    "civ_cars",
+    6
+   ],
+   [
+    62.0,
+    "say",
+    "st_sw_cp_hold"
+   ]
+  ],
+  "evac_paced": true,
+  "evac_lead_s": 20,
+  "evac_spare_s": 60,
+  "end": {
+   "id": "town_held",
+   "objective": "THE WALL HELD",
+   "key": "SHIOMI IS AWAY - STAND BY",
+   "pilot": "fight",
+   "cues": [
+    [
+     0.0,
+     "evac_close"
+    ],
+    [
+     0.0,
+     "hunt_done"
+    ],
+    [
+     0.0,
+     "mark_end",
+     "L"
+    ],
+    [
+     0.5,
+     "urgent",
+     "st_sw_cp_rtb"
+    ]
+   ],
+   "until": {
+    "all_cues": true,
+    "t": 14.0
+   }
+  },
+  "then": "@stage:rtb",
+  "then_drop_lines": [
+   "st_sw_01_grief"
+  ],
+  "no_end_fact": {
+   "en": "HOLD THE WALL AS LONG AS YOU CAN",
+   "ja": "可能な限り防潮壁を死守せよ"
+  },
+  "no_end_steps": {
+   "THE WALL HELD": "THE LAST STAND",
+   "SHIOMI AWAY": "THE WITHDRAWAL"
+  }
+ },
+ "orbital": {
+  "zones": {
+   "seawall": {
+    "at": [
+     620,
+     -8150
+    ],
+    "face": [
+     0,
+     -8800
+    ],
+    "min_t": 42
+   }
+  }
+ }
+}

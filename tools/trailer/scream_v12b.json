@@ -1,0 +1,264 @@
+{
+ "_doc": "Trailer v12 drop scream auditions, round 2 (scream_v12_build.py; docs/trailer_plan_v12.md).",
+ "voices": {},
+ "lines": [
+  {
+   "id": "scream12_bl_c",
+   "who": "the strike lead",
+   "voice": "Army (Oba)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[hoarse, ragged screaming] [voice shredding from the strain] [desperate fury] [last stand]",
+   "say": "ALL UNITS - OPEN FIIIIIIRE!!!",
+   "ja": "ALL UNITS - OPEN FIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_bl_d",
+   "who": "the strike lead",
+   "voice": "Army (Oba)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screams at the top of his lungs, voice cracking]",
+   "say": "ALL UNITS, OPEN FIIIIRE!!! [screaming]",
+   "ja": "ALL UNITS, OPEN FIIIIRE!!! [screaming]"
+  },
+  {
+   "id": "scream12_bl_e",
+   "who": "the strike lead",
+   "voice": "Army (Oba)",
+   "chain": "clean",
+   "settings": {
+    "stability": 0.25,
+    "similarity_boost": 0.7,
+    "style": 1.0
+   },
+   "tags": "",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "model": "eleven_multilingual_v2"
+  },
+  {
+   "id": "scream12_hq_c",
+   "who": "Col. Kuze",
+   "voice": "Kuze (Masafumi)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[hoarse, ragged screaming] [voice shredding from the strain] [desperate fury] [last stand]",
+   "say": "ALL UNITS - OPEN FIIIIIIRE!!!",
+   "ja": "ALL UNITS - OPEN FIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_hq_d",
+   "who": "Col. Kuze",
+   "voice": "Kuze (Masafumi)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screams at the top of his lungs, voice cracking]",
+   "say": "ALL UNITS, OPEN FIIIIRE!!! [screaming]",
+   "ja": "ALL UNITS, OPEN FIIIIRE!!! [screaming]"
+  },
+  {
+   "id": "scream12_hq_e",
+   "who": "Col. Kuze",
+   "voice": "Kuze (Masafumi)",
+   "chain": "clean",
+   "settings": {
+    "stability": 0.25,
+    "similarity_boost": 0.7,
+    "style": 1.0
+   },
+   "tags": "",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "model": "eleven_multilingual_v2"
+  },
+  {
+   "id": "scream12_z2_c",
+   "who": "Tsukikage (Zero-2)",
+   "voice": "Jessica",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[hoarse, ragged screaming] [voice shredding from the strain] [desperate fury] [last stand]",
+   "say": "ALL UNITS - OPEN FIIIIIIRE!!!",
+   "ja": "ALL UNITS - OPEN FIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_z2_d",
+   "who": "Tsukikage (Zero-2)",
+   "voice": "Jessica",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screams at the top of her lungs, voice cracking]",
+   "say": "ALL UNITS, OPEN FIIIIRE!!! [screaming]",
+   "ja": "ALL UNITS, OPEN FIIIIRE!!! [screaming]"
+  },
+  {
+   "id": "scream12_z2_e",
+   "who": "Tsukikage (Zero-2)",
+   "voice": "Jessica",
+   "chain": "clean",
+   "settings": {
+    "stability": 0.25,
+    "similarity_boost": 0.7,
+    "style": 1.0
+   },
+   "tags": "",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "model": "eleven_multilingual_v2"
+  },
+  {
+   "id": "scream12_ln_c",
+   "who": "the Nakamura Line's officer",
+   "voice": "Army (Ryusei)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[hoarse, ragged screaming] [voice shredding from the strain] [desperate fury] [last stand]",
+   "say": "ALL UNITS - OPEN FIIIIIIRE!!!",
+   "ja": "ALL UNITS - OPEN FIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_ln_d",
+   "who": "the Nakamura Line's officer",
+   "voice": "Army (Ryusei)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screams at the top of his lungs, voice cracking]",
+   "say": "ALL UNITS, OPEN FIIIIRE!!! [screaming]",
+   "ja": "ALL UNITS, OPEN FIIIIRE!!! [screaming]"
+  },
+  {
+   "id": "scream12_ln_e",
+   "who": "the Nakamura Line's officer",
+   "voice": "Army (Ryusei)",
+   "chain": "clean",
+   "settings": {
+    "stability": 0.25,
+    "similarity_boost": 0.7,
+    "style": 1.0
+   },
+   "tags": "",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "model": "eleven_multilingual_v2"
+  },
+  {
+   "id": "scream12_pv_c",
+   "who": "the line infantry",
+   "voice": "Army (Goro)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[hoarse, ragged screaming] [voice shredding from the strain] [desperate fury] [last stand]",
+   "say": "ALL UNITS - OPEN FIIIIIIRE!!!",
+   "ja": "ALL UNITS - OPEN FIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_pv_d",
+   "who": "the line infantry",
+   "voice": "Army (Goro)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screams at the top of his lungs, voice cracking]",
+   "say": "ALL UNITS, OPEN FIIIIRE!!! [screaming]",
+   "ja": "ALL UNITS, OPEN FIIIIRE!!! [screaming]"
+  },
+  {
+   "id": "scream12_pv_e",
+   "who": "the line infantry",
+   "voice": "Army (Goro)",
+   "chain": "clean",
+   "settings": {
+    "stability": 0.25,
+    "similarity_boost": 0.7,
+    "style": 1.0
+   },
+   "tags": "",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "model": "eleven_multilingual_v2"
+  },
+  {
+   "id": "scream12_ace_c",
+   "who": "Ace (the frog ace)",
+   "voice": "Ace (Designed)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[hoarse, ragged screaming] [voice shredding from the strain] [desperate fury] [last stand]",
+   "say": "ALL UNITS - OPEN FIIIIIIRE!!!",
+   "ja": "ALL UNITS - OPEN FIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_ace_d",
+   "who": "Ace (the frog ace)",
+   "voice": "Ace (Designed)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screams at the top of his lungs, voice cracking]",
+   "say": "ALL UNITS, OPEN FIIIIRE!!! [screaming]",
+   "ja": "ALL UNITS, OPEN FIIIIRE!!! [screaming]"
+  },
+  {
+   "id": "scream12_ace_e",
+   "who": "Ace (the frog ace)",
+   "voice": "Ace (Designed)",
+   "chain": "clean",
+   "settings": {
+    "stability": 0.25,
+    "similarity_boost": 0.7,
+    "style": 1.0
+   },
+   "tags": "",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "model": "eleven_multilingual_v2"
+  }
+ ]
+}

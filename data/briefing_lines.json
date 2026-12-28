@@ -1,0 +1,2418 @@
+{
+  "_doc": "Captain Kurenai's mission briefing, played in order when a pilot sits down. Voice files: audio/briefing/<id>.wav.",
+  "speaker": {
+    "name": "CAPT. KURENAI",
+    "voice": "(chosen by audition)",
+    "about": "the wing's commanding officer: late 20s/30s woman, confident and in control, teasing and a little flirty with her pilots, but deeply caring underneath (think Jinguuji Marimo)."
+  },
+  "lines": [
+    {
+      "id": "b1",
+      "tags": "[confident] [playful]",
+      "ja": "はーい、注目。シラヌイ中隊、今日もいい顔してるわね。",
+      "en": "Alright, eyes on me. Shiranui wing, you're all looking good today."
+    },
+    {
+      "id": "b2",
+      "tags": "[confident]",
+      "ja": "作戦目標は、BETA群の中心に潜むレーザー級、四体。",
+      "en": "Your objective: four Laser-class, buried at the heart of the BETA herd."
+    },
+    {
+      "id": "b3",
+      "tags": "[serious]",
+      "ja": "ハイウェイ沿いに北上。NOEで低く飛びなさい。空は、あいつらのものよ。",
+      "en": "Head north along the highway in NOE. Fly low. The sky belongs to them."
+    },
+    {
+      "id": "b4",
+      "tags": "[firm]",
+      "ja": "前衛の突撃級は飛び越えること。正面装甲には弾が通らないわ。",
+      "en": "Jump the Destroyer line. Your rounds won't get through their frontal armour."
+    },
+    {
+      "id": "b5",
+      "tags": "[confident] [intense]",
+      "ja": "主力群に着いたら跳躍モードで突入。レーザー級を見つけて、叩き潰しなさい。",
+      "en": "At the main herd, switch to jump mode and push in. Find the Laser-class, and crush them."
+    },
+    {
+      "id": "b6",
+      "tags": "[serious]",
+      "ja": "レーザー級が落ちたら爆撃隊が来る。三十秒で高度を取って、巻き込まれないこと。",
+      "en": "Once the lasers fall, the bombers come in. You'll have thirty seconds to climb. Don't get caught under them."
+    },
+    {
+      "id": "b7",
+      "tags": "[softly] [caring]",
+      "ja": "……それと。誰一人欠けずに帰ってきなさい。これは命令よ。",
+      "en": "...And one more thing. Every one of you comes back. That's an order."
+    },
+    {
+      "id": "b8",
+      "tags": "[warm] [teasing]",
+      "ja": "以上。いってらっしゃい、私の可愛い衛士たち。",
+      "en": "That's all. Off you go, my precious pilots."
+    },
+    {
+      "id": "p1",
+      "tags": "[serious]",
+      "ja": "途中で前衛の群れが三つ。その先に主力群、約二千三百。数で押してくるわよ。",
+      "en": "Three advance waves on the way. Beyond them, the main herd: about two thousand three hundred. They'll come at you with numbers."
+    },
+    {
+      "id": "p2",
+      "tags": "[firm] [serious]",
+      "ja": "レーザー照射高度に注意。出撃地点では数百メートルあるけど、主力群の一キロ手前で九十、レーザー級の近くでは十メートルを切るわ。地面を這いなさい。",
+      "en": "Watch the laser ceiling. A few hundred metres at launch, ninety a kilometre out from the herd, and under ten near the Laser-class. Hug the ground."
+    },
+    {
+      "id": "p3",
+      "tags": "[confident] [playful]",
+      "ja": "チャフは一人一回分。使いどころを間違えないこと。……ケチらずにね。",
+      "en": "One chaff load each. Pick your moment. ...And don't be stingy with it."
+    },
+    {
+      "id": "tr1",
+      "tags": "[confident] [playful]",
+      "ja": "今日は実戦じゃないわ。シミュレーターで、戦術機の基本操縦をおさらいするわよ。",
+      "en": "No live fire today. We're running the simulator: the basics of TSF flight."
+    },
+    {
+      "id": "tr2",
+      "tags": "[serious]",
+      "ja": "歩行、跳躍、ホバー、ブースト、NOE飛行、そして射撃。地上から一つずつ、私が無線で指示するわ。",
+      "en": "Walking, jumping, hover, boost, NOE flight, then gunnery. One step at a time from the ground up, with me on the radio.",
+      "say": "ほこう、ちょうやく、ホバー、ブースト、エヌ・オー・イー飛行、そして射撃。地上から一つずつ、私が無線で指示するわ。"
+    },
+    {
+      "id": "tr3",
+      "tags": "[warm] [teasing]",
+      "ja": "シミュレーターでは死なないけど……だからって、雑に飛ばないこと。いいわね？",
+      "en": "You can't die in the simulator... but that's no excuse to fly sloppy. Understood?"
+    },
+    {
+      "id": "o1",
+      "tags": "[confident] [serious]",
+      "ja": "今日は長い一日になるわよ。よく聞きなさい。",
+      "en": "Today's going to be a long one. Listen carefully."
+    },
+    {
+      "id": "o2",
+      "tags": "[serious]",
+      "ja": "作戦目標は、北のルート上にいるレーザー級の群れ、三つ。それぞれに八体。",
+      "en": "Your objective: three Laser-class groups along the northern route. Eight in each.",
+      "say": "作戦目標は、北のルートにいるレーザー級の群れ、三つ。それぞれに八体。"
+    },
+    {
+      "id": "o3",
+      "tags": "[firm]",
+      "ja": "前衛を抜けたら、ハイウェイの上に第一群。跳躍モードで突入して、八体全部、叩き潰しなさい。",
+      "en": "Past the advance waves, Group One sits on the highway. Jump mode in, and crush all eight.",
+      "say": "前衛を抜けたら、ハイウェイの上に、だいいちぐん。ちょうやくモードで突入して、八体全部、たたきつぶしなさい。"
+    },
+    {
+      "id": "o4",
+      "tags": "[serious]",
+      "ja": "次は北東の平地、第二群。そこまで五キロ。隠れる場所はないわ。気を抜かないこと。",
+      "en": "Then Group Two, five kilometres north-east, out on the open flats. Nowhere to hide. Don't let your guard down.",
+      "say": "次は、北東のへいち。だいにぐん。そこまで、五キロ。隠れる場所はないわ。気を抜かないこと。"
+    },
+    {
+      "id": "o5",
+      "tags": "[serious] [intense]",
+      "ja": "最後が第三群。台地の上で、谷全体を見下ろしてる。崖の下を這って、懐に飛び込みなさい。",
+      "en": "Last is Group Three, up on the plateau, looking down over the whole valley. Crawl in under the rim and get in close.",
+      "say": "最後が、だいさんぐん。だいちの上で、谷全体を見下ろしてる。がけの下をはって、ふところに飛び込みなさい。"
+    },
+    {
+      "id": "o6",
+      "tags": "[firm]",
+      "ja": "一つ潰しても、次の群れはまだ空を見てる。移動中も、高度は百五十メートル以下。",
+      "en": "Kill one group and the next one is still watching the sky. Even in transit, stay under a hundred and fifty metres.",
+      "say": "一つつぶしても、次の群れはまだ空を見てる。移動中も、高度はひゃくごじゅうメートル以下。"
+    },
+    {
+      "id": "o7",
+      "tags": "[serious] [caring]",
+      "ja": "補給はないわ。推進剤も弾も一回分。歩ける時は歩いて、ホバーは必要な時だけ。",
+      "en": "There's no resupply. One tank of propellant, one load of ammo. Walk when you can, hover only when you must.",
+      "say": "ほきゅうはないわ。すいしんざいもたまも一回分。歩ける時は歩いて、ホバーは必要な時だけ。"
+    },
+    {
+      "id": "o8",
+      "tags": "[firm]",
+      "ja": "最後の群れを潰したら、南東の集結地点まで後退。残りは爆撃隊が片付ける。その下にいないこと。",
+      "en": "When the last group is down, pull back to the rally point in the south-east. The bombers will clean up the rest. Don't be under them.",
+      "say": "最後の群れをつぶしたら南東の、しゅうけつちてんまでこうたい。残りはばくげきたいが片付ける。その下にいないこと。"
+    },
+    {
+      "id": "o9",
+      "tags": "[softly] [caring]",
+      "ja": "……長い戦いになる。でも今夜、四人全員、この部屋に戻ってきなさい。これは命令よ。",
+      "en": "...It'll be a long fight. But tonight, all four of you come back to this room. That's an order.",
+      "say": "……長い戦いになる。でも今夜、よにん全員、この部屋に戻ってきなさい。これは命令よ。"
+    },
+    {
+      "id": "hb1",
+      "speaker": "S1",
+      "tags": "[confident] [warm]",
+      "ja": "はい、みんな座って。ホタル小隊、今日はいよいよ、初めての実戦哨戒よ。",
+      "en": "Alright, everyone, take a seat. Hotaru Flight, today's the day: your first live patrol.",
+      "say": "はい、みんな座って。ホタル小隊、今日はいよいよはじめての、じっせんしょうかいよ。"
+    },
+    {
+      "id": "hb2",
+      "speaker": "S1",
+      "tags": "[matter-of-fact]",
+      "ja": "ルート自体は単純よ。基地を出て、チェックポイントのアサヒとミドリを回ったら、そのまま帰ってくる。",
+      "en": "The route itself is simple. We leave the base, go round checkpoints Asahi and Midori, and come straight home again.",
+      "say": "ルート自体は単純よ。基地を出て、チェックポイントのアサヒとミドリを回ったら、そのまま帰ってくる。"
+    },
+    {
+      "id": "hb3",
+      "speaker": "S1",
+      "tags": "[serious] [firm]",
+      "ja": "次に、敵の話。この区域に、レーザー級の報告はない。でも、もしBETAが出たら、私の指示に従うこと。勝手に突っ込まない。……特に、緒方。",
+      "en": "Next, the enemy. There's no Laser-class reported in this sector. But if BETA do show up, you follow my orders, and nobody charges in on their own. ...Especially you, Ogata.",
+      "say": "次に、敵の話。この区域に、レーザー級の報告はない。でも、もしベータが出たら、私の指示に従うこと。勝手に突っ込まない。……特に、おがた。"
+    },
+    {
+      "id": "hb4",
+      "speaker": "S1",
+      "tags": "[firm]",
+      "ja": "それと、戦車級。小さいけど、数で来るわ。取り付かれたら、とにかく振り落として。要撃級は……見かけたら、距離を取りなさい。",
+      "en": "As for Tank-class: they're small, but they come in numbers. If they latch on, shake them off, whatever it takes. Grappler-class... if you see one, keep your distance.",
+      "say": "それと、せんしゃきゅう。小さいけど、数で来るわ。取り付かれたら、とにかく振り落として。ようげききゅうは……見かけたら、距離を取りなさい。"
+    },
+    {
+      "id": "hb5",
+      "speaker": "S1",
+      "tags": "[gentle] [firm]",
+      "ja": "最後に、一つだけ。怖いのは当たり前よ。私も最初はそうだった。……手が震えても、操縦桿だけは離さないこと。",
+      "en": "One last thing. Being scared is normal; I was too, the first time. ...Even if your hands shake, don't let go of the stick.",
+      "say": "最後に、ひとつだけ。怖いのは当たり前よ。私も最初はそうだった。……手が震えても、そうじゅうかんだけは離さないこと。"
+    },
+    {
+      "id": "hb6",
+      "speaker": "S1",
+      "tags": "[warm] [confident]",
+      "ja": "以上。さあ、行くわよ、私のホタルたち。夕飯までには帰ってくるからね。",
+      "en": "That's all. Come on, let's go, my fireflies. We'll be back before dinner.",
+      "say": "以上。さあ、行くわよ、私のホタルたち。ゆうはんまでには、帰ってくるからね。"
+    },
+    {
+      "id": "tb1",
+      "speaker": "S1",
+      "tags": "[warm] [confident]",
+      "ja": "はい、注目。今日は訓練飛行よ。明日はいよいよ哨戒だから、その前に、この谷の空に慣れておきましょう。",
+      "en": "Alright, eyes up. Today's a training flight. Tomorrow's the patrol, so before that I want you to get a feel for this valley's sky.",
+      "say": "はい、注目。今日は訓練飛行よ。明日はいよいよしょうかいだから、その前に、この谷の空に慣れておきましょう。"
+    },
+    {
+      "id": "tb2",
+      "speaker": "S1",
+      "tags": "[matter-of-fact]",
+      "ja": "まずはパッドで、脚とジャンプの確認。それが済んだら編隊を組んで、アサヒ、ミドリ、ブラボーの順に回る。高度はNOE。私から離れないこと、いいわね。",
+      "en": "First, check your legs and jumps on the pad. Once that's done, we form up and go through Asahi, Midori and Bravo, in that order, low in NOE. And nobody wanders off from me, understood?",
+      "say": "まずはパッドで、脚とジャンプの確認。それが済んだら編隊を組んで、アサヒ、ミドリ、ブラボーの順に回る。高度はエヌ・オー・イー。私から離れないこと、いいわね。"
+    },
+    {
+      "id": "tb3",
+      "speaker": "S1",
+      "tags": "[serious]",
+      "ja": "帰りはHAF、高高度飛行で戻る。体験させるのは、今回一度だけよ。今日だけは、この谷の空にレーザー級がいないから。",
+      "en": "We come home by HAF: High Altitude Flight. You get to try it this once, because just for today, there are no Laser-class in this sky.",
+      "say": "帰りはHAF、こうこうど飛行で戻る。体験させるのは、今回いちどだけよ。今日だけは、この谷の空にレーザー級がいないから。"
+    },
+    {
+      "id": "tb4",
+      "speaker": "S1",
+      "tags": "[dry] [amused]",
+      "ja": "最後はパッドに着陸して終わり。……藤村、今日こそは、ちゃんとパッドの上にね。以上、行くわよ！",
+      "en": "And we finish with a landing on the pad. ...Fujimura, actually on the pad this time. That's all. Let's go!",
+      "say": "最後は、パッドに着陸して終わり。……ふじむら、今日こそは、ちゃんとパッドの上にね。以上、行くわよ！"
+    },
+    {
+      "id": "tb5",
+      "speaker": "S1",
+      "tags": "[playful]",
+      "ja": "それから、ブラボーではおまけがあるの。整備班がベニヤの的を並べてくれたから、ペイント弾で、二チームに分かれて対抗戦。負けた方が何をするかは……緒方と朝倉が決めるらしいわ。",
+      "say": "それから、ブラボーではおまけがあるの。せいびはんがベニヤのまとを並べてくれたから、ペイントだんで、二チームに分かれて対抗戦。負けたほうが何をするかは……おがたとあさくらが決めるらしいわ。",
+      "en": "Then there's a bonus at Bravo. The ground crew have lined up plywood targets for us, so it's paint rounds, two teams against each other. As for what the losers owe... apparently Ogata and Asakura are deciding."
+    },
+    {
+      "id": "pb1",
+      "speaker": "S1",
+      "tags": "[warm] [confident]",
+      "ja": "はい、注目。今日はいよいよ、初めての実機訓練よ。シミュレーターはもう卒業。ここから先は本物の機体だから、そのつもりでね。",
+      "say": "はい、注目。今日はいよいよ、はじめてのじっき訓練よ。シミュレーターはもう卒業。ここから先は本物の機体だから、そのつもりでね。",
+      "en": "Alright, eyes up. Today's the day: your first training in the real machines. You've graduated from the simulator, so from here on it's the real thing. Treat it that way."
+    },
+    {
+      "id": "pb2",
+      "speaker": "S1",
+      "tags": "[matter-of-fact]",
+      "ja": "場所は飛行場のエプロンと、滑走路の北側。まずは歩いて、脚の感覚をつかむ。慣れてきたら走って、跳んで、ホバーまで。それができたら、NOEで北のマーカーまで飛んで、折り返して戻ってくること。",
+      "say": "場所は飛行場のエプロンと、かっそうろの北がわ。まずは歩いて、脚の感覚をつかむ。慣れてきたら走って、跳んで、ホバーまで。それができたら、エヌ・オー・イーで北のマーカーまで飛んで、折り返して戻ってくること。",
+      "en": "We'll be on the apron and the field north of the runway. First you walk, to get a feel for the legs; once you're comfortable, run, then jump, then hover. When that's done, take it out in NOE to the marker in the north, turn around and come back."
+    },
+    {
+      "id": "pb3",
+      "speaker": "S1",
+      "tags": "[dry] [amused]",
+      "ja": "最後は射撃場。ベニヤ板のBETAを並べてあるから、それを撃ってもらう。……ちなみに、描いたのは藤村。だから、笑わないこと。以上、乗機！",
+      "say": "最後はしゃげきじょう。ベニヤ板のベータを並べてあるから、それを撃ってもらう。……ちなみに、描いたのはふじむら。だから、笑わないこと。以上、じょうき！",
+      "en": "And to finish, the range. There's a line of plywood BETA set up for you to shoot. ...Fujimura painted them, by the way, so nobody laughs. That's all. Mount up!"
+    },
+    {
+      "id": "fb1",
+      "speaker": "S1",
+      "tags": "[matter-of-fact]",
+      "ja": "まず、ここが北山渓谷。南の端にあるのが、うちの前進飛行場で、そこから国道と北川が、谷底を北へ走ってる。ここが、私たちの担当区域。",
+      "en": "First, this is the Kitayama Valley. Our forward airfield sits at the south end, and from there the national road and the Kitagawa run north along the valley floor. This is our sector.",
+      "say": "まず、ここがきたやま渓谷。南のはしにあるのが、うちの前進飛行場で、そこから国道ときたがわが、谷底を北へ走ってる。ここが、私たちの担当くいき。"
+    },
+    {
+      "id": "fb2",
+      "speaker": "S1",
+      "tags": "[firm]",
+      "ja": "パッドから発進したら、川沿いにNOEで北へ向かう。高度は五十。編隊ロックを入れて、私の翼から離れないこと。",
+      "en": "We launch from the pad and head north up the river in NOE, at fifty metres. Put your formation lock on, and nobody leaves my wing.",
+      "say": "パッドから発進したら川沿いに、エヌ・オー・イーで北へ向かう。高度はごじゅう。編隊ロックを入れて、私の翼から離れないこと。"
+    },
+    {
+      "id": "fb3",
+      "speaker": "S1",
+      "tags": "[matter-of-fact]",
+      "ja": "最初のアサヒは、南田の村。住民の避難は先週のうちに終わってるから、外周を確認したら、すぐ次へ移る。",
+      "en": "Our first stop, Asahi, is the village of Minamida. The civilians were evacuated last week, so we check the outskirts and move straight on.",
+      "say": "最初のアサヒは、みなみだの村。住民の避難は、先週のうちに終わってるから、がいしゅうを確認したら、すぐ次へ移る。"
+    },
+    {
+      "id": "fb4",
+      "speaker": "S1",
+      "tags": "[serious] [thoughtful]",
+      "ja": "次のミドリは、上山の南の田んぼ。昨夜、北の観測所が地鳴りを拾ったの。……たぶん、何でもない。見て、帰ってくる。それだけよ。",
+      "en": "Next is Midori, the paddies south of Kamiyama. Last night the northern post picked up ground tremors. ...Probably nothing. We take a look and we come home. That's all.",
+      "say": "次のミドリは、かみやまの南の田んぼ。ゆうべ、北の観測所が、地鳴りを拾ったの。……たぶん、何でもない。見て、帰ってくる。それだけよ。"
+    },
+    {
+      "id": "fb5",
+      "speaker": "S1",
+      "tags": "[matter-of-fact]",
+      "ja": "帰投は十六時。それまで、推進剤には気をつけて。観光でホバーしてる余裕なんて、ないからね。",
+      "en": "We're back on the pad by sixteen hundred. Until then, watch your propellant: nobody hovers for the scenery.",
+      "say": "きとうはじゅうろくじ。それまで、すいしんざいには気をつけて。観光でホバーしてる余裕なんて、ないからね。"
+    },
+    {
+      "id": "lj_b1",
+      "tags": "[stern] [commanding]",
+      "ja": "全員、注目。タカ小隊、作戦名レーザーヤークト。三個小隊で、レーザー級の群れ三つを同時に叩く。",
+      "en": "Eyes front, all of you. Taka Flight: Operation Laserjagd. Three flights hit three Laser-class groups, all at once.",
+      "say": "全員、注目。タカ小隊、作戦名レーザーヤークト。三個小隊で、レーザー級の群れ三つを同時に叩く。"
+    },
+    {
+      "id": "lj_b2",
+      "tags": "[crisp] [urgent]",
+      "ja": "西はヴァルキリー、東はキジ。タカ、あなたたちは中央。ハイウェイの上の群れよ。",
+      "en": "Valkyrie takes the west, Kiji the east. Taka, you take the centre: the group on the highway.",
+      "say": "西は、ヴァルキリー。東は、キジ。タカ、あなたたちは中央。ハイウェイの上の群れよ。"
+    },
+    {
+      "id": "lj_b3",
+      "tags": "[stern] [urgent]",
+      "ja": "爆撃隊が来るのは、三つの群れを全部潰した時だけ。作戦開始から十三分が限界点。過ぎたら爆撃は中止よ。",
+      "en": "The bombers only come once all three groups are dead. Their commit point is thirteen minutes in. Miss it and the strike is off.",
+      "say": "ばくげきたいが来るのは、三つの群れを全部つぶした時だけ。作戦開始からじゅうさんぷんが限界点。過ぎたら爆撃は中止よ。"
+    },
+    {
+      "id": "lj_b4",
+      "tags": "[intense] [firm]",
+      "ja": "道中、無線で何を聞いても……レーザー級が最優先。いいわね。",
+      "en": "Whatever you hear on the radio on the way in... the lasers come first. Is that clear?",
+      "say": "道中、無線で何を聞いても……レーザー級が、最優先。いいわね。"
+    },
+    {
+      "id": "lj_b5",
+      "tags": "[commanding] [urgent]",
+      "ja": "以上。タカ小隊、機体へ。狩りの時間よ。",
+      "en": "That's all. Taka Flight, to your machines. Time to hunt.",
+      "say": "以上。タカ小隊、機体へ。狩りの時間よ。"
+    },
+    {
+      "id": "ml_b1",
+      "tags": "[confident] [crisp]",
+      "ja": "はい、注目。今日は南田防衛線の巡回よ。それと新人、今日からあなたも、私の小隊の一員だからね。",
+      "say": "はい、注目。今日はみなみだぼうえいせんの巡回よ。それと新人、今日からあなたも、私のしょうたいの一員だからね。",
+      "en": "Eyes front, everyone. Today we're walking the Minamida Line, and, rookie, as of today you're one of mine."
+    },
+    {
+      "id": "ml_b2",
+      "tags": "[serious] [calm]",
+      "ja": "南田防衛線は、ナカムラが落ちてから陸軍が谷の出口に掘った、四キロの塹壕よ。そこを守っているのが、大庭少佐の第二大隊。",
+      "say": "みなみだぼうえいせんは、ナカムラが落ちてから陸軍が谷の出口に掘った、四キロのざんごうよ。そこを守っているのが、おおば少佐の第二大隊。",
+      "en": "The Minamida Line is a four-kilometre trench the army dug across the mouth of the valley after Nakamura fell, and Major Oba's 2nd Battalion holds it."
+    },
+    {
+      "id": "ml_b3",
+      "tags": "[serious] [focused]",
+      "ja": "順番は西の錨点、道路、東の拠点で、最後は東の端の高台で待機するわ。奥村のレーザー級の群れは北に二十キロだから、線の上でも照射限界は百メートル前後しかない。低く飛びなさい。",
+      "say": "順番は西のびょうてん、道路、東の拠点で、最後は東の端の高台で待機するわ。おくむらのレーザーきゅうのむれは北に二十キロだから、線の上でもしょうしゃげんかいは百メートル前後しかない。低く飛びなさい。",
+      "en": "We go from the west anchor to the road, then the east strongpoint, and finish on overwatch on the high ground at the east end. The Okumura Laser-class group is twenty kilometres north, so even over the line the ceiling is only about a hundred metres. Fly low."
+    },
+    {
+      "id": "ml_b4",
+      "tags": "[stern] [firm]",
+      "ja": "北で震動反応が出ているから、小規模な偵察の群れが来るかもしれない。でも、偵察を相手にするのは陸軍の仕事よ。私が言うまで、誰も手を出さないこと。",
+      "say": "北でしんどう反応が出ているから、小規模なていさつのむれが来るかもしれない。でも、ていさつを相手にするのは陸軍の仕事よ。私が言うまで、誰も手を出さないこと。",
+      "en": "Seismic sensors are picking up movement to the north, so expect a light probe. Probes are the army's job, though, and nobody engages until I say so."
+    },
+    {
+      "id": "ml_b5",
+      "tags": "[confident] [warm]",
+      "ja": "以上。昼までには帰るわよ。行ってらっしゃい、私の大事なパイロットたち。",
+      "say": "以上。昼までには帰るわよ。行ってらっしゃい、私の、大事なパイロットたち。",
+      "en": "That's all. We'll be home by lunch. Off you go, my precious pilots."
+    },
+    {
+      "id": "fb6",
+      "speaker": "S1",
+      "tags": "[matter-of-fact]",
+      "ja": "それと、ミドリの西、西沢の出口にあるのが上山デポ。この一帯の防衛線の燃料と弾薬は、全部あそこから出てる。今日の担当じゃないけど、もしはぐれたら、あのでかいタンクは味方だって覚えておいて。",
+      "say": "それと、ミドリの西、にしざわの出口にあるのがかみやまデポ。この一帯のぼうえいせんの燃料と弾薬は、全部あそこから出てる。今日の担当じゃないけど、もしはぐれたら、あのでかいタンクは味方だって覚えておいて。",
+      "en": "And west of Midori, at the mouth of the Nishi-sawa, is the Kamiyama depot. All the fuel and ammunition for the sector's defence line comes out of there. It's not our job today, but if you lose the flight, remember: those big tanks are friendly."
+    },
+    {
+      "id": "fb7",
+      "speaker": "S1",
+      "tags": "[dry] [teasing]",
+      "ja": "それから緒方、霧島。これは哨戒であって、競争じゃないからね。誰も点数なんか数えてないわよ。",
+      "say": "それからおがた、きりしま。これはしょうかいであって、競争じゃないからね。だれも点数なんか数えてないわよ。",
+      "en": "And Ogata, Kirishima: this is a patrol, not a contest. Nobody's keeping score."
+    },
+    {
+      "id": "fb8",
+      "speaker": "S1",
+      "tags": "[matter-of-fact] [dry]",
+      "ja": "なんであんな北にデポがあるか。谷の奥、連隊の前線の奥山線に補給してるから。BETAは谷を上がってくる、昔からね。だから線の砲は全部、谷を向いてる。手前の緑線が最終防衛線で、その後ろは基地だけ。奥山線は一年、一度も抜かれてない。今日の私たちは、その間を見回るだけよ。",
+      "say": "なんであんな北にデポがあるか。谷の奥、れんたいの前線のおくやませんに補給してるから。ベータは谷を上がってくる、昔からね。だから線の砲は全部、谷を向いてる。手前のみどりせんが最終防衛線で、その後ろは基地だけ。おくやませんは、一年一度も抜かれてない。今日の私たちは、その間を見回るだけよ。",
+      "en": "Why a depot that far north? It feeds the Okuyama line, the regiment's forward line at the head of the valley. BETA come up the valleys, they always have, so that's where its guns face. Back here, the Midori line is the last one: nothing behind it but our base. Nothing's got through Okuyama all year. Today we just patrol in between.",
+      "_doc": "FIREFLIES (the Developer 2026-10-20): the two lines, the depot's reason for being so far north; the foreshadowing of the flank over the mountains."
+    },
+    {
+      "id": "welcome_1a",
+      "tags": "[warm] [confident]", "v4_tag": "[warm]",
+      "ja": "まずは——新しい仲間を紹介するわ。",
+      "say": "まずは。新しい仲間を、紹介するわ。",
+      "en": "First — welcome to our new pilot.",
+      "ja_tpl": "まずは——新しい仲間を紹介するわ。{names}。",
+      "en_tpl": "First — welcome to our new pilot: {names}."
+    },
+    {
+      "id": "welcome_1b",
+      "tags": "[confident] [warm]", "v4_tag": "[warm]",
+      "ja": "まずは——新任のパイロットを紹介するわ。",
+      "say": "まずは。新任のパイロットを、紹介するわ。",
+      "en": "First — welcome to our new pilot.",
+      "ja_tpl": "まずは——新任のパイロットを紹介するわ。{names}。",
+      "en_tpl": "First — welcome to our new pilot: {names}."
+    },
+    {
+      "id": "welcome_2a",
+      "tags": "[warm] [confident]", "v4_tag": "[warm]",
+      "ja": "まずは——新しい仲間たちを紹介するわ。",
+      "say": "まずは。新しい仲間たちを、紹介するわ。",
+      "en": "First — welcome to our new pilots.",
+      "ja_tpl": "まずは——新しい仲間たちを紹介するわ。{names}。",
+      "en_tpl": "First — welcome to our new pilots: {names}."
+    },
+    {
+      "id": "welcome_2b",
+      "tags": "[confident] [warm]", "v4_tag": "[warm]",
+      "ja": "まずは——新任のパイロットたちを紹介するわ。",
+      "say": "まずは。新任のパイロットたちを、紹介するわ。",
+      "en": "First — welcome to our new pilots.",
+      "ja_tpl": "まずは——新任のパイロットたちを紹介するわ。{names}。",
+      "en_tpl": "First — welcome to our new pilots: {names}."
+    },
+    {
+      "id": "sj_b_open",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "タカ小隊、お前たちにレーザーヤークトを命じる。目標は北にいるレーザー級の群れだ。お前たちで潰せ。",
+      "say": "タカしょうたい、お前たちにレーザーヤークトを命じる。目標は北にいるレーザーきゅうのむれだ。お前たちで潰せ。",
+      "en": "Taka Flight, your orders are a Laserjagd against the Laser-class wave to the north, and it's yours to destroy."
+    },
+    {
+      "id": "sj_b_open_zero",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "ゼロ小隊、お前たちにレーザーヤークトを命じる。目標は北にいるレーザー級の群れだ。お前たちで潰せ。",
+      "say": "ゼロしょうたい、お前たちにレーザーヤークトを命じる。目標は北にいるレーザーきゅうのむれだ。お前たちで潰せ。",
+      "en": "Zero Flight, your orders are a Laserjagd against the Laser-class wave to the north, and it's yours to destroy.",
+      "_doc": "sj_b_open as Zero Flight (the board's FLIGHT CALLSIGN: SortieGen.flightify plays it)"
+    },
+    {
+      "id": "sj_b_open_hayate",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "ハヤテ小隊、お前たちにレーザーヤークトを命じる。目標は北にいるレーザー級の群れだ。お前たちで潰せ。",
+      "say": "ハヤテしょうたい、お前たちにレーザーヤークトを命じる。目標は北にいるレーザーきゅうのむれだ。お前たちで潰せ。",
+      "en": "Hayate Flight, your orders are a Laserjagd against the Laser-class wave to the north, and it's yours to destroy.",
+      "_doc": "sj_b_open as Hayate Flight (the board's FLIGHT CALLSIGN: SortieGen.flightify plays it)"
+    },
+    {
+      "id": "sj_b_open_shiden",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "シデン小隊、お前たちにレーザーヤークトを命じる。目標は北にいるレーザー級の群れだ。お前たちで潰せ。",
+      "say": "シデンしょうたい、お前たちにレーザーヤークトを命じる。目標は北にいるレーザーきゅうのむれだ。お前たちで潰せ。",
+      "en": "Shiden Flight, your orders are a Laserjagd against the Laser-class wave to the north, and it's yours to destroy.",
+      "_doc": "sj_b_open as Shiden Flight (the board's FLIGHT CALLSIGN: SortieGen.flightify plays it)"
+    },
+    {
+      "id": "sj_b_open_shigure",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "シグレ小隊、お前たちにレーザーヤークトを命じる。目標は北にいるレーザー級の群れだ。お前たちで潰せ。",
+      "say": "シグレしょうたい、お前たちにレーザーヤークトを命じる。目標は北にいるレーザーきゅうのむれだ。お前たちで潰せ。",
+      "en": "Shigure Flight, your orders are a Laserjagd against the Laser-class wave to the north, and it's yours to destroy.",
+      "_doc": "sj_b_open as Shigure Flight (the board's FLIGHT CALLSIGN: SortieGen.flightify plays it)"
+    },
+    {
+      "id": "sj_b_open_oboro",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "オボロ小隊、お前たちにレーザーヤークトを命じる。目標は北にいるレーザー級の群れだ。お前たちで潰せ。",
+      "say": "オボロしょうたい、お前たちにレーザーヤークトを命じる。目標は北にいるレーザーきゅうのむれだ。お前たちで潰せ。",
+      "en": "Oboro Flight, your orders are a Laserjagd against the Laser-class wave to the north, and it's yours to destroy.",
+      "_doc": "sj_b_open as Oboro Flight (the board's FLIGHT CALLSIGN: SortieGen.flightify plays it)"
+    },
+    {
+      "id": "sj_b_open_homura",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "ホムラ小隊、お前たちにレーザーヤークトを命じる。目標は北にいるレーザー級の群れだ。お前たちで潰せ。",
+      "say": "ホムラしょうたい、お前たちにレーザーヤークトを命じる。目標は北にいるレーザーきゅうのむれだ。お前たちで潰せ。",
+      "en": "Homura Flight, your orders are a Laserjagd against the Laser-class wave to the north, and it's yours to destroy.",
+      "_doc": "sj_b_open as Homura Flight (the board's FLIGHT CALLSIGN: SortieGen.flightify plays it)"
+    },
+    {
+      "id": "sj_b_open_tsurugi",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "ツルギ小隊、お前たちにレーザーヤークトを命じる。目標は北にいるレーザー級の群れだ。お前たちで潰せ。",
+      "say": "ツルギしょうたい、お前たちにレーザーヤークトを命じる。目標は北にいるレーザーきゅうのむれだ。お前たちで潰せ。",
+      "en": "Tsurugi Flight, your orders are a Laserjagd against the Laser-class wave to the north, and it's yours to destroy.",
+      "_doc": "sj_b_open as Tsurugi Flight (the board's FLIGHT CALLSIGN: SortieGen.flightify plays it)"
+    },
+    {
+      "id": "sj_b_open_mozu",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "モズ小隊、お前たちにレーザーヤークトを命じる。目標は北にいるレーザー級の群れだ。お前たちで潰せ。",
+      "say": "モズしょうたい、お前たちにレーザーヤークトを命じる。目標は北にいるレーザーきゅうのむれだ。お前たちで潰せ。",
+      "en": "Mozu Flight, your orders are a Laserjagd against the Laser-class wave to the north, and it's yours to destroy.",
+      "_doc": "sj_b_open as Mozu Flight (the board's FLIGHT CALLSIGN: SortieGen.flightify plays it)"
+    },
+    {
+      "id": "sj_b_open_fukuro",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "フクロウ小隊、お前たちにレーザーヤークトを命じる。目標は北にいるレーザー級の群れだ。お前たちで潰せ。",
+      "say": "フクロウしょうたい、お前たちにレーザーヤークトを命じる。目標は北にいるレーザーきゅうのむれだ。お前たちで潰せ。",
+      "en": "Fukuro Flight, your orders are a Laserjagd against the Laser-class wave to the north, and it's yours to destroy.",
+      "_doc": "sj_b_open as Fukuro Flight (the board's FLIGHT CALLSIGN: SortieGen.flightify plays it)"
+    },
+    {
+      "id": "sj_b_open_viper",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "バイパー小隊、お前たちにレーザーヤークトを命じる。目標は北にいるレーザー級の群れだ。お前たちで潰せ。",
+      "say": "バイパーしょうたい、お前たちにレーザーヤークトを命じる。目標は北にいるレーザーきゅうのむれだ。お前たちで潰せ。",
+      "en": "Viper Flight, your orders are a Laserjagd against the Laser-class wave to the north, and it's yours to destroy.",
+      "_doc": "sj_b_open as Viper Flight (the board's FLIGHT CALLSIGN: SortieGen.flightify plays it)"
+    },
+    {
+      "id": "sj_b_open_wraith",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "レイス小隊、お前たちにレーザーヤークトを命じる。目標は北にいるレーザー級の群れだ。お前たちで潰せ。",
+      "say": "レイスしょうたい、お前たちにレーザーヤークトを命じる。目標は北にいるレーザーきゅうのむれだ。お前たちで潰せ。",
+      "en": "Wraith Flight, your orders are a Laserjagd against the Laser-class wave to the north, and it's yours to destroy.",
+      "_doc": "sj_b_open as Wraith Flight (the board's FLIGHT CALLSIGN: SortieGen.flightify plays it)"
+    },
+    {
+      "id": "sj_b_open_banshee",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "バンシー小隊、お前たちにレーザーヤークトを命じる。目標は北にいるレーザー級の群れだ。お前たちで潰せ。",
+      "say": "バンシーしょうたい、お前たちにレーザーヤークトを命じる。目標は北にいるレーザーきゅうのむれだ。お前たちで潰せ。",
+      "en": "Banshee Flight, your orders are a Laserjagd against the Laser-class wave to the north, and it's yours to destroy.",
+      "_doc": "sj_b_open as Banshee Flight (the board's FLIGHT CALLSIGN: SortieGen.flightify plays it)"
+    },
+    {
+      "id": "sj_b_open_halberd",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "ハルバード小隊、お前たちにレーザーヤークトを命じる。目標は北にいるレーザー級の群れだ。お前たちで潰せ。",
+      "say": "ハルバードしょうたい、お前たちにレーザーヤークトを命じる。目標は北にいるレーザーきゅうのむれだ。お前たちで潰せ。",
+      "en": "Halberd Flight, your orders are a Laserjagd against the Laser-class wave to the north, and it's yours to destroy.",
+      "_doc": "sj_b_open as Halberd Flight (the board's FLIGHT CALLSIGN: SortieGen.flightify plays it)"
+    },
+    {
+      "id": "sj_b_open_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "タカ小隊、司令部からレーザーヤークトの命令が出た。北でレーザー級の群れが動いている。お前たちが入って、それを潰してこい。",
+      "say": "タカしょうたい、司令部からレーザーヤークトの命令が出た。北でレーザーきゅうのむれが動いている。お前たちが入って、それをつぶしてこい。",
+      "en": "Taka Flight, command has ordered a Laserjagd. There's a Laser-class wave on the move in the north, and you are going in to destroy it."
+    },
+    {
+      "id": "sj_b_open_v2_zero",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "ゼロ小隊、司令部からレーザーヤークトの命令が出た。北でレーザー級の群れが動いている。お前たちが入って、それを潰してこい。",
+      "say": "ゼロしょうたい、司令部からレーザーヤークトの命令が出た。北でレーザーきゅうのむれが動いている。お前たちが入って、それをつぶしてこい。",
+      "en": "Zero Flight, command has ordered a Laserjagd. There's a Laser-class wave on the move in the north, and you are going in to destroy it."
+    },
+    {
+      "id": "sj_b_open_v2_hayate",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "ハヤテ小隊、司令部からレーザーヤークトの命令が出た。北でレーザー級の群れが動いている。お前たちが入って、それを潰してこい。",
+      "say": "ハヤテしょうたい、司令部からレーザーヤークトの命令が出た。北でレーザーきゅうのむれが動いている。お前たちが入って、それをつぶしてこい。",
+      "en": "Hayate Flight, command has ordered a Laserjagd. There's a Laser-class wave on the move in the north, and you are going in to destroy it."
+    },
+    {
+      "id": "sj_b_open_v2_shiden",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "シデン小隊、司令部からレーザーヤークトの命令が出た。北でレーザー級の群れが動いている。お前たちが入って、それを潰してこい。",
+      "say": "シデンしょうたい、司令部からレーザーヤークトの命令が出た。北でレーザーきゅうのむれが動いている。お前たちが入って、それをつぶしてこい。",
+      "en": "Shiden Flight, command has ordered a Laserjagd. There's a Laser-class wave on the move in the north, and you are going in to destroy it."
+    },
+    {
+      "id": "sj_b_open_v2_shigure",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "シグレ小隊、司令部からレーザーヤークトの命令が出た。北でレーザー級の群れが動いている。お前たちが入って、それを潰してこい。",
+      "say": "シグレしょうたい、司令部からレーザーヤークトの命令が出た。北でレーザーきゅうのむれが動いている。お前たちが入って、それをつぶしてこい。",
+      "en": "Shigure Flight, command has ordered a Laserjagd. There's a Laser-class wave on the move in the north, and you are going in to destroy it."
+    },
+    {
+      "id": "sj_b_open_v2_oboro",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "オボロ小隊、司令部からレーザーヤークトの命令が出た。北でレーザー級の群れが動いている。お前たちが入って、それを潰してこい。",
+      "say": "オボロしょうたい、司令部からレーザーヤークトの命令が出た。北でレーザーきゅうのむれが動いている。お前たちが入って、それをつぶしてこい。",
+      "en": "Oboro Flight, command has ordered a Laserjagd. There's a Laser-class wave on the move in the north, and you are going in to destroy it."
+    },
+    {
+      "id": "sj_b_open_v2_homura",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "ホムラ小隊、司令部からレーザーヤークトの命令が出た。北でレーザー級の群れが動いている。お前たちが入って、それを潰してこい。",
+      "say": "ホムラしょうたい、司令部からレーザーヤークトの命令が出た。北でレーザーきゅうのむれが動いている。お前たちが入って、それをつぶしてこい。",
+      "en": "Homura Flight, command has ordered a Laserjagd. There's a Laser-class wave on the move in the north, and you are going in to destroy it."
+    },
+    {
+      "id": "sj_b_open_v2_tsurugi",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "ツルギ小隊、司令部からレーザーヤークトの命令が出た。北でレーザー級の群れが動いている。お前たちが入って、それを潰してこい。",
+      "say": "ツルギしょうたい、司令部からレーザーヤークトの命令が出た。北でレーザーきゅうのむれが動いている。お前たちが入って、それをつぶしてこい。",
+      "en": "Tsurugi Flight, command has ordered a Laserjagd. There's a Laser-class wave on the move in the north, and you are going in to destroy it."
+    },
+    {
+      "id": "sj_b_open_v2_mozu",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "モズ小隊、司令部からレーザーヤークトの命令が出た。北でレーザー級の群れが動いている。お前たちが入って、それを潰してこい。",
+      "say": "モズしょうたい、司令部からレーザーヤークトの命令が出た。北でレーザーきゅうのむれが動いている。お前たちが入って、それをつぶしてこい。",
+      "en": "Mozu Flight, command has ordered a Laserjagd. There's a Laser-class wave on the move in the north, and you are going in to destroy it."
+    },
+    {
+      "id": "sj_b_open_v2_fukuro",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "フクロウ小隊、司令部からレーザーヤークトの命令が出た。北でレーザー級の群れが動いている。お前たちが入って、それを潰してこい。",
+      "say": "フクロウしょうたい、司令部からレーザーヤークトの命令が出た。北でレーザーきゅうのむれが動いている。お前たちが入って、それをつぶしてこい。",
+      "en": "Fukuro Flight, command has ordered a Laserjagd. There's a Laser-class wave on the move in the north, and you are going in to destroy it."
+    },
+    {
+      "id": "sj_b_open_v2_viper",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "バイパー小隊、司令部からレーザーヤークトの命令が出た。北でレーザー級の群れが動いている。お前たちが入って、それを潰してこい。",
+      "say": "バイパーしょうたい、司令部からレーザーヤークトの命令が出た。北でレーザーきゅうのむれが動いている。お前たちが入って、それをつぶしてこい。",
+      "en": "Viper Flight, command has ordered a Laserjagd. There's a Laser-class wave on the move in the north, and you are going in to destroy it."
+    },
+    {
+      "id": "sj_b_open_v2_wraith",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "レイス小隊、司令部からレーザーヤークトの命令が出た。北でレーザー級の群れが動いている。お前たちが入って、それを潰してこい。",
+      "say": "レイスしょうたい、司令部からレーザーヤークトの命令が出た。北でレーザーきゅうのむれが動いている。お前たちが入って、それをつぶしてこい。",
+      "en": "Wraith Flight, command has ordered a Laserjagd. There's a Laser-class wave on the move in the north, and you are going in to destroy it."
+    },
+    {
+      "id": "sj_b_open_v2_banshee",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "バンシー小隊、司令部からレーザーヤークトの命令が出た。北でレーザー級の群れが動いている。お前たちが入って、それを潰してこい。",
+      "say": "バンシーしょうたい、司令部からレーザーヤークトの命令が出た。北でレーザーきゅうのむれが動いている。お前たちが入って、それをつぶしてこい。",
+      "en": "Banshee Flight, command has ordered a Laserjagd. There's a Laser-class wave on the move in the north, and you are going in to destroy it."
+    },
+    {
+      "id": "sj_b_open_v2_halberd",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "ハルバード小隊、司令部からレーザーヤークトの命令が出た。北でレーザー級の群れが動いている。お前たちが入って、それを潰してこい。",
+      "say": "ハルバードしょうたい、司令部からレーザーヤークトの命令が出た。北でレーザーきゅうのむれが動いている。お前たちが入って、それをつぶしてこい。",
+      "en": "Halberd Flight, command has ordered a Laserjagd. There's a Laser-class wave on the move in the north, and you are going in to destroy it."
+    },
+    {
+      "id": "sj_b_open_v3",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "注目しろ、タカ小隊。北のレーザー級の群れが生きている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "say": "注目しろ、タカしょうたい。きたのレーザーきゅうのむれがいきている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "en": "Eyes front, Taka Flight. Nothing of ours can fly while that Laser-class wave to the north is still alive, so you're going on a Laserjagd to destroy it."
+    },
+    {
+      "id": "sj_b_open_v3_zero",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "注目しろ、ゼロ小隊。北のレーザー級の群れが生きている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "say": "注目しろ、ゼロしょうたい。きたのレーザーきゅうのむれがいきている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "en": "Eyes front, Zero Flight. Nothing of ours can fly while that Laser-class wave to the north is still alive, so you're going on a Laserjagd to destroy it."
+    },
+    {
+      "id": "sj_b_open_v3_hayate",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "注目しろ、ハヤテ小隊。北のレーザー級の群れが生きている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "say": "注目しろ、ハヤテしょうたい。きたのレーザーきゅうのむれがいきている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "en": "Eyes front, Hayate Flight. Nothing of ours can fly while that Laser-class wave to the north is still alive, so you're going on a Laserjagd to destroy it."
+    },
+    {
+      "id": "sj_b_open_v3_shiden",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "注目しろ、シデン小隊。北のレーザー級の群れが生きている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "say": "注目しろ、シデンしょうたい。きたのレーザーきゅうのむれがいきている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "en": "Eyes front, Shiden Flight. Nothing of ours can fly while that Laser-class wave to the north is still alive, so you're going on a Laserjagd to destroy it."
+    },
+    {
+      "id": "sj_b_open_v3_shigure",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "注目しろ、シグレ小隊。北のレーザー級の群れが生きている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "say": "注目しろ、シグレしょうたい。きたのレーザーきゅうのむれがいきている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "en": "Eyes front, Shigure Flight. Nothing of ours can fly while that Laser-class wave to the north is still alive, so you're going on a Laserjagd to destroy it."
+    },
+    {
+      "id": "sj_b_open_v3_oboro",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "注目しろ、オボロ小隊。北のレーザー級の群れが生きている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "say": "注目しろ、オボロしょうたい。きたのレーザーきゅうのむれがいきている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "en": "Eyes front, Oboro Flight. Nothing of ours can fly while that Laser-class wave to the north is still alive, so you're going on a Laserjagd to destroy it."
+    },
+    {
+      "id": "sj_b_open_v3_homura",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "注目しろ、ホムラ小隊。北のレーザー級の群れが生きている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "say": "注目しろ、ホムラしょうたい。きたのレーザーきゅうのむれがいきている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "en": "Eyes front, Homura Flight. Nothing of ours can fly while that Laser-class wave to the north is still alive, so you're going on a Laserjagd to destroy it."
+    },
+    {
+      "id": "sj_b_open_v3_tsurugi",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "注目しろ、ツルギ小隊。北のレーザー級の群れが生きている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "say": "注目しろ、ツルギしょうたい。きたのレーザーきゅうのむれがいきている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "en": "Eyes front, Tsurugi Flight. Nothing of ours can fly while that Laser-class wave to the north is still alive, so you're going on a Laserjagd to destroy it."
+    },
+    {
+      "id": "sj_b_open_v3_mozu",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "注目しろ、モズ小隊。北のレーザー級の群れが生きている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "say": "注目しろ、モズしょうたい。きたのレーザーきゅうのむれがいきている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "en": "Eyes front, Mozu Flight. Nothing of ours can fly while that Laser-class wave to the north is still alive, so you're going on a Laserjagd to destroy it."
+    },
+    {
+      "id": "sj_b_open_v3_fukuro",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "注目しろ、フクロウ小隊。北のレーザー級の群れが生きている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "say": "注目しろ、フクロウしょうたい。きたのレーザーきゅうのむれがいきている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "en": "Eyes front, Fukuro Flight. Nothing of ours can fly while that Laser-class wave to the north is still alive, so you're going on a Laserjagd to destroy it."
+    },
+    {
+      "id": "sj_b_open_v3_viper",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "注目しろ、バイパー小隊。北のレーザー級の群れが生きている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "say": "注目しろ、バイパーしょうたい。きたのレーザーきゅうのむれがいきている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "en": "Eyes front, Viper Flight. Nothing of ours can fly while that Laser-class wave to the north is still alive, so you're going on a Laserjagd to destroy it."
+    },
+    {
+      "id": "sj_b_open_v3_wraith",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "注目しろ、レイス小隊。北のレーザー級の群れが生きている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "say": "注目しろ、レイスしょうたい。きたのレーザーきゅうのむれがいきている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "en": "Eyes front, Wraith Flight. Nothing of ours can fly while that Laser-class wave to the north is still alive, so you're going on a Laserjagd to destroy it."
+    },
+    {
+      "id": "sj_b_open_v3_banshee",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "注目しろ、バンシー小隊。北のレーザー級の群れが生きている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "say": "注目しろ、バンシーしょうたい。きたのレーザーきゅうのむれがいきている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "en": "Eyes front, Banshee Flight. Nothing of ours can fly while that Laser-class wave to the north is still alive, so you're going on a Laserjagd to destroy it."
+    },
+    {
+      "id": "sj_b_open_v3_halberd",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "注目しろ、ハルバード小隊。北のレーザー級の群れが生きている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "say": "注目しろ、ハルバードしょうたい。きたのレーザーきゅうのむれがいきている限り、我々は空に何も上げられん。だからレーザーヤークトを行う。お前たちで潰せ。",
+      "en": "Eyes front, Halberd Flight. Nothing of ours can fly while that Laser-class wave to the north is still alive, so you're going on a Laserjagd to destroy it."
+    },
+    {
+      "id": "sj_b_sat",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "手順は通常通りだ。進出中に衛星が奴らの位置を特定するので、正確な座標は飛行中に送る。",
+      "say": "手順は通常通りだ。進出中に衛星がやつらの位置を特定するので、正確な座標は飛行中に送る。",
+      "en": "Standard procedure applies: the satellite fixes their position while you're on the way in, and the exact coordinates will reach you in flight."
+    },
+    {
+      "id": "sj_b_sat_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "正確な位置は、まだ掴めていない。進出中に衛星が上空を通過するから、座標が出たら飛行中に送る。",
+      "en": "We don't have them pinned down yet. A satellite will pass overhead while you're in transit, and we'll send you the exact coordinates as soon as it has them."
+    },
+    {
+      "id": "sj_b_track",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "衛星がレーザー級の群れを追尾しているが、一群ごとの位置までは絞れん。それで構わん、砲兵はその一帯ごと叩くからだ。奴らが砲弾を撃てば、その瞬間に居場所が割れる。",
+      "say": "衛星がレーザー級の群れをついびしているが、いちぐんごとの位置まではしぼれん。それで構わん、ほうへいはその一帯ごと叩くからだ。やつらがほうだんを撃てば、その瞬間に居場所が割れる。",
+      "en": "The satellites are tracking the Laser-class wave, though they can't pin down each group inside it. That doesn't matter, because the guns will hit the whole area, and the moment the Laser-class fire on the shells, they give away where they are."
+    },
+    {
+      "id": "sj_b_track_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "群れの位置は衛星が追い続けている。一群ずつまでは分からんが、砲撃は区域全体に撃ち込むので問題はない。砲弾を撃った群れから、順に居場所が割れていく。",
+      "say": "むれの位置は衛星が追い続けている。いちぐんずつまでは分からんが、ほうげきは区域全体に撃ち込むので問題はない。ほうだんを撃った群れから、順に居場所が割れていく。",
+      "en": "The satellites are keeping track of the wave. They can't tell us where each group is, but that's no problem, because the guns are firing on the whole area, and every group that shoots at the shells gives its position away."
+    },
+    {
+      "id": "sj_b_intel_light",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "情報部の見積もりでは、今回の襲来は小規模だ。だが、レーザー級がいる以上、油断は禁物だ。",
+      "say": "情報部の見積もりでは、今回の襲来は小規模だ。だが、レーザーきゅうがいる以上、油断は禁物だ。",
+      "en": "Intelligence expects a small-scale attack this time, but as long as there are Laser-class out there, you can't afford to be careless."
+    },
+    {
+      "id": "sj_b_intel_light_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "今回の群れは小規模だと見られている。だからといって、楽な任務になるとは思うな。",
+      "say": "今回のむれは小規模だと見られている。だからといって、楽な任務になるとは思うな。",
+      "en": "The wave is thought to be a small one this time, but don't take that to mean this will be an easy job."
+    },
+    {
+      "id": "sj_b_intel_moderate",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "情報部は中規模の群れを予想している。通常のレーザーヤークトと同様、気を引き締めて臨め。",
+      "say": "情報部は中規模の群れを予想している。通常のレーザーヤークトと同様、気を引き締めてのぞめ。",
+      "en": "Intelligence expects a wave of moderate size. Go into it as you would any Laserjagd, and stay sharp."
+    },
+    {
+      "id": "sj_b_intel_moderate_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "見積もりでは、敵の規模は中程度だ。多くはないが、少なくもない。",
+      "say": "見積もりでは、敵の規模は中程度だ。多くはないが、少なくもない。",
+      "en": "By our estimate the enemy force is moderate in size. It isn't large, but it isn't small either."
+    },
+    {
+      "id": "sj_b_intel_heavy",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "情報部の見積もりでは、今回は大規模な襲来になる。普段以上の数を相手にする覚悟をしておけ。",
+      "say": "情報部の見積もりでは、今回はだいきぼな襲来になる。普段以上の数を相手にする覚悟をしておけ。",
+      "en": "Intelligence expects a large-scale attack this time, so be prepared to face more of them than usual."
+    },
+    {
+      "id": "sj_b_intel_heavy_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "今回は大規模な群れが予想されている。数で押してくるだろうから、足を止めるな。",
+      "say": "今回はだいきぼなむれが予想されている。数で押してくるだろうから、足を止めるな。",
+      "en": "A large wave is expected this time. They'll try to overwhelm you with sheer numbers, so keep moving."
+    },
+    {
+      "id": "sj_b_intel_very_heavy",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "情報部は、これまでにない規模の群れを予想している。正直に言おう、全員が帰れるとは限らん。",
+      "say": "情報部は、これまでにない規模の群れを予想している。正直に言おう、全員が帰れるとは限らん。",
+      "en": "Intelligence is expecting a wave bigger than anything we've seen. I'll be honest with you: not all of you may come back."
+    },
+    {
+      "id": "sj_b_intel_very_heavy_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "見積もりでは、敵は極めて大規模だ。生きて帰りたければ、一瞬たりとも気を抜くな。",
+      "say": "見積もりでは、敵はきわめてだいきぼだ。生きて帰りたければ、いっしゅんたりとも気を抜くな。",
+      "en": "By our estimate the enemy force is exceptionally large. If you want to come home alive, don't let your guard down for a moment."
+    },
+    {
+      "id": "sj_b_pad",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "発進は前進飛行場からだ。前線まで十三キロ、NOEで飛ぶことになる。着く前に推進剤を使い果たすようなことはするな。",
+      "say": "発進は前進飛行場からだ。前線までじゅうさんキロ、エヌオーイーで飛ぶことになる。着く前にすいしんざいを使い果たすようなことはするな。",
+      "en": "You launch from the forward airfield, which leaves thirteen kilometres of NOE to the line, so don't burn your propellant before you even get there."
+    },
+    {
+      "id": "sj_b_post",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "出撃は西の稜線、五一二高地の補給所からだ。距離は短いが、あの稜線はレーザー級から見えている。発進したら、すぐに谷へ降りろ。",
+      "say": "出撃は西のりょうせん、ごひゃくじゅうに高地のほきゅうじょからだ。距離は短いが、あのりょうせんはレーザーきゅうから見えている。発進したら、すぐに谷へ降りろ。",
+      "en": "You go from the Hill 512 post on the western ridge. It's a short run, but the Laser-class can see that ridge, so get down into the valley the moment you're off the pad."
+    },
+    {
+      "id": "sj_b_farp",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "出撃は上山の前進補給点からだ。前線は目と鼻の先だから、満タンのまま線を越えられる。",
+      "say": "出撃はかみやまのぜんしんほきゅうてんからだ。前線は目と鼻の先だから、満タンのまま線を越えられる。",
+      "en": "You go from the forward point at Kamiyama. The line is right on top of it, so you'll cross with full tanks."
+    },
+    {
+      "id": "sj_b_quiet",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "中村防衛線は今のところ静かだが、地震計は動きを拾っていて、陸軍は来るものを待ち構えている。お前たちはその頭上を越えて、止まらずに行け。",
+      "say": "なかむらぼうえいせんは今のところ静かだが、じしんけいは動きを拾っていて、陸軍は来るものを待ち構えている。お前たちはその頭上を越えて、止まらずに行け。",
+      "en": "The Nakamura Line is quiet for now, but the seismic sensors are picking up movement and the army is waiting for what's coming. You go over their heads, and you don't stop."
+    },
+    {
+      "id": "sj_b_engaged",
+      "speaker": "HQ",
+      "tags": "[cold] [stern] [urgent]",
+      "ja": "中村防衛線は今まさに交戦中で、BETAは鉄条網の前まで来ている。その上をまっすぐ越えて行け。陸軍の戦いは、陸軍に任せろ。",
+      "say": "なかむらぼうえいせんは今まさに交戦中で、BETAはてつじょうもうの前まで来ている。その上をまっすぐ越えて行け。陸軍の戦いは、陸軍に任せろ。",
+      "en": "The Nakamura Line is under attack as we speak, and the BETA are already at the wire. Go straight over the top of it, and leave the army's fight to the army."
+    },
+    {
+      "id": "sj_b_push1",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "線の向こうはBETAの土地だ。前衛の群れが一つ道を塞いでいるが、まっすぐ突き抜けろ。足を止めて戦うな。",
+      "say": "線の向こうはBETAの土地だ。ぜんえいのむれが一つ道を塞いでいるが、まっすぐ突き抜けろ。足を止めて戦うな。",
+      "en": "Past the line, it's their country. There's one advance wave in your way: punch straight through it, and don't stop to fight."
+    },
+    {
+      "id": "sj_b_push1_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "線を越えたら、そこはBETAの土地だ。レーザー級までの間に、前衛の群れが一つある。回り込まずに突き抜けろ。止まって戦うな。",
+      "say": "線を越えたら、そこはBETAの土地だ。レーザーきゅうまでの間に、ぜんえいのむれが一つある。回り込まずに突き抜けろ。止まって戦うな。",
+      "en": "Once you're over the line, you're in their country, with one advance wave between you and the Laser-class. Go through it, not around it, and don't stop to fight."
+    },
+    {
+      "id": "sj_b_push2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "線の向こうはBETAの土地だ。前衛の群れが二つ道を塞いでいる。両方とも突き抜けて、弾はレーザー級のために取っておけ。",
+      "say": "線の向こうはBETAの土地だ。ぜんえいのむれが二つ道を塞いでいる。りょうほうとも突き抜けて、弾はレーザーきゅうのために取っておけ。",
+      "en": "Past the line, it's their country. Two advance waves stand in your way, so punch through them both and save your rounds for the Laser-class."
+    },
+    {
+      "id": "sj_b_push2_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "線を越えたら、レーザー級までの間に前衛の群れが二つある。まっすぐ突き抜けろ。そこで使った弾は、最後には残らんからな。",
+      "say": "線を越えたら、レーザーきゅうまでの間にぜんえいのむれが二つある。まっすぐ突き抜けろ。そこで使った弾は、最後には残らんからな。",
+      "en": "Once you're over the line, there are two advance waves between you and the Laser-class. Go straight through them, because every round you spend there is one you won't have at the end."
+    },
+    {
+      "id": "sj_b_push3",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "経路上には前衛の群れが三つあって、楽な道はない。突き抜けて、止まるな。止まった機体は、置いていく。",
+      "say": "けいろ上にはぜんえいのむれが三つあって、楽な道はない。突き抜けて、止まるな。止まった機体は、置いていく。",
+      "en": "There are three advance waves on your route, and there's no easy way past them. Punch through and keep moving, because any machine that stops gets left behind."
+    },
+    {
+      "id": "sj_b_push3_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "レーザー級が見える前に、前衛の群れを三つ抜けることになる。どれにも足を止めるな。あそこで止まった機体は、置いていくしかない。",
+      "say": "レーザーきゅうが見える前に、ぜんえいのむれを三つ抜けることになる。どれにも足を止めるな。あそこで止まった機体は、置いていくしかない。",
+      "en": "You'll have three advance waves to get through before you even see the Laser-class. Don't stop for any of them: a machine that stops out there is a machine we leave behind."
+    },
+    {
+      "id": "sj_b_noguns",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "今回は砲兵の支援はない。軍団の砲は別の区域に回されたから、お前たちだけで行くことになる。",
+      "say": "今回はほうへいの支援はない。軍団のほうは別の区域に回されたから、お前たちだけで行くことになる。",
+      "en": "There's no artillery for you this time. The corps guns have been sent to another sector, so you go in alone."
+    },
+    {
+      "id": "sj_b_noguns_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "砲兵は当てにするな。軍団は砲を別の区域に回した。つまり、行くのはお前たちだけだ。",
+      "say": "ほうへいは当てにするな。軍団は砲を別の区域に回した。つまり、行くのはお前たちだけだ。",
+      "en": "Don't expect any artillery. The corps has moved its guns to another sector, which means you're going in alone."
+    },
+    {
+      "id": "sj_b_guns",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "軍団砲兵がレーザー級の群れに射撃する。砲弾の大半は撃ち落とされるだろうが、撃った直後の奴らには再充填が要る。その隙に入れ。",
+      "say": "軍団ほうへいがレーザーきゅうのむれにしゃげきする。砲弾の大半は撃ち落とされるだろうが、撃った直後のやつらにはさいじゅうてんが要る。その隙に入れ。",
+      "en": "Corps artillery will fire on the Laser-class wave. Most of the shells will be burned out of the sky, but after they fire, the Laser-class have to recharge, and that's when you go in."
+    },
+    {
+      "id": "sj_b_guns_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "軍団の砲が、お前たちのために撃つ。砲弾が届くとは思うな、大半はレーザー級に焼かれる。だが撃てば、奴らは再充填が要る。お前たちはその隙に入るんだ。",
+      "say": "軍団の砲が、お前たちのために撃つ。砲弾が届くとは思うな、大半はレーザーきゅうに焼かれる。だが撃てば、やつらはさいじゅうてんが要る。お前たちはその隙に入るんだ。",
+      "en": "The corps guns will fire for you. Don't expect the shells to land, because the Laser-class will burn most of them down, but every shot forces them to recharge, and that's when you go in."
+    },
+    {
+      "id": "sj_b_al",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "砲はまずAL弾で奴らの目を潰し、続いて榴弾を撃ち込む。雲の下では照射限界が上がるが、長くは持たん。",
+      "say": "ほうはまずエーエルだんでやつらの目をつぶし、続いてりゅうだんを撃ち込む。雲の下ではしょうしゃげんかいが上がるが、長くは持たん。",
+      "en": "The guns fire AL rounds first to blind them, then follow up with high explosive. The ceiling rises under that cloud, but it won't last long."
+    },
+    {
+      "id": "sj_b_al_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "榴弾の前に、AL弾を撃ち込む。重金属雲が奴らの目を潰し、漂っている間は照射限界が上がる。すぐに薄れるから、手早く使え。",
+      "say": "りゅうだんの前に、エーエルだんを撃ち込む。じゅうきんぞくうんがやつらの目をつぶし、漂っている間はしょうしゃげんかいが上がる。すぐに薄れるから、手早く使え。",
+      "en": "You'll get AL rounds ahead of the high explosive. The heavy-metal cloud blinds them and lifts the ceiling while it hangs there, so use it quickly, because it thins out fast."
+    },
+    {
+      "id": "sj_b_noal",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [dismissive]",
+      "ja": "AL弾は使えん。下は県の農地で、重金属を撒く許可は誰も出さない。…だから、榴弾だけだ。",
+      "say": "エーエルだんは使えん。下は県の農地で、じゅうきんぞくを撒く許可は誰も出さない。…だから、りゅうだんだけだ。",
+      "en": "There won't be any AL rounds. That's the prefecture's farmland down there, and nobody will sign off on spreading heavy metals over it. ...So it's high explosive only."
+    },
+    {
+      "id": "sj_b_noal_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [dismissive]",
+      "ja": "AL弾の使用は却下された。県が、農地に重金属を撒くことを認めない。…だから砲は、榴弾だけで撃つ。",
+      "say": "エーエルだんの使用は却下された。県が、農地にじゅうきんぞくを撒くことを認めない。…だからほうは、りゅうだんだけで撃つ。",
+      "en": "The use of AL rounds was denied. The prefecture won't allow heavy metals to be spread over its farmland, ...so the guns will fire high explosive and nothing else."
+    },
+    {
+      "id": "sj_b_kill",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "群れに着いたら跳躍モードで入り、レーザー級を一体残らず潰せ。一体でも残れば、空は閉じたままだ。",
+      "say": "むれに着いたらちょうやくモードで入り、レーザーきゅうを一体残らず潰せ。一体でも残れば、空は閉じたままだ。",
+      "en": "When you reach the wave, switch to jump mode and kill every Laser-class you find. Leave even one alive, and the sky stays shut."
+    },
+    {
+      "id": "sj_b_kill_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "奴らに着いたら跳躍モードで突入し、レーザー級が全て死ぬまで出てくるな。一体でも生き残れば、空は誰にも開かん。",
+      "say": "やつらに着いたらちょうやくモードで突入し、レーザーきゅうが全て死ぬまで出てくるな。一体でも生き残れば、空は誰にも開かん。",
+      "en": "When you reach them, switch to jump mode, go in, and don't come out until every Laser-class is dead, because a single survivor keeps the sky closed to everyone."
+    },
+    {
+      "id": "sj_b_bomb",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "レーザー級を潰したら、爆撃機が来る。その前に安全線の南まで下がれ。遅れた者は、爆弾の下だ。",
+      "say": "レーザーきゅうをつぶしたら、ばくげききが来る。その前に安全線の南まで下がれ。遅れた者は、爆弾の下だ。",
+      "en": "Once the Laser-class are dead, the bombers come in. Get south of the safe line before they do, because anyone who's late ends up under the bombs."
+    },
+    {
+      "id": "sj_b_bomb_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "レーザー級を潰せば、爆撃機が続いて来る。その時には、安全線の南にいろ。間に合わん者のために、爆撃を待つことはない。",
+      "say": "レーザーきゅうを潰せば、ばくげききが続いて来る。その時には、安全線の南にいろ。間に合わん者のために、爆撃を待つことはない。",
+      "en": "Kill the Laser-class, and the bombers will follow. When they do, you need to be south of the safe line, because nobody will hold the strike for a pilot who isn't clear in time."
+    },
+    {
+      "id": "sj_b_hold",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "今回は爆撃機は出ない。レーザー級を潰したら防衛線まで戻り、交代が来るまで陣地を守れ。",
+      "say": "今回はばくげききは出ない。レーザーきゅうをつぶしたらぼうえいせんまで戻り、こうたいが来るまで陣地を守れ。",
+      "en": "There are no bombers this time. When the Laser-class are dead, fall back to the line and hold a position there until you're relieved."
+    },
+    {
+      "id": "sj_b_fuel",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "補給はない。推進剤も弾も一回分だけだ。それが尽きたら撤退だが、その判断は編隊長がする。",
+      "say": "ほきゅうはない。すいしんざいも弾も一回分だけだ。それが尽きたらてったいだが、その判断は編隊長がする。",
+      "en": "There's no resupply: you have one tank of propellant and one load of ammunition. When that runs out, you withdraw, and your flight leader makes that call."
+    },
+    {
+      "id": "sj_b_fuel_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "推進剤も弾も一回分で、後から届くものは何もない。尽きたら撤退だ。ただし、それを決めるのは編隊長だ。",
+      "say": "すいしんざいも弾も一回分で、後から届くものは何もない。尽きたらてったいだ。ただし、それを決めるのは編隊長だ。",
+      "en": "You get one tank and one load, and nothing comes up behind you. When you're dry, you pull out, but it's your flight leader who says when."
+    },
+    {
+      "id": "sj_b_close",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "以上だ。機体に乗れ。",
+      "en": "That's all. Get to your machines."
+    },
+    {
+      "id": "sj_b_close_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "必要なことは、全て話した。行け。",
+      "en": "I've told you everything you need. Now go."
+    },
+    {
+      "id": "sj_b_close_v3",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "以上だ。解散。言い訳をしに戻ってくるなよ。",
+      "en": "That's all. Dismissed, and don't come back here to make excuses."
+    },
+    {
+      "id": "sj_b_pad_g",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "発進は後方の飛行場からだ。前線までは長い距離をNOEで飛ぶことになる。着く前に推進剤を使い果たすようなことはするな。",
+      "say": "発進はこうほうの飛行場からだ。前線までは長い距離をエヌオーイーで飛ぶことになる。着く前にすいしんざいを使い果たすようなことはするな。",
+      "en": "You launch from the airfield in the rear, so it's a long NOE run to the line. Don't burn your propellant before you even get there."
+    },
+    {
+      "id": "sj_b_pad_g_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "出撃は後方の飛行場からだ。前線までの長い距離を、地を這って飛ぶことになる。推進剤は、線の向こうで一滴残らず要るぞ。",
+      "say": "出撃はこうほうの飛行場からだ。前線までの長い距離を、地を這って飛ぶことになる。すいしんざいは、線の向こうで一滴残らず要るぞ。",
+      "en": "You'll go from the airfield in the rear, so it's a long run on the deck before you reach the line, and you'll need every drop of propellant on the far side of it."
+    },
+    {
+      "id": "sj_b_pad_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "出撃は前進飛行場からだ。前線までの十三キロを、地を這って飛ぶことになる。推進剤は、線の向こうで一滴残らず要るぞ。",
+      "say": "出撃は前進飛行場からだ。前線までのじゅうさんキロを、地を這って飛ぶことになる。すいしんざいは、線の向こうで一滴残らず要るぞ。",
+      "en": "You'll go from the forward airfield, so that's thirteen kilometres on the deck before you reach the line, and you'll need every drop of propellant on the far side of it."
+    },
+    {
+      "id": "sj_b_post_g",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "出撃は高地の補給所からだ。距離は短いが、あの高さはレーザー級から見えている。発進したら、すぐに低く降りろ。",
+      "say": "出撃は高地のほきゅうじょからだ。距離は短いが、あの高さはレーザーきゅうから見えている。発進したら、すぐにひくく降りろ。",
+      "en": "You go from the hilltop resupply post. It's a short run, but the Laser-class can see that high ground, so get low the moment you're off the pad."
+    },
+    {
+      "id": "sj_b_post_g_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "高地の補給所から出てもらう。距離は短くなるが、あそこはレーザー級の視界に入っている。すぐに低く降りろ。",
+      "say": "高地のほきゅうじょから出てもらう。距離は短くなるが、あそこはレーザーきゅうの視界に入っている。すぐにひくく降りろ。",
+      "en": "You'll launch from the resupply post up on the high ground. It's a shorter run, but it's in the Laser-class's line of sight, so get down low straight away."
+    },
+    {
+      "id": "sj_b_post_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "五一二高地、西の稜線の補給所から出てもらう。距離は短くなるが、あの稜線はレーザー級の視界に入っている。すぐに谷へ降りろ。",
+      "say": "ごひゃくじゅうに高地、西のりょうせんのほきゅうじょから出てもらう。距離は短くなるが、あのりょうせんはレーザーきゅうの視界に入っている。すぐに谷へ降りろ。",
+      "en": "You'll launch from the Hill 512 post up on the western ridge. It's a shorter run, but the ridge is in the Laser-class's line of sight, so drop into the valley straight away."
+    },
+    {
+      "id": "sj_b_farp_g",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "出撃は前進補給点からだ。前線は目と鼻の先だから、満タンのまま線を越えられる。",
+      "say": "出撃はぜんしんほきゅうてんからだ。前線は目と鼻の先だから、満タンのまま線を越えられる。",
+      "en": "You go from the forward point. The line is right on top of it, so you'll cross with full tanks."
+    },
+    {
+      "id": "sj_b_farp_g_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "前進補給点から出てもらう。前線に近いから、線を越える時もタンクは満タンのはずだ。それを無駄にするな。",
+      "say": "ぜんしんほきゅうてんから出てもらう。前線に近いから、線を越える時もタンクは満タンのはずだ。それを無駄にするな。",
+      "en": "You'll launch from the forward point, close enough to the line that your tanks will still be full when you cross it. Don't waste that."
+    },
+    {
+      "id": "sj_b_farp_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "上山の前進補給点から出てもらう。前線に近いから、線を越える時もタンクは満タンのはずだ。それを無駄にするな。",
+      "say": "かみやまのぜんしんほきゅうてんから出てもらう。前線に近いから、線を越える時もタンクは満タンのはずだ。それを無駄にするな。",
+      "en": "You'll launch from the Kamiyama forward point, close enough to the line that your tanks will still be full when you cross it. Don't waste that."
+    },
+    {
+      "id": "sj_b_quiet_g",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "前線は今のところ静かだが、地震計は動きを拾っていて、陸軍は来るものを待ち構えている。お前たちはその頭上を越えて、止まらずに行け。",
+      "say": "前線は今のところ静かだが、じしんけいは動きを拾っていて、陸軍は来るものを待ち構えている。お前たちはその頭上を越えて、止まらずに行け。",
+      "en": "The line is quiet for now, but the seismic sensors are picking up movement and the army is waiting for what's coming. You go over their heads, and you don't stop."
+    },
+    {
+      "id": "sj_b_quiet_g_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "前線は、今はまだ静かだ。だが地震計を見る限り、長くは続かん。陸軍は塹壕で待ち構えている。お前たちは上を越えて、そのまま進め。",
+      "say": "前線は、今はまだ静かだ。だがじしんけいを見る限り、長くは続かん。陸軍はざんごうで待ち構えている。お前たちは上を越えて、そのまま進め。",
+      "en": "It's quiet on the line for the moment, but the seismic readings say that won't last, and the army is dug in waiting for it. You fly over them and you keep going."
+    },
+    {
+      "id": "sj_b_quiet_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "中村防衛線は、今はまだ静かだ。だが地震計を見る限り、長くは続かん。陸軍は塹壕で待ち構えている。お前たちは上を越えて、そのまま進め。",
+      "say": "なかむらぼうえいせんは、今はまだ静かだ。だがじしんけいを見る限り、長くは続かん。陸軍はざんごうで待ち構えている。お前たちは上を越えて、そのまま進め。",
+      "en": "It's quiet on the Nakamura Line for the moment, but the seismic readings say that won't last, and the army is dug in waiting for it. You fly over them and you keep going."
+    },
+    {
+      "id": "sj_b_engaged_g",
+      "speaker": "HQ",
+      "tags": "[cold] [stern] [urgent]",
+      "ja": "前線は今まさに交戦中で、BETAは鉄条網の前まで来ている。その上をまっすぐ越えて行け。陸軍の戦いは、陸軍に任せろ。",
+      "say": "前線は今まさに交戦中で、BETAはてつじょうもうの前まで来ている。その上をまっすぐ越えて行け。陸軍の戦いは、陸軍に任せろ。",
+      "en": "The line is under attack as we speak, and the BETA are already at the wire. Go straight over the top of it, and leave the army's fight to the army."
+    },
+    {
+      "id": "sj_b_engaged_g_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [stern] [urgent]",
+      "ja": "前線は現在攻撃を受けていて、BETAは鉄条網に取りついている。その戦いには加わらず、上を越えて行け。レーザー級は、お前たちを待ってはくれん。",
+      "say": "前線は現在攻撃を受けていて、BETAはてつじょうもうに取りついている。その戦いには加わらず、上を越えて行け。レーザーきゅうは、お前たちを待ってはくれん。",
+      "en": "The line is being hit right now, with the BETA up against the wire. You fly over that fight without joining it, because the Laser-class won't wait for you."
+    },
+    {
+      "id": "sj_b_engaged_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [stern] [urgent]",
+      "ja": "中村防衛線は現在攻撃を受けていて、BETAは鉄条網に取りついている。その戦いには加わらず、上を越えて行け。レーザー級は、お前たちを待ってはくれん。",
+      "say": "なかむらぼうえいせんは現在攻撃を受けていて、BETAはてつじょうもうに取りついている。その戦いには加わらず、上を越えて行け。レーザーきゅうは、お前たちを待ってはくれん。",
+      "en": "The Nakamura Line is being hit right now, with the BETA up against the wire. You fly over that fight without joining it, because the Laser-class won't wait for you."
+    },
+    {
+      "id": "rf_b_open",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "全員、聞け。今回は避難支援だ。まだ空になっていない町が一つあるが、BETAが着く前に空にしなければならん。お前たちは、その時間を稼ぐ。",
+      "say": "全員、聞け。今回は避難支援だ。まだからになっていない町が一つあるが、BETAが着く前にからにしなければならん。お前たちは、その時間を稼ぐ。",
+      "en": "Listen, all of you. This is an evacuation: there's a town that isn't empty yet, and it has to be cleared before the BETA get there. Your job is to buy them the time."
+    },
+    {
+      "id": "rf_b_open_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "まだ人が残っている町があって、BETAがそこへ向かっている。今回は避難支援だ。全員が逃げ出せるまで、お前たちが奴らを食い止める。",
+      "say": "まだ人が残っている町があって、BETAがそこへ向かっている。今回は避難支援だ。全員が逃げ出せるまで、お前たちがやつらを食い止める。",
+      "en": "There's a town that still has people in it, and the BETA are on their way there. This is an evacuation, and you're going to hold them off long enough for everyone to get out."
+    },
+    {
+      "id": "rf_b_open_v3",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "今日の命令は避難支援だ。町の住民には、BETAが来る前に逃げる時間が要る。その時間を稼ぐのが、お前たちだ。",
+      "en": "Your orders today are to support an evacuation. The people in that town need time to get out before the BETA arrive, and you're the ones who are going to buy it for them."
+    },
+    {
+      "id": "rf_b_pad",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "発進は飛行場からで、町までは遠い。推進剤は、着いてからのために取っておけ。",
+      "say": "発進は飛行場からで、町までは遠い。すいしんざいは、着いてからのために取っておけ。",
+      "en": "You launch from the airfield, and it's a long way to the town, so save your propellant for when you get there."
+    },
+    {
+      "id": "rf_b_pad_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "出撃は飛行場からだ。町までは長い飛行になるが、推進剤が一番要るのは、上空に着いてからだぞ。",
+      "say": "出撃は飛行場からだ。町までは長い飛行になるが、すいしんざいが一番要るのわ、上空に着いてからだぞ。",
+      "en": "You'll go from the airfield. It's a long flight out to the town, and the time you'll need your propellant most is once you're over it."
+    },
+    {
+      "id": "rf_b_farp",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "出撃は前進補給点からだ。近いから、満タンのまま町に着ける。",
+      "say": "出撃はぜんしんほきゅうてんからだ。近いから、満タンのまま町に着ける。",
+      "en": "You go from the forward point. It's close, so you'll reach the town with full tanks."
+    },
+    {
+      "id": "rf_b_farp_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "前進補給点から出てもらう。町に近いから、着いた時もタンクは満タンのままだ。",
+      "say": "ぜんしんほきゅうてんから出てもらう。町に近いから、着いた時もタンクは満タンのままだ。",
+      "en": "You'll launch from the forward point, which is close enough that your tanks will still be full when you reach the town."
+    },
+    {
+      "id": "rf_b_station",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "お前たちは既に町の上空にいるが、燃料は減っていて、BETAはもう動き出している。",
+      "en": "You're already over the town, but your tanks aren't full, and the BETA are already moving."
+    },
+    {
+      "id": "rf_b_station_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "お前たちはもう町の上空で待機している。推進剤はすでに減っているし、BETAも動き出した。無駄にする時間はない。",
+      "say": "お前たちはもう町の上空で待機している。すいしんざいはすでに減っているし、BETAも動き出した。無駄にする時間はない。",
+      "en": "You're already on station over the town. You've burned some of your propellant getting there, and the BETA have started moving, so there's no time to waste."
+    },
+    {
+      "id": "rf_b_town_large",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "大きな町で、まだ千八百人が残っている。広場では、バスと陸軍のトラックが人を乗せているところだ。",
+      "say": "大きな町で、まだせんはっぴゃくにんが残っている。広場では、バスと陸軍のトラックが人を乗せているところだ。",
+      "en": "It's a big town, with eighteen hundred people still in it, and buses and army trucks are loading them in the square."
+    },
+    {
+      "id": "rf_b_town_large_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "今回は大きな町だ。まだ千八百人が残っていて、広場でバスと陸軍のトラックに乗せている。",
+      "say": "今回は大きな町だ。まだせんはっぴゃくにんが残っていて、広場でバスと陸軍のトラックに乗せている。",
+      "en": "This one's a large town. There are still eighteen hundred people there, and they're being loaded onto buses and army trucks in the square."
+    },
+    {
+      "id": "sw_b_town",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "潮見には一万五千人がいる。全員、地下のシェルターに入った。壁が破られれば、バスと南へ抜ける道一本で逃がすしかない。",
+      "say": "しおみには、いちまんごせんにんがいる。全員、地下のシェルターに入った。壁が破られれば、バスと、南へ抜ける道いっぽんで逃がすしかない。",
+      "en": "Shiomi has fifteen thousand people, and they're all down in the shelters. If the wall goes, buses and one road south are all we have to get them out."
+    },
+    {
+      "id": "rf_b_town_small",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "小さな町で、残っているのは千人ほどだ。車列は、広場から出る。",
+      "say": "小さな町で、残っているのはせんにんほどだ。車列は、広場から出る。",
+      "en": "It's a small town with about a thousand people left, and the convoys leave from the square."
+    },
+    {
+      "id": "rf_b_town_small_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "小さな町だ。まだ千人ほどが残っていて、広場から車列で出ていく。",
+      "say": "小さな町だ。まだせんにんほどが残っていて、広場から車列で出ていく。",
+      "en": "It's a small town. About a thousand people are still there, and they'll leave by convoy from the square."
+    },
+    {
+      "id": "rf_b_town_port",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "港町で、残っているのは二千四百人だ。道路が使えないから、全員を岸壁から船で出す。一隻ずつだ。BETAは陸から来る。岸壁へ下りる道を、守り抜け。",
+      "say": "みなとまちで、残っているのはにせんよんひゃくにんだ。道路が使えないから、全員をがんぺきから船で出す。いっせきずつだ。BETAは陸から来る。がんぺきへ下りる道を、守り抜け。",
+      "en": "It's a port, with two thousand four hundred people, and the road is no good, so every one of them goes out by ship from the quay, one ship at a time. The BETA will come overland, so hold the streets down to the quay."
+    },
+    {
+      "id": "rf_b_town_port_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "今回は港町で、二千四百人が残っている。道路は使えないので、全員が岸壁から一隻ずつ船で出る。BETAは陸側から来る。岸壁までの道を、絶対に通すな。",
+      "say": "今回はみなとまちで、にせんよんひゃくにんが残っている。道路は使えないので、全員ががんぺきからいっせきずつ船で出る。BETAは陸側から来る。がんぺきまでの道を、絶対に通すな。",
+      "en": "This one's a port town with two thousand four hundred people in it. The roads are cut, so they'll all leave by ship from the quay, one ship at a time, and the BETA will be coming at them overland, so don't let them through to the quay."
+    },
+    {
+      "id": "rf_b_one",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "BETAは一方向から来る。初めは波状に押し寄せ、その後は途切れなくなる。突撃級は、道路を狙ってくるぞ。",
+      "say": "BETAは一方向から来る。初めは波状に押し寄せ、その後は途切れなくなる。とつげききゅうは、道路を狙ってくるぞ。",
+      "en": "The BETA come from one direction, in waves at first and then without stopping, and the Destroyer-class will go for the road."
+    },
+    {
+      "id": "rf_b_one_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "奴らは一方向から来る。初めは何波かに分かれ、やがて途切れなく押し寄せる。突撃級は、道路を目指してくる。",
+      "say": "やつらは一方向から来る。初めは何波かに分かれ、やがて途切れなく押し寄せる。とつげききゅうは、道路を目指してくる。",
+      "en": "They'll come at you from one direction: a few waves to begin with, then a steady stream that doesn't stop, with the Destroyer-class making for the road."
+    },
+    {
+      "id": "rf_b_two",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "奴らは二方向から来る。お前たちは四機しかいないから、全部は守れん。どこを守るかは、自分で決めろ。",
+      "say": "やつらは二方向から来る。お前たちは四機しかいないから、全部は守れん。どこを守るかは、自分で決めろ。",
+      "en": "They're coming from two directions, and there are only four of you, so you can't hold everything. You'll have to decide what you hold."
+    },
+    {
+      "id": "rf_b_two_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "今回は、二方向から同時に来る。四機で全てを守ることはできん。何を守るか選べ。その代償も含めてだ。",
+      "en": "This time they're coming from two directions at once. Four machines can't cover all of it, so choose what you defend, and accept what that costs."
+    },
+    {
+      "id": "rf_b_both",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "町の外れに機甲中隊が一個、後方には砲兵中隊が一個いる。使え。",
+      "say": "町の外れにきこうちゅうたいが一個、こうほうにはほうへい中隊が一個いる。使え。",
+      "en": "You'll have an armoured company on the outskirts and a battery behind the line, so use them."
+    },
+    {
+      "id": "rf_b_both_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "町の外れには機甲中隊が布陣していて、後方には砲兵中隊もいる。使うためにいるんだ、遠慮なく使え。",
+      "say": "町の外れにはきこうちゅうたいが布陣していて、こうほうにはほうへい中隊もいる。使うためにいるんだ、遠慮なく使え。",
+      "en": "There's an armoured company dug in on the outskirts and a battery of guns behind the line. They're there to be used, so use them."
+    },
+    {
+      "id": "rf_b_army",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "町の外れに機甲中隊が一個いるが、砲兵はいない。",
+      "say": "町の外れにきこうちゅうたいが一個いるが、ほうへいはいない。",
+      "en": "There's an armoured company on the outskirts, but no artillery."
+    },
+    {
+      "id": "rf_b_army_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "町の外れの機甲中隊とは連携できるが、後ろに砲はない。",
+      "say": "町の外れのきこうちゅうたいとは連携できるが、後ろにほうはない。",
+      "en": "You'll have an armoured company on the edge of town to work with, but there are no guns behind you."
+    },
+    {
+      "id": "rf_b_guns",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "地上部隊はいないが、後方の砲兵が射撃任務を受けてくれる。",
+      "say": "地上部隊はいないが、こうほうのほうへいがしゃげき任務を受けてくれる。",
+      "en": "There are no troops on the ground, but the battery behind the line will take your fire missions."
+    },
+    {
+      "id": "rf_b_guns_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "地上を守る部隊は、お前たちしかいない。ただし後方の砲兵が、要請すればどこへでも撃つ。",
+      "say": "地上を守る部隊は、お前たちしかいない。ただしこうほうのほうへいが、要請すればどこへでも撃つ。",
+      "en": "Nobody's holding the ground except you, though the battery behind the line will fire wherever you call it in."
+    },
+    {
+      "id": "rf_b_none",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "支援はない。陸軍は南へ下がった。あの町にあるのは、お前たちだけだ。",
+      "say": "支援はない。陸軍は南へ下がった。あの町にあるのわ、お前たちだけだ。",
+      "en": "There's no support, because the army has pulled back south. All that town has is you."
+    },
+    {
+      "id": "rf_b_none_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "助けを探すな、どこにもない。陸軍はもう南へ下がった。あの町とBETAの間にいるのは、お前たちだけだ。",
+      "say": "助けを探すな、どこにもない。陸軍はもう南へ下がった。あの町とBETAの間にいるのわ、お前たちだけだ。",
+      "en": "Don't look for help, because there isn't any. The army has already gone south, and you're the only thing standing between that town and the BETA."
+    },
+    {
+      "id": "rf_b_last",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "最後の車列が、残りを全員乗せる。お前たちは、それを防衛線まで送り届けろ。",
+      "say": "最後の車列が、残りを全員乗せる。お前たちは、それをぼうえいせんまで送り届けろ。",
+      "en": "The last convoy takes everyone who's left, and you escort it back to the line."
+    },
+    {
+      "id": "rf_b_last_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "最後の車列が残った者を全員乗せて出たら、お前たちも付いて行け。防衛線まで守り抜け。",
+      "say": "最後の車列が残った者を全員乗せて出たら、お前たちも付いて行け。ぼうえいせんまで守り抜け。",
+      "en": "When the last convoy pulls out with everyone left aboard, you go with it and see it all the way back to the line."
+    },
+    {
+      "id": "rf_b_ships",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "最後は船だ。出港まで岸壁を守れ。乗れなかった者は…乗れなかった者だ。",
+      "say": "最後は船だ。しゅっこうまで、がんぺきを守れ。乗れなかった者は…乗れなかった者だ。",
+      "en": "At the end, it comes down to the ships: hold the quay until they sail. Whoever doesn't get aboard... doesn't."
+    },
+    {
+      "id": "rf_b_ships_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "最後の者たちは、船で出る。船が出るまで岸壁を守れ。出港の時に岸壁に残っている者は、そこに残ることになる。",
+      "say": "最後の者たちは、船で出る。船が出るまでがんぺきを守れ。しゅっこうの時にがんぺきに残っている者は、そこに残ることになる。",
+      "en": "The last of them leave on the ships, and you hold the quay until those ships are out. Anyone still on the quay when they sail is staying there."
+    },
+    {
+      "id": "rf_b_fallback",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "時間が来たら下がれ。その時に町に残っている者は、そのまま残ることになる。",
+      "en": "When the time comes, you fall back, and whoever is still in the town then stays there."
+    },
+    {
+      "id": "rf_b_fallback_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "これには期限がある。その時が来たら、町が空かどうかに関わらず下がれ。それまでに出られなかった者は、取り残される。",
+      "say": "これにはきげんがある。その時が来たら、町がからかどうかに関わらず下がれ。それまでに出られなかった者は、取り残される。",
+      "en": "There's a deadline on this. When it comes, you fall back whether the town is empty or not, and anyone who hasn't got out by then is left behind."
+    },
+    {
+      "id": "rf_b_fuel",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "推進剤は一本で、補給はない。ビンゴで呼び戻されたら、町を見捨てることになる。それを忘れるな。",
+      "say": "すいしんざいは一本で、ほきゅうはない。ビンゴで呼び戻されたら、町を見捨てることになる。それを忘れるな。",
+      "en": "You have one tank and there's no resupply. If you're recalled at bingo, you leave the town to them, so don't forget that."
+    },
+    {
+      "id": "rf_b_fuel_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "推進剤は一本きりで、それ以上はない。ビンゴが出たら帰投だ。それは、町をBETAに明け渡すということだ。そのつもりで飛べ。",
+      "say": "すいしんざいは一本きりで、それ以上はない。ビンゴが出たらきとうだ。それは、町をBETAに明け渡すということだ。そのつもりで飛べ。",
+      "en": "It's one tank of propellant and nothing more. If bingo is called, you come home, and that means leaving the town to the BETA, so fly with that in mind."
+    },
+    {
+      "id": "rf_b_close",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "以上だ。行け。…一人でも多く、だ。",
+      "en": "That's all. Go. ...Save as many as you can."
+    },
+    {
+      "id": "rf_b_close_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "話は以上だ。行って、一人でも多く逃がしてこい。",
+      "en": "That's everything. Now go, and get as many of them out as you can."
+    },
+    {
+      "id": "rf2_b_roads",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "BETAに道路をすべて断たれた。あの港町から出る道は、もう海しかない。岸壁から船を一隻ずつ出して、住民を最後の一人まで運び出す。",
+      "say": "BETAに道路をすべて断たれた。あのみなとまちから出る道は、もう海しかない。がんぺきから船をいっせきずつ出して、住民を最後の一人まで運び出す。",
+      "en": "The BETA have cut every road out. The only way out of that port town now is the sea, so the ships go out from the quay one at a time until every last civilian is out."
+    },
+    {
+      "id": "sj_b_resupply",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "爆撃機は出ない。レーザー級を潰したら防衛線まで戻って守れ。交代は遅れると思え。後方から補給輸送隊が再装填架台を運び、砲兵が補給弾を撃ち込むが、どちらも当てにするな。トラックは狙われるし、容器はレーザー級に焼かれる。それと、補給の間は止まっているということを忘れるな。",
+      "say": "ばくげききは出ない。レーザーきゅうをつぶしたらぼうえいせんまで戻って守れ。こうたいは遅れると思え。こうほうからほきゅうゆそうたいがさいそうてんかだいを運び、ほうへいがほきゅうだんを撃ち込むが、どちらも当てにするな。トラックはねらわれるし、ようきはレーザーきゅうに焼かれる。それと、ほきゅうのあいだは止まっているということを忘れるな。",
+      "en": "There won't be any bombers. Once the Laser-class are dead, fall back to the line and hold it, and expect your relief to be late. A supply convoy will bring a reloading frame up behind you, and the guns will fire supply canisters onto your position, but don't count on either: the trucks will be hunted, and the Laser-class will burn the canisters. And remember that while you reload, you're standing still."
+    },
+    {
+      "id": "sj_b_resupply_conv",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "爆撃機は出ない。レーザー級を潰したら防衛線まで戻って守れ。交代は遅れると思え。砲がない以上、補給は後方から再装填架台を運んでくる輸送隊だけだが、当てにするな。トラックは狙われる。それと、補給の間は止まっているということを忘れるな。",
+      "say": "ばくげききは出ない。レーザーきゅうをつぶしたらぼうえいせんまで戻って守れ。こうたいは遅れると思え。砲がない以上、ほきゅうはこうほうからさいそうてんかだいを運んでくる輸送隊だけだが、当てにするな。トラックはねらわれる。それと、ほきゅうのあいだは止まっているということを忘れるな。",
+      "en": "There won't be any bombers. Once the Laser-class are dead, fall back to the line and hold it, and expect your relief to be late. With the guns gone, your only supply is a convoy bringing a reloading frame up behind you, and you shouldn't count on it, because the trucks will be hunted. And remember that while you reload, you're standing still."
+    },
+    {
+      "id": "sj_b_resupply_late",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "爆撃機は遅れる。再武装に時間がかかっている。レーザー級を片付けたら防衛線まで戻り、爆撃機が来るまで守れ。後方から補給輸送隊が再装填架台を運び、砲兵が補給弾を撃ち込むが、どちらも当てにするな。トラックは狙われるし、容器はレーザー級に焼かれる。それと、補給の間は止まっているということを忘れるな。",
+      "say": "ばくげききは遅れる。さいぶそうに時間がかかっている。レーザーきゅうを片付けたらぼうえいせんまで戻り、ばくげききが来るまで守れ。こうほうからほきゅうゆそうたいがさいそうてんかだいを運び、ほうへいがほきゅうだんを撃ち込むが、どちらも当てにするな。トラックはねらわれるし、ようきはレーザーきゅうに焼かれる。それと、ほきゅうのあいだは止まっているということを忘れるな。",
+      "en": "The bombers will be late, because they're re-arming and that takes time. Once the Laser-class are dead, fall back to the line and hold it until the bombers come. A supply convoy will bring a reloading frame up behind you, and the guns will fire supply canisters onto your position, but don't count on either: the trucks will be hunted, and the Laser-class will burn the canisters. And remember that while you reload, you're standing still."
+    },
+    {
+      "id": "sj_b_resupply_conv_late",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "爆撃機は遅れる。再武装に時間がかかっている。レーザー級を片付けたら防衛線まで戻り、爆撃機が来るまで守れ。砲がない以上、補給は後方から再装填架台を運んでくる輸送隊だけだが、当てにするな。トラックは狙われる。それと、補給の間は止まっているということを忘れるな。",
+      "say": "ばくげききは遅れる。さいぶそうに時間がかかっている。レーザーきゅうを片付けたらぼうえいせんまで戻り、ばくげききが来るまで守れ。砲がない以上、ほきゅうはこうほうからさいそうてんかだいを運んでくる輸送隊だけだが、当てにするな。トラックはねらわれる。それと、ほきゅうのあいだは止まっているということを忘れるな。",
+      "en": "The bombers will be late, because they're re-arming and that takes time. Once the Laser-class are dead, fall back to the line and hold it until the bombers come. With the guns gone, your only supply is a convoy bringing a reloading frame up behind you, and you shouldn't count on it, because the trucks will be hunted. And remember that while you reload, you're standing still."
+    },
+    {
+      "id": "cw_b_open",
+      "tags": "[confident] [crisp] [warm]",
+      "ja": "はい、注目。防衛線が戦術機の支援を要請してきたわ。あなたたちだけを行かせるつもりはないから、今日は私も一緒に飛ぶ。",
+      "say": "はい、注目。ぼうえいせんがせんじゅつきの支援を要請してきたわ。あなたたちだけを行かせるつもりはないから、今日は私も一緒に飛ぶ。",
+      "en": "Eyes front, everyone. The line has asked for TSF support, and I'm not sending you out there alone, so today I'm flying with you."
+    },
+    {
+      "id": "cw_b_open_v2",
+      "tags": "[confident] [crisp] [warm]",
+      "ja": "さあ、聞いて。今日は陸軍が、防衛線に戦術機を求めてきたの。私も一緒に飛ぶから、最初から最後まで、あなたたちの隣にいるわ。",
+      "say": "さあ、聞いて。今日は陸軍が、ぼうえいせんにせんじゅつきを求めてきたの。私も一緒に飛ぶから、最初から最後まで、あなたたちの隣にいるわ。",
+      "en": "Alright, listen up. The army's asked for TSF on the line today, and I'll be flying it with you, so you'll have me beside you from start to finish."
+    },
+    {
+      "id": "cw_b_pad",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "出撃は飛行場から。地を這っての長い移動になるから、推進剤には気をつけて。",
+      "say": "出撃は飛行場から。地を這っての長い移動になるから、すいしんざいには気をつけて。",
+      "en": "We launch from the airfield, and it's a long run on the deck, so mind your propellant."
+    },
+    {
+      "id": "cw_b_pad_v2",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "飛行場から出るから、地を這っての長い移動になるわ。着くまでは、推進剤を大事にしてね。",
+      "say": "飛行場から出るから、地を這っての長い移動になるわ。着くまでは、すいしんざいを大事にしてね。",
+      "en": "We're going from the airfield, which means a long run on the deck, so go easy on your propellant until we're there."
+    },
+    {
+      "id": "cw_b_farp",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "出撃は前進補給点から。すぐ近くだから、防衛線の上でもタンクは満タンのままよ。",
+      "say": "出撃はぜんしんほきゅうてんから。すぐ近くだから、ぼうえいせんの上でもタンクは満タンのままよ。",
+      "en": "We go from the forward refuelling point. It's close, so the tanks will still be full over the line."
+    },
+    {
+      "id": "cw_b_farp_v2",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "前進補給点から出るわ。近いから、防衛線の上でもタンクは満タンのはず。無駄にしないでね。",
+      "say": "ぜんしんほきゅうてんから出るわ。近いから、ぼうえいせんの上でもタンクは満タンのはず。無駄にしないでね。",
+      "en": "We'll launch from the forward point, and it's close enough that we'll still have full tanks over the line. Let's not waste them."
+    },
+    {
+      "id": "cw_b_patrol",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "要請が来る頃には、私たちはもう防衛線を巡回中だから、推進剤は満タンじゃない。無駄にしないで。",
+      "say": "要請が来る頃には、私たちはもうぼうえいせんを巡回中だから、すいしんざいは満タンじゃない。無駄にしないで。",
+      "en": "When the call comes, we'll already be patrolling the line, so the tanks won't be full. Don't waste what's left."
+    },
+    {
+      "id": "cw_b_patrol_v2",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "要請が来る頃には、もう巡回で飛んでいるから、推進剤は少し減っているはず。残りを、大事に使って。",
+      "say": "要請が来る頃には、もう巡回で飛んでいるから、すいしんざいは少し減っているはず。残りを、大事に使って。",
+      "en": "We'll already be up on patrol when the call comes in, so we'll have burned some propellant by then. Make the rest of it count."
+    },
+    {
+      "id": "cw_b_charge",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "震動計によると、突撃級が突撃に向けて集結していて、この区画を狙ってくるわ。塹壕には絶対に届かせない。いいわね？",
+      "say": "しんどうけいによると、とつげききゅうが突撃に向けて集結していて、このくかくを狙ってくるわ。ざんごうには絶対に届かせない。いいわね？",
+      "en": "The seismic readings show a Destroyer-class charge forming up against this sector, and we are not letting it reach the trench. Understood?"
+    },
+    {
+      "id": "cw_b_charge_v2",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "この区画の正面に、突撃級が集まっているの。震動計が、朝からずっと拾っているわ。私たちの仕事は、それを塹壕に届かせないこと。",
+      "say": "このくかくの正面に、とつげききゅうが集まっているの。しんどうけいが、朝からずっと拾っているわ。私たちの仕事は、それをざんごうに届かせないこと。",
+      "en": "There's a Destroyer-class charge massing in front of this sector; the seismic sensors have been picking it up all morning. Our job is to make sure it never reaches the trench."
+    },
+    {
+      "id": "cw_b_probe",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "威力偵察が防衛線を叩いている。陸軍は持ちこたえるはずだけど、押し返す支援を許可されたわ。彼らの頭の上じゃなく、隣で戦う。",
+      "say": "いりょくていさつがぼうえいせんを叩いている。陸軍は持ちこたえるはずだけど、押し返す支援を許可されたわ。彼らの頭の上じゃなく、隣で戦う。",
+      "en": "A probe is hitting the line. The army should be able to hold it, but we're cleared to help push it back, and we fight beside them, not over their heads."
+    },
+    {
+      "id": "cw_b_probe_v2",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "今、BETAが防衛線を探りに来ているわ。陸軍だけでも持ちこたえられるはずだけど、押し返す手伝いを許可された。だから私たちは、彼らの隣に降りて一緒に戦うの。",
+      "say": "今、BETAがぼうえいせんを探りに来ているわ。陸軍だけでも持ちこたえられるはずだけど、押し返す手伝いを許可された。だから私たちは、彼らの隣に降りて一緒に戦うの。",
+      "en": "The BETA are probing the line right now. The army can probably hold on its own, but we've been cleared to help push them back, so we get down beside them and fight with them."
+    },
+    {
+      "id": "cw_b_lasers",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "BETA群の後方から、レーザー級が前進しているわ。高地を取られたら、防衛線は空を失う。だから小さなレーザーヤークトよ。低く、速く入って、一体残らず潰す。",
+      "say": "BETA群のこうほうから、レーザーきゅうが前進しているわ。高地を取られたら、ぼうえいせんは空を失う。だから小さなレーザーヤークトよ。低く、速く入って、一体残らず潰す。",
+      "en": "Laser-class are moving up behind the main BETA group, and if they reach the high ground, the line loses the sky. So it's a small Laserjagd: we go in low and fast, and kill every one of them."
+    },
+    {
+      "id": "cw_b_lasers_v2",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "群れの後ろから、レーザー級が高地へ向かっているの。そこを取られたら、防衛線は空を失う。だから先に捕まえるわ。低く、速く、一体も残さずに。",
+      "say": "むれの後ろから、レーザーきゅうが高地へ向かっているの。そこを取られたら、ぼうえいせんは空を失う。だから先に捕まえるわ。低く、速く、一体も残さずに。",
+      "en": "There are Laser-class coming up behind the herd, heading for the high ground. If they get there, the line loses its sky, so we catch them first: low, fast, and none of them left standing."
+    },
+    {
+      "id": "cw_b_rules",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "今日のルールを言っておくわ。先頭は私。私の機体がひどくやられたら撤退を命じるから、その時は全員、私と一緒に帰る。反論は聞かないわよ。",
+      "say": "今日のルールを言っておくわ。先頭は私。私の機体がひどくやられたらてったいを命じるから、その時は全員、私と一緒に帰る。反論は聞かないわよ。",
+      "en": "Here are today's rules: I lead, and if my machine is badly damaged, I'll order a withdrawal. When I do, every one of you comes home with me. No arguments."
+    },
+    {
+      "id": "cw_b_rules_v2",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "先頭は私。それと、議論の余地のないルールが一つ。私の機体がひどくやられたら撤退を命じるから、その時は全員、私と一緒に帰ること。",
+      "say": "先頭は私。それと、議論の余地のないルールが一つ。私の機体がひどくやられたらてったいを命じるから、その時は全員、私と一緒に帰ること。",
+      "en": "I lead, and there's one rule that isn't up for debate: if my machine takes a bad hit, I'll order a withdrawal, and all of you come home with me."
+    },
+    {
+      "id": "cw_b_fuel",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "推進剤は一本ずつで、補給はなし。ビンゴは、小隊で一番少ない機体で判断するわ。",
+      "say": "すいしんざいは一本ずつで、ほきゅうはなし。ビンゴは、しょうたいで一番少ない機体で判断するわ。",
+      "en": "We've each got one tank and there's no resupply, and bingo is called on whoever's lowest in the flight."
+    },
+    {
+      "id": "cw_b_fuel_v2",
+      "tags": "[calm] [professional] [warm]",
+      "ja": "推進剤に気をつけて。補給はないし、小隊で一番少ない機体がビンゴになったら、全員で帰るわ。",
+      "say": "すいしんざいに気をつけて。ほきゅうはないし、しょうたいで一番少ない機体がビンゴになったら、全員で帰るわ。",
+      "en": "Watch your propellant: there's no resupply, and when the lowest tank in the flight hits bingo, we all go home."
+    },
+    {
+      "id": "cw_b_close",
+      "tags": "[warm] [confident] [soft]",
+      "ja": "以上。私から離れないで。そうすれば、全員で帰れるわ。",
+      "en": "That's all. Stay close to me, and we all come home."
+    },
+    {
+      "id": "cw_b_close_v2",
+      "tags": "[warm] [confident] [soft]",
+      "ja": "以上よ。私の隣を離れないで。そうすれば、みんなでこの部屋に戻ってこられる。",
+      "en": "That's everything. Stay on my wing, and we'll all be back in this room when it's over."
+    },
+    {
+      "id": "sd_b_open",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "状況を説明する。今朝、防衛線の一部が突破された。突破口は塞いだが、その前に、BETAの群れがいくつか後方へ浸透した。奴らは内陸へ向かっている。町へ、道路へ、我々の補給線へ。",
+      "say": "状況を説明する。今朝、ぼうえいせんの一部が突破された。とっぱこうは塞いだが、その前に、BETAのむれがいくつか後方へしんとうした。やつらは内陸へ向かっている。町へ、道路へ、我々のほきゅう線へ。",
+      "en": "Listen. This morning the line was broken. The breach has been sealed, but before it was, several BETA groups got through into our rear, and they're moving inland: toward the towns, the roads, and our supply lines."
+    },
+    {
+      "id": "sd_b_open_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "今朝、BETAが防衛線の一部を突破した。突破口はもう塞いだが、その前にいくつかの群れが後方へ浸透し、町や道路、我々の補給線を目指して内陸へ向かっている。",
+      "say": "今朝、BETAがぼうえいせんの一部を突破した。とっぱこうはもう塞いだが、その前にいくつかのむれがこうほうへしんとうし、町や道路、我々のほきゅう線を目指して内陸へ向かっている。",
+      "en": "This morning the BETA broke through part of the line. We've closed the gap since, but several groups got into our rear before we did, and they're heading inland, toward the towns, the roads and our supply lines."
+    },
+    {
+      "id": "sd_b_good",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "軍の観測所が奴らを捉えているから、報告は正確で、頻繁に入る。それでも奴らは歩き続ける。報告は、届いた瞬間から古くなっていく。",
+      "say": "軍のかんそくじょがやつらを捉えているから、報告は正確で、頻繁に入る。それでもやつらは歩き続ける。報告は、届いた瞬間から古くなっていく。",
+      "en": "The army's observation posts have eyes on them, so the reports will be accurate and frequent. Even so, they never stop walking, and every report starts going stale the moment it arrives."
+    },
+    {
+      "id": "sd_b_good_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "今回は目が利く。軍の観測所が奴らを追っていて、報告も頻繁だ。ただし、報告が示すのは奴らがいた場所で、今いる場所ではない。それを忘れるな。",
+      "say": "今回は目が利く。軍のかんそくじょがやつらを追っていて、報告も頻繁だ。ただし、報告が示すのはやつらがいた場所で、今いる場所ではない。それを忘れるな。",
+      "en": "You'll have good eyes on this one: the army's observation posts are tracking them and reporting often. Just remember that a report tells you where they were, not where they are."
+    },
+    {
+      "id": "sd_b_vague",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "観測所は奴らを見失った。頼りは震動センサーと時折の目撃報告だけだから、範囲は広く、正確ではない。区域を掃討して、自分の目で見つけろ。",
+      "say": "かんそくじょはやつらを見失った。頼りはしんどうセンサーと時折の目撃報告だけだから、範囲は広く、正確ではない。区域をそうとうして、自分の目で見つけろ。",
+      "en": "The observers have lost them, so all we have are seismic readings and the odd sighting. The search areas will be wide and imprecise, so sweep your sectors and find them with your own eyes."
+    },
+    {
+      "id": "sd_b_vague_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "奴らの行方は見失った。震動センサーと時折の目撃報告で大まかな範囲は出せるが、それ以上はない。区域を掃討して、自分たちで見つけ出せ。",
+      "say": "やつらの行方は見失った。しんどうセンサーと時折の目撃報告で大まかな範囲は出せるが、それ以上はない。区域をそうとうして、自分たちで見つけ出せ。",
+      "en": "We've lost track of them. Between the seismic readings and the odd sighting we can give you a rough area, but no more than that, so you'll have to sweep it and find them yourselves."
+    },
+    {
+      "id": "sd_b_poor",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "後方の通信網は寸断されていて、入ってくるのは民間人の通報と煙だけだ。報告は遅く、粗い。…そして群れの一つについては、誰からも報告がない。",
+      "say": "こうほうの通信網は寸断されていて、入ってくるのは民間人の通報とけむりだけだ。報告は遅く、粗い。…そしてむれの一つについては、誰からも報告がない。",
+      "en": "Communications behind the line are cut to pieces, and all we're getting is civilians calling in and smoke on the horizon. The reports will be late and rough, ...and one of the groups hasn't been reported by anyone at all."
+    },
+    {
+      "id": "sd_b_poor_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [grim]",
+      "ja": "後方の通信は、ずたずただ。頼れるのは民間人からの電話と立ち上る煙くらいだから、情報は遅くて粗い。…それに、誰も報告していない群れが一つある。",
+      "say": "こうほうの通信は、ずたずただ。頼れるのは民間人からの電話と立ち上るけむりくらいだから、情報は遅くて粗い。…それに、誰も報告していないむれが一つある。",
+      "en": "Our communications in the rear are in pieces. All we have to go on are telephone calls from civilians and columns of smoke, so the reports will be late and rough. ...And there's one group nobody has reported at all."
+    },
+    {
+      "id": "sd_b_few",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "浸透したのは二群で、どちらも中隊規模だ。",
+      "say": "しんとうしたのはにぐんで、どちらもちゅうたいきぼだ。",
+      "en": "Two groups got through, each of them about company strength."
+    },
+    {
+      "id": "sd_b_few_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "探すのは二群で、どちらも、およそ中隊規模だ。",
+      "say": "探すのはにぐんで、どちらも、およそちゅうたいきぼだ。",
+      "en": "You're looking for two groups, both of them roughly company strength."
+    },
+    {
+      "id": "sd_b_many",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "浸透したのは小規模な群れが三つか四つで、散らばっている。数が多い分、見つけるのに時間がかかるぞ。",
+      "say": "しんとうしたのは小規模なむれが三つか四つで、散らばっている。数が多い分、見つけるのに時間がかかるぞ。",
+      "en": "Three or four smaller groups got through, and they've spread out, so with that many to track down, finding them all will take time."
+    },
+    {
+      "id": "sd_b_many_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "今回は大きな群れではなく、小さな群れが三つか四つ、後方に散らばっている。全部見つけるには時間がかかるぞ。",
+      "say": "今回は大きなむれではなく、小さなむれが三つか四つ、こうほうに散らばっている。全部見つけるには時間がかかるぞ。",
+      "en": "This time it isn't one or two big groups but three or four small ones, scattered across the rear, and finding them all will take time."
+    },
+    {
+      "id": "sd_b_big",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "浸透したのは二群で、うち一つは大きく、要撃級を含んでいる。侮るな。",
+      "say": "しんとうしたのはにぐんで、うち一つは大きく、ようげききゅうを含んでいる。侮るな。",
+      "en": "Two groups got through, and one of them is big, with Grappler-class in it, so don't underestimate it."
+    },
+    {
+      "id": "sd_b_big_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "群れは二つだが、一つは大きく、要撃級を連れている。そいつは、甘く見るな。",
+      "say": "むれは二つだが、一つは大きく、ようげききゅうを連れている。そいつは、甘く見るな。",
+      "en": "There are two groups, but one of them is large and has Grappler-class with it. Don't take that one lightly."
+    },
+    {
+      "id": "sd_b_pad",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "発進は基地からだ。現場までは遠く、その間も奴らは歩き続ける。",
+      "say": "発進は基地からだ。現場までは遠く、その間もやつらは歩き続ける。",
+      "en": "You launch from the base. It's a long way out to the search area, and they keep walking the whole time you're in the air."
+    },
+    {
+      "id": "sd_b_pad_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "基地から出るから、突破口までは遠い。そこへ向かう一分ごとに、奴らも一分歩くということだ。",
+      "say": "基地から出るから、とっぱこうまでは遠い。そこへ向かう一分ごとに、やつらも一分歩くということだ。",
+      "en": "You'll go from the base, which puts you a long way from the breach, and every minute you spend getting there is a minute they spend walking."
+    },
+    {
+      "id": "sd_b_farp",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "発進は、突破口に近い前進補給点からだ。上がった瞬間から、狩りが始まる。",
+      "say": "発進は、とっぱこうに近いぜんしんほきゅうてんからだ。上がった瞬間から、狩りが始まる。",
+      "en": "You launch from the FARP, close to the breach, so the hunt starts the moment you're up."
+    },
+    {
+      "id": "sd_b_farp_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "突破口のすぐそばの前進補給点から出る。移動の時間は、ほとんどない。上がったら、すぐに狩りだ。",
+      "say": "とっぱこうのすぐそばのぜんしんほきゅうてんから出る。移動の時間は、ほとんどない。上がったら、すぐに狩りだ。",
+      "en": "You'll go from the forward point right by the breach. There's hardly any transit: the hunt begins as soon as you're airborne."
+    },
+    {
+      "id": "sd_b_post",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "発進は、突破口の側面にある前線補給所からだ。奴らが反対側から抜けていなければいいが。",
+      "say": "発進は、とっぱこうの側面にあるぜんせんほきゅうじょからだ。やつらが反対側から抜けていなければいいが。",
+      "en": "You launch from the forward post on the breach's flank. Let's hope they didn't come through on the far side."
+    },
+    {
+      "id": "sd_b_post_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "突破口の側面の前線補給所から出る。奴らがこちら側へ来ていれば早いが、反対側なら長い追跡になる。",
+      "say": "とっぱこうの側面のぜんせんほきゅうじょから出る。やつらがこちら側へ来ていれば早いが、反対側なら長い追跡になる。",
+      "en": "You'll go from the forward post out on the breach's flank. That's quick if they went your way, and a long chase if they went the other."
+    },
+    {
+      "id": "sd_b_rules",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "群れは誰かが見つけるまで地図に載らないし、報告も手掛かりに過ぎない。奴らは歩き続けるからな。…編隊を分ければ早く探せるが、単機で群れと出くわせば死ぬ。その判断は任せる。",
+      "say": "むれは誰かが見つけるまで地図に載らないし、報告も手掛かりに過ぎない。やつらは歩き続けるからな。…編隊を分ければ早く探せるが、たんきでむれと出くわせば死ぬ。その判断は任せる。",
+      "en": "A group isn't on the map until somebody sees it, and a report is only a lead, because they keep walking. ...You'll search faster if you split the flight, but a lone machine that runs into a group won't survive. That call is yours."
+    },
+    {
+      "id": "sd_b_rules_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "やり方を忘れるな。誰かが見るまで、地図には何も載らない。そして着く頃には、奴らはもう移動している。…分かれれば広く探せるが、群れを見つけた単機は、帰ってこない。決めるのは、お前たちだ。",
+      "say": "やり方を忘れるな。誰かが見るまで、地図には何も載らない。そして着く頃には、やつらはもう移動している。…分かれれば広く探せるが、むれを見つけたたんきは、帰ってこない。決めるのわ、お前たちだ。",
+      "en": "Remember how this works: nothing goes on the map until someone has seen it, and by the time you get there, it will have moved on. ...Splitting up covers more ground, but a lone machine that finds a group doesn't come back. You decide."
+    },
+    {
+      "id": "sd_b_fuel",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "推進剤は一回分で補給はなく、弾薬も同じだ。撃ち尽くせば、残りは陸軍の仕事になる。",
+      "say": "すいしんざいは一回分でほきゅうはなく、弾薬も同じだ。撃ち尽くせば、残りは陸軍の仕事になる。",
+      "en": "You have one tank of propellant and no resupply, and the same goes for ammunition. Run dry, and whatever's left becomes the army's job."
+    },
+    {
+      "id": "sd_b_fuel_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "推進剤も弾も一回分で、後から届くものはない。尽きたら、そこまでだ。残りは陸軍が片付ける。",
+      "say": "すいしんざいも弾も一回分で、後から届くものはない。尽きたら、そこまでだ。残りは陸軍が片付ける。",
+      "en": "It's one tank and one load, with nothing coming up behind you. When you're out, you're out, and the army deals with whatever's left."
+    },
+    {
+      "id": "sd_b_close",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "奴らが町に着く前に、見つけ出して殺せ。以上だ。",
+      "say": "やつらが町に着く前に、見つけ出して殺せ。以上だ。",
+      "en": "Find them and kill them before they reach the towns. That's all."
+    },
+    {
+      "id": "sd_b_close_v2",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "奴らが町に着く前に、こちらが奴らに追いつけ。以上だ。",
+      "say": "やつらが町に着く前に、こちらがやつらに追いつけ。以上だ。",
+      "en": "Get to them before they get to the towns. That's all."
+    },
+    {
+      "id": "sj_b_ow_shiden",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "お前たちだけではない。シデン小隊が別の経路から同時に入り、独自に狩る。先にレーザー級を見つければそれでいいが、奴らが戻らなくても、仕事はお前たちのままだ。",
+      "say": "お前たちだけではない。シデンしょうたいが別のけいろから同時に入り、どくじに狩る。先にレーザーきゅうを見つければそれでいいが、やつらが戻らなくても、仕事はお前たちのままだ。",
+      "en": "You won't be alone out there: Shiden Flight goes in at the same time, up another route, and they'll hunt on their own. If they find the Laser-class first, good, but if they don't come back, the job is still yours.",
+      "_doc": "THE OTHER FLIGHT's briefing step (scripts/other_wing.gd compile_into), flying as SHIDEN"
+    },
+    {
+      "id": "sj_b_ow_oboro",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "お前たちだけではない。オボロ小隊が別の経路から同時に入り、独自に狩る。先にレーザー級を見つければそれでいいが、奴らが戻らなくても、仕事はお前たちのままだ。",
+      "say": "お前たちだけではない。オボロしょうたいが別のけいろから同時に入り、どくじに狩る。先にレーザーきゅうを見つければそれでいいが、やつらが戻らなくても、仕事はお前たちのままだ。",
+      "en": "You won't be alone out there: Oboro Flight goes in at the same time, up another route, and they'll hunt on their own. If they find the Laser-class first, good, but if they don't come back, the job is still yours.",
+      "_doc": "THE OTHER FLIGHT's briefing step (scripts/other_wing.gd compile_into), flying as OBORO"
+    },
+    {
+      "id": "sx_b_heavy",
+      "speaker": "HQ",
+      "tags": "[cold] [curt] [stern]",
+      "ja": "重光線級の反応が報告されている。位置は不確かだ。奴は高度を上げた機体を遠くから焼く。低く飛べ。機会があれば、潰せ。",
+      "en": "A heavy laser signature has been reported. The position isn't certain. It burns anything that climbs, from a long way off. Stay low. If you get the chance, kill it.",
+      "say": "じゅうこうせんきゅうの反応が報告されている。位置は不確かだ。奴は高度を上げた機体を遠くから焼く。低く飛べ。機会があれば、潰せ。"
+    },
+    {
+      "id": "sx_b_heavy_ships",
+      "speaker": "HQ",
+      "tags": "[cold] [curt] [stern]",
+      "ja": "重光線級の反応がある。船を狙われたら、一隻まるごと沈む。見つけ次第、最優先で潰せ。",
+      "en": "There's a heavy laser signature. If it gets a ship in its sights, the whole ship goes down. When you find it, it's your first priority.",
+      "say": "じゅうこうせんきゅうの反応がある。船を狙われたら、いっせき、まるごと沈む。見つけ次第、最優先で潰せ。"
+    },
+    {
+      "id": "sx_b_fort",
+      "speaker": "HQ",
+      "tags": "[cold] [curt] [stern]",
+      "ja": "要塞級の目撃情報がある。全長六十メートル超、近づけば触手で串刺しだ。脚の関節を狙え。戦うか避けるかは、お前たちが決めろ。",
+      "en": "There's a Fort-class sighting. Over sixty metres of it; get close and the stinger runs you through. Go for the knee joints. Whether you fight it or go round it is your call.",
+      "say": "ようさいきゅうの目撃情報がある。全長ろくじゅうメートル超、近づけば、しょくしゅで串刺しだ。脚の関節を狙え。戦うか避けるかは、お前たちが決めろ。"
+    },
+    {
+      "id": "hl_b_open",
+      "speaker": "HQ",
+      "tags": "[cold] [measured]",
+      "ja": "タカ小隊。これがハイヴだ。何年もかけて、この海岸を丸裸にしてきた。今日の作戦は、あれを落とすための第一段階だ。",
+      "en": "Taka Flight. This is the Hive. It's spent years stripping this whole coast bare. Today's operation is the first stage of taking it."
+    },
+    {
+      "id": "hl_b_launch",
+      "speaker": "HQ",
+      "tags": "[measured]",
+      "ja": "空母から発艦する。艦隊は沖合だ。戦艦が浜の上の崖を砲撃する。その下を、海面すれすれで突入しろ。",
+      "en": "You launch from the carrier. The fleet will be standing off the coast, and the battleships will be shelling the bluff above the beach while you go in under their shells, right down on the water.",
+      "say": "空母から発艦する。艦隊は沖合だ。戦艦が浜の上のがけを砲撃する。その下を、海面すれすれで突入しろ。"
+    },
+    {
+      "id": "hl_b_lasers",
+      "speaker": "HQ",
+      "tags": "[cold] [warning]",
+      "ja": "平原の縁に光線級がいる。あの位置からは海まで見えている。上がれば撃ち落とされる。低く飛べ。",
+      "en": "There are Laser-class on the edge of the plain, and from there they can see right out over the water. Climb and they'll take you down. Stay low.",
+      "say": "平原のへりにこうせんきゅうがいる。あの位置からは海まで見えている。上がれば撃ち落とされる。低く飛べ。"
+    },
+    {
+      "id": "hl_b_beach",
+      "speaker": "HQ",
+      "tags": "[measured] [firm]",
+      "ja": "崖の上のBETAを一掃しろ。それから、上陸部隊が揚がるまで橋頭堡の線を守れ。戦車、装甲車、砲兵。全部が揚がるまでだ。",
+      "en": "Clear the BETA off the bluff top. Then hold the beachhead's line while the landing force comes ashore: the tanks, the IFVs and the guns. Every one of them.",
+      "say": "がけの上のベータを一掃しろ。それから、じょうりく部隊があがるまできょうとうほの線を守れ。戦車、装甲車、砲兵。全部があがるまでだ。"
+    },
+    {
+      "id": "hl_b_supply",
+      "speaker": "HQ",
+      "tags": "[measured]",
+      "ja": "陸に足場ができたら、艦隊が補給コンテナを撃ち込む。弾と推進剤を補充しろ。その先が本番だ。",
+      "en": "Once there's a foothold, the fleet will fire supply canisters onto it. Rearm and refuel there, because what comes after is the hard part."
+    },
+    {
+      "id": "hl_b_gate",
+      "speaker": "HQ",
+      "tags": "[grim] [firm]",
+      "ja": "平原の光線級を潰し、陸軍と共にハイヴの門まで押し上げろ。地下への入り口だ。工兵が突入路を標すまで守れ。そこが第二段階の出発点になる。",
+      "en": "Then push inland with the army behind you, kill the Laser-class on the plain, and take the gate: a way down into the Hive. Hold it while the engineers mark the way in. That's where phase two will start from.",
+      "say": "平原のこうせんきゅうをつぶし、陸軍と共にハイヴのもんまで押し上げろ。地下への入り口だ。こうへいがとつにゅうろをしるすまで守れ。そこが第二段階の出発点になる。"
+    },
+    {
+      "id": "hl_b_close",
+      "speaker": "HQ",
+      "tags": "[firm] [quiet]",
+      "ja": "人類はまだ、ハイヴを一つも取り返していない。これが最初の一歩だ。無駄にするな。",
+      "en": "Nobody has ever taken a Hive back. This is the first step. Make it count."
+    },
+    {
+      "id": "tr_mv1",
+      "tags": "[confident] [playful]",
+      "ja": "今日も実弾はなし。シミュレーターで、高等機動をやるわよ。",
+      "en": "No live rounds again today. We're doing advanced manoeuvres in the simulator.",
+      "say": "今日も実弾はなし。シミュレーターで、こうとうきどうをやるわよ。"
+    },
+    {
+      "id": "tr_mv2",
+      "tags": "[serious]",
+      "ja": "旋回噴射、スピン、ハードダッシュ、ユニットの切断と再点火。最後は、標的の背中を取る射撃訓練よ。",
+      "en": "Pivot burns, the spin, hard dashes, cutting the units and relighting them. To finish, a shooting drill where you have to get behind the target.",
+      "say": "旋回噴射、スピン、ハードダッシュ、ユニットの切断と再点火。最後は、標的の背中を取る射撃訓練よ。"
+    },
+    {
+      "id": "tr_cq1",
+      "tags": "[serious]",
+      "ja": "今日は近接戦闘の訓練。装備の選び方から、剣と盾の使い方まで教えるわ。",
+      "en": "Close combat training today. I'll take you from choosing a loadout through to using a sword and a shield."
+    },
+    {
+      "id": "tr_cq2",
+      "tags": "[serious]",
+      "ja": "標的はただの訓練用ダミーよ。打ち返してはこない。だから今日は、動きを体に覚えさせなさい。",
+      "en": "Your targets are only training dummies, and they won't hit back. So today, get the movements into your body."
+    },
+    {
+      "id": "tr_sv1",
+      "tags": "[serious]",
+      "ja": "今日の課題は、生き残ること。撃ち方から、最後の脱出までやるわ。",
+      "en": "Today's subject is staying alive. We'll go from how to shoot all the way through to the last resort, ejecting."
+    },
+    {
+      "id": "tr_sv2",
+      "tags": "[serious]",
+      "ja": "標的はすべて訓練用ダミーよ。何度失敗してもいい。戦場で失敗しないために、ここで失敗しなさい。",
+      "en": "Every target is a training dummy, and you can fail as many times as you like. Make your mistakes in here so you don't make them out there."
+    },
+    {
+      "id": "al_b1",
+      "tags": "[grim] [firm] [serious]",
+      "ja": "地図を見ろ。北部山地の地震観測網が、今日の午後から異常な振動を捉えていた。その振動が奥山線の背後に現れ、線は突破された。",
+      "say": "地図を見ろ。北部山地の地震観測網が、今日の午後から異常な振動を捉えていた。その振動がおくやませんの背後に現れ、線は突破された。",
+      "en": "Eyes on the map. Since this afternoon, the seismic stations have been tracking abnormal contact in the northern mountains. It has come up behind the Okuyama line, and the line has been breached."
+    },
+    {
+      "id": "al_b2",
+      "tags": "[grim] [firm] [serious]",
+      "ja": "この基地の全小隊が集められ、北へ送られている。それには今、お前たちも含まれる。お前たちを後ろに置いておく余裕は、もうない。",
+      "say": "この基地の全しょうたいが集められ、北へ送られている。それには今、お前たちも含まれる。お前たちを後ろに置いておく余裕は、もうない。",
+      "en": "Every wing on this base is being assembled and sent north, and as of now that includes you. There's no one left to keep you back for."
+    },
+    {
+      "id": "al_b3",
+      "tags": "[grim] [quiet]",
+      "ja": "蛍小隊は開始時に哨戒に出ていて、上山補給廠に孤立している。立花中尉と、お前たちより少し先に卒業しただけの候補生七名だ。救援が向かうと伝えてある。それが我々だ。",
+      "say": "ほたるしょうたいは開始時に哨戒に出ていて、かみやまほきゅうしょうに孤立している。たちばなちゅういと、お前たちより少し先に卒業しただけの候補生七名だ。救援が向かうと伝えてある。それが我々だ。",
+      "en": "Hotaru Flight was out on patrol when it began, and now it's alone at the Kamiyama depot: Lieutenant Tachibana and seven cadets who graduated only just ahead of you. They've been told that relief is coming. That's us."
+    },
+    {
+      "id": "al_b4",
+      "tags": "[firm] [serious]",
+      "ja": "進路は谷の東側を北上。途中のBETA群は突破する。レーザー級の報告はないが、それは何の保証にもならん。私が地表へと言ったら、その瞬間に降りろ。",
+      "say": "進路は谷の東側を北上。途中のBETA群は突破する。レーザー級の報告はないが、それは何の保証にもならん。私が地表へと言ったら、その瞬間に降りろ。",
+      "en": "We go north up the east side of the valley and straight through whatever we meet. No Laser-class have been reported, which guarantees nothing. The moment I say the deck, you get on the deck."
+    },
+    {
+      "id": "al_b5",
+      "tags": "[firm] [serious]",
+      "ja": "二個分隊で行く。篝、月影、隼、それと新入りは私と。白鷺、残りを率いて私の後ろにつけ。私の言う通りにしろ。以上だ。機体へ。",
+      "say": "二個ぶんたいで行く。かがり、つきかげ、はやぶさ、それとしんいりは私と。しらさぎ、残りを率いて私の後ろにつけ。私の言う通りにしろ。以上だ。機体へ。",
+      "v4_say": "二個分隊で行く。篝、月影、ハヤブサ、それと新入りは私と。白鷺、残りを率いて私の後ろにつけ。私の言う通りにしろ。以上だ。機体へ。",
+      "en": "Two elements. Kagari, Tsukikage, Hayabusa and our new pilot are with me. Shirasagi, take the others and stay on my tail. Do exactly as I say. That's all. To your machines."
+    },
+    {
+      "id": "hh_b_horde",
+      "speaker": "HQ",
+      "tags": "[grim] [firm]",
+      "ja": "浜にBETAがおよそ千。一つの塊ではない。浜から平原の縁まで散らばっている。正面からの会戦だ。数を減らせ。全部を倒す必要はない。上陸部隊が上がれるだけでいい。",
+      "en": "There are about a thousand BETA on that beach. Not in one mass: spread from the strand to the edge of the plain. This is a pitched battle. Thin them out. You don't have to kill every one, only enough for the landing force to get ashore."
+    },
+    {
+      "id": "hh_b_frames",
+      "speaker": "HQ",
+      "tags": "[measured]",
+      "ja": "浜を取れば、陸軍が上がってくる。戦車、砲、そしてFOBの補給フレーム。補給は命令ではない。だが時間があるなら使え。",
+      "en": "Once the beach is ours, the army comes ashore: the tanks, the guns, and the FOB with its reloading frames. Rearming there isn't an order. But if you get the time, use it."
+    },
+    {
+      "id": "hh_b_heavy",
+      "speaker": "HQ",
+      "tags": "[grim]",
+      "ja": "艦隊は沖にいる。ハイヴが艦隊を狙ってきたら、それを止めるのも君たちの仕事だ。西の採掘溝はクレーターの縁まで続いている。覚えておけ。",
+      "en": "The fleet will be sitting offshore. If the Hive goes for the ships, stopping it is your job too. The west trench runs all the way up to the crater rim. Remember that."
+    },
+    {
+      "id": "hh_b_push",
+      "speaker": "HQ",
+      "tags": "[firm]",
+      "ja": "最後に、陸軍のドリフトの入口への前進を支援しろ。トンネルから流れてくる連中を抑え、近くの要塞級を潰せ。陸軍が陣地を固めれば、君たちは帰れる。",
+      "en": "Last, support the army's push to the drift mouth. Keep the streams coming out of the tunnels off them, and kill any Fort-class nearby. Once the army has dug in, you can come home."
+    },
+    {
+      "id": "cl_b_open",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "間引き作戦だ。死んだ街の盆地は、今やBETAの土地だ。まだハイヴではないが、大群があちこちに居着いて、残ったものを食っている。根を張る前に、数を減らす。",
+      "en": "This is a culling operation. The dead city's basin is BETA ground now. It isn't a hive yet, but big herds have settled all over it, and they're eating whatever's left. We thin them out before they put down roots.",
+      "unvoiced": true
+    },
+    {
+      "id": "cl_b_farp",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "出撃は南の外縁、砂田前進補給点から。盆地までは長い。",
+      "en": "You go from FARP Sunada on the southern rim. It's a long way into the basin.",
+      "unvoiced": true
+    },
+    {
+      "id": "cl_b_post",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "出撃は南西の丘の外縁補給所から。盆地の東側までは遠い。",
+      "en": "You go from the rim post in the south-west hills. The east side of the basin is a long way off.",
+      "unvoiced": true
+    },
+    {
+      "id": "cl_b_good",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "今朝の偵察で、群れはすべて写真に収めた。位置は地図に送る。数時間前の写真だ。動いている群れもある。",
+      "en": "This morning's recon flights photographed every herd, and their positions will be on your maps. The pictures are a few hours old, and some of the herds are on the move.",
+      "unvoiced": true
+    },
+    {
+      "id": "cl_b_patchy",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "偵察は盆地の半分しか終わっていない。残りは、偵察機が通るたびに送る。",
+      "en": "The recon flights have only covered half the basin. You'll get the rest as they pass over it.",
+      "unvoiced": true
+    },
+    {
+      "id": "cl_b_scattered",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "群れは小さいが、数が多く、盆地中に散らばっている。歩く距離が長くなる。",
+      "en": "The packs are small, but there are a lot of them, and they're spread all over the basin. You'll cover a lot of ground.",
+      "unvoiced": true
+    },
+    {
+      "id": "cl_b_herds",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "群れの数は少ないが、どれも大きい。要撃級も混じっている。一つ一つが長い戦いになる。",
+      "en": "There aren't many packs, but they're all big, with Grappler-class among them. Every one will be a long fight.",
+      "unvoiced": true
+    },
+    {
+      "id": "cl_b_mixed",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "群れの種類は様々だ。戦車級の大群、要撃級、移動中の混成の群れ、高台のレーザー級。それぞれ戦い方が違う。",
+      "en": "The herds are all different. Tank-class stampedes, Grappler-class, mixed herds on the move, Laser-class on the high ground. Each one needs fighting its own way.",
+      "unvoiced": true
+    },
+    {
+      "id": "cl_b_lasers",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "レーザー級は高台のあちこちにいる。偵察で見つけた分は地図に載せた。射程の天井も表示される。要塞級も確認されている。中にレーザー級を抱えている可能性がある。近づくときは低く。",
+      "en": "There are Laser-class up on the high ground here and there. The ones recon found are on your maps, with their ceilings. Fort-class have been seen as well, and they may be carrying more Laser-class inside them. Go in low when you close on one.",
+      "unvoiced": true
+    },
+    {
+      "id": "cl_b_fuel",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "推進剤は一回分、それも軽い。群れと群れの合間に、CPが燃料タンクと弾薬キャニスターを安全な場所に落とす。そこで補給してから次へ行け。戦闘の合間は歩け。",
+      "en": "You have one tank of propellant, and a light one at that. Between herds, CP will drop a fuel tank and ammunition canisters on a safe spot. Fill up there before you move on to the next one. Walk between fights.",
+      "unvoiced": true
+    },
+    {
+      "id": "cl_b_close",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "長い仕事だ。群れの中で止まるな。一群ずつ、確実に。",
+      "en": "It's a long job. Don't stand still inside a herd. One at a time, and make each one count.",
+      "unvoiced": true
+    },
+    {
+      "id": "sk_b_open",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "レーザーヤークトだ。ただし、今回は前線ではない。高根の谷は、前線の二十キロ後方、今やBETAの土地だ。その北の平地に、次の侵攻のための大群が集まっている。爆撃隊なら叩き潰せる。だが、レーザー級が立っている限り、爆撃隊は近づけない。",
+      "en": "This is a Laserjagd, but not on the line. The Takane valley is twenty kilometres behind it, and it's BETA ground now. A horde is massing on its north floor for their next push. The bombers can flatten it, but they can't go near it while its Laser-class are standing.",
+      "unvoiced": true
+    },
+    {
+      "id": "sk_b_s",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "侵入は南の丘陵から、谷の真ん中を上る。上岡の廃墟の横を通る。",
+      "en": "You go in over the south hills, straight up the middle of the valley, past the ruins of Kamioka.",
+      "unvoiced": true
+    },
+    {
+      "id": "sk_b_sw",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "侵入は南西の丘陵から、川沿いに西原の方へ上る。",
+      "en": "You go in over the south-west hills and up the river towards Nishihara.",
+      "unvoiced": true
+    },
+    {
+      "id": "sk_b_se",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "侵入は南東の丘陵から、高根山の東側を回る。",
+      "en": "You go in over the south-east hills and round the east side of Takane-yama.",
+      "unvoiced": true
+    },
+    {
+      "id": "sk_b_good",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "今朝の偵察で、遮蔽網のレーザー級の位置はおおよそ分かっている。地図に送る。",
+      "en": "This morning's recon gave us rough positions for the screen's Laser-class, and they'll be on your maps.",
+      "unvoiced": true
+    },
+    {
+      "id": "sk_b_patchy",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "偵察機は途中で引き返した。遮蔽網の位置は、震動センサーの反応で順に送る。遅く、大まかになる。",
+      "en": "The recon flight was turned back. You'll get the screen from seismic contacts as they come in, and they'll be late and rough.",
+      "unvoiced": true
+    },
+    {
+      "id": "sk_b_scattered",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "遮蔽網は小さな集団に分かれて、高台のあちこちに散っている。",
+      "en": "The screen is split into small groups, scattered over the high ground.",
+      "unvoiced": true
+    },
+    {
+      "id": "sk_b_screen",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "遮蔽網は三つの集団だ。どれも丘の上にいる。",
+      "en": "The screen is three groups, all of them up on the knolls.",
+      "unvoiced": true
+    },
+    {
+      "id": "sk_b_cluster",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "遮蔽網の中に、八体から十二体の大きな集団が一つある。その周りの空は閉じていると思え。",
+      "en": "There's one big cluster of eight to twelve in the screen. Treat the sky over that part of the valley as closed.",
+      "unvoiced": true
+    },
+    {
+      "id": "sk_b_horde",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "遮蔽網を片付けたら、大群そのものだ。その中にもレーザー級がいる。群れの縁から入り、レーザー級だけを潰して出ろ。大群と戦うな。平地の群れも同じだ、避けられるなら避けろ。",
+      "en": "Once the screen's down, it's the horde itself, and there are Laser-class inside it too. Go in at its edge, kill only the Laser-class and get out. Don't fight the horde. The same goes for the herds on the floor: go round them if you can.",
+      "unvoiced": true
+    },
+    {
+      "id": "sk_b_supply",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "途中で、前線のロケットが補給コンテナを送る。レーザー級から見えない場所に落とす。どこも見えているなら、先に陽動をかける。",
+      "en": "Partway through, the line's rockets will send you supply containers, landed somewhere the Laser-class can't see. If they can see everywhere, there'll be a diversion first.",
+      "unvoiced": true
+    },
+    {
+      "id": "sk_b_fuel",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "推進剤は一回分。補給コンテナと一緒に燃料タンクを一つ送るが、それまでは持たせろ。歩けるところは歩け。",
+      "en": "You have one tank of propellant. A fuel tank comes down with the supply containers, but you have to make it last till then. Walk wherever you can.",
+      "unvoiced": true
+    },
+    {
+      "id": "sk_b_close",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "長い仕事だ。そして、助けは来ない。全員で帰ってこい。",
+      "en": "It's a long job, and nobody's coming to help. Bring everyone home.",
+      "unvoiced": true
+    },
+    {
+      "id": "cl_b_how",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "やり方は単純だ。群れを一つ選び、真ん中に降りて、地上で叩き潰す。戦っている間にも、周りから次々と集まってくる。片付けたら次の群れへ。",
+      "en": "The method is simple. You pick a herd, go down into the middle of it, and break it up on the ground. While you're fighting, more of them will keep coming in from all round. When it's finished, you move on to the next one.",
+      "unvoiced": true
+    },
+    {
+      "id": "cl_b_brawl",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "ほとんどが戦車級と要撃級の大群だ。単純だが、足が速い。止まれば呑まれる。",
+      "en": "Most of them are Tank-class and Grappler-class herds. They're simple, but they're fast. If you stop moving, they'll swallow you.",
+      "unvoiced": true
+    },
+    {
+      "id": "cl_b_heavy",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "盆地全体が奴らで埋まっている。レーザー級の群れも、移動中の群れも多い。長く、厳しい一日になる。",
+      "en": "The whole basin is full of them. There are Laser-class herds and herds on the move as well. It will be a long, hard day.",
+      "unvoiced": true
+    },
+    {
+      "id": "cl_b_army",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "盆地の南に鋼火力基地がある。お前たちが戦っている群れに砲撃を加える。守る価値はある。シデン小隊も同行し、別の群れを狩る。困っていたら、助けてやれ。",
+      "en": "Firebase Hagane is in the south of the basin, and its guns will shell whichever herd you're fighting. It's worth protecting. Shiden Flight goes in with you and hunts herds of its own. If they get into trouble, help them.",
+      "unvoiced": true
+    },
+    {
+      "id": "ic_b_open",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "海岸のレーダーが、高根の谷を低空で北へ抜ける戦術機の編隊を捉えた。IFFの応答はない。飛行計画もない。どの部隊も、自分の機体だと言わない。",
+      "en": "Coastal radar has a flight of TSFs crossing the Takane valley low, heading north. No IFF response. No flight plan. No unit says they're theirs.",
+      "unvoiced": true
+    },
+    {
+      "id": "ic_b_job",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "追いつき、識別し、着陸を命じろ。従わなければ止めろ。向こうが撃ってきたら、応戦を許可する。",
+      "en": "Catch them up, identify them and order them down. If they won't land, stop them. If they fire on you, you're cleared to return fire.",
+      "unvoiced": true
+    },
+    {
+      "id": "ic_b_warn",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "相手はBETAではない。訓練を受けた衛士だ。遮蔽物を使い、側面を突き、退いてはまた来る。BETAと同じつもりで飛ぶな。",
+      "en": "These aren't BETA. They're trained pilots. They'll use cover, go for your flanks, pull back and come again. Don't fly this the way you'd fly against BETA.",
+      "unvoiced": true
+    },
+    {
+      "id": "ic_b_beta",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "谷はBETAの土地だ。この経路に群れの報告はないが、銃声は遠くまで届く。",
+      "en": "The valley is BETA ground. There's no herd reported on their route, but gunfire carries a long way.",
+      "unvoiced": true
+    },
+    {
+      "id": "ic_b_close",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "誰なのかは、まだ分からない。分かるのは、そこにいてはいけないということだけだ。全員で帰ってこい。",
+      "en": "We don't know who they are yet. All we know is they shouldn't be there. Bring everyone home.",
+      "unvoiced": true
+    },
+    {
+      "id": "lc_b_open",
+      "speaker": "HQ",
+      "tags": "[cold] [measured] [stern]",
+      "ja": "境川防衛線だ。西から大群が線に向かって動いている。線の砲は、この数をそのままでは止めきれない。爆撃隊は今日は別の戦区にいる。だから、お前たちが数を減らす。",
+      "en": "This is the Sakaigawa line. A wave is moving on it from the west, and the line's guns can't stop that many as they are. The bombers are in another sector today. So you are going to thin it out.",
+      "unvoiced": true
+    },
+    {
+      "id": "lc_b_kill",
+      "speaker": "HQ",
+      "tags": "[cold] [measured]",
+      "ja": "目標は撃破数だ。両小隊と砲の戦果を合わせて二千。大群は線から三キロまで来ている。線の砲が届く距離でその先頭を叩き、倒しながら押し戻せ。レーザー級は群れの中にまだいる。狙う必要はないが、頭を上げれば撃たれる。数に達したら、線の後ろへ戻れ。",
+      "en": "The objective is the count: two thousand, between the two flights and the guns. The wave is three kilometres from the line. Hit its front where the line's guns can reach, and push it back as you kill. The Laser-class are still inside it. You don't have to hunt them, but they will shoot you if you climb. When you've made the count, come back behind the line.",
+      "unvoiced": true
+    },
+  {"id": "lh_b_open", "tags": "[commanding]", "v4_tag": "[commanding]", "ja": "全員、注目。タカ小隊、BETAの大群が防衛線へ向けて南下中。その中にレーザー級がいる。奴らを排除するまで航空支援は望めない。地表すれすれで突入し、レーザー級を潰しなさい。", "en": "Eyes front, Taka Flight. A BETA wave is rolling south on our line, and there are Laser-class inside it. Until they're dead, we have no air support. You're going in at ground level to kill them.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},
+  {"id": "lh_b_intel_light", "tags": "[firm]", "v4_tag": "[firm]", "ja": "今回の群れは比較的薄い。薄いだけで、少ないわけではない。甘く見ないこと。", "en": "It's a thinner wave than most. Thin, not small. Don't treat it lightly.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},
+  {"id": "lh_b_intel_moderate", "tags": "[serious]", "v4_tag": "[serious]", "ja": "敵戦力は中規模と見積もられている。広い正面に展開したまま前進中よ。", "en": "Our estimate is a wave of moderate strength, advancing on a wide front.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},
+  {"id": "lh_b_intel_heavy", "tags": "[firm]", "v4_tag": "[firm]", "ja": "敵は大規模で、密度も高い。中に入れば四方から接敵すると思いなさい。足を止めないこと。", "en": "It's a heavy wave, and packed close. Once you're in it, expect contact from every side. Don't stop moving.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},
+  {"id": "lh_b_intel_very_heavy", "tags": "[serious]", "v4_tag": "[serious]", "ja": "この戦線で捕捉した中でも最大級の群れよ。後続も迫っている。中で止まれば包囲されるわ。", "en": "It's the largest wave we've tracked on this front, and there's more behind it. Stop in there and you'll be surrounded.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},
+  {"id": "lh_b_sat", "tags": "[serious]", "v4_tag": "[serious]", "ja": "これは今朝の衛星画像よ。追えているのは大群全体で、中の配置までは分からない。レーザー級は縦深中央に数群、その周囲にも散開していると見られる。交戦後は、後方から来る増援にも備えなさい。", "en": "These are this morning's satellite passes. They show the wave, not what's inside it. Our best estimate puts the Laser-class in several clusters in the middle of its depth, with more spread around them. Expect others to come up from behind once you're engaged.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},
+  {"id": "lh_b_pad", "tags": "[calm]", "v4_tag": "[calm]", "ja": "発進地点は前進飛行場。防衛線まで十三キロを地表すれすれで飛ぶことになる。推進剤は抑えなさい。線の向こうで必要になるわ。", "en": "You launch from the forward airfield. That's thirteen kilometres on the deck to the line, so go easy on the propellant. You'll need it on the other side.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},
+  {"id": "lh_b_farp", "tags": "[calm]", "v4_tag": "[calm]", "ja": "発進地点は前進拠点。防衛線までは三キロもない。推進剤をほぼ満載したまま越えられるわ。", "en": "You launch from the forward point. The line's barely three kilometres off, so you'll cross it with your tanks nearly full.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},
+  {"id": "lh_b_line", "tags": "[firm]", "v4_tag": "[firm]", "ja": "防衛線は陸軍が支えている。両翼には機甲部隊、塹壕線の後方にはA-10が二機。その上をまっすぐ越えなさい。防衛線の戦闘は彼らに任せること。", "en": "The army's holding the line, with armour out on both flanks and two A-10s behind the trench. Go straight over them, and leave that fight to them.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},
+  {"id": "lh_b_guns", "tags": "[serious]", "v4_tag": "[serious]", "ja": "軍団砲兵が大群へ射撃を行う。先にAL弾、続いて榴弾よ。大半は迎撃されるけれど、残った重金属雲がレーザー級の視界を遮り、照射限界を少し押し上げる。利用しなさい。ただし、頼り切らないこと。", "en": "Corps artillery will be firing on the wave, AL rounds first, then high explosive. Most of it will be shot down, but the cloud it leaves blinds them and lifts the ceiling a little. Use it, but don't count on it.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},
+  {"id": "lh_b_hunt", "tags": "[commanding]", "v4_tag": "[commanding]", "ja": "敵中へ入れば、周囲のBETAが一斉にあなたたちへ向かってくる。後方からの増援も途切れない。レーザー級を見つけたら、跳躍モードで接近して仕留めなさい。遅れて来る個体も含め、最後の一体を排除するまで任務は終わらないわ。", "en": "Once you're in, everything near you will turn on you, and more will keep coming in from behind. Find the Laser-class, go in on jump mode and kill them. It isn't over until the last one's dead, latecomers included.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},
+  {"id": "lh_b_resupply", "tags": "[firm]", "v4_tag": "[firm]", "ja": "作戦中、補給射撃を一度だけ要請できる。到着まで約四十秒かかり、すべてのキャニスターが届くとは限らない。使い切ってから呼ぶような真似はしないこと。小隊の継戦が困難になった場合、離脱の判断は編隊長に任せるわ。", "en": "You can call for one supply salvo while you're out there. It takes about forty seconds, and not every canister will make it down, so don't leave it until you're empty. When the flight's spent, your flight leader takes you out.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},
+  {"id": "lh_b_bomb", "tags": "[serious]", "v4_tag": "[serious]", "ja": "最後のレーザー級を排除すれば、爆撃隊が進入する。到着前に離脱地点の南まで抜けなさい。あなたたちを待ってはくれないわ。", "en": "When the last Laser-class goes down, the bombers come in. Get south of the extraction point before they arrive. They won't wait for you.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},
+  {"id": "lh_b_close", "tags": "[warm]", "v4_tag": "[warm]", "ja": "以上よ。武運を祈るわ。解散。", "en": "That's all. Good hunting. Dismissed.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},
+  {"id": "welcome_close_1", "tags": "[warm]", "v4_tag": "[warm]", "ja": "今日から、私たちの仲間よ。温かく迎えてあげなさい。", "en": "From today, one of us. Make them welcome.", "_doc": "Kurenai's newcomer welcome, said after the names (PilotGen.welcome_steps, 2026-12-01)"},
+  {"id": "welcome_close_2", "tags": "[warm]", "v4_tag": "[warm]", "ja": "今日から、全員私たちの仲間よ。温かく迎えてあげなさい。", "en": "From today, they're all one of us. Make them welcome.", "_doc": "Kurenai's newcomer welcome, said after the names (PilotGen.welcome_steps, 2026-12-01)"},
+  {"id": "welcome_lead", "tags": "[firm]", "v4_tag": "[firm]", "ja": "今日から、あなたたちの新しい編隊長よ。", "en": "From today, your new flight lead.", "_doc": "Kurenai's newcomer welcome, said after the names (PilotGen.welcome_steps, 2026-12-01)"},
+  {"id": "bm_b_open", "speaker": "HQ", "tags": "[cold] [measured]", "ja": "目標はこのハイヴだ。我々はブラック・マロウと呼んでいる。外から叩いて落ちたハイヴは一つもない。だから今回は、中に入る。", "en": "Your target is this Hive. We call it Black Marrow. Nobody has ever brought one down from the outside, so this time we're going in.", "say": "目標はこのハイヴだ。我々はブラック・マロウと呼んでいる。外から叩いて落ちたハイヴは一つもない。だから今回は、中に入る。"},
+  {"id": "bm_b_drop", "speaker": "HQ", "tags": "[measured]", "ja": "お前たちは軌道から降下し、クレーターの南の縁に降りる。周辺の光線級は砲撃で黙らせたが、いずれ次が上がってくる。地上に長居はするな。", "en": "You'll drop from orbit and come down on the south rim of the crater. The shelling has silenced the Laser-class around it, but more will come up sooner or later, so don't linger on the surface.", "say": "お前たちは軌道から降下し、クレーターの南の縁に降りる。周辺の光線級は砲撃で黙らせたが、いずれ次が上がってくる。地上に長居はするな。"},
+  {"id": "bm_b_halberd", "speaker": "HQ", "tags": "[measured]", "ja": "国連のハルバード隊が先に降りて、北側で派手に暴れる。BETAがそちらに気を取られている間に、お前たちは地下へ入れ。", "en": "The UN's Halberd divers go in ahead of you and make as much noise as they can to the north. While the BETA are busy with them, you get underground.", "say": "国連のハルバード隊が先に降りて、北側で派手に暴れる。BETAがそちらに気を取られている間に、お前たちは地下へ入れ。"},
+  {"id": "bm_b_cuts", "speaker": "HQ", "tags": "[measured]", "ja": "入口は四つあり、どれを選んでも下で合流する。途中、生きた膜がトンネルを塞いでいる。開くまで撃ち込め。", "en": "There are four ways in, and they all join up further down. You'll find living membranes closing off the tunnels. Keep shooting them until they open.", "say": "入口は四つあり、どれを選んでも下で合流する。途中、生きた膜がトンネルを塞いでいる。開くまで撃ち込め。"},
+  {"id": "bm_b_route", "speaker": "HQ", "tags": "[measured] [warning]", "ja": "一番下までは道のりで十五キロ、深さは二千メートルになる。補給は届かない。無線も途中で切れる。", "en": "It's fifteen kilometres of tunnel to the bottom, two thousand metres down. We can't get supplies to you, and you'll lose the radio partway.", "say": "一番下までは道のりで十五キロ、深さは二千メートルになる。補給は届かない。無線も途中で切れる。"},
+  {"id": "bm_b_superior", "speaker": "HQ", "tags": "[cold] [firm]", "ja": "一番下に、このハイヴを動かしている上位存在がいる。長い腕で機体を掴みにくる。誰かが捕まったら、残りの者が本体を撃て。そうすれば放す。", "en": "At the very bottom is the Superior, the thing that runs this Hive. It has long arms, and it will try to grab you. If it gets hold of someone, the rest of you shoot the body. That makes it let go.", "say": "一番下に、このハイヴを動かしている上位存在がいる。長い腕で機体を掴みにくる。誰かが捕まったら、残りの者が本体を撃て。そうすれば放す。"},
+  {"id": "bm_b_close", "speaker": "HQ", "tags": "[firm] [quiet]", "ja": "あれを殺せば、ハイヴは止まると見ている。まだ誰も確かめていない。お前たちが最初になる。", "en": "We believe the Hive stops when it dies. Nobody has ever confirmed that. You'll be the first.", "say": "あれを殺せば、ハイヴは止まると見ている。まだ誰も確かめていない。お前たちが最初になる。"}
+  ]
+}

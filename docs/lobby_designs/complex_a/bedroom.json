@@ -1,0 +1,222 @@
+{
+ "room": "bedroom",
+ "name": "A BEDROOM (redesign)",
+ "plan": "redesign-2026-10-20",
+ "face_h": 200,
+ "floor": [
+  [
+   0,
+   0,
+   700,
+   480
+  ]
+ ],
+ "props": [
+  {
+   "label": "bed",
+   "kind": "furn",
+   "rect": [
+    50,
+    0,
+    100,
+    190
+   ],
+   "facing": "S",
+   "height": 26,
+   "coll": [
+    56,
+    6,
+    88,
+    178
+   ]
+  },
+  {
+   "label": "DESK",
+   "kind": "use",
+   "rect": [
+    440,
+    0,
+    170,
+    60
+   ],
+   "facing": "S",
+   "height": 30,
+   "coll": [
+    446,
+    6,
+    158,
+    48
+   ]
+  },
+  {
+   "label": "LOCKER",
+   "kind": "furn",
+   "rect": [
+    644,
+    170,
+    56,
+    110
+   ],
+   "facing": "W",
+   "height": 100,
+   "coll": [
+    650,
+    176,
+    44,
+    98
+   ]
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    8,
+    428,
+    44,
+    44
+   ],
+   "facing": "S",
+   "height": 50,
+   "coll": [
+    14,
+    434,
+    32,
+    32
+   ]
+  }
+ ],
+ "decor": [
+  {
+   "label": "poster",
+   "rect": [
+    200,
+    0,
+    120,
+    18
+   ]
+  },
+  {
+   "label": "rug",
+   "rect": [
+    240,
+    220,
+    220,
+    140
+   ]
+  }
+ ],
+ "zones": [],
+ "keep_clear": [],
+ "signs": [],
+ "doors": [
+  {
+   "id": "door",
+   "label": "DOOR",
+   "leads": "The quarters",
+   "side": "S",
+   "c": 350,
+   "w": 110,
+   "line": 480,
+   "heavy": false,
+   "to": "quarters",
+   "to_door": "",
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    295,
+    476,
+    110,
+    22
+   ],
+   "gate": [
+    305,
+    455,
+    90,
+    100
+   ],
+   "trigger": [
+    270,
+    410,
+    160,
+    70
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    525,
+    82
+   ],
+   "face": 0,
+   "group": "desk",
+   "approach": [
+    525,
+    128
+   ]
+  }
+ ],
+ "stands": [],
+ "uses": [
+  {
+   "at": [
+    525,
+    115
+   ],
+   "label": "DESK",
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   350,
+   420
+  ]
+ ],
+ "plants": [],
+ "lamps": [],
+ "floor_marks": [],
+ "south_rim": 480,
+ "editor_notes": [],
+ "editor_sketch": [],
+ "walk_poly": [
+  [
+   0,
+   0
+  ],
+  [
+   700,
+   0
+  ],
+  [
+   700,
+   480
+  ],
+  [
+   0,
+   480
+  ]
+ ],
+ "art_floor": [
+  [
+   0,
+   0,
+   700,
+   480
+  ]
+ ],
+ "image": [
+  -80,
+  -240,
+  860,
+  830
+ ],
+ "plan_issues": [],
+ "editor": {
+  "saved": "2026-10-20T21:48:24.133Z",
+  "from": "complex_a/bedroom"
+ }
+}

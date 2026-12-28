@@ -1,0 +1,43 @@
+# Assets and licences
+
+**The project's licence covers only what its author made:** the code, original writing and original assets. It can't license other people's work or the Muv-Luv setting. Check this page before reusing anything elsewhere.
+
+## The setting
+TSF, BETA and related names belong to the Muv-Luv rights holders. This is an unofficial fan game with no licence from them. Keep it free, keep the disclaimer, and comply promptly if they ask for something to come down. The franchise terms are meant to be replaceable if the game ever needs its own identity.
+
+## Third-party work in the game
+Every creator's permission can be withdrawn. Who, which files and what to do: [PERMISSIONS.md](../../PERMISSIONS.md).
+
+| What | By | Terms on record |
+|---|---|---|
+| Most TSF models: F-4, F-16 stand-in, Type-94 and others (`assets/tsf/`) | EXcaliburK117 | Written permission of 2026-11-12 for his released Sketchfab models: free to use with credit and a link to his page. The Type-94 is CC-BY 4.0 |
+| Xinba's tech tree: scripts, data, models, art (`xinba/`, `scripts/xinba/`) | Xinba, and the makers of its models | Agreed for inclusion in the game. 12 models are EXcaliburK117's and the BMPT states CC BY 4.0. **For the other 31 the files don't show who made them or on what terms** |
+| Three guns (`assets/tsf/rossi/`) and the F-15's cockpit | Giovanni Rossi | Permission given to the author, 2026-12-02, with credit |
+| Fort-Laser class model (`assets/beta/fort_laser/`) | depibon | Sent to the author; modders may reuse it, with credit |
+| Some sound effects | moistbobo | Credited; no written terms in the repo |
+| Characters, guns, animation library (`assets/quaternius/`) | Quaternius | CC0 |
+| "Last Post" (`audio/music/last_post.ogg`) | U.S. Marine Band | Public domain |
+| Godot Engine | Godot contributors | MIT |
+
+Keep every credit in `CREDITS.txt`.
+
+## Made with AI tools
+Many pictures, models, voice lines and music tracks were generated with commercial services (OpenAI image models, Meshy, ElevenLabs, Google Lyria and others) and then edited. Each service has its own terms for the output, and in some countries generated work may have no copyright. The repo has no record of the source of every music track, so check one before using it outside this game.
+
+## Not in the public repo
+These are in the released game but held back here. They come from shops and services whose terms let you use them in a game but not hand out the files, and no creator's permission changes that. The game runs without them.
+
+| Held back | Why | Without it |
+|---|---|---|
+| `assets/vehicles/` | From a bought asset pack | No parked cars, no city traffic |
+| `assets/sidearms/` | From a bought asset pack | Pistols work but have no model |
+| `assets/anim/dance/` | Made from Mixamo motion capture, which may not be passed on as files | No dances, and no sprint animation in the base |
+
+Also left out: the scanner for players' mods (`tools/mod_review`: publishing it would show what it looks for), old and unused pilot models, pictures in `docs/`, chat logs with AI tools, retired files, raw inputs, builds and the git history.
+
+If you get permission for one of these, add the files, take the entry out of `HELD_BACK` in `tools/public_snapshot.py`, and record the terms here.
+
+## Adding assets
+Record who made it, where it came from and its licence on this page in the same change. If you can't, don't add it.
+
+Binary assets are ignored by git and shipped as zips on the Releases page. After changing any, make new zips with `tools/public_snapshot.py` and attach them to a release.

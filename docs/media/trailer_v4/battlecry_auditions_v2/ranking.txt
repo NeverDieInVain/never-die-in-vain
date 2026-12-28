@@ -1,0 +1,25 @@
+Trailer v4 battle cry, round 2 (2026-10-18). Japanese only, the Developer's wording "Ningen anadotte ikenai":
+  ja  人間、侮って…いけないッ！     say (what the TTS read)  にんげん、あなどって…いけなァァァァいッ！
+  tags [rising intensity] [defiant] [heroic battle cry] [screaming at the top of her lungs]
+10 voices x 4 takes, eleven_v3, stability 0, clean (no radio chain). Script: tools/trailer/battlecry_v2.json
+  (node tools/trailer/record.mjs tools/trailer/battlecry_v2.json <dir> --takes 4)
+Voices: Tachibana (Designed), Laura (Hayabusa), Jessica (Tsukikage), Lily (CP), Matilda (Kurenai), Alice, Sarah,
+  Morishita (Kurea), Bella (Kagari), Pilot (Kano).
+
+Gemini (google/gemini-3.8-flash) listened to a labelled reel of all 40 and scored each for the "ikenai" scream peak,
+pronunciation and conviction (full notes: gemini_scores.txt; the reel's take -> file key: reel_key.txt). 9 PASS, 31 REJECT.
+My own check of every file: no clipping in any take (all levelled to 0.9 peak); loudness per 0.2 s confirms the
+loudest sustained stretch is the closing "ikenaaai" in all six below (the hold at full level given).
+
+  file                        take                     len    scream held   Gemini (peak / pron. / conviction)
+  1_tsukikage-jessica_ja.wav  Jessica, take 3          5.85s  ~2.0 s        9.5 / 9 / 10    "explosive, tearing apex" (its #1)
+  2_tachibana_ja.wav          Tachibana, take 3        4.02s  ~0.8 s        9 / 9.5 / 9.5   "massive projection, deep rasp" (#2)
+  3_hayabusa-laura_ja.wav     Laura, take 3            4.23s  ~0.8 s        9 / 8.5 / 9.5   "authentic break at max desperation" (#3)
+  4_hayabusa-laura_ja_b.wav   Laura, take 1            4.78s  ~1.4 s        8.5 / 9 / 9     "sustained, rasping vocal tear" (#4)
+  5_tachibana_ja_b.wav        Tachibana, take 2        3.83s  ~0.6 s        8.5 / 8.5 / 9   "exhaustion into roaring defiance" (#5)
+  6_morishita-kurea_ja.wav    Morishita (Kurea), t1    5.45s  ~1.2 s        8.5 / 8.5 / 9   "agonizing crack at the peak" (#6)
+
+Also PASS but not in the six: Jessica take 4 (8/9/8.5), Sarah take 4 (8/9/8.5), Laura take 2 (8/8.5/8.5).
+Rejected: every Alice, Bella, Kano and Kurenai take (flat, garbled "mingen"/"ringen", or too clean to break), most of Lily's.
+Note for the cut: #1 is long (5.4 s of voice); to end on the drop at 75.39 s it starts at ~70.0, over the riser.
+Gemini's scores run generous: the Developer picks the final take.

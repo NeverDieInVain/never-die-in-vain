@@ -1,0 +1,706 @@
+{
+ "_doc": "Zero wing's variant takes (the Developer 2026-10-20: 'more generic banter and SHTF barks... a lot of repeats'): each line here is another take of the line named in its variant_of (same speaker, same moment, same truth). Radio.say plays the base id with one of its takes, the one heard longest ago (PilotRadio.pick_variant: this sortie, then across sorties); 'follow': this take answers that base's matching take (Tsukikage's reply to Hayabusa's joke). Recorded with tools/voice/lines.mjs like any radio line (audio/radio/<id>.wav).",
+ "lines": {
+  "onme_03__b": {
+   "speaker": "03",
+   "variant_of": "onme_03",
+   "tags": "[screaming] [panicked]",
+   "ja": "やだやだやだ、取って！誰か取ってよぉッ！",
+   "en": "No no no, get them off! Somebody get them OFF!",
+   "say": "やだやだやだ、とって！だれか、とってよぉッ！"
+  },
+  "onme_03__c": {
+   "speaker": "03",
+   "variant_of": "onme_03",
+   "tags": "[screaming] [terrified]",
+   "ja": "キャノピーに乗ってる！音がする、音がするってば！",
+   "en": "They're on my canopy! I can hear them, I can HEAR them!",
+   "say": "キャノピーに、のってる！おとがする、おとがするってば！"
+  },
+  "onme_03__d": {
+   "speaker": "03",
+   "variant_of": "onme_03",
+   "tags": "[screaming] [furious]",
+   "ja": "私の機体から降りろ、このっ、このぉッ！",
+   "en": "Get off my machine, you— get OFF!",
+   "say": "わたしのきたいから、おりろ、このっ、このぉッ！"
+  },
+  "panic_03__b": {
+   "speaker": "03",
+   "variant_of": "panic_03",
+   "tags": "[hyperventilating] [panicked] [screaming]",
+   "ja": "無理、無理、無理！帰る、もう帰るぅッ！",
+   "en": "No, no, NO! I'm going home, I'm going HOME!",
+   "say": "むり、むり、むり！かえる、もうかえるぅッ！"
+  },
+  "panic_03__c": {
+   "salt": "5103",
+   "speaker": "03",
+   "variant_of": "panic_03",
+   "tags": "[sobbing] [panicked] [screaming]",
+   "ja": "息できない——出して——誰か出してぇッ！",
+   "en": "I can't breathe— let me out— somebody LET ME OUT!",
+   "say": "いきできない——だして——だれかだしてぇッ！"
+  },
+  "thanks_03__b": {
+   "speaker": "03",
+   "variant_of": "thanks_03",
+   "tags": "[breathless] [laughing] [relieved]",
+   "ja": "助かったぁ…！今度なんかおごる！",
+   "en": "Oh, thank you...! I owe you, like, a whole dinner!",
+   "say": "たすかったぁ…！こんど、なんかおごる！"
+  },
+  "thanks_03__c": {
+   "speaker": "03",
+   "variant_of": "thanks_03",
+   "tags": "[breathless] [shaky] [relieved]",
+   "ja": "し、死ぬかと思った…ありがと…！",
+   "en": "I-I thought I was dead... thanks...!",
+   "say": "し、しぬかとおもった…ありがと…！"
+  },
+  "downed_03__b": {
+   "speaker": "03",
+   "variant_of": "downed_03",
+   "tags": "[screaming] [panicked]",
+   "ja": "倒れた！起きれない！誰か、誰かぁッ！",
+   "en": "I'm down! I can't get up! Somebody, SOMEBODY!",
+   "say": "たおれた！おきれない！だれか、だれかぁッ！"
+  },
+  "downed_03__c": {
+   "speaker": "03",
+   "variant_of": "downed_03",
+   "tags": "[sobbing] [screaming]",
+   "ja": "やだ、置いてかないで！起き上がれないの！",
+   "en": "Don't leave me! I can't get up!",
+   "say": "やだ、おいてかないで！おきあがれないの！"
+  },
+  "inside__c": {
+   "speaker": "03",
+   "variant_of": "inside",
+   "tags": "[screaming] [panicked]",
+   "ja": "どこ見てもいる！行って、行って、行ってぇッ！",
+   "en": "They're everywhere! Go, go, GO!",
+   "say": "どこみても、いる！いって、いって、いってぇッ！"
+  },
+  "warning__b": {
+   "speaker": "03",
+   "variant_of": "warning",
+   "tags": "[screaming] [frantic]",
+   "ja": "高い高い高い！降りてぇッ！",
+   "en": "Too high, too high! Get DOWN!",
+   "say": "たかいたかいたかい！おりてぇッ！"
+  },
+  "warning__c": {
+   "speaker": "03",
+   "variant_of": "warning",
+   "tags": "[screaming] [panicked]",
+   "ja": "下げて！今すぐ下げてってば！",
+   "en": "Drop! Drop it NOW!",
+   "say": "さげて！いますぐ、さげてってば！"
+  },
+  "op_long_03__b": {
+   "speaker": "03",
+   "variant_of": "op_long_03",
+   "tags": "[shouting] [exasperated]",
+   "ja": "まだ来るの！？誰か数えてよ、もう！",
+   "en": "They're STILL coming?! Somebody count them, seriously!",
+   "say": "まだくるの！？だれか、かぞえてよ、もう！"
+  },
+  "op_humour_03__b": {
+   "salt": "35832",
+   "speaker": "03",
+   "variant_of": "op_humour_03",
+   "tags": "[tired] [joking]",
+   "ja": "次は洗濯当番に志願する。洗濯物は撃ってこないし。",
+   "en": "Next time I'm volunteering for laundry duty. Laundry doesn't shoot back.",
+   "say": "次は洗濯当番に志願する。洗濯物は撃ってこないし。"
+  },
+  "op_humour_02__b": {
+   "speaker": "02",
+   "variant_of": "op_humour_02",
+   "tags": "[deadpan]",
+   "ja": "あなたの洗濯物なら、撃ってくるよ、スリー。",
+   "en": "With your laundry, Three? The laundry would shoot back.",
+   "say": "あなたのせんたくものなら、うってくるよ、スリー。",
+   "follow": "op_humour_03"
+  },
+  "op_humour_03__c": {
+   "speaker": "03",
+   "variant_of": "op_humour_03",
+   "tags": "[tired] [joking]",
+   "ja": "帰ったら、整備班に土下座だよ。また穴だらけにしちゃった。",
+   "en": "When we get back I'm bowing to the mechanics. Shot full of holes again.",
+   "say": "かえったら、せいびはんにどげざだよ。またあなだらけにしちゃった。"
+  },
+  "op_humour_02__c": {
+   "speaker": "02",
+   "variant_of": "op_humour_02",
+   "tags": "[deadpan]",
+   "ja": "今月三回目だね。班長、数えてるよ、スリー。",
+   "en": "Third time this month, Three. The chief's keeping count.",
+   "say": "こんげつ、さんかいめだね。はんちょう、かぞえてるよ、スリー。",
+   "follow": "op_humour_03"
+  },
+  "op_humour_03__d": {
+   "salt": "35832",
+   "speaker": "03",
+   "variant_of": "op_humour_03",
+   "tags": "[tired] [joking]",
+   "ja": "ねえ、今夜の飯、また灰色のペーストだと思う？五円賭ける。",
+   "en": "Five yen says dinner's the grey paste again. Any takers?",
+   "say": "ねえ、今夜の飯、また灰色のペーストだと思う？ごえん賭ける。"
+  },
+  "op_humour_02__d": {
+   "speaker": "02",
+   "variant_of": "op_humour_02",
+   "tags": "[deadpan]",
+   "ja": "賭けにならない。毎日そうだから、スリー。",
+   "en": "That's not a bet, Three. That's a fact.",
+   "say": "かけにならない。まいにち、そうだから、スリー。",
+   "follow": "op_humour_03"
+  },
+  "op_tired_03__b": {
+   "speaker": "03",
+   "variant_of": "op_tired_03",
+   "tags": "[tired] [shaky] [quiet]",
+   "ja": "指の感覚、ないんだけど…これ普通？",
+   "en": "I can't feel my fingers... is that normal?",
+   "say": "ゆびのかんかく、ないんだけど…これ、ふつう？"
+  },
+  "onme_02__b": {
+   "speaker": "02",
+   "variant_of": "onme_02",
+   "tags": "[screaming] [panicked]",
+   "ja": "取り付かれた！撃って、早く撃って！",
+   "en": "They're on me! Shoot, shoot them NOW!",
+   "say": "とりつかれた！うって、はやくうって！"
+  },
+  "onme_02__c": {
+   "speaker": "02",
+   "variant_of": "onme_02",
+   "tags": "[strained] [shouting] [urgent]",
+   "ja": "戦車級、機体に乗ってる！誰か、撃ち落として！",
+   "en": "Tank-class on my hull! Somebody shoot it off!",
+   "say": "せんしゃきゅう、きたいにのってる！だれか、うちおとして！"
+  },
+  "panic_02__b": {
+   "speaker": "02",
+   "variant_of": "panic_02",
+   "tags": "[hyperventilating] [panicked] [screaming]",
+   "ja": "だめ…だめ、ここにいたら死ぬ…出して、出してぇッ！",
+   "en": "No... no, I'll die if I stay here... let me out, LET ME OUT!",
+   "say": "だめ…だめ、ここにいたら、しぬ…だして、だしてぇッ！"
+  },
+  "panic_02__c": {
+   "speaker": "02",
+   "variant_of": "panic_02",
+   "tags": "[sobbing] [panicked] [screaming]",
+   "ja": "もう嫌…帰りたい…帰りたいのぉッ！",
+   "en": "I can't... I want to go home... I want to go HOME!",
+   "say": "もういや…かえりたい…かえりたいのぉッ！"
+  },
+  "thanks_02__b": {
+   "speaker": "02",
+   "variant_of": "thanks_02",
+   "tags": "[breathless] [relieved]",
+   "ja": "…助かった。借りにしとく。",
+   "en": "...Thanks. I owe you one.",
+   "say": "…たすかった。かりにしとく。"
+  },
+  "thanks_02__c": {
+   "speaker": "02",
+   "variant_of": "thanks_02",
+   "tags": "[breathless] [shaky] [relieved]",
+   "ja": "ありがとう…今のは、本当に危なかった。",
+   "en": "Thank you... that one was really close.",
+   "say": "ありがとう…いまのは、ほんとうに、あぶなかった。"
+  },
+  "destroyers__b": {
+   "speaker": "02",
+   "variant_of": "destroyers",
+   "tags": "[shouting] [urgent]",
+   "ja": "突撃級、突進してくる！跳んで！",
+   "en": "Destroyers charging! Get in the air!",
+   "say": "とつげききゅう、とっしんしてくる！とんで！"
+  },
+  "destroyers__c": {
+   "speaker": "02",
+   "variant_of": "destroyers",
+   "tags": "[shouting] [urgent]",
+   "ja": "正面から突撃級！地面にいたら潰される！",
+   "en": "Destroyer-class head-on! Stay on the ground and you're crushed!",
+   "say": "しょうめんからとつげききゅう！じめんにいたらつぶされる！"
+  },
+  "through__b": {
+   "speaker": "02",
+   "variant_of": "through",
+   "tags": "[breathless] [shouting]",
+   "ja": "抜けた…！全機、応答して！",
+   "en": "We're out...! Everyone, check in!",
+   "say": "ぬけた…！ぜんき、おうとうして！"
+  },
+  "through__c": {
+   "speaker": "02",
+   "variant_of": "through",
+   "tags": "[breathless] [focused]",
+   "ja": "突破。…全員、いる？",
+   "en": "Through. ...Everyone still here?",
+   "say": "とっぱ。…ぜんいん、いる？"
+  },
+  "react_down_01__b": {
+   "speaker": "02",
+   "variant_of": "react_down_01",
+   "tags": "[urgent] [shouting]",
+   "ja": "ワンが倒れた！援護して、早く！",
+   "en": "One's down! Cover her, quickly!",
+   "say": "ワンが、たおれた！えんごして、はやく！"
+  },
+  "react_down_01__c": {
+   "speaker": "02",
+   "variant_of": "react_down_01",
+   "tags": "[urgent] [shouting]",
+   "ja": "ワン、起きて！今行くから！",
+   "en": "One, get up! I'm coming!",
+   "say": "ワン、おきて！いまいくから！"
+  },
+  "op_quiet_02__b": {
+   "speaker": "02",
+   "variant_of": "op_quiet_02",
+   "tags": "[whispering] [tense]",
+   "ja": "……鳥も、いない。",
+   "en": "...Not even birds.",
+   "say": "……とりも、いない。"
+  },
+  "op_quiet_02__c": {
+   "speaker": "02",
+   "variant_of": "op_quiet_02",
+   "tags": "[whispering] [uneasy]",
+   "ja": "……嫌な静けさ。",
+   "en": "...The bad kind of quiet.",
+   "say": "……いやな、しずけさ。"
+  },
+  "onme_01__b": {
+   "speaker": "01",
+   "variant_of": "onme_01",
+   "tags": "[screaming] [strained]",
+   "ja": "取り付かれた！誰か、撃ち落として！早く！",
+   "en": "They're on me! Somebody shoot them off! Hurry!",
+   "say": "とりつかれた！だれか、うちおとして！はやく！"
+  },
+  "rescue_01__b": {
+   "salt": "7",
+   "speaker": "01",
+   "variant_of": "rescue_01",
+   "tags": "[shouting] [desperate] [breathless]",
+   "ja": "今から助けに入る！周囲の敵を払って！",
+   "say": "いまからたすけにはいる！しゅういのてきをはらって！",
+   "en": "I'm going in for them now! Clear the BETA away from me!"
+  },
+  "rescue_02__b": {
+   "salt": "11",
+   "speaker": "02",
+   "variant_of": "rescue_02",
+   "tags": "[shouting] [desperate] [breathless]",
+   "ja": "待ってて、今行くから！援護お願い！",
+   "say": "まってて、いまいくから！えんごおねがい！",
+   "en": "Hold on, I'm coming for you! I need cover!"
+  },
+  "rescue_03__b": {
+   "salt": "7",
+   "speaker": "03",
+   "variant_of": "rescue_03",
+   "tags": "[shouting] [desperate] [panicked]",
+   "ja": "待ってて、今行くから！お願い、誰か援護して！",
+   "say": "まってて、いまいくから！おねがいだれかえんごして！",
+   "en": "Hold on, I'm coming! Somebody cover me, please!"
+  },
+  "cover_01__b": {
+   "speaker": "01",
+   "variant_of": "cover_01",
+   "tags": "[shouting] [commanding] [fierce]",
+   "ja": "全機、救出を援護して！一体も近づけさせないで！",
+   "say": "ぜんき、きゅうしゅつをえんごして！いったいも、ちかづけさせないで！",
+   "en": "Everyone, cover the rescue! Don't let a single one get close!"
+  },
+  "cover_02__b": {
+   "speaker": "02",
+   "variant_of": "cover_02",
+   "tags": "[shouting] [urgent] [breathless]",
+   "ja": "今だ、行って！背後には一発も通さない！",
+   "say": "いまだ、いって！はいごには、いっぱつもとおさない！",
+   "en": "Go, now! Nothing's getting through to your back!"
+  },
+  "cover_03__b": {
+   "speaker": "03",
+   "variant_of": "cover_03",
+   "tags": "[shouting] [frightened] [fierce]",
+   "ja": "こっちは撃ちまくってる！今のうちに行って！",
+   "say": "こっちはうちまくってる！いまのうちにいって！",
+   "en": "I'm throwing everything I've got at them! Go while you can!"
+  },
+  "fury_01__b": {
+   "salt": "1",
+   "speaker": "01",
+   "variant_of": "fury_01",
+   "tags": "[screaming] [enraged] [full force]",
+   "ja": "死ね、化け物どもぉっ！",
+   "say": "しね、ばけものどもぉっ！",
+   "en": "DIE, MONSTERS!!",
+   "settings": {"stability": 0.0}
+  },
+  "fury_01__c": {
+   "speaker": "01",
+   "variant_of": "fury_01",
+   "tags": "[shouting] [furious] [gritted teeth]",
+   "ja": "ここが私たちの国だ！出ていけぇっ！",
+   "say": "ここがわたしたちのくにだ！でていけぇっ！",
+   "en": "This is OUR country! Get OUT!",
+   "settings": {"stability": 0.0}
+  },
+  "fury_02__b": {
+   "speaker": "02",
+   "variant_of": "fury_02",
+   "tags": "[screaming] [enraged]",
+   "ja": "死ね…死ね、死ねぇっ！",
+   "say": "しね…しね、しねぇっ！",
+   "en": "Die... die, DIE!",
+   "settings": {"stability": 0.0}
+  },
+  "fury_02__c": {
+   "salt": "23",
+   "speaker": "02",
+   "variant_of": "fury_02",
+   "tags": "[screaming at full force] [furious]",
+   "ja": "消えろ…消えろ、消えろぉっ！",
+   "say": "きえろ…きえろ、きえろぉっ！",
+   "en": "Get lost... get lost, GET LOST!",
+   "settings": {"stability": 0.0}
+  },
+  "fury_03__b": {
+   "salt": "12",
+   "speaker": "03",
+   "variant_of": "fury_03",
+   "tags": "[screaming at full force] [enraged] [voice cracking]",
+   "ja": "死ね、化け物ぉっ！死んじゃえぇっ！",
+   "say": "しね、ばけものぉっ！しんじゃえぇっ！",
+   "en": "Die, you monster! Just DIE!",
+   "settings": {"stability": 0.0}
+  },
+  "fury_03__c": {
+   "salt": "12",
+   "speaker": "03",
+   "variant_of": "fury_03",
+   "tags": "[screaming at full force] [enraged]",
+   "ja": "当たれ、当たれぇっ！全部落ちろぉっ！",
+   "say": "あたれ、あたれぇっ！ぜんぶおちろぉっ！",
+   "en": "Hit, HIT! Go down, all of you!",
+   "settings": {"stability": 0.0}
+  },
+  "fury_KU__b": {
+   "salt": "3",
+   "v4_tag": "[screaming]", "v4_loud": true,
+   "speaker": "KU",
+   "variant_of": "fury_KU",
+   "tags": "[screaming] [enraged] [full force]",
+   "ja": "死ね、化け物どもぉっ！",
+   "say": "しね、ばけものどもぉっ！",
+   "en": "DIE, MONSTERS!!",
+   "settings": {"stability": 0.0}
+  },
+  "fury_KU__c": {
+   "v4_tag": "[shouting]", "v4_loud": true,
+   "speaker": "KU",
+   "variant_of": "fury_KU",
+   "tags": "[fierce] [shouting] [gritted teeth]",
+   "ja": "この程度で、私を落とせると思うなぁっ！",
+   "say": "このていどで、わたしをおとせるとおもうなぁっ！",
+   "en": "You think THIS is enough to bring me down?!",
+   "settings": {"stability": 0.0}
+  },
+  "onme_01__c": {
+   "speaker": "01",
+   "variant_of": "onme_01",
+   "tags": "[strained] [shouting] [urgent]",
+   "ja": "戦車級に取り付かれた！動けない、撃って！",
+   "en": "Tank-class on my hull! I can't shake them, shoot!",
+   "say": "せんしゃきゅうに、とりつかれた！うごけない、うって！"
+  },
+  "onme_01__d": {
+   "speaker": "01",
+   "variant_of": "onme_01",
+   "tags": "[screaming] [terrified]",
+   "ja": "装甲が…食い破られる！誰か！",
+   "en": "They're tearing through the armour...! Somebody!",
+   "say": "そうこうが…くいやぶられる！だれか！"
+  },
+  "panic_01__c": {
+   "speaker": "01",
+   "variant_of": "panic_01",
+   "tags": "[sobbing] [panicked] [screaming]",
+   "ja": "だめ…みんなを…私、もう無理…出してぇッ！",
+   "en": "No... the wing... I can't anymore... LET ME OUT!",
+   "say": "だめ…みんなを…わたし、もう、むり…だしてぇッ！"
+  },
+  "thanks_01__b": {
+   "speaker": "01",
+   "variant_of": "thanks_01",
+   "tags": "[breathless] [relieved]",
+   "ja": "助かった。よくやった。",
+   "en": "Thanks. Good shooting.",
+   "say": "たすかった。よくやった。"
+  },
+  "thanks_01__c": {
+   "speaker": "01",
+   "variant_of": "thanks_01",
+   "tags": "[breathless] [shaky] [relieved]",
+   "ja": "ありがとう…今のは危なかった。",
+   "en": "Thank you... that was close.",
+   "say": "ありがとう…いまのは、あぶなかった。"
+  },
+  "react_down_02__b": {
+   "speaker": "01",
+   "variant_of": "react_down_02",
+   "tags": "[urgent] [shouting]",
+   "ja": "ツー、機体を起こして！援護する！",
+   "en": "Two, get your machine up! I've got you covered!",
+   "say": "ツー、きたいを、おこして！えんごする！"
+  },
+  "react_down_02__c": {
+   "speaker": "01",
+   "variant_of": "react_down_02",
+   "tags": "[urgent] [shouting]",
+   "ja": "ツーが倒れた！全機、ツーの周りを固めて！",
+   "en": "Two's down! Everyone, form up around her!",
+   "say": "ツーがたおれた！ぜんき、ツーのまわりをかためて！"
+  },
+  "react_down_03__b": {
+   "speaker": "01",
+   "variant_of": "react_down_03",
+   "tags": "[urgent] [shouting]",
+   "ja": "スリー、立って！今行く！",
+   "en": "Three, get up! I'm coming!",
+   "say": "スリー、たって！いまいく！"
+  },
+  "react_down_03__c": {
+   "salt": "67038",
+   "speaker": "01",
+   "variant_of": "react_down_03",
+   "tags": "[urgent] [shouting]",
+   "ja": "スリーが倒れた！全機、スリーを援護！",
+   "en": "Three's down! Everyone, cover Three!",
+   "say": "スリーがたおれた！ぜんき、スリーをえんご！"
+  },
+  "op_lull_01__b": {
+   "speaker": "01",
+   "variant_of": "op_lull_01",
+   "tags": "[calm] [warm]",
+   "ja": "よくやった。息を整えて。推進剤と残弾、確認。",
+   "en": "Good work. Catch your breath. Check propellant and ammo.",
+   "say": "よくやった。いきをととのえて。すいしんざいとざんだん、かくにん。"
+  },
+  "st_sj_ln_quiet__b": {
+   "speaker": "LN",
+   "tags": "[gruff] [tense]",
+   "pace": 1,
+   "max_gap": 9,
+   "variant_of": [
+    "st_sj_ln_quiet",
+    "st_sj_ln_quiet_g"
+   ],
+   "ja": "なんて数の波だ。できる限り持ちこたえる。上は急いでくれ。",
+   "en": "Look at the size of that wave. We'll hold as long as we can, just be quick up there.",
+   "_doc": "Another take of the Nakamura Line's call over the trenches (the Developer 2026-10-30: \"add in a few more variants for the bark when you fly over the line so its not exact same every mission\"); no line's name (the generated zones' line is \"the line\": st_sj_ln_quiet_g) and no time of day (the rolls fly dawn to night)."
+  },
+  "st_sj_ln_quiet__c": {
+   "speaker": "LN",
+   "tags": "[gruff] [tense]",
+   "variant_of": [
+    "st_sj_ln_quiet",
+    "st_sj_ln_quiet_g"
+   ],
+   "ja": "正面に奴らが溜まってる。何千体もだ。レーザー級を潰して、爆撃機を呼んでくれ。",
+   "en": "They're stacking up out front, thousands of them. Kill those lasers and get us our bombers.",
+   "_doc": "Another take of the Nakamura Line's call over the trenches (the Developer 2026-10-30: \"add in a few more variants for the bark when you fly over the line so its not exact same every mission\"); no line's name (the generated zones' line is \"the line\": st_sj_ln_quiet_g) and no time of day (the rolls fly dawn to night).",
+   "to": "flight",
+   "body": "gen",
+   "_tsf": "(the Developer 2026-11-03, player-debug 10-33-41 #4: \"NEVER have them say 'TSF ...', they should use our proper military designation e.g. Taka Wing\"): addressed to the flight by its callsign (to: flight), no TSF"
+  },
+  "st_sj_ln_quiet__e": {
+   "speaker": "LN",
+   "tags": "[gruff] [tense]",
+   "pace": 1,
+   "max_gap": 9,
+   "variant_of": [
+    "st_sj_ln_quiet",
+    "st_sj_ln_quiet_g"
+   ],
+   "ja": "大群が目の前だ。まだ増えてる。上は頼んだぞ。幸運を。",
+   "en": "The horde's right in front of us and still coming. Good luck up there.",
+   "_doc": "Another take of the Nakamura Line's call over the trenches (the Developer 2026-10-30: \"add in a few more variants for the bark when you fly over the line so its not exact same every mission\"); no line's name (the generated zones' line is \"the line\": st_sj_ln_quiet_g) and no time of day (the rolls fly dawn to night)."
+  },
+  "st_sj_ln_luck__b": {
+   "speaker": "LN",
+   "tags": "[gruff] [fast]",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "variant_of": "st_sj_ln_luck",
+   "ja": "帰りも同じ道で戻ってこい。ここは守っておく。",
+   "en": "Come back the same way. We'll keep this place standing for you.",
+   "say": "帰りもおなじみちで戻ってこい。ここは守っておく。",
+   "_doc": "Another take of the Nakamura Line's call over the trenches (the Developer 2026-10-30: \"add in a few more variants for the bark when you fly over the line so its not exact same every mission\"); no time of day (the rolls fly dawn to night)."
+  },
+  "st_sj_ln_luck__c": {
+   "speaker": "LN",
+   "tags": "[gruff] [fast]",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "variant_of": "st_sj_ln_luck",
+   "ja": "全員連れて帰ってこい。俺たちはまだここにいる…たぶんな。",
+   "en": "Bring everyone home. We'll still be here... I hope.",
+   "say": "ぜんいん連れて帰ってこい。俺たちはまだここにいる…たぶんな。",
+   "_doc": "Another take of the Nakamura Line's call over the trenches (the Developer 2026-10-30: \"add in a few more variants for the bark when you fly over the line so its not exact same every mission\"); no time of day (the rolls fly dawn to night)."
+  },
+  "st_sd_cp_lasers__b": {
+   "speaker": "CP",
+   "variant_of": "st_sd_cp_lasers",
+   "tags": "[tense]",
+   "v4_tag": "[tense]",
+   "ja": "その群れにレーザー級！高度を下げろ。照射限界を監視しろ！",
+   "en": "Laser-class in that group! Get down and watch your ceiling!",
+   "_doc": "Another take of a line heard many times a sortie (the Developer 2026-11-22: 'do a few variant takes for lines that get played a lot'); Japanese and delivery tag by GPT."
+  },
+  "st_sd_cp_lasers__c": {
+   "speaker": "CP",
+   "variant_of": "st_sd_cp_lasers",
+   "tags": "[tense]",
+   "v4_tag": "[tense]",
+   "ja": "レーザー級を確認！上昇するな！",
+   "en": "Laser-class confirmed with them! Don't climb!",
+   "_doc": "Another take of a line heard many times a sortie (the Developer 2026-11-22: 'do a few variant takes for lines that get played a lot'); Japanese and delivery tag by GPT."
+  },
+  "st_sw_cp_fort__b": {
+   "speaker": "CP",
+   "variant_of": "st_sw_cp_fort",
+   "tags": "[commanding]",
+   "v4_tag": "[commanding]",
+   "ja": "要塞級がまた上陸！防壁に到達する前に止めろ！",
+   "en": "Another Fort-class ashore! Stop it before it reaches the wall!",
+   "_doc": "Another take of a line heard many times a sortie (the Developer 2026-11-22: 'do a few variant takes for lines that get played a lot'); Japanese and delivery tag by GPT."
+  },
+  "st_sw_cp_fort__c": {
+   "speaker": "CP",
+   "variant_of": "st_sw_cp_fort",
+   "tags": "[commanding]",
+   "v4_tag": "[commanding]",
+   "ja": "要塞級が防壁へ向かっている！到達されれば防壁は持たない。撃破しろ！",
+   "en": "Fort-class heading for the wall! If it gets there, the wall won't hold. Kill it!",
+   "_doc": "Another take of a line heard many times a sortie (the Developer 2026-11-22: 'do a few variant takes for lines that get played a lot'); Japanese and delivery tag by GPT."
+  },
+  "st_rs_cp_truck_lost__b": {
+   "speaker": "CP",
+   "variant_of": "st_rs_cp_truck_lost",
+   "tags": "[tense]",
+   "v4_tag": "[tense]",
+   "ja": "トラックがまたやられた！このままでは補給が足りなくなる！",
+   "en": "Another truck's gone! At this rate we'll run short!",
+   "_doc": "Another take of a line heard many times a sortie (the Developer 2026-11-22: 'do a few variant takes for lines that get played a lot'); Japanese and delivery tag by GPT."
+  },
+  "st_rs_cp_truck_lost__c": {
+   "speaker": "CP",
+   "variant_of": "st_rs_cp_truck_lost",
+   "tags": "[commanding]",
+   "v4_tag": "[commanding]",
+   "ja": "トラック一台喪失！残りの車列を守れ！",
+   "en": "Truck down! Protect the rest of the convoy!",
+   "_doc": "Another take of a line heard many times a sortie (the Developer 2026-11-22: 'do a few variant takes for lines that get played a lot'); Japanese and delivery tag by GPT."
+  },
+  "st_rs_fp_hit__b": {
+   "speaker": "FP",
+   "variant_of": "st_rs_fp_hit",
+   "tags": "[panicked]",
+   "v4_tag": "[panicked]",
+   "ja": "BETAが車列に取りついた！今すぐ来てくれ！",
+   "en": "They're on the convoy! We need you here now!",
+   "v4_loud": true,
+   "bed": "gunfire",
+   "_doc": "Another take of a line heard many times a sortie (the Developer 2026-11-22: 'do a few variant takes for lines that get played a lot'); Japanese and delivery tag by GPT."
+  },
+  "st_rs_fp_hit__c": {
+   "speaker": "FP",
+   "variant_of": "st_rs_fp_hit",
+   "tags": "[panicked]",
+   "v4_tag": "[panicked]",
+   "ja": "接敵！接敵！こちらだけでは持ちこたえられない！",
+   "en": "Contact, contact! We can't hold them off alone!",
+   "v4_loud": true,
+   "bed": "gunfire",
+   "_doc": "Another take of a line heard many times a sortie (the Developer 2026-11-22: 'do a few variant takes for lines that get played a lot'); Japanese and delivery tag by GPT."
+  },
+  "st_sj_fd_shot__b": {
+   "speaker": "FD",
+   "variant_of": "st_sj_fd_shot",
+   "tags": "[firm]",
+   "v4_tag": "[firm]",
+   "ja": "射撃指揮所より、発射！弾着まもなく！",
+   "en": "Fire direction, rounds fired! Splash coming!",
+   "_doc": "Another take of a line heard many times a sortie (the Developer 2026-11-22: 'do a few variant takes for lines that get played a lot'); Japanese and delivery tag by GPT."
+  },
+  "st_sj_fd_shot__c": {
+   "speaker": "FD",
+   "variant_of": "st_sj_fd_shot",
+   "tags": "[commanding]",
+   "v4_tag": "[commanding]",
+   "ja": "発射！現地部隊は伏せろ！",
+   "en": "Shot, over! Ground units, heads down!",
+   "_doc": "Another take of a line heard many times a sortie (the Developer 2026-11-22: 'do a few variant takes for lines that get played a lot'); Japanese and delivery tag by GPT."
+  },
+  "st_sx_cp_hl_dead__b": {
+   "speaker": "CP",
+   "variant_of": "st_sx_cp_hl_dead",
+   "tags": "[relieved]",
+   "v4_tag": "[relieved]",
+   "ja": "重光線級、撃破確認！よくやった！",
+   "en": "Heavy Laser-class destroyed! Good work!",
+   "_doc": "Another take of a line heard many times a sortie (the Developer 2026-11-22: 'do a few variant takes for lines that get played a lot'); Japanese and delivery tag by GPT."
+  },
+  "st_sj_ln_relief30__b": {
+   "speaker": "LN",
+   "variant_of": "st_sj_ln_relief30",
+   "tags": "[shouting]",
+   "v4_tag": "[shouting]",
+   "ja": "交代まであと三十秒！持ちこたえろ！",
+   "en": "Thirty seconds till relief! Hang in there!",
+   "v4_loud": true,
+   "bed": "gunfire",
+   "_doc": "Another take of a line heard many times a sortie (the Developer 2026-11-22: 'do a few variant takes for lines that get played a lot'); Japanese and delivery tag by GPT."
+  },
+  "st_sj_cp_firemission_al_go__b": {
+   "speaker": "CP",
+   "variant_of": "st_sj_cp_firemission_al_go",
+   "tags": "[calm]",
+   "v4_tag": "[calm]",
+   "ja": "タカ、こちらCP。砲兵が射撃を開始した。先にAL弾、続いて榴弾だ。弾着までは高度を上げるな。",
+   "en": "Taka, this is CP. The guns are firing now. Anti-laser rounds first, then high explosive. Stay low until they land.",
+   "_doc": "Another take of the fire mission call at the start of the run (the Developer 2026-11-27: 'record a few variants of this type of line for CP on these missions so its not the exact same one every mission, dont all need to be this tense'); Japanese and delivery tag by GPT."
+  },
+  "st_sj_cp_firemission_al_go__c": {
+   "speaker": "CP",
+   "variant_of": "st_sj_cp_firemission_al_go",
+   "tags": "[calm]",
+   "v4_tag": "[calm]",
+   "ja": "CPよりタカ。支援砲撃を開始した。そちらの突入に合わせて弾着する。AL弾、続いて榴弾だ。高度を低く保て。",
+   "v4_say": "CPよりタカ。支援砲撃を開始した。そちらの突入に合わせて弾着する。エーエル弾、続いて榴弾だ。高度を低く保て。",
+   "en": "CP to Taka. Your fire mission is on its way, timed to your run. Anti-laser rounds, then high explosive. Keep your altitude down.",
+   "_doc": "Another take of the fire mission call at the start of the run (the Developer 2026-11-27: 'record a few variants of this type of line for CP on these missions so its not the exact same one every mission, dont all need to be this tense'); Japanese and delivery tag by GPT."
+  },
+  "st_sj_cp_firemission_al_go__d": {
+   "speaker": "CP",
+   "variant_of": "st_sj_cp_firemission_al_go",
+   "tags": "[firm]",
+   "v4_tag": "[firm]",
+   "ja": "タカ、こちらCP。砲兵が支援射撃を開始した。まずAL弾、その直後に榴弾が着弾する。上昇するな。",
+   "en": "Taka, this is CP. The artillery is firing for you. The anti-laser rounds go in first and the high explosive right behind them. Don't climb.",
+   "_doc": "Another take of the fire mission call at the start of the run (the Developer 2026-11-27: 'record a few variants of this type of line for CP on these missions so its not the exact same one every mission, dont all need to be this tense'); Japanese and delivery tag by GPT."
+  }
+ }
+}

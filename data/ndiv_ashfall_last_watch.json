@@ -1,0 +1,642 @@
+{
+	"format": "ndiv.plan.1",
+	"title": "Ashfall • Last Watch",
+	"map": "ashfall",
+	"seed": 78191.0,
+	"briefing": "Raven, hold the South Avenue junction. Our tanks are thirty minutes out. Keep at least one of your eight machines in the fight until they get here. Watch the crater to the north. Lark will cover the flanks from 13:30. Two rockets launch every five minutes. The drop zone is 150 m south of the junction.",
+	"start": {
+		"view": "spectator",
+		"insertion": "orbital",
+		"takeover": [
+			"raven",
+			"lark"
+		]
+	},
+	"beta_cap": 562.0,
+	"groups": {
+		"raven": {
+			"unit": "f15",
+			"count": 8,
+			"at": [
+				0,
+				2000
+			],
+			"heading_deg": 0,
+			"formation": "wedge",
+			"spacing_m": 23,
+			"orders": [
+				{
+					"do": "hold"
+				}
+			],
+			"slots": {
+				"0": {
+					"offset": [
+						0,
+						0
+					],
+					"skill": "veteran",
+					"policy": "guard"
+				},
+				"1": {
+					"offset": [
+						-23,
+						14
+					],
+					"skill": "veteran",
+					"policy": "guard"
+				},
+				"2": {
+					"offset": [
+						23,
+						14
+					],
+					"skill": "veteran",
+					"policy": "guard"
+				},
+				"3": {
+					"offset": [
+						-46,
+						28
+					],
+					"skill": "veteran",
+					"policy": "engage"
+				},
+				"4": {
+					"offset": [
+						46,
+						28
+					],
+					"skill": "veteran",
+					"policy": "engage"
+				},
+				"5": {
+					"offset": [
+						-69,
+						42
+					],
+					"skill": "veteran",
+					"policy": "guard"
+				},
+				"6": {
+					"offset": [
+						69,
+						42
+					],
+					"skill": "veteran",
+					"policy": "guard"
+				},
+				"7": {
+					"offset": [
+						92,
+						56
+					],
+					"skill": "veteran",
+					"policy": "guard"
+				}
+			}
+		},
+		"north": {
+			"unit": "beta_mixed",
+			"count": 14,
+			"at": [
+				0,
+				600
+			],
+			"heading_deg": 180,
+			"formation": "column",
+			"width_m": 276,
+			"repeat_s": 60,
+			"ramp": {
+				"max_alive": 43,
+				"add": 1,
+				"every": 1,
+				"mix": "light",
+				"lasers": 1,
+				"laser_from": 13,
+				"forts": 1,
+				"fort_from": 26
+			},
+			"orders": [
+				{
+					"do": "advance",
+					"to": [
+						0,
+						2000
+					]
+				}
+			]
+		},
+		"northwest": {
+			"unit": "beta_mixed",
+			"count": 9,
+			"at": [
+				-345,
+				735
+			],
+			"heading_deg": 170,
+			"formation": "cluster",
+			"width_m": 344,
+			"repeat_s": 53,
+			"arrival_s": 13,
+			"ramp": {
+				"max_alive": 39,
+				"add": 1,
+				"every": 1,
+				"mix": "light"
+			},
+			"orders": [
+				{
+					"do": "advance",
+					"to": [
+						-115,
+						1990
+					]
+				}
+			]
+		},
+		"northeast": {
+			"unit": "beta_mixed",
+			"count": 7,
+			"at": [
+				340,
+				460
+			],
+			"heading_deg": 190,
+			"formation": "front",
+			"width_m": 387,
+			"repeat_s": 64,
+			"arrival_s": 31,
+			"ramp": {
+				"max_alive": 35,
+				"add": 1,
+				"every": 1,
+				"mix": "light"
+			},
+			"orders": [
+				{
+					"do": "advance",
+					"to": [
+						105,
+						2045
+					]
+				}
+			]
+		},
+		"east": {
+			"unit": "beta_mixed",
+			"count": 11,
+			"at": [
+				1475,
+				2000
+			],
+			"heading_deg": 270,
+			"formation": "column",
+			"width_m": 242,
+			"repeat_s": 61,
+			"arrival_s": 630,
+			"ramp": {
+				"max_alive": 44,
+				"add": 2,
+				"every": 1,
+				"mix": "light"
+			},
+			"orders": [
+				{
+					"do": "advance",
+					"to": [
+						125,
+						2010
+					]
+				}
+			]
+		},
+		"east_spur": {
+			"unit": "beta_mixed",
+			"count": 7,
+			"at": [
+				1630,
+				1730
+			],
+			"heading_deg": 261,
+			"formation": "cluster",
+			"width_m": 324,
+			"repeat_s": 47,
+			"arrival_s": 651,
+			"ramp": {
+				"max_alive": 31,
+				"add": 1,
+				"every": 1,
+				"mix": "light"
+			},
+			"orders": [
+				{
+					"do": "advance",
+					"to": [
+						55,
+						1890
+					]
+				}
+			]
+		},
+		"relief": {
+			"unit": "mbt",
+			"count": 12,
+			"at": [
+				0,
+				2300
+			],
+			"heading_deg": 0,
+			"formation": "column",
+			"spacing_m": 18,
+			"reserve": true,
+			"orders": [
+				{
+					"do": "move",
+					"to": [
+						0,
+						2090
+					]
+				}
+			]
+		},
+		"west": {
+			"unit": "beta_mixed",
+			"count": 25,
+			"at": [
+				-1460,
+				2000
+			],
+			"heading_deg": 90,
+			"formation": "column",
+			"width_m": 287,
+			"repeat_s": 60,
+			"arrival_s": 1095,
+			"ramp": {
+				"max_alive": 73,
+				"add": 5,
+				"every": 1,
+				"mix": "tank"
+			},
+			"orders": [
+				{
+					"do": "advance",
+					"to": [
+						-65,
+						2015
+					]
+				}
+			]
+		},
+		"west_spur": {
+			"unit": "beta_mixed",
+			"count": 17,
+			"at": [
+				-1580,
+				2170
+			],
+			"heading_deg": 84,
+			"formation": "cluster",
+			"width_m": 370,
+			"repeat_s": 49,
+			"arrival_s": 1108,
+			"ramp": {
+				"max_alive": 57,
+				"add": 4,
+				"every": 1,
+				"mix": "tank"
+			},
+			"orders": [
+				{
+					"do": "advance",
+					"to": [
+						-135,
+						2075
+					]
+				}
+			]
+		},
+		"surge": {
+			"unit": "beta_mixed",
+			"count": 96,
+			"at": [
+				0,
+				450
+			],
+			"heading_deg": 180,
+			"formation": "column",
+			"width_m": 348,
+			"repeat_s": 600,
+			"arrival_s": 1410,
+			"ramp": {
+				"max_alive": 96,
+				"add": 0,
+				"every": 1,
+				"mix": "tank"
+			},
+			"orders": [
+				{
+					"do": "wait",
+					"seconds": 305
+				},
+				{
+					"do": "advance",
+					"to": [
+						0,
+						2010
+					]
+				}
+			]
+		},
+		"surge_left": {
+			"unit": "beta_mixed",
+			"count": 78,
+			"at": [
+				-400,
+				425
+			],
+			"heading_deg": 167,
+			"formation": "cluster",
+			"width_m": 392,
+			"repeat_s": 600,
+			"arrival_s": 1410,
+			"ramp": {
+				"max_alive": 78,
+				"add": 0,
+				"every": 1,
+				"mix": "tank"
+			},
+			"orders": [
+				{
+					"do": "wait",
+					"seconds": 312
+				},
+				{
+					"do": "advance",
+					"to": [
+						-96,
+						1950
+					]
+				}
+			]
+		},
+		"surge_right": {
+			"unit": "beta_mixed",
+			"count": 66,
+			"at": [
+				391,
+				385
+			],
+			"heading_deg": 193,
+			"formation": "column",
+			"width_m": 324,
+			"repeat_s": 600,
+			"arrival_s": 1410,
+			"ramp": {
+				"max_alive": 66,
+				"add": 0,
+				"every": 1,
+				"mix": "tank"
+			},
+			"orders": [
+				{
+					"do": "wait",
+					"seconds": 316
+				},
+				{
+					"do": "advance",
+					"to": [
+						69,
+						1970
+					]
+				}
+			]
+		},
+		"lark": {
+			"unit": "f4",
+			"count": 4,
+			"at": [
+				0,
+				2000
+			],
+			"arrival_s": 810,
+			"heading_deg": 0,
+			"formation": "line",
+			"spacing_m": 120,
+			"orders": [
+				{
+					"do": "hold"
+				}
+			],
+			"slots": {
+				"0": {
+					"offset": [
+						-225,
+						38
+					],
+					"skill": "veteran",
+					"policy": "guard"
+				},
+				"1": {
+					"offset": [
+						-158,
+						38
+					],
+					"skill": "veteran",
+					"policy": "guard"
+				},
+				"2": {
+					"offset": [
+						158,
+						38
+					],
+					"skill": "veteran",
+					"policy": "guard"
+				},
+				"3": {
+					"offset": [
+						225,
+						38
+					],
+					"skill": "veteran",
+					"policy": "guard"
+				}
+			}
+		}
+	},
+	"objectives": [
+		{
+			"id": "last_watch",
+			"type": "protect",
+			"group": "raven",
+			"min_alive": 1.0,
+			"seconds": 1800.0
+		}
+	],
+	"events": [
+		{
+			"id": "hold",
+			"when": "time",
+			"value": 0.0,
+			"action": "stage",
+			"cue": "survive",
+			"text": "Keep one Raven TSF flying until our tanks arrive at 30:00.",
+			"to": [
+				0.0,
+				2000.0
+			],
+			"radio": "Raven, this is CP. The tanks are still half an hour out. I need you to hold the junction on South Avenue."
+		},
+		{
+			"id": "first_contact",
+			"when": "time",
+			"value": 8,
+			"action": "signal",
+			"radio": "Look north, towards the crater. See that dust coming down the avenue? That's the first lot."
+		},
+		{
+			"id": "supply_orders",
+			"when": "time",
+			"value": 16,
+			"action": "signal",
+			"radio": "We're sending two supply pods every five minutes. Drop zone's 150 metres south of the junction."
+		},
+		{
+			"id": "supply_use",
+			"when": "time",
+			"value": 25,
+			"action": "signal",
+			"radio": "Set down within fifteen metres of a pod and hold still for four seconds. Watch each other's backs while you reload."
+		},
+		{
+			"id": "call_east",
+			"when": "time",
+			"value": 630.0,
+			"action": "signal",
+			"cue": "east",
+			"radio": "Raven, check the east road. Another herd just turned the corner. Keep someone covering the avenue."
+		},
+		{
+			"id": "call_laser",
+			"when": "time",
+			"value": 721.0,
+			"action": "signal",
+			"cue": "laser",
+			"radio": "Laser-class spotted to the north. Stay down in the streets. Use the buildings for cover."
+		},
+		{
+			"id": "lark_linkup",
+			"when": "time",
+			"value": 810.0,
+			"action": "signal",
+			"cue": "reinforce",
+			"radio": "Four Phantoms coming in on your flanks. That's Lark. Let them take the side roads."
+		},
+		{
+			"id": "call_halfway",
+			"when": "time",
+			"value": 900.0,
+			"action": "signal",
+			"cue": "halfway",
+			"radio": "Fifteen minutes, Raven. You're halfway there. Check your ammo while you've got a chance."
+		},
+		{
+			"id": "west_road",
+			"when": "time",
+			"value": 1095.0,
+			"action": "signal",
+			"cue": "west",
+			"radio": "Tank-class on the west road. They're heading straight for the junction."
+		},
+		{
+			"id": "call_fort",
+			"when": "time",
+			"value": 1513.0,
+			"action": "signal",
+			"cue": "fort",
+			"radio": "Fort-class coming down South Avenue. Give it room and watch those legs."
+		},
+		{
+			"id": "crater_warning",
+			"when": "time",
+			"value": 1410.0,
+			"action": "stage",
+			"cue": "north",
+			"text": "A second herd is massing at the crater. Keep the junction clear.",
+			"to": [
+				0.0,
+				450.0
+			],
+			"radio": "Raven, take a look at the crater. There's another herd gathering up there. Two hundred, maybe more."
+		},
+		{
+			"id": "call_five_min",
+			"when": "time",
+			"value": 1500.0,
+			"action": "signal",
+			"cue": "five_min",
+			"radio": "Our tanks are five minutes out. Keep the south road clear for them."
+		},
+		{
+			"id": "crater_surge",
+			"when": "time",
+			"value": 1715.0,
+			"action": "stage",
+			"text": "Another mass coming down South Avenue. Hold until 30:00.",
+			"cue": "mass",
+			"to": [
+				0.0,
+				450.0
+			],
+			"radio": "They're moving! Watch both sides of the avenue, Raven. They're coming round the buildings."
+		},
+		{
+			"id": "call_one_min",
+			"when": "time",
+			"value": 1740.0,
+			"action": "signal",
+			"cue": "one_min",
+			"radio": "One minute, Raven. The column's just south of you."
+		},
+		{
+			"id": "call_ten",
+			"when": "time",
+			"value": 1790.0,
+			"action": "signal",
+			"cue": "ten",
+			"radio": "Ten seconds. You should see our tanks any moment now."
+		},
+		{
+			"id": "last_machine",
+			"when": "loss",
+			"source": "raven",
+			"value": 87.0,
+			"action": "signal",
+			"cue": "last",
+			"radio": "Raven, you're the last one I've got. Stay alive. Let the others come to you."
+		},
+		{
+			"id": "ground_relief",
+			"when": "protected",
+			"source": "raven",
+			"action": "spawn",
+			"target": "relief"
+		},
+		{
+			"id": "relief_on_station",
+			"when": "time",
+			"after": "ground_relief",
+			"value": 0.0,
+			"action": "win",
+			"cue": "relieved",
+			"radio": "Raven, the tanks are at the junction. They've got it from here. Bring it home."
+		}
+	],
+	"supply": {
+		"interval_s": 300,
+		"at": [
+			0,
+			2150
+		]
+	}
+}

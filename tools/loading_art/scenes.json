@@ -1,0 +1,613 @@
+{
+ "_doc": "The scenes the loading screen art is photographed in (tools/loading_art/shoot.gd has the 'shots' format; the rest as data/debug_scenes.json).",
+ "presets": [
+  {
+   "id": "la_beach",
+   "zone": "hive_naval",
+   "start": {
+    "x": 400.0,
+    "z": 7300.0,
+    "yaw": 0.0
+   },
+   "weather": "dusk",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -34,
+      -6
+     ],
+     "post": true,
+     "face": -8,
+     "livery": "IMPERIAL WHITE",
+     "tough": true,
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      26,
+      -30
+     ],
+     "post": true,
+     "face": 12,
+     "livery": "IMPERIAL WHITE",
+     "tough": true,
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "args": [
+    "--debug-scene=la_beach",
+    "--chase",
+    "--auto=allies",
+    "--livery=IMPERIAL WHITE",
+    "--pintle=empty"
+   ],
+   "shots": [
+    {
+     "n": "b",
+     "t": 9,
+     "rel": "start",
+     "eye": [
+      36,
+      4,
+      40
+     ],
+     "at": [
+      -2,
+      12,
+      -6
+     ],
+     "fov": 50
+    }
+   ],
+   "name": "LOADING ART: la_beach",
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "chase"
+  },
+  {
+   "id": "la_wall",
+   "zone": "seawall",
+   "start": {
+    "x": 0.0,
+    "z": -8900.0,
+    "yaw": 0.0
+   },
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -34,
+      -14
+     ],
+     "post": true,
+     "face": -8,
+     "livery": "IMPERIAL WHITE",
+     "tough": true,
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      30,
+      -22
+     ],
+     "post": true,
+     "face": 12,
+     "livery": "IMPERIAL WHITE",
+     "tough": true,
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "args": [
+    "--debug-scene=la_wall",
+    "--chase",
+    "--auto=allies",
+    "--livery=UN BLUE",
+    "--pintle=empty"
+   ],
+   "shots": [
+    {
+     "n": "c",
+     "t": 9,
+     "rel": "start",
+     "eye": [
+      -62,
+      6,
+      12
+     ],
+     "at": [
+      60,
+      26,
+      -34
+     ],
+     "fov": 55
+    },
+    {
+     "n": "d",
+     "t": 10,
+     "rel": "start",
+     "eye": [
+      -66,
+      4,
+      30
+     ],
+     "at": [
+      30,
+      30,
+      -40
+     ],
+     "fov": 55
+    }
+   ],
+   "name": "LOADING ART: la_wall",
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "chase"
+  },
+  {
+   "id": "la_city",
+   "zone": "city_lab",
+   "start": {
+    "x": 330,
+    "z": 65,
+    "yaw": 90
+   },
+   "weather": "dusk",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -12,
+      45
+     ],
+     "post": true,
+     "face": 0,
+     "livery": "IMPERIAL WHITE",
+     "tough": true,
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      10,
+      90
+     ],
+     "post": true,
+     "face": 0,
+     "livery": "IMPERIAL WHITE",
+     "tough": true,
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "args": [
+    "--debug-scene=la_city",
+    "--chase",
+    "--auto=allies",
+    "--livery=NIGHT OPS",
+    "--pintle=empty"
+   ],
+   "shots": [
+    {
+     "n": "b",
+     "t": 9,
+     "rel": "start",
+     "eye": [
+      -6,
+      2.2,
+      -36
+     ],
+     "at": [
+      -5,
+      17,
+      30
+     ],
+     "fov": 55
+    }
+   ],
+   "name": "LOADING ART: la_city",
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "chase"
+  },
+  {
+   "id": "la_fields",
+   "zone": "takane",
+   "start": "start_1",
+   "weather": "clear",
+   "player": {
+    "state": "noe",
+    "speed": 120,
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -40,
+      30
+     ],
+     "livery": "IMPERIAL WHITE",
+     "tough": true,
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      40,
+      20
+     ],
+     "livery": "IMPERIAL WHITE",
+     "tough": true,
+     "pylons": "empty"
+    },
+    {
+     "slot": 4,
+     "at": [
+      0,
+      70
+     ],
+     "livery": "IMPERIAL WHITE",
+     "tough": true,
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "args": [
+    "--debug-scene=la_fields",
+    "--chase",
+    "--auto=cruise",
+    "--livery=IMPERIAL WHITE",
+    "--pintle=empty"
+   ],
+   "shots": [
+    {
+     "n": "d1",
+     "t": 8,
+     "rel": "player",
+     "eye": [
+      -20,
+      4,
+      -34
+     ],
+     "at": [
+      12,
+      9,
+      60
+     ],
+     "fov": 48,
+     "taa": false
+    },
+    {
+     "n": "d2",
+     "t": 10,
+     "rel": "player",
+     "eye": [
+      -20,
+      4,
+      -34
+     ],
+     "at": [
+      12,
+      9,
+      60
+     ],
+     "fov": 48,
+     "taa": false
+    },
+    {
+     "n": "d3",
+     "t": 12,
+     "rel": "player",
+     "eye": [
+      -20,
+      4,
+      -34
+     ],
+     "at": [
+      12,
+      9,
+      60
+     ],
+     "fov": 48,
+     "taa": false
+    },
+    {
+     "n": "d4",
+     "t": 14,
+     "rel": "player",
+     "eye": [
+      -20,
+      4,
+      -34
+     ],
+     "at": [
+      12,
+      9,
+      60
+     ],
+     "fov": 48,
+     "taa": false
+    },
+    {
+     "n": "d5",
+     "t": 16,
+     "rel": "player",
+     "eye": [
+      -20,
+      4,
+      -34
+     ],
+     "at": [
+      12,
+      9,
+      60
+     ],
+     "fov": 48,
+     "taa": false
+    }
+   ],
+   "name": "LOADING ART: la_fields",
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "chase"
+  },
+  {
+   "id": "la_storm",
+   "zone": "kitayama",
+   "start": {
+    "x": 600,
+    "z": 9600,
+    "yaw": 0
+   },
+   "weather": "storm",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -30,
+      18
+     ],
+     "post": true,
+     "face": -6,
+     "livery": "DESERT",
+     "tough": true,
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      28,
+      26
+     ],
+     "post": true,
+     "face": 8,
+     "livery": "DESERT",
+     "tough": true,
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "args": [
+    "--debug-scene=la_storm",
+    "--chase",
+    "--auto=allies",
+    "--livery=DESERT",
+    "--pintle=empty"
+   ],
+   "shots": [
+    {
+     "n": "b1",
+     "t": 11.3,
+     "rel": "start",
+     "eye": [
+      -34,
+      3,
+      52
+     ],
+     "at": [
+      -14,
+      15,
+      0
+     ],
+     "fov": 50
+    },
+    {
+     "n": "b2",
+     "t": 12.6,
+     "rel": "start",
+     "eye": [
+      -34,
+      3,
+      52
+     ],
+     "at": [
+      -14,
+      15,
+      0
+     ],
+     "fov": 50
+    },
+    {
+     "n": "b3",
+     "t": 13.9,
+     "rel": "start",
+     "eye": [
+      -34,
+      3,
+      52
+     ],
+     "at": [
+      -14,
+      15,
+      0
+     ],
+     "fov": 50
+    },
+    {
+     "n": "b4",
+     "t": 15.2,
+     "rel": "start",
+     "eye": [
+      -34,
+      3,
+      52
+     ],
+     "at": [
+      -14,
+      15,
+      0
+     ],
+     "fov": 50
+    }
+   ],
+   "name": "LOADING ART: la_storm",
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "chase"
+  },
+  {
+   "id": "la_carrier",
+   "name": "LOADING ART: la_carrier",
+   "goto": "res://scenes/carrier/carrier_launch.tscn",
+   "args": [
+    "--carrier-cam=director",
+    "--carrier-tod=night",
+    "--carrier-ui=off",
+    "--tsf=f4"
+   ],
+   "shots": [
+    {
+     "n": "deck",
+     "t": 10.5,
+     "rel": "game",
+     "fov": 34,
+     "taa": false
+    },
+    {
+     "n": "deck2",
+     "t": 11.3,
+     "rel": "game",
+     "fov": 40,
+     "taa": false
+    },
+    {
+     "n": "deck3",
+     "t": 9.4,
+     "rel": "game",
+     "fov": 36,
+     "taa": false
+    }
+   ]
+  },
+  {
+   "id": "la_hangar",
+   "name": "LOADING ART: la_hangar",
+   "args": [
+    "--mission=tutorial_02",
+    "--auto=story",
+    "--chase",
+    "--basecam=bays",
+    "--livery=IMPERIAL WHITE",
+    "--pintle=empty",
+    "--tsf=f4"
+   ],
+   "shots": [
+    {
+     "n": "a",
+     "t": 3,
+     "rel": "hangar",
+     "eye": [
+      -12,
+      6,
+      4
+     ],
+     "at": [
+      16,
+      14,
+      60
+     ],
+     "fov": 62
+    },
+    {
+     "n": "b",
+     "t": 4,
+     "rel": "hangar",
+     "eye": [
+      6,
+      3,
+      8
+     ],
+     "at": [
+      -18,
+      16,
+      50
+     ],
+     "fov": 55
+    },
+    {
+     "n": "c",
+     "t": 5,
+     "rel": "hangar",
+     "eye": [
+      0,
+      5,
+      100
+     ],
+     "at": [
+      2,
+      14,
+      0
+     ],
+     "fov": 60
+    }
+   ]
+  }
+ ]
+}

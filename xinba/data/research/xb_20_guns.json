@@ -1,0 +1,161 @@
+{
+  "tree": "xb_guns",
+  "name": "GUNS / 枪炮",
+  "order": 20,
+  "desc": "Gun development. Type 87 equipment starts unlocked. / 枪炮研发，初始 87 系免费。",
+  "nodes": [
+    {
+      "id": "xb_gun_amws21",
+      "name": "AMWS-21",
+      "desc": "AMWS-21 突击炮 · 美系 · 均衡  ·  1 级 / US · General purpose  ·  Tier 1",
+      "cost": {
+        "xb_sl": 250
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_gun_type82",
+      "name": "Type 82",
+      "desc": "82 式突击炮 · 中系 · 重弹  ·  1 级 / CN · High impact  ·  Tier 1",
+      "cost": {
+        "xb_sl": 250
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_gun_gws9",
+      "name": "GWS-9",
+      "desc": "GWS-9 突击炮 · 欧系 · 快速换弹  ·  1 级 / EU · Fast reload  ·  Tier 1",
+      "cost": {
+        "xb_sl": 250
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_gun_j11ac",
+      "name": "J-11 AC",
+      "desc": "歼-11 双管炮 · 中系 · 重弹改进  ·  2 级 / CN · Improved impact  ·  Tier 2",
+      "cost": {
+        "xb_sl": 500
+      },
+      "requires": [
+        "xb_gun_type82"
+      ]
+    },
+    {
+      "id": "xb_gun_a97",
+      "name": "A-97",
+      "desc": "A-97 突击炮 · 苏系 · 高射速  ·  1 级 / SU · High cyclic rate  ·  Tier 1",
+      "cost": {
+        "xb_sl": 250
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_gun_yf23ac",
+      "name": "XAMWS-24",
+      "desc": "XAMWS-24 试制突击炮 · 美系 · 持续作战  ·  2 级 / US · Sustained fire  ·  Tier 2",
+      "cost": {
+        "xb_sl": 500
+      },
+      "requires": [
+        "xb_gun_amws21"
+      ]
+    },
+    {
+      "id": "xb_gun_amws120",
+      "name": "AMWS-21/120",
+      "desc": "AMWS-21/120 支援突击炮 / US · 120 mm support  ·  Tier 3",
+      "cost": {
+        "xb_sl": 1250
+      },
+      "requires": [
+        "xb_gun_yf23ac"
+      ]
+    },
+    {
+      "id": "xb_gun_j36ac",
+      "name": "J-36 AC",
+      "desc": "歼-36 双管炮 · 中系 · 高速重弹  ·  3 级 / CN · Heavy penetrator  ·  Tier 3",
+      "cost": {
+        "xb_sl": 750
+      },
+      "requires": [
+        "xb_gun_j11ac"
+      ]
+    },
+    {
+      "id": "xb_gun_amws21s",
+      "name": "AMWS-21 Support",
+      "desc": "AMWS-21 支援型 · 美军 · 双管支援炮 / US support cannon",
+      "cost": {
+        "xb_sl": 350
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_gun_mk57",
+      "name": "Mk.57",
+      "desc": "Mk.57 中队支援炮 · 中队支援 · 穿甲火力 / Squad fire support",
+      "cost": {
+        "xb_sl": 600
+      },
+      "requires": [
+        "xb_gun_amws21s"
+      ]
+    },
+    {
+      "id": "xb_gun_jf120",
+      "name": "JF-120",
+      "desc": "枭龙 JF-120 · 中华战线 · 重火力支援 / TUF heavy support",
+      "cost": {
+        "xb_sl": 850
+      },
+      "requires": [
+        "xb_gun_mk57"
+      ]
+    },
+    {
+      "id": "xb_gun_j36l",
+      "name": "J-36L",
+      "desc": "歼-36L 蓝光长枪 · 中华战线 · 定向能武器 / Directed energy",
+      "cost": {
+        "xb_sl": 950
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_gun_oth1200",
+      "name": "1200 mm OTH",
+      "desc": "1200 mm OTH 炮 · 日本帝国 · 重炮试验 / Heavy artillery trial",
+      "cost": {
+        "xb_sl": 1450
+      },
+      "requires": [
+        "xb_gun_j36l"
+      ]
+    },
+    {
+      "id": "xb_gun_rail99",
+      "name": "Type 99 EM",
+      "desc": "99 式电磁炮 · 日本帝国 · 电磁投射试验 / Railgun trials",
+      "cost": {
+        "xb_sl": 1500
+      },
+      "requires": [
+        "xb_gun_oth1200"
+      ]
+    },
+    {
+      "id": "xb_gun_a97m2b",
+      "name": "97M2B",
+      "desc": "97M2B 突击炮 · 苏系 · 强化射速  ·  2 级 / SU · Rapid fire  ·  Tier 2",
+      "cost": {
+        "xb_sl": 500
+      },
+      "requires": [
+        "xb_gun_a97"
+      ]
+    }
+  ]
+}

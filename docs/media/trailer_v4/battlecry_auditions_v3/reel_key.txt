@@ -1,0 +1,17 @@
+TAKE 01  cry3_cp-lily_t6.wav
+TAKE 02  cry3_hayabusa-laura_t6.wav
+TAKE 03  cry3_sarah_t2.wav
+TAKE 04  cry3_tachibana_t2.wav
+TAKE 05  cry3_tachibana_t6.wav
+TAKE 06  cry3_tsukikage-jessica_t2.wav
+TAKE 07  cry3_tsukikage-jessica_t4.wav
+TAKE 08  cry3b_morishita-kurea_t3.wav
+TAKE 09  cry3b_sarah_t3.wav
+TAKE 10  cry3b_sarah_t4.wav
+TAKE 11  cry3b_sarah_t5.wav
+TAKE 12  cry3b_tachibana_t2.wav
+TAKE 13  cry3b_tachibana_t4.wav
+TAKE 14  cry3b_tsukikage-jessica_t2.wav
+TAKE 15  cry3b_tsukikage-jessica_t3.wav
+TAKE 16  cry3b_tsukikage-jessica_t5.wav
+TAKE 17  cry3b_tsukikage-jessica_t6.wav

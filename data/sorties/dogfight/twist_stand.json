@@ -1,0 +1,10 @@
+{
+ "stage": "twist",
+ "id": "stand",
+ "name": "TO THE LAST",
+ "about": "They never break off.",
+ "threat": 1,
+ "tsf_fight": {
+  "break": false
+ }
+}

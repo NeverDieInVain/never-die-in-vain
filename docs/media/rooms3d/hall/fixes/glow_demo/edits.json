@@ -1,0 +1,5 @@
+{"edits": [
+  {"prop": "lantern_w", "move": [3.0, 0, -2.0], "about": "the west floor lantern 3 m east, 2 m north: its glow pool goes with it"},
+  {"prop": "candles_e2", "move": [0.8, 0, 0], "about": "the east candle group slid 0.8 m east along the table: its floor reflection goes with it"}
+ ],
+ "crops": [["lantern_w", [180, 560, 400, 790]], ["candles_e2", [880, 420, 1120, 620]]]}

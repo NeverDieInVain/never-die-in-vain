@@ -1,0 +1,478 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2047" viewBox="0 0 2000 2047" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#f3f0e8"/>
+<text x="26" y="28" font-size="26" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">NEVER DIE IN VAIN  -  LOBBY FLOORPLAN (planning draft)</text>
+<text x="26" y="58" font-size="13.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">The ORIGINAL HUB, top-down: one room, five doors, as it stood before the continuous lobby. Units are game world pixels (hub.png, 1536 x 1024; a pilot is 28 px wide; walking pace 150 px/s).</text>
+<text x="26" y="76" font-size="13.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">Nothing here changes the game: it is the proposal to review before the lobby is rebuilt.  Axis numbers are world coordinates.</text>
+<rect x="260" y="218" width="984" height="674" rx="0" fill="#3a4254"/>
+<rect x="75" y="528" width="1374" height="364" rx="0" fill="#3a4254"/>
+<rect x="292" y="250" width="920" height="610" rx="0" fill="#ffffff"/>
+<rect x="107" y="560" width="1310" height="300" rx="0" fill="#ffffff"/>
+<line x1="392" y1="250" x2="392" y2="860" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="492" y1="250" x2="492" y2="860" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="592" y1="250" x2="592" y2="860" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="692" y1="250" x2="692" y2="860" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="792" y1="250" x2="792" y2="860" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="892" y1="250" x2="892" y2="860" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="992" y1="250" x2="992" y2="860" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="1092" y1="250" x2="1092" y2="860" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="1192" y1="250" x2="1192" y2="860" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="192" y1="560" x2="192" y2="860" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="292" y1="560" x2="292" y2="860" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="1292" y1="560" x2="1292" y2="860" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="1392" y1="560" x2="1392" y2="860" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="292" y1="260" x2="1212" y2="260" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="292" y1="360" x2="1212" y2="360" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="292" y1="460" x2="1212" y2="460" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="107" y1="560" x2="1417" y2="560" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="107" y1="660" x2="1417" y2="660" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<line x1="107" y1="760" x2="1417" y2="760" fill="none" stroke="#e8eaf0" stroke-width="1"/>
+<rect x="660" y="860" width="200" height="85" rx="0" fill="#ffffff" stroke="#56617a" stroke-width="1.2"/>
+<line x1="660" y1="877" x2="860" y2="877" fill="none" stroke="#56617a" stroke-width="1"/>
+<line x1="660" y1="894" x2="860" y2="894" fill="none" stroke="#56617a" stroke-width="1"/>
+<line x1="660" y1="911" x2="860" y2="911" fill="none" stroke="#56617a" stroke-width="1"/>
+<line x1="660" y1="928" x2="860" y2="928" fill="none" stroke="#56617a" stroke-width="1"/>
+<rect x="672" y="945" width="180" height="105" rx="0" fill="#ffffff" stroke="#56617a" stroke-width="1.2"/>
+<rect x="562" y="405" width="400" height="360" rx="0" fill="none" stroke="#d9b45a" stroke-width="1.5" stroke-dasharray="8 5"/>
+<rect x="142" y="630" width="305" height="205" rx="0" fill="none" stroke="#d9b45a" stroke-width="1.5" stroke-dasharray="8 5"/>
+<rect x="1042" y="460" width="375" height="400" rx="0" fill="none" stroke="#d9b45a" stroke-width="1.5" stroke-dasharray="8 5"/>
+<text x="1229" y="620" font-size="22" fill="#b0a780" text-anchor="middle" dominant-baseline="central" font-weight="bold">FREE FLOOR</text>
+<text x="1229" y="646" font-size="13" fill="#b0a780" text-anchor="middle" dominant-baseline="central">the east mat: nothing on it today</text>
+<text x="1229" y="664" font-size="13" fill="#b0a780" text-anchor="middle" dominant-baseline="central">(about 370 x 400 px)</text>
+<rect x="644" y="463" width="233" height="209" rx="3" fill="#dde2ec" stroke="#56617a" stroke-width="1.5"/>
+<text x="760.5" y="619.5" font-size="20" fill="#222a38" text-anchor="middle" dominant-baseline="central">MESS TABLE</text>
+<rect x="668" y="444" width="40" height="40" rx="6" fill="#edf0f6" stroke="#56617a" stroke-width="1.2"/>
+<rect x="743" y="444" width="40" height="40" rx="6" fill="#edf0f6" stroke="#56617a" stroke-width="1.2"/>
+<rect x="813" y="444" width="40" height="40" rx="6" fill="#edf0f6" stroke="#56617a" stroke-width="1.2"/>
+<rect x="609" y="506" width="40" height="40" rx="6" fill="#edf0f6" stroke="#56617a" stroke-width="1.2"/>
+<rect x="609" y="571" width="40" height="40" rx="6" fill="#edf0f6" stroke="#56617a" stroke-width="1.2"/>
+<rect x="609" y="635" width="40" height="40" rx="6" fill="#edf0f6" stroke="#56617a" stroke-width="1.2"/>
+<rect x="871" y="506" width="40" height="40" rx="6" fill="#edf0f6" stroke="#56617a" stroke-width="1.2"/>
+<rect x="871" y="571" width="40" height="40" rx="6" fill="#edf0f6" stroke="#56617a" stroke-width="1.2"/>
+<rect x="871" y="635" width="40" height="40" rx="6" fill="#edf0f6" stroke="#56617a" stroke-width="1.2"/>
+<rect x="668" y="685" width="40" height="40" rx="6" fill="#edf0f6" stroke="#56617a" stroke-width="1.2"/>
+<rect x="743" y="685" width="40" height="40" rx="6" fill="#edf0f6" stroke="#56617a" stroke-width="1.2"/>
+<rect x="813" y="685" width="40" height="40" rx="6" fill="#edf0f6" stroke="#56617a" stroke-width="1.2"/>
+<rect x="182" y="610" width="190" height="85" rx="3" fill="#dde2ec" stroke="#56617a" stroke-width="1.5"/>
+<text x="277" y="652.5" font-size="16" fill="#222a38" text-anchor="middle" dominant-baseline="central">SOFA</text>
+<rect x="212" y="705" width="120" height="90" rx="3" fill="#dde2ec" stroke="#56617a" stroke-width="1.5"/>
+<text x="272" y="742" font-size="12" fill="#222a38" text-anchor="middle" dominant-baseline="central">COFFEE</text>
+<text x="272" y="766" font-size="12" fill="#222a38" text-anchor="middle" dominant-baseline="central">TABLE</text>
+<rect x="364" y="670" width="66" height="145" rx="3" fill="#dde2ec" stroke="#56617a" stroke-width="1.5"/>
+<text x="397" y="680.5" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central">ARMCHAIR</text>
+<rect x="332" y="178" width="245" height="137" rx="3" fill="#dde2ec" stroke="#56617a" stroke-width="1.5"/>
+<rect x="390" y="285" width="114" height="70" rx="3" fill="#dde2ec" stroke="#56617a" stroke-width="1.5"/>
+<rect x="942" y="185" width="195" height="125" rx="3" fill="#dde2ec" stroke="#56617a" stroke-width="1.5"/>
+<rect x="1137" y="205" width="45" height="90" rx="3" fill="#dde2ec" stroke="#56617a" stroke-width="1.5"/>
+<text x="1159.5" y="250" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central">shelf</text>
+<rect x="1012" y="282" width="55" height="48" rx="3" fill="#dde2ec" stroke="#56617a" stroke-width="1.5"/>
+<text x="1039.5" y="306" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central">chair</text>
+<rect x="1222" y="255" width="52" height="55" rx="3" fill="#dde2ec" stroke="#56617a" stroke-width="1.5"/>
+<text x="1248" y="282.5" font-size="11" fill="#222a38" text-anchor="middle" dominant-baseline="central">crate</text>
+<rect x="314" y="389" width="36" height="32" rx="3" fill="#dde2ec" stroke="#56617a" stroke-width="1.5"/>
+<rect x="1116" y="389" width="36" height="32" rx="3" fill="#dde2ec" stroke="#56617a" stroke-width="1.5"/>
+<rect x="499" y="782" width="36" height="32" rx="3" fill="#dde2ec" stroke="#56617a" stroke-width="1.5"/>
+<rect x="982" y="816" width="36" height="32" rx="3" fill="#dde2ec" stroke="#56617a" stroke-width="1.5"/>
+<circle cx="617" cy="230" r="20" fill="#cfe8c9" stroke="#4f8a45" stroke-width="1.5"/>
+<circle cx="897" cy="230" r="20" fill="#cfe8c9" stroke="#4f8a45" stroke-width="1.5"/>
+<circle cx="102" cy="542" r="20" fill="#cfe8c9" stroke="#4f8a45" stroke-width="1.5"/>
+<circle cx="102" cy="820" r="20" fill="#cfe8c9" stroke="#4f8a45" stroke-width="1.5"/>
+<circle cx="1247" cy="530" r="20" fill="#cfe8c9" stroke="#4f8a45" stroke-width="1.5"/>
+<circle cx="1377" cy="828" r="20" fill="#cfe8c9" stroke="#4f8a45" stroke-width="1.5"/>
+<circle cx="537" cy="965" r="20" fill="#cfe8c9" stroke="#4f8a45" stroke-width="1.5"/>
+<circle cx="270" cy="190" r="7" fill="#ffe9a8" stroke="#b38a00" stroke-width="1.3"/>
+<circle cx="670" cy="165" r="7" fill="#ffe9a8" stroke="#b38a00" stroke-width="1.3"/>
+<circle cx="849" cy="165" r="7" fill="#ffe9a8" stroke="#b38a00" stroke-width="1.3"/>
+<circle cx="1247" cy="188" r="7" fill="#ffe9a8" stroke="#b38a00" stroke-width="1.3"/>
+<circle cx="113" cy="490" r="7" fill="#ffe9a8" stroke="#b38a00" stroke-width="1.3"/>
+<circle cx="1405" cy="490" r="7" fill="#ffe9a8" stroke="#b38a00" stroke-width="1.3"/>
+<circle cx="85" cy="690" r="7" fill="#ffe9a8" stroke="#b38a00" stroke-width="1.3"/>
+<circle cx="1433" cy="692" r="7" fill="#ffe9a8" stroke="#b38a00" stroke-width="1.3"/>
+<circle cx="288" cy="926" r="7" fill="#ffe9a8" stroke="#b38a00" stroke-width="1.3"/>
+<circle cx="618" cy="905" r="7" fill="#ffe9a8" stroke="#b38a00" stroke-width="1.3"/>
+<circle cx="899" cy="905" r="7" fill="#ffe9a8" stroke="#b38a00" stroke-width="1.3"/>
+<rect x="725.05" y="221" width="79.9" height="30" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.6"/>
+<line x1="725.05" y1="236" x2="725.05" y2="315.9" fill="none" stroke="#8a5a2b" stroke-width="3"/>
+<path d="M 804.95 236 A 79.9 79.9 0 0 1 725.05 315.9" fill="none" stroke="#8a5a2b" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="707.32" y="146" width="115.36" height="46" rx="5" fill="#f3f0e8" stroke="#d8d2c2" stroke-width="1"/>
+<text x="765" y="180" font-size="17" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">BRIEFING</text>
+<text x="765" y="160" font-size="12" fill="#5a6478" text-anchor="middle" dominant-baseline="central">> Briefing room</text>
+<rect x="159.4" y="542" width="61.2" height="30" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.6"/>
+<line x1="159.4" y1="557" x2="159.4" y2="618.2" fill="none" stroke="#8a5a2b" stroke-width="3"/>
+<path d="M 220.6 557 A 61.2 61.2 0 0 1 159.4 618.2" fill="none" stroke="#8a5a2b" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="48.32" y="467" width="283.36" height="46" rx="5" fill="#f3f0e8" stroke="#d8d2c2" stroke-width="1"/>
+<text x="190" y="501" font-size="17" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">QUARTERS</text>
+<text x="190" y="481" font-size="12" fill="#5a6478" text-anchor="middle" dominant-baseline="central">> Quarters corridor (bedrooms, WARDROBE)</text>
+<rect x="1308.4" y="542" width="61.2" height="30" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.6"/>
+<line x1="1308.4" y1="557" x2="1308.4" y2="618.2" fill="none" stroke="#8a5a2b" stroke-width="3"/>
+<path d="M 1369.6 557 A 61.2 61.2 0 0 1 1308.4 618.2" fill="none" stroke="#8a5a2b" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="1244.36" y="467" width="189.28" height="46" rx="5" fill="#f3f0e8" stroke="#d8d2c2" stroke-width="1"/>
+<text x="1339" y="501" font-size="17" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">C.O. OFFICE</text>
+<text x="1339" y="481" font-size="12" fill="#5a6478" text-anchor="middle" dominant-baseline="central">> Captain Kurenai's office</text>
+<rect x="346.75" y="875" width="76.5" height="30" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.6"/>
+<line x1="346.75" y1="890" x2="346.75" y2="813.5" fill="none" stroke="#8a5a2b" stroke-width="3"/>
+<path d="M 346.75 813.5 A 76.5 76.5 0 0 1 423.25 890" fill="none" stroke="#8a5a2b" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="270.2" y="932" width="229.6" height="46" rx="5" fill="#f3f0e8" stroke="#d8d2c2" stroke-width="1"/>
+<text x="385" y="946" font-size="17" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">HALL OF HEROES</text>
+<text x="385" y="966" font-size="12" fill="#5a6478" text-anchor="middle" dominant-baseline="central">> Hall of Heroes (wall of names)</text>
+<text x="760" y="1000" font-size="18" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">HANGAR</text>
+<text x="760" y="1020" font-size="12" fill="#5a6478" text-anchor="middle" dominant-baseline="central">open stairs down to the Hangar</text>
+<rect x="332" y="178" width="245" height="137" rx="3" fill="#ffe9a8" stroke="#b36b00" stroke-width="2.4"/>
+<text x="454" y="212" font-size="17" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">MISSION BOARD</text>
+<text x="454" y="234" font-size="12" fill="#222a38" text-anchor="middle" dominant-baseline="central">configure + prime the sortie</text>
+<rect x="390" y="285" width="114" height="70" rx="3" fill="#ffd15c" stroke="#b36b00" stroke-width="2.2"/>
+<text x="447" y="320" font-size="11" fill="#222a38" text-anchor="middle" dominant-baseline="central">console</text>
+<circle cx="447" cy="380" r="10" fill="#ffd15c" stroke="#b36b00" stroke-width="2"/>
+<text x="447" y="380" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">E</text>
+<rect x="224" y="250" width="54" height="58" rx="3" fill="#ffd15c" stroke="#b36b00" stroke-width="2.2"/>
+<text x="251" y="272" font-size="11" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">WATCH</text>
+<text x="251" y="287" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central">nook</text>
+<circle cx="272" cy="338" r="10" fill="#ffd15c" stroke="#b36b00" stroke-width="2"/>
+<text x="272" y="338" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">E</text>
+<text x="292" y="363" font-size="12" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">MISSION WATCH console</text>
+<text x="292" y="377" font-size="11" fill="#5a6478" text-anchor="start" dominant-baseline="central">(wall nook by the board)</text>
+<rect x="942" y="185" width="195" height="125" rx="3" fill="#ffe9a8" stroke="#b36b00" stroke-width="2.4"/>
+<text x="1039" y="212" font-size="17" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">ARCHIVE</text>
+<text x="1039" y="234" font-size="12" fill="#222a38" text-anchor="middle" dominant-baseline="central">lore + pilot's manual</text>
+<circle cx="1037" cy="352" r="10" fill="#ffd15c" stroke="#b36b00" stroke-width="2"/>
+<text x="1037" y="352" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">E</text>
+<rect x="664" y="480" width="68" height="52" rx="4" fill="#ffd15c" stroke="#b36b00" stroke-width="2.2"/>
+<text x="698" y="500" font-size="12" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">BETA-</text>
+<text x="698" y="515" font-size="12" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">BASH</text>
+<text x="762" y="565" font-size="12" fill="#b36b00" text-anchor="middle" dominant-baseline="central" font-weight="bold">E from any table seat 0-11</text>
+<rect x="1312" y="714" width="104" height="50" rx="4" fill="#ffd15c" stroke="#b36b00" stroke-width="2.2"/>
+<text x="1364" y="732" font-size="12" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">PEEPMASTER</text>
+<text x="1364" y="748" font-size="11" fill="#222a38" text-anchor="middle" dominant-baseline="central">vending</text>
+<circle cx="1302" cy="760" r="10" fill="#ffd15c" stroke="#b36b00" stroke-width="2"/>
+<text x="1302" y="760" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">E</text>
+<rect x="1202" y="312" width="84" height="44" rx="4" fill="#b6ece4" stroke="#0f8a7c" stroke-width="2.4" stroke-dasharray="7 4"/>
+<text x="1244" y="327" font-size="12" fill="#0f8a7c" text-anchor="middle" dominant-baseline="central" font-weight="bold">WARDROBE</text>
+<text x="1244" y="342" font-size="11" fill="#0f8a7c" text-anchor="middle" dominant-baseline="central">(proposed)</text>
+<circle cx="1224" cy="387" r="10" fill="#b6ece4" stroke="#0f8a7c" stroke-width="2"/>
+<text x="1224" y="387" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">E</text>
+<circle cx="688" cy="464" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="688" y1="472" x2="688" y2="486" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="688" y="464" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">0</text>
+<circle cx="763" cy="464" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="763" y1="472" x2="763" y2="486" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="763" y="464" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">1</text>
+<circle cx="833" cy="464" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="833" y1="472" x2="833" y2="486" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="833" y="464" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">2</text>
+<circle cx="629" cy="526" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="637" y1="526" x2="651" y2="526" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="629" y="526" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">3</text>
+<circle cx="629" cy="591" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="637" y1="591" x2="651" y2="591" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="629" y="591" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">4</text>
+<circle cx="629" cy="655" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="637" y1="655" x2="651" y2="655" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="629" y="655" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">5</text>
+<circle cx="891" cy="526" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="883" y1="526" x2="869" y2="526" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="891" y="526" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">6</text>
+<circle cx="891" cy="591" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="883" y1="591" x2="869" y2="591" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="891" y="591" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">7</text>
+<circle cx="891" cy="655" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="883" y1="655" x2="869" y2="655" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="891" y="655" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">8</text>
+<circle cx="688" cy="705" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="688" y1="697" x2="688" y2="683" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="688" y="705" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">9</text>
+<circle cx="763" cy="705" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="763" y1="697" x2="763" y2="683" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="763" y="705" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">10</text>
+<circle cx="833" cy="705" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="833" y1="697" x2="833" y2="683" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="833" y="705" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">11</text>
+<circle cx="229" cy="682" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="229" y1="690" x2="229" y2="704" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="229" y="682" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">12</text>
+<circle cx="279" cy="682" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="279" y1="690" x2="279" y2="704" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="279" y="682" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">13</text>
+<circle cx="329" cy="682" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="329" y1="690" x2="329" y2="704" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="329" y="682" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">14</text>
+<circle cx="388" cy="736" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="380" y1="736" x2="366" y2="736" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="388" y="736" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">15</text>
+<circle cx="388" cy="794" r="8" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="380" y1="794" x2="366" y2="794" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="388" y="794" font-size="9" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-weight="bold">16</text>
+<line x1="756" y1="360" x2="768" y2="360" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="762" y1="354" x2="762" y2="366" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="686" y1="380" x2="698" y2="380" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="692" y1="374" x2="692" y2="386" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="826" y1="380" x2="838" y2="380" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="832" y1="374" x2="832" y2="386" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="486" y1="510" x2="498" y2="510" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="492" y1="504" x2="492" y2="516" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="986" y1="510" x2="998" y2="510" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="992" y1="504" x2="992" y2="516" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="466" y1="760" x2="478" y2="760" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="472" y1="754" x2="472" y2="766" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="1036" y1="760" x2="1048" y2="760" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="1042" y1="754" x2="1042" y2="766" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="756" y1="780" x2="768" y2="780" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="762" y1="774" x2="762" y2="786" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<text x="92" y="94" font-size="10" fill="#9aa0ae" text-anchor="middle" dominant-baseline="central">100</text>
+<text x="292" y="94" font-size="10" fill="#9aa0ae" text-anchor="middle" dominant-baseline="central">300</text>
+<text x="492" y="94" font-size="10" fill="#9aa0ae" text-anchor="middle" dominant-baseline="central">500</text>
+<text x="692" y="94" font-size="10" fill="#9aa0ae" text-anchor="middle" dominant-baseline="central">700</text>
+<text x="892" y="94" font-size="10" fill="#9aa0ae" text-anchor="middle" dominant-baseline="central">900</text>
+<text x="1092" y="94" font-size="10" fill="#9aa0ae" text-anchor="middle" dominant-baseline="central">1100</text>
+<text x="1292" y="94" font-size="10" fill="#9aa0ae" text-anchor="middle" dominant-baseline="central">1300</text>
+<text x="1492" y="94" font-size="10" fill="#9aa0ae" text-anchor="middle" dominant-baseline="central">1500</text>
+<text x="48" y="260" font-size="10" fill="#9aa0ae" text-anchor="end" dominant-baseline="central">200</text>
+<text x="48" y="460" font-size="10" fill="#9aa0ae" text-anchor="end" dominant-baseline="central">400</text>
+<text x="48" y="660" font-size="10" fill="#9aa0ae" text-anchor="end" dominant-baseline="central">600</text>
+<text x="48" y="860" font-size="10" fill="#9aa0ae" text-anchor="end" dominant-baseline="central">800</text>
+<text x="48" y="1060" font-size="10" fill="#9aa0ae" text-anchor="end" dominant-baseline="central">1000</text>
+<rect x="92" y="1082" width="100" height="7" rx="0" fill="#222a38"/>
+<rect x="192" y="1082" width="100" height="7" rx="0" fill="#ffffff" stroke="#222a38" stroke-width="1.2"/>
+<rect x="292" y="1082" width="100" height="7" rx="0" fill="#222a38"/>
+<text x="92" y="1102" font-size="11" fill="#222a38" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="192" y="1102" font-size="11" fill="#222a38" text-anchor="middle" dominant-baseline="central">100</text>
+<text x="392" y="1102" font-size="11" fill="#222a38" text-anchor="middle" dominant-baseline="central">300 px</text>
+<circle cx="512" cy="1086" r="14" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<text x="537" y="1086" font-size="12" fill="#5a6478" text-anchor="start" dominant-baseline="central">= one pilot's footprint (radius 14, 28 px wide)</text>
+<text x="1500" y="104" font-size="17" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">LEGEND</text>
+<rect x="1500" y="123" width="30" height="18" rx="0" fill="#3a4254"/>
+<text x="1542" y="132" font-size="13.5" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">Wall</text>
+<rect x="1500" y="151" width="30" height="18" rx="0" fill="#ffffff" stroke="#9aa0ae" stroke-width="1.2"/>
+<text x="1542" y="154" font-size="13.5" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">Walkable floor</text>
+<text x="1542" y="169" font-size="11" fill="#5a6478" text-anchor="start" dominant-baseline="central">the code's walk rects</text>
+<rect x="1500" y="188" width="30" height="16" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.6"/>
+<line x1="1500" y1="188" x2="1500" y2="204" fill="none" stroke="#8a5a2b" stroke-width="3"/>
+<text x="1542" y="190" font-size="13.5" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">Door</text>
+<text x="1542" y="205" font-size="11" fill="#5a6478" text-anchor="start" dominant-baseline="central">label + where it leads; arc = the leaf's swing</text>
+<rect x="1500" y="223" width="30" height="18" rx="3" fill="#dde2ec" stroke="#56617a" stroke-width="1.5"/>
+<text x="1542" y="226" font-size="13.5" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">Furniture</text>
+<text x="1542" y="241" font-size="11" fill="#5a6478" text-anchor="start" dominant-baseline="central">outline; blocks walking</text>
+<rect x="1500" y="259" width="30" height="18" rx="3" fill="#ffd15c" stroke="#b36b00" stroke-width="2"/>
+<text x="1542" y="262" font-size="13.5" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">Interactable (kept)</text>
+<text x="1542" y="277" font-size="11" fill="#5a6478" text-anchor="start" dominant-baseline="central">has an E prompt in the game today</text>
+<rect x="1500" y="295" width="30" height="18" rx="3" fill="#b6ece4" stroke="#0f8a7c" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="1542" y="298" font-size="13.5" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">PROPOSED spot</text>
+<text x="1542" y="313" font-size="11" fill="#5a6478" text-anchor="start" dominant-baseline="central">new or moved: dashed teal</text>
+<circle cx="1515" cy="340" r="7" fill="#8fa2c8" stroke="#56617a" stroke-width="1.2"/>
+<line x1="1515" y1="333" x2="1515" y2="323" fill="none" stroke="#56617a" stroke-width="2.4"/>
+<text x="1542" y="334" font-size="13.5" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">Seat 0-16</text>
+<text x="1542" y="349" font-size="11" fill="#5a6478" text-anchor="start" dominant-baseline="central">tick = the way the sitter faces</text>
+<rect x="1500" y="367" width="30" height="18" rx="0" fill="none" stroke="#d9b45a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1542" y="370" font-size="13.5" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">Painted floor zone</text>
+<text x="1542" y="385" font-size="11" fill="#5a6478" text-anchor="start" dominant-baseline="central">the yellow lines of hub.png</text>
+<circle cx="1515" cy="412" r="7" fill="#ffe9a8" stroke="#b38a00" stroke-width="1.3"/>
+<text x="1542" y="412" font-size="13.5" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">Wall lamp</text>
+<circle cx="1515" cy="440" r="9" fill="#cfe8c9" stroke="#4f8a45" stroke-width="1.5"/>
+<text x="1542" y="440" font-size="13.5" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">Plant</text>
+<line x1="1508" y1="468" x2="1522" y2="468" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<line x1="1515" y1="461" x2="1515" y2="475" fill="none" stroke="#8a909c" stroke-width="1.5"/>
+<text x="1542" y="462" font-size="13.5" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">Arrival point</text>
+<text x="1542" y="477" font-size="11" fill="#5a6478" text-anchor="start" dominant-baseline="central">8 spawn points (by slot)</text>
+<text x="1500" y="514" font-size="15" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">THE HUB IN NUMBERS</text>
+<text x="1500" y="538" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Floor: two walk rects, 920 x 610 at (300,190)</text>
+<text x="1500" y="556" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">and 1310 x 300 at (115,500): a cross shape,</text>
+<text x="1500" y="574" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">about 1310 x 610 px across the wide arm</text>
+<text x="1500" y="592" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">5 exits: BRIEFING, QUARTERS, C.O. OFFICE,</text>
+<text x="1500" y="610" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">HALL OF HEROES doors + the HANGAR stairs</text>
+<text x="1500" y="628" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">17 seats: 12 at the mess table, 5 sofa corner</text>
+<text x="1500" y="646" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Kept: MISSION BOARD, MISSION WATCH, ARCHIVE,</text>
+<text x="1500" y="664" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">BETA-BASH cards, PEEPMASTER</text>
+<text x="1500" y="682" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Proposed: WARDROBE terminal, NE nook</text>
+<text x="1500" y="700" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Parked: the list below the plan</text>
+<text x="26" y="1130" font-size="16" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">ROOMS BEHIND THE DOORS  (each its own area as before the continuous lobby; auto-scaled, not to the plan's scale; yellow = interactable, grey dots = seats)</text>
+<rect x="20" y="1150" width="308" height="221.536" rx="6" fill="#fbfaf6" stroke="#c9c5b8" stroke-width="1.2"/>
+<text x="28" y="1166" font-size="15" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">QUARTERS corridor</text>
+<text x="28" y="1184" font-size="11" fill="#5a6478" text-anchor="start" dominant-baseline="central">restore from 8ae44da4^ (quarters.png)</text>
+<rect x="42.4662" y="1213.8" width="264.244" height="93.7007" rx="0" fill="#3a4254"/>
+<rect x="45.2106" y="1216.54" width="258.755" height="88.2119" rx="0" fill="#ffffff"/>
+<rect x="66.7735" y="1292.99" width="25.4834" height="12.7417" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="95.1974" y="1283.78" width="33.3245" height="23.9152" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="131.266" y="1289.66" width="7.44901" height="16.0742" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="143.028" y="1288.48" width="29.9921" height="17.2503" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="174" y="1290.45" width="12.7417" height="17.2503" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="187.722" y="1292.41" width="19.0146" height="15.2901" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="209.873" y="1293.19" width="23.5232" height="12.5457" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="237.317" y="1288.48" width="27.8358" height="17.2503" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="267.505" y="1290.45" width="14.3099" height="17.2503" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<circle cx="74.0265" cy="1298.87" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<circle cx="85.7881" cy="1298.87" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<circle cx="215.754" cy="1299.27" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<circle cx="227.515" cy="1299.27" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<rect x="55.0119" y="1201.84" width="12.5457" height="15.6821" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.2"/>
+<text x="61.2848" y="1209.68" font-size="9" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">1</text>
+<rect x="85.5921" y="1201.84" width="12.5457" height="15.6821" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.2"/>
+<text x="91.8649" y="1209.68" font-size="9" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">2</text>
+<rect x="117.152" y="1201.84" width="12.5457" height="15.6821" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.2"/>
+<text x="123.425" y="1209.68" font-size="9" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">3</text>
+<rect x="149.497" y="1201.84" width="12.5457" height="15.6821" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.2"/>
+<text x="155.77" y="1209.68" font-size="9" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">4</text>
+<rect x="181.057" y="1201.84" width="12.5457" height="15.6821" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.2"/>
+<text x="187.33" y="1209.68" font-size="9" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">5</text>
+<rect x="213.205" y="1201.84" width="12.5457" height="15.6821" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.2"/>
+<text x="219.478" y="1209.68" font-size="9" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">6</text>
+<rect x="244.57" y="1201.84" width="12.5457" height="15.6821" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.2"/>
+<text x="250.842" y="1209.68" font-size="9" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">7</text>
+<rect x="276.914" y="1201.84" width="12.5457" height="15.6821" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.2"/>
+<text x="283.187" y="1209.68" font-size="9" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">8</text>
+<rect x="299.457" y="1261.83" width="14.702" height="18.8185" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.2"/>
+<text x="306.808" y="1271.23" font-size="9" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">hub</text>
+<rect x="33.8411" y="1261.83" width="14.702" height="18.8185" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.2"/>
+<text x="41.1921" y="1271.23" font-size="9" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">wash</text>
+<circle cx="55.796" cy="1292.8" r="5.5" fill="#ffd15c" stroke="#b36b00" stroke-width="1.6"/>
+<text x="55.796" y="1281.8" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">WARDROBE</text>
+<text x="28" y="1325.54" font-size="10.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">8 bedroom doors: claim / occupied / sealed</text>
+<text x="28" y="1339.54" font-size="10.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">2 benches (4 seats); WARDROBE at the lockers</text>
+<text x="28" y="1353.54" font-size="10.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">side doors: east = hub, west = washroom</text>
+<rect x="342" y="1150" width="308" height="280.593" rx="6" fill="#fbfaf6" stroke="#c9c5b8" stroke-width="1.2"/>
+<text x="350" y="1166" font-size="15" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">BRIEFING room</text>
+<text x="350" y="1184" font-size="11" fill="#5a6478" text-anchor="start" dominant-baseline="central">through the BRIEFING door</text>
+<rect x="363.348" y="1221.68" width="268.044" height="132.378" rx="0" fill="#3a4254"/>
+<rect x="367.185" y="1225.52" width="260.37" height="124.704" rx="0" fill="#ffffff"/>
+<rect x="579.593" y="1204.96" width="34.2593" height="38.3704" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="358.963" y="1309.11" width="21.9259" height="41.1111" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="611.111" y="1309.11" width="21.9259" height="41.1111" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<circle cx="432.963" cy="1270.74" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<circle cx="472.704" cy="1270.74" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<circle cx="517.926" cy="1270.74" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<circle cx="557.667" cy="1270.74" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<circle cx="434.333" cy="1306.37" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<circle cx="472.704" cy="1306.37" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<circle cx="517.926" cy="1306.37" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<circle cx="556.296" cy="1306.37" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<rect x="482.296" y="1348.85" width="24.6667" height="28.7778" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.2"/>
+<text x="494.63" y="1363.24" font-size="9" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">hub</text>
+<circle cx="596.037" cy="1213.73" r="5.5" fill="#ffd15c" stroke="#b36b00" stroke-width="1.6"/>
+<text x="596.037" y="1202.73" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">podium</text>
+<text x="350" y="1398.59" font-size="10.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">8 chairs: the sortie flight sits here</text>
+<text x="350" y="1412.59" font-size="10.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">R ready, projector briefing, X cancels</text>
+<rect x="664" y="1150" width="308" height="277.874" rx="6" fill="#fbfaf6" stroke="#c9c5b8" stroke-width="1.2"/>
+<text x="672" y="1166" font-size="15" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">C.O. OFFICE</text>
+<text x="672" y="1184" font-size="11" fill="#5a6478" text-anchor="start" dominant-baseline="central">through the C.O. OFFICE door</text>
+<rect x="691.293" y="1232.84" width="268.623" height="128.228" rx="0" fill="#3a4254"/>
+<rect x="694.569" y="1236.12" width="262.071" height="121.676" rx="0" fill="#ffffff"/>
+<rect x="685.209" y="1217.4" width="24.5692" height="67.8577" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="679.36" y="1261.86" width="16.3794" height="95.9368" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="712.119" y="1203.36" width="16.3794" height="35.0988" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="907.502" y="1216.23" width="14.0395" height="23.3992" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="768.277" y="1243.14" width="84.7051" height="44.4585" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="921.542" y="1243.14" width="35.0988" height="79.5573" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="872.403" y="1315.21" width="17.5494" height="36.2688" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="901.652" y="1306.32" width="26.9091" height="52.6482" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<circle cx="909.374" cy="1327.38" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<circle cx="909.374" cy="1343.75" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<rect x="800.334" y="1350.77" width="20.5913" height="25.7391" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.2"/>
+<text x="810.629" y="1363.64" font-size="9" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">hub</text>
+<circle cx="814.373" cy="1245.01" r="5.5" fill="#ffd15c" stroke="#b36b00" stroke-width="1.6"/>
+<text x="814.373" y="1234.01" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">Kurenai</text>
+<text x="672" y="1395.87" font-size="10.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">Captain Kurenai at her desk (talk)</text>
+<text x="672" y="1409.87" font-size="10.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">sofa corner, 2 seats</text>
+<rect x="986" y="1150" width="308" height="188.459" rx="6" fill="#fbfaf6" stroke="#c9c5b8" stroke-width="1.2"/>
+<text x="994" y="1166" font-size="15" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">HALL OF HEROES</text>
+<text x="994" y="1184" font-size="11" fill="#5a6478" text-anchor="start" dominant-baseline="central">through the HALL OF HEROES door</text>
+<rect x="998.308" y="1203.95" width="283.384" height="67.4492" rx="0" fill="#3a4254"/>
+<rect x="1001.7" y="1207.34" width="276.59" height="60.6557" rx="0" fill="#ffffff"/>
+<rect x="1102.39" y="1217.05" width="75.2131" height="16.9836" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<circle cx="1123.02" cy="1228.7" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<circle cx="1140" cy="1228.7" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<circle cx="1156.98" cy="1228.7" r="3.5" fill="#8fa2c8" stroke="#56617a" stroke-width="1"/>
+<rect x="1124.23" y="1266.79" width="32.7541" height="33.9672" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.2"/>
+<text x="1140.61" y="1283.77" font-size="9" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">hub</text>
+<circle cx="1140" cy="1210.98" r="5.5" fill="#ffd15c" stroke="#b36b00" stroke-width="1.6"/>
+<text x="1140" y="1199.98" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">wall of names</text>
+<text x="994" y="1320.46" font-size="10.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">the fallen's plaques; a bench of 3 seats</text>
+<rect x="1308" y="1150" width="308" height="278.421" rx="6" fill="#fbfaf6" stroke="#c9c5b8" stroke-width="1.2"/>
+<text x="1316" y="1166" font-size="15" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">HANGAR</text>
+<text x="1316" y="1184" font-size="11" fill="#5a6478" text-anchor="start" dominant-baseline="central">down the HANGAR stairs</text>
+<rect x="1324.65" y="1273.45" width="274.709" height="68.2877" rx="0" fill="#3a4254"/>
+<rect x="1437.59" y="1330.58" width="48.814" height="41.0246" rx="0" fill="#3a4254"/>
+<rect x="1320.75" y="1363.03" width="282.498" height="18.9544" rx="0" fill="#3a4254"/>
+<rect x="1416.82" y="1200.75" width="90.3579" height="82.5684" rx="0" fill="#3a4254"/>
+<rect x="1328.28" y="1277.09" width="267.439" height="61.0175" rx="0" fill="#ffffff"/>
+<rect x="1441.23" y="1334.21" width="41.5439" height="33.7544" rx="0" fill="#ffffff"/>
+<rect x="1324.39" y="1366.67" width="275.228" height="11.6842" rx="0" fill="#ffffff"/>
+<rect x="1420.46" y="1204.39" width="83.0877" height="75.2982" rx="0" fill="#ffffff"/>
+<rect x="1443.82" y="1230.35" width="36.3509" height="49.3333" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="1364.63" y="1310.84" width="25.9649" height="22.0702" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="1530.81" y="1312.14" width="25.9649" height="19.4737" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="1443.82" y="1365.37" width="36.3509" height="24.6667" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.2"/>
+<text x="1462" y="1377.7" font-size="9" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">hub</text>
+<circle cx="1530.81" cy="1371.86" r="5.5" fill="#ffd15c" stroke="#b36b00" stroke-width="1.6"/>
+<text x="1530.81" y="1360.86" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">TSF terminal</text>
+<circle cx="1462" cy="1280.98" r="5.5" fill="#ffd15c" stroke="#b36b00" stroke-width="1.6"/>
+<text x="1462" y="1269.98" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">bay</text>
+<text x="1316" y="1410.42" font-size="10.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">your TSF on display; paint terminal</text>
+<rect x="1630" y="1150" width="242" height="373.02" rx="6" fill="#fbfaf6" stroke="#c9c5b8" stroke-width="1.2"/>
+<text x="1638" y="1166" font-size="15" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">BEDROOM (x8)</text>
+<text x="1638" y="1184" font-size="11" fill="#5a6478" text-anchor="start" dominant-baseline="central">through a claimed door</text>
+<rect x="1652.94" y="1257.85" width="196.119" height="158.98" rx="0" fill="#3a4254"/>
+<rect x="1662.06" y="1266.97" width="177.875" height="140.737" rx="0" fill="#ffffff"/>
+<rect x="1707.02" y="1268.93" width="89.915" height="66.4589" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="1802.8" y="1220.06" width="37.1388" height="111.416" rx="2" fill="#dde2ec" stroke="#56617a" stroke-width="1"/>
+<rect x="1707.67" y="1405.1" width="37.7904" height="63.8527" rx="0" fill="#e8c9a0" stroke="#8a5a2b" stroke-width="1.2"/>
+<text x="1726.57" y="1437.03" font-size="9" fill="#8a5a2b" text-anchor="middle" dominant-baseline="central" font-weight="bold">out</text>
+<circle cx="1751.98" cy="1345.16" r="5.5" fill="#ffd15c" stroke="#b36b00" stroke-width="1.6"/>
+<text x="1751.98" y="1334.16" font-size="10" fill="#222a38" text-anchor="middle" dominant-baseline="central" font-weight="bold">desk</text>
+<text x="1638" y="1505.02" font-size="10.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">record pinboard, medals, panel</text>
+<rect x="20" y="1569" width="1960" height="470" rx="8" fill="#efeee9" stroke="#c9c5b8" stroke-width="1.2"/>
+<text x="36" y="1591" font-size="19" fill="#7a808c" text-anchor="start" dominant-baseline="central" font-weight="bold">PARKED FOR NOW  (not on the plan: out of the lobby until they have a home)</text>
+<text x="36" y="1627" font-size="15" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">Rec areas (lobby v2 hall)</text>
+<circle cx="42" cy="1655" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="54" y="1655" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Pool table  (8-ball, 1v1 / 2v2, bots)</text>
+<circle cx="42" cy="1676" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="54" y="1676" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Dance floor  (moves, NPC dancers)</text>
+<circle cx="42" cy="1697" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="54" y="1697" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Jukebox  (music picker; ex-hub spot: NE nook)</text>
+<circle cx="42" cy="1718" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="54" y="1718" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">TV unit + rec couch  (seats 28-30)</text>
+<circle cx="42" cy="1739" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="54" y="1739" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Rec armchair  (seat 31)</text>
+<circle cx="42" cy="1760" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="54" y="1760" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Darts board</text>
+<circle cx="42" cy="1781" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="54" y="1781" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Arcade cabinet STAR GUARDIAN '86</text>
+<circle cx="42" cy="1802" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="54" y="1802" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Cue rack</text>
+<text x="506" y="1627" font-size="15" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">Kitchen and bath</text>
+<circle cx="512" cy="1655" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="524" y="1655" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Kitchen run  (counters, fridge, hob)</text>
+<circle cx="512" cy="1676" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="524" y="1676" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Breakfast bar + 3 stools  (seats 32-34)</text>
+<circle cx="512" cy="1697" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="524" y="1697" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Bath block: 5 showers, 4 locking stalls,</text>
+<text x="524" y="1718" font-size="12.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">   basins + mirror, soaking tub, 3 wash stools</text>
+<circle cx="512" cy="1739" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="524" y="1739" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Old washroom  (original, off the quarters</text>
+<text x="524" y="1760" font-size="12.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">   corridor's west side door)</text>
+<circle cx="512" cy="1781" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="524" y="1781" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Online seat values 1000+ / 1100+ (shower, stall)</text>
+<text x="976" y="1627" font-size="15" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">Classroom and corridors</text>
+<circle cx="982" cy="1655" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="994" y="1655" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Classroom (old lecture hall): 15 desks,</text>
+<text x="994" y="1676" font-size="12.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">   lectern + big screen (LectureProjector),</text>
+<text x="994" y="1697" font-size="12.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">   3 ARCHIVE lore terminals</text>
+<circle cx="982" cy="1718" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="994" y="1718" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">West corridor, Barracks spine,</text>
+<text x="994" y="1739" font-size="12.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">   Captain's corridor  (lobby v2 hallways)</text>
+<circle cx="982" cy="1760" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="994" y="1760" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">STORES door  (the v2 QUARTERS door)</text>
+<text x="1446" y="1627" font-size="15" fill="#222a38" text-anchor="start" dominant-baseline="central" font-weight="bold">Lobby v1 / v2 plumbing</text>
+<circle cx="1452" cy="1655" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="1464" y="1655" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Lobby v1: dorm / rec / lecture strips</text>
+<text x="1464" y="1676" font-size="12.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">   (lobby.png, lobby_fronts.json)</text>
+<circle cx="1452" cy="1697" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="1464" y="1697" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">Lobby v2: lobby_v2.json, LoungeLobby zones,</text>
+<text x="1464" y="1718" font-size="12.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">   LoungeNav JUMP links, camera regions</text>
+<circle cx="1452" cy="1739" r="4" fill="#cfd3da" stroke="#7a808c" stroke-width="1.2"/>
+<text x="1464" y="1739" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">LoungeFixtures, DanceFloor, PoolGame,</text>
+<text x="1464" y="1760" font-size="12.5" fill="#5a6478" text-anchor="start" dominant-baseline="central">   LectureProjector scripts: left in the repo, unplaced</text>
+<text x="36" y="1853" font-size="15" fill="#c0392b" text-anchor="start" dominant-baseline="central" font-weight="bold">GAMEPLAY-CRITICAL IF DROPPED OR MOVED  (details and the rest of the list: docs/lounge_floorplan.md)</text>
+<text x="36" y="1881" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">1  QUARTERS / bedrooms: claiming a room, the nameplates and the sealed memorial doors lived in the quarters area, which the lobby absorbed -> restore the area and its code.</text>
+<text x="36" y="1902" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">2  LoungeRoster.SEATS names seats 29/31/33/34/37/46 (couch, armchair, bar, classroom): only the hub's 17 exist, so fewer roster pilots are seen.</text>
+<text x="36" y="1923" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">3  Captain Kurenai's lounge route (lounge_captain.gd) starts in the v2 corridor coordinates: the hub route from the C.O. door must come back.</text>
+<text x="36" y="1944" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">4  NET_PROTOCOL: coordinates and area codes move again (a new number, 42); the shower / stall seat values and the 'proj', pl_*, dnpc messages go silent.</text>
+<text x="36" y="1965" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">5  The jukebox is the only lobby music picker; bug_note.gd snapshots the jukebox / wardrobe / PEEPMASTER nodes; lounge_lobby_test.gd, lobby_mp_test.sh, dance_mp_test.sh, pool_test.sh assume v2.</text>
+<text x="36" y="1986" font-size="12.5" fill="#222a38" text-anchor="start" dominant-baseline="central">6  The WARDROBE terminal (cosmetics; reward strip says 'in the barracks') needs a home: the quarters corridor (as it was) or the proposed NE nook.</text>
+</svg>

@@ -1,0 +1,12 @@
+{"about": "THE GROUND SWORD STYLE's capture scenes (tests only: --debug-scenes-file=tools/ground_sword_scenes.json --debug-scene=<id>; the moves forced with --gs=<move>@<s>;..., a camera with --followcam=right,fwd,up,look_up,fov). Clear ground 150 m off the road, nothing about unless named.",
+ "presets": [
+  {"id": "gs_2h", "category": "CQB", "sub": "SWORD", "name": "GROUND STYLE: TWO-HANDED", "weather": "clear", "start": {"off": 150},
+   "player": {"state": "ground", "invuln": true, "prey": false, "hand_sword": "two", "pylons": "empty", "pintles": "empty"}, "beta": [], "view": "chase"},
+  {"id": "gs_1h", "category": "CQB", "sub": "SWORD", "name": "GROUND STYLE: ONE-HANDED + RIFLE", "weather": "clear", "start": {"off": 150},
+   "player": {"state": "ground", "invuln": true, "prey": false, "hand_sword": "right"}, "beta": [], "view": "chase"},
+  {"id": "gs_dual", "category": "CQB", "sub": "SWORD", "name": "GROUND STYLE: DUAL", "weather": "clear", "start": {"off": 150},
+   "player": {"state": "ground", "invuln": true, "prey": false, "hand_sword": "both"}, "beta": [], "view": "chase"},
+  {"id": "gs_2h_ring", "category": "CQB", "sub": "SWORD", "name": "GROUND STYLE: TWO-HANDED, A RING OF TANK-CLASS", "weather": "clear", "start": {"off": 150},
+   "player": {"state": "ground", "invuln": true, "prey": false, "hand_sword": "two", "pylons": "empty", "pintles": "empty"},
+   "beta": [{"kind": "tank", "count": 8, "at": [0, 0], "layout": "ring", "spread": 12, "prey": null, "hold": true}, {"kind": "grappler", "count": 1, "at": [0, 24], "prey": null, "hold": true}], "view": "chase"}
+ ]}

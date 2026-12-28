@@ -1,0 +1,138 @@
+{
+ "waypoints": {
+  "resupply_reserve": {
+   "auto": true,
+   "kind": "farp",
+   "r": 155.0,
+   "role": "resupply",
+   "x": -35.0,
+   "z": 3350.0
+  },
+  "start_recovery": {
+   "auto": true,
+   "ground": true,
+   "role": "start",
+   "x": 4030.0,
+   "yaw": 0.0,
+   "z": -4400.0
+  },
+  "start_reserve": {
+   "auto": true,
+   "ground": true,
+   "role": "start",
+   "x": -35.0,
+   "yaw": 0.0,
+   "z": 3350.0
+  },
+  "town_hatano": {
+   "auto": true,
+   "name": "HATANO",
+   "r": 310.0,
+   "role": "town",
+   "style": "city",
+   "x": -430.0,
+   "z": -60.0
+  },
+  "town_kamo": {
+   "auto": true,
+   "name": "KAMO",
+   "r": 260.0,
+   "role": "town",
+   "style": "city",
+   "x": 4920.0,
+   "z": 40.0
+  },
+  "town_niibo": {
+   "auto": true,
+   "name": "NIIBO",
+   "r": 360.0,
+   "role": "town",
+   "style": "city",
+   "x": 1530.0,
+   "z": 1280.0
+  },
+  "town_sado_mano": {
+   "auto": true,
+   "name": "MANO",
+   "r": 2500.0,
+   "role": "town",
+   "style": "city",
+   "x": -3900.0,
+   "z": 2625.0
+  },
+  "town_sado_ryotsu": {
+   "auto": true,
+   "name": "RYOTSU",
+   "r": 750.0,
+   "role": "town",
+   "style": "city",
+   "x": 2500.0,
+   "z": -4000.0
+  },
+  "town_sawane": {
+   "auto": true,
+   "name": "SAWANE",
+   "r": 250.0,
+   "role": "town",
+   "style": "city",
+   "x": -3640.0,
+   "z": -230.0
+  },
+  "wall_0": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": -7280.9,
+   "z": 1209.1
+  },
+  "wall_1": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": -6461.1,
+   "z": 1767.6
+  },
+  "wall_2": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": -5782.8,
+   "z": 2500.7
+  },
+  "wall_3": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": -5177.6,
+   "z": 3296.5
+  },
+  "wall_4": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": -4577.6,
+   "z": 4096.5
+  },
+  "wall_5": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": -4020.6,
+   "z": 4926.0
+  },
+  "wall_6": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": -3579.3,
+   "z": 5820.5
+  },
+  "wall_c": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": -5040.0,
+   "z": 3480.0
+  }
+ }
+}

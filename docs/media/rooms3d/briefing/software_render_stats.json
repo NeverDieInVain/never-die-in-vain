@@ -1,0 +1,53 @@
+{
+ "pixels": 1572864,
+ "mean_abs": 0.0041366153293185765,
+ "exact_pct": 99.96649424235025,
+ "within4_pct": 99.98868306477866,
+ "max": 89,
+ "worst_blocks": [
+  {
+   "x": 256,
+   "y": 832,
+   "mean_abs": 0.635,
+   "pct_over4": 1.46
+  },
+  {
+   "x": 1216,
+   "y": 832,
+   "mean_abs": 0.463,
+   "pct_over4": 1.03
+  },
+  {
+   "x": 320,
+   "y": 832,
+   "mean_abs": 0.318,
+   "pct_over4": 1.15
+  },
+  {
+   "x": 1152,
+   "y": 832,
+   "mean_abs": 0.158,
+   "pct_over4": 0.71
+  },
+  {
+   "x": 1088,
+   "y": 256,
+   "mean_abs": 0.002,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 1024,
+   "y": 320,
+   "mean_abs": 0.002,
+   "pct_over4": 0.0
+  }
+ ],
+ "render": "soft_render.png",
+ "against": "target",
+ "window": [
+  0,
+  0,
+  1536,
+  1024
+ ]
+}

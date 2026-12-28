@@ -1,0 +1,815 @@
+{
+ "room": "lobby",
+ "variant": "hub",
+ "source": "scripts/lounge.gd @ bc723e4a (the original hub lobby)",
+ "tex": "res://assets/lounge/hub_dressed.png",
+ "image": [
+  0,
+  0,
+  1536,
+  1024
+ ],
+ "floor": [
+  [
+   300,
+   190,
+   920,
+   610
+  ],
+  [
+   115,
+   500,
+   1310,
+   300
+  ],
+  [
+   1226,
+   182,
+   112,
+   136
+  ],
+  [
+   1214,
+   232,
+   14,
+   86
+  ]
+ ],
+ "props": [
+  {
+   "label": "MESS TABLE",
+   "rect": [
+    640,
+    385,
+    253,
+    255
+   ],
+   "coll": [
+    640,
+    385,
+    253,
+    255
+   ]
+  },
+  {
+   "label": "BOARD",
+   "rect": [
+    395,
+    225,
+    118,
+    72
+   ],
+   "coll": [
+    395,
+    225,
+    118,
+    72
+   ]
+  },
+  {
+   "label": "ARCHIVE",
+   "rect": [
+    945,
+    120,
+    200,
+    140
+   ],
+   "coll": [
+    945,
+    120,
+    200,
+    140
+   ]
+  },
+  {
+   "label": "plant",
+   "rect": [
+    600,
+    120,
+    55,
+    100
+   ],
+   "coll": [
+    600,
+    120,
+    55,
+    100
+   ]
+  },
+  {
+   "label": "plant",
+   "rect": [
+    880,
+    120,
+    55,
+    100
+   ],
+   "coll": [
+    880,
+    120,
+    55,
+    100
+   ]
+  },
+  {
+   "label": "sofa",
+   "rect": [
+    223,
+    550,
+    190,
+    85
+   ],
+   "coll": [
+    223,
+    550,
+    190,
+    85
+   ]
+  },
+  {
+   "label": "coffee table",
+   "rect": [
+    253,
+    645,
+    120,
+    90
+   ],
+   "coll": [
+    253,
+    645,
+    120,
+    90
+   ]
+  },
+  {
+   "label": "armchair",
+   "rect": [
+    405,
+    610,
+    66,
+    145
+   ],
+   "coll": [
+    405,
+    610,
+    66,
+    145
+   ]
+  },
+  {
+   "label": "plant",
+   "rect": [
+    85,
+    740,
+    50,
+    60
+   ],
+   "coll": [
+    85,
+    740,
+    50,
+    60
+   ]
+  },
+  {
+   "label": "plant",
+   "rect": [
+    1360,
+    740,
+    55,
+    60
+   ],
+   "coll": [
+    1360,
+    740,
+    55,
+    60
+   ]
+  },
+  {
+   "label": "PEEPMASTER",
+   "rect": [
+    1234,
+    222,
+    96,
+    40
+   ],
+   "coll": [
+    1234,
+    222,
+    96,
+    40
+   ]
+  },
+  {
+   "label": "JUKEBOX",
+   "rect": [
+    1379.0,
+    734.0,
+    46.0,
+    46.0
+   ],
+   "coll": [
+    1379.0,
+    734.0,
+    46.0,
+    46.0
+   ]
+  },
+  {
+   "label": "WATCH",
+   "rect": [
+    257,
+    180,
+    54,
+    107
+   ],
+   "coll": [
+    257,
+    180,
+    54,
+    107
+   ]
+  },
+  {
+   "label": "TV",
+   "rect": [
+    97.0,
+    616.0,
+    41.0,
+    132.0
+   ],
+   "coll": [
+    97.0,
+    616.0,
+    41.0,
+    132.0
+   ]
+  },
+  {
+   "label": "POOL",
+   "rect": [
+    1108.0,
+    611.0,
+    177.0,
+    89.0
+   ],
+   "coll": [
+    1108.0,
+    611.0,
+    177.0,
+    89.0
+   ],
+   "kind": "pool"
+  },
+  {
+   "label": "insignia",
+   "rect": [
+    695,
+    250,
+    150,
+    92
+   ],
+   "coll": null
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    733,
+    436
+   ],
+   "face": 3.141593,
+   "group": "table",
+   "approach": null
+  },
+  {
+   "at": [
+    803,
+    436
+   ],
+   "face": 3.141593,
+   "group": "table",
+   "approach": null
+  },
+  {
+   "at": [
+    674,
+    498
+   ],
+   "face": -1.570796,
+   "group": "table",
+   "approach": null
+  },
+  {
+   "at": [
+    674,
+    562
+   ],
+   "face": -1.570796,
+   "group": "table",
+   "approach": null
+  },
+  {
+   "at": [
+    861,
+    498
+   ],
+   "face": 1.570796,
+   "group": "table",
+   "approach": null
+  },
+  {
+   "at": [
+    861,
+    562
+   ],
+   "face": 1.570796,
+   "group": "table",
+   "approach": null
+  },
+  {
+   "at": [
+    733,
+    612
+   ],
+   "face": 0.0,
+   "group": "table",
+   "approach": null
+  },
+  {
+   "at": [
+    803,
+    612
+   ],
+   "face": 0.0,
+   "group": "table",
+   "approach": null
+  },
+  {
+   "at": [
+    270,
+    622
+   ],
+   "face": 3.141593,
+   "group": "sofa",
+   "approach": null
+  },
+  {
+   "at": [
+    320,
+    622
+   ],
+   "face": 3.141593,
+   "group": "sofa",
+   "approach": [
+    320,
+    524
+   ]
+  },
+  {
+   "at": [
+    370,
+    622
+   ],
+   "face": 3.141593,
+   "group": "sofa",
+   "approach": [
+    370,
+    524
+   ]
+  },
+  {
+   "at": [
+    429,
+    676
+   ],
+   "face": 1.570796,
+   "group": "tv",
+   "approach": null
+  },
+  {
+   "at": [
+    429,
+    734
+   ],
+   "face": 1.570796,
+   "group": "tv",
+   "approach": null
+  }
+ ],
+ "doors": [
+  {
+   "id": "briefing",
+   "label": "BRIEFING",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    716,
+    92,
+    114,
+    84
+   ],
+   "gate": [
+    726,
+    110,
+    94,
+    85
+   ],
+   "trigger": [
+    726,
+    110,
+    94,
+    85
+   ],
+   "to": "briefing",
+   "to_door": "lounge"
+  },
+  {
+   "id": "quarters",
+   "label": "QUARTERS",
+   "kind": "wall",
+   "dir": [
+    -1,
+    0
+   ],
+   "face": [
+    94,
+    524,
+    22,
+    88
+   ],
+   "gate": [
+    50,
+    526,
+    78,
+    84
+   ],
+   "trigger": [
+    50,
+    526,
+    78,
+    84
+   ],
+   "to": "quarters",
+   "to_door": "lounge",
+   "open_tex": "res://assets/lounge/hub_props/side_door_quarters_open.png",
+   "open_at": [
+    48,
+    515
+   ],
+   "lamp": [
+    82,
+    646
+   ]
+  },
+  {
+   "id": "offices",
+   "label": "OFFICES / CLASSROOM",
+   "kind": "wall",
+   "dir": [
+    1,
+    0
+   ],
+   "face": [
+    1433,
+    570,
+    20,
+    124
+   ],
+   "gate": [
+    1418,
+    574,
+    60,
+    116
+   ],
+   "trigger": [
+    1418,
+    574,
+    60,
+    116
+   ],
+   "to": "offices",
+   "to_door": "lounge",
+   "open_tex": "res://assets/lounge/hub_props/side_door_offices_open.png",
+   "open_at": [
+    1426,
+    555
+   ],
+   "lamp": [
+    1442,
+    562
+   ]
+  },
+  {
+   "id": "hall",
+   "label": "HALL OF HEROES",
+   "kind": "front",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    333,
+    830,
+    120,
+    90
+   ],
+   "gate": [
+    348,
+    795,
+    90,
+    75
+   ],
+   "trigger": [
+    348,
+    795,
+    90,
+    75
+   ],
+   "to": "hall",
+   "to_door": "lounge"
+  },
+  {
+   "id": "hangar",
+   "label": "HANGAR",
+   "kind": "front",
+   "dir": [
+    0,
+    1
+   ],
+   "face": null,
+   "gate": [
+    680,
+    800,
+    175,
+    95
+   ],
+   "trigger": [
+    680,
+    800,
+    175,
+    95
+   ],
+   "to": "hangar",
+   "to_door": "lounge"
+  }
+ ],
+ "uses": [
+  {
+   "label": "BOARD",
+   "at": [
+    455,
+    320
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "WATCH",
+   "at": [
+    313,
+    309
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "ARCHIVE",
+   "at": [
+    1045,
+    292
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "PEEPMASTER",
+   "at": [
+    1282,
+    296
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "JUKEBOX",
+   "at": [
+    1357,
+    757
+   ],
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   770,
+   300
+  ],
+  [
+   700,
+   320
+  ],
+  [
+   840,
+   320
+  ],
+  [
+   500,
+   450
+  ],
+  [
+   1000,
+   450
+  ],
+  [
+   520,
+   700
+  ],
+  [
+   1000,
+   720
+  ],
+  [
+   770,
+   720
+  ]
+ ],
+ "stands": [
+  {
+   "at": [
+    1155.5,
+    592.5
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1237.5,
+    592.5
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1155.5,
+    718.5
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1237.5,
+    718.5
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1082.5,
+    655.5
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1310.5,
+    655.5
+   ],
+   "kind": "pool"
+  }
+ ],
+ "plan_issues": [],
+ "name": "THE HUB (the original chibi lobby)",
+ "fronts": [
+  [
+   "res://assets/lounge/hub_fronts.png",
+   [
+    688,
+    434,
+    160,
+    146
+   ]
+  ],
+  [
+   "res://assets/lounge/hub_fronts.png",
+   [
+    702,
+    579,
+    63,
+    64
+   ]
+  ],
+  [
+   "res://assets/lounge/hub_fronts.png",
+   [
+    772,
+    579,
+    63,
+    64
+   ]
+  ]
+ ],
+ "sprites": [
+  {
+   "label": "JUKEBOX",
+   "tex": "res://assets/lounge/hub_props/jukebox.png",
+   "h": 90,
+   "at": [
+    1401.0,
+    778.0
+   ],
+   "lift": 0.5
+  },
+  {
+   "label": "PEEPMASTER",
+   "tex": "res://assets/lounge/hub_props/peepmaster.png",
+   "h": 145,
+   "at": [
+    1282,
+    262
+   ],
+   "lift": 0.5
+  }
+ ],
+ "points": {
+  "cards": [
+   760,
+   455
+  ],
+  "watch_feet": [
+   287,
+   283
+  ],
+  "ticker": [
+   455,
+   236
+  ]
+ },
+ "seat_groups": {
+  "cards": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "tv": [
+   11,
+   12
+  ]
+ },
+ "roster_seats": [
+  3,
+  8,
+  12,
+  9,
+  6
+ ],
+ "zero_seats": {
+  "tsukikage": 0,
+  "kagari": 1,
+  "hayabusa": 2
+ },
+ "pool_scale": 0.62,
+ "pool_rack": false,
+ "tv_at": [
+  138.0,
+  682.0
+ ],
+ "keep_clear": [
+  {
+   "rect": [
+    1034.0,
+    532.5,
+    325.0,
+    246.0
+   ],
+   "label": "POOL: CUE ROOM (kept clear, 84 px walkways round it)"
+  }
+ ],
+ "routes": {
+  "kurenai": [
+   [
+    1346,
+    545
+   ],
+   [
+    1060,
+    545
+   ],
+   [
+    990,
+    330
+   ],
+   [
+    772,
+    240
+   ]
+  ]
+ },
+ "tex_undressed": "res://assets/lounge/hub.png",
+ "walk_mask": "res://assets/lounge/hub3d/walk_mask.png"
+}

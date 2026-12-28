@@ -1,0 +1,7 @@
+{
+ "stage": "extra", "id": "none", "name": "NO ADDITIONAL ORDER",
+ "about": "Nothing more: home.",
+ "threat": 0, "weight": {"hard": 3, "harder": 2, "brutal": 1},
+ "entry": {"mode": "any"}, "exit": {"mode": "any"},
+ "beats": []
+}

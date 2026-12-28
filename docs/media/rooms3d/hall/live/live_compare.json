@@ -1,0 +1,38 @@
+{
+ "lounge_hub3d_hall_0_bench": {
+  "exact_pct": 95.54730902777779,
+  "within4_pct": 98.47471788194444,
+  "within4_or_1px_tie_pct": 99.82063802083333,
+  "max": 224
+ },
+ "lounge_hub3d_hall_1_table": {
+  "exact_pct": 95.94314236111111,
+  "within4_pct": 98.51779513888889,
+  "within4_or_1px_tie_pct": 99.84049479166667,
+  "max": 226
+ },
+ "lounge_hub3d_hall_2_west": {
+  "exact_pct": 99.37261284722221,
+  "within4_pct": 99.83799913194444,
+  "within4_or_1px_tie_pct": 99.95225694444444,
+  "max": 224
+ },
+ "lounge_hub3d_hall_3_east": {
+  "exact_pct": 99.54329427083334,
+  "within4_pct": 99.96560329861111,
+  "within4_or_1px_tie_pct": 99.98849826388889,
+  "max": 215
+ },
+ "lounge_hub3d_hall_4_lantern": {
+  "exact_pct": 95.66080729166667,
+  "within4_pct": 98.37814670138889,
+  "within4_or_1px_tie_pct": 99.50499131944444,
+  "max": 235
+ },
+ "lounge_hub3d_hall_5_door": {
+  "exact_pct": 89.421875,
+  "within4_pct": 97.87641059027777,
+  "within4_or_1px_tie_pct": 99.81987847222223,
+  "max": 225
+ }
+}

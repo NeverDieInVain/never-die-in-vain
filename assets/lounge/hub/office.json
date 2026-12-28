@@ -1,0 +1,276 @@
+{
+ "room": "office",
+ "variant": "hub",
+ "source": "scripts/lounge.gd @ bc723e4a (the original hub lobby)",
+ "tex": "res://assets/lounge/office_dressed.png",
+ "image": [
+  0,
+  0,
+  1536,
+  1024
+ ],
+ "floor": [
+  [
+   240,
+   280,
+   1120,
+   520
+  ]
+ ],
+ "props": [
+  {
+   "label": "bookcase",
+   "rect": [
+    200,
+    200,
+    105,
+    290
+   ],
+   "coll": [
+    200,
+    200,
+    105,
+    290
+   ]
+  },
+  {
+   "label": "cabinets",
+   "rect": [
+    175,
+    390,
+    70,
+    410
+   ],
+   "coll": [
+    175,
+    390,
+    70,
+    410
+   ]
+  },
+  {
+   "label": "flag",
+   "rect": [
+    315,
+    140,
+    70,
+    150
+   ],
+   "coll": [
+    315,
+    140,
+    70,
+    150
+   ]
+  },
+  {
+   "label": "plant",
+   "rect": [
+    1150,
+    195,
+    60,
+    100
+   ],
+   "coll": [
+    1150,
+    195,
+    60,
+    100
+   ]
+  },
+  {
+   "label": "chair",
+   "rect": [
+    445,
+    290,
+    60,
+    60
+   ],
+   "coll": [
+    445,
+    290,
+    60,
+    60
+   ]
+  },
+  {
+   "label": "chair",
+   "rect": [
+    960,
+    290,
+    60,
+    60
+   ],
+   "coll": [
+    960,
+    290,
+    60,
+    60
+   ]
+  },
+  {
+   "label": "DESK",
+   "rect": [
+    555,
+    310,
+    362,
+    190
+   ],
+   "coll": [
+    555,
+    310,
+    362,
+    190
+   ]
+  },
+  {
+   "label": "her chair",
+   "rect": [
+    700,
+    220,
+    105,
+    90
+   ],
+   "coll": [
+    700,
+    220,
+    105,
+    90
+   ]
+  },
+  {
+   "label": "map table",
+   "rect": [
+    1210,
+    310,
+    150,
+    340
+   ],
+   "coll": [
+    1210,
+    310,
+    150,
+    340
+   ]
+  },
+  {
+   "label": "coffee table",
+   "rect": [
+    1000,
+    618,
+    75,
+    155
+   ],
+   "coll": [
+    1000,
+    618,
+    75,
+    155
+   ]
+  },
+  {
+   "label": "sofa",
+   "rect": [
+    1125,
+    580,
+    115,
+    225
+   ],
+   "coll": [
+    1125,
+    580,
+    115,
+    225
+   ]
+  },
+  {
+   "label": "dead floor",
+   "rect": [
+    1240,
+    650,
+    120,
+    155
+   ],
+   "coll": [
+    1240,
+    650,
+    120,
+    155
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    1158,
+    670
+   ],
+   "face": 1.570796,
+   "group": "sofa",
+   "approach": null
+  },
+  {
+   "at": [
+    1158,
+    740
+   ],
+   "face": 1.570796,
+   "group": "sofa",
+   "approach": null
+  }
+ ],
+ "doors": [
+  {
+   "id": "offices",
+   "label": "OFFICES",
+   "kind": "front",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    682,
+    786,
+    108,
+    108
+   ],
+   "gate": [
+    692,
+    770,
+    88,
+    110
+   ],
+   "trigger": [
+    692,
+    770,
+    88,
+    110
+   ],
+   "to": "offices",
+   "to_door": "office"
+  }
+ ],
+ "uses": [],
+ "spawns": [
+  [
+   736,
+   760
+  ]
+ ],
+ "stands": [],
+ "plan_issues": [],
+ "name": "THE C.O.'S OFFICE",
+ "fronts": [
+  [
+   "res://assets/lounge/office_fronts.png",
+   [
+    553,
+    308,
+    367,
+    196
+   ]
+  ]
+ ],
+ "tex_undressed": "res://assets/lounge/office.png",
+ "walk_mask": "res://assets/lounge/rooms3d/office/walk_mask.png"
+}

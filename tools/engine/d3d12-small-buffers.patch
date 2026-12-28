@@ -1,0 +1,395 @@
+diff --git a/drivers/d3d12/rendering_device_driver_d3d12.cpp b/drivers/d3d12/rendering_device_driver_d3d12.cpp
+index 5afb1b7..1855bef 100644
+--- a/drivers/d3d12/rendering_device_driver_d3d12.cpp
++++ b/drivers/d3d12/rendering_device_driver_d3d12.cpp
+@@ -859,6 +859,74 @@ void RenderingDeviceDriverD3D12::_resource_transitions_flush(CommandBufferInfo *
+ /**** BUFFERS ****/
+ /*****************/
+ 
++RenderingDeviceDriverD3D12::BufferInfo *RenderingDeviceDriverD3D12::_buffer_create_in_page(uint64_t p_size, bool p_filled) {
++	D3D12MA::VIRTUAL_ALLOCATION_DESC desc = {};
++	// 256 bytes is what a constant buffer needs, the most of any use.
++	desc.Alignment = D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT;
++	desc.Size = STEPIFY(p_size, desc.Alignment);
++
++	MutexLock lock(buffer_pages_mutex);
++
++	BufferPage *page = nullptr;
++	D3D12MA::VirtualAllocation place = {};
++	UINT64 offset = 0;
++	for (uint32_t i = buffer_pages.size(); i > 0 && !page; i--) {
++		BufferPage *p = buffer_pages[i - 1];
++		if (p->filled == p_filled && p->free_bytes >= desc.Size && SUCCEEDED(p->block->Allocate(&desc, &place, &offset))) {
++			page = p;
++		}
++	}
++
++	if (!page) {
++		ComPtr<ID3D12Resource> resource;
++		ComPtr<D3D12MA::Allocation> allocation;
++		ComPtr<D3D12MA::VirtualBlock> block;
++		D3D12MA::ALLOCATION_DESC allocation_desc = {};
++		allocation_desc.HeapType = D3D12_HEAP_TYPE_DEFAULT;
++		CD3DX12_RESOURCE_DESC1 resource_desc = CD3DX12_RESOURCE_DESC1::Buffer(BUFFER_PAGE_SIZE, D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS);
++		HRESULT res = allocator->CreateResource3(&allocation_desc, &resource_desc, D3D12_BARRIER_LAYOUT_UNDEFINED, nullptr, 0, nullptr, allocation.GetAddressOf(), IID_PPV_ARGS(resource.GetAddressOf()));
++		if (!SUCCEEDED(res)) {
++			return nullptr; // The caller tries a buffer of its own.
++		}
++		D3D12MA::VIRTUAL_BLOCK_DESC block_desc = {};
++		block_desc.Size = BUFFER_PAGE_SIZE;
++		if (!SUCCEEDED(D3D12MA::CreateVirtualBlock(&block_desc, block.GetAddressOf())) || !SUCCEEDED(block->Allocate(&desc, &place, &offset))) {
++			return nullptr;
++		}
++		page = memnew(BufferPage);
++		page->filled = p_filled;
++		page->resource = resource;
++		page->allocation = allocation;
++		page->block = block;
++		page->free_bytes = BUFFER_PAGE_SIZE;
++		buffer_pages.push_back(page);
++	}
++
++	page->free_bytes -= desc.Size;
++
++	BufferInfo *buf_info = VersatileResource::allocate<BufferInfo>(resources_allocator);
++	buf_info->resource = page->resource.Get();
++	buf_info->owner_info.states.subresource_states.push_back(D3D12_RESOURCE_STATE_COMMON);
++	buf_info->states_ptr = &buf_info->owner_info.states;
++	buf_info->gpu_virtual_address = page->resource->GetGPUVirtualAddress() + offset;
++	buf_info->size = p_size;
++	buf_info->page = page;
++	buf_info->page_offset = offset;
++	buf_info->page_place = place.AllocHandle;
++	return buf_info;
++}
++
++void RenderingDeviceDriverD3D12::_buffer_free_in_page(BufferInfo *p_buffer) {
++	MutexLock lock(buffer_pages_mutex);
++	BufferPage *page = p_buffer->page;
++	page->block->FreeAllocation(D3D12MA::VirtualAllocation{ p_buffer->page_place });
++	page->free_bytes += STEPIFY(p_buffer->size, (uint64_t)D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT);
++	if (page->free_bytes == BUFFER_PAGE_SIZE && buffer_pages.size() > 1) {
++		buffer_pages.erase(page);
++		memdelete(page);
++	}
++}
++
+ RDD::BufferID RenderingDeviceDriverD3D12::buffer_create(uint64_t p_size, BitField<BufferUsageBits> p_usage, MemoryAllocationType p_allocation_type, uint64_t p_frames_drawn) {
+ 	uint32_t alignment = D3D12_RAW_UAV_SRV_BYTE_ALIGNMENT; // 16 bytes is reasonable.
+ 	if (p_usage.has_flag(BUFFER_USAGE_UNIFORM_BIT)) {
+@@ -881,6 +949,20 @@ RDD::BufferID RenderingDeviceDriverD3D12::buffer_create(uint64_t p_size, BitFiel
+ 		resource_desc.Flags |= D3D12_RESOURCE_FLAG_DENY_SHADER_RESOURCE;
+ 	}
+ 
++	// NDIV: small buffers share a page. On their own each takes a multiple of 64 KiB of video memory, and a game has thousands.
++	// Only with enhanced barriers: the legacy ones keep one state for a whole resource.
++	// And no page may be written by two queues at once: those the transfer queue fills have pages of their own, and a storage
++	// buffer it fills, which the main queue writes too, stays by itself.
++	const bool filled = p_usage.has_flag(BUFFER_USAGE_FILLED_BY_TRANSFER_BIT);
++	if (p_allocation_type == MEMORY_ALLOCATION_TYPE_GPU && !(filled && p_usage.has_flag(BUFFER_USAGE_STORAGE_BIT)) && p_size <= BUFFER_PAGE_MAX_SIZE && barrier_capabilities.enhanced_barriers_supported &&
++			!p_usage.has_flag(BUFFER_USAGE_DYNAMIC_PERSISTENT_BIT) && !p_usage.has_flag(BUFFER_USAGE_SHADER_BINDING_TABLE_BIT) && !p_usage.has_flag(BUFFER_USAGE_DEVICE_ADDRESS_BIT) &&
++			!p_usage.has_flag(BUFFER_USAGE_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT) && !p_usage.has_flag(BUFFER_USAGE_ACCELERATION_STRUCTURE_STORAGE_BIT)) {
++		BufferInfo *packed = _buffer_create_in_page(p_size, filled);
++		if (packed) {
++			return BufferID(packed);
++		}
++	}
++
+ 	D3D12MA::ALLOCATION_DESC allocation_desc = {};
+ 	allocation_desc.HeapType = D3D12_HEAP_TYPE_DEFAULT;
+ 	D3D12_RESOURCE_STATES initial_state = D3D12_RESOURCE_STATE_COMMON;
+@@ -978,6 +1060,11 @@ bool RenderingDeviceDriverD3D12::buffer_set_texel_format(BufferID p_buffer, Data
+ 
+ void RenderingDeviceDriverD3D12::buffer_free(BufferID p_buffer) {
+ 	BufferInfo *buf_info = (BufferInfo *)p_buffer.id;
++	if (buf_info->page) {
++		_buffer_free_in_page(buf_info);
++		VersatileResource::free(resources_allocator, buf_info);
++		return;
++	}
+ 	if (buf_info->is_dynamic()) {
+ 		buf_info->resource->Unmap(0, &VOID_RANGE);
+ 		VersatileResource::free(resources_allocator, (BufferDynamicInfo *)buf_info);
+@@ -988,6 +1075,9 @@ void RenderingDeviceDriverD3D12::buffer_free(BufferID p_buffer) {
+ 
+ uint64_t RenderingDeviceDriverD3D12::buffer_get_allocation_size(BufferID p_buffer) {
+ 	const BufferInfo *buf_info = (const BufferInfo *)p_buffer.id;
++	if (buf_info->page) {
++		return STEPIFY(buf_info->size, (uint64_t)D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT);
++	}
+ 	return buf_info->owner_info.allocation ? buf_info->owner_info.allocation->GetSize() : 0;
+ }
+ 
+@@ -2307,6 +2397,21 @@ void RenderingDeviceDriverD3D12::command_pipeline_barrier(CommandBufferID p_cmd_
+ 		const BufferInfo *buffer_info = (const BufferInfo *)(buffer_barrier_rd.buffer.id);
+ 		_rd_stages_and_access_to_d3d12(p_src_stages, RDD::TEXTURE_LAYOUT_MAX, buffer_barrier_rd.src_access, buffer_barrier_d3d12.SyncBefore, buffer_barrier_d3d12.AccessBefore);
+ 		_rd_stages_and_access_to_d3d12(p_dst_stages, RDD::TEXTURE_LAYOUT_MAX, buffer_barrier_rd.dst_access, buffer_barrier_d3d12.SyncAfter, buffer_barrier_d3d12.AccessAfter);
++		if (buffer_info->page) {
++			// NDIV: a buffer barrier covers a whole resource, and there can't be two on one page: a global one instead.
++			global_barrier.SyncBefore = buffer_barrier_d3d12.SyncBefore;
++			global_barrier.SyncAfter = buffer_barrier_d3d12.SyncAfter;
++			global_barrier.AccessBefore = buffer_barrier_d3d12.AccessBefore;
++			global_barrier.AccessAfter = buffer_barrier_d3d12.AccessAfter;
++			bool have = false;
++			for (const D3D12_GLOBAL_BARRIER &b : global_barriers) {
++				have = have || (b.SyncBefore == global_barrier.SyncBefore && b.SyncAfter == global_barrier.SyncAfter && b.AccessBefore == global_barrier.AccessBefore && b.AccessAfter == global_barrier.AccessAfter);
++			}
++			if (!have) {
++				global_barriers.push_back(global_barrier);
++			}
++			continue;
++		}
+ 		buffer_barrier_d3d12.pResource = buffer_info->resource;
+ 		buffer_barriers.push_back(buffer_barrier_d3d12);
+ 	}
+@@ -3542,7 +3647,7 @@ RDD::UniformSetID RenderingDeviceDriverD3D12::uniform_set_create(VectorView<Boun
+ 						D3D12_UNORDERED_ACCESS_VIEW_DESC uav_desc = {};
+ 						uav_desc.Format = DXGI_FORMAT_R32_TYPELESS;
+ 						uav_desc.ViewDimension = D3D12_UAV_DIMENSION_BUFFER;
+-						uav_desc.Buffer.FirstElement = 0;
++						uav_desc.Buffer.FirstElement = buf_info->page_offset / 4;
+ 						uav_desc.Buffer.NumElements = (buf_info->size + 3u) / 4u;
+ 						uav_desc.Buffer.StructureByteStride = 0;
+ 						uav_desc.Buffer.CounterOffsetInBytes = 0;
+@@ -3553,7 +3658,7 @@ RDD::UniformSetID RenderingDeviceDriverD3D12::uniform_set_create(VectorView<Boun
+ 						srv_desc.Format = DXGI_FORMAT_R32_TYPELESS;
+ 						srv_desc.ViewDimension = D3D12_SRV_DIMENSION_BUFFER;
+ 						srv_desc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
+-						srv_desc.Buffer.FirstElement = 0;
++						srv_desc.Buffer.FirstElement = buf_info->page_offset / 4;
+ 						srv_desc.Buffer.NumElements = (buf_info->size + 3u) / 4u;
+ 						srv_desc.Buffer.StructureByteStride = 0;
+ 						srv_desc.Buffer.Flags = D3D12_BUFFER_SRV_FLAG_RAW;
+@@ -3833,7 +3938,7 @@ void RenderingDeviceDriverD3D12::command_clear_buffer(CommandBufferID p_cmd_buff
+ 	D3D12_UNORDERED_ACCESS_VIEW_DESC uav_desc = {};
+ 	uav_desc.Format = DXGI_FORMAT_R32_TYPELESS;
+ 	uav_desc.ViewDimension = D3D12_UAV_DIMENSION_BUFFER;
+-	uav_desc.Buffer.FirstElement = p_offset / 4;
++	uav_desc.Buffer.FirstElement = (buf_info->page_offset + p_offset) / 4;
+ 	uav_desc.Buffer.NumElements = p_size / 4;
+ 	uav_desc.Buffer.StructureByteStride = 0;
+ 	uav_desc.Buffer.CounterOffsetInBytes = 0;
+@@ -3875,7 +3980,7 @@ void RenderingDeviceDriverD3D12::command_copy_buffer(CommandBufferID p_cmd_buffe
+ 	}
+ 
+ 	for (uint32_t i = 0; i < p_regions.size(); i++) {
+-		cmd_buf_info->cmd_list->CopyBufferRegion(buf_loc_info->resource, p_regions[i].dst_offset, src_buf_info->resource, p_regions[i].src_offset, p_regions[i].size);
++		cmd_buf_info->cmd_list->CopyBufferRegion(buf_loc_info->resource, buf_loc_info->page_offset + p_regions[i].dst_offset, src_buf_info->resource, src_buf_info->page_offset + p_regions[i].src_offset, p_regions[i].size);
+ 	}
+ }
+ 
+@@ -4083,7 +4188,7 @@ void RenderingDeviceDriverD3D12::command_copy_buffer_to_texture(CommandBufferID
+ 		DEV_ASSERT((p_regions[i].row_pitch & (D3D12_TEXTURE_DATA_PITCH_ALIGNMENT - 1)) == 0 && "Row pitch must be aligned to 256 bytes. See API_TRAIT_TEXTURE_DATA_ROW_PITCH_STEP.");
+ 
+ 		D3D12_PLACED_SUBRESOURCE_FOOTPRINT src_footprint = {};
+-		src_footprint.Offset = p_regions[i].buffer_offset;
++		src_footprint.Offset = buf_info->page_offset + p_regions[i].buffer_offset;
+ 		src_footprint.Footprint = CD3DX12_SUBRESOURCE_FOOTPRINT(
+ 				RD_TO_D3D12_FORMAT[tex_info->format].family,
+ 				STEPIFY(p_regions[i].texture_region_size.x, block_w),
+@@ -4164,7 +4269,7 @@ void RenderingDeviceDriverD3D12::command_copy_texture_to_buffer(CommandBufferID
+ 				src_box.back == tex_info->desc.Depth();
+ 
+ 		D3D12_PLACED_SUBRESOURCE_FOOTPRINT dst_footprint = {};
+-		dst_footprint.Offset = p_regions[i].buffer_offset;
++		dst_footprint.Offset = buf_info->page_offset + p_regions[i].buffer_offset;
+ 		dst_footprint.Footprint.Format = RD_TO_D3D12_FORMAT[tex_info->format].family;
+ 		dst_footprint.Footprint.Width = STEPIFY(p_regions[i].texture_region_size.x, block_w);
+ 		dst_footprint.Footprint.Height = STEPIFY(p_regions[i].texture_region_size.y, block_h);
+@@ -4897,7 +5002,7 @@ void RenderingDeviceDriverD3D12::command_render_draw_indexed_indirect(CommandBuf
+ 		_resource_transitions_flush(cmd_buf_info);
+ 	}
+ 
+-	cmd_buf_info->cmd_list->ExecuteIndirect(indirect_cmd_signatures.draw_indexed.Get(), p_draw_count, indirect_buf_info->resource, p_offset, nullptr, 0);
++	cmd_buf_info->cmd_list->ExecuteIndirect(indirect_cmd_signatures.draw_indexed.Get(), p_draw_count, indirect_buf_info->resource, indirect_buf_info->page_offset + p_offset, nullptr, 0);
+ }
+ 
+ void RenderingDeviceDriverD3D12::command_render_draw_indexed_indirect_count(CommandBufferID p_cmd_buffer, BufferID p_indirect_buffer, uint64_t p_offset, BufferID p_count_buffer, uint64_t p_count_buffer_offset, uint32_t p_max_draw_count, uint32_t p_stride) {
+@@ -4911,7 +5016,7 @@ void RenderingDeviceDriverD3D12::command_render_draw_indexed_indirect_count(Comm
+ 		_resource_transitions_flush(cmd_buf_info);
+ 	}
+ 
+-	cmd_buf_info->cmd_list->ExecuteIndirect(indirect_cmd_signatures.draw_indexed.Get(), p_max_draw_count, indirect_buf_info->resource, p_offset, count_buf_info->resource, p_count_buffer_offset);
++	cmd_buf_info->cmd_list->ExecuteIndirect(indirect_cmd_signatures.draw_indexed.Get(), p_max_draw_count, indirect_buf_info->resource, indirect_buf_info->page_offset + p_offset, count_buf_info->resource, count_buf_info->page_offset + p_count_buffer_offset);
+ }
+ 
+ void RenderingDeviceDriverD3D12::command_render_draw_indirect(CommandBufferID p_cmd_buffer, BufferID p_indirect_buffer, uint64_t p_offset, uint32_t p_draw_count, uint32_t p_stride) {
+@@ -4923,7 +5028,7 @@ void RenderingDeviceDriverD3D12::command_render_draw_indirect(CommandBufferID p_
+ 		_resource_transitions_flush(cmd_buf_info);
+ 	}
+ 
+-	cmd_buf_info->cmd_list->ExecuteIndirect(indirect_cmd_signatures.draw.Get(), p_draw_count, indirect_buf_info->resource, p_offset, nullptr, 0);
++	cmd_buf_info->cmd_list->ExecuteIndirect(indirect_cmd_signatures.draw.Get(), p_draw_count, indirect_buf_info->resource, indirect_buf_info->page_offset + p_offset, nullptr, 0);
+ }
+ 
+ void RenderingDeviceDriverD3D12::command_render_draw_indirect_count(CommandBufferID p_cmd_buffer, BufferID p_indirect_buffer, uint64_t p_offset, BufferID p_count_buffer, uint64_t p_count_buffer_offset, uint32_t p_max_draw_count, uint32_t p_stride) {
+@@ -4937,7 +5042,7 @@ void RenderingDeviceDriverD3D12::command_render_draw_indirect_count(CommandBuffe
+ 		_resource_transitions_flush(cmd_buf_info);
+ 	}
+ 
+-	cmd_buf_info->cmd_list->ExecuteIndirect(indirect_cmd_signatures.draw.Get(), p_max_draw_count, indirect_buf_info->resource, p_offset, count_buf_info->resource, p_count_buffer_offset);
++	cmd_buf_info->cmd_list->ExecuteIndirect(indirect_cmd_signatures.draw.Get(), p_max_draw_count, indirect_buf_info->resource, indirect_buf_info->page_offset + p_offset, count_buf_info->resource, count_buf_info->page_offset + p_count_buffer_offset);
+ }
+ 
+ void RenderingDeviceDriverD3D12::command_render_bind_vertex_buffers(CommandBufferID p_cmd_buffer, uint32_t p_binding_count, const BufferID *p_buffers, const uint64_t *p_offsets, uint64_t p_dynamic_offsets) {
+@@ -5462,7 +5567,7 @@ void RenderingDeviceDriverD3D12::command_compute_dispatch_indirect(CommandBuffer
+ 		_resource_transitions_flush(cmd_buf_info);
+ 	}
+ 
+-	cmd_buf_info->cmd_list->ExecuteIndirect(indirect_cmd_signatures.dispatch.Get(), 1, indirect_buf_info->resource, p_offset, nullptr, 0);
++	cmd_buf_info->cmd_list->ExecuteIndirect(indirect_cmd_signatures.dispatch.Get(), 1, indirect_buf_info->resource, indirect_buf_info->page_offset + p_offset, nullptr, 0);
+ }
+ 
+ // ----- PIPELINE -----
+@@ -5713,7 +5818,9 @@ void RenderingDeviceDriverD3D12::set_object_name(ObjectType p_type, ID p_driver_
+ 		} break;
+ 		case OBJECT_TYPE_BUFFER: {
+ 			const BufferInfo *buf_info = (const BufferInfo *)p_driver_id.id;
+-			_set_object_name(buf_info->resource, p_name);
++			if (!buf_info->page) {
++				_set_object_name(buf_info->resource, p_name);
++			}
+ 		} break;
+ 		case OBJECT_TYPE_SHADER: {
+ 			const ShaderInfo *shader_info_in = (const ShaderInfo *)p_driver_id.id;
+@@ -5945,6 +6052,12 @@ RenderingDeviceDriverD3D12::RenderingDeviceDriverD3D12(RenderingContextDriverD3D
+ }
+ 
+ RenderingDeviceDriverD3D12::~RenderingDeviceDriverD3D12() {
++	for (BufferPage *page : buffer_pages) {
++		page->block->Clear(); // Whatever leaked.
++		memdelete(page);
++	}
++	buffer_pages.clear();
++
+ 	rtv_descriptor_heap_pool.free(null_rtv_alloc);
+ 
+ 	for (FrameInfo &f : frames) {
+diff --git a/drivers/d3d12/rendering_device_driver_d3d12.h b/drivers/d3d12/rendering_device_driver_d3d12.h
+index 14b3c41..2912c4a 100644
+--- a/drivers/d3d12/rendering_device_driver_d3d12.h
++++ b/drivers/d3d12/rendering_device_driver_d3d12.h
+@@ -247,7 +247,23 @@ private:
+ 	/**** BUFFERS ****/
+ 	/*****************/
+ 
++	// NDIV: small buffers share one resource.
++	static constexpr uint64_t BUFFER_PAGE_SIZE = 4 * 1024 * 1024;
++	static constexpr uint64_t BUFFER_PAGE_MAX_SIZE = 256 * 1024;
++	struct BufferPage {
++		Microsoft::WRL::ComPtr<D3D12MA::Allocation> allocation;
++		Microsoft::WRL::ComPtr<ID3D12Resource> resource;
++		Microsoft::WRL::ComPtr<D3D12MA::VirtualBlock> block;
++		uint64_t free_bytes = 0;
++		bool filled = false; // By the transfer queue.
++	};
++	LocalVector<BufferPage *> buffer_pages;
++	BinaryMutex buffer_pages_mutex;
++
+ 	struct BufferInfo : public ResourceInfo {
++		BufferPage *page = nullptr; // Null: a resource of its own.
++		uint64_t page_offset = 0;
++		uint64_t page_place = 0;
+ 		D3D12_GPU_VIRTUAL_ADDRESS gpu_virtual_address = {};
+ 		DataFormat texel_format = DATA_FORMAT_MAX;
+ 		uint64_t size = 0;
+@@ -258,6 +274,9 @@ private:
+ 		bool is_dynamic() const { return flags.is_dynamic; }
+ 	};
+ 
++	BufferInfo *_buffer_create_in_page(uint64_t p_size, bool p_filled);
++	void _buffer_free_in_page(BufferInfo *p_buffer);
++
+ 	struct BufferDynamicInfo : BufferInfo {
+ 		uint32_t frame_idx = UINT32_MAX;
+ 		uint8_t *persistent_ptr = nullptr;
+diff --git a/servers/rendering/rendering_device.cpp b/servers/rendering/rendering_device.cpp
+index 7574038..408e3fa 100644
+--- a/servers/rendering/rendering_device.cpp
++++ b/servers/rendering/rendering_device.cpp
+@@ -856,6 +856,15 @@ RenderingDevice::Buffer *RenderingDevice::_get_buffer_from_owner(RID p_buffer) {
+ 	return buffer;
+ }
+ 
++// NDIV: D3D12 keeps the small buffers the transfer queue fills apart from those only the main queue writes.
++BitField<RDD::BufferUsageBits> RenderingDevice::_driver_buffer_usage(BitField<RDD::BufferUsageBits> p_usage, bool p_filled) const {
++	static const bool d3d12 = driver->get_api_name() == "D3D12";
++	if (d3d12 && p_filled) {
++		p_usage.set_flag(RDD::BUFFER_USAGE_FILLED_BY_TRANSFER_BIT);
++	}
++	return p_usage;
++}
++
+ Error RenderingDevice::_buffer_initialize(Buffer *p_buffer, Span<uint8_t> p_data, uint32_t p_required_align) {
+ 	uint32_t transfer_worker_offset;
+ 	TransferWorker *transfer_worker = _acquire_transfer_worker(p_data.size(), p_required_align, transfer_worker_offset);
+@@ -1479,7 +1488,7 @@ RID RenderingDevice::storage_buffer_create(uint32_t p_size_bytes, Span<uint8_t>
+ 		buffer.usage.set_flag(RDD::BUFFER_USAGE_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT);
+ 	}
+ 
+-	buffer.driver_id = driver->buffer_create(buffer.size, buffer.usage, RDD::MEMORY_ALLOCATION_TYPE_GPU, frames_drawn);
++	buffer.driver_id = driver->buffer_create(buffer.size, _driver_buffer_usage(buffer.usage, p_data.size() > 0), RDD::MEMORY_ALLOCATION_TYPE_GPU, frames_drawn);
+ 	ERR_FAIL_COND_V(!buffer.driver_id, RID());
+ 
+ 	// Storage buffers are assumed to be mutable.
+@@ -1511,7 +1520,7 @@ RID RenderingDevice::texture_buffer_create(uint32_t p_size_elements, DataFormat
+ 	Buffer texture_buffer;
+ 	texture_buffer.size = size_bytes;
+ 	BitField<RDD::BufferUsageBits> usage = (RDD::BUFFER_USAGE_TRANSFER_FROM_BIT | RDD::BUFFER_USAGE_TRANSFER_TO_BIT | RDD::BUFFER_USAGE_TEXEL_BIT);
+-	texture_buffer.driver_id = driver->buffer_create(size_bytes, usage, RDD::MEMORY_ALLOCATION_TYPE_GPU, frames_drawn);
++	texture_buffer.driver_id = driver->buffer_create(size_bytes, _driver_buffer_usage(usage, p_data.size() > 0), RDD::MEMORY_ALLOCATION_TYPE_GPU, frames_drawn);
+ 	ERR_FAIL_COND_V(!texture_buffer.driver_id, RID());
+ 
+ 	// Texture buffers are assumed to be immutable unless they don't have initial data.
+@@ -3843,7 +3852,7 @@ RID RenderingDevice::vertex_buffer_create(uint32_t p_size_bytes, Span<uint8_t> p
+ 	if (p_creation_bits.has_flag(BUFFER_CREATION_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT)) {
+ 		buffer.usage.set_flag(RDD::BUFFER_USAGE_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT);
+ 	}
+-	buffer.driver_id = driver->buffer_create(buffer.size, buffer.usage, RDD::MEMORY_ALLOCATION_TYPE_GPU, frames_drawn);
++	buffer.driver_id = driver->buffer_create(buffer.size, _driver_buffer_usage(buffer.usage, p_data.size() > 0), RDD::MEMORY_ALLOCATION_TYPE_GPU, frames_drawn);
+ 	ERR_FAIL_COND_V(!buffer.driver_id, RID());
+ 
+ 	// Vertex buffers are assumed to be immutable unless they don't have initial data or they've been marked for storage explicitly.
+@@ -4060,7 +4069,7 @@ RID RenderingDevice::index_buffer_create(uint32_t p_index_count, IndexBufferForm
+ 	if (p_creation_bits.has_flag(BUFFER_CREATION_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT)) {
+ 		index_buffer.usage.set_flag(RDD::BUFFER_USAGE_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT);
+ 	}
+-	index_buffer.driver_id = driver->buffer_create(index_buffer.size, index_buffer.usage, RDD::MEMORY_ALLOCATION_TYPE_GPU, frames_drawn);
++	index_buffer.driver_id = driver->buffer_create(index_buffer.size, _driver_buffer_usage(index_buffer.usage, p_data.size() > 0), RDD::MEMORY_ALLOCATION_TYPE_GPU, frames_drawn);
+ 	ERR_FAIL_COND_V(!index_buffer.driver_id, RID());
+ 
+ 	// Index buffers are assumed to be immutable unless they don't have initial data.
+@@ -4314,7 +4323,7 @@ RID RenderingDevice::uniform_buffer_create(uint32_t p_size_bytes, Span<uint8_t>
+ 		// stick to the known/intended use cases and scream if we deviate from it.
+ 		buffer.usage.clear_flag(RDD::BUFFER_USAGE_TRANSFER_TO_BIT);
+ 	}
+-	buffer.driver_id = driver->buffer_create(buffer.size, buffer.usage, RDD::MEMORY_ALLOCATION_TYPE_GPU, frames_drawn);
++	buffer.driver_id = driver->buffer_create(buffer.size, _driver_buffer_usage(buffer.usage, p_data.size() > 0), RDD::MEMORY_ALLOCATION_TYPE_GPU, frames_drawn);
+ 	ERR_FAIL_COND_V(!buffer.driver_id, RID());
+ 
+ 	// Uniform buffers are assumed to be immutable unless they don't have initial data.
+diff --git a/servers/rendering/rendering_device.h b/servers/rendering/rendering_device.h
+index 38c4b14..d588218 100644
+--- a/servers/rendering/rendering_device.h
++++ b/servers/rendering/rendering_device.h
+@@ -191,6 +191,7 @@ private:
+ 	};
+ 
+ 	Buffer *_get_buffer_from_owner(RID p_buffer);
++	BitField<RDD::BufferUsageBits> _driver_buffer_usage(BitField<RDD::BufferUsageBits> p_usage, bool p_filled) const;
+ 	Error _buffer_initialize(Buffer *p_buffer, Span<uint8_t> p_data, uint32_t p_required_align = 32);
+ 
+ 	void update_perf_report();
+diff --git a/servers/rendering/rendering_device_driver.h b/servers/rendering/rendering_device_driver.h
+index 103bd99..d124de5 100644
+--- a/servers/rendering/rendering_device_driver.h
++++ b/servers/rendering/rendering_device_driver.h
+@@ -178,6 +178,8 @@ public:
+ 		BUFFER_USAGE_ACCELERATION_STRUCTURE_STORAGE_BIT = (1 << 20),
+ 		// There are no Vulkan-equivalent. Try to use unused/unclaimed bits.
+ 		BUFFER_USAGE_DYNAMIC_PERSISTENT_BIT = (1 << 31),
++		// NDIV: its first contents come over the transfer queue. Only D3D12 is told (see RenderingDevice::_driver_buffer_usage).
++		BUFFER_USAGE_FILLED_BY_TRANSFER_BIT = (1 << 30),
+ 	};
+ 
+ 	enum {

@@ -1,0 +1,522 @@
+{
+	"_doc": "GAME OPERATIONS sheet for ASAGIRI BASIN on ASAGIRI BASIN, at seed 1 and grade B (see OPERATIONS.md). Ids are for \"seed\": 1.",
+	"base": "open_asagiri",
+	"beats": [
+		"deploy"
+	],
+	"changes": {
+		"active_cap": {
+			"max": 2000,
+			"min": 320
+		},
+		"insertion": [
+			"orbital"
+		],
+		"kill_goal": {
+			"max": 99,
+			"min": 1
+		},
+		"pvp": [
+			"teams",
+			"ffa"
+		],
+		"respawns": {
+			"max": 99,
+			"min": 1,
+			"unlimited": -1
+		},
+		"scale_players": {
+			"max": 8,
+			"min": 1
+		},
+		"squad_style": [
+			"close",
+			"mid",
+			"ranged"
+		],
+		"takeover": [
+			true,
+			false
+		],
+		"time_of_day": [
+			"dawn",
+			"day",
+			"dusk",
+			"night"
+		],
+		"weather": [
+			"clear",
+			"overcast",
+			"rain",
+			"storm",
+			"dusk",
+			"dusk_rain",
+			"fog"
+		]
+	},
+	"fight_beat": "deploy",
+	"flight_start": [
+		-7600,
+		1600
+	],
+	"front": {
+		"beta_come_from": "nowhere: an open map, with only the BETA you place or send in waves",
+		"home": [
+			-7600,
+			1600
+		]
+	},
+	"grade": "B",
+	"groups": [],
+	"pace_during": {},
+	"paces": [],
+	"places": [
+		{
+			"at": [
+				-6050,
+				9000
+			],
+			"kind": "base",
+			"name": "ASAGIRI FORWARD AIRFIELD"
+		},
+		{
+			"at": [
+				-450,
+				1800
+			],
+			"kind": "town",
+			"name": "ASAGIRI",
+			"r": 820
+		},
+		{
+			"at": [
+				-2300,
+				-1500
+			],
+			"kind": "town",
+			"name": "ASAGIRI KAWAKITA",
+			"r": 420
+		},
+		{
+			"at": [
+				1500,
+				3000
+			],
+			"kind": "town",
+			"name": "ASAGIRI WORKS",
+			"r": 450
+		},
+		{
+			"at": [
+				-2700,
+				3600
+			],
+			"kind": "town",
+			"name": "NISHIDAI",
+			"r": 360
+		},
+		{
+			"at": [
+				-2000,
+				-11700
+			],
+			"kind": "town",
+			"name": "SONOHARA",
+			"r": 470
+		},
+		{
+			"at": [
+				3200,
+				-12600
+			],
+			"kind": "town",
+			"name": "HINO",
+			"r": 230
+		},
+		{
+			"at": [
+				5600,
+				-8200
+			],
+			"kind": "town",
+			"name": "MORI",
+			"r": 220
+		},
+		{
+			"at": [
+				-8400,
+				-7600
+			],
+			"kind": "town",
+			"name": "TAKASE",
+			"r": 240
+		},
+		{
+			"at": [
+				-13000,
+				-11800
+			],
+			"kind": "town",
+			"name": "SAKURAGI",
+			"r": 220
+		},
+		{
+			"at": [
+				-11800,
+				-1600
+			],
+			"kind": "town",
+			"name": "NAGAO",
+			"r": 260
+		},
+		{
+			"at": [
+				2400,
+				-3700
+			],
+			"kind": "town",
+			"name": "KAWAI",
+			"r": 240
+		},
+		{
+			"at": [
+				-9600,
+				3600
+			],
+			"kind": "town",
+			"name": "MIZUHO",
+			"r": 230
+		},
+		{
+			"at": [
+				800,
+				9300
+			],
+			"kind": "town",
+			"name": "AOBA",
+			"r": 240
+		},
+		{
+			"at": [
+				6900,
+				10900
+			],
+			"kind": "town",
+			"name": "TOGE",
+			"r": 190
+		},
+		{
+			"at": [
+				5200,
+				4200
+			],
+			"kind": "town",
+			"name": "KUZE",
+			"r": 210
+		},
+		{
+			"at": [
+				200,
+				4300
+			],
+			"kind": "town",
+			"name": "ASAGIRI FREIGHT YARD",
+			"r": 260
+		},
+		{
+			"at": [
+				-4700,
+				5400
+			],
+			"kind": "town",
+			"name": "NISHIDAI ARMY SUPPLY DEPOT",
+			"r": 230
+		},
+		{
+			"at": [
+				-11200,
+				5200
+			],
+			"kind": "town",
+			"name": "MIZUHO AMMUNITION DUMP",
+			"r": 200
+		},
+		{
+			"at": [
+				4600,
+				5600
+			],
+			"kind": "town",
+			"name": "KUZE FUEL DEPOT",
+			"r": 180
+		},
+		{
+			"at": [
+				-6250,
+				9300
+			],
+			"kind": "waypoint",
+			"name": "resupply_air"
+		},
+		{
+			"at": [
+				-6250,
+				8600
+			],
+			"kind": "waypoint",
+			"name": "pad"
+		},
+		{
+			"at": [
+				-5800,
+				9000
+			],
+			"kind": "waypoint",
+			"name": "base"
+		},
+		{
+			"at": [
+				-6250,
+				8600
+			],
+			"kind": "waypoint",
+			"name": "start_1"
+		},
+		{
+			"at": [
+				-12600,
+				-4000
+			],
+			"kind": "waypoint",
+			"name": "front_1"
+		},
+		{
+			"at": [
+				-7800,
+				-4500
+			],
+			"kind": "waypoint",
+			"name": "front_2"
+		},
+		{
+			"at": [
+				-3100,
+				-4300
+			],
+			"kind": "waypoint",
+			"name": "front_3"
+		},
+		{
+			"at": [
+				2400,
+				-4200
+			],
+			"kind": "waypoint",
+			"name": "front_4"
+		},
+		{
+			"at": [
+				4300,
+				-5000
+			],
+			"kind": "waypoint",
+			"name": "front_5"
+		},
+		{
+			"at": [
+				-2000,
+				-11400
+			],
+			"kind": "waypoint",
+			"name": "help_1"
+		},
+		{
+			"at": [
+				-500,
+				1500
+			],
+			"kind": "waypoint",
+			"name": "help_2"
+		},
+		{
+			"at": [
+				6900,
+				10900
+			],
+			"kind": "waypoint",
+			"name": "help_3"
+		},
+		{
+			"at": [
+				4300,
+				900
+			],
+			"kind": "waypoint",
+			"name": "help_4"
+		},
+		{
+			"at": [
+				-11300,
+				-7000
+			],
+			"kind": "waypoint",
+			"name": "push_a_1"
+		},
+		{
+			"at": [
+				-11300,
+				-9300
+			],
+			"kind": "waypoint",
+			"name": "push_a_2"
+		},
+		{
+			"at": [
+				-12500,
+				-13500
+			],
+			"kind": "waypoint",
+			"name": "push_a_3"
+		},
+		{
+			"at": [
+				-3300,
+				-6500
+			],
+			"kind": "waypoint",
+			"name": "push_b_1"
+		},
+		{
+			"at": [
+				-2600,
+				-9500
+			],
+			"kind": "waypoint",
+			"name": "push_b_2"
+		},
+		{
+			"at": [
+				-2000,
+				-12500
+			],
+			"kind": "waypoint",
+			"name": "push_b_3"
+		},
+		{
+			"at": [
+				4300,
+				-6200
+			],
+			"kind": "waypoint",
+			"name": "push_c_1"
+		},
+		{
+			"at": [
+				2400,
+				-8600
+			],
+			"kind": "waypoint",
+			"name": "push_c_2"
+		},
+		{
+			"at": [
+				600,
+				-9600
+			],
+			"kind": "waypoint",
+			"name": "push_c_3"
+		},
+		{
+			"at": [
+				600,
+				-9600
+			],
+			"kind": "waypoint",
+			"name": "laser_1"
+		},
+		{
+			"at": [
+				-11300,
+				-9300
+			],
+			"kind": "waypoint",
+			"name": "laser_2"
+		},
+		{
+			"at": [
+				-4500,
+				-14500
+			],
+			"kind": "waypoint",
+			"name": "laser_3"
+		},
+		{
+			"at": [
+				-4000,
+				-15800
+			],
+			"kind": "waypoint",
+			"name": "beta_1"
+		},
+		{
+			"at": [
+				-13500,
+				-15500
+			],
+			"kind": "waypoint",
+			"name": "beta_2"
+		},
+		{
+			"at": [
+				-6250,
+				8600
+			],
+			"kind": "waypoint",
+			"name": "extract_1"
+		},
+		{
+			"at": [
+				-7600,
+				1600
+			],
+			"kind": "waypoint",
+			"name": "extract_2"
+		},
+		{
+			"at": [
+				12000,
+				1700
+			],
+			"kind": "waypoint",
+			"name": "extract_3"
+		},
+		{
+			"at": [
+				-3000,
+				-2800
+			],
+			"kind": "waypoint",
+			"name": "safe_1"
+		},
+		{
+			"at": [
+				-7800,
+				-4900
+			],
+			"kind": "waypoint",
+			"name": "overwatch_1"
+		},
+		{
+			"at": [
+				4300,
+				-5300
+			],
+			"kind": "waypoint",
+			"name": "overwatch_2"
+		}
+	],
+	"seed": 1,
+	"units": [],
+	"voiced_lines": [],
+	"zone": "asagiri"
+}

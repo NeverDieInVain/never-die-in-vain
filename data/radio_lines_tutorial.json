@@ -1,0 +1,876 @@
+{
+  "_doc": "Tutorial 2 (data/missions/tutorial_02.json): Hotaru Flight's training flight, the day before FIREFLIES. Same format as radio_lines.json 'lines' (speakers, voices and callsigns live there); radio.gd and the voice tools merge this file in. Lines with 'to' are calls (callsign clips + a generated body: tools/voice/callsigns.mjs clips --wing HOTARU --needed tu2_ and bodies --prefix tu2_); the rest are free-form (tools/voice/lines.mjs --prefix tu2_). RE-RECORDING: every S1 (Tachibana) line here is voiced with her current voice in radio_lines.json speakers.S1; if that voice changes, re-record them all: node tools/voice/lines.mjs --force --prefix tu2_s1_ and node tools/voice/callsigns.mjs bodies --force tu2_s1_walk tu2_s1_nag tu2_s1_drift tu2_s1_three tu2_s1_auth tu2_s1_down tu2_s1_land (and clips --wing HOTARU --needed tu2_ --voice S1 --force for her callsign clips). HANGAR START / HARDSTANDS (2026-10-08): tu2_s6_lift, tu2_cp_doors, tu2_s1_moveout, tu2_s1_fallin are new; tu2_s1_land, tu2_s7_overshot, tu2_s3_laugh, tu2_s1_third were rewritten for the numbered hardstands (re-recorded with the same voices). LEAD DOESN'T WAIT (2026-10-08): the HAF leg's order (tu2_s1_haf_order, tu2_s1_about, tu2_s1_haf_go, tu2_s6_lasers6) and the follow / drill / slave-override reprimands (tu2_s1_up_a, h_a/b, move_a/b, warn_b/c, slave_b/c, ride_a-c, off_b/c; the rookies' tu2_s*_tease) are new.",
+  "lines": {
+    "tu2_cp_clear": {
+      "speaker": "CP",
+      "tags": "[crisp] [brisk]",
+      "ja": "演習空域はクリア。谷はあなた方の貸し切りです。",
+      "en": "Training area is clear. The valley is all yours.",
+      "to": "leader",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s1_morning": {
+      "v4_tag": "[warm]",
+      "speaker": "S1",
+      "tags": "[brisk] [upbeat]",
+      "ja": "おはよう、ホタルたち！ 今日は訓練飛行よ。BETAなし、実弾なし、言い訳もなし！",
+      "en": "Morning, fireflies! Training flight today. No BETA, no live rounds, no excuses!"
+    },
+    "tu2_s3_boring": {
+      "speaker": "S3",
+      "tags": "[cocky] [laughing]",
+      "ja": "実弾なしっすか？ 退屈だなあ！",
+      "en": "No live rounds? Boring!"
+    },
+    "tu2_s2_ogata": {
+      "speaker": "S2",
+      "tags": "[teasing] [warm]",
+      "ja": "退屈なくらいがちょうどいいの、緒方くん。",
+      "en": "Boring is good, Ogata."
+    },
+    "tu2_s6_q1": {
+      "speaker": "S6",
+      "tags": "[nervous] [fast]",
+      "ja": "あ、あの、中尉！ もし途中でBETAが出たら、どの手順で……あと帰投ルートは──",
+      "en": "Um, Lieutenant! If BETA do show up, which procedure do we— and the return route, is it—"
+    },
+    "tu2_s1_q1": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[dry] [quick]",
+      "salt": 1,
+      "ja": "出たら私の言う通りにする。それが手順よ。",
+      "en": "If they show up, you do what I say. That's the procedure."
+    },
+    "tu2_s5_every": {
+      "speaker": "S5",
+      "tags": "[cold] [cutting]",
+      "ja": "毎回それ聞くわね、岩崎。",
+      "en": "You ask that every time, Iwasaki."
+    },
+    "tu2_s6_lift": {
+      "speaker": "S6",
+      "tags": "[nervous] [fast]",
+      "ja": "ま、待ってください！ ハーネスが……絡まって──",
+      "en": "W-wait! My harness is— it's all tangled—"
+    },
+    "tu2_cp_doors": {
+      "speaker": "CP",
+      "tags": "[crisp] [brisk]",
+      "ja": "第四格納庫、扉開放。ホタル小隊、エプロンへどうぞ。",
+      "en": "Hangar Four, doors opening. Hotaru Flight, the apron is yours."
+    },
+    "tu2_s1_moveout": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[commanding] [brisk]",
+      "salt": 2,
+      "ja": "ホタル小隊、前進！ 一列縦隊で私に続け。ガントリーに肩をぶつけないこと！",
+      "en": "Hotaru Flight, move out! Single file on me, and mind your shoulders on the gantries!"
+    },
+    "tu2_s1_fallin": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[brisk] [commanding]",
+      "ja": "パッドで横一列に整列。4番、あなたは真ん中よ。",
+      "en": "Line abreast on the pad. Four, you're in the middle."
+    },
+    "tu2_s1_walk": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[brisk] [commanding]",
+      "ja": "脚から慣らしなさい。マーカーまで歩いて。",
+      "en": "Warm up the legs. Walk to the marker.",
+      "to": "player",
+      "self_id": true,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s6_walk": {
+      "speaker": "S6",
+      "tags": "[nervous] [fast]",
+      "ja": "歩くのって、飛ぶより緊張しません……？",
+      "en": "Is it just me, or is walking scarier than flying?"
+    },
+    "tu2_s7_walk": {
+      "v4_tag": "", "v4_say": "田んぼよりは楽だ。",
+      "speaker": "S7",
+      "tags": "[dry] [deadpan]",
+      "ja": "……田んぼよりは楽だ。",
+      "en": "...Easier than a rice paddy."
+    },
+    "tu2_s1_hop": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[brisk] [energetic]",
+      "ja": "よし！ 次はジャンプ。頂点でもう一度、ユニット点火。ジャンプモードで、そのまま保持！",
+      "en": "Good! Now jump, and again at the top to light the units. Jump mode, and hold it there!"
+    },
+    "tu2_s7_wobble": {
+      "v4_tag": "[nervous]",
+      "speaker": "S7",
+      "tags": "[strained] [fast]",
+      "ja": "うわっ、と、と……すみません、左に流れる！",
+      "en": "Whoa— whoa! Sorry, it keeps pulling left!"
+    },
+    "tu2_s2_easy": {
+      "speaker": "S2",
+      "tags": "[encouraging] [warm]",
+      "ja": "藤村くん、力まないで！ ゆっくりでいいから。",
+      "en": "Easy, Fujimura! Don't fight it. Slow is fine."
+    },
+    "tu2_s1_launch": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[commanding] [energetic]",
+      "ja": "ホタル小隊、NOEで発進！ 私に続いて。編隊を崩さないこと！",
+      "en": "Hotaru Flight, launch, NOE! On me. Keep the formation tight!"
+    },
+    "tu2_s1_nudge_fallin": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[brisk] [firm]",
+      "ja": "4番、出てきなさい。パッドに整列よ。",
+      "en": "Four, out you come. Fall in on the pad."
+    },
+    "tu2_s1_nudge_walk": {
+      "v4_tag": "[warm]",
+      "speaker": "S1",
+      "tags": "[brisk] [encouraging]",
+      "ja": "4番、急がなくていいわ。マーカーまで歩いて。",
+      "en": "Four, no rush. Walk it to the marker."
+    },
+    "tu2_s1_nudge_hop": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[brisk] [energetic]",
+      "ja": "4番、ジャンプして、頂点でもう一度！ ユニット点火！",
+      "en": "Four, jump, and again at the top! Light the units!"
+    },
+    "tu2_s1_nudge_land": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[brisk] [firm]",
+      "ja": "4番、自分のスタンドの上で減速して、そのまま降ろしなさい。",
+      "en": "Four, slow right down over your stand and set it down."
+    },
+    "tu2_s1_moveon": {
+      "v4_tag": "[warm]",
+      "speaker": "S1",
+      "tags": "[brisk] [commanding]",
+      "ja": "いいわ、後でもう一度やりましょう。次、行くわよ！",
+      "en": "All right, we'll go over that later. Moving on!"
+    },
+    "tu2_s1_moveon_b": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[brisk] [dry]",
+      "ja": "まあいいわ。次よ、4番！",
+      "en": "Never mind. Next one, Four!"
+    },
+    "tu2_s1_nag": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[impatient] [brisk]",
+      "ja": "置いていくわよ。上がってきなさい！",
+      "en": "We're leaving without you. Get up here!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s1_drift": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[firm] [brisk]",
+      "ja": "離れすぎ。編隊に戻りなさい。",
+      "en": "You're drifting. Tuck back in.",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s1_form_a": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[firm] [brisk]",
+      "ja": "編隊に戻りなさい、ついて来て!",
+      "en": "Return to formation, follow me!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s1_form_b": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[irritated] [sharp]",
+      "ja": "どこへ行くの! 編隊に戻れ、私について来なさい!",
+      "en": "Where are you going!? Back in formation, on me!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s1_form_c": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[angry] [shouting]",
+      "ja": "聞こえてるの!? 今すぐ戻りなさい! 私の後ろにつけ!",
+      "en": "Are you even listening!? Get back here now! On my tail!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s1_form_d": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[furious] [shouting]",
+      "ja": "いい加減にしなさい! 編隊に戻れ、これは命令よ!",
+      "en": "That's enough! Back in formation, that is an order!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s1_haf_rtb": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[commanding] [crisp]",
+      "ja": "針路一九〇、基地へ帰投する。私について来なさい!",
+      "en": "Heading one-niner-zero, RTB. Follow me home!",
+      "say": "針路ひときゅうまる、基地へ帰投する。私について来なさい!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s1_rtb4": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[brisk] [firm]",
+      "ja": "帰投よ。HUDのマーカーが基地。私について来なさい。",
+      "en": "RTB. The marker on your HUD is home: follow me in.",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s5_seven": {
+      "speaker": "S5",
+      "tags": "[cold] [sharp]",
+      "ja": "藤村、ふらついてる。私の翼に近い！",
+      "en": "Fujimura, you're wobbling. You're too close to my wing!"
+    },
+    "tu2_s7_sorry1": {
+      "v4_tag": "[nervous]",
+      "speaker": "S7",
+      "tags": "[flustered] [fast]",
+      "ja": "わ、分かってる！ 機体が言うこと聞かないんだ！",
+      "en": "I know! It won't listen to me!"
+    },
+    "tu2_s1_seven": {
+      "v4_tag": "[calm]",
+      "speaker": "S1",
+      "tags": "[firm] [quick]",
+      "ja": "操縦桿を握りすぎ。藤村、指の力を抜いて。機体はついてくる。",
+      "en": "You're strangling the stick, Fujimura. Loosen your grip. She'll follow you."
+    },
+    "tu2_s6_q2": {
+      "speaker": "S6",
+      "tags": "[nervous] [fast]",
+      "ja": "中尉、NOEの高度って十メートルですか？ 十五ですか？ 木の高さ込みですか？",
+      "en": "Lieutenant, is NOE ten metres or fifteen? Does that count the trees?"
+    },
+    "tu2_s1_q2": {
+      "v4_tag": "[amused]",
+      "speaker": "S1",
+      "tags": "[dry] [amused]",
+      "ja": "木より上。地面より下はなし。",
+      "en": "Above the trees. Never below the ground."
+    },
+    "tu2_s2_laugh": {
+      "speaker": "S2",
+      "tags": "[laughing] [teasing]",
+      "ja": "ふふっ。岩崎くん、それメモしてるでしょ。",
+      "en": "Heh. You're writing that down, aren't you, Iwasaki?"
+    },
+    "tu2_s6_yes": {
+      "speaker": "S6",
+      "tags": "[embarrassed] [quick]",
+      "ja": "……してます。",
+      "en": "...I am."
+    },
+    "tu2_s1_asahi": {
+      "v4_tag": "[calm]",
+      "speaker": "S1",
+      "tags": "[brisk]",
+      "ja": "チェックポイント朝日、通過。次、緑！",
+      "en": "Checkpoint Asahi, passed. Next, Midori!"
+    },
+    "tu2_s3_watch": {
+      "speaker": "S3",
+      "tags": "[excited] [cocky] [shouting]",
+      "ja": "見ててくださいよ、中尉！ これが首席の加速っす！",
+      "en": "Watch this, Lieutenant! Top-of-the-class acceleration!"
+    },
+    "tu2_s5_showoff": {
+      "speaker": "S5",
+      "tags": "[cold] [contemptuous]",
+      "ja": "……見せびらかし。",
+      "en": "...Show-off."
+    },
+    "tu2_s1_three": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[angry] [commanding] [sharp]",
+      "ja": "編隊に戻れ。今すぐ！",
+      "en": "Back in formation. Now!",
+      "to": "slot:3",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s3_relax": {
+      "speaker": "S3",
+      "tags": "[laughing] [cocky]",
+      "ja": "ちょっと脚を伸ばしてただけっすよ！",
+      "en": "Just stretching her legs, Lieutenant!"
+    },
+    "tu2_s1_walkhome": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[stern] [sharp]",
+      "ja": "もう一回伸ばしたら、基地まで歩いて帰らせる。実戦じゃ、編隊を離れた機体から死ぬのよ。",
+      "en": "Stretch them again and you're walking home. Out there, whoever leaves the formation dies first."
+    },
+    "tu2_s3_copy": {
+      "speaker": "S3",
+      "tags": "[sulking] [grudging]",
+      "ja": "……了解。戻ります。",
+      "en": "...Copy. Coming back.",
+      "to": "leader",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s2_ogata2": {
+      "speaker": "S2",
+      "tags": "[gently scolding]",
+      "ja": "緒方くん！ 中尉の胃に穴が開くわよ。",
+      "en": "Ogata! You'll give the Lieutenant an ulcer."
+    },
+    "tu2_s7_paddy": {
+      "v4_tag": "[warm]",
+      "speaker": "S7",
+      "tags": "[warm] [quietly]",
+      "ja": "……あそこの田んぼ、もうすぐ稲刈りだな。",
+      "en": "...Those paddies down there. Almost harvest time."
+    },
+    "tu2_s1_midori": {
+      "v4_tag": "[amused]",
+      "speaker": "S1",
+      "tags": "[brisk] [playful]",
+      "ja": "緑、通過。ブラボーで折り返し。帰りは……ちょっと特別なルートよ。",
+      "en": "Midori's passed, and we turn at Bravo. And the way home is... a little special."
+    },
+    "tu2_s6_special": {
+      "speaker": "S6",
+      "tags": "[nervous] [fast]",
+      "ja": "と、特別って何ですか？ 聞いてないです、そんなの！",
+      "en": "S-special how? Nobody told us about special!"
+    },
+    "tu2_s5_listen": {
+      "speaker": "S5",
+      "tags": "[cold] [flat]",
+      "ja": "今聞いてるでしょ。",
+      "en": "You're hearing it now."
+    },
+    "tu2_s1_climb": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[serious] [commanding]",
+      "ja": "全機、聞いて。これから高度四百まで上昇する。HAF、高高度飛行よ。",
+      "en": "Everyone, listen up. We're climbing to four hundred metres. HAF: High Altitude Flight."
+    },
+    "tu2_s6_lasers": {
+      "speaker": "S6",
+      "tags": "[panicked] [fast]",
+      "ja": "よ、四百！？ レーザー級に撃ち落とされますよ！？",
+      "en": "F-four hundred!? The Laser-class will shoot us down!"
+    },
+    "tu2_s1_nolaser": {
+      "v4_tag": "[calm]",
+      "speaker": "S1",
+      "tags": "[firm] [quick]",
+      "ja": "最寄りのレーザー級は二百キロ先、山の向こう。司令部がこの谷を一時間だけ空けてくれた。",
+      "en": "The nearest Laser-class are two hundred kilometres away, behind the mountains. HQ cleared this valley for one hour."
+    },
+    "tu2_s1_auth": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[commanding] [crisp]",
+      "ja": "HAF、許可する。三百を越えたら入れ！",
+      "en": "HAF is authorised. Above three hundred, go!",
+      "to": "all",
+      "self_id": true,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s3_yes": {
+      "speaker": "S3",
+      "tags": "[excited] [whooping]",
+      "ja": "よっしゃあ！ これを待ってたんだ！",
+      "en": "Yes! This is what I've been waiting for!"
+    },
+    "tu2_s3_fast": {
+      "speaker": "S3",
+      "tags": "[ecstatic] [shouting]",
+      "ja": "速っ！ 千キロ超えてる！ これが戦術機だろ！",
+      "en": "So fast! We're over a thousand! THIS is what a TSF is for!",
+      "say": "はやっ！ 千キロ超えてる！ これが戦術機だろ！"
+    },
+    "tu2_s2_sea": {
+      "speaker": "S2",
+      "tags": "[awed] [breathless]",
+      "ja": "……すごい。海まで見える！",
+      "en": "...Wow. You can see all the way to the sea!"
+    },
+    "tu2_s7_akita": {
+      "v4_tag": "[warm]",
+      "speaker": "S7",
+      "tags": "[wistful] [quietly]",
+      "ja": "……秋田は、あっちだな。",
+      "en": "...Akita's that way."
+    },
+    "tu2_s6_q3": {
+      "speaker": "S6",
+      "tags": "[nervous] [fast]",
+      "ja": "中尉、もし今レーザー級がいたら、どのくらいで──",
+      "en": "Lieutenant, if there were Laser-class out there right now, how long would we—"
+    },
+    "tu2_s1_dead": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[serious] [blunt]",
+      "ja": "数秒。照射を感じた時には、もう遅い。",
+      "en": "Seconds. By the time you feel the lock, it's already over."
+    },
+    "tu2_s1_only": {
+      "v4_tag": "[warm]",
+      "speaker": "S1",
+      "tags": "[serious] [intense]",
+      "ja": "だから楽しんでおきなさい。この高さを飛べるのは今日だけ。実戦でここまで上がったら、それは死ぬってこと。",
+      "en": "So enjoy it. This is the only time you'll ever be allowed up here. Climb this high for real, and you're dead."
+    },
+    "tu2_s5_understood": {
+      "speaker": "S5",
+      "tags": "[cold] [precise]",
+      "ja": "了解。二度と上がりません。",
+      "en": "Understood. Never again."
+    },
+    "tu2_s6_calm": {
+      "speaker": "S6",
+      "tags": "[exasperated] [fast]",
+      "ja": "なんで皆そんな冷静に言えるんですか！",
+      "en": "How can you all say that so calmly!?"
+    },
+    "tu2_s2_calm": {
+      "speaker": "S2",
+      "tags": "[warm] [reassuring]",
+      "ja": "怖いから、冷静に言うのよ。",
+      "en": "We say it calmly because it's scary."
+    },
+    "tu2_s1_down": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[commanding] [brisk]",
+      "ja": "HAF終了。降下、NOEで帰投する！",
+      "en": "HAF ends here. Down to the deck, NOE, home!",
+      "to": "all",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s3_already": {
+      "speaker": "S3",
+      "tags": "[whining] [playful]",
+      "ja": "えー、もう終わりっすか！",
+      "en": "Aw, already?"
+    },
+    "tu2_s1_tanks": {
+      "v4_tag": "[amused]",
+      "speaker": "S1",
+      "tags": "[dry] [teasing]",
+      "ja": "降りたくないなら、燃料切れまでそこにいなさい、緒方。",
+      "en": "Stay up there if you like, Ogata. Until your tanks run dry."
+    },
+    "tu2_s1_mark_spot": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[brisk] [crisp] [energetic]",
+      "ja": "ハードスタンド、ゼロヨン、マップに指定した！ど真ん中に降ろしなさい！",
+      "en": "Hardstand zero-four, designated on your map! Put it down dead centre!",
+      "say": "ハードスタンド、ゼロヨン、マップに指定した！どまんなかに降ろしなさい！"
+    },
+    "tu2_s1_land": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[brisk] [firm]",
+      "ja": "自分の番号のハードスタンドに着陸。脚から降りて、膝で受けなさい。",
+      "en": "Land on your own hardstand, number on the concrete. Legs first, take it in the knees.",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s6_q4": {
+      "speaker": "S6",
+      "tags": "[nervous] [fast]",
+      "ja": "膝って、何度くらい曲げれば……",
+      "en": "How far do I bend the knees, exactly...?",
+      "say": "ひざって、何度くらい曲げれば……"
+    },
+    "tu2_s5_q4": {
+      "speaker": "S5",
+      "tags": "[cold] [curt]",
+      "ja": "降りれば分かる。",
+      "en": "You'll find out when you land."
+    },
+    "tu2_s7_overshot": {
+      "v4_tag": "[embarrassed]",
+      "speaker": "S7",
+      "tags": "[embarrassed] [fast]",
+      "ja": "すみません、自分の位置を通り過ぎました！",
+      "en": "Sorry— overshot my spot!",
+      "to": "leader",
+      "self_id": true,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s3_laugh": {
+      "speaker": "S3",
+      "tags": "[laughing hard]",
+      "ja": "ははっ！ 藤村、トラックと一緒に駐車か？",
+      "en": "Ha! Parking with the trucks, Fujimura?"
+    },
+    "tu2_s1_third": {
+      "v4_tag": "[amused]",
+      "speaker": "S1",
+      "tags": "[dry] [exasperated]",
+      "salt": 2,
+      "ja": "あなたのは大きく7って書いてある所よ、藤村。……脚は無事？",
+      "en": "Yours is the one with the big seven on it, Fujimura. ...Legs okay?"
+    },
+    "tu2_s7_fine": {
+      "v4_tag": "[nervous]",
+      "speaker": "S7",
+      "tags": "[sheepish] [quietly]",
+      "ja": "……無事です。たぶん。",
+      "en": "...They're fine. Probably."
+    },
+    "tu2_s1_debrief": {
+      "v4_tag": "[amused]",
+      "speaker": "S1",
+      "tags": "[warm] [dry]",
+      "ja": "全機着陸。誰も何も壊さなかった。……ほぼね。",
+      "en": "Everyone's down, and nobody broke anything. ...Mostly."
+    },
+    "tu2_s3_mostly": {
+      "speaker": "S3",
+      "tags": "[indignant] [loud]",
+      "ja": "ほぼって何すか！",
+      "en": "What do you mean, 'mostly'!?"
+    },
+    "tu2_s2_dinner": {
+      "speaker": "S2",
+      "tags": "[cheerful] [warm]",
+      "ja": "今日の夕飯、私がおごるね。みんなで食べよう！",
+      "en": "Dinner's on me tonight. All of us, together!"
+    },
+    "tu2_s6_curry": {
+      "speaker": "S6",
+      "tags": "[relieved] [excited]",
+      "ja": "あ、じゃあカレーがいいです！",
+      "en": "Oh! Then curry, please!"
+    },
+    "tu2_s1_out": {
+      "v4_tag": "[warm]",
+      "speaker": "S1",
+      "tags": "[warm] [brisk]",
+      "ja": "ホタル小隊、ご苦労さま。解散！ 明日は本番よ。",
+      "en": "Good work, Hotaru Flight. Dismissed! Tomorrow's the real thing."
+    },
+    "tu2_s1_haf_order": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[commanding] [crisp] [energetic]",
+      "ja": "高度六百まで上昇、反転して針路一八〇、南へ。HAFで帰投する！",
+      "en": "Climb to six hundred, come about to heading one-eight-zero, south, and go HAF. We're going home!",
+      "say": "高度ろっぴゃくまで上昇、反転して針路ひとはちまる、南へ。HAFで帰投する！",
+      "to": "all",
+      "self_id": true,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s6_lasers6": {
+      "speaker": "S6",
+      "tags": "[panicked] [fast]",
+      "ja": "ろ、六百！？ レーザー級に撃ち落とされますよ！？",
+      "en": "S-six hundred!? The Laser-class will shoot us down!"
+    },
+    "tu2_s1_about": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[commanding] [sharp] [energetic]",
+      "ja": "反転する！ 私の翼から離れないで！",
+      "en": "Coming about! Stay on my wing!",
+      "to": "all",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s1_haf_go": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[commanding] [energetic] [crisp]",
+      "ja": "針路一八〇。HAF、入れ！ 帰るわよ！",
+      "en": "Heading one-eight-zero. HAF, engage! Home we go!",
+      "say": "針路ひとはちまる。HAF、入れ！ 帰るわよ！",
+      "to": "all",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s1_up_a": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[sharp] [commanding] [fast]",
+      "ja": "上がって来なさい！ 高度六百、私について！",
+      "en": "Get up here! Six hundred, on me!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s1_h_a": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[sharp] [irritated] [fast]",
+      "ja": "HAFに入れ！ 何をもたもたしてるの！",
+      "en": "Engage HAF! What are you dawdling for!?",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s1_h_b": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[angry] [shouting]",
+      "ja": "置いていかれてるわよ！ HAF、今すぐ入れ！",
+      "en": "You're being left behind! HAF, engage NOW!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s1_move_a": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[irritated] [sharp] [fast]",
+      "ja": "何を突っ立ってるの！ 動きなさい！",
+      "en": "What are you standing there for!? Move!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s1_move_b": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[angry] [shouting]",
+      "ja": "寝てるの！？ 言われた通りにやりなさい、今すぐ！",
+      "en": "Are you asleep in there!? Do as you're told, now!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s1_warn_b": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[furious] [shouting] [fast]",
+      "ja": "これが最後よ！ 自分で飛べないなら、私が飛ばす！",
+      "en": "This is your last chance! If you can't fly it, I will!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s1_warn_c": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[furious] [shouting]",
+      "ja": "警告はもうしない！ 次は乗っ取るわよ！",
+      "en": "No more warnings! Next time I take it!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s1_slave_b": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[furious] [scathing] [shouting]",
+      "ja": "シミュレーターで何を習ってきたの！？ 情けない！ 機体をもらうわよ！",
+      "en": "Is that what they taught you in the simulator!? Pathetic! I'm taking your machine!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s1_slave_c": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[exasperated] [shouting] [fast]",
+      "ja": "またなの！？ 信じられない！ 遠隔操縦、接続！",
+      "en": "Again!? Unbelievable! Remote link, engaged!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s1_ride_a": {
+      "v4_tag": "[amused]",
+      "speaker": "S1",
+      "tags": "[scathing] [sarcastic] [fast]",
+      "ja": "あなたの機体は私が飛ばしてあげる。楽しみなさい、今日一番まともな飛行よ！",
+      "en": "I'm flying your machine for you. Enjoy the ride, it's the only decent flying you'll do all day!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s1_ride_b": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[cutting] [brisk]",
+      "ja": "操縦桿から手を離して、見てなさい。飛ぶっていうのは、こうやるの！",
+      "en": "Hands off the stick and watch. THIS is how you fly!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s1_ride_c": {
+      "v4_tag": "[amused]",
+      "speaker": "S1",
+      "tags": "[scathing] [shouting]",
+      "ja": "教官に遠隔で連れて帰られる新人なんて、あなたが初めてよ！",
+      "en": "You're the first rookie I've ever had to drag home by remote!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "urgent"
+    },
+    "tu2_s1_off_b": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[cold] [sharp]",
+      "ja": "返すわ。今度は隊の恥にならないで。",
+      "en": "It's yours. Try not to embarrass the whole flight this time.",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s1_off_c": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[cold] [cutting]",
+      "ja": "操縦を返す。これは報告書に書くからね！",
+      "en": "Control's back. And this is going in my report!",
+      "to": "player",
+      "self_id": false,
+      "body": "gen",
+      "intensity": "calm"
+    },
+    "tu2_s3_tease": {
+      "speaker": "S3",
+      "tags": "[cocky] [laughing]",
+      "ja": "ハハッ！霧島がリードにつながれてる！ついでに手もつないでもらえよ！",
+      "en": "Ha! Kirishima's on a leash! Get her to hold your hand while she's at it!",
+      "say": "ハハッ！きりしまがリードにつながれてる！ついでにてもつないでもらえよ！"
+    },
+    "tu2_s7_tease": {
+      "v4_tag": "[amused]",
+      "speaker": "S7",
+      "tags": "[nervous laughter] [fast]",
+      "ja": "へ、へへっ……ご、ごめん、笑うとこじゃないよな……でも、ちょっと……ふふっ！",
+      "en": "Heh... heheh... s-sorry, it's not funny... it's a little funny!"
+    },
+    "tu2_s2_tease": {
+      "speaker": "S2",
+      "tags": "[teasing] [laughing]",
+      "ja": "ありがとう、悠真！おかげで私たちが上手に見える！",
+      "en": "Thanks, Yuma! You're making the rest of us look good!",
+      "say": "ありがとう、ゆうま！おかげでわたしたちがじょうずにみえる！"
+    },
+    "tu2_s6_tease": {
+      "speaker": "S6",
+      "tags": "[nervous] [fast]",
+      "ja": "えっ、中尉ってそんなことできるんですか！？ ぼ、僕の機体も！？",
+      "en": "W-wait, she can DO that!? To any of us!?"
+    },
+    "tu2_s5_tease": {
+      "speaker": "S5",
+      "tags": "[cold] [dry]",
+      "ja": "……記録しておく。デブリーフィング用に。",
+      "en": "...Noted. For the debrief."
+    },
+    "tu2_s8_morning": {
+      "speaker": "S8",
+      "tags": "[cheeky] [laughing]",
+      "ja": "訓練飛行？じゃあ、シュンのこと撃っちゃダメってこと？",
+      "say": "訓練飛行？じゃあ、シュンのこと、撃っちゃダメってこと？",
+      "en": "A training flight? So I'm not allowed to shoot Shun?",
+      "settings": {
+        "stability": 0.5
+      }
+    },
+    "tu2_s8_tease": {
+      "speaker": "S8",
+      "tags": "[teasing] [laughing]",
+      "ja": "シュン、また見せびらかしてる！あたしに見てほしいんでしょ！",
+      "say": "シュン、また見せびらかしてる！あたしに、見てほしいんでしょ！",
+      "en": "Shun's showing off again! He just wants me to watch!",
+      "settings": {
+        "stability": 0.5
+      }
+    },
+    "tu2_s8_haf": {
+      "speaker": "S8",
+      "tags": "[excited] [shouting] [laughing]",
+      "ja": "ひゃっほー！シュン、見て見て、あたしの方が高い！",
+      "say": "ひゃっほー！シュン、見て見て、あたしの方が高い！",
+      "en": "Woohoo! Shun, look, look, I'm higher than you!",
+      "settings": {
+        "stability": 0.5
+      }
+    },
+    "tu2_s8_landed": {
+      "speaker": "S8",
+      "tags": "[breathless] [proud] [laughing]",
+      "ja": "エイト、着陸！完璧！…左脚のことは、誰も見ないで。",
+      "say": "エイト、着陸！完璧！…左脚のことは、誰も、見ないで。",
+      "en": "Eight, down! Perfect landing! ...Nobody look at my left leg.",
+      "settings": {
+        "stability": 0.5
+      }
+    }
+  }
+}

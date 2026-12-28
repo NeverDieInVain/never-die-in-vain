@@ -1,0 +1,24 @@
+{
+  "_doc": "Own radio portraits for SD (SHIDEN flight lead) and BD (the base duty officer on the PA), who borrowed army.png (the Developer 2026-12-21: 'yes give them their own faces'). 3 candidates each with node tools/gpt-room/art.mjs portrait_<name> 1024x1024 <prompt file> <references of the item>; masters in docs/art/portraits/, 256x256 (Lanczos) into assets/portraits/. Picked sd 2 and bd 3 with GPT. SD's radio face was a generated SHIDEN pilot's in flight (other_wing.gd _face_on_the_net, army.png otherwise): it is her own now.",
+  "items": [
+    {
+      "name": "portrait_sd",
+      "size": "1024x1024",
+      "references": [
+        "docs/art/portraits/portrait_s1.png",
+        "docs/art/portraits/portrait_s5.png",
+        "docs/art/portraits/portrait_03.png"
+      ],
+      "prompt": "Original character, a Japanese woman TSF (mecha) pilot in her mid-twenties, leader of her flight, tough and battle-hardened, head-and-shoulders radio portrait, three-quarter view turned slightly to the viewer's left of centre, in exactly the same art style, framing, line weight, colouring and lighting as the reference portraits (a matching set of radio portraits): late-2000s Japanese visual-novel anime art in the age/Muv-Luv convention, clean precise lineart, cel shading with restrained soft gradients, serious military tone. Clean flat very dark navy-blue background, the same as in the references. Square composition, face large and readable at tiny HUD size, shoulders cut off by the bottom edge. No text, letters, numbers, flags, patches, logos, border, HUD, scenery or existing franchise characters. Take the art style and the pilot suit design from the references, but give her a face and hair of her own, clearly different from every woman in them. She wears the same fortified pilot suit as the references: black high-neck bodysuit, the silver-grey segmented collar ring and clasp, large angular silver-grey shoulder armour, with muted violet trim lines where the references have yellow-green or orange. She is transmitting from her cockpit mid-battle: mouth open mid-order, brows drawn, eyes sharp and focused on the viewer, urgent but in command, not panicked; a few strands of hair stuck to her forehead with sweat. Short-to-medium blunt asymmetric hair, very dark blue-black with a single side swept back and pinned behind one ear, deep violet-grey eyes, strong straight brows. ABSOLUTELY NO headset, NO microphone, NO headband, NO hair band, NO earpiece, NO helmet, NO goggles: her radio is built into the suit. No hands in the picture."
+    },
+    {
+      "name": "portrait_bd",
+      "size": "1024x1024",
+      "references": [
+        "docs/art/portraits/portrait_cp.png",
+        "docs/art/portraits/portrait_hq.png"
+      ],
+      "prompt": "Original character, a Japanese Imperial Army base duty officer in his late forties in 1998, reading a routine announcement over the base public-address system, head-and-shoulders radio portrait, three-quarter view turned slightly to the viewer's left of centre, in exactly the same art style, framing, line weight, colouring and lighting as the reference portraits (a matching set of radio portraits): late-2000s Japanese visual-novel anime art in the age/Muv-Luv convention, clean precise lineart, cel shading with restrained soft gradients, serious military tone. Clean flat very dark navy-blue background, the same as in the references. Square composition, face large and readable at tiny HUD size, shoulders cut off by the bottom edge. No text, letters, numbers, flags, patches, logos, border, HUD, scenery or existing franchise characters. Take ONLY the style from the references, not their faces, hair or headsets. A man of his own: square weathered Japanese face, a little tired around the eyes, short neatly cropped hair greying at the temples, no beard. He wears a plain dark olive-drab late-1990s army SERVICE DRESS uniform: collared jacket with lapels, shirt and dark tie, a plain duty armband in solid red on the upper arm with no lettering; no combat armour, no pilot suit, no helmet, no cap, no headset. In front of him, low in the frame and not covering his face, a late-1990s desk public-address microphone on a short gooseneck stand. His mouth is slightly open, speaking calmly and clipped into the microphone, level businesslike eyes. No hands in the picture."
+    }
+  ]
+}

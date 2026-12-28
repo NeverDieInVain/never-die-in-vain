@@ -1,0 +1,375 @@
+{
+ "stage": "exit",
+ "id": "late",
+ "name": "GET CLEAR - THE BOMBERS LATE (A SURPRISE)",
+ "_gen": "tools/sortie/gen_lj2_exits.py",
+ "about": "Stage 4 + 5, the A / S surprise (the one surprise a roll may have): briefed as the bombing run on time; after the kill CP calls the bombers late (st_lj2_cp_late) and the flight falls back and holds as EXIT hold, with the relief, the convoy (never ambushed: one surprise at a time) and the canisters if there are guns.",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:front.hold"
+ },
+ "facts": [
+  {
+   "en": "GET CLEAR: THE BOMBING RUN",
+   "ja": "離脱：爆撃",
+   "when": "brief"
+  },
+  {
+   "en": "THE BOMBERS ARE LATE: HOLD THE LINE",
+   "ja": "爆撃隊遅延：防衛線を守れ",
+   "when": "beat:exit_late"
+  }
+ ],
+ "formations": [],
+ "resupply": {
+  "convoy": {
+   "frame": "role:resupply.frame",
+   "yaw": "role:resupply.yaw",
+   "route": "role:resupply.route",
+   "park": "role:resupply.park",
+   "bays": 2,
+   "speed": 14.0,
+   "trucks": [
+    "frame",
+    "ammo",
+    "fuel"
+   ]
+  },
+  "drop": {
+   "rounds": 3,
+   "delay": 35.0,
+   "sigma": 60.0,
+   "wild": 0.18,
+   "fail": 0.06,
+   "torn": 0.1,
+   "chute_agl": 300.0,
+   "battery": "role:battery.guns",
+   "pack": ""
+  }
+ },
+ "briefing": [
+  {
+   "line": "sj_b_bomb",
+   "title": "GET CLEAR - THE BOMBING RUN",
+   "chip": 5,
+   "cam": {
+    "fit": [
+     "role:nest.sector",
+     "role:exit.safe_line"
+    ],
+    "pad": 1500
+   },
+   "do": [
+    {
+     "t": "route",
+     "id": "out",
+     "pts": [
+      "role:nest.sector",
+      "role:exit.extract",
+      "role:front.c"
+     ],
+     "col": "cyan",
+     "dashed": true,
+     "flight": 4,
+     "label": "SOUTH OF THE EXTRACTION POINT",
+     "secs": 2.0
+    },
+    {
+     "t": "mark",
+     "at": "role:exit.extract",
+     "kind": "rally",
+     "label": "EXTRACTION POINT"
+    },
+    {
+     "t": "bombers",
+     "from": "role:battery.guns",
+     "to": "role:nest.sector",
+     "delay": 1.5
+    }
+   ]
+  }
+ ],
+ "with": {
+  "arty:none": {
+   "resupply": {
+    "convoy": {
+     "frame": "role:resupply.frame",
+     "yaw": "role:resupply.yaw",
+     "route": "role:resupply.route",
+     "park": "role:resupply.park",
+     "bays": 2,
+     "speed": 14.0,
+     "trucks": [
+      "frame",
+      "ammo",
+      "fuel"
+     ]
+    }
+   },
+   "strip_cues": [
+    "supply_drop"
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "exit_late",
+   "objective": "FALL BACK TO THE LINE",
+   "key": "FOLLOW TAKA-1 - NOE",
+   "waypoint": "role:front.hold",
+   "pilot": "follow",
+   "start": "role:exit.extract",
+   "start_heading": "role:front.hold",
+   "lead": {
+    "mode": "plan",
+    "to": "role:front.hold",
+    "via": [
+     "role:exit.extract"
+    ],
+    "speed": 140.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     6.0,
+     "urgent",
+     "st_lj2_cp_late"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_sj_01_late"
+    ],
+    [
+     "+0.5",
+     "convoy_call"
+    ]
+   ],
+   "until": {
+    "arrive": 350.0
+   },
+   "next": "exit_hold"
+  },
+  {
+   "id": "exit_hold",
+   "objective": "HOLD THE LINE TILL THE BOMBERS COME - RESUPPLY BEHIND YOU",
+   "key": "JUMP MODE - ON THE LINE",
+   "waypoint": "role:front.hold",
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "HOLD",
+   "pilot": "fight",
+   "director": "hold",
+   "start": "role:front.hold",
+   "start_heading": "role:front.hold_watch",
+   "timer": 150.0,
+   "timer_calls": {},
+   "lead": {
+    "mode": "plan",
+    "to": "role:front.hold",
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "convoy_call"
+    ],
+    [
+     0.0,
+     "supply_watch",
+     true
+    ],
+    [
+     0.0,
+     "relief",
+     "role:front.hold",
+     "role:front.approach",
+     "v2_hold"
+    ],
+    [
+     1.0,
+     "urgent",
+     "st_sj_ln_here"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_01_hold"
+    ],
+    [
+     10.0,
+     "supply_drop",
+     "flight",
+     3
+    ]
+   ],
+   "until": {
+    "timer": true,
+    "recalled": "exit_hold_recall"
+   },
+   "next": "exit_hold_final"
+  },
+  {
+   "id": "exit_hold_final",
+   "objective": "HOLD THE LINE - BOMBERS ON FINAL",
+   "key": "STAY ON THE LINE - THE CARPET IS COMING",
+   "waypoint": "role:front.hold",
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "HOLD",
+   "pilot": "fight",
+   "start": "role:front.hold",
+   "start_heading": "role:front.hold_watch",
+   "lead": {
+    "mode": "plan",
+    "to": "role:front.hold",
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "bombers",
+     "nest",
+     40.0
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_sj_bl_checkin"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_cp_cleared"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_sj_ln_final"
+    ]
+   ],
+   "until": {
+    "bombs_done": true,
+    "t": 150.0,
+    "recalled": "exit_hold_recall"
+   },
+   "next": "exit_hold_after"
+  },
+  {
+   "id": "exit_hold_after",
+   "objective": "HOLD AT {front_name}",
+   "key": "THE VALLEY IS GONE - HOLD ON TAKA-1",
+   "waypoint": "role:front.hold",
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "HOLD: {front_name}",
+   "pilot": "follow",
+   "start": "role:front.hold",
+   "start_heading": "role:front.c",
+   "lead": {
+    "mode": "plan",
+    "to": "role:front.hold",
+    "speed": 110.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "mark_end",
+     "B"
+    ],
+    [
+     1.0,
+     "say",
+     "st_sj_cp_payoff"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_sj_01_payoff"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_sj_02_bled"
+    ],
+    [
+     "+0.5",
+     "say",
+     "st_sj_03_gone"
+    ],
+    [
+     2.0,
+     "convoy_pack"
+    ]
+   ],
+   "until": {
+    "cues": 1.0,
+    "t": 40.0
+   },
+   "next": "@next"
+  },
+  {
+   "id": "exit_hold_recall",
+   "objective": "RECALLED - OUT OF THE FIGHT",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "role:front.c",
+   "pilot": "follow",
+   "start": "role:front.hold",
+   "start_heading": "role:front.c",
+   "lead": {
+    "mode": "plan",
+    "to": "role:front.c",
+    "speed": 110.0,
+    "agl": 14.0,
+    "end": "orbit"
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "mark_end",
+     "R"
+    ],
+    [
+     0.5,
+     "say",
+     "st_sj_ln_dry"
+    ],
+    [
+     1.0,
+     "convoy_pack"
+    ],
+    [
+     1.0,
+     "bombers",
+     "nest",
+     60.0
+    ]
+   ],
+   "until": {
+    "cues": 0.8,
+    "t": 20.0
+   },
+   "next": "@next"
+  }
+ ]
+}

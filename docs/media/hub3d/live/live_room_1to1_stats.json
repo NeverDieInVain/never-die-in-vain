@@ -1,0 +1,53 @@
+{
+ "pixels": 1572864,
+ "mean_abs": 0.001792483859592014,
+ "exact_pct": 99.52596028645834,
+ "within4_pct": 100.0,
+ "max": 4,
+ "worst_blocks": [
+  {
+   "x": 1280,
+   "y": 64,
+   "mean_abs": 0.024,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 1216,
+   "y": 64,
+   "mean_abs": 0.023,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 576,
+   "y": 64,
+   "mean_abs": 0.021,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 128,
+   "y": 256,
+   "mean_abs": 0.018,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 1216,
+   "y": 256,
+   "mean_abs": 0.015,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 1088,
+   "y": 64,
+   "mean_abs": 0.015,
+   "pct_over4": 0.0
+  }
+ ],
+ "render": "hub3d_room_1to1.png",
+ "against": "target",
+ "window": [
+  0,
+  0,
+  1536,
+  1024
+ ]
+}

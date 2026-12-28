@@ -1,0 +1,16 @@
+name = "ndiv-master"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# The newest release players can download: the game says so when theirs is older. Change it after each upload, then deploy.
+[vars]
+LATEST = "0.7.13-alpha"
+
+[[durable_objects.bindings]]
+name = "REGISTRY"
+class_name = "Registry"
+
+# SQLite-backed Durable Objects are the kind the free plan allows. The list is kept in its storage (worker.js says why).
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Registry"]

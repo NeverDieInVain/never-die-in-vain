@@ -1,0 +1,28 @@
+{
+ "_doc": "THE RELIEF FLIGHT (the Developer's LASERJAGD notes 2026-10-22 #5: 'we should hold the line BUT there should be a relief TSF flight en route, we've just done the laserjagd so relying entirely on us seems a bit unfair'; and: 'it was B difficulty, so it seems a bit unfair that after all that you have to hold the line with no other help from TSFs'). A hold beat after the hunt (ADDITIONAL ORDER: HELP THE LINE; the HOLD exit) cues [t, \"relief\", post, from]: CP says a relief flight of four is coming and when (st_sj_cp_relief_<minutes>), the HUD counts its ETA, and it really flies in: four AI machines (slots 25-28, scripts/relief_flight.gd) appear spawn_back m behind the post on the friendly side and fly to it; on station the hold beat moves on (until \"relief\") and the flight can pull back. The hold is still deadly until they arrive. Per DIFFICULTY grade (the roll's letter): eta [min, max] s from the cue; delay [chance, min s, max s] (CP's call: st_sj_cp_relief_late); short: the chance it arrives a machine down (lost on the way in: st_sj_cp_relief_short); none: the chance there's no relief at all (st_sj_cp_relief_none) and the flight holds hold_none s (or till the wave's thrown back). Every machine rolls the same from the sortie's seed (co-op: the host's machines, the clients' puppets).",
+ "slot0": 25,
+ "callsigns": ["OBORO", "SHIDEN"],
+ "eta": {"D": [150, 170], "C": [170, 190], "B": [195, 225], "A": [240, 280], "S": [270, 310]},
+ "delay": {"A": [0.5, 45, 90], "S": [0.75, 60, 120]},
+ "short": {"A": 0.3, "S": 0.5},
+ "none": {"S": 0.5},
+ "hold_none": 240.0,
+ "classes": {"D": ["VETERAN", "VETERAN", "PILOT", "PILOT"], "C": ["VETERAN", "PILOT", "PILOT", "PILOT"], "B": ["VETERAN", "PILOT", "PILOT", "ROOKIE"], "A": ["VETERAN", "PILOT", "ROOKIE", "ROOKIE"], "S": ["VETERAN", "ROOKIE", "ROOKIE", "ROOKIE"]},
+ "slots": {"0": [0.0, 0.0, 0.0], "1": [-80.0, 0.0, 70.0], "2": [80.0, 0.0, 70.0], "3": [0.0, 0.0, 140.0]},
+ "flanks": {"0": [0.0, 0.0, -40.0], "1": [-70.0, 0.0, 0.0], "2": [70.0, 0.0, 0.0], "3": [0.0, 0.0, 60.0]},
+ "livery": {"main": "#6b7058", "trim": "#23261c", "accent": "#c8b45a", "pattern": "split", "decals": {"l_shoulder": "insignia", "r_shoulder": "number"}},
+ "spawn_back": 3800.0,
+ "speed": 140.0,
+ "agl": 28.0,
+ "station_r": 220.0,
+ "post_side": 320.0,
+ "_profiles_doc": "A cue's fifth item picks a profile: its keys over the ones above. timed_hold: the shotdown / resupply exits' hold (210 s on the clock, three waves, then the bombers' final run): the Developer's LASERJAGD report 2026-10-25 #9 ('this is difficulty B ... NO TSFs deployed to also help us'). The ETA lands inside the hold, early enough to matter (the Developer's report 2026-10-25 #16, 'send some backup TSFs', with the holds cut to about two minutes: sortie.json hold_timer): C 65-80 s, B 70-90 s, A 85-105 s and never held up (a machine short 30% of the time), S nobody at all (CP says so: there's no backup at S). CP gives the minutes (st_sj_cp_relief_1 / _2). On station CP says st_sj_cp_relief_join ('on the line with you, hold together till the bombers are through': 'pull back' is wrong here, the flight stays on the line with them till the carpet); the line's thirty-second call still goes.",
+ "profiles": {
+  "timed_hold": {
+   "eta": {"D": [60, 75], "C": [65, 80], "B": [70, 90], "A": [85, 105], "S": [240, 280]},
+   "delay": {},
+   "none": {"S": 1.0},
+   "on_line": "st_sj_cp_relief_join"
+  }
+ }
+}

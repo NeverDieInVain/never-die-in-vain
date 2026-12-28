@@ -1,0 +1,95 @@
+{
+ "room": "galley",
+ "name": "GALLEY",
+ "plan": "base",
+ "face_h": 320,
+ "floor": [
+  [
+   1560,
+   300,
+   450,
+   290
+  ]
+ ],
+ "props": [
+  {
+   "label": "COUNTER",
+   "kind": "furn",
+   "rect": [
+    1920.0,
+    410.0,
+    90.0,
+    170.0
+   ],
+   "facing": "W",
+   "height": 90
+  },
+  {
+   "label": "FRIDGE",
+   "kind": "furn",
+   "rect": [
+    1580.0,
+    310.0,
+    90.0,
+    70.0
+   ],
+   "facing": "S",
+   "height": 190
+  },
+  {
+   "label": "FRIDGE",
+   "kind": "furn",
+   "rect": [
+    1680.0,
+    310.0,
+    90.0,
+    70.0
+   ],
+   "facing": "S",
+   "height": 190
+  },
+  {
+   "label": "RACK",
+   "kind": "furn",
+   "rect": [
+    1780.0,
+    310.0,
+    100.0,
+    50.0
+   ],
+   "facing": "S",
+   "height": 180
+  }
+ ],
+ "decor": [],
+ "zones": [],
+ "keep_clear": [],
+ "signs": [],
+ "doors": [
+  {
+   "id": "lobby",
+   "label": "LOBBY",
+   "leads": "Lobby",
+   "side": "W",
+   "c": 445,
+   "w": 180,
+   "line": 1560,
+   "h": 230,
+   "heavy": false,
+   "to": "lobby",
+   "to_door": "galley"
+  }
+ ],
+ "seats": [],
+ "stands": [],
+ "uses": [],
+ "spawns": [
+  [
+   1710,
+   480
+  ]
+ ],
+ "plants": [],
+ "lamps": [],
+ "floor_marks": []
+}

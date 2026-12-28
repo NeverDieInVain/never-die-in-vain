@@ -1,0 +1,24 @@
+{
+ "items": [
+  {
+   "name": "portrait4-fbob-t1",
+   "size": "1024x1024",
+   "prompt": "Bust-up dialogue portrait for a game, drawn in EXACTLY the art style of the attached character sheet (the authority): clean modern anime game art, crisp dark line art, soft cel shading, cute but grown-up faces with large expressive eyes like the sheet's EXPRESSIONS heads. Subject: an adult woman TSF pilot (the sheet's pilot), calm neutral expression, mouth closed. She wears the NEW hardsuit of the second attached image (the suit's authority; take only the suit from it, never its face, head, proportions or art style): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines running down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness straps, no webbing, no navy, no red patch. Hair: the short layered bob of the third attached image (take only the haircut from it): a straight heavy fringe down to the eyebrows, the sides falling straight to the jaw, smooth and neat. The fringe is fully opaque: nothing of the eyebrows or eyes is drawn through or over it. IMPORTANT COLOUR KEYS (the game recolours these later): paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties stay dark grey), and paint the irises in shades of saturated cyan only (#00C8FF, darker cyan at the top, dark pupil, white catchlights). Skin: light peach (#F6D2BC) with soft pink cheeks. Head and shoulders, cropped at mid-chest, face nearly frontal (turned very slightly), centred, the top of the head about 6% below the top edge. No helmet, no headset, no visor band, no ear pieces, no head-mounted gear, no text, no frame, no logo. Background: perfectly flat solid magenta #FF00FF everywhere around the figure, no gradient, no shadow, no floor. The face, eyes and drawing are in the anime style of the FIRST image, the 2D style sheet, exactly as the existing portraits.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png",
+    "docs/art/pilots/set4/meshy_views/hair_bob_front.png"
+   ]
+  },
+  {
+   "name": "portrait4-fbob-t2",
+   "size": "1024x1024",
+   "prompt": "Bust-up dialogue portrait for a game, drawn in EXACTLY the art style of the attached character sheet (the authority): clean modern anime game art, crisp dark line art, soft cel shading, cute but grown-up faces with large expressive eyes like the sheet's EXPRESSIONS heads. Subject: an adult woman TSF pilot (the sheet's pilot), calm neutral expression, mouth closed. She wears the NEW hardsuit of the second attached image (the suit's authority; take only the suit from it, never its face, head, proportions or art style): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines running down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness straps, no webbing, no navy, no red patch. Hair: the short layered bob of the third attached image (take only the haircut from it): a straight heavy fringe down to the eyebrows, the sides falling straight to the jaw, smooth and neat. The fringe is fully opaque: nothing of the eyebrows or eyes is drawn through or over it. IMPORTANT COLOUR KEYS (the game recolours these later): paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties stay dark grey), and paint the irises in shades of saturated cyan only (#00C8FF, darker cyan at the top, dark pupil, white catchlights). Skin: light peach (#F6D2BC) with soft pink cheeks. Head and shoulders, cropped at mid-chest, face nearly frontal (turned very slightly), centred, the top of the head about 6% below the top edge. No helmet, no headset, no visor band, no ear pieces, no head-mounted gear, no text, no frame, no logo. Background: perfectly flat solid magenta #FF00FF everywhere around the figure, no gradient, no shadow, no floor. The face, eyes and drawing are in the anime style of the FIRST image, the 2D style sheet, exactly as the existing portraits.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png",
+    "docs/art/pilots/set4/meshy_views/hair_bob_front.png"
+   ]
+  }
+ ]
+}

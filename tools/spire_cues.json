@@ -1,0 +1,62 @@
+{
+  "grind": [
+    4,
+    true,
+    "Constant close heavy granular grinding, vast opposing stone millstones with ridged bone teeth, rattling grit and a wet scraping undertone, steady industrial power from an organic machine. Continuous isolated game sound effect. No music or voices."
+  ],
+  "bite": [
+    1.55,
+    false,
+    "Immediate single massive jaw press slamming shut. A low blunt thump with snapping shell and a brief juicy crunch, followed by settling grit. Close dry cinematic foley, no voice, no music."
+  ],
+  "seal": [
+    3.1,
+    false,
+    "A huge sealed organic door splits open in one second. Taut wet rubber tissue pulls apart with a deep sticky rip, a short pressurized gasp of escaping air and a hollow cavern tail. Single distinct sound, no voices or music."
+  ],
+  "lung": [
+    10,
+    true,
+    "In a colossal underground cavity, one very slow breath of a gigantic nonhuman lung. Deep cavernous air drawing inward, then a long rattling exhale through narrow stone vents. Low and resonant, audible air texture. Seamless ambience, no human breath, no voices or music."
+  ],
+  "rock": [
+    11,
+    true,
+    "Remote underground limestone chamber air, soft rushing draft through porous cracks, very distant rolling rock stress, sparse high grit trickling in long reflections. Quiet continuous environmental sound, no rhythm, no music, no voices."
+  ],
+  "pulse": [
+    4,
+    true,
+    "A muffled gigantic double heartbeat every two seconds, deep soft fleshy thuds followed by fluid pumping through stretched tissue. Close visceral low frequency detail. Seamless biological sound effect, no music, no voices."
+  ],
+  "chitter": [
+    3.8,
+    false,
+    "A distant group of alien insect creatures skittering on a cave ceiling, irregular dry clacking mandibles and a short high raspy answering trill with a long eerie tunnel echo. Isolated field recording, no humans or music."
+  ],
+  "howl": [
+    5.4,
+    false,
+    "A very distant massive subterranean beast gives a single strained guttural bellow that descends into a rumble, rich hollow echoes falling away through miles of caves. Start with the call, long quiet tail. No dialogue or music."
+  ],
+  "whisper": [
+    8,
+    true,
+    "Close unsettling tiny overlapping insect clicks, thin membranous wings shivering, and faint liquid bubbling in many little sacs. Sparse, uneven and hushed, organic rustling around the listener. Continuous natural soundscape without human sounds or music."
+  ],
+  "strain": [
+    3.2,
+    false,
+    "A thick wet tendon stretching under immense tension, low rubbery creaks followed by one small sticky pop and a shuddering release of pressure. Dark close up creature foley. No voices, no music."
+  ],
+  "zap": [
+    1.8,
+    false,
+    "Electrical eel attack. Immediate sharp electric arc snapping against metal, a fierce sustained high voltage buzzing discharge with irregular crackles, cuts off abruptly after one and a half seconds. Isolated dry game effect, no music or voices."
+  ],
+  "whip": [
+    1.05,
+    false,
+    "Huge flexible wet muscular whip sweeping extremely fast through the air then a very sharp heavy slap against a metal armor plate. Isolated creature attack effect. No voices or music."
+  ]
+}

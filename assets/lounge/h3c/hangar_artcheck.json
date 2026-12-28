@@ -1,0 +1,75 @@
+{
+ "disagree": [],
+ "props": [
+  {
+   "prop": "gantry",
+   "rect": [
+    600,
+    260,
+    80,
+    360
+   ],
+   "coll_covered_by_art": 0.864
+  },
+  {
+   "prop": "gantry",
+   "rect": [
+    1020,
+    260,
+    80,
+    360
+   ],
+   "coll_covered_by_art": 0.864
+  },
+  {
+   "prop": "TSF TERMINAL",
+   "rect": [
+    960,
+    760,
+    130,
+    60
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "crates",
+   "rect": [
+    200,
+    260,
+    120,
+    200
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "workbench",
+   "rect": [
+    200,
+    600,
+    80,
+    220
+   ],
+   "coll_covered_by_art": 0.971
+  },
+  {
+   "prop": "tool racks",
+   "rect": [
+    1420,
+    260,
+    80,
+    220
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "crates",
+   "rect": [
+    1400,
+    600,
+    100,
+    180
+   ],
+   "coll_covered_by_art": 1.0
+  }
+ ]
+}

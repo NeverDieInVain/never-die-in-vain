@@ -1,0 +1,47 @@
+{
+ "title": "Test: TSF vs Grappler",
+ "about": "The first test cutscene: a Kagerou runs in low, opens fire, the Grappler charges and rears for a slam, the TSF boosts clear and kills it while its claws are in the dirt.",
+ "zone": "asagiri",
+ "origin": [-6250, 7800],
+ "length": 12.0,
+ "fps": 30,
+ "filter": "clean",
+ "tod": "day",
+ "actors": [
+  {"id": "zero", "kind": "tsf", "number": 1, "mid": 10.0, "keys": [
+    {"t": 0.0, "at": [0, 30, 560], "mode": "noe", "face": "g1"},
+    {"t": 2.6, "at": [0, 22, 260]},
+    {"t": 3.4, "at": [0, 14, 190], "mode": "jump"},
+    {"t": 5.6, "at": [-4, 12, 165]},
+    {"t": 6.1, "at": [14, 22, 215]},
+    {"t": 8.5, "at": [14, 18, 212]},
+    {"t": 9.6, "at": [14, 0, 208], "mode": "ground"},
+    {"t": 12.0, "at": [14, 0, 208]}
+  ]},
+  {"id": "g1", "kind": "grappler", "mid": 8.0, "keys": [
+    {"t": 0.0, "at": [0, 0, 0], "face": "zero"},
+    {"t": 3.0, "at": [0, 0, 0]},
+    {"t": 5.0, "at": [0, 0, 100]},
+    {"t": 12.0, "at": [0, 0, 100]}
+  ]}
+ ],
+ "events": [
+  {"t": 0.3, "do": "card", "text": "TEST CUTSCENE\nTSF vs GRAPPLER-CLASS", "secs": 2.6},
+  {"t": 3.4, "do": "fire", "actor": "zero", "target": "g1", "dur": 1.2, "rate": 10, "spread": 3.0},
+  {"t": 3.6, "do": "sub", "who": "KAGARI", "text": "Grappler, closing! Engaging!", "secs": 2.0},
+  {"t": 5.0, "do": "slam", "actor": "g1", "miss": true},
+  {"t": 5.6, "do": "boost", "actor": "zero", "dur": 0.5},
+  {"t": 6.5, "do": "fire", "actor": "zero", "target": "g1", "dur": 1.5, "rate": 12, "spread": 1.5},
+  {"t": 8.0, "do": "kill", "actor": "g1"},
+  {"t": 9.8, "do": "sub", "who": "KAGARI", "text": "Grappler down. Moving on.", "secs": 2.2}
+ ],
+ "camera": [
+  {"t": 0.0, "name": "WIDE", "at": [48, 20, -46], "look": [0, 12, 220], "fov": 46},
+  {"t": 3.0, "name": "CHASE", "cut": true, "at": {"actor": "zero", "offset": [9, 9, 34]}, "look": "g1", "fov": 55},
+  {"t": 5.4, "at": {"actor": "zero", "offset": [9, 9, 34]}, "look": "g1", "fov": 55},
+  {"t": 5.4, "name": "SIDE", "cut": true, "at": [140, 16, 185], "look": [4, 12, 170], "fov": 52},
+  {"t": 8.6, "at": [132, 14, 192], "look": [6, 10, 165], "fov": 50},
+  {"t": 8.6, "name": "AFTER", "cut": true, "at": {"actor": "zero", "offset": [-18, 9, -26]}, "look": "zero", "fov": 50},
+  {"t": 12.0, "at": {"actor": "zero", "offset": [-24, 11, -34]}, "look": "zero", "fov": 50}
+ ]
+}

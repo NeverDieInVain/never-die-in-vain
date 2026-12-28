@@ -1,0 +1,22 @@
+{
+ "stage": "arty", "id": "guns", "name": "CORPS ARTILLERY",
+ "about": "Always (the Developer 2026-10-25: \"always have artillery firing a mix of anti-laser rounds and high explosive\"): the fire mission on the Laser-class area, timed to the run in (StorySortie._fire_watch from the push: AL (chaff) rounds first, then the guns and rockets with high explosive, landing a little before the flight gets there; the shells are real, the Laser-class burn what they see, recharge and give themselves away firing); then the guns on the far side of the group you're hunting while you're in it (the kill stage's nest_support), on the waves coming at the line in a hold (the director's line guns), supply canisters in a hold, and one emergency supply salvo on request (the radio wheel). A modifier: no beats of its own.",
+ "entry": {"mode": "any"}, "exit": {"mode": "any"},
+ "facts": [{"en": "ARTILLERY: AL AND HE ON THE LASER-CLASS AREA", "ja": "砲兵：レーザー級の区域にAL弾と榴弾", "when": "brief"}],
+ "briefing": [{"line": "sj_b_guns", "title": "FIRE SUPPORT: CORPS ARTILLERY", "params": ["ARTILLERY"], "cam": {"fit": ["role:battery.guns", "role:nest.sector"], "pad": 900},
+  "do": [{"t": "mark", "at": "role:battery.guns", "kind": "x", "label": "155 MM x8", "keep": true},
+         {"t": "mark", "at": "role:battery.rockets", "kind": "x", "label": "MLRS x3", "keep": true},
+         {"t": "route", "id": "shells", "pts": ["role:battery.guns", "role:nest.sector"], "col": "amber", "dashed": true, "label": "AL ROUNDS, THEN HE", "label_at": 1, "secs": 2.0},
+         {"t": "area", "id": "al", "at": "role:nest.sector", "r": 1200, "label": "CHAFF CLOUD: CEILING UP", "col": "cyan", "delay": 1.5, "secs": 1.0}]},
+  {"line": "sj_b_al", "title": "AL ROUNDS, THEN HIGH EXPLOSIVE"}],
+ "params": [["ARTILLERY", "Corps guns (8 x 155 mm) and rockets (3 MLRS): AL (chaff) rounds over the Laser-class area, then high explosive, timed to your run in, and on the Laser-class while you're in among them; most shells are burned down, every one burned is a recharge, and a group that fires gives itself away"]],
+ "merge": {"kill": [[8.0, "nest_support"]]},
+ "fire": {"_doc": "The fire mission timed to the run in (StorySortie._fire_watch, armed in the push): called when the flight's ETA to role:nest.approach is the shells' time of flight + the lay + 'lead' s. As LASERJAGD's arty_al.",
+  "arm": ["start", "push"], "_arm_doc": "Armed from the transit (the push from the FARP is short: armed only there, the rounds landed after the flight was on the Laser-class).",
+  "lead": 6.0, "battery": "role:battery.guns", "approach": "role:nest.approach", "aim_at": "role:nest.aim",
+  "cues": [[0.0, "urgent", "st_sj_cp_firemission_al_go"], [1.0, "say", "st_sj_fd_shot"], [1.0, "al_rounds", "role:nest.aim", 650.0, 6, 9.0],
+           [9.0, "barrage", "battery_guns", "role:nest.aim", 650.0, 45.0], [9.0, "barrage", "battery_rockets", "role:nest.aim", 700.0, 45.0],
+           [36.0, "say", "st_sj_fd_splash"], [40.0, "say", "st_sj_03_beams"]]},
+ "resupply": {"request": {"_doc": "The emergency supply salvo on the radio (scripts/resupply.gd request_drop): the RADIO WHEEL's 6 > CP > REQUEST SUPPLY, once a sortie, 2 canisters on the caller after 40 s.",
+  "max": 1, "min_t": 60.0, "delay": 8.0, "rounds": 2, "sigma": 70.0, "wild": 0.2, "fail": 0.08, "torn": 0.12, "chute_agl": 300.0, "battery": "role:battery.guns", "pack": ""}}
+}

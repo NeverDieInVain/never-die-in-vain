@@ -1,0 +1,343 @@
+{
+ "_doc": "INTERCEPT's lines: st_ic_*, CP's, the flight's and the unlisted leader's (HX). Written by tools/sortie/gen_intercept.py from gen_intercept_lines.py, now mothballed (archive/mothballed/2026-11-27/tools/sortie/): this file is the source, edit it by hand. CP's and HX's are recorded on eleven_v4 (2026-12-21; v4_tag, v4_say, salt: node tools/voice/lines.mjs --force <id>; st_ic_hx_silent's take is an open mic with no voice). \"unvoiced\": written, not recorded yet (the flight's 01-04: the Developer decides those).",
+ "lines": {
+  "st_ic_cp_in": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "CPより全機。目標は北へ低空で移動中、IFFに応答なし。どの部隊にも所属記録がない。追いつけ。",
+   "en": "CP to all machines. The contacts are moving north, low, and not answering IFF. They're not on any unit's list. Catch them up.",
+   "v4_tag": "[crisp]"
+  },
+  "st_ic_01_in": {
+   "speaker": "01",
+   "tags": "[focused] [steady]",
+   "ja": "了解。全機、低く。向こうも戦術機なら、こっちのレーダーも見えてるはずだから。",
+   "en": "Copy. Everyone stay low. If they're TSFs too, they can see us on radar just as well.",
+   "unvoiced": true
+  },
+  "st_ic_02_who": {
+   "speaker": "02",
+   "tags": "[tense] [hushed]",
+   "ja": "誰なんですか、あれ。こんなところで何をしてるんです？",
+   "en": "Who are they? What are they doing all the way out here?",
+   "unvoiced": true
+  },
+  "st_ic_03_who": {
+   "speaker": "03",
+   "tags": "[dry] [tense]",
+   "ja": "脱走兵だろ。もう負けたと思ってる連中さ。",
+   "en": "Deserters. People who think we've already lost.",
+   "unvoiced": true
+  },
+  "st_ic_02_who_b": {
+   "speaker": "02",
+   "tags": "[quiet] [uneasy]",
+   "ja": "それか、誰かの汚れ仕事か。",
+   "en": "Or somebody's dirty work.",
+   "unvoiced": true
+  },
+  "st_ic_01_who": {
+   "speaker": "01",
+   "tags": "[firm] [steady]",
+   "ja": "推測はそこまで。何であれ、ここにいていい人たちじゃない。",
+   "en": "That's enough guessing. Whoever they are, they shouldn't be here.",
+   "unvoiced": true
+  },
+  "st_ic_cp_run": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "見つけたな。北へ向かっている、峠を目指しているようだ。峠を越えられたら追えない。その前に止めろ。",
+   "en": "You've found them. They're heading north, making for the passes. Once they're through, we can't follow. Stop them before that.",
+   "v4_tag": "[firm]"
+  },
+  "st_ic_cp_cache": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "目標は地上だ。西原の地下倉庫から何かを積み出している。飛び立つ前に押さえろ。",
+   "en": "They're on the ground, loading something out of a buried depot at Nishihara. Pin them down before they get airborne.",
+   "v4_tag": "[firm]",
+   "v4_say": "目標は地上だ。にしはらの地下倉庫から何かを積み出している。飛び立つ前に押さえろ。"
+  },
+  "st_ic_cp_bait": {
+   "speaker": "CP",
+   "tags": "[tense] [strained]",
+   "ja": "反応が消えた……おかしい。全機、周りを警戒しろ。",
+   "en": "The track's gone... that's not right. All machines, watch your surroundings.",
+   "v4_tag": "[tense]",
+   "salt": "3"
+  },
+  "st_ic_cp_challenge": {
+   "speaker": "CP",
+   "tags": "[firm] [commanding]",
+   "ja": "所属不明の戦術機へ。こちらCP。貴機は無許可で飛行している。直ちに着陸し、機体を停止せよ。繰り返す、着陸せよ。",
+   "en": "Unidentified TSFs, this is CP. You are flying without clearance. Land immediately and power down. I say again, land now.",
+   "v4_tag": "[firm]",
+   "v4_say": "所属不明の戦術機へ。こちらCP。ききは無許可で飛行している。直ちに着陸し、機体を停止せよ。繰り返す、着陸せよ。"
+  },
+  "st_ic_hx_reply": {
+   "speaker": "HX",
+   "tags": "[cold] [tired]",
+   "ja": "……引き返せ。お前たちが守っているものは、もう終わっている。",
+   "en": "...Turn back. Whatever you think you're protecting is already finished.",
+   "v4_tag": "[grim]",
+   "v4_say": "引き返せ。お前たちが守っているものは、もう終わっている。"
+  },
+  "st_ic_hx_silent": {
+   "speaker": "HX",
+   "tags": "[cold]",
+   "ja": "……",
+   "en": "...",
+   "v4_tag": ""
+  },
+  "st_ic_01_hostile": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "撃ってきた！全機、交戦許可！相手は戦術機、BETAとは違う、隠れて、頭を使って！",
+   "en": "They're firing! All machines, weapons free! These are TSFs, not BETA. Use cover and use your heads!",
+   "unvoiced": true
+  },
+  "st_ic_cp_weapons": {
+   "speaker": "CP",
+   "tags": "[firm] [urgent]",
+   "ja": "交戦を許可する。繰り返す、交戦を許可する。",
+   "en": "You're cleared to engage. I say again, cleared to engage.",
+   "v4_tag": "[firm]"
+  },
+  "st_ic_hx_ambush": {
+   "speaker": "HX",
+   "tags": "[cold] [steady]",
+   "ja": "来たな。……悪いが、お前たちはここまでだ。",
+   "en": "So you came. ...Sorry, but this is as far as you go.",
+   "v4_tag": "[calm]",
+   "salt": "2"
+  },
+  "st_ic_01_ambush": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "待ち伏せ！高台から来る！散開して、遮蔽物へ！",
+   "en": "Ambush! They're coming off the high ground! Break and get into cover!",
+   "unvoiced": true
+  },
+  "st_ic_02_human": {
+   "speaker": "02",
+   "tags": "[shaken] [breathless]",
+   "ja": "人が乗ってるんだよな、あれ……",
+   "en": "There are people in those things...",
+   "unvoiced": true
+  },
+  "st_ic_01_human": {
+   "speaker": "01",
+   "tags": "[strained] [firm]",
+   "ja": "わかってる。でも向こうは撃ってくる。迷ったら、あなたが死ぬ。",
+   "en": "I know. But they're shooting at us. If you hesitate, you die.",
+   "unvoiced": true
+  },
+  "st_ic_03_flank": {
+   "speaker": "03",
+   "tags": "[shouting] [urgent]",
+   "ja": "右から回り込んでくる！",
+   "en": "One's coming round on the right!",
+   "unvoiced": true
+  },
+  "st_ic_02_flank": {
+   "speaker": "02",
+   "tags": "[shouting] [urgent]",
+   "ja": "左！左の建物の陰に一機！",
+   "en": "Left! There's one behind the buildings on the left!",
+   "unvoiced": true
+  },
+  "st_ic_04_flank": {
+   "speaker": "04",
+   "tags": "[shouting] [urgent]",
+   "ja": "後ろだ、上から来る！",
+   "en": "Behind us, coming in high!",
+   "unvoiced": true
+  },
+  "st_ic_03_kill": {
+   "speaker": "03",
+   "tags": "[breathless] [shaken]",
+   "ja": "一機落とした！……落とした、よな。",
+   "en": "One down! ...I got him, didn't I.",
+   "unvoiced": true
+  },
+  "st_ic_02_kill": {
+   "speaker": "02",
+   "tags": "[breathless] [shaken]",
+   "ja": "やった！……くそ、やったよ。",
+   "en": "Got him! ...Damn it. I got him.",
+   "unvoiced": true
+  },
+  "st_ic_01_kill": {
+   "speaker": "01",
+   "tags": "[focused] [urgent]",
+   "ja": "一機撃墜。気を抜かないで、まだいる！",
+   "en": "One down. Don't relax, there are more!",
+   "unvoiced": true
+  },
+  "st_ic_hx_lost": {
+   "speaker": "HX",
+   "tags": "[cold] [tense]",
+   "ja": "一機やられた。距離を取れ、建物を盾にしろ。",
+   "en": "We've lost one. Open the distance, use the buildings.",
+   "v4_tag": "[tense]"
+  },
+  "st_ic_hx_good": {
+   "speaker": "HX",
+   "tags": "[cold] [dry]",
+   "ja": "……いい腕だ。こんな所で死なせるには惜しい。",
+   "en": "...You're good. A waste to die out here.",
+   "v4_tag": "[calm]",
+   "v4_say": "いい腕だ。こんな所で死なせるには惜しい。"
+  },
+  "st_ic_hx_why": {
+   "speaker": "HX",
+   "tags": "[cold] [bitter]",
+   "ja": "まだ分からないのか。今のままのこの国に、守る価値などない。",
+   "en": "You still don't see it? This country isn't worth defending the way it is any more.",
+   "v4_tag": "[grim]"
+  },
+  "st_ic_01_why": {
+   "speaker": "01",
+   "tags": "[angry] [shouting]",
+   "ja": "だったら、なぜ撃つの！？話がしたいなら、降りてきなさい！",
+   "en": "Then why are you shooting!? If you want to talk, land!",
+   "unvoiced": true
+  },
+  "st_ic_hit_me": {
+   "speaker": "02",
+   "tags": "[shouting] [urgent]",
+   "ja": "被弾！くそ、あいつらの弾は痛い！",
+   "en": "I'm hit! Damn it, their rounds hurt!",
+   "unvoiced": true
+  },
+  "st_ic_cp_lost": {
+   "speaker": "CP",
+   "tags": "[strained] [bitter]",
+   "ja": "目標、峠を越えた。……逃げられた。追跡は中止だ。",
+   "en": "They're through the passes. ...They got away. The intercept's off.",
+   "v4_tag": "[grim]"
+  },
+  "st_ic_cp_cache_up": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent]",
+   "ja": "目標、倉庫から離陸した！逃がすな！",
+   "en": "They're off the ground from the depot. Don't let them get away!",
+   "v4_tag": "[tense]"
+  },
+  "st_ic_cp_second": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent]",
+   "ja": "新たな反応、四機！丘の向こうから来るぞ！別働隊がいたのか！",
+   "en": "New contacts, four of them, coming over the hills! There was a second element!",
+   "v4_tag": "[tense]"
+  },
+  "st_ic_01_second": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "増援！全機、背中を見せないで！",
+   "en": "More of them! Everyone, don't show them your backs!",
+   "unvoiced": true
+  },
+  "st_ic_cp_noise": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent]",
+   "ja": "震動反応！銃声にBETAが引き寄せられている！北から一群、来るぞ！",
+   "en": "Seismic contact! The shooting's drawing BETA! A pack from the north!",
+   "v4_tag": "[tense]",
+   "v4_say": "震動反応！銃声にベータが引き寄せられている！北から一群、来るぞ！"
+  },
+  "st_ic_01_noise": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "最悪……BETAが来る前に終わらせるよ！",
+   "en": "That's all we need... finish this before the BETA get here!",
+   "unvoiced": true
+  },
+  "st_ic_hx_noise": {
+   "speaker": "HX",
+   "tags": "[cold] [tense]",
+   "ja": "BETAか。……お前たちが連れてきたんだ。",
+   "en": "BETA. ...You brought them here.",
+   "v4_tag": "[grim]",
+   "v4_say": "ベータか。……お前たちが連れてきたんだ。"
+  },
+  "st_ic_cp_runner": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent]",
+   "ja": "隊長機らしい一機が編隊を離れた！単独で海岸へ向かっている、追え！",
+   "en": "One machine, looks like their leader, has broken away! It's heading for the coast alone. Go after it!",
+   "v4_tag": "[tense]"
+  },
+  "st_ic_01_runner": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "逃がさない！私が追う、みんな、ついてきて！",
+   "en": "He's not getting away! I'm going after him. Everyone, with me!",
+   "unvoiced": true
+  },
+  "st_ic_hx_break": {
+   "speaker": "HX",
+   "tags": "[cold] [tired]",
+   "ja": "ここまでだ。全機、散開して海岸へ向かえ。……生き延びろ。",
+   "en": "That's it. All machines, scatter for the coast. ...Stay alive.",
+   "v4_tag": "[grim]"
+  },
+  "st_ic_cp_break": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "残りが逃げ始めた。追えるところまで追え。",
+   "en": "The rest are running. Chase them as far as you can.",
+   "v4_tag": "[firm]"
+  },
+  "st_ic_cp_calloff": {
+   "speaker": "CP",
+   "tags": "[firm] [steady]",
+   "ja": "そこまでだ。その先はBETAの支配地域だ。戻れ。",
+   "en": "That's far enough. Past there it's deep in BETA ground. Come back.",
+   "v4_tag": "[serious]",
+   "v4_say": "そこまでだ。その先はベータの支配地域だ。戻れ。"
+  },
+  "st_ic_cp_clear": {
+   "speaker": "CP",
+   "tags": "[firm] [tired]",
+   "ja": "目標全機の撃墜を確認。……連中が何者だったのかは、上が調べる。帰投しろ。",
+   "en": "All of them confirmed down. ...Who they were, that's for the people upstairs. Come home.",
+   "v4_tag": "[grim]"
+  },
+  "st_ic_01_after": {
+   "speaker": "01",
+   "tags": "[tired] [quiet]",
+   "ja": "……みんな、無事？",
+   "en": "...Is everyone all right?",
+   "unvoiced": true
+  },
+  "st_ic_02_after": {
+   "speaker": "02",
+   "tags": "[quiet] [shaken]",
+   "ja": "BETAじゃなかった。人だった。",
+   "en": "They weren't BETA. They were people.",
+   "unvoiced": true
+  },
+  "st_ic_03_after": {
+   "speaker": "03",
+   "tags": "[dry] [tired]",
+   "ja": "撃ってきたのは向こうだ。忘れろ。",
+   "en": "They shot first. Forget it.",
+   "unvoiced": true
+  },
+  "st_ic_01_after_b": {
+   "speaker": "01",
+   "tags": "[gentle] [tired]",
+   "ja": "忘れなくていい。でも、今は帰ろう。",
+   "en": "You don't have to forget it. But for now, let's go home.",
+   "unvoiced": true
+  },
+  "st_ic_cp_abort": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent]",
+   "ja": "了解、撤退しろ。迎撃は中止だ。生きて戻れ。",
+   "en": "Copy, withdraw. The intercept's off. Just get home alive.",
+   "v4_tag": "[serious]"
+  }
+ }
+}

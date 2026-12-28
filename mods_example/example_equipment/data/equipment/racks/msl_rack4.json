@@ -1,0 +1,33 @@
+{
+	"name": "MSL RACK x4",
+	"about": "Four homing missiles a shoulder, two a salvo",
+	"model": "res://mod_assets/example_equipment/msl_rack4.tscn",
+	"missiles": 4,
+	"salvo": 2,
+	"salvo_gap": 0.25,
+	"muzzle": [0, 0, -1.7],
+	"lock": {
+		"time_s": 0.4,
+		"max_locks": 0,
+		"per_target": 2,
+		"drop_s": 0.5,
+		"tones": true,
+		"priority": ["tsf", "destroyer", "grappler", "laser", "tank", "warrior"]
+	},
+	"projectile": {
+		"kind": "missile",
+		"speed": 250,
+		"accel": 200,
+		"launch_speed": 40,
+		"turn": 120,
+		"fuel": 5.0,
+		"arm": 30,
+		"lock_range": 1500,
+		"lock_cone": 10,
+		"radius": 8,
+		"damage": 10.0,
+		"falloff": 0.5,
+		"smoke": true,
+		"model": "res://mod_assets/example_equipment/msl.tscn"
+	}
+}

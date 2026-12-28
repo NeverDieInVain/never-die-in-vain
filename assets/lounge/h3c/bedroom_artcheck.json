@@ -1,0 +1,25 @@
+{
+ "disagree": [],
+ "props": [
+  {
+   "prop": "DESK",
+   "rect": [
+    423,
+    237,
+    150,
+    114
+   ],
+   "coll_covered_by_art": 0.818
+  },
+  {
+   "prop": "LOCKER",
+   "rect": [
+    570,
+    162,
+    69,
+    183
+   ],
+   "coll_covered_by_art": 1.0
+  }
+ ]
+}

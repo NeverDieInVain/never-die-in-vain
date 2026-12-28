@@ -1,0 +1,96 @@
+{
+ "room": "briefing",
+ "godot_live_1to1_vs_painting": {
+  "exact_pct": 99.8678207397461,
+  "within4_pct": 99.99974568684897,
+  "mean_abs": 0.0005402035183376736,
+  "max": 32
+ },
+ "software_render_vs_painting": {
+  "exact_pct": 99.96649424235025,
+  "within4_pct": 99.98868306477866,
+  "mean_abs": 0.0041366153293185765,
+  "max": 89
+ },
+ "live_poses_2d_vs_3d": {
+  "lounge_hub3d_briefing_0_front": {
+   "exact_pct": 99.731,
+   "within4_pct": 99.984,
+   "within4_or_1px_tie_pct": 99.995
+  },
+  "lounge_hub3d_briefing_1_podium": {
+   "exact_pct": 73.914,
+   "within4_pct": 94.334,
+   "within4_or_1px_tie_pct": 99.94
+  },
+  "lounge_hub3d_briefing_2_flag": {
+   "exact_pct": 99.797,
+   "within4_pct": 99.955,
+   "within4_or_1px_tie_pct": 99.985
+  },
+  "lounge_hub3d_briefing_3_sw": {
+   "exact_pct": 99.833,
+   "within4_pct": 99.962,
+   "within4_or_1px_tie_pct": 99.987
+  },
+  "lounge_hub3d_briefing_4_se": {
+   "exact_pct": 99.731,
+   "within4_pct": 99.911,
+   "within4_or_1px_tie_pct": 99.983
+  },
+  "lounge_hub3d_briefing_5_door": {
+   "exact_pct": 96.351,
+   "within4_pct": 99.323,
+   "within4_or_1px_tie_pct": 99.974
+  }
+ },
+ "camera": {
+  "model": "far pinhole (a parallel view's limit): pitch 0, vertical image plane; Godot PROJECTION_FRUSTUM",
+  "px_per_m": 30.317014702650187,
+  "view_down_deg": 42.60718007931418,
+  "ns_edge_slope_rms": 0.0027860200498253107,
+  "ew_rows_rms_px": 1.1046191594238317,
+  "ns_seams_rms_px": 1.6754262403275904
+ },
+ "shell": {
+  "gpt_windows_accepted": {
+   "w00": {
+    "gpt": "hub3d-briefing-shell-w00-20261017155740.png",
+    "drift_mean": 2.87
+   },
+   "w01": {
+    "gpt": "hub3d-briefing-shell-w01b-20261017155738.png",
+    "drift_mean": 3.6
+   },
+   "w02": {
+    "gpt": "hub3d-briefing-shell-w02b-20261017155735.png",
+    "drift_mean": 3.15
+   },
+   "w03": {
+    "gpt": "hub3d-briefing-shell-w03b-20261017155738.png",
+    "drift_mean": 2.58
+   }
+  },
+  "hole_px": 134268,
+  "prop_alpha_px": 79006,
+  "shadow_decals": 12,
+  "reconstruction_within4_pct": 100.0,
+  "pulls": {
+   "plant_ne": {
+    "scale": 0.9981349868171138,
+    "pixels": 4655,
+    "pull_m": 7.468562359582014
+   },
+   "plant_se": {
+    "scale": 0.9992690511710841,
+    "pixels": 1459,
+    "pull_m": 2.916567422013318
+   },
+   "plant_sw": {
+    "scale": 0.999206542185224,
+    "pixels": 3271,
+    "pull_m": 3.1659852533725252
+   }
+  }
+ }
+}

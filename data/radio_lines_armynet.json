@@ -1,0 +1,1050 @@
+{
+ "_doc": "The army net's wider chatter (2026-11-04: the Developer after OPERATION: BEACHHEAD: \"more background ambient barks, not just men but women, the lines repeat a bit\"). Faint under the radio (scripts/army_net.gd; tools/voice/armynet.py puts them far off into audio/army_net/). an_* any front; an_beach_* a beach landing, an_hive_* a Hive assault (ArmyNet.pool_for picks by the zone). Speakers: NF1 Army (Aoi) a signals corporal, NF2 Army (Haruna) a young private, NF3 Army (Saeko) a company commander; N1-N3 the FIREFLIES net's men. fn_* the FLEET net (OPERATION: BEACHHEAD's ship sequence: ArmyNet context \"fleet\", a story's [t, \"army_net\", \"fleet\"] cue): NV1 Fleet (Rinko) the flagship's operations officer, NV2 Fleet (Mio) the carrier's deck control, NV3 Fleet (Kyoko) landing-craft control, NV4 Fleet (Genzo) a destroyer captain, NV5 Fleet (Tsuda) the air boss, NV6 Fleet (Isao) the A-6 battalion's ops. Recorded as one take per speaker (docs/voices.md, 'The army net, wider' and 'The fleet net'). an_beach_wd_* / an_beach_tb_* (2026-11-21, the Developer: \"background lines for the wadatsumi pilots and a10 guys, buff manly army dude voices\"): WA / WB the A-6 Wadatsumi pilots, TA / TB the A-10 pilots (Claude Actors voices, eleven_v4).",
+ "lines": {
+  "an_f_relay": {
+   "speaker": "NF1",
+   "tags": "[shouting] [panicked] [frantic] [desperate] [out of breath]",
+   "ja": "第三中隊、応答してください！第三中隊！…誰か、聞こえませんか！",
+   "say": "だいさんちゅうたい、応答してください！だいさんちゅうたい！…誰か、聞こえませんか！",
+   "en": "Third Company, respond! Third Company! ...Can anyone hear me?!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf1e/take8"
+  },
+  "an_f_fire": {
+   "speaker": "NF1",
+   "tags": "[shouting] [panicked] [frantic] [desperate] [out of breath]",
+   "ja": "砲兵、射撃要求！座標そのまま、効力射を！早く、もう目の前なんです！",
+   "say": "ほうへい、射撃要求！座標そのまま、こうりょくしゃを！早く、もう目の前なんです！",
+   "en": "Artillery, fire mission! Same grid, fire for effect! Hurry, they're right on top of us!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf1e/take8"
+  },
+  "an_f_lost": {
+   "speaker": "NF1",
+   "tags": "[shouting] [panicked] [frantic] [desperate] [out of breath]",
+   "ja": "第二小隊との通信が途絶えました！最後の交信は三十秒前、位置は不明です！",
+   "say": "第二小隊との通信が途絶えました！最後の交信は三十秒前、位置は不明です！",
+   "en": "We've lost Second Platoon! Last contact thirty seconds ago, position unknown!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf1e/take8"
+  },
+  "an_f_repeat": {
+   "speaker": "NF1",
+   "tags": "[shouting] [panicked] [frantic] [desperate] [out of breath]",
+   "ja": "繰り返します、こちら指揮所！北側の陣地が突破されました！全部隊、後退してください！",
+   "say": "繰り返します、こちら指揮所！北側の陣地が突破されました！全部隊、後退してください！",
+   "en": "I say again, this is the command post! The north positions are overrun! All units, fall back!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf1e/take8"
+  },
+  "an_f_mom": {
+   "speaker": "NF2",
+   "tags": "[raw scream] [screaming] [crying] [panicked] [fast]",
+   "ja": "いや、いやだ…来ないで！お母さん、お母さぁん！",
+   "say": "いや、いやだ…来ないで！お母さん、お母さぁん！",
+   "en": "No, no... stay away! Mum! MUUUM!",
+   "settings": {
+    "stability": 0.0
+   },
+   "net_cut": 0.85,
+   "take": "an_nf2/take1"
+  },
+  "an_f_cantsee": {
+   "speaker": "NF2",
+   "tags": "[panicked] [screaming] [crying] [fast] [out of breath]",
+   "ja": "煙で何も見えません！班長はどこですか！誰か、返事をしてください！",
+   "say": "けむりで何も見えません！班長はどこですか！誰か、返事をしてください！",
+   "en": "I can't see anything in the smoke! Where's the squad leader? Somebody answer me!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf2b/take3"
+  },
+  "an_f_bleeding": {
+   "speaker": "NF2",
+   "tags": "[panicked] [screaming] [crying] [fast] [out of breath]",
+   "ja": "血が止まらない…止まらないんです！衛生兵、早く来てください！",
+   "say": "血が止まらない…止まらないんです！衛生兵、早く来てください！",
+   "en": "The bleeding won't stop... it won't stop! Medic, please, hurry!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf2/take1"
+  },
+  "an_f_overus": {
+   "speaker": "NF2",
+   "tags": "[panicked] [screaming] [crying] [fast] [out of breath]",
+   "ja": "上に、上にいる！屋根の上！撃って、撃ってぇ！",
+   "say": "上に、上にいる！屋根の上！撃って、撃ってぇ！",
+   "en": "It's above us, on the roof! Shoot it, SHOOT IT!",
+   "settings": {
+    "stability": 0.0
+   },
+   "net_cut": 0.85,
+   "take": "an_nf2/take1"
+  },
+  "an_f_jam": {
+   "speaker": "NF2",
+   "tags": "[panicked] [screaming] [crying] [fast] [out of breath]",
+   "ja": "銃が詰まった！詰まっちゃった！誰か、誰か助けて！",
+   "say": "じゅうが詰まった！詰まっちゃった！誰か、誰か助けて！",
+   "en": "My rifle's jammed! It's jammed! Somebody, somebody help me!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf2b/take3"
+  },
+  "an_f_hold": {
+   "speaker": "NF3",
+   "tags": "[shouting over gunfire] [furious] [barking orders] [fast] [hoarse]",
+   "ja": "第四中隊、誰も退くな！ここをあと五分持ちこたえろ！",
+   "say": "第四中隊、誰も退くな！ここをあと五分持ちこたえろ！",
+   "en": "Fourth Company, nobody falls back! Hold this position for five more minutes!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf3/take1"
+  },
+  "an_f_belt": {
+   "speaker": "NF3",
+   "tags": "[shouting over gunfire] [furious] [barking orders] [fast] [hoarse]",
+   "ja": "機関銃班、弾帯の装填を急げ！弾を切らすな、絶対に射撃を途切れさせるな！",
+   "say": "機関銃班、弾帯の装填を急げ！弾を切らすな、絶対に射撃を途切れさせるな！",
+   "en": "Machine-gun team, get that belt loaded! Don't run dry, don't let up for a second!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf3b/take3"
+  },
+  "an_f_wounded": {
+   "speaker": "NF3",
+   "tags": "[shouting over gunfire] [furious] [barking orders] [fast] [hoarse]",
+   "ja": "負傷者は後ろへ！動ける者は銃を取れ、まだ終わってないぞ！",
+   "say": "負傷者は後ろへ！動ける者は銃を取れ、まだ終わってないぞ！",
+   "en": "Wounded to the rear! Anyone who can move, pick up a rifle, this isn't over!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf3/take1"
+  },
+  "an_m_flank": {
+   "speaker": "N1",
+   "tags": "[screaming] [panicked] [frantic] [shouting] [out of breath]",
+   "ja": "左だ、左から回り込まれてる！機関銃、左を向け！",
+   "say": "ひだりだ、ひだりから回り込まれてる！機関銃、左を向け！",
+   "en": "Left, they're coming round the left! Machine gun, swing left!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_n1b/take3"
+  },
+  "an_m_radio": {
+   "speaker": "N1",
+   "tags": "[screaming] [panicked] [frantic] [shouting] [out of breath]",
+   "ja": "こちら第一小隊、聞こえるか！誰でもいい、位置を教えてくれ！",
+   "say": "こちら第一小隊、聞こえるか！誰でもいい、位置を教えてくれ！",
+   "en": "This is First Platoon, can anyone hear me? Anyone, tell me where you are!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_n1b/take3"
+  },
+  "an_m_buddy": {
+   "speaker": "N2",
+   "tags": "[screaming] [panicked] [frantic] [shouting] [out of breath]",
+   "ja": "田中、しっかりしろ！目を開けろ、寝るな、寝るなって！",
+   "say": "田中、しっかりしろ！目を開けろ、ねるな、ねるなって！",
+   "en": "Tanaka, hang on! Open your eyes, don't sleep, don't you dare sleep!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_n2b/take3"
+  },
+  "an_m_tankclass": {
+   "speaker": "N2",
+   "tags": "[screaming] [panicked] [frantic] [shouting] [out of breath]",
+   "ja": "戦車級だ、群れで来るぞ！数が多すぎる、多すぎるって！",
+   "say": "戦車級だ、群れで来るぞ！数が多すぎる、多すぎるって！",
+   "en": "Tank-class, a whole swarm! There's too many, too many of them!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_n2/take1"
+  },
+  "an_m_grappler": {
+   "speaker": "N3",
+   "tags": "[shouting over gunfire] [angry] [barking orders] [fast]",
+   "ja": "要撃級だ！小銃じゃ効かない、無反動砲を持ってこい！",
+   "say": "ようげききゅうだ！小銃じゃ効かない、むはんどうほうを持ってこい！",
+   "en": "Grappler! Rifles won't touch it, bring up the recoilless!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_n3/take1"
+  },
+  "an_m_arty": {
+   "speaker": "N3",
+   "tags": "[shouting over gunfire] [angry] [barking orders] [fast]",
+   "ja": "砲撃はまだか！あと一分遅れたら、ここには誰も残ってないぞ！",
+   "say": "ほうげきはまだか！あと一分遅れたら、ここには誰も残ってないぞ！",
+   "en": "Where's the artillery?! One more minute and there'll be nobody left here!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_n3b/take3"
+  },
+  "an_beach_f_craft": {
+   "speaker": "NF1",
+   "tags": "[shouting] [panicked] [frantic] [desperate] [out of breath]",
+   "ja": "第三号上陸艇、浜に着けません！BETAが波打ち際まで来ています！",
+   "say": "第三号上陸艇、はまに着けません！ベータが波打ち際まで来ています！",
+   "en": "Landing Craft Three can't beach! The BETA are right down at the waterline!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf1e/take8"
+  },
+  "an_beach_f_naval": {
+   "speaker": "NF1",
+   "tags": "[shouting] [panicked] [frantic] [desperate] [out of breath]",
+   "ja": "艦砲射撃、着弾を百メートル奥へずらしてください！浜の友軍に当たっています！",
+   "say": "かんぽうしゃげき、ちゃくだんを百メートル奥へずらしてください！浜の友軍に当たっています！",
+   "en": "Naval guns, shift your fire a hundred metres inland! You're hitting our troops on the beach!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf1g/take10"
+  },
+  "an_beach_f_count": {
+   "speaker": "NF1",
+   "tags": "[shouting] [panicked] [frantic] [desperate] [out of breath]",
+   "ja": "第一波の上陸完了が確認できません！浜の部隊、残っている人数を報告してください！",
+   "say": "第一波の上陸完了が確認できません！はまの部隊、残っている人数を報告してください！",
+   "en": "Can't confirm the first wave is ashore! Units on the beach, report how many of you are left!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf1f/take8"
+  },
+  "an_beach_f_ramp": {
+   "speaker": "NF2",
+   "tags": "[panicked] [screaming] [crying] [fast] [out of breath]",
+   "ja": "ランプが開かない！開かないの！後ろから押さないで、押さないでぇ！",
+   "say": "ランプがあかない！あかないの！後ろから押さないで、押さないでぇ！",
+   "en": "The ramp won't open! It won't open! Stop pushing, stop pushing!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf2b/take3"
+  },
+  "an_beach_f_water": {
+   "speaker": "NF2",
+   "tags": "[panicked] [screaming] [crying] [fast] [out of breath]",
+   "ja": "海に落ちた人が…装備が重くて上がってこない！誰か、引き上げて！",
+   "say": "海に落ちた人が…装備が重くて上がってこない！誰か、引き上げて！",
+   "en": "People fell in the sea... their kit's too heavy, they're not coming up! Somebody pull them out!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf2/take2"
+  },
+  "an_beach_f_run": {
+   "speaker": "NF3",
+   "tags": "[shouting over gunfire] [furious] [barking orders] [fast] [hoarse]",
+   "ja": "浜に留まるな！伏せてたら死ぬぞ、崖の下まで走れ、走れ！",
+   "say": "はまに留まるな！ふせてたら死ぬぞ、崖の下まで走れ、走れ！",
+   "en": "Don't stay on the beach! Lie there and you die, run for the foot of the cliff, RUN!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf3b/take3"
+  },
+  "an_beach_f_tanks": {
+   "speaker": "NF3",
+   "tags": "[shouting over gunfire] [furious] [barking orders] [fast] [hoarse]",
+   "ja": "戦車はまだか！早く上陸艇から降ろせ、歩兵だけじゃもたない！",
+   "say": "戦車はまだか！早く上陸艇から降ろせ、歩兵だけじゃもたない！",
+   "en": "Where are the tanks?! Get them off the landing craft, infantry alone won't hold!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf3/take1"
+  },
+  "an_beach_f_wave2": {
+   "speaker": "NF3",
+   "tags": "[shouting over gunfire] [furious] [barking orders] [fast] [hoarse]",
+   "ja": "第二波に伝えろ、浜は地獄だ！それでも来い、来なければ私たちは全滅だ！",
+   "say": "第二波に伝えろ、浜は地獄だ！それでも来い、来なければ私たちは全滅だ！",
+   "en": "Tell the second wave the beach is hell! Come anyway, or we're all dead!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf3/take1"
+  },
+  "an_beach_m_destroyer": {
+   "speaker": "N3",
+   "tags": "[shouting over gunfire] [angry] [barking orders] [fast]",
+   "ja": "突撃級が浜を走ってくる！対戦車砲、前へ！前へ出せ！",
+   "say": "突撃級が浜を走ってくる！対戦車砲、前へ！前へ出せ！",
+   "en": "A Destroyer's charging down the beach! AT guns, forward! Get them up front!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_n3/take1"
+  },
+  "an_beach_m_sand": {
+   "speaker": "N2",
+   "tags": "[screaming] [panicked] [frantic] [shouting] [out of breath]",
+   "ja": "砂に足を取られて動けない！戦車級が、すぐそこに…！",
+   "say": "すなに足を取られて動けない！戦車級が、すぐそこに…！",
+   "en": "I'm stuck in the sand, I can't move! Tank-class, right there...!",
+   "settings": {
+    "stability": 0.0
+   },
+   "net_cut": 0.85,
+   "take": "an_n2b/take3"
+  },
+  "an_beach_m_a6": {
+   "speaker": "N1",
+   "tags": "[screaming] [panicked] [frantic] [shouting] [out of breath]",
+   "ja": "海神の後ろに付け！あのデカブツを盾にして前進しろ！",
+   "say": "わだつみの後ろに付け！あのでかぶつを盾にして前進しろ！",
+   "en": "Get behind the Wadatsumi! Use that big thing for cover and push up!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_n1b/take3"
+  },
+  "an_beach_m_corpsman": {
+   "speaker": "N3",
+   "tags": "[shouting over gunfire] [angry] [barking orders] [fast]",
+   "ja": "衛生兵！波打ち際に負傷者が十人以上いる！潮が満ちる前に運べ！",
+   "say": "衛生兵！波打ち際に負傷者が十人以上いる！潮が満ちる前に運べ！",
+   "en": "Medic! Ten or more wounded at the waterline! Get them out before the tide comes in!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_n3/take1"
+  },
+  "an_beach_m_boats": {
+   "speaker": "N2",
+   "tags": "[screaming] [panicked] [frantic] [shouting] [out of breath]",
+   "ja": "上陸艇はもう戻ってこない…俺たち、ここで戦うしかないんだ！",
+   "say": "じょうりくていはもう戻ってこない…俺たち、ここで戦うしかないんだ！",
+   "en": "The landing craft aren't coming back for us... we've got no choice but to fight here!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_n2c/take5"
+  },
+  "an_hive_f_tunnel": {
+   "speaker": "NF1",
+   "tags": "[shouting] [panicked] [frantic] [desperate] [out of breath]",
+   "ja": "坑道から反応多数！地下から上がってきます、数え切れません！",
+   "say": "こうどうから反応多数！地下から上がってきます、数え切れません！",
+   "en": "Mass contacts from the tunnel! They're coming up from below, too many to count!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf1f/take8"
+  },
+  "an_hive_f_laser": {
+   "speaker": "NF1",
+   "tags": "[shouting] [panicked] [frantic] [desperate] [out of breath]",
+   "ja": "光線級の照射を確認！上空の機体は高度を下げてください、今すぐ！",
+   "say": "こうせんきゅうの照射を確認！上空の機体は高度を下げてください、今すぐ！",
+   "en": "Laser-class firing! All aircraft overhead, get your altitude down, NOW!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf1f/take8"
+  },
+  "an_hive_f_ground": {
+   "speaker": "NF1",
+   "tags": "[shouting] [panicked] [frantic] [desperate] [out of breath]",
+   "ja": "地面が揺れてる…下に何かいます！各隊、足元を警戒してください！",
+   "say": "地面が揺れてる…下に何かいます！各隊、足元を警戒してください！",
+   "en": "The ground's shaking... something's beneath us! All units, watch the ground under your feet!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf1f/take8"
+  },
+  "an_hive_f_wall": {
+   "speaker": "NF2",
+   "tags": "[terrified] [crying] [panicked] [out of breath]",
+   "ja": "あれ、全部BETAなんですか…？あんなの無理です、無理ですよ！",
+   "say": "あれ、全部BETAなんですか…？あんなの無理です、無理ですよ！",
+   "en": "Are all of those BETA? There's no way we can fight that, no way!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf2/take1"
+  },
+  "an_hive_f_hole": {
+   "speaker": "NF2",
+   "tags": "[panicked] [screaming] [crying] [fast] [out of breath]",
+   "ja": "穴から出てくる！どんどん出てくる！止まらないよぉ！",
+   "say": "穴から出てくる！どんどん出てくる！止まらないよぉ！",
+   "en": "They're coming out of the hole! More and more of them! They won't stop!",
+   "settings": {
+    "stability": 0.0
+   },
+   "net_cut": 0.9,
+   "take": "an_nf2/take1"
+  },
+  "an_hive_f_dig": {
+   "speaker": "NF3",
+   "tags": "[shouting over gunfire] [furious] [barking orders] [fast] [hoarse]",
+   "ja": "穴を掘れ、ここを確保しろ！ここを失えば、後続の戦術機の足場がなくなるぞ！",
+   "say": "穴を掘れ、ここを確保しろ！ここを失えば、後続の戦術機の足場がなくなるぞ！",
+   "en": "Dig in and hold this ground! Lose it and the TSFs behind us have nowhere to stand!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf3/take1"
+  },
+  "an_hive_f_forward": {
+   "speaker": "NF3",
+   "tags": "[shouting over gunfire] [furious] [barking orders] [fast] [hoarse]",
+   "ja": "第六中隊、前進！ハイヴの入口まであと二キロだ、止まるな！",
+   "say": "第六中隊、前進！ハイヴの入口まであと二キロだ、止まるな！",
+   "en": "Sixth Company, advance! Two kilometres to the Hive entrance, don't stop!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf3/take1"
+  },
+  "an_hive_f_mortar": {
+   "speaker": "NF3",
+   "tags": "[shouting over gunfire] [furious] [barking orders] [fast] [hoarse]",
+   "ja": "迫撃砲、坑道の入口に砲火を集中しろ！出てくるところを叩け、一匹も外へ出すな！",
+   "say": "迫撃砲、坑道の入口に砲火を集中しろ！出てくるところを叩け、一匹も外へ出すな！",
+   "en": "Mortars, concentrate fire on the tunnel mouth! Hit them as they come out, don't let a single one escape!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_nf3/take1"
+  },
+  "an_hive_m_tower": {
+   "speaker": "N2",
+   "tags": "[terrified] [awed] [out of breath] [shaky]",
+   "ja": "なんだよ、あの塔…でかすぎる…あんなの、どうやって…",
+   "say": "なんだよ、あの塔…でかすぎる…あんなの、どうやって…",
+   "en": "What the hell is that tower... it's too big... how are we supposed to...",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_n2/take1"
+  },
+  "an_hive_m_under": {
+   "speaker": "N1",
+   "tags": "[screaming] [panicked] [frantic] [shouting] [out of breath]",
+   "ja": "下からだ！地面の下から来るぞ！散開、散開しろ！",
+   "say": "下からだ！地面の下から来るぞ！散開、散開しろ！",
+   "en": "From below! They're coming up out of the ground! Spread out, spread out!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_n1b/take3"
+  },
+  "an_hive_m_ammo": {
+   "speaker": "N3",
+   "tags": "[shouting over gunfire] [angry] [barking orders] [fast]",
+   "ja": "弾薬車はどこだ！こっちは残り二箱だ、補給を回せ！",
+   "say": "弾薬車はどこだ！こっちは残り二箱だ、補給を回せ！",
+   "en": "Where's the ammo truck?! We're down to two boxes, send us resupply!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "an_n3/take1"
+  },
+  "fn_ops_phase2": {
+   "speaker": "NV1",
+   "tags": "[shouting] [urgent] [tense] [fast]",
+   "ja": "全艦、艦砲射撃を第二段階へ移行します！目標は海岸線から内陸へ五百メートル、各艦、担当射撃区域を確認してください！",
+   "say": "全艦、かんぽう射撃を第二段階へ移行します！目標は海岸線から内陸へ五百メートル、かくかん、担当射撃区域を確認してください！",
+   "en": "All ships, the bombardment moves to phase two! Targets five hundred metres inland from the beach. Every ship, confirm your assigned sector!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv1a/take1"
+  },
+  "fn_ops_short": {
+   "speaker": "NV1",
+   "tags": "[shouting] [urgent] [tense] [fast]",
+   "ja": "三番艦、弾着が手前です！上陸地点に近すぎる、射距離を二百メートル延ばして、直ちに修正してください！",
+   "say": "さんばんかん、だんちゃくが手前です！上陸地点に近すぎる、しゃきょりを二百メートル延ばして、直ちに修正してください！",
+   "en": "Ship Three, your rounds are falling short! They're too close to the landing site. Add two hundred metres and correct it now!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv1a/take1"
+  },
+  "fn_ops_lased": {
+   "speaker": "NV1",
+   "tags": "[shouting] [urgent] [tense] [fast]",
+   "ja": "七番艦が光線照射を受けました！ブリッジとの通信が途絶えています、周辺各艦、七番艦の状況を報告してください！",
+   "say": "ななばんかんがこうせんしょうしゃをうけました！ブリッジとの通信が途絶えています、周辺かくかん、ななばんかんの状況を報告してください！",
+   "en": "Seven's been lased! We've lost contact with her bridge. Ships near her, report on Seven!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv1c/take4"
+  },
+  "fn_ops_ridge": {
+   "speaker": "NV1",
+   "tags": "[shouting] [urgent] [tense] [fast]",
+   "ja": "射撃を北の尾根へ移してください！光線級はそこから撃ってきています、今のうちに叩いて！",
+   "say": "射撃を北のおねへ移してください！こうせんきゅうはそこから撃ってきています、いまのうちに叩いて！",
+   "en": "Shift fire to the north ridge! That's where the Laser-class are shooting from, hit them while you can!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv1c/take4"
+  },
+  "fn_ops_ffe": {
+   "speaker": "NV1",
+   "tags": "[shouting] [urgent] [tense] [fast]",
+   "ja": "全艦、効力射開始まであと六十秒！時刻を合わせ、開始後は射撃を途切れさせないでください！",
+   "say": "全艦、こうりょくしゃ開始まであと六十秒！時刻を合わせ、開始後は射撃を途切れさせないでください！",
+   "en": "All ships, sixty seconds to fire for effect! Synchronise, and once it starts, keep it continuous!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv1b/take2"
+  },
+  "fn_ops_check": {
+   "speaker": "NV1",
+   "tags": "[shouting] [urgent] [tense] [fast]",
+   "ja": "艦隊回線、通信確認！こちら艦隊司令部、各艦、感度はどうか、順番に応答願います！",
+   "say": "艦隊回線、通信確認！こちらかんたいしれいぶ、かくかん、かんどはどうか、順番に応答願います！",
+   "en": "Fleet net, radio check! This is fleet command. All ships, how do you read me? Answer in order!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv1h/take12"
+  },
+  "fn_ops_al": {
+   "speaker": "NV1",
+   "tags": "[shouting] [panicked] [frantic] [urgent] [out of breath]",
+   "ja": "重金属の雲が薄くなってる！AL弾の次の斉射を急いで、また照射が来ます！",
+   "v4_say": "じゅうきんぞくの雲が薄くなってる！AL弾の次のせいしゃを急いで、また、しょうしゃが来ます！",
+   "say": "じゅうきんぞくのくもが薄くなってる！エイエルだんの次のせいしゃを急いで、またしょうしゃがきます！",
+   "en": "The heavy-metal cloud's thinning! AL rounds, hurry the next salvo, the lasers are coming again!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv1h/take12"
+  },
+  "fn_ops_count": {
+   "speaker": "NV1",
+   "tags": "[shouting] [panicked] [frantic] [urgent] [out of breath]",
+   "ja": "浜から再び光線照射、二本です！各艦、AL弾の残弾数を至急報告してください！",
+   "say": "はまから再びこうせんしょうしゃ、二本です！かくかん、エー・エルだんのざんだんすうを至急報告してください！",
+   "en": "Two more beams from the beach! All ships, report your remaining AL rounds, quickly!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv1e/take5"
+  },
+  "fn_deck_cycle": {
+   "speaker": "NV2",
+   "tags": "[shouting] [frantic] [panicked] [out of breath]",
+   "ja": "甲板要員、次の発艦サイクルに備えて！一番から四番エレベーター、上げて！機体が甲板に出たら、すぐパッドから退避して！",
+   "say": "かんぱん要員、次のはっかんサイクルに備えて！一番から四番エレベーター、上げて！機体がかんぱんに出たら、すぐパッドから退避して！",
+   "en": "Deck crew, ready the next launch cycle! Elevators one to four, up! Once the machines are on deck, get clear of the pads!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv2a/take1"
+  },
+  "fn_deck_clear": {
+   "speaker": "NV2",
+   "tags": "[shouting] [frantic] [panicked] [out of breath]",
+   "ja": "甲板要員は退避！ブラストディフレクターを上げます、急いで甲板を空けて！",
+   "say": "かんぱん要員は退避！ブラストディフレクターを上げます、急いでかんぱんを空けて！",
+   "en": "Deck crew, clear out! Blast deflectors coming up, clear the deck now!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv2a/take1"
+  },
+  "fn_deck_other": {
+   "speaker": "NV2",
+   "tags": "[shouting] [frantic] [panicked] [out of breath]",
+   "ja": "二番空母より報告、第十二中隊、発艦開始！続いて第十四中隊、三十秒後に発艦します！",
+   "say": "二番空母より報告、だいじゅうにちゅうたい、はっかん開始！続いてだいじゅうよんちゅうたい、三十秒後にはっかんします！",
+   "en": "Carrier Two reports Twelfth Squadron launching! Fourteenth Squadron follows in thirty seconds!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv2a/take1"
+  },
+  "fn_deck_debris": {
+   "speaker": "NV2",
+   "tags": "[shouting] [frantic] [panicked] [out of breath]",
+   "ja": "甲板上に破片！三番パッドの前です、誰か、早く拾って！発艦は一時中止、中止します！",
+   "say": "かんぱん上に破片！三番パッドの前です、誰か、早く拾って！はっかんは一時中止、中止します！",
+   "en": "Debris on deck, in front of pad three! Somebody get it, quick! Launches on hold, hold!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv2t/take1"
+  },
+  "fn_deck_truck": {
+   "speaker": "NV2",
+   "tags": "[shouting] [frantic] [panicked] [out of breath]",
+   "ja": "燃料車、二番パッドを空けて！早くどいて、もう発艦が始まります！",
+   "say": "燃料車、二番パッドを空けて！早くどいて、もうはっかんが始まります！",
+   "en": "Fuel truck, clear pad two! Get out of the way, the launches are starting!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv2t/take1"
+  },
+  "fn_deck_low": {
+   "speaker": "NV2",
+   "tags": "[shouting] [frantic] [panicked] [out of breath]",
+   "ja": "CICより、上空に航空目標なし！ただし浜からの光線照射が激しい、発艦後は海面すれすれを維持してください！",
+   "say": "シーアイシーより、上空に航空目標なし！ただしはまからのこうせんしょうしゃが激しい、はっかん後は海面すれすれを維持してください！",
+   "en": "CIC here, no air contacts overhead! But the lasers from the beach are fierce, stay right down on the water after launch!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv2b/take1"
+  },
+  "fn_deck_hurt": {
+   "speaker": "NV2",
+   "tags": "[shouting] [frantic] [panicked] [out of breath]",
+   "ja": "甲板上に負傷者！救護班、四番エレベーターの横へ急いで、出血がひどいの！",
+   "say": "かんぱん上に負傷者！救護班、四番エレベーターの横へ急いで、出血がひどいの！",
+   "en": "Wounded on deck! Medics, beside elevator four, hurry, they're bleeding badly!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv2b/take1"
+  },
+  "fn_deck_ninth": {
+   "speaker": "NV2",
+   "tags": "[shouting] [frantic] [panicked] [out of breath]",
+   "ja": "第九中隊、全機発艦完了！続いて第十一中隊、発艦パッドへ進んでください！",
+   "say": "だいきゅうちゅうたい、全機はっかん完了！続いてだいじゅういちちゅうたい、はっかんパッドへ進んでください！",
+   "en": "Ninth Squadron, all launched! Eleventh Squadron, move up to the pads!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv2b/take2"
+  },
+  "fn_boat_wave2": {
+   "speaker": "NV3",
+   "tags": "[shouting] [angry] [urgent]",
+   "ja": "第二波、上陸艇発進！第一波が浜に着くまであと九十秒、間隔を詰めないで！",
+   "say": "第二波、じょうりくてい発進！第一波がはまに着くまであと九十秒、間隔を詰めないで！",
+   "en": "Second wave, landing craft away! Ninety seconds till the first wave beaches. Don't close up the gaps!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv3c/take3"
+  },
+  "fn_boat_lost": {
+   "speaker": "NV3",
+   "tags": "[shouting] [angry] [urgent]",
+   "ja": "上陸艇十四号、レーダー反応消失！十四号、応答して！……だめ。十五号、前へ出て十四号の位置に入って！",
+   "say": "じょうりくていじゅうよんごう、レーダー反応消失！じゅうよんごう、応答して！……だめ。じゅうごごう、前へ出てじゅうよんごうの位置に入って！",
+   "en": "Landing craft fourteen's gone off the radar! Fourteen, answer me! ...Nothing. Fifteen, move up and take its place!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv3c/take3"
+  },
+  "fn_boat_hold": {
+   "speaker": "NV3",
+   "tags": "[shouting] [angry] [urgent]",
+   "ja": "第三波は待機！浜はまだ制圧されていない、今出せば全滅するわよ！",
+   "say": "第三波は待機！はまはまだ制圧されていない、今出せば全滅するわよ！",
+   "en": "Third wave, hold! The beach isn't secure yet, send them now and they'll be wiped out!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv3t/take1"
+  },
+  "fn_boat_lane": {
+   "speaker": "NV3",
+   "tags": "[shouting] [angry] [urgent]",
+   "ja": "進入路ブラボーは残骸で塞がってる！アルファに回して、全艇アルファへ！",
+   "say": "しんにゅうろブラボーは残骸で塞がってる！アルファに回して、ぜんていアルファへ！",
+   "en": "Lane Bravo's blocked with wreckage! Send them round to Alpha, all boats to Alpha!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv3a/take1"
+  },
+  "fn_boat_ramp": {
+   "speaker": "NV3",
+   "tags": "[shouting] [angry] [urgent]",
+   "ja": "七号艇、ランプが下りない！後続艇は迂回して！七号艇は後退、早く！",
+   "say": "ななごうてい、ランプが下りない！こうぞくていは迂回して！ななごうていは後退、早く！",
+   "en": "Boat seven's ramp won't drop! Boats behind, go round! Seven, back off, now!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv3t/take1"
+  },
+  "fn_boat_ashore": {
+   "speaker": "NV3",
+   "tags": "[shouting] [angry] [urgent]",
+   "ja": "第一波、浜に到着！歩兵が上陸中！浜は撃たないで、内陸を撃って！",
+   "say": "第一波、はまにとうちゃく！ほへいが上陸中！はまは撃たないで、ないりくを撃って！",
+   "en": "First wave's on the beach! Infantry going ashore! Don't fire on the beach, fire inland!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv3e/take8"
+  },
+  "fn_boat_clock": {
+   "speaker": "NV3",
+   "tags": "[shouting] [angry] [urgent]",
+   "ja": "上陸艇各艇、時間を厳守して！三十秒遅れたら、艦砲の援護から外れるのよ！",
+   "say": "じょうりくてい各艇、時間を厳守して！三十秒遅れたら、かんぽうの援護から外れるのよ！",
+   "en": "All landing craft, keep to the clock! Thirty seconds late and you're out from under the naval guns!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv3b/take2"
+  },
+  "fn_capt_lased": {
+   "speaker": "NV4",
+   "tags": "[shouting] [desperate] [urgent]",
+   "ja": "こちら五番艦！光線照射を受けた、艦橋上部が溶けている！操舵はまだ生きてる、まだ撃てるぞ！",
+   "say": "こちらごばんかん！こうせんしょうしゃを受けた、かんきょう上部が溶けている！操舵はまだ生きてる、まだ撃てるぞ！",
+   "en": "This is Five! We've been lased, the top of the bridge is melting! Steering's still alive, we can still fire!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv4t/take1"
+  },
+  "fn_capt_fire": {
+   "speaker": "NV4",
+   "tags": "[shouting] [desperate] [urgent]",
+   "ja": "ダメコン班、後部へ！火災発生、弾薬庫に近い、急げ！",
+   "say": "ダメコンはん、こうぶへ！火災発生、だんやくこに近い、急げ！",
+   "en": "Damage control, aft! Fire's broken out near the magazine, hurry!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv4a/take1"
+  },
+  "fn_capt_list": {
+   "speaker": "NV4",
+   "tags": "[shouting] [desperate] [urgent]",
+   "ja": "左舷へ傾斜、浸水している！旗艦へ、五番艦は射撃を続行する、離脱はしない！",
+   "say": "さげんへ傾斜、しんすいしている！きかんへ、ごばんかんは射撃を続行する、離脱はしない！",
+   "en": "We're listing to port, taking on water! Flagship, Five keeps firing, we are not pulling out!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv4a/take1"
+  },
+  "fn_capt_close": {
+   "speaker": "NV4",
+   "tags": "[shouting] [desperate] [urgent]",
+   "ja": "三番艦、前に出る！浜まで二千に詰めて、直接照準で撃つ！",
+   "say": "さんばんかん、前に出る！はままで二千に詰めて、直接照準で撃つ！",
+   "en": "Three's moving up! Closing to two thousand off the beach, we'll fire over open sights!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv4a/take1"
+  },
+  "fn_capt_ammo": {
+   "speaker": "NV4",
+   "tags": "[shouting] [desperate] [urgent]",
+   "ja": "主砲弾、残り三割！このままでは第二波を最後まで援護できん、射撃配分を指示してくれ！",
+   "say": "しゅほうだん、残り三割！このままでは第二波を最後まで援護できん、射撃配分を指示してくれ！",
+   "en": "Main-gun shells down to thirty percent! At this rate we can't cover the second wave all the way in, give us a fire allocation!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv4b/take2"
+  },
+  "fn_capt_sink": {
+   "speaker": "NV4",
+   "tags": "[shouting] [desperate] [grief-stricken]",
+   "ja": "こちら八番艦、本艦は沈没する……総員退艦！総員退艦！……艦隊、あとは頼んだ！",
+   "say": "こちらはちばんかん、本艦はちんぼつする……そういんたいかん！そういんたいかん！……艦隊、あとは頼んだ！",
+   "en": "This is Eight, we're going down... Abandon ship! Abandon ship! ...Fleet, the rest is up to you!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv4c/take3"
+  },
+  "fn_capt_ack": {
+   "speaker": "NV4",
+   "tags": "[shouting] [desperate] [urgent]",
+   "ja": "旗艦了解、第二段階へ移行する！砲術長、北の尾根だ、全門撃て！",
+   "say": "きかん了解、第二段階へ移行する！ほうじゅつちょう、北のおねだ、ぜんもん撃て！",
+   "en": "Flagship, understood, moving to phase two! Gunnery, the north ridge, all guns, fire!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv4c/take3"
+  },
+  "fn_boss_seq": {
+   "speaker": "NV5",
+   "tags": "[shouting] [angry] [urgent] [fast]",
+   "ja": "エアボスより、発艦シーケンス開始！第一小隊をエレベーターで甲板へ上げろ、パッドで待機させろ！",
+   "say": "エアボスより、はっかんシーケンス開始！第一小隊をエレベーターでかんぱんへ上げろ、パッドで待機させろ！",
+   "en": "Air Boss here, launch sequence starting! Bring First Flight up on the elevators and hold them on the pads!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv5a/take1"
+  },
+  "fn_boss_wind": {
+   "speaker": "NV5",
+   "tags": "[shouting] [angry] [urgent] [fast]",
+   "ja": "艦首を風上へ向けろ！横風が強すぎる、このままじゃ機体が煽られるぞ！",
+   "say": "かんしゅを風上へ向けろ！横風が強すぎる、このままじゃ機体が煽られるぞ！",
+   "en": "Turn the bow into the wind! The crosswind's too strong, they'll get blown about like this!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv5t/take1"
+  },
+  "fn_boss_move": {
+   "speaker": "NV5",
+   "tags": "[shouting] [angry] [urgent] [fast]",
+   "ja": "急げ急げ！次のサイクルまで四十秒だ、エレベーターを下ろせ！",
+   "say": "急げ急げ！次のサイクルまで四十秒だ、エレベーターを下ろせ！",
+   "en": "Move, move! Forty seconds to the next cycle, get those elevators down!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv5t/take1"
+  },
+  "fn_boss_damaged": {
+   "speaker": "NV5",
+   "tags": "[shouting] [angry] [urgent] [fast]",
+   "ja": "損傷機が戻ってくる！着艦スポット二番を空けろ、消火班は待機！",
+   "say": "損傷機が戻ってくる！ちゃっかんスポット二番をあけろ、しょうかはんはたいき！",
+   "en": "A damaged machine's coming back! Clear landing spot two, firefighters stand by!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv5c/take3"
+  },
+  "fn_boss_three": {
+   "speaker": "NV5",
+   "tags": "[shouting] [angry] [urgent] [fast]",
+   "ja": "三番空母が照射を受けた！向こうの発艦は止まる、うちで穴を埋めるぞ！",
+   "say": "三番空母がしょうしゃを受けた！向こうのはっかんは止まる、うちで穴を埋めるぞ！",
+   "en": "Carrier Three's been lased! Their launches are stopping, we fill the gap!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv5a/take1"
+  },
+  "fn_boss_low": {
+   "speaker": "NV5",
+   "tags": "[shouting] [angry] [urgent] [fast]",
+   "ja": "全機、発艦後は海面すれすれを飛べ！高度を取れば光線級に焼かれる、絶対に上がるな！",
+   "say": "全機、はっかん後は海面すれすれを飛べ！高度を取ればこうせんきゅうに焼かれる、絶対に上がるな！",
+   "en": "All machines, hug the water after launch! Climb and the Laser-class will burn you. Do NOT take altitude!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv5b/take1"
+  },
+  "fn_boss_tally": {
+   "speaker": "NV5",
+   "tags": "[shouting] [angry] [urgent] [fast]",
+   "ja": "発艦数を報告しろ！こっちは十二機、二番空母は九機…足りない、全然足りないぞ！",
+   "say": "はっかんすうをほうこくしろ！こっちはじゅうにき、二番空母はきゅうき…足りない、全然足りないぞ！",
+   "en": "Launch count! Twelve from us, nine from Carrier Two... not enough, nowhere near enough!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv5c/take3"
+  },
+  "fn_a6_depth": {
+   "speaker": "NV6",
+   "tags": "[screaming] [panicked] [frantic] [shouting] [out of breath]",
+   "ja": "海神大隊、現在深度十五、海岸まで八百！予定通りだ、まだ浮上するな！",
+   "say": "わだつみ大隊、現在しんどじゅうご、海岸まで八百！予定通りだ、まだ浮上するな！",
+   "en": "Wadatsumi battalion, depth fifteen, eight hundred to the beach! On schedule, don't surface yet!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv6a/take1"
+  },
+  "fn_a6_contact": {
+   "speaker": "NV6",
+   "tags": "[screaming] [panicked] [frantic] [shouting] [out of breath]",
+   "ja": "第二中隊、海底でBETAと接触！戦車級だ、数が多い、押し返されてる！",
+   "say": "だいにちゅうたい、海底でベータと接触！せんしゃきゅうだ、数が多い、押し返されてる！",
+   "en": "Second Company's in contact on the seabed! Tank-class, lots of them, we're being pushed back!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv6a/take1"
+  },
+  "fn_a6_surface": {
+   "speaker": "NV6",
+   "tags": "[screaming] [panicked] [frantic] [shouting] [out of breath]",
+   "ja": "全機、浮上！浜に上がれ、上がったら止まるな、撃ちながら進め！",
+   "say": "全機、浮上！はまに上がれ、上がったら止まるな、撃ちながら進め！",
+   "en": "All units, surface! Up onto the beach, and once you're up don't stop, advance firing!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv6a/take1"
+  },
+  "fn_a6_lost": {
+   "speaker": "NV6",
+   "tags": "[screaming] [panicked] [frantic] [shouting] [out of breath]",
+   "ja": "三号機、四号機、応答なし…海底で潰された！大隊、残り二十四機！",
+   "say": "三号機、四号機、応答なし…海底で潰された！大隊、残りにじゅうよんき！",
+   "en": "Three and Four aren't answering... crushed on the seabed! Battalion's down to twenty-four!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv6b/take1"
+  },
+  "fn_a6_lift": {
+   "speaker": "NV6",
+   "tags": "[screaming] [panicked] [frantic] [shouting] [out of breath]",
+   "ja": "艦隊へ、浜への砲撃を止めてくれ！こっちはもう波打ち際だ、巻き込まれる！",
+   "say": "艦隊へ、はまへのほうげきを止めてくれ！こっちはもう波打ち際だ、巻き込まれる！",
+   "en": "Fleet, lift your fire off the beach! We're at the waterline now, we'll be caught in it!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv6b/take1"
+  },
+  "fn_a6_hold": {
+   "speaker": "NV6",
+   "tags": "[screaming] [panicked] [frantic] [shouting] [out of breath]",
+   "ja": "海神大隊、橋頭堡確保！まだ持つ、だが長くは無理だ、第二波を急がせてくれ！",
+   "say": "わだつみ大隊、きょうとうほ確保！まだ持つ、だが長くは無理だ、第二波を急がせてくれ！",
+   "en": "Wadatsumi battalion, beachhead secured! We can hold, but not for long, hurry the second wave!",
+   "settings": {
+    "stability": 0.0
+   },
+   "take": "fn_nv6b/take1"
+  },
+  "an_beach_wd_depth": {
+   "speaker": "WB",
+   "tags": "[firm]",
+   "ja": "深度十、着底したまま前進中。各機、間隔を保て。",
+   "say": "しんどじゅう、ちゃくていしたまま前進中。かくき、間隔を保て。",
+   "en": "Depth ten, still walking the bottom. Everyone keep your spacing."
+  },
+  "an_beach_wd_surface": {
+   "speaker": "WA",
+   "tags": "[shouting]",
+   "ja": "浮上するぞ！浜に上がったら撃ちまくれ！",
+   "en": "We're surfacing! Once we're on the beach, let them have it!"
+  },
+  "an_beach_wd_hull": {
+   "speaker": "WA",
+   "tags": "[tense]",
+   "ja": "装甲に取り付かれた！誰か剥がしてくれ、こいつらしつこいぞ！",
+   "say": "装甲に取り付かれた！誰かはがしてくれ、こいつらしつこいぞ！",
+   "en": "They're on my armour! Somebody pry them off, these things won't let go!"
+  },
+  "an_beach_wd_hold": {
+   "speaker": "WB",
+   "tags": "[determined]",
+   "ja": "波打ち際を押さえた。ここから一歩も退くな、上陸艇が来るまで持ちこたえろ！",
+   "say": "波打ちぎわを押さえた。ここから一歩もひくな、じょうりくていが来るまで持ちこたえろ！",
+   "en": "We've got the waterline. Not one step back, hold until the boats get here!"
+  },
+  "an_beach_wd_ammo": {
+   "speaker": "WB",
+   "tags": "[tense]",
+   "ja": "残弾三割を切った。補給はまだか、このままじゃ持たんぞ。",
+   "say": "ざんだん三割を切った。補給はまだか、このままじゃ持たんぞ。",
+   "en": "Under thirty percent ammo. Where's resupply? We won't last like this."
+  },
+  "an_beach_wd_sand": {
+   "speaker": "WA",
+   "tags": "[tense]",
+   "ja": "足が砂に取られる、重くて進まねえ！押し上げろ、止まったら囲まれるぞ！",
+   "en": "The sand's grabbing my legs, I can barely move! Push up, if we stop they'll surround us!"
+  },
+  "an_beach_wd_lost": {
+   "speaker": "WB",
+   "tags": "[grim]",
+   "ja": "四番機がやられた……くそ、水から上がったばかりだってのに。",
+   "en": "Number four's gone... damn it, we'd only just come out of the water."
+  },
+  "an_beach_wd_tough": {
+   "speaker": "WA",
+   "tags": "[confident]",
+   "ja": "はっ、硬さなら負けねえ！撃ってこい、全部受け止めてやる！",
+   "en": "Ha, nobody's tougher than us! Bring it, I'll take everything you've got!"
+  },
+  "an_beach_tb_open": {
+   "speaker": "TA",
+   "tags": "[shouting]",
+   "ja": "射線が通った！ガトリング回すぞ、前にいる奴は伏せてろ！",
+   "say": "しゃせんが通った！ガトリング回すぞ、前にいる奴は伏せてろ！",
+   "en": "Clear line of fire! Spinning up the gatlings, anyone in front, get down!"
+  },
+  "an_beach_tb_line": {
+   "speaker": "TB",
+   "tags": "[firm]",
+   "ja": "ここが防衛線だ。一匹も通すな、撃ち続けろ。",
+   "en": "This is the line. Let nothing through, keep firing."
+  },
+  "an_beach_tb_drum": {
+   "speaker": "TB",
+   "tags": "[calm]",
+   "ja": "弾倉交換、十秒くれ。その間、左を頼む。",
+   "say": "だんそう交換、十秒くれ。その間、左を頼む。",
+   "en": "Changing drums, give me ten seconds. Cover my left till then."
+  },
+  "an_beach_tb_swarm": {
+   "speaker": "TA",
+   "tags": "[excited]",
+   "ja": "来た来た来た！団体さんのお着きだ、まとめて片付けてやるぜ！",
+   "en": "Here they come! The whole crowd showed up, I'll clean up the lot!"
+  },
+  "an_beach_tb_tank": {
+   "speaker": "TA",
+   "tags": "[tense]",
+   "ja": "戦車級が脚に取り付いた！ジャベリン、撃て！……よし、剥がれた！",
+   "say": "せんしゃきゅうが脚に取り付いた！ジャベリン、撃て！……よし、はがれた！",
+   "en": "Tank-class on my legs! Javelins, fire! ...Good, they're off!"
+  },
+  "an_beach_tb_flank": {
+   "speaker": "TB",
+   "tags": "[tense]",
+   "ja": "側面に回り込まれるぞ。この機体じゃ小回りが利かん、誰か右を見てくれ。",
+   "en": "They're getting round our flank. This machine can't turn tight, someone watch my right."
+  },
+  "an_beach_tb_hot": {
+   "speaker": "TA",
+   "tags": "[confident]",
+   "ja": "砲身が焼けてる、少し冷ますぞ！でもまだまだ撃てるぜ！",
+   "say": "ほうしんが焼けてる、少し冷ますぞ！でもまだまだ撃てるぜ！",
+   "en": "The barrels are glowing, I've got to let them cool! But I've got plenty left!"
+  },
+  "an_beach_tb_dry": {
+   "speaker": "TB",
+   "tags": "[grim]",
+   "ja": "残弾わずか。撃ち尽くしたら下がる、それまでは一歩も動かん。",
+   "say": "ざんだんわずか。撃ち尽くしたら下がる、それまでは一歩も動かん。",
+   "en": "Nearly dry. Once I'm empty I'll fall back; till then I'm not moving an inch."
+  }
+ }
+}

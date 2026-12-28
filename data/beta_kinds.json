@@ -1,0 +1,67 @@
+{
+	"about": "The BETA classes' numbers (scripts/beta_kinds.gd, docs/MODDING.md \"BETA classes\"). These are the game's own: a mod changes them whole or with a patch file. hp: hit points; speed: m/s; size: times the model; turn: deg/s; damage on a TSF part (torso 150, head / arms / legs 100, pintles 60). armour.soak: taken off every hit on its hp (soak_floor: the share that always gets through); front / flank / back / legs: the share of a round by where it strikes, rifle and heavy, 1.0 = as the game.",
+	"kinds": {
+		"tank": {
+			"hp": 2.0, "speed": 22.2, "size": 1.25, "turn": 150.0,
+			"attack": {"wind_min": 0.42, "wind_max": 0.7, "leap_cd_min": 4.0, "leap_cd_max": 8.0, "ram_dmg": 1.0, "ram_dmg_v": 0.06},
+			"armour": {"slug_cost": 0.25, "ap_cost": 0.3, "soak": 0.0, "soak_floor": 0.0,
+				"front": {"rifle": 1.0, "heavy": 1.0}, "flank": {"rifle": 1.0, "heavy": 1.0}, "back": {"rifle": 1.0, "heavy": 1.0}, "legs": {"rifle": 1.0, "heavy": 1.0}}
+		},
+		"warrior": {
+			"hp": 1.0, "speed": 13.0, "size": 1.0, "turn": 200.0,
+			"attack": {"bite": 6.0},
+			"armour": {"slug_cost": 0.2, "ap_cost": 0.2, "soak": 0.0, "soak_floor": 0.0,
+				"front": {"rifle": 1.0, "heavy": 1.0}, "flank": {"rifle": 1.0, "heavy": 1.0}, "back": {"rifle": 1.0, "heavy": 1.0}, "legs": {"rifle": 1.0, "heavy": 1.0}}
+		},
+		"grappler": {
+			"hp": 6.0, "speed": 30.0, "size": 0.95, "turn": 450.0,
+			"attack": {"slam_torso": 55.0, "slam_down_torso": 60.0, "slam_leg": 36.0, "slam_pintle": 18.0,
+				"swipe_arm": 62.0, "swipe_torso": 24.0, "swipe_head": 34.0, "swipe_pintle": 26.0,
+				"pounce_pin": 18.0, "ally_slam": 120.0, "ally_swipe": 60.0},
+			"armour": {"claw_hp": 12.0, "slug_cost": 0.5, "ap_cost": 0.6, "soak": 0.0, "soak_floor": 0.0,
+				"front": {"rifle": 1.0, "heavy": 1.0}, "flank": {"rifle": 1.0, "heavy": 1.0}, "back": {"rifle": 1.0, "heavy": 1.0}, "legs": {"rifle": 1.0, "heavy": 1.0}}
+		},
+		"destroyer": {
+			"hp": 60.0, "speed": 56.0, "size": 1.0, "accel": 28.0, "accel_top": 10.0, "brake": 5.0, "turn": 4.0, "turn_slow": 24.0,
+			"attack": {"trample_v": 10.0},
+			"armour": {
+				"crest": {"rifle": 0.02, "heavy": 0.05}, "crest_slug_square": 0.25,
+				"flank": {"rifle": 0.35, "heavy": 1.0},
+				"back": {"rifle": 1.0, "heavy": 1.5},
+				"legs": {"rifle": 0.5, "heavy": 1.0},
+				"belly": {"rifle": 0.8, "heavy": 1.25},
+				"side_back_ttk": 0.7,
+				"slug_cost": 0.8, "ap_cost": 9.0, "soak": 0.0, "soak_floor": 0.0
+			}
+		},
+		"laser": {
+			"hp": 3.0,
+			"fire": {
+				"charge_s": 2.5, "cooldown_s": 12.0, "cooldown_spread_s": 0.0, "group_gap_s": 0.0, "beam_s": 0.2, "damage": 150.0,
+				"turn": 35.0, "cone": 25.0, "range": 12000.0, "range_fade": 2000.0, "lost_rate": 1.5, "masked_rate": 0.35, "grace_s": 0.0,
+				"targets": {"tsf_first": 1.0, "busy_s": 1.0, "shells": 1.0, "shell_range": 4500.0, "ships": 1.0, "installations": 1.0, "installation_gap_min": 12.0, "installation_gap_max": 20.0},
+				"ordnance": {"rockets": 1.0, "chaff_shells": 1.0, "containers": 1.0, "missiles": 0.0, "tries": 4.0, "rest": 1.0, "low": 0.0, "envelope": 1.0, "bodies": 1.0},
+				"ceiling": {"ops": 100.0, "floor": 10.0, "floor_top": 20.0, "blend": 24.0, "envelope": 1.0, "envelope_height": 150.0, "envelope_length": 1100.0,
+					"near_k": 0.27, "near_from": 1000.0, "near_to": 3000.0, "point_blank": 100.0, "point_blank_crowd": 25.0},
+				"sight": {"ground": 1.0, "buildings": 1.0, "trees": 0.85, "eye": 6.0, "near_eye": 40.0, "near_target": 30.0, "bodies": 1.0, "bodies_margin": 3.0, "bodies_contact": 8.0, "bodies_ends": 320.0}
+			},
+			"armour": {"slug_cost": 0.25, "ap_cost": 0.35, "soak": 0.0, "soak_floor": 0.0,
+				"front": {"rifle": 1.0, "heavy": 1.0}, "flank": {"rifle": 1.0, "heavy": 1.0}, "back": {"rifle": 1.0, "heavy": 1.0}, "legs": {"rifle": 1.0, "heavy": 1.0}}
+		},
+		"fort": {
+			"hp": 1500.0,
+			"attack": {"slam": 30.0},
+			"armour": {"knee_hp": 120.0, "hide_k": 0.5, "leg_k": 0.35, "soak": 0.0, "soak_floor": 0.0}
+		},
+		"heavy_laser": {
+			"hp": 600.0,
+			"fire": {
+				"charge_s": 4.0, "cooldown_s": 45.0, "cooldown_spread_s": 0.0, "first_s": 3.0, "drop_s": 0.0, "damage": 150.0, "range": 40000.0, "low_range": 3000.0,
+				"targets": {"players": 1.0, "wing": 1.0, "flyers_first": 1.0, "ships": 1.0, "ships_first": 0.0, "ship_charge_s": 12.0, "ship_cooldown_s": 160.0, "ship_spoil": 30.0},
+				"ceiling": {"deck": 30.0, "height_cap": 100.0},
+				"sight": {"ground": 1.0, "buildings": 1.0, "bodies": 0.0, "look_s": 0.25, "near_eye": 10.0, "near_target": 12.0}
+			},
+			"armour": {"hide_k": 0.25, "eye_k": 5.0, "heavy_dmg": 5.0, "soak": 0.0, "soak_floor": 0.0}
+		}
+	}
+}

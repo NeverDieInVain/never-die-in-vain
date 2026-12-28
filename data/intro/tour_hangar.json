@@ -1,0 +1,66 @@
+{
+ "_doc": "The intro (scripts/intro.gd): tour_hangar. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "The hangar is enormous and cold and smells of hydraulic fluid. In the nearest bay, a TSF stands in its gantry, so tall you have to tip your head right back to see its face."
+  },
+  {
+   "who": "kagari",
+   "en": "Training machines. They're older than the front-line ones, but they're real. Same cockpit, same weapons, same weight. That one's yours for the exercise.",
+   "ja": "訓練機よ。前線の機体より古いけど、本物。同じ操縦席、同じ武装、同じ重さ。あれが演習であなたが乗る機体。",
+   "vo": "in_tour_hangar_01"
+  },
+  {
+   "who": "hayabusa",
+   "en": "The maintenance crew will tell you she pulls to the left. She doesn't. They just say that to every new cadet to see if you'll blame the machine.",
+   "ja": "整備班が『この機体は左に流れる』って言うけど、嘘だからね。新人が機体のせいにするか試してるだけ。",
+   "vo": "in_tour_hangar_02"
+  },
+  {
+   "who": "tsukikage",
+   "en": "She does pull to the left.",
+   "ja": "流れるわよ、左に。",
+   "vo": "in_tour_hangar_03"
+  },
+  {
+   "who": "hayabusa",
+   "en": "She does not!",
+   "ja": "流れない！",
+   "vo": "in_tour_hangar_04"
+  },
+  {
+   "choice": [
+    {
+     "en": "It's bigger than the simulator made it look.",
+     "ja": "シミュレーターで見たより、ずっと大きい。",
+     "then": [
+      {
+       "who": "kagari",
+       "en": "Everyone says that. Wait until you're up in the cockpit and the ground's twenty metres down.",
+       "ja": "みんなそう言うわ。操縦席に座って、地面が二十メートル下にあるのを見てごらんなさい。",
+       "vo": "in_tour_hangar_05"
+      }
+     ]
+    },
+    {
+     "en": "Which bays are Hotaru Flight's?",
+     "ja": "蛍小隊の格納庫はどれ？",
+     "then": [
+      {
+       "who": "kagari",
+       "en": "Hangar Four, on the other side of the apron. All eight bays empty this week. It looks strange without them.",
+       "ja": "反対側の第四格納庫。今週は八つとも空っぽ。いないと、なんだか変な感じ。",
+       "vo": "in_tour_hangar_06"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kagari",
+   "en": "Right. Quarters. You've got a room and a bed, and after Tsuiki you probably want both.",
+   "ja": "さて、居住区へ。部屋とベッドがあるわ。築城のあとなら、どっちも欲しいでしょ。",
+   "vo": "in_tour_hangar_07"
+  }
+ ]
+}

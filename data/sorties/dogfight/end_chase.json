@@ -1,0 +1,204 @@
+{
+ "stage": "end",
+ "id": "chase",
+ "name": "THE CHASE",
+ "about": "They break: chase them as far as CP allows, then home.",
+ "threat": 0,
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "home"
+ },
+ "beats": [
+  {
+   "id": "chase",
+   "objective": "THEY'RE RUNNING - RUN THEM DOWN",
+   "key": "THEY'RE BREAKING - CHASE",
+   "waypoint": "lead",
+   "pilot": "fight",
+   "no_follow": true,
+   "start": "@prev_exit",
+   "start_heading": "intercept",
+   "lead": {
+    "mode": "hold",
+    "to": "intercept",
+    "intercept": false
+   },
+   "cues": [
+    [
+     1.0,
+     "say",
+     "st_ic_cp_break"
+    ],
+    [
+     90.0,
+     "say",
+     "st_ic_cp_calloff"
+    ],
+    [
+     96.0,
+     "tsf_calloff"
+    ]
+   ],
+   "until": {
+    "tsf_gone": true,
+    "tsf_gone_to": "after_some",
+    "t": 100.0
+   },
+   "next": "after_some"
+  },
+  {
+   "id": "after_all",
+   "objective": "ALL OF THEM DOWN",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "route",
+    "to": "home",
+    "speed": 110.0,
+    "agl": 12.0
+   },
+   "cues": [
+    [
+     0.0,
+     "mark_end",
+     "A"
+    ],
+    [
+     0.0,
+     "music_out",
+     8.0
+    ],
+    [
+     2.0,
+     "say",
+     "st_ic_cp_clear"
+    ],
+    [
+     "+0.6",
+     "say",
+     "st_ic_01_after"
+    ],
+    [
+     "+0.5",
+     "say",
+     "st_ic_02_after"
+    ],
+    [
+     "+0.5",
+     "say",
+     "st_ic_03_after"
+    ],
+    [
+     "+0.5",
+     "say",
+     "st_ic_01_after_b"
+    ]
+   ],
+   "until": {
+    "cues": 1.0,
+    "t": 40.0
+   },
+   "next": "@next"
+  },
+  {
+   "id": "after_some",
+   "objective": "SOME OF THEM GOT AWAY",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "route",
+    "to": "home",
+    "speed": 110.0,
+    "agl": 12.0
+   },
+   "cues": [
+    [
+     0.0,
+     "mark_end",
+     "B"
+    ],
+    [
+     0.0,
+     "music_out",
+     8.0
+    ],
+    [
+     2.0,
+     "say",
+     "st_ic_01_after"
+    ],
+    [
+     "+0.5",
+     "say",
+     "st_ic_02_after"
+    ],
+    [
+     "+0.5",
+     "say",
+     "st_ic_03_after"
+    ],
+    [
+     "+0.5",
+     "say",
+     "st_ic_01_after_b"
+    ]
+   ],
+   "until": {
+    "cues": 1.0,
+    "t": 40.0
+   },
+   "next": "@next"
+  },
+  {
+   "id": "after_lost",
+   "objective": "THEY GOT THROUGH THE PASSES",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "route",
+    "to": "home",
+    "speed": 110.0,
+    "agl": 12.0
+   },
+   "cues": [
+    [
+     0.0,
+     "mark_end",
+     "F"
+    ],
+    [
+     0.0,
+     "music_out",
+     8.0
+    ],
+    [
+     1.0,
+     "say",
+     "st_ic_cp_lost"
+    ],
+    [
+     "+0.6",
+     "say",
+     "st_ic_01_after"
+    ]
+   ],
+   "until": {
+    "cues": 1.0,
+    "t": 40.0
+   },
+   "next": "@next"
+  }
+ ]
+}

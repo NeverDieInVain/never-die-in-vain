@@ -1,0 +1,162 @@
+{
+  "_doc": "Dating for GENERATED pilots (scripts/romance_gen.gd; Zero wing's own lines are data/romance.json). The game decides the outcome (RomanceGen.roll_ask / roll_answer); with an AI key the chat model writes the words for that outcome in the pilot's voice (RomanceGen.direction), and without one these canned beats are used, per outcome and per temper (data/pilot_pool.json personalities). Each outcome: a list of VARIANTS, each a list of beats [mood, text] (mood: neutral|happy|shy|sad|annoyed|surprised|serious: the bust reacts). {you} = the player's callsign, {cs} = the pilot's own. The pilot speaks to the player, so no third-person pronouns are needed here; narration with pronouns is in 'narr' ({they} {them} {their} {They}: the pilot's, from their body). Stage 2+ (docs/romance_stage2.md): 'close' (their scene when they bring up CLOSE), 'promise_yes' / 'promise_not_yet', 'breakup_<hurt|angry|quiet|saw_it_coming>' (a missing temper uses steady's). 'answer_lead' is the scene's opening (then the player's '...And?'), then answer_yes or answer_no. 'flirt' is how each temper takes flirting before anything's decided (the chat prompt); 'traits' are the seeded heart traits.",
+  "choice_ask": "Ask {them} out",
+  "narr": {
+    "status_word": "WANTS A WORD WITH YOU",
+    "you_pending": "You're still waiting on {name}'s answer. One thing at a time.",
+    "you_dating": "You're with {name}. You're not that kind of pilot.",
+    "gone": "{name} is gone.",
+    "cooldown": "{name} already gave you {their} answer. Fly with {them} first: {n} more sortie{s} together, both of you home.",
+    "status_pending": "{NAME} IS THINKING IT OVER (FLY A SORTIE TOGETHER)",
+    "status_pending_short": "THINKING IT OVER: FLY A SORTIE WITH {THEM} IN YOUR WING, BOTH COME HOME",
+    "status_answer": "{NAME} HAS AN ANSWER",
+    "status_answer_short": "{THEY} {HAS} AN ANSWER",
+    "kia": "{name} didn't come back. {Their} locker's been cleared. {Their} name is on the wall."
+  },
+  "breakup_as": {"_doc": "How each temper takes being broken up with (Romance.breakup_reaction; a guarded heart always saw it coming): one, seeded per pilot.", "hothead": ["angry", "hurt"], "steady": ["quiet", "hurt"], "joker": ["hurt", "quiet"], "nervous": ["hurt"], "grim": ["quiet", "saw_it_coming"]},
+  "traits": {
+    "guarded": {"w": 3, "open": -0.15, "say": "You keep people at arm's length; out here, getting close means grieving later. It takes a lot to get past that."},
+    "warm": {"w": 4, "open": 0.08, "say": "You're warmer than you let on, and you notice who looks out for you."},
+    "romantic": {"w": 2, "open": 0.18, "say": "Under the uniform you're a bit of a romantic; you'd like something good to come home to, even now."},
+    "dutiful": {"w": 3, "open": -0.06, "say": "The wing comes first for you; anything else feels like a distraction you can't afford, though you're not made of stone."}
+  },
+  "temper": {
+    "hothead": {"open": 0.45, "values": "aggression", "flirt": "You take flirting as a challenge: cocky teasing, trading boasts, a grin; you'd never admit to being flattered, though it shows. You rebuff anyone who seems soft or reckless with the wing."},
+    "steady": {"open": 0.38, "values": "reliability", "flirt": "Dry and measured: a raised eyebrow, a rare small smile, a gentle 'careful'. You don't play games; if it's sincere you take it seriously, if it's a joke you let it pass."},
+    "joker": {"open": 0.55, "values": "talk", "flirt": "You flirt back as a bit, outrageous and laughing, then go quiet and flustered the moment it sounds real."},
+    "nervous": {"open": 0.48, "values": "protection", "flirt": "Flustered: you stammer, over-explain, change the subject, and are secretly very pleased."},
+    "grim": {"open": 0.22, "values": "survival", "flirt": "Rebuffing: caring about someone out here is how you end up burying them. Short answers, a hard look; you soften only for someone who has survived beside you, and even then sideways."}
+  },
+  "outcomes": {
+    "close": {"hothead": [[["serious", "Hey. {you}. Don't go anywhere, I've got something to say and I'm only saying it once."], ["annoyed", "I don't do soft. Everybody knows that."], ["choice", ""], ["shy", "But you... you're the first thing out here I'm scared of losing. More than my own hide. So. Now you know."]]], "steady": [[["serious", "{you}. Have you got a minute? I've been meaning to say this properly."], ["neutral", "I don't talk much about home. It's easier not to, out here."], ["choice", ""], ["shy", "But I want you to know me. All of it. You're not just someone I fly with any more. You haven't been for a while."]]], "joker": [[["happy", "{you}! Quick, act natural, I'm about to be sincere and it's very dangerous."], ["shy", "Okay. No jokes for ten seconds. Timing me?"], ["choice", ""], ["serious", "I joke because if I stop, I think about who's not coming back. With you I don't have to. ...That's it. That's the big secret. Laugh now."]]], "nervous": [[["shy", "{you}, um. Can I say something? Before I lose my nerve. Which is soon."], ["surprised", "I rehearsed this in the cockpit. Twice. Under fire. Not my best idea."], ["choice", ""], ["happy", "When you're on my wing I'm not scared. Not as much. I've never had that before. I just... wanted you to know."]]], "grim": [[["serious", "{you}. Sit."], ["neutral", "I've buried more friends than I can name. I stopped letting anyone close. It was simpler."], ["choice", ""], ["sad", "Then you kept coming back. ...I don't know what to do with that. But I don't want it to stop."]]]},
+    "keepsake": {"hothead": [[["happy", "Hey. Catch."], ["shy", "Don't make it a thing. Someone in supply had a camera. I look good, right? Course I do."], ["choice", ""], ["happy", "Your cockpit's ugly. Now it isn't. Bring it back in one piece."]]], "steady": [[["neutral", "I brought you something. It's small."], ["shy", "A photo. One of the mechanics took it on the apron at dusk. I thought you might want it with you."], ["choice", ""], ["happy", "Put it where you'll see it on the way home. That's the direction I want you looking."]]], "joker": [[["happy", "Special delivery. Signed, limited edition, very rare."], ["shy", "Okay, it's a photo of me. Mostly a joke. Partly not."], ["choice", ""], ["happy", "Now you've got a reason to come back: you owe me a frame."]]], "nervous": [[["shy", "Um. This is for you. You don't have to put it up."], ["shy", "It's a photo. Of me. I almost didn't bring it, I was trying to smile and-"], ["choice", ""], ["happy", "...You will? Really? Okay. Then I'll know you've got me with you out there."]]], "grim": [[["neutral", "Here."], ["serious", "A photo. People keep them. I never saw the point until I had someone to give one to."], ["choice", ""], ["neutral", "Keep it in the cockpit. Look at it when the ceiling drops, then fly lower."]]]},
+    "promise_yes": {"hothead": [[["surprised", "...You serious? Right now?"], ["happy", "Yeah. Yes. Damn right, yes. Anyone touches you out there, they go through me."]]], "steady": [[["surprised", "Oh..."], ["happy", "Yes. Whatever happens. I'm yours, {you}."]]], "joker": [[["surprised", "Wait, is this a bit? It's not a bit. Oh no."], ["happy", "Yes! Yes, obviously. I'll even stop making jokes about it. For a day."]]], "nervous": [[["surprised", "M-me? Promise? Yes. Yes yes yes."], ["shy", "Sorry. I mean: yes. Properly. ...I'm going to cry a bit, ignore it."]]], "grim": [[["serious", "...I don't make promises. People die and break them for you."], ["shy", "So I'll keep this one twice as hard. Yes."]]]},
+    "promise_not_yet": {"hothead": [[["annoyed", "Not yet. Don't look at me like that. Ask me after the next one, when I'm not running on fumes."]]], "steady": [[["serious", "Not yet. It's not a no. Ask me again after the next sortie, and I'll be sure."]]], "joker": [[["shy", "Okay, that's- give me a sortie. One. Then ask again and I'll have a better face ready."]]], "nervous": [[["surprised", "I- not yet! Not because of you. Ask me after the next one? Please?"]]], "grim": [[["serious", "Not yet. Ask me again if we both come back from the next one."]]]},
+    "breakup_hurt": {"hothead": [[["surprised", "...You're what?"], ["sad", "Fine. Fine. Don't- just don't say sorry again."]]], "steady": [[["sad", "...Oh. I see."], ["serious", "Alright. I won't make it hard for you. We still fly together."]]], "joker": [[["surprised", "Ha. That's a good one. ...It's not a bit, is it."], ["sad", "Right. Okay. I'll, um. Go be funny somewhere else."]]], "nervous": [[["sad", "Oh. Okay. Okay. I knew it was too good."], ["sad", "I'll be fine. I'll still cover you. I promise."]]], "grim": [[["sad", "...Right."], ["serious", "Go on, then."]]]},
+    "breakup_angry": {"hothead": [[["annoyed", "You're dumping me? After everything out there?"], ["annoyed", "Fine. Don't expect me to make it easy on the radio."]]], "steady": [[["annoyed", "You could have told me before a sortie, not after."], ["serious", "...Fine. We're done, then."]]]},
+    "breakup_quiet": {"steady": [[["serious", "...Alright."], ["sad", "Thank you for saying it to my face. That matters."]]], "grim": [[["neutral", "Mm."], ["serious", "I'll still watch your altitude. That's not about us."]]], "joker": [[["neutral", "...Okay. No joke for this one."], ["sad", "Take care of yourself out there, {you}."]]]},
+    "breakup_saw_it_coming": {"steady": [[["neutral", "I wondered when you'd say it."], ["serious", "It's alright. Really. We fly on."]]], "grim": [[["neutral", "I know. I saw it coming a sortie ago."], ["serious", "Nothing lasts out here. Don't feel bad about it."]]]},
+    "consider": {
+      "hothead": [
+        [["surprised", "Hah? You're asking ME? ...Huh."], ["annoyed", "Don't look so pleased with yourself, {you}. I didn't say yes."], ["serious", "Next sortie. You fly it with me and you don't slow me down, and we both come back. Then I'll tell you."]],
+        [["surprised", "...Seriously? Now?"], ["shy", "Tch. Fine. I'll think about it. Don't make it weird."], ["serious", "One more sortie together, both of us home. Then you get your answer."]]
+      ],
+      "steady": [
+        [["surprised", "...Oh."], ["serious", "That deserves a proper answer, {you}, not one I make up on the spot."], ["shy", "Fly the next sortie with me. If we both come home, I'll tell you. Fair?"]],
+        [["serious", "I heard you. I'm not going to laugh it off."], ["shy", "Give me one sortie. Both of us back on the ground, and then we talk."]]
+      ],
+      "joker": [
+        [["surprised", "Wait, wait. Is this a bit? This isn't a bit."], ["shy", "Uh. Okay. Okay! I need a sortie to think. Like, a whole one."], ["happy", "Fly it with me. If we both get back, you get an answer and I get to stop panicking. Deal?"]],
+        [["happy", "Bold! Very bold, {you}. Five yen says you rehearsed that."], ["shy", "...Okay, no jokes. Let me think about it. Next sortie, both of us home, then I'll tell you."]]
+      ],
+      "nervous": [
+        [["surprised", "M-me? You mean me? Like, out, out?"], ["shy", "Sorry, I- give me a second. I wasn't ready for that. At all."], ["shy", "Can I think about it? Fly the next one with me, and if we both come back... I'll tell you. I promise."]],
+        [["shy", "Oh no. Oh, okay. Um."], ["serious", "I don't want to answer wrong because I panicked. One sortie together, both of us home. Then I'll have an answer. A real one."]]
+      ],
+      "grim": [
+        [["serious", "...People don't ask things like that out here, {you}."], ["sad", "Everyone I said yes to anything is on that wall."], ["serious", "Fly the next one with me. If we're both still breathing after, ask me what I think. No. I'll tell you."]],
+        [["surprised", "..."], ["serious", "I'll think about it. One sortie. Both of us back. That's the only kind of promise I make."]]
+      ]
+    },
+    "yes_now": {
+      "hothead": [[["surprised", "...About time you said something."], ["happy", "Yes. Obviously yes. And you're buying the first COFEFE, so don't get cocky."]]],
+      "steady": [[["shy", "I was wondering if you would."], ["happy", "Yes, {you}. I'd like that. Let's keep each other alive, then."]]],
+      "joker": [[["surprised", "Ha! You actually asked. I had money on you chickening out."], ["happy", "Yes. I lost the bet and I don't even care. Yes."]]],
+      "nervous": [[["shy", "I, um. I was hoping you might. Is that weird to say? That's weird."], ["happy", "Yes. Yes! Okay. Wow. Yes."]]],
+      "grim": [[["serious", "...I've flown enough with you to know you come back."], ["shy", "Yes. Don't make me regret it. Don't make me put your name on that wall."]]]
+    },
+    "decline": {
+      "hothead": [
+        [["annoyed", "No. Look, it's nothing personal. I'm not here to get attached, I'm here to kill BETA."], ["serious", "Keep flying like you do and we're good. That's it."]],
+        [["annoyed", "Ha. No. Nice try, {you}."], ["neutral", "You're a good wingman. Let's leave it at that."]]
+      ],
+      "steady": [
+        [["serious", "{you}... I'm sorry. I don't feel that way about you."], ["sad", "I'd rather tell you straight than let you hope. You're a good pilot, and I'm glad you're in this wing."]],
+        [["sad", "I can't. Not with you. It's not that you did anything wrong."], ["serious", "We still fly together tomorrow. Nothing changes there. I promise."]]
+      ],
+      "joker": [
+        [["shy", "Oh. Oh, you're sweet. That's... the problem, actually."], ["sad", "Sorry, {you}. I think we're better as wingmen. I'll still steal your rations, though, if that helps."]],
+        [["surprised", "Ah. Hm. No jokes for this one."], ["sad", "It's a no. Sorry. You deserve someone who doesn't need a whole sortie to know, and I already know."]]
+      ],
+      "nervous": [
+        [["shy", "Oh. Um. I'm really sorry."], ["sad", "I don't think I can. I mean, I don't feel... I'm sorry. Please don't hate me. I still want to fly with you."]],
+        [["sad", "I'm sorry, {you}. I can barely keep myself together out there. I can't do that too."]]
+      ],
+      "grim": [
+        [["serious", "No."], ["serious", "Don't take it hard. I don't do this. Not with anyone. Not out here."]],
+        [["sad", "...No, {you}. Find someone who isn't already halfway onto the wall."]]
+      ]
+    },
+    "not_yet": {
+      "hothead": [
+        [["annoyed", "Hah? We've barely flown together. I don't even know if you can keep up."], ["serious", "Ask me again after you've had my back out there a few times."]],
+        [["neutral", "Slow down, {you}. Show me how you fly first. Then we'll see."]]
+      ],
+      "steady": [
+        [["serious", "{you}, we hardly know each other yet."], ["neutral", "Fly with me a while. If you still want to ask after that, ask me again."]],
+        [["shy", "That's kind of you. But it's too soon. Let's get a few sorties behind us first."]]
+      ],
+      "joker": [
+        [["happy", "Whoa, at least buy me a COFEFE first. Or, you know, fly a sortie with me."], ["shy", "I mean it. Not no. Just... not yet. Ask me again when you know me better."]],
+        [["surprised", "We've known each other for, what, a meal? Two meals?"], ["happy", "Not yet. Fly with me some more and try your luck again."]]
+      ],
+      "nervous": [
+        [["surprised", "Oh! I, um. We've barely talked."], ["shy", "Not no! Just... not yet? Can we fly together first? A few times? Then maybe ask again."]],
+        [["shy", "I don't really know you yet. And I get scared of new people. Fly with me a few times, okay?"]]
+      ],
+      "grim": [
+        [["serious", "I don't learn names until the second sortie. You're asking for a lot more than that."], ["neutral", "Come back alive a few times. Then we'll talk."]],
+        [["serious", "Not yet. Too many new faces don't last. Fly with me first."]]
+      ]
+    },
+    "busy_pending": {
+      "hothead": [[["annoyed", "Bad timing. Someone already asked, and I owe them an answer first."]]],
+      "steady": [[["serious", "I'm sorry, {you}. Someone's already asked me, and I owe them an answer first. It wouldn't be fair otherwise."]]],
+      "joker": [[["shy", "Ah, see, there's a queue. One whole person in it. I owe them an answer first."]]],
+      "nervous": [[["shy", "Someone already asked me and I haven't even answered them yet. I can only panic about one at a time. Sorry!"]]],
+      "grim": [[["serious", "Someone else asked first. I'll answer them before anyone."]]]
+    },
+    "busy_dating": {
+      "hothead": [[["neutral", "I'm seeing someone. Don't look so surprised."]]],
+      "steady": [[["shy", "I'm already seeing someone, {you}. But thank you. I mean that."]]],
+      "joker": [[["happy", "Off the market, sorry! Shocking, I know."]]],
+      "nervous": [[["shy", "I'm, um. Seeing someone. Sorry! Thank you for asking, though. Really."]]],
+      "grim": [[["neutral", "I'm with someone. Leave it."]]]
+    },
+    "pending_greet": {
+      "hothead": [[["annoyed", "Don't ask. I'm still thinking. After the sortie."]]],
+      "steady": [[["shy", "{you}. I haven't forgotten. After the next sortie, alright?"]]],
+      "joker": [[["shy", "No spoilers! You'll get your answer after the sortie."]]],
+      "nervous": [[["shy", "I'm still thinking! A lot. After the sortie, I promise."]]],
+      "grim": [[["serious", "...After the sortie. If we're both still here."]]]
+    },
+    "dating_greet": {
+      "hothead": [[["happy", "There you are. Took you long enough. Sit."]], [["shy", "Hey. ...I saved you a seat. Don't make it a thing."]]],
+      "steady": [[["happy", "There you are. Sit with me a minute."]], [["shy", "{you}. I was hoping you'd come by."]]],
+      "joker": [[["happy", "My favourite wingman! Don't tell the others. Actually, tell them."]], [["shy", "Hey you. ...Yeah, I'm smiling. Shut up."]]],
+      "nervous": [[["happy", "Oh! It's you. Good. I mean, hi. Good."]], [["shy", "I was hoping it'd be you."]]],
+      "grim": [[["shy", "...You came back. Good. Sit."]], [["neutral", "You're still here. ...I'm glad."]]]
+    },
+    "answer_lead": {
+      "hothead": [[["shy", "Oi, {you}. Got a minute? About what you asked."]], [["serious", "I said I'd answer after the sortie. We're back. So."]]],
+      "steady": [[["shy", "{you}. Got a minute? It's about what you asked me."], ["serious", "I said I'd think about it. I did. The whole way out, and the whole way back."]]],
+      "joker": [[["shy", "Hey. So. Uh. About the thing."], ["annoyed", "I thought about it the WHOLE sortie, which is a terrible idea with lasers around, so that's on you."]]],
+      "nervous": [[["shy", "{you}! Um. Hi. Can we talk? About... you know."], ["serious", "I said I'd tell you after. We're both back. So I have to say it now or I never will."]]],
+      "grim": [[["serious", "{you}. We're both still here."], ["serious", "I said I'd tell you. I keep my word."]]]
+    },
+    "answer_yes": {
+      "hothead": [[["happy", "Yes. Don't make that face. I said yes. You still owe me a COFEFE."]]],
+      "steady": [[["happy", "Yes. I'd like that. ...We go home together. Every time. That's the plan."]]],
+      "joker": [[["happy", "Yes! Obviously yes. I was just making you sweat. ...Mostly."]]],
+      "nervous": [[["happy", "Yes. Yes! I mean, if you still want to. You still want to? Okay. Yes."]]],
+      "grim": [[["shy", "Yes. ...Don't you dare end up on that wall."]]]
+    },
+    "answer_no": {
+      "hothead": [[["serious", "It's a no. Sorry. I tried to feel it. I don't."], ["neutral", "You fly good. Keep flying good. We're fine."]]],
+      "steady": [[["sad", "I'm sorry, {you}. It's no. I thought about it honestly, and I don't feel that way."], ["serious", "You'll still have my back out there, and I'll have yours. That doesn't change."]]],
+      "joker": [[["sad", "No punchline this time. It's a no. I'm sorry."], ["shy", "I really like flying with you. I just... don't feel the rest of it."]]],
+      "nervous": [[["sad", "I'm so sorry. It's... no. I tried. I really thought about it."], ["shy", "Please still fly with me? I don't want this to make it weird."]]],
+      "grim": [[["serious", "No. I watched you out there and all I could think about was the wall."], ["sad", "It's not you. It's this place."]]]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+ "_doc": "The intro (scripts/intro.gd): class_end_poor. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "who": "yashiro",
+   "en": "Hm.",
+   "ja": "……ふむ。",
+   "vo": "in_class_end_poor_01"
+  },
+  {
+   "who": "yashiro",
+   "en": "I'm not going to shout at you. You've had a long day and a long bus ride. But I want you to understand me: you study, or you don't pass out. And if you don't pass out, you don't fly with them.",
+   "ja": "怒鳴ったりはしません。長い一日で、長いバスだったものね。でも、これだけは分かって。勉強しなさい。でなければ卒業できない。卒業できなければ、この子たちと一緒には飛べない。",
+   "vo": "in_class_end_poor_02"
+  },
+  {
+   "who": "yashiro",
+   "en": "Shigure, you'll lend our transfer your notes tonight.",
+   "ja": "時雨さん、今夜あなたのノートを転属の子に貸してあげて。",
+   "vo": "in_class_end_poor_03"
+  },
+  {
+   "who": "shigure",
+   "en": "Y-yes, ma'am! They're colour-coded!",
+   "ja": "は、はい！　色分けしてあります！",
+   "vo": "in_class_end_poor_04"
+  },
+  {
+   "who": "yashiro",
+   "en": "Boring pilots come home. Dismissed.",
+   "ja": "退屈なパイロットほど帰ってくる。解散。",
+   "vo": "in_class_end_poor_05"
+  }
+ ]
+}

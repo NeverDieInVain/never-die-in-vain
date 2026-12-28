@@ -1,0 +1,35 @@
+{
+ "disagree": [],
+ "props": [
+  {
+   "prop": "PODIUM",
+   "rect": [
+    1069,
+    314,
+    137,
+    152
+   ],
+   "coll_covered_by_art": 0.998
+  },
+  {
+   "prop": "pillar",
+   "rect": [
+    264,
+    694,
+    92,
+    162
+   ],
+   "coll_covered_by_art": 0.75
+  },
+  {
+   "prop": "pillar",
+   "rect": [
+    1184,
+    694,
+    92,
+    162
+   ],
+   "coll_covered_by_art": 0.75
+  }
+ ]
+}

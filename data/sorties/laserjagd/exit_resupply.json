@@ -1,0 +1,702 @@
+{
+ "stage": "exit",
+ "id": "resupply",
+ "name": "BOMBERS DELAYED - RESUPPLY FORWARD",
+ "_team_doc": "The drop's \"team\": when the guns hold for the hold wave's Laser-class (CP: \"Take them down!\"), an AI SL keeps the line and sends the player and one wingman after them (\"call\", a pair call: \"Four, Two, take those Laser-class, we'll hold here!\"); the wingman's post rides the Laser-class and they're its targets, the player's marker and objective point there; when they're dead the pair rejoins (\"back\"). scripts/resupply.gd _team_start.",
+ "about": "The bombers will be late (the package re-arming), and Kuze says so: back to the line and hold it for them (210 s, three waves; the first brings two Laser-class of its own: no carpet while they live, so the bombers wait on them too). A supply convoy comes up the road behind the line with a reloading frame (scripts/resupply.gd): a pack that slipped through the line goes for it on the road, trucks lost are loads lost. The guns fire supply canisters onto the flight 45 s in (holding up to 75 s while the wave's two Laser-class live, CP calling it): the wave's Laser-class burn what they can see, a canister can come down wide or smashed, and a pack is drawn to where they land. Resupply costs time on the ground and the line's guns while you reload: never a free refill. The supply check runs throughout: dry with nothing left to resupply from, the SL pulls the flight out. Then the bombers, the payoff as on time (the whole valley carpeted, the waves on the line swept but what's fighting you).",
+ "threat": 4,
+ "weight": {
+  "hard": 0,
+  "harder": 1,
+  "brutal": 2
+ },
+ "excludes": [
+  "extra:help"
+ ],
+ "_briefing_mute_doc": "The close's propellant piece says 'No resupply. One tank, one load.': not after Kuze has just briefed the convoy and the canisters (the step stays, silent, with this pack's PROPELLANT).",
+ "briefing_mute": [
+  "sj_b_fuel"
+ ],
+ "params": [
+  [
+   "PROPELLANT",
+   "One tank to the line; a supply convoy and canisters on the line, if they get through. Bingo is called on the flight's lowest tank"
+  ]
+ ],
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:front.hold"
+ },
+ "facts": [
+  {
+   "en": "EXIT: BOMBERS LATE - HOLD THE LINE, RESUPPLY FORWARD",
+   "ja": "離脱：爆撃隊遅延・防衛線で持久（前方補給）",
+   "when": "brief"
+  },
+  {
+   "en": "SUPPLY CONVOY ON THE ROAD",
+   "ja": "補給輸送隊 前進中",
+   "when": "beat:exit_rs_fight"
+  }
+ ],
+ "formations": [
+  {
+   "group": "hold_wave",
+   "at": "role:front.assault_far",
+   "rx": 420.0,
+   "rz": 160.0,
+   "count": 420,
+   "asleep": true,
+   "lurk": true,
+   "drift": 0.0,
+   "assault": true,
+   "assault_speed": 16.0,
+   "lasers": 2,
+   "mix": {
+    "tank": 0.55,
+    "warrior": 0.28,
+    "grappler": 0.1,
+    "destroyer": 0.07
+   }
+  },
+  {
+   "group": "hold_wave2",
+   "at": "role:front.assault",
+   "rx": 380.0,
+   "rz": 150.0,
+   "count": 320,
+   "asleep": true,
+   "drift": 0.0,
+   "assault": true,
+   "assault_speed": 18.0,
+   "mix": {
+    "tank": 0.5,
+    "warrior": 0.3,
+    "grappler": 0.12,
+    "destroyer": 0.08
+   }
+  },
+  {
+   "group": "hold_wave3",
+   "at": "role:front.assault_far",
+   "rx": 400.0,
+   "rz": 150.0,
+   "count": 300,
+   "asleep": true,
+   "drift": 0.0,
+   "assault": true,
+   "assault_speed": 18.0,
+   "mix": {
+    "tank": 0.5,
+    "warrior": 0.3,
+    "grappler": 0.12,
+    "destroyer": 0.08
+   }
+  },
+  {
+   "group": "convoy_ambush",
+   "at": "role:resupply.ambush",
+   "rx": 70.0,
+   "rz": 40.0,
+   "count": 60,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.45,
+    "warrior": 0.4,
+    "grappler": 0.15
+   }
+  },
+  {
+   "group": "drop_pack",
+   "at": "role:front.hold_watch",
+   "rx": 90.0,
+   "rz": 50.0,
+   "count": 70,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.5,
+    "warrior": 0.35,
+    "grappler": 0.12,
+    "destroyer": 0.03
+   }
+  }
+ ],
+ "resupply": {
+  "convoy": {
+   "frame": "role:resupply.frame",
+   "yaw": "role:resupply.yaw",
+   "route": "role:resupply.route",
+   "park": "role:resupply.park",
+   "bays": 2,
+   "speed": 14.0,
+   "trucks": [
+    "frame",
+    "ammo",
+    "fuel"
+   ],
+   "ambush": {
+    "group": "convoy_ambush",
+    "at": 0.4,
+    "ahead": 260.0,
+    "speed": 17.0
+   }
+  },
+  "drop": {
+   "rounds": 3,
+   "delay": 35.0,
+   "sigma": 60.0,
+   "wild": 0.18,
+   "fail": 0.06,
+   "torn": 0.1,
+   "chute_agl": 300.0,
+   "battery": "role:battery.guns",
+   "pack": "drop_pack",
+   "clear": "hold_wave",
+   "max_hold": 75.0,
+   "team": {
+    "call": "st_rs_01_team",
+    "back": "st_sj_01_hold"
+   }
+  }
+ },
+ "_with_doc": "ARTILLERY none (the corps guns redeployed, briefed so): no guns to fire supply canisters, so the convoy and its frame are the only resupply. Kuze's own take (sj_b_resupply_conv: 'With the guns gone, the only supply is a convoy'), no canister area on the map, PROPELLANT without canisters, no drop (its config, its supply_drop cue, the pack drawn to it). SortieGen._check_guns holds every combination to it.",
+ "with": {
+  "arty:none": {
+   "params": [
+    [
+     "PROPELLANT",
+     "One tank to the line; the supply convoy and its reloading frame are the only resupply (no guns today), if they get through. Bingo is called on the flight's lowest tank"
+    ]
+   ],
+   "formations": [
+    {
+     "group": "hold_wave",
+     "at": "role:front.assault_far",
+     "rx": 420.0,
+     "rz": 160.0,
+     "count": 420,
+     "asleep": true,
+     "lurk": true,
+     "drift": 0.0,
+     "assault": true,
+     "assault_speed": 16.0,
+     "lasers": 2,
+     "mix": {
+      "tank": 0.55,
+      "warrior": 0.28,
+      "grappler": 0.1,
+      "destroyer": 0.07
+     }
+    },
+    {
+     "group": "hold_wave2",
+     "at": "role:front.assault",
+     "rx": 380.0,
+     "rz": 150.0,
+     "count": 320,
+     "asleep": true,
+     "drift": 0.0,
+     "assault": true,
+     "assault_speed": 18.0,
+     "mix": {
+      "tank": 0.5,
+      "warrior": 0.3,
+      "grappler": 0.12,
+      "destroyer": 0.08
+     }
+    },
+    {
+     "group": "hold_wave3",
+     "at": "role:front.assault_far",
+     "rx": 400.0,
+     "rz": 150.0,
+     "count": 300,
+     "asleep": true,
+     "drift": 0.0,
+     "assault": true,
+     "assault_speed": 18.0,
+     "mix": {
+      "tank": 0.5,
+      "warrior": 0.3,
+      "grappler": 0.12,
+      "destroyer": 0.08
+     }
+    },
+    {
+     "group": "convoy_ambush",
+     "at": "role:resupply.ambush",
+     "rx": 70.0,
+     "rz": 40.0,
+     "count": 60,
+     "asleep": true,
+     "drift": 0.0,
+     "mix": {
+      "tank": 0.45,
+      "warrior": 0.4,
+      "grappler": 0.15
+     }
+    }
+   ],
+   "resupply": {
+    "convoy": {
+     "frame": "role:resupply.frame",
+     "yaw": "role:resupply.yaw",
+     "route": "role:resupply.route",
+     "park": "role:resupply.park",
+     "bays": 2,
+     "speed": 14.0,
+     "trucks": [
+      "frame",
+      "ammo",
+      "fuel"
+     ],
+     "ambush": {
+      "group": "convoy_ambush",
+      "at": 0.4,
+      "ahead": 260.0,
+      "speed": 17.0
+     }
+    }
+   },
+   "strip_cues": [
+    "supply_drop"
+   ],
+   "briefing": [
+    {
+     "line": "sj_b_resupply_conv_late",
+     "title": "EXIT - BOMBERS LATE: HOLD THE LINE, RESUPPLY FORWARD",
+     "chip": 5,
+     "cam": {
+      "fit": [
+       "role:nest.sector",
+       "role:front.hold",
+       "role:resupply.from"
+      ],
+      "pad": 1200
+     },
+     "do": [
+      {
+       "t": "route",
+       "id": "out",
+       "pts": [
+        "role:nest.sector",
+        "role:front.hold"
+       ],
+       "col": "cyan",
+       "dashed": true,
+       "flight": 4,
+       "label": "BACK TO THE LINE",
+       "secs": 2.0
+      },
+      {
+       "t": "mark",
+       "at": "role:front.hold",
+       "kind": "rally",
+       "label": "HOLD HERE - BOMBERS LATE"
+      },
+      {
+       "t": "route",
+       "id": "convoy",
+       "pts": [
+        "role:resupply.route"
+       ],
+       "col": "green",
+       "dashed": false,
+       "flight": 3,
+       "label": "SUPPLY CONVOY - THE ONLY RESUPPLY",
+       "secs": 2.0
+      },
+      {
+       "t": "mark",
+       "at": "role:resupply.frame",
+       "kind": "lz",
+       "label": "RELOADING FRAME",
+       "col": "green"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "briefing": [
+  {
+   "line": "sj_b_resupply_late",
+   "title": "EXIT - BOMBERS LATE: HOLD THE LINE, RESUPPLY FORWARD",
+   "chip": 5,
+   "cam": {
+    "fit": [
+     "role:nest.sector",
+     "role:front.hold",
+     "role:resupply.from"
+    ],
+    "pad": 1200
+   },
+   "do": [
+    {
+     "t": "route",
+     "id": "out",
+     "pts": [
+      "role:nest.sector",
+      "role:front.hold"
+     ],
+     "col": "cyan",
+     "dashed": true,
+     "flight": 4,
+     "label": "BACK TO THE LINE",
+     "secs": 2.0
+    },
+    {
+     "t": "mark",
+     "at": "role:front.hold",
+     "kind": "rally",
+     "label": "HOLD HERE - BOMBERS LATE"
+    },
+    {
+     "t": "route",
+     "id": "convoy",
+     "pts": [
+      "role:resupply.route"
+     ],
+     "col": "green",
+     "dashed": false,
+     "flight": 3,
+     "label": "SUPPLY CONVOY",
+     "secs": 2.0
+    },
+    {
+     "t": "mark",
+     "at": "role:resupply.frame",
+     "kind": "lz",
+     "label": "RELOADING FRAME",
+     "col": "green"
+    },
+    {
+     "t": "area",
+     "at": "role:resupply.drop",
+     "r": 300.0,
+     "label": "SUPPLY CANISTERS (SCATTER)",
+     "col": "amber"
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "exit_rs",
+   "objective": "FALL BACK TO THE LINE",
+   "key": "FOLLOW TAKA-1 - NOE",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "role:nest.c",
+   "start_heading": "role:front.hold",
+   "lead": {
+    "mode": "route",
+    "to": "role:front.hold",
+    "via": [
+     "role:exit.extract"
+    ],
+    "speed": 140.0,
+    "agl": 12.0
+   },
+   "cues": [
+    [
+     0.3,
+     "urgent",
+     "st_sj_cp_rs_late"
+    ],
+    [
+     6.0,
+     "convoy_call"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_01_back"
+    ]
+   ],
+   "until": {
+    "arrive": 350.0
+   },
+   "next": "exit_rs_fight"
+  },
+  {
+   "id": "exit_rs_fight",
+   "objective": "HOLD THE LINE TILL THE BOMBERS COME - RESUPPLY BEHIND YOU",
+   "key": "JUMP MODE - ON THE LINE",
+   "waypoint": "role:front.hold",
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "HOLD",
+   "pilot": "fight",
+   "start": "role:front.hold",
+   "start_heading": "role:front.hold_watch",
+   "timer": 210.0,
+   "timer_calls": {},
+   "lead": {
+    "mode": "hold",
+    "to": "role:front.hold"
+   },
+   "cues": [
+    [
+     0.0,
+     "convoy_call"
+    ],
+    [
+     0.0,
+     "unlurk",
+     "hold_wave"
+    ],
+    [
+     0.0,
+     "wake",
+     "hold_wave"
+    ],
+    [
+     0.0,
+     "advance",
+     "hold_wave",
+     "role:front.hold",
+     0.0,
+     1000.0,
+     1100.0
+    ],
+    [
+     0.0,
+     "supply_watch",
+     true
+    ],
+    [
+     0.0,
+     "relief",
+     "role:front.hold",
+     "role:front.approach",
+     "timed_hold"
+    ],
+    [
+     1.0,
+     "urgent",
+     "st_sj_ln_here"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_01_hold"
+    ],
+    [
+     "+0.3",
+     "urgent",
+     "st_rs_cp_wave_lasers"
+    ],
+    [
+     10.0,
+     "supply_drop",
+     "flight",
+     3
+    ],
+    [
+     70.0,
+     "wake",
+     "hold_wave2"
+    ],
+    [
+     70.0,
+     "advance",
+     "hold_wave2",
+     "role:front.hold",
+     0.0,
+     1300.0,
+     1400.0
+    ],
+    [
+     71.0,
+     "urgent",
+     "st_sj_ln_more"
+    ],
+    [
+     140.0,
+     "wake",
+     "hold_wave3"
+    ],
+    [
+     140.0,
+     "advance",
+     "hold_wave3",
+     "role:front.hold",
+     0.0,
+     1100.0,
+     1200.0
+    ]
+   ],
+   "until": {
+    "timer": true,
+    "recalled": "exit_rs_recall"
+   },
+   "next": "exit_rs_final"
+  },
+  {
+   "id": "exit_rs_final",
+   "objective": "HOLD THE LINE - BOMBERS ON FINAL",
+   "key": "STAY ON THE LINE - THE CARPET IS COMING",
+   "waypoint": "role:front.hold",
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "HOLD",
+   "pilot": "fight",
+   "start": "role:front.hold",
+   "start_heading": "role:front.hold_watch",
+   "awake": [
+    "hold_wave",
+    "hold_wave2",
+    "hold_wave3"
+   ],
+   "_doc": "The replacement bombers at last: the payoff as on time (the check-in, CP clearing the run, the line taking cover), the carpet up the whole valley and the waves on the line swept (carpet_sweep), bar what's fighting a pilot. (A hold wave's Laser-class still standing: the heavies and the carpet wait on them: the bombers cue's carpet needs every Laser-class down; the line has to finish them.)",
+   "lead": {
+    "mode": "hold",
+    "to": "role:front.hold"
+   },
+   "cues": [
+    [
+     0.0,
+     "bombers",
+     "nest",
+     40.0
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_sj_bl_checkin"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_cp_cleared"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_sj_ln_final"
+    ]
+   ],
+   "until": {
+    "bombs_done": true,
+    "t": 150.0,
+    "recalled": "exit_rs_recall"
+   },
+   "next": "exit_rs_after"
+  },
+  {
+   "id": "exit_rs_after",
+   "objective": "HOLD AT {front_name}",
+   "key": "THE VALLEY IS GONE - HOLD ON TAKA-1",
+   "waypoint": "role:front.hold",
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "HOLD: {front_name}",
+   "pilot": "follow",
+   "start": "role:front.hold",
+   "start_heading": "role:front.c",
+   "lead": {
+    "mode": "hold",
+    "to": "role:front.hold"
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "mark_end",
+     "B"
+    ],
+    [
+     1.0,
+     "say",
+     "st_sj_cp_payoff"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_sj_01_payoff"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_sj_02_bled"
+    ],
+    [
+     "+0.5",
+     "say",
+     "st_sj_03_gone"
+    ],
+    [
+     2.0,
+     "convoy_pack"
+    ]
+   ],
+   "until": {
+    "cues": 1.0,
+    "t": 40.0
+   },
+   "next": "@next"
+  },
+  {
+   "id": "exit_rs_recall",
+   "objective": "RECALLED - OUT OF THE FIGHT",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "role:front.hold",
+   "start_heading": "role:front.c",
+   "lead": {
+    "mode": "route",
+    "to": "role:front.c",
+    "speed": 60.0,
+    "agl": 14.0
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "mark_end",
+     "R"
+    ],
+    [
+     0.5,
+     "say",
+     "st_sj_ln_dry"
+    ],
+    [
+     1.0,
+     "convoy_pack"
+    ],
+    [
+     1.0,
+     "bombers",
+     "nest",
+     60.0
+    ]
+   ],
+   "until": {
+    "cues": 0.8,
+    "t": 20.0
+   },
+   "next": "@next"
+  }
+ ],
+ "carpet_sweep": [
+  "hold_wave",
+  "hold_wave2",
+  "hold_wave3"
+ ]
+}

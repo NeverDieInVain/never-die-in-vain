@@ -1,0 +1,243 @@
+{
+ "stage": "push",
+ "id": "west2",
+ "name": "{route_west}, 2 WAVES",
+ "about": "Hugging the western valley wall: the slope's shadow masks you from Laser-class out in the open, but the herds come down it. 2 advance waves on the way.",
+ "threat": 3,
+ "weight": {
+  "hard": 2,
+  "harder": 2,
+  "brutal": 2
+ },
+ "entry": {
+  "mode": "noe"
+ },
+ "exit": {
+  "mode": "noe",
+  "at": "role:push.west.2"
+ },
+ "facts": [
+  {
+   "en": "ROUTE: {route_west}",
+   "ja": "経路：{route_west_ja}",
+   "when": "brief"
+  },
+  {
+   "en": "2 ADVANCE WAVES",
+   "ja": "前衛群 2",
+   "when": "brief"
+  }
+ ],
+ "formations": [
+  {
+   "group": "push_w1",
+   "at": "role:push_waves.west.0",
+   "rx": 330.0,
+   "rz": 150.0,
+   "count": 300,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "warrior": 0.24,
+    "grappler": 0.09,
+    "destroyer": 0.07
+   }
+  },
+  {
+   "group": "push_w2",
+   "at": "role:push_waves.west.2",
+   "rx": 330.0,
+   "rz": 150.0,
+   "count": 300,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "warrior": 0.24,
+    "grappler": 0.09,
+    "destroyer": 0.07
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "push_west2_0",
+   "objective": "PUSH - PUNCH THROUGH",
+   "key": "FOLLOW TAKA-1 - OVER THEM AT 30 M, MINIMUM ENGAGEMENT",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "role:front.cross",
+   "start_heading": "role:push.west.0",
+   "lead": {
+    "mode": "route",
+    "to": "role:push.west.0",
+    "speed": 145.0,
+    "agl": 32.0
+   },
+   "cues": [
+    [
+     0.5,
+     "say",
+     "st_sj_cp_push"
+    ],
+    [
+     0.0,
+     "wake",
+     "push_w1"
+    ],
+    [
+     0.0,
+     "advance",
+     "push_w1",
+     "flight",
+     16.0
+    ],
+    [
+     3.0,
+     "say",
+     "st_sj_02_contact"
+    ],
+    [
+     "when:contact:150+0.3",
+     "say",
+     "st_sj_01_through"
+    ]
+   ],
+   "until": {
+    "arrive": 350.0
+   },
+   "next": "push_west2_1",
+   "awake": [
+    "push_w1"
+   ]
+  },
+  {
+   "id": "push_west2_1",
+   "objective": "PUSH - PUNCH THROUGH",
+   "key": "FOLLOW TAKA-1 - OVER THEM AT 30 M, MINIMUM ENGAGEMENT",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "role:push.west.0",
+   "start_heading": "role:push.west.1",
+   "lead": {
+    "mode": "route",
+    "to": "role:push.west.1",
+    "speed": 145.0,
+    "agl": 32.0
+   },
+   "cues": [],
+   "until": {
+    "arrive": 350.0
+   },
+   "next": "push_west2_2"
+  },
+  {
+   "id": "push_west2_2",
+   "objective": "PUSH - PUNCH THROUGH",
+   "key": "FOLLOW TAKA-1 - OVER THEM AT 30 M, MINIMUM ENGAGEMENT",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "role:push.west.1",
+   "start_heading": "role:push.west.2",
+   "lead": {
+    "mode": "route",
+    "to": "role:push.west.2",
+    "speed": 145.0,
+    "agl": 32.0
+   },
+   "cues": [
+    [
+     0.0,
+     "wake",
+     "push_w2"
+    ],
+    [
+     0.0,
+     "advance",
+     "push_w2",
+     "flight",
+     16.0
+    ],
+    [
+     3.0,
+     "urgent",
+     "st_sj_03_more"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_sj_01_keepgoing"
+    ]
+   ],
+   "until": {
+    "arrive": 350.0
+   },
+   "next": "@next",
+   "awake": [
+    "push_w2"
+   ]
+  }
+ ],
+ "briefing": [
+  {
+   "line": "sj_b_push2",
+   "title": "PUSH - {route_west}",
+   "chip": 2,
+   "cam": {
+    "fit": [
+     "role:front.cross",
+     "role:push.west.2",
+     "role:nest.sector"
+    ],
+    "pad": 800
+   },
+   "params": [
+    "BETA"
+   ],
+   "do": [
+    {
+     "t": "route",
+     "id": "push",
+     "pts": [
+      "role:front.cross",
+      "role:push.west.0",
+      "role:push.west.1",
+      "role:push.west.2"
+     ],
+     "flight": 4,
+     "label": "NOE < 40 m",
+     "label_at": 1,
+     "secs": 2.5,
+     "keep": true
+    },
+    {
+     "t": "beta",
+     "id": "w0",
+     "at": "role:push_waves.west.0",
+     "rx": 330,
+     "rz": 150,
+     "label": "WAVE 1",
+     "delay": 1.0,
+     "secs": 1.0
+    },
+    {
+     "t": "beta",
+     "id": "w1",
+     "at": "role:push_waves.west.2",
+     "rx": 330,
+     "rz": 150,
+     "label": "WAVE 2",
+     "delay": 1.6,
+     "secs": 1.0
+    }
+   ]
+  }
+ ],
+ "params": [
+  [
+   "BETA",
+   "2 advance waves (~300 each) between the line and the Laser-class; ~1,200 BETA screen the Laser-class groups"
+  ]
+ ]
+}

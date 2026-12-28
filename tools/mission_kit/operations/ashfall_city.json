@@ -1,0 +1,103 @@
+{
+	"_doc": "GAME OPERATIONS sheet for ASHFALL on ASHFALL, at seed 1 and grade B (see OPERATIONS.md). Ids are for \"seed\": 1.",
+	"base": "ashfall_city",
+	"beats": [
+		"deploy"
+	],
+	"changes": {
+		"active_cap": {
+			"max": 2000,
+			"min": 320
+		},
+		"insertion": [
+			"orbital"
+		],
+		"kill_goal": {
+			"max": 99,
+			"min": 1
+		},
+		"pvp": [
+			"teams",
+			"ffa"
+		],
+		"respawns": {
+			"max": 99,
+			"min": 1,
+			"unlimited": -1
+		},
+		"scale_players": {
+			"max": 8,
+			"min": 1
+		},
+		"squad_style": [
+			"close",
+			"mid",
+			"ranged"
+		],
+		"takeover": [
+			true,
+			false
+		],
+		"time_of_day": [
+			"dawn",
+			"day",
+			"dusk",
+			"night"
+		],
+		"weather": [
+			"clear",
+			"overcast",
+			"rain",
+			"storm",
+			"dusk",
+			"dusk_rain",
+			"fog"
+		]
+	},
+	"fight_beat": "deploy",
+	"flight_start": [
+		0,
+		3000
+	],
+	"front": {
+		"beta_come_from": "nowhere: an open map, with only the BETA you place or send in waves",
+		"home": [
+			0,
+			3000
+		]
+	},
+	"grade": "B",
+	"groups": [],
+	"pace_during": {},
+	"paces": [],
+	"places": [
+		{
+			"at": [
+				0,
+				1320
+			],
+			"kind": "waypoint",
+			"name": "start_1"
+		},
+		{
+			"at": [
+				-2650,
+				0
+			],
+			"kind": "waypoint",
+			"name": "start_2"
+		},
+		{
+			"at": [
+				0,
+				0
+			],
+			"kind": "waypoint",
+			"name": "monument"
+		}
+	],
+	"seed": 1,
+	"units": [],
+	"voiced_lines": [],
+	"zone": "ashfall"
+}

@@ -1,0 +1,16 @@
+{
+ "_retired": "RETIRED 2026-10-25 (the Developer: the satellites track the area, the guns always fire AL and HE): never rolled; a roll naming it flies find_tracked (sortie.json \"retired\"). Kept for reference.",
+ "stage": "find", "id": "exact", "name": "SATELLITE: EXACT FIX",
+ "about": "Standard procedure works for once: the satellite pass puts an exact fix on all three Laser-class groups, marked on the HUD.",
+ "threat": 0, "weight": {"all": 0},
+ "entry": {"mode": "noe"}, "exit": {"mode": "noe", "at": "role:nest.approach"},
+ "facts": [{"en": "SAT FIX: EXACT", "ja": "衛星：正確な位置特定", "when": "beat:find_exact"}],
+ "aim": "exact",
+ "beats": [
+  {"id": "find_exact", "objective": "SATELLITE FIX - LASER-CLASS MARKED", "key": "FOLLOW TAKA-1 - TO THE LASER-CLASS", "waypoint": "group:nest", "marker": "route", "pilot": "follow",
+   "start": "@prev_exit", "start_heading": "role:nest.approach",
+   "lead": {"mode": "route", "to": "role:nest.approach", "speed": 120.0, "agl": 10.0},
+   "cues": [[0.3, "reveal", "SAT FIX: EXACT"], ["+0.3", "urgent", "st_sj_cp_sat_exact"], ["+0.3", "say", "st_sj_01_marked"]],
+   "until": {"arrive": 350.0}, "next": "@next"}
+ ]
+}

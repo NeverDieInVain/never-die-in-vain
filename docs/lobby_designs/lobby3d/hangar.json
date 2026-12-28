@@ -1,0 +1,258 @@
+{
+ "room": "hangar",
+ "floor": [
+  [
+   240,
+   560,
+   1060,
+   390
+  ],
+  [
+   610,
+   280,
+   320,
+   290
+  ]
+ ],
+ "props": [
+  {
+   "label": "TSF",
+   "kind": "furn",
+   "rect": [
+    700,
+    380,
+    140,
+    190
+   ],
+   "facing": "S",
+   "height": 420
+  },
+  {
+   "label": "gantry",
+   "kind": "furn",
+   "rect": [
+    626,
+    380,
+    58,
+    190
+   ],
+   "facing": "S",
+   "height": 300
+  },
+  {
+   "label": "gantry",
+   "kind": "furn",
+   "rect": [
+    856,
+    380,
+    58,
+    190
+   ],
+   "facing": "S",
+   "height": 300
+  },
+  {
+   "label": "crates",
+   "kind": "furn",
+   "rect": [
+    260,
+    580,
+    170,
+    70
+   ],
+   "facing": "S",
+   "height": 60
+  },
+  {
+   "label": "crates",
+   "kind": "furn",
+   "rect": [
+    1110,
+    580,
+    170,
+    70
+   ],
+   "facing": "S",
+   "height": 60
+  },
+  {
+   "label": "crates",
+   "kind": "furn",
+   "rect": [
+    260,
+    860,
+    130,
+    70
+   ],
+   "facing": "N",
+   "height": 55
+  },
+  {
+   "label": "crates",
+   "kind": "furn",
+   "rect": [
+    1150,
+    860,
+    130,
+    70
+   ],
+   "facing": "N",
+   "height": 55
+  },
+  {
+   "label": "workbench",
+   "kind": "furn",
+   "rect": [
+    930,
+    880,
+    200,
+    60
+   ],
+   "facing": "N",
+   "height": 45
+  },
+  {
+   "label": "TSF TERMINAL",
+   "kind": "use",
+   "rect": [
+    905,
+    620,
+    100,
+    57
+   ],
+   "facing": "S",
+   "height": 45
+  },
+  {
+   "label": "stair post",
+   "kind": "furn",
+   "rect": [
+    636,
+    905,
+    24,
+    24
+   ],
+   "facing": "S",
+   "height": 80
+  },
+  {
+   "label": "stair post",
+   "kind": "furn",
+   "rect": [
+    884,
+    905,
+    24,
+    24
+   ],
+   "facing": "S",
+   "height": 80
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    430,
+    880,
+    48,
+    48
+   ],
+   "facing": "S",
+   "height": 60
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    1080,
+    600,
+    48,
+    48
+   ],
+   "facing": "S",
+   "height": 60
+  }
+ ],
+ "seats": [],
+ "doors": [
+  {
+   "id": "lounge",
+   "label": "LOUNGE",
+   "leads": "Lounge",
+   "side": "S",
+   "c": 770.0,
+   "w": 160,
+   "line": 950,
+   "heavy": true,
+   "to": "lounge",
+   "to_door": "hangar"
+  }
+ ],
+ "uses": [
+  {
+   "label": "TSF TERMINAL",
+   "at": [
+    955,
+    720
+   ],
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   770,
+   860
+  ],
+  [
+   730,
+   840
+  ],
+  [
+   810,
+   840
+  ],
+  [
+   720,
+   800
+  ],
+  [
+   820,
+   800
+  ],
+  [
+   770,
+   800
+  ],
+  [
+   560,
+   780
+  ],
+  [
+   1060,
+   790
+  ]
+ ],
+ "stands": [],
+ "name": "THE HANGAR",
+ "points": {
+  "bay": [
+   770,
+   575
+  ]
+ },
+ "face_h": 480,
+ "plan": "lobby3d",
+ "decor": [],
+ "zones": [
+  {
+   "rect": [
+    630,
+    600,
+    280,
+    180
+   ],
+   "label": "BAY APRON"
+  }
+ ],
+ "signs": [],
+ "lamps": []
+}

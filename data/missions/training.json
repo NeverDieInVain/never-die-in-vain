@@ -1,0 +1,66 @@
+{
+ "id": "training",
+ "name": "TSF BASIC FLIGHT (KURENAI'S SIMULATOR)",
+ "name_ja": "戦術機基本操縦訓練",
+ "difficulty": "E",
+ "difficulty_name": "SIMULATOR - OPTIONAL",
+ "simulation": true,
+ "order": 9,
+ "category": "training",
+ "description": "Optional, any time, alone or with the others in your lobby: the simulator, as your own pilot. (The story's tutorials are PROLOGUE I and II on the STORY board; this is the refresher.) Captain Kurenai on the radio. Start on your feet and learn the machine one step at a time: look, walk, jump, hover, boost, then NOE flight and terrain-follow, the laser ceiling, and finally live fire on the range with your two AC Type 87s: plain painted training dummies, standing still. Nothing here can kill you for real. Next: ADVANCED MANOEUVRES, then COMBAT SURVIVAL, then CLOSE COMBAT.",
+ "steps": [
+  "WALK",
+  "JUMP",
+  "HOVER",
+  "BOOST",
+  "NOE",
+  "GUNNERY"
+ ],
+ "slides": [
+  {
+   "step": -1,
+   "title": "SIMULATOR: TSF BASIC FLIGHT",
+   "show": "overview",
+   "lines": [
+    "tr1"
+   ]
+  },
+  {
+   "step": 0,
+   "title": "PROGRAMME",
+   "show": "params",
+   "lines": [
+    "tr2",
+    "tr3"
+   ]
+  }
+ ],
+ "briefing": [
+  {"line": "tr1", "title": "TSF BASIC FLIGHT", "slide": {"kind": "cover", "head": "TSF BASIC FLIGHT", "sub": "CAPT. KURENAI'S SIMULATOR", "figs": ["walk", "leap", "hover", "noe"], "points": ["Walking and jumping on the legs", "Hovering and boosting on the jump units", "NOE flight, low and fast", "Gunnery on the range"]}},
+  {"line": "tr2", "title": "PROGRAMME", "slide": {"kind": "cards", "head": "WHAT YOU'LL FLY", "cards": [{"pic": "walk", "name": "WALK", "key": "W A S D"}, {"pic": "leap", "name": "JUMP", "key": "SPACE"}, {"pic": "hover", "name": "JUMP MODE", "key": "SPACE twice"}, {"pic": "skim", "name": "BOOST", "key": "hold SHIFT"}, {"pic": "noe", "name": "NOE FLIGHT", "key": "CTRL"}, {"pic": "shot", "name": "GUNNERY", "key": "LEFT / RIGHT CLICK"}]}},
+  {"line": "tr3", "title": "IN THE SIMULATOR", "slide": {"kind": "cover", "head": "IN THE SIMULATOR", "sub": "CAPT. KURENAI'S SIMULATOR", "figs": ["stand", "down"], "points": ["Crash, and that step starts again", "Do what she asks and it moves straight on", "Your guns stay SAFE until the range", "F1 shows every key"]}}
+ ],
+ "formations": [],
+ "params": [
+  [
+   "MODE",
+   "Simulator: no casualties. Lose the machine and the step restarts"
+  ],
+  [
+   "PROGRAMME",
+   "Walk  >  jump  >  hover  >  boost  >  NOE  >  terrain-follow  >  laser ceiling  >  gunnery"
+  ],
+  [
+   "LASER CEILING",
+   "Simulated at 80 m above the ground"
+  ],
+  [
+   "WEAPONS",
+   "AC Type 87 in each hand, SAFE until the range"
+  ],
+  [
+   "TARGETS",
+   "Static training dummies"
+  ]
+ ]
+}

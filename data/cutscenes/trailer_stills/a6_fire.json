@@ -1,0 +1,128 @@
+{
+ "title": "TRAILER STILL a6_fire",
+ "about": "an A-6 in the surf firing up the beach",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "a6",
+   "kind": "a6",
+   "seabed": true,
+   "mid": 8,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      120
+     ],
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 200,
+   "area": [
+    260,
+    90
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -150
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -144
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 1.2,
+   "do": "fire",
+   "actor": "a6",
+   "target": [
+    0,
+    0,
+    -140
+   ],
+   "dur": 2.0,
+   "rate": 8,
+   "spread": 30,
+   "from": {
+    "actor": "a6",
+    "offset": [
+     0,
+     9,
+     -3
+    ]
+   },
+   "col": "#ffd27a"
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    -14,
+    3,
+    96
+   ],
+   "look": [
+    0,
+    9,
+    120
+   ],
+   "fov": 44,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    -14,
+    3,
+    96
+   ],
+   "look": [
+    0,
+    9,
+    120
+   ],
+   "fov": 44,
+   "roll": 0
+  }
+ ]
+}

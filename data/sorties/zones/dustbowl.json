@@ -1,0 +1,401 @@
+{
+ "_doc": "Places by ROLE for the modular sorties on THE DUSTBOWL (data/zones/dustbowl.json). Hand-written by tools/sortie/gen_cull.py (edit that and re-run it). The flight comes in from the southern rim (FARP Sunada, the rim post); \"cull\" is THE CULL's table (SortieGen._cull_layout): the spots a pack, a Laser-class station or a Fort-class can stand on and the sectors the lead sweeps with nothing to go on.",
+ "zone": "dustbowl",
+ "open": {"start": [-400, 9200], "heading": [-600, 1800], "name": "SUNADA", "map": "THE DUSTBOWL"},
+ "chaff_allowed": true,
+ "names": {
+  "front_name": "THE MASSIF",
+  "front_name_ja": "山塊",
+  "farp_name": "FARP SUNADA",
+  "post_name": "THE RIM POST",
+  "alt_name": "THE RIM POST",
+  "basin_name": "THE BASIN",
+  "basin_name_ja": "盆地"
+ },
+ "start": {
+  "farp": {
+   "x": 500.0,
+   "z": 12600.0,
+   "yaw": 0.0,
+   "ground": true,
+   "home": "farp",
+   "name": "FARP SUNADA",
+   "name_ja": "砂田前進補給点"
+  },
+  "post": {
+   "x": -4000.0,
+   "z": 13000.0,
+   "yaw": 20.0,
+   "ground": true,
+   "home": "post",
+   "name": "THE RIM POST",
+   "name_ja": "外縁補給所"
+  }
+ },
+ "rtb": {
+  "farp": [
+   [
+    400,
+    9800
+   ]
+  ],
+  "post": [
+   [
+    -3300,
+    10200
+   ]
+  ]
+ },
+ "_rtb_doc": "The way home from the basin, home itself not in it (rtb.<start>.out is it reversed: the way out).",
+ "front": {
+  "line": [
+   [
+    -8000,
+    -5200
+   ],
+   [
+    -4000,
+    -4800
+   ],
+   [
+    0,
+    -5000
+   ],
+   [
+    4000,
+    -4700
+   ],
+   [
+    8000,
+    -5000
+   ]
+  ],
+  "front_dir": [
+   0,
+   -1
+  ],
+  "c": [
+   0,
+   -5000
+  ],
+  "name": "THE MASSIF",
+  "name_ja": "山塊"
+ },
+ "battery": {
+  "guns": [
+   0,
+   15200
+  ],
+  "rockets": [
+   -2000,
+   14400
+  ]
+ },
+ "exit": {
+  "safe_line": [
+   0,
+   9000
+  ],
+  "extract": [
+   500,
+   12600
+  ],
+  "extract_alt": [
+   -4000,
+   13000
+  ],
+  "extract_alt_name": "THE RIM POST",
+  "divert_from": [
+   0,
+   5000
+  ]
+ },
+ "cull": {
+  "_doc": "THE CULL (data/sorties/cull/, SortieGen._cull_layout, scripts/sortie_hunt.gd's cull mode): spots {id, name, at [x, z], high} where a pack, a Laser-class station or cluster, or a Fort-class stands (picked in a seeded order, 2 km apart, none within 3 km of the start); sectors {name, c, r} the lead sweeps when it has no report to go on.",
+  "spots": [
+   {
+    "id": "bad_w",
+    "name": "THE WEST BADLANDS",
+    "at": [
+     -2000,
+     9000
+    ]
+   },
+   {
+    "id": "bad_c",
+    "name": "THE BADLANDS",
+    "at": [
+     1000,
+     8000
+    ]
+   },
+   {
+    "id": "bad_e",
+    "name": "THE EAST BADLANDS",
+    "at": [
+     6000,
+     7600
+    ]
+   },
+   {
+    "id": "bad_sw",
+    "name": "THE SOUTH-WEST GULLIES",
+    "at": [
+     -5000,
+     7000
+    ]
+   },
+   {
+    "id": "bad_ce",
+    "name": "THE DRY WASH",
+    "at": [
+     4200,
+     6200
+    ]
+   },
+   {
+    "id": "bad_nw",
+    "name": "THE DUNES",
+    "at": [
+     -1000,
+     6000
+    ]
+   },
+   {
+    "id": "city_w",
+    "name": "THE CITY'S WEST EDGE",
+    "at": [
+     -3000,
+     3200
+    ]
+   },
+   {
+    "id": "city_e",
+    "name": "THE CITY'S EAST EDGE",
+    "at": [
+     2000,
+     3000
+    ]
+   },
+   {
+    "id": "city_n",
+    "name": "NORTH OF THE CITY",
+    "at": [
+     1000,
+     -1000
+    ]
+   },
+   {
+    "id": "city_nw",
+    "name": "THE NORTH-WEST FLATS",
+    "at": [
+     -3000,
+     -2000
+    ]
+   },
+   {
+    "id": "foot_e",
+    "name": "UNDER THE MASSIF (EAST)",
+    "at": [
+     2000,
+     -3000
+    ]
+   },
+   {
+    "id": "foot_w",
+    "name": "UNDER THE MASSIF (WEST)",
+    "at": [
+     -3000,
+     -4000
+    ]
+   },
+   {
+    "id": "foot_ne",
+    "name": "THE CANYON'S MOUTH",
+    "at": [
+     4000,
+     -4000
+    ]
+   },
+   {
+    "id": "ridge_bench",
+    "name": "THE SCRAPED BENCHES",
+    "at": [
+     -6000,
+     -2000
+    ],
+    "high": true
+   },
+   {
+    "id": "west_floor",
+    "name": "THE WEST FLOOR",
+    "at": [
+     -5000,
+     4000
+    ]
+   },
+   {
+    "id": "mesa_w",
+    "name": "THE MESA'S WEST STEP",
+    "at": [
+     4000,
+     1000
+    ],
+    "high": true
+   },
+   {
+    "id": "canyon_n",
+    "name": "THE CANYON FLOOR",
+    "at": [
+     7000,
+     -2000
+    ]
+   },
+   {
+    "id": "mesa_top",
+    "name": "THE HIGH MESA",
+    "at": [
+     8100,
+     3050
+    ],
+    "high": true,
+    "jit": 70,
+    "lasers_only": true
+   }
+  ],
+  "sectors": [
+   {
+    "name": "THE BADLANDS",
+    "c": [
+     0,
+     7500
+    ],
+    "r": 2800
+   },
+   {
+    "name": "THE CITY",
+    "c": [
+     -600,
+     1800
+    ],
+    "r": 2600
+   },
+   {
+    "name": "THE WEST RIDGES",
+    "c": [
+     -5800,
+     0
+    ],
+    "r": 2700
+   },
+   {
+    "name": "THE MESAS",
+    "c": [
+     6200,
+     1500
+    ],
+    "r": 2700
+   },
+   {
+    "name": "THE MASSIF'S FOOT",
+    "c": [
+     0,
+     -3500
+    ],
+    "r": 2700
+   }
+  ],
+  "firebase": {
+   "at": [
+    -500,
+    10200
+   ],
+   "face": 0.0,
+   "r": 350.0,
+   "pop": 60,
+   "name": "FIREBASE HAGANE",
+   "name_ja": "鋼火力基地",
+   "allies": [
+    {
+     "name": "fb_guns",
+     "type": "howitzer",
+     "count": 4,
+     "offset": [
+      0.0,
+      140.0
+     ],
+     "spacing": 60.0,
+     "orders": "hold"
+    },
+    {
+     "name": "fb_rockets",
+     "type": "mlrs",
+     "count": 2,
+     "offset": [
+      -300.0,
+      180.0
+     ],
+     "spacing": 50.0,
+     "orders": "hold"
+    },
+    {
+     "name": "fb_tanks",
+     "type": "mbt",
+     "count": 3,
+     "offset": [
+      0.0,
+      -200.0
+     ],
+     "spacing": 80.0,
+     "orders": "hold"
+    },
+    {
+     "name": "fb_ifv",
+     "type": "ifv",
+     "count": 2,
+     "offset": [
+      260.0,
+      -60.0
+     ],
+     "spacing": 50.0,
+     "orders": "hold"
+    }
+   ]
+  },
+  "cutoffs": [
+   {
+    "name": "THE WEST FLOOR",
+    "at": [
+     -4200,
+     5200
+    ],
+    "from": [
+     -3800,
+     3800
+    ]
+   },
+   {
+    "name": "THE DUNES",
+    "at": [
+     1000,
+     5500
+    ],
+    "from": [
+     1500,
+     4100
+    ]
+   },
+   {
+    "name": "THE CITY'S WEST RUINS",
+    "at": [
+     -2500,
+     600
+    ],
+    "from": [
+     -2700,
+     -800
+    ]
+   }
+  ]
+ }
+}

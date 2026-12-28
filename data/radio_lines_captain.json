@@ -1,0 +1,1759 @@
+{
+ "_doc": "THE CAPTAIN'S WING's lines (docs/sortie_modules.md; written by tools/sortie/gen_captain_lines.py: edit that and re-run it). st_cw_*: the radio (st_ prefix: the story's priority and crisis rules). Speakers: KU Capt. Kurenai (flies with the flight, leads it), CP, the flight (01 / 02 / 03, or their generated pilots' stand-ins: data/pilot_pool.json map), LN the line's company commander, AO a cut-off tank platoon, FD the artillery, FP the FARP. Record: STABILITY=0.5 node tools/voice/lines.mjs --prefix st_cw_.",
+ "lines": {
+  "st_cw_cp_scramble": {
+   "speaker": "CP",
+   "tags": "[urgent] [clipped] [commanding] [fast]",
+   "ja": "スクランブル、スクランブル！防衛線から戦術機の支援要請！クレナイ小隊、発進を許可！急げ！",
+   "en": "Scramble, scramble! The line is calling for TSF! Kurenai's wing, you're cleared! Go!",
+   "say": "スクランブル、スクランブル！ぼうえいせんからせんじゅつきの支援要請！クレナイしょうたい、発進を許可！急げ！",
+   "settings": {
+    "stability": 0.5,
+    "style": 0.4,
+    "use_speaker_boost": true
+   },
+   "salt": "pro2",
+   "pace": 1.12,
+   "max_gap": 0.15
+  },
+  "st_cw_ku_scramble": {
+   "salt": "2",
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [commanding] [urgent]",
+   "ja": "各機、私に続け！低く、速く！防衛線へ向かうわよ！",
+   "en": "All units, on me! Low and fast! We're going to the line!",
+   "say": "かっき、私に続け！低く、速く！ぼうえいせんへ向かうわよ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ku_farp": {
+   "salt": "3",
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[confident] [crisp]",
+   "ja": "補給は済んだわね？よし。防衛線まではひとっ飛びよ。私から離れないで。",
+   "en": "Topped up? Good. It's a short hop to the line. Stay close to me.",
+   "say": "補給は済んだわね？よし。ぼうえいせんまではひとっ飛びよ。私から離れないで。"
+  },
+  "st_cw_fp_go": {
+   "speaker": "FP",
+   "tags": "[shouting] [urgent] [fast]",
+   "ja": "ホース外した、満タンだ！行け、行け！大尉、ご武運を！",
+   "en": "Hoses off, you're full! Go, go! Good luck, Captain!",
+   "say": "ホース外した、満タンだ！行け、行け！たいい、ご武運を！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ku_patrol": {
+   "v4_tag": "[wry]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[calm] [confident] [dry]",
+   "ja": "今日も防衛線の巡回よ。目を離さないで。静かな日ほど、牙をむいてくるものだから。",
+   "en": "Another walk along the line. Keep your eyes open: the quiet days are the ones that bite.",
+   "say": "今日もぼうえいせんの巡回よ。目を離さないで。静かな日ほど、牙をむいてくるものだから。"
+  },
+  "st_cw_02_patrol": {
+   "speaker": "02",
+   "tags": "[tense] [quiet]",
+   "ja": "…静かすぎますね。地震計、ずっと鳴ってるって。",
+   "en": "...It's too quiet. They say the seismic's been ringing all morning."
+  },
+  "st_cw_cp_call": {
+   "speaker": "CP",
+   "tags": "[urgent] [clipped] [focused]",
+   "ja": "大尉、こちらCP！防衛線が敵の動きを報告！予定変更、そちらへ向かってください！",
+   "en": "Captain, CP! The line reports enemy movement! Change of plan: get over there!",
+   "say": "たいい、こちらシーピー！ぼうえいせんが敵の動きを報告！予定変更、そちらへ向かってください！",
+   "settings": {
+    "stability": 0.5,
+    "style": 0.4,
+    "use_speaker_boost": true
+   },
+   "salt": "pro1"
+  },
+  "st_cw_ku_copy": {
+   "salt": "2",
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [commanding] [urgent]",
+   "ja": "了解！各機、散歩はおしまい！私に続け！",
+   "en": "Copy! All units, the stroll's over! On me!",
+   "say": "りょうかい！かっき、さんぽはおしまい！私に続け！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ku_tease": {
+   "v4_tag": "[wry]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[teasing] [warm] [confident]",
+   "ja": "生きて帰ったら夕食をおごるわ。死んだら…本気で怒るから。",
+   "en": "Come back alive and I'll buy you dinner. Die, and... I'll be very cross with you."
+  },
+  "st_cw_02_tease": {
+   "speaker": "02",
+   "tags": "[dry] [deadpan]",
+   "ja": "騙されないで。大尉が誰かにおごったところ、見たことないから。",
+   "en": "Don't fall for it. Nobody's ever seen her buy anyone dinner.",
+   "say": "騙されないで。たいいが誰かにおごったところ、見たことないから。",
+   "salt": "3",
+   "settings": {
+    "stability": 0.3
+   }
+  },
+  "st_cw_03_transit": {
+   "speaker": "03",
+   "tags": "[nervous] [fast] [hopeful]",
+   "ja": "大尉が一緒なら…大丈夫、ですよね？ね？",
+   "en": "With the Captain along... it'll be fine, right? Right?",
+   "say": "たいいが一緒なら…大丈夫、ですよね？ね？",
+   "salt": "3",
+   "settings": {
+    "stability": 0.3
+   }
+  },
+  "st_cw_ku_overwatch": {
+   "v4_tag": "[serious]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[crisp] [commanding]",
+   "ja": "各機、区画の後ろで待機。防衛線の様子を見る。",
+   "en": "All units, hold behind the sector. We watch the line.",
+   "say": "かっき、くかくの後ろで待機。ぼうえいせんの様子を見る。"
+  },
+  "st_cw_cp_charge": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "CP",
+   "tags": "[alarmed] [urgent] [clipped] [commanding] [fast]",
+   "ja": "震動警報！突撃級の群れが突撃を開始！防衛線へ一直線です！塹壕に届く前に迎撃してください！",
+   "en": "Seismic alert! A Destroyer-class charge! Straight for the line! Intercept it before it reaches the trench!",
+   "say": "しんどう警報！とつげききゅうのむれが突撃を開始！ぼうえいせんへ一直線です！ざんごうに届く前にげいげきしてください！",
+   "settings": {
+    "stability": 0.5,
+    "style": 0.4,
+    "use_speaker_boost": true
+   },
+   "salt": "cp3",
+   "pace": 1.12,
+   "max_gap": 0.15
+  },
+  "st_cw_ln_charge": {
+   "speaker": "LN",
+   "tags": "[panicked] [shouting] [desperate]",
+   "ja": "突撃級がこっちへ一直線だ！そこにいるなら今だ！今しかない！",
+   "en": "Destroyer-class coming straight at us! If you're out there, it's now! Now or never!",
+   "say": "とつげききゅうがこっちへ一直線だ！そこにいるなら今だ！今しかない！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "to": "flight",
+   "body": "gen",
+   "salt": "fl1"
+  },
+  "st_cw_ku_charge": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [fierce] [commanding] [urgent]",
+   "ja": "来たわね！各機、側面に回り込む、NOE！後ろから叩く、正面には絶対に立たないこと！",
+   "en": "Here they come! All units, round their flank, NOE! We hit them from behind: never, ever stand in front of them!",
+   "say": "来たわね！かっき、側面に回り込む、エヌオーイー！後ろから叩く、正面には絶対に立たないこと！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   },
+   "salt": "3"
+  },
+  "st_cw_01_charge": {
+   "speaker": "01",
+   "tags": "[alarmed] [shouting] [urgent]",
+   "ja": "突撃級！進路に入らないで、横から行くわよ！",
+   "en": "Destroyer-class! Stay out of their path, we go in from the side!",
+   "say": "とつげききゅう！進路に入らないで、横から行くわよ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ku_past": {
+   "salt": "2",
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [urgent] [breathless]",
+   "ja": "抜けた！このまま低く、奴らの背中へ！",
+   "en": "We're past them! Stay low, onto their backs!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ku_turn": {
+   "salt": "2",
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [fierce] [commanding]",
+   "ja": "今よ！反転、跳躍モード！背中を撃ちなさい！",
+   "en": "Now! Come about, jump mode! Shoot them in the back!",
+   "say": "今よ！はんてん、ちょうやくモード！背中を撃ちなさい！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_02_thin": {
+   "speaker": "02",
+   "tags": "[shouting] [urgent] [focused]",
+   "ja": "減ってきた！このまま押して！",
+   "en": "They're thinning out! Keep pushing!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_03_close": {
+   "speaker": "03",
+   "tags": "[panicked] [shouting] [fast]",
+   "ja": "線に近すぎる！もう塹壕が見えてるよ！",
+   "en": "They're too close to the line! I can see the trench!",
+   "say": "線に近すぎる！もうざんごうが見えてるよ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ku_enough": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [commanding] [relieved]",
+   "ja": "もう十分！残りは防衛線に任せる！離脱、私に続け！",
+   "en": "That's enough! The line can take the rest! Break off, on me!",
+   "say": "もう十分！残りはぼうえいせんに任せる！りだつ、私に続け！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_cp_breach": {
+   "speaker": "CP",
+   "tags": "[alarmed] [urgent] [clipped] [grim] [fast]",
+   "ja": "塹壕に到達！防衛線、突破されました！",
+   "en": "They've reached the trench! The line is breached!",
+   "say": "ざんごうに到達！ぼうえいせん、突破されました！",
+   "settings": {
+    "stability": 0.5,
+    "style": 0.4,
+    "use_speaker_boost": true
+   },
+   "salt": "pro2",
+   "pace": 1.12,
+   "max_gap": 0.15
+  },
+  "st_cw_ku_breach": {
+   "salt": "3",
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [furious] [shouting] [urgent]",
+   "ja": "くっ…！追いかけて！線の内側で仕留めるわよ！",
+   "en": "Damn it...! After them! We finish them inside the line!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ln_held": {
+   "speaker": "LN",
+   "tags": "[breathless] [exhausted] [relieved]",
+   "ja": "鉄条網で止まった…まだ生きてる。助かった。",
+   "en": "They broke on the wire... We're still alive. Thank you.",
+   "say": "てつじょうもうで止まった…まだ生きてる。助かった。",
+   "to": "flight",
+   "body": "gen",
+   "salt": "fl1"
+  },
+  "st_cw_ln_bloody": {
+   "speaker": "LN",
+   "tags": "[exhausted] [grim] [hoarse]",
+   "ja": "…何人やられた…。それでも、線は残った。礼を言う。",
+   "en": "...How many did we lose... The line's still here, though. Thank you."
+  },
+  "st_cw_cp_probe": {
+   "speaker": "CP",
+   "tags": "[urgent] [crisp] [focused]",
+   "ja": "マークした区画で、防衛線が威力偵察を迎撃中。支援を許可します。押し返してください！",
+   "en": "The line is fighting off a probe at the marked sector. You're cleared to support. Push it back!",
+   "say": "マークしたくかくで、ぼうえいせんがいりょくていさつをげいげき中。支援を許可します。押し返してください！",
+   "salt": "pro1",
+   "settings": {
+    "stability": 0.5,
+    "style": 0.4,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ln_probe": {
+   "speaker": "LN",
+   "tags": "[panicked] [shouting] [desperate]",
+   "ja": "鉄条網に取り付かれた！機関銃、撃ち続けろ！どこにいる！",
+   "en": "They're in the wire! Machine guns, keep firing! Where are you?!",
+   "say": "てつじょうもうに取り付かれた！機関銃、撃ち続けろ！どこにいる！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "to": "flight",
+   "body": "gen",
+   "salt": "fl1"
+  },
+  "st_cw_ku_probe": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [commanding] [fierce]",
+   "ja": "各機、防衛線に降りる！跳躍モード、鉄条網の奴らから片付けなさい！",
+   "en": "All units, down on the line! Jump mode: clear the ones in the wire first!",
+   "say": "かっき、ぼうえいせんに降りる！ちょうやくモード、てつじょうもうの奴らから片付けなさい！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   },
+   "salt": "3"
+  },
+  "st_cw_ln_welcome": {
+   "speaker": "LN",
+   "tags": "[shouting] [elated] [fierce]",
+   "ja": "戦術機が来たぞ！思い知らせてやれ！",
+   "en": "The TSF are here! Give 'em hell!",
+   "say": "せんじゅつきが来たぞ！思い知らせてやれ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_02_probe": {
+   "speaker": "02",
+   "tags": "[shouting] [focused] [urgent]",
+   "ja": "鉄条網に群がってる！片っ端から撃つ！",
+   "en": "They're piled up in the wire! Shooting everything!",
+   "say": "てつじょうもうに群がってる！片っ端から撃つ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ku_more": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [fierce] [urgent]",
+   "ja": "第二波！手を緩めないで！",
+   "en": "Second wave! Don't let up!",
+   "say": "だいには！手を緩めないで！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   },
+   "salt": "3"
+  },
+  "st_cw_ln_repulsed": {
+   "speaker": "LN",
+   "tags": "[breathless] [disbelief] [relieved]",
+   "ja": "引いていく…持ちこたえた。本当に持ちこたえたぞ…！",
+   "en": "They're pulling back... we held. We actually held...!"
+  },
+  "st_cw_cp_lasers": {
+   "speaker": "CP",
+   "tags": "[alarmed] [urgent] [clipped] [fast]",
+   "ja": "威力偵察の後方にレーザー級！高地へ前進中です！取られたら防衛線は空を失います、狩ってください！",
+   "en": "Laser-class behind the probe! They're moving up to the high ground! If they get there the line loses the sky: hunt them!",
+   "say": "いりょくていさつのこうほうにレーザー級！高地へ前進中です！取られたらぼうえいせんは、そらを失います、狩ってください！",
+   "settings": {
+    "stability": 0.5,
+    "style": 0.4,
+    "use_speaker_boost": true
+   },
+   "salt": "pro2",
+   "pace": 1.12,
+   "max_gap": 0.15
+  },
+  "st_cw_ku_lasers": {
+   "v4_tag": "[serious]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [commanding] [intense]",
+   "ja": "ちょっとしたレーザーヤークトね。各機、地を這って、射線の下へ！必要以上に、一メートルも上がらないこと！",
+   "en": "A little Laserjagd, then. All units, hug the ground, under their sight! Not one metre higher than you need!",
+   "say": "ちょっとしたレーザーヤークトね。かっき、地を這って、射線の下へ！必要以上に、一メートルも上がらないこと！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   },
+   "salt": "3"
+  },
+  "st_cw_03_lzwhy": {
+   "speaker": "03",
+   "tags": "[panicked] [shouting] [frustrated]",
+   "ja": "なんでいつも、撃ち返してくる奴らばっかり！",
+   "en": "Why is it always the ones that shoot back?!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ku_lzin": {
+   "v4_tag": "[grim]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [fierce] [commanding]",
+   "ja": "いたわ！跳躍モード、突入！一体残らず仕留める！",
+   "en": "There they are! Jump mode, go in! Every last one of them dies!",
+   "say": "いたわ！ちょうやくモード、突入！一体残らず仕留める！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   },
+   "salt": "2"
+  },
+  "st_cw_01_lzin": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent] [focused]",
+   "ja": "レーザー級を視認！行きます！",
+   "en": "Laser-class in sight! Going in!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ku_lzdone": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[breathless] [relieved] [fierce]",
+   "ja": "最後の一体よ！防衛線の空は取り戻したわ！",
+   "en": "That's the last of them! The sky over the line is ours again!",
+   "say": "さいごの一体よ！ぼうえいせんのそらは、取り戻したわ！",
+   "salt": "4",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "st_cw_cp_flank": {
+   "speaker": "CP",
+   "tags": "[alarmed] [urgent] [clipped] [fast]",
+   "ja": "待ってください、別の群れが！防衛線の端を回り込んでいます！威力偵察は陽動です！",
+   "en": "Wait, another group! They're going round the end of the line! The probe was a feint!",
+   "say": "待ってください、別のむれが！ぼうえいせんの端を回り込んでいます！いりょくていさつはようどうです！",
+   "settings": {
+    "stability": 0.5,
+    "style": 0.4,
+    "use_speaker_boost": true
+   },
+   "salt": "pro2",
+   "pace": 1.12,
+   "max_gap": 0.15
+  },
+  "st_cw_ku_flank": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [furious] [commanding]",
+   "ja": "小賢しいわね！各機、続け！塹壕の後ろに回られる前に遮断する！",
+   "en": "Clever little things...! All units, with me! We cut them off before they get behind the trench!",
+   "say": "こざかしいわね！かっき、続け！ざんごうの後ろに回られる前にしゃだんする！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   },
+   "salt": "4"
+  },
+  "st_cw_ln_flank": {
+   "speaker": "LN",
+   "tags": "[panicked] [screaming] [desperate]",
+   "ja": "後ろに何かいる！側面だ、側面から来るぞ！",
+   "en": "Something's behind us! The flank, they're coming round the flank!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_03_flank": {
+   "speaker": "03",
+   "tags": "[panicked] [shouting] [fast]",
+   "ja": "線の後ろに？！どうやって回り込んだのよ！",
+   "en": "Behind the line?! How did they get round?!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_cp_breachin": {
+   "speaker": "CP",
+   "tags": "[alarmed] [urgent] [clipped] [grim] [fast]",
+   "ja": "区画が突破されました！BETAが塹壕線の内側に！守備隊が蹂躙されています！",
+   "en": "The sector's been breached! BETA inside the trench line! The garrison's being overrun!",
+   "say": "くかくが突破されました！BETAがざんごう線の内側に！守備隊が蹂躙されています！",
+   "settings": {
+    "stability": 0.5,
+    "style": 0.4,
+    "use_speaker_boost": true
+   },
+   "salt": "pro2",
+   "pace": 1.12,
+   "max_gap": 0.15
+  },
+  "st_cw_ku_breachin": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [commanding] [urgent]",
+   "ja": "なら塞ぐまでよ！各機、突破口へ！塹壕にはまだ兵がいる、撃つ先に気をつけて！",
+   "en": "Then we plug it! All units, into the gap! There are still men in those trenches, watch where you shoot!",
+   "say": "なら塞ぐまでよ！かっき、突破口へ！ざんごうにはまだ兵がいる、撃つ先に気をつけて！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   },
+   "salt": "3"
+  },
+  "st_cw_ln_inside": {
+   "speaker": "LN",
+   "tags": "[screaming] [terrified] [desperate]",
+   "ja": "塹壕に入ってきた！入ってきたぞ！引き剥がせ…ぎゃあああっ！",
+   "en": "They're in the trench! They're IN! Get them off— AAAGH!",
+   "say": "ざんごうに入ってきた！入ってきたぞ！引き剥がせ…ぎゃあああっ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ln_plugged": {
+   "speaker": "LN",
+   "tags": "[breathless] [shaken] [relieved]",
+   "ja": "…塞がった。突破口は塞がった…。ありがとう、本当に…。",
+   "en": "...It's closed. The gap's closed... Thank you. Truly..."
+  },
+  "st_cw_cp_cutoff": {
+   "speaker": "CP",
+   "tags": "[alarmed] [urgent] [clipped] [fast]",
+   "ja": "鉄条網の先で戦車小隊が孤立！履帯をやられて動けません！回収班が向かっています、援護してください！",
+   "en": "A tank platoon's cut off beyond the wire! Tracks gone, they can't move! Recovery's on its way: cover them!",
+   "say": "てつじょうもうの先で戦車しょうたいが孤立！履帯をやられて動けません！かいしゅう班が向かっています、援護してください！",
+   "salt": "pro2",
+   "settings": {
+    "stability": 0.5,
+    "style": 0.4,
+    "use_speaker_boost": true
+   },
+   "pace": 1.12,
+   "max_gap": 0.15
+  },
+  "st_cw_ku_cutoff": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [fierce] [commanding]",
+   "ja": "誰も置いていかない！各機、あの戦車を囲んで！何も近づけないで！",
+   "en": "Nobody gets left out there! All units, ring those tanks! Nothing gets near them!",
+   "say": "誰も置いていかない！かっき、あの戦車を囲んで！何も近づけないで！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   },
+   "salt": "3"
+  },
+  "st_cw_ao_help": {
+   "speaker": "AO",
+   "tags": "[panicked] [shouting] [desperate]",
+   "ja": "こちら孤立した小隊！動けない、囲まれる！頼む、早く来てくれ！",
+   "en": "This is the cut-off platoon! We can't move, they're closing in! Please, hurry!",
+   "say": "こちら孤立したしょうたい！動けない、囲まれる！頼む、早く来てくれ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_02_cutoff": {
+   "speaker": "02",
+   "tags": "[shouting] [urgent] [relieved]",
+   "ja": "戦車を確認！まだ撃ってる、生きてる！",
+   "en": "Tanks in sight! They're still firing, they're alive!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_cp_recovered": {
+   "speaker": "CP",
+   "tags": "[urgent] [relieved] [crisp]",
+   "ja": "回収班、小隊を確保！離脱します！防衛線まで下がってください！",
+   "en": "Recovery has the platoon! They're pulling out! Fall back to the line!",
+   "say": "かいしゅう班、しょうたいを確保！りだつします！ぼうえいせんまで下がってください！",
+   "salt": "pro2",
+   "settings": {
+    "stability": 0.5,
+    "style": 0.4,
+    "use_speaker_boost": true
+   },
+   "pace": 1.12,
+   "max_gap": 0.15
+  },
+  "st_cw_ao_thanks": {
+   "speaker": "AO",
+   "tags": "[breathless] [emotional] [shouting]",
+   "ja": "生きてる…生きてるぞ！この借りは必ず返す！",
+   "en": "Alive... we're alive! We owe you one, I swear it!",
+   "say": "生きてる…生きてるぞ！この借りは必ず返す！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "to": "flight",
+   "body": "gen",
+   "salt": "fl1"
+  },
+  "st_cw_cp_grapplers": {
+   "speaker": "CP",
+   "tags": "[alarmed] [urgent] [clipped] [fast]",
+   "ja": "威力偵察の先頭に要撃級！塹壕を食い破られます！",
+   "en": "Grappler-class leading the probe! They'll tear the trench apart!",
+   "say": "いりょくていさつの先頭にようげききゅう！ざんごうを食い破られます！",
+   "settings": {
+    "stability": 0.5,
+    "style": 0.4,
+    "use_speaker_boost": true
+   },
+   "salt": "pro2",
+   "pace": 1.12,
+   "max_gap": 0.15
+  },
+  "st_cw_ku_grapplers": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [intense] [commanding]",
+   "ja": "要撃級よ！距離を取って、あの腕に捕まらないこと！脚を撃ちなさい！",
+   "en": "Grappler-class! Keep your distance, don't let those arms get you! Shoot the legs!",
+   "say": "ようげききゅうよ！距離を取って、あの腕に捕まらないこと！脚を撃ちなさい！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   },
+   "salt": "4"
+  },
+  "st_cw_03_grappler": {
+   "speaker": "03",
+   "tags": "[panicked] [screaming] [fast]",
+   "ja": "でかい！でかすぎるって！",
+   "en": "It's huge! It's way too huge!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ku_second": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [fierce] [determined]",
+   "ja": "懲りないわね！再装填、もう一度行くわよ！",
+   "en": "They never learn! Reload, we go again!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   },
+   "salt": "3"
+  },
+  "st_cw_cp_leak": {
+   "speaker": "CP",
+   "tags": "[alarmed] [urgent] [clipped] [fast]",
+   "ja": "一部が突破！防衛線後方の砲兵陣地へ向かっています！",
+   "en": "Some of them slipped through! They're heading for the artillery battery behind the line!",
+   "say": "いちぶがとっぱ！ぼうえいせんこうほうのほうへいじんちへむかっています！",
+   "settings": {
+    "stability": 0.5,
+    "style": 0.4,
+    "use_speaker_boost": true
+   },
+   "salt": "pro3",
+   "pace": 1.12,
+   "max_gap": 0.15
+  },
+  "st_cw_fd_help": {
+   "speaker": "FD",
+   "tags": "[panicked] [shouting] [desperate]",
+   "ja": "こちら砲兵中隊、砲列にBETAが迫る！自衛手段がない、至急支援を！",
+   "en": "Battery here, BETA closing on our gun line! We can't defend ourselves, we need help NOW!",
+   "say": "こちらほうへいちゅうたい、ほうれつにBETAがせまる！じえいしゅだんがない、しきゅうしえんを！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "bt2"
+  },
+  "st_cw_ku_leak": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [fierce] [commanding]",
+   "ja": "させない！各機、追うわよ！NOE、全速！",
+   "en": "Not on my watch! All units, after them! NOE, full speed!",
+   "say": "させない！かっき、追うわよ！エヌオーイー、全速！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   },
+   "salt": "4"
+  },
+  "st_cw_ku_intercept": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [fierce] [commanding] [urgent]",
+   "ja": "来るわよ！各機、私に続け！前に出て迎え撃つ！",
+   "en": "Here they come! All units, on me! We meet them out front!",
+   "say": "来るわよっ！！かっき、私に続けぇっ！！前に出て、迎え撃つっ！！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   },
+   "salt": "4",
+   "_doc": "THE CAPTAIN'S WING: Kurenai takes the flight out to meet an awake formation rolling in on the post (Story's intercept; her take of st_sj_01_intercept while she leads: Story._lead_route)."
+  },
+  "st_cw_fd_thanks": {
+   "speaker": "FD",
+   "tags": "[breathless] [relieved] [shouting]",
+   "ja": "…助かった！砲兵陣地は無事だ！射撃任務、再開する！",
+   "en": "...You saved us! The battery's intact! Back in action, fire missions resuming!",
+   "say": "…たすかった！ほうへいじんちはぶじだ！しゃげきにんむ、さいかいする！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "bt2"
+  },
+  "st_cw_cp_charge2": {
+   "speaker": "CP",
+   "tags": "[alarmed] [urgent] [clipped] [fast]",
+   "ja": "また震動！突撃級の小集団、防衛線へ向かっています！",
+   "en": "Seismic again! A small Destroyer-class pack, heading for the line!",
+   "say": "またしんどう！とつげききゅうの小集団、ぼうえいせんへ向かっています！",
+   "settings": {
+    "stability": 0.5,
+    "style": 0.4,
+    "use_speaker_boost": true
+   },
+   "salt": "pro2",
+   "pace": 1.12,
+   "max_gap": 0.15
+  },
+  "st_cw_ku_charge2": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [fierce] [confident]",
+   "ja": "もう一曲踊るわよ！さっきと同じ、側面から！",
+   "en": "One more dance, then! Same as before: from the flank!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   },
+   "salt": "3"
+  },
+  "st_cw_ku_compdone": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[breathless] [relieved] [firm]",
+   "ja": "片付いたわね…。よし。全機、呼吸を整えて。",
+   "en": "That's them done... Good. All units, catch your breath.",
+   "say": "片付いたわね…。よし。ぜんき、呼吸を整えて。",
+   "salt": "3",
+   "settings": {
+    "stability": 0.3
+   }
+  },
+  "st_cw_ku_el_flank": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [fierce] [commanding] [urgent] [fast]",
+   "ja": "二番、三番、群れの側面へ！正面は私たちが持つ、横から削りなさい！",
+   "en": "Two, Three, onto the herd's flank! We hold the front, you tear into their side!",
+   "say": "にばんっ、さんばんっ！！むれの側面へっ！！正面は私たちが持つ、横から削りなさいっ！！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   }
+  },
+  "st_cw_ku_el_grapplers": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [urgent] [commanding] [intense] [fast]",
+   "ja": "二番、三番、要撃級が塹壕へ！前に出て崩しなさい、脚を狙って！",
+   "en": "Two, Three! Grappler-class going for the trench! Get out there and break them up, go for the legs!",
+   "say": "にばん、さんばんっ！！ようげききゅうがざんごうへっ！！前に出て崩しなさいっ、脚を狙ってっ！！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   }
+  },
+  "st_cw_ku_el_line": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [urgent] [commanding] [alarmed]",
+   "ja": "二番、三番、隣の区画が押されてる！行って、助けてあげて！",
+   "en": "Two, Three! The next sector's being overrun! Get over there and help them!",
+   "say": "にばん、さんばんっ！！となりのくかくが押されてるっ！！行って、助けてあげてっ！！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   }
+  },
+  "st_cw_ku_el_leak": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [furious] [commanding] [urgent]",
+   "ja": "二番、三番、線を抜けたのがいる！後ろよ、追いなさい！",
+   "en": "Two, Three! Some got through the line! They're behind us, run them down!",
+   "say": "にばん、さんばんっ！！線を抜けたのがいるっ！！後ろよ、追いなさいっ！！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   }
+  },
+  "st_cw_ku_el_low": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [alarmed] [commanding] [urgent] [fast]",
+   "ja": "二番、三番、高度を下げて！私の所へ戻りなさい、今すぐ！",
+   "en": "Two, Three, get low! Back on me, now!",
+   "say": "にばん、さんばんっ！！こうどを下げてっ！！私の所へ戻りなさい、今すぐっ！！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   }
+  },
+  "st_cw_ku_el_flank_12": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [fierce] [commanding] [urgent] [fast]",
+   "ja": "一番、二番、群れの側面へ！正面は私たちが持つ、横から削りなさい！",
+   "en": "One, Two, onto the herd's flank! We hold the front, you tear into their side!",
+   "say": "いちばんっ、にばんっ！！むれの側面へっ！！正面は私たちが持つ、横から削りなさいっ！！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   }
+  },
+  "st_cw_ku_el_grapplers_12": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [urgent] [commanding] [intense] [fast]",
+   "ja": "一番、二番、要撃級が塹壕へ！前に出て崩しなさい、脚を狙って！",
+   "en": "One, Two! Grappler-class going for the trench! Get out there and break them up, go for the legs!",
+   "say": "いちばん、にばんっ！！ようげききゅうがざんごうへっ！！前に出て崩しなさいっ、脚を狙ってっ！！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   }
+  },
+  "st_cw_ku_el_line_12": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [urgent] [commanding] [alarmed]",
+   "ja": "一番、二番、隣の区画が押されてる！行って、助けてあげて！",
+   "en": "One, Two! The next sector's being overrun! Get over there and help them!",
+   "say": "いちばん、にばんっ！！となりのくかくが押されてるっ！！行って、助けてあげてっ！！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   }
+  },
+  "st_cw_ku_el_leak_12": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [furious] [commanding] [urgent]",
+   "ja": "一番、二番、線を抜けたのがいる！後ろよ、追いなさい！",
+   "en": "One, Two! Some got through the line! They're behind us, run them down!",
+   "say": "いちばん、にばんっ！！線を抜けたのがいるっ！！後ろよ、追いなさいっ！！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   }
+  },
+  "st_cw_ku_el_low_12": {
+   "salt": "2",
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [alarmed] [commanding] [urgent] [fast]",
+   "ja": "一番、二番、高度を下げて！私の所へ戻りなさい、今すぐ！",
+   "en": "One, Two, get low! Back on me, now!",
+   "say": "いちばん、にばんっ！！こうどを下げてっ！！私の所へ戻りなさい、今すぐっ！！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   }
+  },
+  "st_cw_01_el_on_it": {
+   "speaker": "01",
+   "tags": "[urgent] [sharp] [breathless]",
+   "ja": "了解！二番、続いて！",
+   "en": "On it! Two, with me!"
+  },
+  "st_cw_01_el_rejoin": {
+   "speaker": "01",
+   "tags": "[breathless] [urgent] [relieved]",
+   "ja": "こっちは片付いた！一番、二番、そっちに戻る！",
+   "en": "Clear here! One and Two, coming back to you!"
+  },
+  "st_cw_cp_hold": {
+   "speaker": "CP",
+   "tags": "[urgent] [crisp]",
+   "ja": "大尉、防衛線から要請です。交代の中隊が着くまで、区画を維持してください。",
+   "en": "Captain, a request from the line: hold the sector until the relief company is up.",
+   "say": "たいい、ぼうえいせんから要請です。こうたいのちゅうたいが着くまで、くかくを維持してください。"
+  },
+  "st_cw_ku_hold": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [commanding] [determined]",
+   "ja": "維持する！各機、防衛線に降りて！交代は必ず来るわ！",
+   "en": "We'll hold! All units, down on the line! Relief is coming, I promise!",
+   "say": "維持する！かっき、ぼうえいせんに降りて！こうたいは必ず来るわ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_03_relief": {
+   "speaker": "03",
+   "tags": "[breathless] [emotional] [relieved]",
+   "ja": "交代が来た…！よかった、本当によかった…！",
+   "en": "The relief's here...! Thank god, oh thank god...!",
+   "say": "こうたいが来た…！よかった、本当によかった…！"
+  },
+  "st_cw_ku_sweep": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [commanding] [focused]",
+   "ja": "一度だけ、低空で通る！残りを片付けて、深追いはしないこと！",
+   "en": "One pass, low! Clean up what's left, and don't chase anything into the hills!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ku_rtb": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[tired] [warm] [firm]",
+   "ja": "各機、今日はここまで。私に続け、帰るわよ。",
+   "en": "All units, that's it for today. On me, we're going home.",
+   "say": "かっき、今日はここまで。私に続け、帰るわよ。"
+  },
+  "st_cw_ku_wd_clean": {
+   "v4_tag": "[warm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[warm] [tired] [teasing]",
+   "ja": "全員無事ね。…誇りに思うわ。二度は言わないから、よく聞いておきなさい。",
+   "en": "Everyone in one piece. ...I'm proud of you. I won't say it twice, so listen properly."
+  },
+  "st_cw_ku_wd_loss": {
+   "v4_tag": "[sad]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[grieving] [quiet] [firm]",
+   "ja": "…編隊を保って。残った私たちは帰る。泣くのは、地上に降りてからよ。",
+   "en": "...Keep formation. The rest of us are going home. We cry once we're on the ground."
+  },
+  "st_cw_ku_wd_withdraw": {
+   "v4_tag": "[grim]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[bitter] [quiet] [firm]",
+   "ja": "今日は力が足りなかった。それは私の責任よ。あなたたちのじゃない。",
+   "en": "We weren't enough today. That's on me. Not on you."
+  },
+  "st_cw_ku_wd_recall": {
+   "salt": "2",
+   "v4_tag": "[serious]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[pained] [quiet] [firm]",
+   "ja": "私の機体のせいで引き上げた。怒るなら私に怒りなさい。自分を責めないで。",
+   "en": "I pulled you out because of my machine. If you're angry, be angry with me. Don't blame yourselves."
+  },
+  "st_cw_ku_wd_early": {
+   "v4_tag": "[wry]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[tired] [dry] [warm]",
+   "ja": "任務は果たしたわ。私の機体が、壊れる日を選び間違えただけ。",
+   "en": "The job got done. My machine just picked a bad day to fall apart."
+  },
+  "st_cw_cp_abort": {
+   "speaker": "CP",
+   "tags": "[grim] [tired]",
+   "ja": "了解、撤退を承認します。…防衛線には、自力で持ちこたえてもらうしかありません。",
+   "en": "Copy, withdrawal approved. ...The line will have to hold on its own.",
+   "say": "了解、てったいを承認します。…ぼうえいせんには、自力で持ちこたえてもらうしかありません。"
+  },
+  "st_cw_ku_warn": {
+   "salt": "2",
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [pained] [shouting] [strained] [determined]",
+   "ja": "被弾した…！大したことない、まだ戦える！続けて！",
+   "en": "I'm hit...! It's nothing, I can still fight! Keep going!",
+   "say": "ひだんした…！大したことない、まだ戦える！続けて！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_01_warn": {
+   "speaker": "01",
+   "tags": "[alarmed] [shouting] [fast]",
+   "ja": "大尉！機体から煙が出てます！",
+   "en": "Captain! Your machine's smoking!",
+   "say": "たいい！機体から煙が出てます！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ku_recall": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [pained] [shouting] [strained] [urgent]",
+   "ja": "機体が、もう限界…！各機、撤退する！これは命令よ！私に続け、帰投！",
+   "en": "My machine's had it...! All units, we're pulling out! That's an order! On me, RTB!",
+   "say": "機体が、もう限界…！かっき、てったいする！これは命令よ！私に続け、きとう！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_cp_recall": {
+   "speaker": "CP",
+   "tags": "[alarmed] [urgent] [crisp]",
+   "ja": "了解、大尉。撤退を承認。小隊各機、大尉を連れて帰ってください！",
+   "en": "Copy, Captain. Recall approved. All units, bring the Captain home!",
+   "say": "了解、たいい。てったいを承認。しょうたいかっき、たいいを連れて帰ってください！"
+  },
+  "st_cw_03_protest": {
+   "speaker": "03",
+   "tags": "[desperate] [shouting] [crying]",
+   "ja": "でも、防衛線が…！見捨てるんですか！",
+   "en": "But the line...! We're just leaving them?!",
+   "say": "でも、ぼうえいせんが…！見捨てるんですか！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ku_protest": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [furious] [pained]",
+   "ja": "悪い一日のために、あなたたちを差し出すつもりはない！動きなさい！",
+   "en": "I won't trade you for one bad day! Move!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   },
+   "salt": "2"
+  },
+  "st_cw_ln_left": {
+   "speaker": "LN",
+   "tags": "[bitter] [tired] [grim]",
+   "ja": "…戦術機が引き上げるか。わかった。何とかする。いつものことだ。",
+   "en": "...The TSF are pulling out. Fine. We'll manage. We always do.",
+   "say": "…せんじゅつきが引き上げるか。わかった。何とかする。いつものことだ。"
+  },
+  "st_cw_ku_recall_ok": {
+   "v4_tag": "[grim]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[pained] [tired] [firm]",
+   "ja": "私の機体は今日はここまで…。任務はもう終わってる。各機、帰投。",
+   "en": "That's my machine done for today... The job's finished anyway. All units, RTB.",
+   "say": "私の機体は今日はここまで…。任務はもう終わってる。かっき、きとう。"
+  },
+  "st_cw_ku_joker": {
+   "salt": "2",
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[firm] [focused]",
+   "ja": "ジョーカー。ここからはホバーを控えなさい、全員よ。",
+   "en": "Joker fuel. Go easy on the hover from here: all of you."
+  },
+  "st_cw_ku_bingo": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [commanding] [urgent]",
+   "ja": "ビンゴ！これ以上いたら帰れない！各機、撤退！",
+   "en": "Bingo! Any longer and we don't get home! All units, withdraw!",
+   "say": "ビンゴ！これ以上いたら帰れない！かっき、てったい！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true,
+    "stability": 0.0
+   },
+   "salt": "3"
+  },
+  "st_cw_ku_winchester": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [commanding] [urgent] [frustrated]",
+   "ja": "全機、弾切れ！ここまでよ、撤退する！私に続け、帰投！",
+   "en": "Winchester across the wing! That's it, we're done here! On me, RTB!",
+   "say": "ぜんき、弾切れ！ここまでよ、てったいする！私に続け、きとう！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_ku_winchester2": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [commanding] [urgent] [frustrated]",
+   "ja": "もう撃つ弾がない！各機、離脱！私に続いて、帰るわよ！",
+   "en": "We've nothing left to shoot with! All units, break off! On me, we're going home!",
+   "say": "もう撃つ弾がない！かっき、りだつ！私に続いて、帰るわよ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_02_wack": {
+   "speaker": "02",
+   "tags": "[shouting] [urgent] [focused]",
+   "ja": "了解、大尉に続きます！",
+   "en": "Copy, on you, Captain!",
+   "say": "了解、たいいに続きます！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_01_wack": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent] [commanding]",
+   "ja": "了解！全機、大尉に続いて！",
+   "en": "Copy! Everyone, on the Captain!",
+   "say": "了解！ぜんき、たいいに続いて！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_amb_gu_target": {
+   "speaker": "GU",
+   "tags": "[shouting over gunfire] [urgent] [fast]",
+   "v4_tag": "[tense]",
+   "v4_loud": false,
+   "v4_say": "しゃしゅ、目標！鉄条網、二時の方向！撃て、撃て！",
+   "ja": "射手、目標！鉄条網、二時の方向！撃て、撃て！",
+   "en": "Gunner, target! The wire, two o'clock! Fire, fire!",
+   "say": "しゃしゅ、目標！てつじょうもう、二時の方向！撃て、撃て！",
+   "bed": "gunfire"
+  },
+  "st_cw_amb_gu_belt": {
+   "speaker": "GU",
+   "tags": "[shouting over gunfire] [urgent] [fast]",
+   "v4_tag": "[tense]",
+   "v4_loud": false,
+   "ja": "装填！弾帯をくれ、早く！援護しろ！",
+   "en": "Reloading! Give me a belt, hurry! Cover me!",
+   "say": "そうてん！だんたいをくれ、早く！援護しろ！",
+   "bed": "gunfire"
+  },
+  "st_cw_amb_gu_down": {
+   "speaker": "GU",
+   "tags": "[shouting] [alarmed] [urgent]",
+   "v4_tag": "[shouting]",
+   "v4_loud": true,
+   "ja": "負傷者！第四射撃壕に負傷者だ！",
+   "en": "Man down! Man down in bay four!",
+   "say": "ふしょうしゃ！第四しゃげきごうにふしょうしゃだ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_md_call": {
+   "speaker": "MD",
+   "tags": "[shouting] [desperate] [urgent]",
+   "ja": "衛生兵！第二塹壕に衛生兵を！出血がひどい！",
+   "en": "Medic! I need a medic in the second trench! He's bleeding out!",
+   "say": "えいせいへい！第二ざんごうにえいせいへいを！出血がひどい！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_md_stay": {
+   "speaker": "MD",
+   "tags": "[shouting] [desperate] [pleading]",
+   "ja": "しっかりしろ！こっちを見ろ、目を閉じるな！担架、早く！",
+   "en": "Stay with me! Look at me, keep your eyes open! Stretcher, now!",
+   "say": "しっかりしろ！こっちを見ろ、目を閉じるな！たんか、早く！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_pv_panic": {
+   "speaker": "PV",
+   "tags": "[panicked] [terrified] [shouting]",
+   "ja": "無理だ、多すぎる…！もう持たない！",
+   "en": "I can't, there's too many...! We can't hold!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_gu_steady": {
+   "speaker": "GU",
+   "tags": "[furious] [shouting] [commanding]",
+   "v4_tag": "[furious]",
+   "v4_loud": true,
+   "ja": "持ち場に戻れ、二等兵！誰も逃げるな！撃て！",
+   "en": "Back on your gun, Private! Nobody runs! FIRE!",
+   "say": "もちばに戻れ、にとうへい！誰も逃げるな！撃て！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_pv_hands": {
+   "speaker": "PV",
+   "tags": "[shaky] [breathless] [terrified]",
+   "ja": "手の感覚がない…撃て、撃ち続けろ…",
+   "en": "I can't feel my hands... shoot, keep shooting...",
+   "bed": "gunfire"
+  },
+  "st_cw_amb_ln_holding": {
+   "speaker": "LN",
+   "tags": "[shouting] [fierce] [elated]",
+   "ja": "こちら防衛線、持ちこたえてる！奴ら、鉄条網で死んでいくぞ！",
+   "en": "Line here, we're holding! They're dying on the wire!",
+   "say": "こちらぼうえいせん、持ちこたえてる！奴ら、てつじょうもうで死んでいくぞ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_ln_bending": {
+   "speaker": "LN",
+   "tags": "[shouting] [alarmed] [urgent]",
+   "ja": "左側が押されてる！射撃を左へ、左へ移せ！",
+   "en": "The left's bending! Shift fire left, shift it left!",
+   "say": "ひだりがわが押されてる！射撃を左へ、左へ移せ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_ln_ammo": {
+   "speaker": "LN",
+   "tags": "[shouting] [commanding] [urgent]",
+   "ja": "前の塹壕に弾薬を回せ！伝令、走れ！",
+   "en": "Ammunition up to the forward trench! Runners, move!",
+   "say": "前のざんごうに弾薬を回せ！でんれい、走れ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_ln_wave2": {
+   "speaker": "LN",
+   "tags": "[shouting] [urgent] [fierce]",
+   "ja": "第二波、鉄条網に到達！全員、撃ち続けろ！",
+   "en": "Second wave on the wire! Everyone, keep firing!",
+   "say": "だいには、てつじょうもうに到達！全員、撃ち続けろ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_ln_wave3": {
+   "speaker": "LN",
+   "tags": "[exhausted] [grim] [hoarse]",
+   "ja": "これで第三波か…あと何波来るんだ…",
+   "en": "That's the third wave... how many more have they got...?",
+   "say": "これでだいさんぱか…あとなんぱ来るんだ…",
+   "bed": "gunfire"
+  },
+  "st_cw_amb_gu_tsf": {
+   "speaker": "GU",
+   "tags": "[shouting] [elated] [fierce]",
+   "v4_tag": "[relieved]",
+   "v4_loud": false,
+   "ja": "戦術機が暴れてる！その調子だ、頼むぞ！",
+   "en": "Look at those TSF go! That's it, keep it up!",
+   "say": "せんじゅつきが暴れてる！その調子だ、頼むぞ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_ln_thin": {
+   "speaker": "LN",
+   "tags": "[shouting] [fierce] [urgent]",
+   "ja": "数が減ってきた！手を緩めるな、撃ちまくれ！",
+   "en": "They're thinning out! Don't let up, pour it on!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_gu_grappler": {
+   "speaker": "GU",
+   "tags": "[shouting] [panicked] [urgent]",
+   "v4_tag": "[shouting]",
+   "v4_loud": true,
+   "v4_say": "ようげききゅうが鉄条網に！対戦車班、こっちだ、こっちだ！",
+   "ja": "要撃級が鉄条網に！対戦車班、こっちだ、こっちだ！",
+   "en": "Grappler-class at the wire! Anti-tank team, over here, HERE!",
+   "say": "ようげききゅうがてつじょうもうに！たいせんしゃはん、こっちだ、こっちだ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_gu_inside": {
+   "speaker": "GU",
+   "tags": "[screaming] [panicked] [urgent]",
+   "v4_tag": "[panicked]",
+   "v4_loud": true,
+   "ja": "交通壕に入られた！手榴弾！ありったけ投げろ！",
+   "en": "They're in the communication trench! Grenades! Throw everything!",
+   "say": "こうつうごうに入られた！手りゅうだん！ありったけ投げろ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_md_drag": {
+   "speaker": "MD",
+   "tags": "[shouting] [desperate] [urgent]",
+   "ja": "負傷者を後ろへ！引きずってでも下げろ！",
+   "en": "Get the wounded back! Drag them if you have to!",
+   "say": "ふしょうしゃを後ろへ！引きずってでも下げろ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_ao_target": {
+   "speaker": "AO",
+   "tags": "[shouting] [commanding] [focused]",
+   "ja": "砲手、戦車級の群れ、十一時、榴弾！…撃て！",
+   "en": "Gunner, Tank-class swarm, eleven o'clock, HE! ...Fire!",
+   "say": "ほうしゅ、戦車級のむれ、十一時、りゅうだん！…撃て！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_ao_load": {
+   "speaker": "AO",
+   "tags": "[shouting] [focused] [fast]",
+   "ja": "榴弾装填よし！…発射！次！",
+   "en": "HE loaded! ...Fire! Next!",
+   "say": "りゅうだんそうてんよし！…発射！次！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_ao_hull": {
+   "speaker": "AO",
+   "tags": "[shouting] [commanding] [urgent]",
+   "ja": "操縦手、二メートル後退！車体を隠せ、砲塔だけ出せ！",
+   "en": "Driver, back up two metres! Hide the hull, turret only!",
+   "say": "そうじゅうしゅ、二メートル後退！しゃたいを隠せ、ほうとうだけ出せ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_ao_lost": {
+   "speaker": "AO",
+   "tags": "[shouting] [anguished] [urgent]",
+   "ja": "二号車がやられた…燃えてる…！撃ち続けろ、止まるな！",
+   "en": "Two-Two's hit... she's burning...! Keep firing, don't stop!",
+   "say": "にごうしゃがやられた…燃えてる…！撃ち続けろ、止まるな！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_ln_fire": {
+   "speaker": "LN",
+   "tags": "[shouting] [urgent] [desperate]",
+   "ja": "防衛線より砲兵！鉄条網の前に砲撃を、今すぐだ！",
+   "en": "Line to the guns! Fire in front of the wire, right now!",
+   "say": "ぼうえいせんよりほうへい！てつじょうもうの前に砲撃を、今すぐだ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_fd_shot": {
+   "speaker": "FD",
+   "tags": "[shouting] [urgent] [focused]",
+   "ja": "了解、発射！着弾まで頭を下げてろ！",
+   "en": "Copy, shot! Keep your heads down till it lands!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_fd_mission": {
+   "speaker": "FD",
+   "tags": "[shouting] [commanding] [urgent]",
+   "ja": "射撃任務！目標、鉄条網の前、効力射、五発！撃て！",
+   "en": "Fire mission! Target, in front of the wire, fire for effect, five rounds! Fire!",
+   "say": "しゃげきにんむ！目標、てつじょうもうの前、こうりょくしゃ、五発！撃て！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_fd_adjust": {
+   "speaker": "FD",
+   "tags": "[shouting] [focused] [fast]",
+   "ja": "修正射、百延伸、左へ五十！…よし、撃て！",
+   "en": "Adjust fire: add one hundred, left fifty! ...Good, fire!",
+   "say": "しゅうせいしゃ、百えんしん、左へ五十！…よし、撃て！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "bed": "gunfire"
+  },
+  "st_cw_amb_cp_holding": {
+   "speaker": "CP",
+   "tags": "[crisp] [focused] [firm]",
+   "ja": "全局へ、こちらCP。区画の防衛線は維持。繰り返す、防衛線は維持。",
+   "en": "All stations, CP. The sector's line is holding. Repeat, the line is holding.",
+   "say": "ぜんきょくへ、こちらシーピー。くかくのぼうえいせんは維持。繰り返す、ぼうえいせんは維持。"
+  },
+  "st_cw_amb_cp_reserve": {
+   "speaker": "CP",
+   "tags": "[urgent] [crisp] [tense]",
+   "ja": "CPより全局。区画に強い圧力。予備隊が前進中、持ちこたえてください。",
+   "en": "CP to all. The sector's under heavy pressure, but the reserves are moving up, so hold on.",
+   "say": "シーピーよりぜんきょく。くかくに強い圧力。よびたいが前進中、持ちこたえてください。"
+  },
+  "st_cw_amb_cp_casevac": {
+   "speaker": "CP",
+   "tags": "[urgent] [crisp] [grim]",
+   "ja": "CP了解、負傷者多数。後送班が向かっています。",
+   "en": "CP copies, multiple casualties. The medevac team is on its way.",
+   "say": "シーピー了解、ふしょうしゃ多数。こうそう班が向かっています。"
+  },
+  "st_cw_amb_cp_quiet": {
+   "speaker": "CP",
+   "tags": "[crisp] [grim] [focused]",
+   "ja": "隣接区画は静穏。来ているのは、全部そちらです。",
+   "en": "The neighbouring sectors are quiet, so everything that's coming is coming at you.",
+   "say": "りんせつくかくはせいおん。来ているのは、全部そちらです。"
+  },
+  "st_cw_amb_cp_last": {
+   "speaker": "CP",
+   "tags": "[crisp] [focused] [firm]",
+   "ja": "震動計、後続の動きなし。目の前の群れで全部です。",
+   "en": "The seismic readings show nothing following them: what's in front of you is all of it.",
+   "say": "しんどうけい、こうぞくの動きなし。目の前のむれで全部です。"
+  },
+  "st_cw_amb_fp_ready": {
+   "speaker": "FP",
+   "tags": "[shouting] [gruff] [warm]",
+   "ja": "前進補給点だ。補給車は満タンで待ってる。全員連れて帰ってこい！",
+   "en": "FARP here. The fuel trucks are full and waiting. Bring everyone home!",
+   "say": "ぜんしんほきゅうてんだ。補給車は満タンで待ってる。全員連れて帰ってこい！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_amb_ku_ammo": {
+   "salt": "2",
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [commanding] [focused]",
+   "ja": "各機、状況報告！残弾は！",
+   "en": "All units, sound off! Ammo state!",
+   "say": "かっき、状況報告！ざんだんは！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_amb_01_full": {
+   "speaker": "01",
+   "tags": "[shouting] [confident] [focused]",
+   "ja": "まだたっぷりあります！",
+   "en": "Plenty left!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_amb_01_half": {
+   "speaker": "01",
+   "tags": "[shouting] [focused]",
+   "ja": "残弾、半分です！",
+   "en": "Half a load left!",
+   "say": "ざんだん、半分です！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_amb_01_low": {
+   "speaker": "01",
+   "tags": "[shouting] [tense] [urgent]",
+   "ja": "残り少ないです、最後の弾倉です！",
+   "en": "Getting low! Last magazines!",
+   "say": "のこり少ないです、最後のだんそうです！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_amb_02_full": {
+   "speaker": "02",
+   "tags": "[calm] [focused] [steady]",
+   "ja": "十分です。まだ行けます。",
+   "en": "Plenty. I can keep going.",
+   "say": "じゅうぶんです。まだ行けます。"
+  },
+  "st_cw_amb_02_half": {
+   "speaker": "02",
+   "tags": "[calm] [focused] [tense]",
+   "ja": "半分くらい。無駄撃ちはしません。",
+   "en": "About half. I'll make them count."
+  },
+  "st_cw_amb_02_low": {
+   "speaker": "02",
+   "tags": "[tense] [strained]",
+   "ja": "少ないです…最後の弾倉です。",
+   "en": "Low... I'm on my last magazines.",
+   "say": "少ないです…最後のだんそうです。"
+  },
+  "st_cw_amb_03_full": {
+   "speaker": "03",
+   "tags": "[shouting] [excited] [fast]",
+   "ja": "まだまだあります！これからですよ！",
+   "en": "Loads left! I'm just getting started!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_amb_03_half": {
+   "speaker": "03",
+   "tags": "[nervous] [shouting] [fast]",
+   "ja": "もう半分！？だ、大丈夫です！",
+   "en": "Half gone already?! I-I'm fine!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_amb_03_low": {
+   "speaker": "03",
+   "tags": "[panicked] [shouting] [fast]",
+   "ja": "ほとんど空です！大尉、もう空っぽです！",
+   "en": "I'm nearly dry! Captain, I'm nearly dry!",
+   "say": "ほとんどからです！たいい、もうからっぽです！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_amb_ku_count": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[firm] [focused]",
+   "ja": "よし。一発も無駄にしないで。",
+   "en": "Good. Make every round count."
+  },
+  "st_cw_amb_ku_spacing": {
+   "salt": "2",
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [commanding] [urgent]",
+   "ja": "間隔を保って！塹壕の上で固まらないで！",
+   "en": "Keep your spacing! Don't bunch up over the trench!",
+   "say": "かんかくを保って！ざんごうの上で固まらないで！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_amb_ku_guns": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [confident] [focused]",
+   "ja": "いいわ、その調子！陸軍の火力も使いなさい、全部自分でやらないで！",
+   "en": "Good, that's it! Use the army's guns, don't do it all yourselves!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_amb_ku_hurt": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [strained] [defiant]",
+   "ja": "平気よ！煙は飾り。前を見て！",
+   "en": "I'm fine! The smoke's just for show. Eyes front!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_amb_ku_grief": {
+   "v4_tag": "[grim]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[strained] [grieving] [firm]",
+   "ja": "…今はだめ。泣くのは後。撃ち続けて。",
+   "en": "...Not now. Grieve later. Keep shooting."
+  },
+  "st_cw_amb_ku_thin": {
+   "salt": "2",
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[yelling] [shouting] [commanding] [urgent]",
+   "ja": "崩れてきた！仕留めて、でも鉄条網の先までは追わないで！",
+   "en": "They're breaking! Finish them, but don't chase them past the wire!",
+   "say": "くずれてきた！仕留めて、でもてつじょうもうの先までは追わないで！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_amb_03_bigger": {
+   "speaker": "03",
+   "tags": "[nervous] [tense] [fast]",
+   "ja": "気のせい？あいつら、だんだん大きくなってない？",
+   "en": "Is it just me, or are they getting bigger?"
+  },
+  "st_cw_amb_02_bigger": {
+   "speaker": "02",
+   "tags": "[dry] [deadpan]",
+   "ja": "気のせいよ。…たぶん。",
+   "en": "It's just you. ...Probably."
+  },
+  "st_cw_amb_02_stretcher": {
+   "speaker": "02",
+   "tags": "[shaken] [tense]",
+   "ja": "また担架が下がっていく…",
+   "en": "Another stretcher going back...",
+   "say": "またたんかが下がっていく…"
+  },
+  "st_cw_amb_01_stretcher": {
+   "speaker": "01",
+   "tags": "[firm] [tense]",
+   "ja": "数えないで。BETAを数えなさい。",
+   "en": "Don't count them. Count the BETA.",
+   "say": "数えないで。ベータを数えなさい。"
+  },
+  "st_cw_amb_02_smoke": {
+   "speaker": "02",
+   "tags": "[worried] [tense]",
+   "ja": "大尉の機体、煙が…",
+   "en": "The Captain's machine is smoking...",
+   "say": "たいいの機体、煙が…"
+  },
+  "st_cw_amb_03_smoke": {
+   "speaker": "03",
+   "tags": "[panicked] [hissing] [fast]",
+   "ja": "声に出して言わないでよ！",
+   "en": "Don't say it out loud!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_cw_amb_03_gone": {
+   "speaker": "03",
+   "tags": "[shaken] [crying] [breathless]",
+   "ja": "…さっきまで、そこにいたのに…",
+   "en": "...They were right there. A second ago..."
+  },
+  "st_cw_amb_02_gone": {
+   "speaker": "02",
+   "tags": "[strained] [firm] [pleading]",
+   "ja": "前を見て。お願い、前を見て。",
+   "en": "Eyes front. Please. Eyes front."
+  },
+  "st_cw_amb_02_seismic": {
+   "speaker": "02",
+   "tags": "[tense] [focused]",
+   "ja": "震動計、まだ鳴ってる。",
+   "en": "The seismic's still ringing.",
+   "say": "しんどうけい、まだ鳴ってる。"
+  },
+  "st_cw_amb_01_seismic": {
+   "speaker": "01",
+   "tags": "[calm] [firm] [focused]",
+   "ja": "なら、まだ来るわ。今のうちに装填して。",
+   "en": "Then there's more coming. Reload while you can.",
+   "say": "なら、まだ来るわ。今のうちにそうてんして。"
+  },
+  "st_cw_ku_ok": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[tired] [calm] [commanding]",
+   "ja": "…全機、無事ね？点呼しなさい。",
+   "say": "…ぜんき、ぶじね？てんこ、しなさい。",
+   "en": "...Everyone in one piece? Sound off."
+  },
+  "st_cw_ln_relieved": {
+   "speaker": "LN",
+   "tags": "[gruff] [out of breath]",
+   "ja": "交代が着いた…助かった。帰っていいぞ。",
+   "en": "Relief's here... we owe you. Go home.",
+   "say": "こうたいが着いた…助かった。帰っていいぞ。",
+   "to": "flight",
+   "body": "gen",
+   "pace": 1.15,
+   "max_gap": 0.12
+  }
+ }
+}

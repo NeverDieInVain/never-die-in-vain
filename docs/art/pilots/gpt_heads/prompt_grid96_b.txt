@@ -1,0 +1,20 @@
+Edit the FIRST image (a pixel grid template: two panels and an empty third column) into a head sheet. Keep the template's canvas, flat grey background, panels, the grid's position and its square size exactly, and leave the third column empty; draw one head in each of the two panels: 3/4 BACK and BACK.
+
+THE VIEWS (critical): both panels show her from BEHIND. 3/4 BACK (the left panel): she has turned AWAY from us, her face pointing into the screen and to the LEFT: we see the back and the right side of her head, the back of her neck, and at most the edge of her cheek; NO eyes, NO nose, NO mouth, NO face. BACK (the middle panel): the back of her head straight on, the back of her neck. The SECOND image shows both views as a bald head at exactly the right size and place.
+
+THE GRID (critical): every small square of the grid is ONE pixel of the head. Fill whole squares only, one flat colour per square: no half squares, no pixels between the lines, no finer detail inside a square. Keep the grid's squares exactly as they are (do not redraw the grid coarser or finer): every square counts.
+
+THE SAME HEAD: the THIRD image is this exact head, finished, from the front, the 3/4 front and the side: the back views must be the same skull, the same hair, the same neck, the same size and pixel style, consistent with it. The neck stands on the thin BLUE line as in the SECOND image.
+
+THE HEAD: {HEAD}
+
+STYLE: crisp clean pixel art on that grid: a dark 1-pixel outline, 3-tone cel shading lit from the upper left, separate locks and strands in the hair, no gradients, no blur, no anti-aliasing, no dithering noise.
+
+COLOURS: use only these flat colours:
+- outline: #141019
+- skin: #ffecde (light), #f2cdb4 (base), #d6a88c (shade)
+- hair: #8a5a46 (shine), #644034 (base), #4a2e26 (shade), #2e1c18 (deepest)
+
+LAYOUT: hair may hang below the chin but never below the short RED line. Head, neck and hair only: no shoulders, no collar, no clothes.
+
+Do NOT draw: headsets, headbands, ear pieces, visors or any head gear, hair accessories (plain ties in the hair's darkest brown only), text, labels, shadows on the background. Leave the grid lines, the blue line and the red line as they are.

@@ -1,0 +1,189 @@
+{
+ "_doc": "BEACHHEAD trailer script (docs/trailer/beachhead_trailer_plan.md). t = seconds into 'Fighting for Those we Love'. The Developer 2026-11-07: 'keep the dialogue meaningful rather than trivial, its a hopeless fight to the death for a chance at humanitys survival'. English draft first, then the GPT human-speech pass, then Japanese readings (the game's radio language, English subtitles); Ace speaks English in his own voice (Ace (Designed)). Callsigns follow BEACHHEAD: Taka Flight. The Developer 2026-11-07: the opening's lines are flashbacks ('during the initial buildup, forces being deployed etc, the best girls can have lines in a flashback style'): said at the base before the battle, heard over the deployment. GPT human-speech pass + Japanese 2026-11-07 (Kurenai's 'Not you, Ace' fixed: GPT had it as 'you're no good').",
+ "lines": [
+  {
+   "id": "tr_kagari_1",
+   "t": 7.5,
+   "who": "kagari",
+   "face": "flashback",
+   "en": "Ace, even if none of us make it back, the people behind us still get tomorrow. That's enough for me.",
+   "style": "flashback",
+   "ja": "エース。たとえ私たちが誰も帰れなくても、後ろにいる人たちには明日が来る。それで十分よ。",
+   "say": "エース。たとえ わたしたちが だれも かえれなくても、うしろにいる ひとたちには あしたがくる。それで じゅうぶんよ。",
+   "tags": "[softly] [resolute]",
+   "take": 1
+  },
+  {
+   "id": "tr_tsukikage_1",
+   "t": 16.6,
+   "who": "tsukikage",
+   "face": "flashback",
+   "en": "My little brother is still in Kyoto. Every minute we hold that beach gives him another minute to get away.",
+   "style": "flashback",
+   "ja": "弟はまだ京都にいる。私たちがあの浜で一分持ちこたえれば、あの子が逃げる時間も一分増える。",
+   "say": "おとうとは まだ きょうとにいる。わたしたちが あの はまで いっぷん もちこたえれば、あのこが にげる じかんも いっぷん ふえる。",
+   "tags": "[quietly] [controlled]",
+   "take": 1
+  },
+  {
+   "id": "tr_shigure_1",
+   "t": 26.0,
+   "who": "shigure",
+   "face": "flashback",
+   "en": "I wrote to my parents last night. I just hope they never have to open it.",
+   "style": "flashback",
+   "ja": "昨夜、両親に手紙を書きました。あれを読まずに済めばいいんですけど。",
+   "say": "ゆうべ、りょうしんに てがみを かきました。あれを よまずに すめば いいんですけど。",
+   "tags": "[shaky] [whispering]",
+   "take": 1
+  },
+  {
+   "id": "tr_ace_1",
+   "t": 36.0,
+   "who": "ace",
+   "face": "flashback",
+   "en": "Then we'll make sure they never do.",
+   "style": "flashback",
+   "ja": "Then we'll make sure they never do.",
+   "say": "Then we'll make sure they never do.",
+   "tags": "[quietly] [confident]",
+   "take": 1
+  },
+  {
+   "id": "tr_kurenai_1",
+   "t": 45.5,
+   "who": "kurenai",
+   "face": "calm",
+   "en": "All units, this is it. Everything humanity has left depends on this landing. Launch.",
+   "ja": "全機、これが最後の勝負だ。人類に残されたすべてが、この上陸に懸かっている。出撃。",
+   "say": "ぜんき、これが さいごの しょうぶだ。じんるいに のこされた すべてが、この じょうりくに かかっている。しゅつげき。",
+   "tags": "[commanding] [grave]",
+   "take": 2
+  },
+  {
+   "id": "tr_hayabusa_1",
+   "t": 64.0,
+   "who": "hayabusa",
+   "face": "combat",
+   "en": "They're coming straight out of the sand! There are hundreds! Ace, stay on my left!",
+   "ja": "砂の中から出てくる！　何百もいる！　エース、あたしの左から離れるな！",
+   "say": "すなの なかから でてくる！ なんびゃくも いる！ エース、あたしの ひだりから はなれるな！",
+   "tags": "[shouting] [urgent]",
+   "take": 2
+  },
+  {
+   "id": "tr_kogarashi_1",
+   "t": 70.4,
+   "who": "kogarashi",
+   "face": "combat",
+   "en": "I'm past the redline and still pushing! Don't let any of them reach the boats!",
+   "ja": "もうレッドゾーン振り切ってるけど、まだ行ける！　一匹もボートまで通すな！",
+   "say": "もう レッドゾーン ふりきってるけど、まだ いける！ いっぴきも ボートまで とおすな！",
+   "tags": "[strained] [shouting]",
+   "take": 2
+  },
+  {
+   "id": "tr_shirasagi_1",
+   "t": 78.2,
+   "who": "shirasagi",
+   "face": "combat",
+   "en": "My family has served this country for three hundred years. I will not be the first to run.",
+   "ja": "我が家は三百年、この国に兵を捧げてきました。私が初めて逃げる者にはなりません。",
+   "say": "わがやは さんびゃくねん、このくにに へいを ささげてきました。わたしが はじめて にげるものには なりません。",
+   "tags": "[proud] [breathless]",
+   "take": 1,
+   "tempo": 1.1
+  },
+  {
+   "id": "tr_a6_1",
+   "t": 87.6,
+   "who": "a6_pilot",
+   "face": "combat",
+   "en": "Wadatsumi Two, holding here. We are not giving an inch. Make sure they know that.",
+   "ja": "ワダツミ二番機、ここを維持する。一歩も退かない。必ずそう伝えてくれ。",
+   "say": "ワダツミ にばんき、ここを いじする。いっぽも ひかない。かならず そう つたえてくれ。",
+   "tags": "[strained] [resolute]",
+   "take": 2
+  },
+  {
+   "id": "tr_a10_1",
+   "t": 94.0,
+   "who": "a10_pilot",
+   "face": "combat",
+   "en": "My barrels are glowing red. I don't care. Just keep giving me targets.",
+   "ja": "砲身が真っ赤だ。知ったことか。次の目標をよこせ。",
+   "say": "ほうしんが まっかだ。しったことか。つぎの もくひょうを よこせ。",
+   "tags": "[shouting] [defiant]",
+   "take": 1
+  },
+  {
+   "id": "tr_ibuki_1",
+   "t": 99.1,
+   "who": "ibuki",
+   "face": "combat",
+   "en": "Ace... I can't feel my legs. Leave me the rifle. I'll cover you as long as I can.",
+   "ja": "エース……脚の感覚がないの。ライフルだけ置いていって。動ける間は援護するから。",
+   "say": "エース……あしの かんかくが ないの。ライフルだけ おいていって。うごける あいだは えんごするから。",
+   "tags": "[pained] [steady]",
+   "take": 1,
+   "tempo": 1.1
+  },
+  {
+   "id": "tr_kurenai_2",
+   "t": 107.4,
+   "who": "kurenai",
+   "face": "combat",
+   "en": "I've buried too many pilots. Every one of them trained in my simulator, and I still sent them out. Not you, Ace. Not today. All of you, come back.",
+   "ja": "もう、あまりに多くの教え子を葬ってきた。全員が私のシミュレーターで学んで、それでも私は送り出した。エース、お前は死なせない。今日だけは。全員、帰ってこい。",
+   "say": "もう、あまりに おおくの おしえごを ほうむってきた。ぜんいんが わたしの シミュレーターで まなんで、それでも わたしは おくりだした。エース、おまえは しなせない。きょうだけは。ぜんいん、かえってこい。",
+   "tags": "[emotional] [commanding] [breaking]",
+   "take": 1,
+   "tempo": 1.1
+  },
+  {
+   "id": "tr_kagari_2",
+   "t": 121.7,
+   "who": "kagari",
+   "face": "combat",
+   "en": "Ace... none of us are leaving this beach. Make it matter. Make all of this matter.",
+   "ja": "エース……私たちは誰も、この浜から帰れない。だから意味のあるものにして。全部、無駄にしないで。",
+   "say": "エース……わたしたちは だれも、この はまから かえれない。だから いみのあるものにして。ぜんぶ、むだにしないで。",
+   "tags": "[strained] [pleading]",
+   "take": 1,
+   "tempo": 1.08
+  },
+  {
+   "id": "tr_ace_2",
+   "t": 129.7,
+   "who": "ace",
+   "face": "combat",
+   "en": "Copy, Taka One. I'm going in.",
+   "ja": "Copy, Taka One. I'm going in.",
+   "say": "Copy, Taka One. I'm going in.",
+   "tags": "[focused] [confident]",
+   "take": 1
+  },
+  {
+   "id": "tr_tsukikage_2",
+   "t": 141.0,
+   "who": "tsukikage",
+   "face": "combat",
+   "en": "He's... he's really getting through!",
+   "ja": "あの人……本当に突破してる！",
+   "say": "あのひと……ほんとうに とっぱしてる！",
+   "tags": "[stunned] [shouting]",
+   "take": 1
+  },
+  {
+   "id": "tr_hayabusa_2",
+   "t": 152.0,
+   "who": "hayabusa",
+   "face": "combat",
+   "en": "Go, Ace! Go!",
+   "ja": "行け、エース！　行けえっ！",
+   "say": "いけ、エース！ いけえっ！",
+   "tags": "[screaming] [desperate]",
+   "take": 1
+  }
+ ]
+}

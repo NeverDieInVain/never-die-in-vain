@@ -1,0 +1,33 @@
+{
+ "about": "The HANGAR's NW yard and long aisles dressed as maintenance-crew scenes (the Developer: 'rearrange boring rooms', 'nice lived in spaces not just boxes'); GPT's plan: docs/media/rooms3d/hangar/rearrange/plan.md. The TSF bay, the STAND CLEAR apron, the terminal desk's approach and the walkways from the stairs stay clear. tools/hub3d/dress.py.",
+ "models": "rooms/hangar_dress_models.py",
+ "picture": "assets/lounge/hangar_dressed.png",
+ "scale": 2.0,
+ "style_ref": [1280, 420, 220, 240],
+ "move": {"cart_e": {"by": [-28, 6]}},
+ "remove": ["cart_nw", "cart_ne", "reel_nw", "crates_w_mid", "crates_e_mid"],
+ "new": [
+  {"name": "cart_nw2", "model": "red_cart", "at": [398, 488], "rot": -12, "set": "cart_nw2",
+   "prompt": "a red steel maintenance cart with two shelves, a push handle, four black castors, a grey toolbox and a coiled black hose on its top shelf, a grey case on the lower shelf; chipped red paint"},
+  {"name": "cart_ne2", "model": "red_cart", "at": [1091, 446], "rot": 8, "set": "cart_ne2",
+   "prompt": "a red steel maintenance cart with two shelves, a push handle, four black castors, a grey toolbox and a coiled black hose on its top shelf, a grey case on the lower shelf; chipped red paint"},
+  {"name": "reel_nw2", "model": "cable_reel", "at": [378, 428], "rot": 0, "set": "reel_nw2",
+   "prompt": "a big wooden cable reel lying on a low steel stand, wound with thick black power cable, the cable end run out across the floor"},
+  {"name": "cases_w", "model": "case_row", "at": [441, 740], "rot": 0, "set": "cases_w",
+   "prompt": "a row of equipment cases strapped together: a long olive-drab case with a steel box on it, a dark grey case beside it, a yellow strap, stencilled marks (no readable text)"},
+  {"name": "cases_e", "model": "case_row", "at": [1080, 740], "rot": 180, "set": "cases_e",
+   "prompt": "a row of equipment cases strapped together: a long olive-drab case with a steel box on it, a dark grey case beside it, a yellow strap, stencilled marks (no readable text)"},
+  {"name": "salvage_pallet", "model": "salvage_pallet", "at": [345, 455], "rot": 8, "set": "salvage_pallet",
+   "prompt": "salvage being sorted on a worn wooden pallet: two scorched, blackened armour plates from a mech (burn marks, bent edges), small grey machine components with paper tags tied on, and a long part under a creased dark-green tarp"},
+  {"name": "tool_trolley", "model": "tool_trolley", "at": [330, 560], "rot": -10, "set": "tool_trolley",
+   "prompt": "a red rolling tool cabinet with one drawer pulled open (spanners inside), a steel torque wrench and a grease gun lying on top, yellow work gloves, a clipboard with a sheet of paper, and a black power cable trailing from its side to the floor"},
+  {"name": "break_corner", "model": "break_corner", "at": [330, 778], "rot": 0, "set": "break_corner",
+   "prompt": "the night crew's break corner: an olive supply crate used as a table with a green thermos, a white and a blue enamel mug, crumpled ration wrappers and a battered brown transistor radio with its antenna up; two mismatched grey steel folding chairs either side, a navy maintenance jacket slung over the back of one"},
+  {"name": "spill_kit", "model": "spill_kit", "at": [478, 792], "rot": 0, "set": "spill_kit",
+   "prompt": "a spill clean-up: a fading dark oil stain on the floor, a yellow bucket of grey absorbent granules, a push broom leaning on it, a folded yellow wet-floor warning sign, and two dirty rags on the stain"},
+  {"name": "actuator_repair", "model": "actuator_repair", "at": [1192, 600], "rot": 0, "set": "actuator_repair",
+   "prompt": "a giant grey mech knee actuator lying on a low yellow wheeled repair cradle, its inspection panel hinged open showing machinery, black and red hydraulic hoses hanging out, a steel parts tray in front with bolts and small parts, oily rags on the floor, and an angled yellow work lamp on a stand shining on it"},
+  {"name": "cable_test", "model": "cable_test", "at": [1172, 458], "rot": 0, "set": "cable_test",
+   "prompt": "a cable test in progress: a grey diagnostic box with a small green screen and red and yellow knobs, two heavy coiled black power cables beside it, one orange cable running off north along the floor, orange insulated gloves and a small cream folding stool"}
+ ]
+}

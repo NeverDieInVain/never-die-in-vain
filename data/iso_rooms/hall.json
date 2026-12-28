@@ -1,0 +1,1092 @@
+{
+ "name": "hall",
+ "size": [
+  46,
+  4
+ ],
+ "kit": "_cool",
+ "vary": 0.07,
+ "pieces": [
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    0.0,
+    2.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    4.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    4.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    4.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    2.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    2.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    10.0,
+    0.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    12.0,
+    4.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    14.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    12.0,
+    2.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    14.0,
+    2.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    14.0,
+    4.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    16.0,
+    2.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    16.0,
+    2.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    20.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    20.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    22.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    20.0,
+    2.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    24.0,
+    2.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    24.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    24.0,
+    0.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    26.0,
+    4.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    26.0,
+    0.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    26.0,
+    4.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    28.0,
+    0.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    28.0,
+    2.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    30.0,
+    0.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    32.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    32.0,
+    2.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    34.0,
+    4.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    36.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    36.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    36.0,
+    2.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    36.0,
+    4.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    38.0,
+    0.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    40.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    40.0,
+    2.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    40.0,
+    2.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    42.0,
+    2.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    42.0,
+    4.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    44.0,
+    0.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    44.0,
+    2.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    1,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    2,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    3,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    4,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    5,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    6,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    7,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "door_2_cool",
+   "at": [
+    8,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    10,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    11,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    12,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    13,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    14,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    15,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    16,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    17,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    18,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    19,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    20,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "door_2_cool",
+   "at": [
+    21,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    23,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    24,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    25,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    26,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    27,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    28,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    29,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    30,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    31,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    32,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "door_2_cool",
+   "at": [
+    33,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    35,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    36,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    37,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "door_2_cool",
+   "at": [
+    38,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    40,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    41,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    42,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    43,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    44,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    45,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    1
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    2
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    4
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "corner_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  }
+ ],
+ "props": [
+  {
+   "p": "watercooler",
+   "at": [
+    26.6,
+    0.35
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "plant",
+   "at": [
+    0.5,
+    0.5
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "plant",
+   "at": [
+    31.0,
+    0.5
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "extinguisher",
+   "at": [
+    18.4,
+    0.3
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "bin",
+   "at": [
+    44.8,
+    0.4
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "crates",
+   "at": [
+    2.0,
+    0.6
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "pipes_run",
+   "at": [
+    4.6,
+    0.01
+   ],
+   "yaw": 0,
+   "y": 2.35
+  },
+  {
+   "p": "pipes_run",
+   "at": [
+    41.8,
+    0.01
+   ],
+   "yaw": 0,
+   "y": 2.35
+  }
+ ],
+ "decals": [
+  {
+   "tex": "lamp",
+   "on": "north",
+   "at": [
+    3.0,
+    1.9
+   ],
+   "glow": true
+  },
+  {
+   "tex": "lamp",
+   "on": "north",
+   "at": [
+    16.2,
+    1.9
+   ],
+   "glow": true
+  },
+  {
+   "tex": "lamp",
+   "on": "north",
+   "at": [
+    27.5,
+    1.9
+   ],
+   "glow": true
+  },
+  {
+   "tex": "lamp",
+   "on": "north",
+   "at": [
+    43.0,
+    1.9
+   ],
+   "glow": true
+  },
+  {
+   "tex": "nameplate",
+   "on": "north",
+   "at": [
+    7.65,
+    1.45
+   ]
+  },
+  {
+   "tex": "nameplate",
+   "on": "north",
+   "at": [
+    20.65,
+    1.45
+   ]
+  },
+  {
+   "tex": "nameplate",
+   "on": "north",
+   "at": [
+    32.65,
+    1.45
+   ]
+  },
+  {
+   "tex": "nameplate",
+   "on": "north",
+   "at": [
+    37.65,
+    1.45
+   ]
+  },
+  {
+   "tex": "hazard_sign",
+   "on": "north",
+   "at": [
+    11.0,
+    1.7
+   ]
+  },
+  {
+   "tex": "noticeboard",
+   "on": "north",
+   "at": [
+    25.0,
+    1.45
+   ]
+  },
+  {
+   "tex": "crest",
+   "on": "north",
+   "at": [
+    29.8,
+    1.8
+   ]
+  },
+  {
+   "tex": "clock",
+   "on": "north",
+   "at": [
+    17.0,
+    2.2
+   ]
+  },
+  {
+   "tex": "poster",
+   "on": "north",
+   "at": [
+    1.6,
+    1.5
+   ]
+  },
+  {
+   "tex": "intercom",
+   "on": "north",
+   "at": [
+    23.6,
+    1.3
+   ]
+  },
+  {
+   "tex": "vent",
+   "on": "north",
+   "at": [
+    35.6,
+    0.35
+   ]
+  },
+  {
+   "tex": "scuffs",
+   "on": "floor",
+   "at": [
+    4.5,
+    2.3
+   ],
+   "yaw": 28
+  },
+  {
+   "tex": "scuffs",
+   "on": "floor",
+   "at": [
+    10.5,
+    2.3
+   ],
+   "yaw": 70
+  },
+  {
+   "tex": "scuffs",
+   "on": "floor",
+   "at": [
+    16.5,
+    2.3
+   ],
+   "yaw": 112
+  },
+  {
+   "tex": "scuffs",
+   "on": "floor",
+   "at": [
+    22.5,
+    2.3
+   ],
+   "yaw": 154
+  },
+  {
+   "tex": "scuffs",
+   "on": "floor",
+   "at": [
+    28.5,
+    2.3
+   ],
+   "yaw": 196
+  },
+  {
+   "tex": "scuffs",
+   "on": "floor",
+   "at": [
+    34.5,
+    2.3
+   ],
+   "yaw": 238
+  },
+  {
+   "tex": "scuffs",
+   "on": "floor",
+   "at": [
+    40.5,
+    2.3
+   ],
+   "yaw": 280
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    9.0,
+    1.1
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "grate_long",
+   "on": "floor",
+   "at": [
+    22.0,
+    3.2
+   ]
+  },
+  {
+   "tex": "stain",
+   "on": "floor",
+   "at": [
+    34.4,
+    2.8
+   ],
+   "yaw": 30
+  }
+ ],
+ "doors": [
+  {
+   "at": [
+    8,
+    0
+   ],
+   "yaw": 0,
+   "centre": [
+    9.0,
+    0.0
+   ],
+   "locked": false
+  },
+  {
+   "at": [
+    21,
+    0
+   ],
+   "yaw": 0,
+   "centre": [
+    22.0,
+    0.0
+   ],
+   "locked": false
+  },
+  {
+   "at": [
+    33,
+    0
+   ],
+   "yaw": 0,
+   "centre": [
+    34.0,
+    0.0
+   ],
+   "locked": false
+  },
+  {
+   "at": [
+    38,
+    0
+   ],
+   "yaw": 0,
+   "centre": [
+    39.0,
+    0.0
+   ],
+   "locked": false
+  }
+ ],
+ "spawn": [
+  10.0,
+  2.0
+ ]
+}

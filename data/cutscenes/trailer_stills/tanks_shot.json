@@ -1,0 +1,207 @@
+{
+ "title": "TRAILER STILL tanks_shot",
+ "about": "close on Tank-class being shot apart",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "hayabusa",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "KAGEROU SLATE",
+   "number": 3,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      160
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      160
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "kind": "tank",
+   "mid": 3,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "kind": "tank",
+   "mid": 3,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      8,
+      0,
+      -6
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      8,
+      0,
+      -6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "kind": "tank",
+   "mid": 3,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      -7,
+      0,
+      -4
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      -7,
+      0,
+      -4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 80,
+   "area": [
+    70,
+    25
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -30
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -24
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0.6,
+   "do": "fire",
+   "actor": "hayabusa",
+   "target": [
+    0,
+    1,
+    0
+   ],
+   "dur": 2.0,
+   "rate": 16,
+   "spread": 7
+  },
+  {
+   "t": 1.9,
+   "do": "kill",
+   "actor": "t1"
+  },
+  {
+   "t": 2.2,
+   "do": "kill",
+   "actor": "t3"
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    14,
+    4,
+    14
+   ],
+   "look": [
+    0,
+    1.5,
+    -2
+   ],
+   "fov": 40,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    14,
+    4,
+    14
+   ],
+   "look": [
+    0,
+    1.5,
+    -2
+   ],
+   "fov": 40,
+   "roll": 0
+  }
+ ]
+}

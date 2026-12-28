@@ -1,0 +1,246 @@
+{
+ "stage": "start",
+ "id": "farp",
+ "name": "THE LAUNCH TUBES",
+ "about": "Deep in the east mountain, the launch tubes: the sirens going, the sea boiling. The flight catapulted down the bores and out of the mountain's face, along to the wall.",
+ "intro": "boot",
+ "service": {
+  "kind": "farp"
+ },
+ "entry": {
+  "mode": "ground"
+ },
+ "exit": {
+  "mode": "noe",
+  "at": "role:town.wall"
+ },
+ "facts": [
+  {
+   "en": "START: THE EAST MOUNTAIN'S LAUNCH TUBES",
+   "ja": "出撃：東山の射出口",
+   "when": "brief"
+  }
+ ],
+ "points": {
+  "start": "role:start.farp",
+  "start_heading": [
+   6034,
+   -13125
+  ],
+  "home": "role:start.rear"
+ },
+ "beats": [
+  {
+   "id": "start_farp",
+   "objective": "STAND BY IN THE TUBES",
+   "key": "WAIT FOR TAKA-1",
+   "waypoint": "role:town.wall",
+   "pilot": "wait",
+   "director": "town",
+   "lead": {
+    "mode": "hold",
+    "to": "start"
+   },
+   "cues": [
+    [
+     0.0,
+     "cat_lock"
+    ],
+    [
+     0.0,
+     "air_raid"
+    ],
+    [
+     0.0,
+     "wall_breakable",
+     false
+    ],
+    [
+     0.0,
+     "tube_seq",
+     1
+    ],
+    [
+     0.5,
+     "tube_sfx",
+     "tube_pa_1",
+     -6.0
+    ],
+    [
+     2.0,
+     "tube_sfx",
+     "tube_pa_1_ja",
+     -8.0
+    ],
+    [
+     2.0,
+     "urgent",
+     "st_sw_cp_launch"
+    ],
+    [
+     8.6,
+     "say",
+     "st_sw_01_launch"
+    ],
+    [
+     13.5,
+     "tube_sfx",
+     "tube_pa_2",
+     -5.0
+    ],
+    [
+     14.3,
+     "tube_sfx",
+     "rs_clamp",
+     2.0,
+     0.5
+    ],
+    [
+     14.65,
+     "tube_sfx",
+     "rs_clamp",
+     1.0,
+     0.5
+    ],
+    [
+     14.7,
+     "park",
+     false
+    ],
+    [
+     15.5,
+     "tube_sfx",
+     "tube_pa_2_ja",
+     -7.0
+    ],
+    [
+     19.6,
+     "tube_sfx",
+     "tube_charge",
+     -9.0,
+     0.1
+    ],
+    [
+     23.0,
+     "tube_sfx",
+     "tube_pa_3",
+     -3.0
+    ],
+    [
+     24.150000000000002,
+     "tube_sfx",
+     "tube_pa_3_ja",
+     -5.0
+    ],
+    [
+     29.6,
+     "tube_sfx",
+     "tube_charge",
+     -2.0,
+     0.2
+    ],
+    [
+     38.52,
+     "tube_sfx",
+     "rs_clamp",
+     3.0,
+     0.7
+    ],
+    [
+     38.6,
+     "catapult",
+     150.0
+    ]
+   ],
+   "until": {
+    "all_cues": true,
+    "t": 39.1
+   },
+   "next": "start_farp_go"
+  },
+  {
+   "id": "start_farp_go",
+   "objective": "TO THE WALL",
+   "key": "FOLLOW TAKA-1 - NOE, FULL BOOST",
+   "plan_label": "THE WALL",
+   "waypoint": "role:town.wall",
+   "pilot": "follow",
+   "director": "town",
+   "start": "start",
+   "start_heading": "start_heading",
+   "lead": {
+    "mode": "plan",
+    "to": "role:town.wall",
+    "speed": 140.0,
+    "agl": 10.0,
+    "end": "through",
+    "via": [
+     [
+      6034,
+      -13125
+     ]
+    ]
+   },
+   "cues": [
+    [
+     0.0,
+     "park",
+     false
+    ],
+    [
+     2.0,
+     "say",
+     "st_sw_ev_shelter"
+    ],
+    [
+     8.0,
+     "fleet_fire",
+     true
+    ],
+    [
+     12.0,
+     "urgent",
+     "st_sw_cp_landfall"
+    ],
+    [
+     14.0,
+     "say",
+     "st_rf_03_transit"
+    ],
+    [
+     16.0,
+     "tube_seq",
+     3
+    ],
+    [
+     22.0,
+     "say",
+     "st_sw_cp_fleet"
+    ],
+    [
+     30.0,
+     "say",
+     "st_sw_01_landfall"
+    ],
+    [
+     40.0,
+     "fort_go",
+     "",
+     1,
+     false,
+     1
+    ],
+    [
+     40.0,
+     "fort_keep",
+     1,
+     60.0
+    ]
+   ],
+   "until": {
+    "arrive": 700.0
+   },
+   "next": "@next"
+  }
+ ]
+}

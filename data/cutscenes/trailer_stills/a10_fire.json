@@ -1,0 +1,124 @@
+{
+ "title": "TRAILER STILL a10_fire",
+ "about": "the A-10's rotaries roaring, front quarter (its left: the right-hand rotary's pauldron rides up with the arm)",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "a10",
+   "kind": "tsf",
+   "style": "a10",
+   "mid": 12,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 260,
+   "area": [
+    260,
+    90
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -260
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -254
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0.2,
+   "do": "fire",
+   "actor": "a10",
+   "target": [
+    0,
+    0,
+    -240
+   ],
+   "dur": 2.6,
+   "rate": 30,
+   "spread": 30,
+   "rotaries": true,
+   "col": "#ffb070",
+   "len": 16,
+   "flash": 0.8
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    -18,
+    6,
+    -22
+   ],
+   "look": [
+    -2,
+    13,
+    0
+   ],
+   "fov": 46,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    -18,
+    6,
+    -22
+   ],
+   "look": [
+    -2,
+    13,
+    0
+   ],
+   "fov": 46,
+   "roll": 0
+  }
+ ]
+}

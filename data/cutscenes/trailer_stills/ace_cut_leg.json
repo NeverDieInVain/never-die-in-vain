@@ -1,0 +1,126 @@
+{
+ "title": "TRAILER STILL ace_cut_leg",
+ "about": "Ace cutting through a Fort-class's leg as he flies under it",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "f1",
+   "kind": "fort",
+   "mid": 32,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -30
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ace",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": {
+    "main": "#5e8f3c",
+    "trim": "#27301f",
+    "accent": "#e8c43a",
+    "pattern": "solid",
+    "decals": {
+     "chest": "frog",
+     "l_shoulder": "number"
+    }
+   },
+   "number": 4,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      -14,
+      10,
+      -18
+     ],
+     "face": "yaw",
+     "yaw": -60,
+     "mode": "noe",
+     "roll": -30
+    },
+    {
+     "t": 3.0,
+     "at": [
+      -14,
+      10,
+      -18
+     ]
+    }
+   ],
+   "sword": "one"
+  }
+ ],
+ "events": [
+  {
+   "t": 2.1,
+   "do": "slash",
+   "actor": "ace",
+   "var": 2
+  },
+  {
+   "t": 2.45,
+   "do": "sever",
+   "actor": "f1",
+   "leg": 1
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    -40,
+    6,
+    10
+   ],
+   "look": [
+    -14,
+    12,
+    -22
+   ],
+   "fov": 48,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    -40,
+    6,
+    10
+   ],
+   "look": [
+    -14,
+    12,
+    -22
+   ],
+   "fov": 48,
+   "roll": 0
+  }
+ ]
+}

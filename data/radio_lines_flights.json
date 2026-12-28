@@ -1,0 +1,153 @@
+{
+ "_doc": "CP's two lines that bake the player's flight callsign into a full take (cp_down_four / signal_lost_04: ZERO's are the originals in radio_lines.json, TAKA's the _taka ones there), one pair per FLIGHT CALLSIGN choice (callsigns.flights). A sortie's radio_alias names the flight's own as \"cp_down_four_{flight}\" (Radio._load_lines fills it in). Record: node tools/voice/lines.mjs --prefix cp_down_four_ ; node tools/voice/lines.mjs --prefix signal_lost_04_",
+ "lines": {
+  "cp_down_four_hayate": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…ハヤテフォー、転倒を確認。",
+   "en": "...Hayate-4 is down. Confirmed."
+  },
+  "signal_lost_04_hayate": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "ハヤテフォー…シグナルロスト。",
+   "en": "Hayate-4... signal lost."
+  },
+  "cp_down_four_shiden": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…シデンフォー、転倒を確認。",
+   "en": "...Shiden-4 is down. Confirmed."
+  },
+  "signal_lost_04_shiden": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "シデンフォー…シグナルロスト。",
+   "salt": "3",
+   "en": "Shiden-4... signal lost."
+  },
+  "cp_down_four_shigure": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…シグレフォー、転倒を確認。",
+   "en": "...Shigure-4 is down. Confirmed."
+  },
+  "signal_lost_04_shigure": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "シグレフォー…シグナルロスト。",
+   "en": "Shigure-4... signal lost."
+  },
+  "cp_down_four_oboro": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…オボロフォー、転倒を確認。",
+   "en": "...Oboro-4 is down. Confirmed."
+  },
+  "signal_lost_04_oboro": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "オボロフォー…シグナルロスト。",
+   "en": "Oboro-4... signal lost."
+  },
+  "cp_down_four_homura": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…ホムラフォー、転倒を確認。",
+   "en": "...Homura-4 is down. Confirmed."
+  },
+  "signal_lost_04_homura": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "ホムラフォー…シグナルロスト。",
+   "en": "Homura-4... signal lost."
+  },
+  "cp_down_four_tsurugi": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…ツルギフォー、転倒を確認。",
+   "en": "...Tsurugi-4 is down. Confirmed."
+  },
+  "signal_lost_04_tsurugi": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "ツルギフォー…シグナルロスト。",
+   "en": "Tsurugi-4... signal lost."
+  },
+  "cp_down_four_mozu": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…モズフォー、転倒を確認。",
+   "en": "...Mozu-4 is down. Confirmed."
+  },
+  "signal_lost_04_mozu": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "モズフォー…シグナルロスト。",
+   "say": "モズフォー、シグナルロストしました。",
+   "salt": "3",
+   "en": "Mozu-4... signal lost."
+  },
+  "cp_down_four_fukuro": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…フクロウフォー、転倒を確認。",
+   "en": "...Fukuro-4 is down. Confirmed."
+  },
+  "signal_lost_04_fukuro": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "フクロウフォー…シグナルロスト。",
+   "en": "Fukuro-4... signal lost."
+  },
+  "cp_down_four_viper": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…バイパーフォー、転倒を確認。",
+   "en": "...Viper-4 is down. Confirmed."
+  },
+  "signal_lost_04_viper": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "バイパーフォー…シグナルロスト。",
+   "en": "Viper-4... signal lost."
+  },
+  "cp_down_four_wraith": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…レイスフォー、転倒を確認。",
+   "en": "...Wraith-4 is down. Confirmed."
+  },
+  "signal_lost_04_wraith": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "レイスフォー…シグナルロスト。",
+   "en": "Wraith-4... signal lost."
+  },
+  "cp_down_four_banshee": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…バンシーフォー、転倒を確認。",
+   "en": "...Banshee-4 is down. Confirmed."
+  },
+  "signal_lost_04_banshee": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "バンシーフォー…シグナルロスト。",
+   "say": "バンシーフォー…シグナル、ロストしました。",
+   "en": "Banshee-4... signal lost."
+  },
+  "cp_down_four_halberd": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…ハルバードフォー、転倒を確認。",
+   "en": "...Halberd-4 is down. Confirmed."
+  },
+  "signal_lost_04_halberd": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "ハルバードフォー…シグナルロスト。",
+   "en": "Halberd-4... signal lost."
+  }
+ }
+}

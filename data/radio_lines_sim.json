@@ -1,0 +1,717 @@
+{
+ "_doc": "Captain Kurenai's simulator lines (scripts/training.gd: the pylon-gun range of TSF BASIC FLIGHT, ADVANCED MANOEUVRES and CLOSE COMBAT; the Developer 2026-11-05). Same format as data/radio_lines.json's lines; voiced by tools/voice/lines.mjs into audio/radio/<id>.wav.",
+ "lines": {
+  "ku_guns": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "標的を出すわ。コントロールで跳躍姿勢に戻って、止まりなさい。",
+   "en": "I'm putting targets up. Ctrl back to jump stance, and come to a stop."
+  },
+  "ku_guns_t": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "今日の武装は肩の八七式Pだけ。Tで両肩の機関砲を展開して。",
+   "en": "All you're carrying today are the Type 87-Ps on your pylons. T swings both machine guns out.",
+   "say": "今日の武装は肩のはちななしきピーだけ。ティーで両肩の機関砲を展開して。"
+  },
+  "ku_guns2": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[firm]",
+   "ja": "安全装置は外したわ。左右クリックで撃つ。大きいのも小さいのも、全部倒しなさい。",
+   "en": "Your safeties are off. Left and right click to fire. Big ones, small ones, put every last one of them down."
+  },
+  "ku_r_guns_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "コントロールで跳躍姿勢、Sでブレーキ。止まって。",
+   "en": "Ctrl for jump stance and S to brake. Come to a stop.",
+   "say": "コントロールで跳躍姿勢、エスでブレーキ。止まって。"
+  },
+  "ku_r_guns_0_2": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "まずは止まって。止まらないと標的は出さないわ。",
+   "en": "Stop first. I won't put the targets up until you have."
+  },
+  "ku_r_guns_1_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "Tよ。肩の機関砲を前に出して。",
+   "en": "T. Swing the pylon guns forward.",
+   "say": "ティーよ。肩の機関砲を前に出して。"
+  },
+  "ku_r_guns_1_2": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[firm]",
+   "ja": "Tを押しなさい。肩の銃が出てこないと撃てないわよ。",
+   "en": "Press T. You can't shoot anything until those guns are out.",
+   "say": "ティーを押しなさい。肩の銃が出てこないと撃てないわよ。"
+  },
+  "ku_r_guns_2_1": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[firm]",
+   "ja": "標的が残ってる。左右クリックで片付けて。",
+   "en": "There are targets left. Left and right click, finish them."
+  },
+  "ku_r_guns_2_2": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "よく狙って撃つだけ。ただの訓練用ダミーよ。怖がることはないわ。",
+   "en": "Just line them up and fire. They're only training dummies, there's nothing to be scared of.",
+   "say": "よくねらって撃つだけ。ただの訓練用ダミーよ。怖がることはないわ。"
+  },
+  "ku_mv_intro": {
+   "v4_tag": "[wry]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[confident] [playful]",
+   "ja": "基礎はもう知ってるわね。今日は、生き残る衛士の動きを教えるわ。",
+   "en": "You know the basics already. Today I'm teaching you how the pilots who survive actually move.",
+   "say": "基礎はもう知ってるわね。今日は、生き残るえいしの動きを教えるわ。"
+  },
+  "ku_mv_intro2": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[serious]",
+   "ja": "旋回、回転、急加速、それから背後を取る射撃。一つずつ、体に覚えさせなさい。",
+   "en": "Pivots, spins, hard dashes, and then shooting something in the back. One at a time, until your hands know them without you."
+  },
+  "ku_mv_pivot": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "まずは旋回噴射。QとD、またはAとEを同時に押すと、跳躍ユニットが機体を百八十度振り回すわ。",
+   "en": "First, the pivot burn. Press Q and D together, or A and E, and the jump units whip the machine round a hundred and eighty degrees.",
+   "say": "まずはせんかいふんしゃ。キューとディー、またはエーとイーを同時に押すと、ちょうやくユニットが機体をひゃくはちじゅう度振り回すわ。"
+  },
+  "ku_mv_pivot2": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[firm]",
+   "ja": "後ろを取られた時の基本よ。三回やってみなさい。",
+   "en": "That's what you do when something gets behind you. Do it three times."
+  },
+  "ku_mv_spin": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "次はスピン。キューとイーを、ぴったり同時に。一回転して、機体に取り付いたものを振り落とすわ。",
+   "en": "Now the spin. Q and E, at exactly the same instant. A full turn, and it throws off anything clinging to you."
+  },
+  "ku_mv_dash": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "ハードダッシュ。左Altと移動キーで、高Gの急加速が出るわ。地上でも、跳躍中でも、NOEでも。",
+   "en": "The hard dash. Left Alt with a movement key gives you a high-G slam that way. On the legs, in jump mode, in NOE, all of them.",
+   "say": "ハードダッシュ。左オルトと移動キーで、こうジーの急加速が出るわ。地上でも、跳躍中でも、エヌ・オー・イーでも。"
+  },
+  "ku_mv_dash2": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[firm]",
+   "ja": "前、後ろ、左、右。四方向全部、やってみせて。",
+   "en": "Forward, back, left, right. Show me all four."
+  },
+  "ku_mv_vdash": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "そして、垂直にも使えるわ。オルトとスペースで真上に百メートル。突進をかわす時の動きよ。オルトとシーで真下に降りるの。",
+   "en": "It works vertically too. Alt and Space puts you a hundred metres straight up: that's how you clear a charge. Then Alt and C to drop straight down.",
+   "say": "そして、すいちょくにも使えるわ。オルトとスペースで、真上にひゃくメートル。突進をかわす時の動きよ。オルトとシーで、真下に降りるの。"
+  },
+  "ku_mv_cut": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "跳躍モードで六十メートル以上まで上がって。そこでCを二回、素早く。ユニットを切って自由落下。もう一度Cで再点火して、逆噴射で降りるの。",
+   "en": "Go up past sixty metres in jump mode. Then C twice, quickly: the units cut and you fall. C once more relights them, and you retro-burn your way down.",
+   "say": "跳躍モードでろくじゅうメートル以上まで上がって。そこでシーを二回、素早く。ユニットを切って自由落下。もう一度シーで再点火して、逆噴射で降りるの。"
+  },
+  "ku_mv_kick": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "NOEに入って。飛行中にSを二回叩くと逆噴射で減速するわ。三回、蹴ってみて。",
+   "en": "Get into NOE. In flight, double-tap S for a retro kick that brakes you hard. Give me three.",
+   "say": "エヌ・オー・イーに入って。飛行中にエスを二回叩くと逆噴射で減速するわ。三回、蹴ってみて。"
+  },
+  "ku_mv_npivot": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "今度はNOEのまま旋回噴射。機体は後ろを向いて、飛ぶ方向はそのまま。追ってくる奴に銃を向けられるわ。もう一度やって前に戻しなさい。",
+   "en": "Now a pivot burn in NOE. The hull turns to face backwards but you keep flying the same way, so your guns are on whatever's chasing you. Then pivot again to face forward.",
+   "say": "今度はエヌ・オー・イーのまま旋回噴射。機体は後ろを向いて、飛ぶ方向はそのまま。追ってくる奴に銃を向けられるわ。もう一度やって前に戻しなさい。"
+  },
+  "ku_mv_back": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[serious]",
+   "ja": "最後の訓練よ。前に標的を立てるわ。正面は装甲板だから、前から撃っても弾かれるだけ。",
+   "en": "Last exercise. I'm standing a board up ahead of you. Its face is armour plate, so anything you put into the front just rings off.",
+   "say": "最後の訓練よ。前に標的を立てるわ。正面はそうこうばんだから、前から撃っても弾かれるだけ。"
+  },
+  "ku_mv_back2": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[firm]",
+   "ja": "NOEで脇をすり抜けて、旋回噴射で振り向いて、背中に叩き込む。一本につき二十五秒。三本よ。",
+   "en": "Skim past it in NOE, pivot round and put your rounds into its back. Twenty-five seconds a run, three runs.",
+   "say": "エヌ・オー・イーで脇をすり抜けて、旋回噴射で振り向いて、背中に叩き込む。一本につきにじゅうご秒。三本よ。"
+  },
+  "ku_mv_back_hit": {
+   "v4_tag": "[warm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[approving]",
+   "ja": "背中に入った。次、行くわよ。",
+   "en": "Right in the back. Next one."
+  },
+  "ku_mv_back_late": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[firm] [urgent]",
+   "ja": "時間切れ。実戦なら、今ので部隊が潰れてる。新しい標的、もう一回。",
+   "en": "Time's up. In a real fight that just cost us a section. New board, again."
+  },
+  "ku_mv_done": {
+   "v4_tag": "[warm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[warm] [proud]",
+   "ja": "シミュレーション終了。今の動き、ちゃんと体に残しておきなさい。",
+   "en": "Simulation complete. Keep those moves in your hands; you'll need them."
+  },
+  "ku_mv_done2": {
+   "v4_tag": "[amused]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[playful]",
+   "ja": "次は近接戦闘ね。剣の振り方、教えてあげるわ。",
+   "en": "Close combat next. I'll teach you how to swing a sword."
+  },
+  "ku_r_mv_pivot_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "QとD、またはAとE。順番じゃなくて、同時に押すの。",
+   "en": "Q and D together, or A and E. Don't press them one after the other, press them at once.",
+   "say": "キューとディー、またはエーとイー。順番じゃなくて、同時に押すの。"
+  },
+  "ku_r_mv_spin_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "QとEを完全に同時に。片方が先だと、ただの横移動になるわよ。",
+   "en": "Q and E at exactly the same instant. If one goes down first you'll just jink.",
+   "say": "キューとイーを完全に同時に。片方が先だと、ただの横移動になるわよ。"
+  },
+  "ku_r_mv_dash_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "左Altを押しながら移動キー。前後左右、四方向全部よ。",
+   "en": "Hold left Alt and press a movement key. All four ways: forward, back, left and right.",
+   "say": "ひだりのオルトを押しながら、移動キー。前後左右、四方向全部よ。"
+  },
+  "ku_r_mv_vdash_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "Altとスペース。真上に。",
+   "en": "Alt and Space. Straight up.",
+   "say": "オルトとスペース。真上に。"
+  },
+  "ku_r_mv_vdash_1_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "今度はAltとC。真下よ。",
+   "en": "Now Alt and C, straight down.",
+   "say": "今度はオルトとシー。真下よ。"
+  },
+  "ku_r_mv_cut_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "跳躍モードで上昇。スペース二回でユニット点火、六十メートルを超えるまでスペースを押し続けて。",
+   "en": "Climb in jump mode. Space twice to light the units, then hold Space until you're past sixty metres.",
+   "say": "跳躍モードで上昇。スペース二回でユニット点火、ろくじゅうメートルを超えるまでスペースを押し続けて。"
+  },
+  "ku_r_mv_cut_1_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "Cを素早く二回。ユニットを切って。",
+   "en": "C twice, quickly. Cut the units.",
+   "say": "シーを素早く二回。ユニットを切って。"
+  },
+  "ku_r_mv_cut_2_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "地面に着く前にもう一度C。再点火よ。",
+   "en": "C again, before you hit the ground. Relight them.",
+   "say": "地面に着く前にもう一度シー。再点火よ。"
+  },
+  "ku_r_mv_kick_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "コントロール。NOEに入って。",
+   "en": "Ctrl. Get into NOE.",
+   "say": "コントロール。エヌ・オー・イーに入って。"
+  },
+  "ku_r_mv_kick_1_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "Sを素早く二回。押しっぱなしは別の動きよ。",
+   "en": "Double-tap S. Quick taps; holding it is a different move.",
+   "say": "エスを素早く二回。押しっぱなしは別の動きよ。"
+  },
+  "ku_r_mv_npivot_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "コントロール。まずNOEに。",
+   "en": "Ctrl. Into NOE first.",
+   "say": "コントロール。まずエヌ・オー・イーに。"
+  },
+  "ku_r_mv_npivot_1_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "飛びながらQとDを同時に。振り向いて、そのまま飛ぶの。",
+   "en": "Q and D together while you're flying. Turn round and keep going.",
+   "say": "飛びながらキューとディーを同時に。振り向いて、そのまま飛ぶの。"
+  },
+  "ku_r_mv_npivot_2_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "もう一回。前に戻して。",
+   "en": "Again, to face forward."
+  },
+  "ku_r_mv_back_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "コントロール。NOEに入るまで標的は立てないわ。",
+   "en": "Ctrl. The board only goes up once you're in NOE.",
+   "say": "コントロール。エヌ・オー・イーに入るまで標的は立てないわ。"
+  },
+  "ku_r_mv_back_1_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "正面から撃っても無駄。すり抜けて、振り向いて、背中を撃つの。",
+   "en": "Don't shoot it from the front. Go past it, pivot, and hit it in the back."
+  },
+  "ku_cq_intro": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[serious]",
+   "ja": "今日は近接戦闘。BETAに張り付かれたら、銃より剣のほうが早い時もあるわ。",
+   "en": "Today it's close combat. Once the BETA are on top of you, a sword can be quicker than a gun.",
+   "say": "今日は近接戦闘。ベータに張り付かれたら、銃より剣のほうが早い時もあるわ。"
+  },
+  "ku_cq_loadouts": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "まず装備の話。出撃前に格納庫で装備を選べるわ。ガン・スイーパーは手と肩に機関砲が四門。小型種の群れを薙ぎ払う装備よ。",
+   "en": "First, loadouts. You choose your fit in the hangar before the sortie. GUN SWEEPER is four machine guns, two in the hands and two on the pylons: a wall of fire for the small classes."
+  },
+  "ku_cq_loadouts2": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "ヘビー・スイーパーはね、肩に57ミリ。分厚い相手も貫通するわ。大物用ね。",
+   "en": "HEAVY SWEEPER puts the fifty-seven millimetre autocannons on the pylons. They punch straight through thick hide, so that's the one for the big ones.",
+   "say": "ヘヴィ・スイーパーはね、肩にごじゅうななミリ。分厚い相手も貫通するわ。大物用ね。"
+  },
+  "ku_cq_loadouts3": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "ストーム・バンガードは前衛用。左腕に九二式の盾、右手に銃、肩に剣。今日は剣から始めて、最後に盾を付け替えるわ。",
+   "en": "STORM VANGUARD is for the one up front: the Type-92 shield on the left arm, a gun in the right, a sword on the pylon. We'll start with the sword today and bolt the shield on at the end.",
+   "say": "ストーム・バンガードは前衛用。左腕にきゅうにしきの盾、右手に銃、肩に剣。今日は剣から始めて、最後に盾を付け替えるわ。"
+  },
+  "ku_cq_holster": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "剣を抜くには両手が空いてないとダメ。Hを押しながら左右クリックで、両方の銃を腰に収めて。",
+   "en": "You need both hands empty to draw the sword. Hold H and click left and right to put both rifles on your hips.",
+   "say": "剣を抜くには両手が空いてないとダメ。エイチを押しながら左右クリックで、両方の銃を腰に収めて。"
+  },
+  "ku_cq_draw": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "五番キー。右肩の懸架腕が、七九式長刀を手に渡してくれるわ。",
+   "en": "Now press five. The right pylon arm hands you the Type-79.",
+   "say": "ごばんキー。右肩のけんかわんが、ななじゅうきゅうしきちょうとうを手に渡してくれるわ。"
+  },
+  "ku_cq_cut": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "左クリックを少し押さえて、斬りたい方向にマウスを引いて、離す。それで斬れるわ。すぐ離すと構えに戻るだけよ。",
+   "en": "Hold left click for a moment, drag the mouse the way you want the blade to go, and let go to cut. If you only tap it, the sword just goes back to guard.",
+   "say": "ひだりクリックを少し押さえて、斬りたい方向にマウスを引いて、離す。それで斬れるわ。すぐ離すと構えに戻るだけよ。"
+  },
+  "ku_cq_cut2": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "じゃあ、前に訓練用ダミーを立てたわ。歩いて行って、全部斬り倒しなさい。",
+   "en": "I've stood some training dummies up ahead of you. Walk up to them and cut every one of them down.",
+   "say": "じゃあ、まえに訓練用ダミーを立てたわ。歩いて行って、全部斬り倒しなさい。"
+  },
+  "ku_cq_parry": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "次は受け流し。打撃が来る瞬間に右クリック。押し続ければ防御の構えよ。ここには打ってくる相手はいないから、動きだけ覚えて。二回やったら、あのダミーを斬りなさい。",
+   "en": "Next, the parry. Right click just as a blow comes in, and hold it for a guard. Nothing in here will swing at you, so learn the motion now. Do it twice, then cut that dummy down.",
+   "say": "次は受け流し。打撃が来る瞬間にみぎクリック。押し続ければ防御の構えよ。ここには打ってくる相手はいないから、動きだけ覚えて。二回やったら、あのダミーを斬りなさい。"
+  },
+  "ku_cq_cling": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[serious]",
+   "ja": "機体に何かが取り付いたら、関節を狙われるわ。キューとイーを同時に押して、回転で振り落とすの。二回やってみなさい。",
+   "en": "If anything climbs onto your hull, it will go for the joints. Press Q and E together and the spin throws it off. Do that twice."
+  },
+  "ku_cq_noe": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "剣を持ったままNOEに入ると、刃が横に構えられる。すれ違いざまに斬れるわ。",
+   "en": "Go into NOE with the sword out and the blade is held out at your side, so it cuts whatever you fly past.",
+   "say": "剣を持ったままエヌ・オー・イーに入ると、刃が横に構えられる。すれ違いざまに斬れるわ。"
+  },
+  "ku_cq_noe2": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "前にダミーを一列に並べたわ。低く、近くをすり抜けて、三体斬りなさい。",
+   "en": "I've lined up dummies ahead of you. Go past them low and close, and cut three."
+  },
+  "ku_cq_sheathe": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "剣を懸架腕に戻して、五番。それからHと左右クリックで、銃を手に戻しなさい。",
+   "en": "Put the sword back on its pylon with five. Then H and both clicks to bring the rifles back into your hands.",
+   "say": "剣をけんかわんに戻して、ごばん。それからエイチと左右クリックで、銃を手に戻しなさい。"
+  },
+  "ku_cq_shield": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "装備を替えるわ。ストーム・バンガード、九二式の盾を左腕に。",
+   "en": "I'm changing your fit. STORM VANGUARD: the Type-92 shield on your left arm.",
+   "say": "装備を替えるわ。ストーム・バンガード、きゅうにしきの盾を左腕に。"
+  },
+  "ku_cq_shield2": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "左クリックを押し続けて、盾を構える。防げるのは正面だけ。打撃が当たる直前に構えれば、完全に防げるわ。動きを覚えるのよ。三回構えなさい。",
+   "en": "Hold left click to raise the shield. It only stops what comes from the front, and if you raise it just as a blow lands, nothing gets through at all. Learn the motion: raise it three times.",
+   "say": "ひだりクリックを押し続けて、盾を構える。防げるのは正面だけ。打撃が当たる直前に構えれば、完全に防げるわ。動きを覚えるのよ。三回構えなさい。"
+  },
+  "ku_cq_done": {
+   "v4_tag": "[warm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[warm] [proud]",
+   "ja": "シミュレーション終了。剣も盾も、使い方は分かったわね。",
+   "en": "Simulation complete. You know how to use a sword and a shield now."
+  },
+  "ku_cq_done2": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[serious]",
+   "ja": "でも覚えておいて。ダミーは打ち返してこない。本物は違うわ。近接は最後の手段よ。",
+   "en": "But remember: dummies don't hit back, and the real thing will. Close combat is the last resort.",
+   "say": "でも覚えておいて。ダミーは打ち返してこない。本物は違うわ。近接は最後の手段よ。"
+  },
+  "ku_r_cq_holster_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "Hを押しながら、左右両方クリック。銃を両方とも腰に。",
+   "en": "Hold H, then click both mouse buttons. Both rifles on the hips.",
+   "say": "エイチを押しながら、左右両方クリック。銃を両方とも腰に。"
+  },
+  "ku_r_cq_draw_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "五番。剣を抜いて。",
+   "en": "Five. Draw the sword.",
+   "say": "ごばん。剣を抜いて。"
+  },
+  "ku_r_cq_cut_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "左クリックを少し押さえてから離すの。すぐ離しちゃだめ。",
+   "en": "Hold left click for a moment, then let go. Don't just tap it.",
+   "say": "ひだりクリックを少し押さえてから離すの。すぐ離しちゃだめ。"
+  },
+  "ku_r_cq_parry_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "右クリックよ。受け流しの動きを二回。",
+   "en": "Right click. Practise the parry twice.",
+   "say": "みぎクリックよ。受け流しの動きを二回。"
+  },
+  "ku_r_cq_parry_1_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "さあ、ダミーを斬って。左クリックを押さえて、離す。",
+   "en": "Now cut the dummy down. Hold left click, then let go.",
+   "say": "さあ、ダミーを斬って。ひだりクリックを押さえて、離す。"
+  },
+  "ku_r_cq_cling_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "キューとイーを同時に。回転して。",
+   "en": "Q and E at once. Spin."
+  },
+  "ku_r_cq_noe_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "コントロール。剣を持ったままNOEへ。",
+   "en": "Ctrl. NOE, with the sword still out.",
+   "say": "コントロール。剣を持ったままエヌ・オー・イーへ。"
+  },
+  "ku_r_cq_noe_1_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "もっと低く、もっと近く。刃が通るようにすり抜けるの。",
+   "en": "Lower and closer. Fly past so the blade goes right through them."
+  },
+  "ku_r_cq_sheathe_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "五番。剣を戻して。",
+   "en": "Five. Sword back on its pylon.",
+   "say": "ごばん。剣を戻して。"
+  },
+  "ku_r_cq_sheathe_1_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "Hと左右クリック。銃を手に戻して。",
+   "en": "H and both clicks. Rifles back in hand.",
+   "say": "エイチと左右クリック。銃を手に戻して。"
+  },
+  "ku_r_cq_shield_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "左クリックを押し続けて、盾を上げて。三回よ。",
+   "en": "Hold left click and raise the shield. Three times.",
+   "say": "ひだりクリックを押し続けて、盾を上げて。三回よ。"
+  },
+  "ku_r_cq_shield_1_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "銃は右クリック。パイロンの銃はティーのキー。撃ち倒しなさい。",
+   "en": "Right click for the rifle, and T to bring the pylon gun in. Shoot it down.",
+   "say": "銃はみぎクリック。パイロンの銃は、ティーのキー。撃ち倒しなさい。"
+  },
+  "ku_sv_intro": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[serious]",
+   "ja": "今日は生き残るための訓練よ。ここの標的はただのダミー。遠慮なく撃ちなさい。",
+   "en": "Today is about staying alive. Everything out there is just a training dummy, so don't hold back."
+  },
+  "ku_sv_rifle": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "八七式の36ミリが普段の武器。左クリックで左手、右クリックで右手を撃つわ。短く撃って、ダミーを倒しなさい。",
+   "en": "The Type 87's thirty-six millimetre is your everyday gun. Left click fires the left rifle, right click the right. Keep your bursts short and put those dummies down.",
+   "say": "はちななしきのさんじゅうろくミリが普段の武器。ひだりクリックで左手、みぎクリックで右手を撃つわ。短く撃って、ダミーを倒しなさい。"
+  },
+  "ku_sv_120": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive] [urgent]",
+   "ja": "36ミリでは止まらない相手もいる。ジーキーで120ミリに切り替えて。弾は六発だけ。あの標的の正面は鋼鉄だから、側面か後ろに回って撃ちなさい。",
+   "en": "Thirty-six won't stop everything. Press G to switch to the hundred-and-twenty millimetre. You only get six rounds. That board has a steel face, so get round to its side or back before you fire.",
+   "say": "さんじゅうろくミリでは止まらない相手もいる。ジーキーでひゃくにじゅうミリに切り替えて。弾は六発だけ。あの標的の正面は鋼鉄だから、側面か後ろに回って撃ちなさい。"
+  },
+  "ku_sv_chaff": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "次は空。模擬の照射限界は高度八十メートル。一度上に抜けて、警報を聞きなさい。そこでワイキー、チャフを撃って、すぐ降りるの。",
+   "en": "Now the sky. The simulated ceiling is eighty metres. Climb through it and listen to the warning. Then press Y to fire your chaff and get straight back down.",
+   "say": "次は空。もぎのしょうしゃげんかいは高度はちじゅうメートル。一度上に抜けて、警報を聞きなさい。そこでワイキー、チャフを撃って、すぐ降りるの。"
+  },
+  "ku_sv_chaff2": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[serious]",
+   "ja": "チャフは盾じゃないわ。レーザーを一瞬散らすだけ。地面の陰に逃げ込む時間を買うものよ。",
+   "en": "Chaff isn't a shield. It scatters a beam for a moment, and that only buys you the time to get behind the ground."
+  },
+  "ku_sv_lasers": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[urgent]",
+   "ja": "前方にダミーが三体。光線級の群れだと思いなさい。あなたが低く飛ぶ理由はそれよ。照射限界の下を飛んで近づいて、全部倒しなさい。",
+   "en": "There are three dummies out ahead. Treat them as a Laser-class group, because that's the whole reason you fly this low. Stay under the ceiling, run in on the deck and kill all three.",
+   "say": "前方にダミーが三体。こうせんきゅうの群れだと思いなさい。あなたが低く飛ぶ理由はそれよ。しょうしゃげんかいの下を飛んで近づいて、全部倒しなさい。"
+  },
+  "ku_sv_wheel": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "いつも一人で飛ぶわけじゃない。ろくばんキーで無線ホイール。誰に話すか選んで、次に何を言うか選ぶの。ここでは誰も答えないけど、開いてみなさい。",
+   "en": "You won't always fly alone. Press six for the radio wheel: pick who you're talking to, then what you want to say. Nobody will answer you in here, but open it anyway."
+  },
+  "ku_sv_wheel2": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "エフキーは編隊ロック。隊長機の横に自動でついていけるわ。覚えておいて。",
+   "en": "And F is formation lock, which keeps you tucked in beside your lead. Remember that one.",
+   "say": "エフキーは編隊ロック。たいちょうきの横に自動でついていけるわ。覚えておいて。"
+  },
+  "ku_sv_leg": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[serious] [urgent]",
+   "ja": "今から左脚を壊すわ。付いてはいるけど、もう動かない。脚の推進剤タンクも漏れ出すわよ。",
+   "en": "I'm going to wreck your left leg now. It's still attached, but it won't work any more, and the propellant tank inside it will start to leak.",
+   "say": "今からひだりあしを壊すわ。付いてはいるけど、もう動かない。あしのすいしんざいタンクも漏れ出すわよ。"
+  },
+  "ku_sv_leg2": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[serious]",
+   "ja": "両脚を失ったら、もう着地はできない。降りた瞬間に墜落よ。だから止まらないで、基地まで飛ぶの。目標地点まで飛びなさい。",
+   "en": "If you lose both legs, you can't land at all. The moment you touch down, you've crashed. So you don't stop, you fly home. Get to the marker.",
+   "say": "両あしを失ったら、もう着地はできない。降りた瞬間に墜落よ。だから止まらないで、基地まで飛ぶの。目標地点まで飛びなさい。"
+  },
+  "ku_sv_eject": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[serious]",
+   "ja": "それでも終わる時は終わる。今、胴体を大破させたわ。機体が死んでベータが迫ったら、ジェイキーで脱出。迷っちゃだめ。やってみなさい。",
+   "en": "And sometimes it's simply over. I've just wrecked your hull. When the machine is dying and the BETA are closing in, press J to eject, and don't hesitate. Try it now."
+  },
+  "ku_sv_done": {
+   "v4_tag": "[warm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[warm]",
+   "ja": "これで全課程は終わりよ。ここで学んだことが、いつかあなたを連れて帰ってくれる。",
+   "en": "That's the whole programme. One day, what you learned in here is what brings you back.",
+   "say": "これで全課程は終わりよ。ここでまなんだことが、いつかあなたを連れて帰ってくれる。"
+  },
+  "ku_sv_done2": {
+   "v4_tag": "[warm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[warm] [serious]",
+   "ja": "本物はこんなに親切じゃないわ。何度でも戻ってきて、練習しなさい。",
+   "en": "The real thing won't be this kind to you. So come back as often as you need, and keep practising."
+  },
+  "ku_r_sv_rifle_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "左と右のクリックで撃つのよ。残りを片付けて。",
+   "en": "Left and right click fire your rifles. Clean up the rest of them.",
+   "say": "ひだりとみぎのクリックで撃つのよ。残りを片付けて。"
+  },
+  "ku_r_sv_120_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "ジーキーよ。銃身が切り替わるわ。",
+   "en": "Press G, and the barrel switches over."
+  },
+  "ku_r_sv_120_1_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "正面はだめ。回り込んで、側面か後ろを撃ちなさい。",
+   "en": "Not from the front. Get round it and shoot its side or back."
+  },
+  "ku_r_sv_chaff_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "もっと上よ。八十メートルを超えなさい。",
+   "en": "Higher. Get above eighty metres.",
+   "say": "もっと上よ。はちじゅうメートルを超えなさい。"
+  },
+  "ku_r_sv_chaff_1_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[urgent]",
+   "ja": "今よ、ワイキー！チャフを撃って！",
+   "en": "Now, press Y! Fire your chaff!"
+  },
+  "ku_r_sv_chaff_2_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[urgent]",
+   "ja": "降りて！照射限界の下まで！",
+   "en": "Get down! Back under the ceiling!",
+   "say": "降りて！しょうしゃげんかいの下まで！"
+  },
+  "ku_r_sv_lasers_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "低く飛んで、目標まで行きなさい。上に出たら撃たれるわよ。",
+   "en": "Stay low and head for the marker. If you go high, they'll shoot you down."
+  },
+  "ku_r_sv_wheel_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "ろくばんキーで無線ホイールよ。",
+   "en": "Press six for the radio wheel."
+  },
+  "ku_r_sv_leg_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[urgent]",
+   "ja": "止まらないで。目標地点まで飛び続けなさい。",
+   "en": "Don't stop. Keep flying to the marker."
+  },
+  "ku_r_sv_eject_0_1": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[instructive]",
+   "ja": "ジェイキーよ。脱出しなさい。",
+   "en": "Press J, and get out."
+  }
+ }
+}

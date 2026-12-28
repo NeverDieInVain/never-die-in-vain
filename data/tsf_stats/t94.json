@@ -1,0 +1,8 @@
+{
+	"_about": "TSF STATS (scripts/tsf_stats.gd, docs/MODDING.md 'TSF stats'). flight: THE AIR DRAG TRIAL's drag (SETTINGS > GAMEPLAY > AIR DRAG (TRIAL); off, it does nothing). drag_fwd: x NOE's drag nose first, 1.0 = before the trial, sets the top speed (600 km/h cruise at 1.0, the top as 1 / sqrt(drag)). drag_side: x NOE's drag on a sideways slide nothing is pushing.",
+	"_note": "TYPE-94 SHIRANUI: third generation, slim and clean: the least drag (cruise top ~630 km/h before its loadout)",
+	"flight": {
+		"drag_fwd": 0.9,
+		"drag_side": 2.7
+	}
+}

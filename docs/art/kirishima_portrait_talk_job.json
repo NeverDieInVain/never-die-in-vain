@@ -1,0 +1,7 @@
+{
+ "_doc": "The talk frame for Kirishima's portrait (tools/portraits/make_jobs.py TALK): the style sheet is the authority, the chosen master (portrait-kirishima, A over -b: more frontal, the set jaw) the thing redrawn. process.py takes only the mouth from it.",
+ "items": [
+  {"name": "portrait-kirishima-talk", "size": "1024x1024", "refs": ["docs/ref/pilot_style_sheet.png", "docs/gpt/images/portrait-kirishima-20261008114039.png"],
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority."}
+ ]
+}

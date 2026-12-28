@@ -1,0 +1,21 @@
+{
+  "stats": {
+    "rate": 17.5,
+    "dmg": 1.72,
+    "speed": 1180,
+    "spread": 0.004375,
+    "mag": 2000,
+    "spares": 1,
+    "reload": 2.64,
+    "pen": 0.0,
+    "kick": 0.88,
+    "bloom_rounds": 28,
+    "bloom": 10.68571429,
+    "pellets": 1,
+    "sway": 0.0
+  },
+  "picker": "one_handed",
+  "pylon": {
+    "ok": true
+  }
+}

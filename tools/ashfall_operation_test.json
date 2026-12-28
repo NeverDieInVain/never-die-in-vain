@@ -1,0 +1,39 @@
+{
+ "format": "ndiv.variant.1",
+ "title": "ASHFALL placement test",
+ "base": "ashfall_city",
+ "zone": "ashfall",
+ "grade": "B",
+ "seed": 42,
+ "changes": {
+  "weather": "overcast",
+  "place": {
+   "add": {
+    "guard": {
+     "kind": "ally",
+     "type": "mbt",
+     "at": [
+      0,
+      2000
+     ],
+     "count": 2,
+     "orders": "hold"
+    }
+   }
+  },
+  "events": [
+   {
+    "id": "support",
+    "when": {
+     "t": 1
+    },
+    "do": [
+     [
+      "objective",
+      "HOLD SOUTH AVENUE"
+     ]
+    ]
+   }
+  ]
+ }
+}

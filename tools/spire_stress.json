@@ -1,0 +1,170 @@
+{
+ "presets": [
+  {
+   "id": "spire_stress",
+   "base": "hive_spire",
+   "name": "HIVE SPIRE / CONTACT TEST",
+   "start": "spire_fork",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "tunnel_swarm": {
+    "lose": 660,
+    "leaps": 2.2,
+    "pool": {
+     "tank": 268,
+     "warrior": 68,
+     "grappler": 12,
+     "destroyer": 6
+    },
+    "director": {
+     "core": "vox_core",
+     "quiet": [
+      2,
+      3
+     ],
+     "trickle": [
+      3,
+      4
+     ],
+     "fight": [
+      6,
+      9
+     ],
+     "surge": 210
+    },
+    "waves": [
+     {
+      "t": 0,
+      "from": "route",
+      "dist": 110,
+      "spread": 65,
+      "every": 0.04,
+      "crawl": 0.88,
+      "ceiling": 0.58,
+      "kinds": {
+       "tank": 90,
+       "warrior": 22
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "spire_heavy_nursery",
+   "base": "hive_spire",
+   "name": "HIVE SPIRE / DESTROYERS: SPIRE_NURSERY",
+   "start": "spire_nursery",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "tunnel_swarm": {
+    "lose": 1500,
+    "waves": [
+     {
+      "t": 0,
+      "from": "route",
+      "dist": 420,
+      "spread": 160,
+      "every": 0.5,
+      "kinds": {
+       "destroyer": 10,
+       "tank": 10
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "spire_heavy_septum",
+   "base": "hive_spire",
+   "name": "HIVE SPIRE / DESTROYERS: SPIRE_SEPTUM",
+   "start": "spire_septum",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "tunnel_swarm": {
+    "lose": 1500,
+    "waves": [
+     {
+      "t": 0,
+      "from": "route",
+      "dist": 420,
+      "spread": 160,
+      "every": 0.5,
+      "kinds": {
+       "destroyer": 10,
+       "tank": 10
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "spire_heavy_core",
+   "base": "hive_spire",
+   "name": "HIVE SPIRE / DESTROYERS: VOX_CORE",
+   "start": "vox_core",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "tunnel_swarm": {
+    "lose": 1500,
+    "waves": [
+     {
+      "t": 0,
+      "from": "route",
+      "dist": 620,
+      "spread": 160,
+      "every": 0.5,
+      "kinds": {
+       "destroyer": 10,
+       "tank": 10
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "spire_fort_pair",
+   "base": "hive_spire",
+   "name": "HIVE SPIRE / FORT-CLASS IN THE NURSERY",
+   "start": "spire_nursery",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "tunnel_swarm": {
+    "lose": 660,
+    "forts": [
+     {
+      "at": [
+       930,
+       -1185,
+       -2130
+      ],
+      "r": 80,
+      "yaw": 180,
+      "wake_r": 400
+     }
+    ],
+    "waves": [
+     {
+      "t": 2,
+      "from": "route",
+      "dist": 200,
+      "spread": 60,
+      "every": 0.4,
+      "kinds": {
+       "grappler": 4
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

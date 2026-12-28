@@ -1,0 +1,21 @@
+{
+ "_doc": "The intro (scripts/intro.gd): tour_room_end. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "A knock. Tsukikage leans in the doorway."
+  },
+  {
+   "who": "tsukikage",
+   "en": "Thirteen fifty. Class is in ten minutes and Yashiro takes it personally if you're late. Put the casual kit on; nobody wears a hardsuit to a lecture.",
+   "ja": "一三五〇。授業まで十分。屋代中尉は遅刻を自分への侮辱だと思うタイプよ。私服の作業着に着替えて。講義にハードスーツで来る人はいないから。",
+   "say": "ひとさんごーまる。授業まで十分。屋代中尉は遅刻を自分への侮辱だと思うタイプよ。私服の作業着に着替えて。講義にハードスーツで来る人はいないから。",
+   "vo": "in_tour_room_end_01"
+  },
+  {
+   "who": "tsukikage",
+   "en": "Also. Hayabusa won't say it, so I will. We're glad you're here. Eight makes two proper flights. Seven was an odd number to be.",
+   "ja": "それと。はやぶさは言わないだろうから、私が言う。あなたが来てくれてよかった。八人なら二個小隊になる。七人って、半端な数だったの。",
+   "vo": "in_tour_room_end_02"
+  }
+ ]
+}

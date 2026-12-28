@@ -1,0 +1,17 @@
+{
+ "stage": "strength",
+ "id": "four",
+ "name": "FOUR",
+ "about": "Four machines: one flight.",
+ "threat": 0,
+ "tsf_fight": {
+  "count": 4
+ },
+ "facts": [
+  {
+   "en": "STRENGTH: FOUR TSF",
+   "ja": "戦力：戦術機四機",
+   "when": "brief"
+  }
+ ]
+}

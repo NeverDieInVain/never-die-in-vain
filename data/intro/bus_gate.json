@@ -1,0 +1,14 @@
+{
+ "_doc": "The intro (scripts/intro.gd): bus_gate. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "Wire, a guard tower, a sign: KITAYAMA FORWARD AIRFIELD. Beyond the gate, the long roofs of the hangars, and a TSF crossing the apron on foot, slow as a walking building."
+  },
+  {
+   "who": "driver",
+   "en": "Here we are. Report to the duty officer in the entry corridor, main building, first door on your right. And cadet? Good luck.",
+   "ja": "着いたぞ。本館の入口廊下、右手の最初のドアで当直士官に申告しろ。それと、候補生。……幸運を祈る。",
+   "vo": "in_bus_gate_01"
+  }
+ ]
+}

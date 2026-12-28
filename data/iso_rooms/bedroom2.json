@@ -1,0 +1,269 @@
+{
+ "name": "bedroom2",
+ "size": [
+  4,
+  6
+ ],
+ "kit": "",
+ "vary": 0.07,
+ "pieces": [
+  {
+   "p": "floor_2x2",
+   "at": [
+    2.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2",
+   "at": [
+    2.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2",
+   "at": [
+    2.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2",
+   "at": [
+    4.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2",
+   "at": [
+    4.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2",
+   "at": [
+    4.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "wall_1",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1",
+   "at": [
+    1,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1",
+   "at": [
+    2,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1",
+   "at": [
+    3,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1",
+   "at": [
+    0,
+    1
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1",
+   "at": [
+    0,
+    2
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1",
+   "at": [
+    0,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1",
+   "at": [
+    0,
+    4
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1",
+   "at": [
+    0,
+    5
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1",
+   "at": [
+    0,
+    6
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "corner",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  }
+ ],
+ "props": [
+  {
+   "p": "bed",
+   "at": [
+    2.95,
+    0.65
+   ],
+   "yaw": 90,
+   "src": "res://assets/lounge/bedroom/items/bed.glb",
+   "item": "bed",
+   "seats": [
+    [
+     0.42,
+     0.0,
+     90,
+     0.47
+    ],
+    [
+     -0.42,
+     0.0,
+     -90,
+     0.47
+    ],
+    [
+     0.0,
+     0.83,
+     0,
+     0.58
+    ]
+   ]
+  },
+  {
+   "p": "desk",
+   "at": [
+    0.74,
+    2.0
+   ],
+   "yaw": 90,
+   "src": "res://assets/lounge/bedroom/items/desk.glb",
+   "item": "desk",
+   "seats": [
+    [
+     -0.17,
+     0.39,
+     -229,
+     0.0
+    ]
+   ],
+   "use": "desk"
+  },
+  {
+   "p": "wardrobe",
+   "at": [
+    0.4,
+    4.1
+   ],
+   "yaw": 90,
+   "src": "res://assets/lounge/bedroom/items/wardrobe.glb",
+   "item": "wardrobe",
+   "use": "wardrobe"
+  },
+  {
+   "p": "shelf",
+   "at": [
+    0.8,
+    0.25
+   ],
+   "yaw": 0,
+   "src": "res://assets/lounge/bedroom/items/shelf.glb",
+   "item": "shelf"
+  },
+  {
+   "p": "cardbox",
+   "at": [
+    3.4,
+    5.35
+   ],
+   "yaw": 0,
+   "src": "res://assets/lounge/bedroom/items/cardbox.glb",
+   "item": "cardbox",
+   "use": "cardbox"
+  }
+ ],
+ "decals": [
+  {
+   "tex": "lamp",
+   "on": "north",
+   "at": [
+    1.6,
+    1.75
+   ],
+   "glow": true
+  },
+  {
+   "tex": "rug",
+   "on": "floor",
+   "at": [
+    2.0,
+    3.2
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "at": [
+    1,
+    6
+   ],
+   "yaw": 0,
+   "centre": [
+    2.0,
+    6.0
+   ],
+   "locked": false,
+   "side": "s"
+  }
+ ],
+ "spawn": [
+  2.0,
+  4.5
+ ],
+ "bedroom": 2
+}

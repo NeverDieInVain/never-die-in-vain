@@ -1,0 +1,102 @@
+{
+ "stage": "push",
+ "id": "contested",
+ "name": "PUSH - CONTESTED",
+ "about": "Stage 2, PUSH: from the line to the Laser-class wave, on the deck, through what the director sends at the line across the flight's way (two waves, over the horizon ahead of you). The plan ends at the approach to the wave and moves with it as it marches.",
+ "entry": {
+  "mode": "noe"
+ },
+ "exit": {
+  "mode": "noe",
+  "at": "role:nest.approach"
+ },
+ "facts": [
+  {
+   "en": "PUSH: THE HORDE'S FRONT BETWEEN YOU AND THE LASER-CLASS, DROVES BEHIND IT",
+   "ja": "進撃：レーザー級の前に大群の前縁、その後方に後続群",
+   "when": "brief"
+  }
+ ],
+ "briefing": [
+  {
+   "title": "PUSH - INTO THEIR COUNTRY",
+   "chip": 1,
+   "cam": {
+    "fit": [
+     "role:front.cross",
+     "role:nest.sector"
+    ],
+    "pad": 800
+   },
+   "params": [
+    "BETA"
+   ],
+   "do": [
+    {
+     "t": "route",
+     "id": "push",
+     "pts": [
+      "role:front.cross",
+      "role:nest.approach"
+     ],
+     "flight": 4,
+     "label": "NOE < 40 m",
+     "label_at": 1,
+     "secs": 2.5,
+     "keep": true
+    }
+   ],
+   "en": "Past the line, it's their country. The whole wave is coming at us across a wide front, with more behind it. Go through the front of it and save your rounds for the Laser-class.",
+   "ja": "線の向こうはBETAの土地だ。大群が広い前線でこちらへ向かっている。後続もいる。前縁を突き抜けて、弾はレーザー級のために取っておけ。",
+   "secs": 7.0,
+   "_horde_doc": "(no recording yet: subtitle only; LASERJAGD (NEW)'s sj_b_push2 says 'two advance waves')"
+  }
+ ],
+ "params": [
+  [
+   "BETA",
+   "Two advance waves between the line and the Laser-class, more where the Laser-class are; the herds screening the Laser-class groups"
+  ]
+ ],
+ "beats": [
+  {
+   "id": "push_in",
+   "objective": "PUSH - TO THE LASER-CLASS",
+   "key": "FOLLOW TAKA-1 - NOE, PUNCH THROUGH, MINIMUM ENGAGEMENT",
+   "waypoint": "role:nest.approach",
+   "pilot": "follow",
+   "director": "push",
+   "start": "role:front.cross",
+   "start_heading": "role:nest.approach",
+   "lead": {
+    "mode": "plan",
+    "to": "role:nest.approach",
+    "speed": 145.0,
+    "agl": 28.0,
+    "end": "orbit"
+   },
+   "cues": [
+    [
+     0.5,
+     "say",
+     "st_lj_cp_push"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_lj_01_push"
+    ],
+    [
+     "when:contact:150+0.3",
+     "say",
+     "st_sj_01_through"
+    ]
+   ],
+   "until": {
+    "arrive": 450.0
+   },
+   "next": "@next"
+  }
+ ],
+ "_horde_doc": "LASERJAGD: HORDE's copy of LASERJAGD (NEW)'s push (data/sorties/laserjagd_v2/push_contested.json), its fact only changed: no push waves here, the horde is the push (the director's droves behind it). Keep the rest in step with the original. CP's kill order (st_sj_cp_kill, \"Twelve Laser-class\") cut here: redundant, and wrong for the horde (the Developer 2026-11-19)."
+}

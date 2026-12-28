@@ -1,0 +1,13 @@
+{
+  "move": {
+    "ground_accel": 0.95,
+    "skim_accel": 0.95,
+    "hover_accel": 0.95,
+    "hover_boost": 0.95,
+    "noe_strafe": 0.95,
+    "noe_speed": 0.95,
+    "noe_accel": 0.95,
+    "noe_turn": 0.98,
+    "burn": 1.05
+  }
+}

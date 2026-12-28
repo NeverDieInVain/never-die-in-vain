@@ -1,0 +1,14 @@
+{
+ "_doc": "The intro (scripts/intro.gd): evening_bed. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "The base goes quiet in stages: the last door, the last laugh in the corridor, a truck crossing the apron, and then just the wind on the window."
+  },
+  {
+   "stage": "The photo from the beach is propped against the terminal. Somewhere a long way north, Hotaru Flight are sleeping in their machines."
+  },
+  {
+   "stage": "Tomorrow, you pass out."
+  }
+ ]
+}

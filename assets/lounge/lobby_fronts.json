@@ -1,0 +1,213 @@
+{
+ "_doc": "tools/lounge_props/lobby_v2.py: lobby_fronts.png regions, drawn over seated pilots",
+ "fronts": [
+  {
+   "name": "rec_sofa",
+   "rect": [
+    -270,
+    906,
+    290,
+    58
+   ],
+   "atlas": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "hall_chair_0_0",
+   "rect": [
+    290,
+    1836,
+    46,
+    37
+   ],
+   "atlas": [
+    292,
+    0
+   ]
+  },
+  {
+   "name": "hall_chair_0_1",
+   "rect": [
+    427,
+    1836,
+    46,
+    37
+   ],
+   "atlas": [
+    340,
+    0
+   ]
+  },
+  {
+   "name": "hall_chair_0_2",
+   "rect": [
+    655,
+    1836,
+    46,
+    37
+   ],
+   "atlas": [
+    388,
+    0
+   ]
+  },
+  {
+   "name": "hall_chair_0_3",
+   "rect": [
+    772,
+    1836,
+    46,
+    37
+   ],
+   "atlas": [
+    436,
+    0
+   ]
+  },
+  {
+   "name": "hall_chair_0_4",
+   "rect": [
+    897,
+    1836,
+    46,
+    37
+   ],
+   "atlas": [
+    0,
+    60
+   ]
+  },
+  {
+   "name": "hall_chair_1_0",
+   "rect": [
+    287,
+    1966,
+    46,
+    37
+   ],
+   "atlas": [
+    48,
+    60
+   ]
+  },
+  {
+   "name": "hall_chair_1_1",
+   "rect": [
+    421,
+    1966,
+    46,
+    37
+   ],
+   "atlas": [
+    96,
+    60
+   ]
+  },
+  {
+   "name": "hall_chair_1_2",
+   "rect": [
+    655,
+    1966,
+    46,
+    37
+   ],
+   "atlas": [
+    144,
+    60
+   ]
+  },
+  {
+   "name": "hall_chair_1_3",
+   "rect": [
+    775,
+    1966,
+    46,
+    37
+   ],
+   "atlas": [
+    192,
+    60
+   ]
+  },
+  {
+   "name": "hall_chair_1_4",
+   "rect": [
+    901,
+    1966,
+    46,
+    37
+   ],
+   "atlas": [
+    240,
+    60
+   ]
+  },
+  {
+   "name": "hall_chair_2_0",
+   "rect": [
+    279,
+    2101,
+    46,
+    37
+   ],
+   "atlas": [
+    288,
+    60
+   ]
+  },
+  {
+   "name": "hall_chair_2_1",
+   "rect": [
+    414,
+    2101,
+    46,
+    37
+   ],
+   "atlas": [
+    336,
+    60
+   ]
+  },
+  {
+   "name": "hall_chair_2_2",
+   "rect": [
+    655,
+    2101,
+    46,
+    37
+   ],
+   "atlas": [
+    384,
+    60
+   ]
+  },
+  {
+   "name": "hall_chair_2_3",
+   "rect": [
+    776,
+    2101,
+    46,
+    37
+   ],
+   "atlas": [
+    432,
+    60
+   ]
+  },
+  {
+   "name": "hall_chair_2_4",
+   "rect": [
+    906,
+    2101,
+    46,
+    37
+   ],
+   "atlas": [
+    0,
+    99
+   ]
+  }
+ ]
+}

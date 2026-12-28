@@ -1,0 +1,4 @@
+{
+ "_doc": "Known gaps (tools/regress.py): a job listed here that fails is reported, but does not block a Play update. Give the reason and the date; take the entry out when it's fixed.",
+ "jobs": {}
+}

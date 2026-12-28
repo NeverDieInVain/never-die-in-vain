@@ -1,0 +1,23 @@
+{
+ "id": "dustbowl_flat",
+ "name": "THE DUSTBOWL FLAT",
+ "name_ja": "黄塵の平原",
+ "about": "TEST GROUND, no mission (the Developer 2026-12-13: \"a test map, perfectly flat dusbowl style\"): THE DUSTBOWL's sky, haze and ground paint (its \"dustbowl\" block) on dead flat ground, 32 x 32 km at 230 m, nothing on it. Bins by tools/gen_dustbowl_flat.gd.",
+ "heights": "res://data/zones/dustbowl_flat_h.bin",
+ "map": "res://data/zones/dustbowl_flat_map.bin",
+ "seed": 1213,
+ "chaff_allowed": true,
+ "terrain": {"base": 230.0},
+ "cover": {"farm": 0.0, "forest": 0.0, "treeline": 5000.0, "farm_max": 0.0, "trees": 0.0, "tree_near": 0.0, "tree_mid": 0.0, "farm_items": 0.0, "ground_detail": 0.0, "lone_trees": 0.0},
+ "farms": 0,
+ "front_band": false,
+ "road": [0.0, 1.0, 0.0, 1.0, 0.0, 1000000.0],
+ "road_z": [0.0, 0.0],
+ "sky": "dustbowl",
+ "ranges": {"_doc": "SKY STYLE PAINTERLY's painted backdrop ranges on this zone: yellow-ochre dust", "near_lit": [0.62, 0.52, 0.34], "near_sh": [0.4, 0.33, 0.24], "mid_lit": [0.7, 0.61, 0.43], "mid_sh": [0.52, 0.45, 0.34], "far_lit": [0.78, 0.71, 0.55], "far_sh": [0.66, 0.6, 0.48], "sky_h": [0.82, 0.74, 0.56]},
+ "horizon": {"_doc": "the CLASSIC style's ridgelines on this zone", "near_col": [0.46, 0.38, 0.26], "far_col": [0.7, 0.62, 0.46]},
+ "backdrop_spire": {"_doc": "a Hive spire's silhouette on the painted backdrop, not in the map (scripts/sky_style.gd _spire_backdrop; the Developer 2026-11-18)", "az": 12.0, "r": 0.93, "h": 0.3, "w": 0.085, "layer": 1.2},
+ "dustbowl": {"_doc": "Turns the dust ground on (Terrain.set_zone); floor is the flat's height, read by tools/gen_dustbowl_flat.gd.", "floor": 230.0},
+ "waypoints": {},
+ "no_front": true
+}

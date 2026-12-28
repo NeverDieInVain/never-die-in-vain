@@ -1,0 +1,41 @@
+From 25d35a1f9adaff5ddacb519b1f09e85dae52eb60 Mon Sep 17 00:00:00 2001
+Date: Fri, 25 Dec 2026 18:08:00 +0000
+Subject: [PATCH] NDIV: DirectX 12 without enhanced barriers no longer reads
+ past a shader's bindings when a set was made against another compatible
+ shader
+
+---
+ drivers/d3d12/rendering_device_driver_d3d12.cpp | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/d3d12/rendering_device_driver_d3d12.cpp b/drivers/d3d12/rendering_device_driver_d3d12.cpp
+index 5afb1b7..fd03504 100644
+--- a/drivers/d3d12/rendering_device_driver_d3d12.cpp
++++ b/drivers/d3d12/rendering_device_driver_d3d12.cpp
+@@ -3681,6 +3681,11 @@ void RenderingDeviceDriverD3D12::command_uniform_set_prepare_for_use(CommandBuff
+ 				}
+ 				inv_uniforms_mask |= bit_mask;
+ 
++				// NDIV: the set was made against another, compatible shader; one with fewer bindings doesn't use this one. Without this it reads
++				// past the end of the list (a crash on drivers without enhanced barriers).
++				if (unlikely(bit >= shader_set.bindings.size())) {
++					continue;
++				}
+ 				const ShaderInfo::UniformBindingInfo &binding = shader_set.bindings[bit];
+ 				if (unlikely(!binding.stages)) {
+ 					continue;
+@@ -3719,6 +3724,11 @@ void RenderingDeviceDriverD3D12::command_uniform_set_prepare_for_use(CommandBuff
+ 			}
+ 			inv_uniforms_mask |= bit_mask;
+ 
++			// NDIV: the set was made against another, compatible shader; one with fewer bindings doesn't use this one. Without this it reads
++			// past the end of the list (a crash on drivers without enhanced barriers).
++			if (unlikely(bit >= shader_set.bindings.size())) {
++				continue;
++			}
+ 			const ShaderInfo::UniformBindingInfo &binding = shader_set.bindings[bit];
+ 			if (unlikely(!binding.stages)) {
+ 				continue;
+-- 
+2.56.0.windows.1
+

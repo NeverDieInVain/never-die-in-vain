@@ -1,0 +1,262 @@
+{
+ "room": "offices",
+ "area": "offices",
+ "about": "The hub's OFFICES corridor: the CLASSROOM, STORES (locked) and C.O. OFFICE doors in its north wall, GPT's leaning LOUNGE side door in its west wall.",
+ "picture": "assets/lounge/hub_offices.png",
+ "original": "assets/lounge/hub_offices.png",
+ "layout_file": "assets/lounge/hub/offices.json",
+ "out": "assets/lounge/rooms3d/offices",
+ "layout_module": "rooms/offices_layout.py",
+ "target_sprites": false,
+ "shell_protect": [],
+ "crops": [
+  [
+   "CLASSROOM + STORES doors",
+   [
+    500,
+    160,
+    800,
+    400
+   ]
+  ],
+  [
+   "C.O. OFFICE door",
+   [
+    780,
+    160,
+    1070,
+    400
+   ]
+  ],
+  [
+   "LOUNGE side door",
+   [
+    400,
+    520,
+    600,
+    760
+   ]
+  ],
+  [
+   "bench + cooler",
+   [
+    600,
+    690,
+    840,
+    900
+   ]
+  ],
+  [
+   "plant + notice board",
+   [
+    820,
+    690,
+    1060,
+    900
+   ]
+  ],
+  [
+   "east wall",
+   [
+    980,
+    380,
+    1130,
+    700
+   ]
+  ]
+ ],
+ "walk": {
+  "extra_2d": [],
+  "footprint_depth": {
+   "water_cooler": 0.8,
+   "plant": 1.0,
+   "notice_board": 0.6
+  },
+  "landing": []
+ },
+ "cam_solve": {
+  "tile_m": 1.0,
+  "vp_guess": [
+   768,
+   -2850
+  ],
+  "guess": [
+   3200,
+   0.0,
+   78.0,
+   73.4
+  ],
+  "phase_guess": [
+   0.3,
+   0.6
+  ],
+  "floor_box": [
+   500,
+   380,
+   1010,
+   800
+  ],
+  "row_range": [
+   -6,
+   12
+  ],
+  "vert_min_dx": 120,
+  "mats": [],
+  "exclude": [
+   [
+    0,
+    0,
+    1536,
+    378
+   ],
+   [
+    0,
+    0,
+    548,
+    1024
+   ],
+   [
+    980,
+    0,
+    1536,
+    1024
+   ],
+   [
+    0,
+    712,
+    1536,
+    1024
+   ]
+  ],
+  "seam_runs": [
+   [
+    [
+     420,
+     452
+    ],
+    [
+     592.1,
+     632.6,
+     671.1,
+     710.5,
+     751.3,
+     792.3,
+     834.4
+    ]
+   ],
+   [
+    [
+     562,
+     598
+    ],
+    [
+     583.9,
+     625.6,
+     666.1,
+     706.3,
+     747.8,
+     789.7,
+     830.3
+    ]
+   ],
+   [
+    [
+     700,
+     740
+    ],
+    [
+     575.9,
+     619.4,
+     661.2,
+     701.5,
+     744.5
+    ]
+   ]
+  ]
+ },
+ "camera_tool": "cam_solve",
+ "seam_fix": [
+  {
+   "n": 1,
+   "name": "lounge-door-lane-jog",
+   "box": [
+    495,
+    540,
+    50,
+    252
+   ],
+   "kind": "GPT patch edge (the LOUNGE side-door repaint, b497087d): the yellow lane jogs 4 px at the patch's top edge (y 556), a pale ghost of the old lane beside it, the tile seams beside it broken",
+   "fix": "the lane strip from the painting before the side-door repaint (a53724af: the lane straight there), exact pixels; GPT straightened the leaning lane and smeared blue in both takes: rejected",
+   "source": "image",
+   "win": [
+    400,
+    470,
+    256,
+    384
+   ],
+   "mask_png": "assets/lounge/rooms3d/offices/src/seams/m01_lane.png",
+   "what": "The smudge runs along the yellow painted lane line on the floor, beside the corridor's west wall and the LOUNGE door sign. Paint the yellow lane as ONE straight, even-width line, continuing exactly the lane line above the smudge down to the lane's corner below, with plain grey floor tiles and their thin dark grid lines on both sides of it. No second line, no pale stripe beside it, no step.",
+   "image": "assets/lounge/rooms3d/offices/src/seams/picture_a53724af.png"
+  },
+  {
+   "n": 2,
+   "name": "lounge-sign-remnant",
+   "box": [
+    514,
+    552,
+    40,
+    50
+   ],
+   "kind": "(part of seam 1: the old LOUNGE plate and the lane jog just above and right of the new sign)",
+   "fix": "GPT repaint (registered, drift-checked, membrane-blended) of the small patch, the lane straight through it",
+   "source": "gpt",
+   "win": [
+    400,
+    420,
+    256,
+    384
+   ],
+   "mask": [
+    [
+     527,
+     552,
+     552,
+     602
+    ],
+    [
+     512,
+     552,
+     527,
+     566
+    ]
+   ],
+   "what": "The smudge is where the yellow floor lane passes just right of the black LOUNGE sign: continue the yellow lane straight and even-width from the lane above the smudge to the lane below it (it leans slightly left going down), with grey floor tiles and thin grid lines to its right. Nothing else changes."
+  },
+  {
+   "n": 3,
+   "name": "lounge-door-foot-streaks",
+   "box": [
+    426,
+    784,
+    40,
+    30
+   ],
+   "kind": "GPT patch edge (the LOUNGE side door repaint stops above the wall's plinth: the old wall face shows through as streaks under the door panel)",
+   "fix": "the door panel continued down to the plinth along the wall's lean from its own painted rows (exact pixels)",
+   "source": "lean",
+   "lean": -0.098,
+   "band": [
+    758,
+    786
+   ],
+   "mask": [
+    [
+     428,
+     786,
+     466,
+     812
+    ]
+   ]
+  }
+ ]
+}

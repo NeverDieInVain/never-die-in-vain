@@ -1,0 +1,28 @@
+{
+ "_doc": "Premade pilots a story is flown as (the story block's \"persona\": Story.persona_of; Pilots.persona while the mission runs: the HUD, the radio's portrait and voice, the debrief, the TSF's paint; the created pilot's record is untouched). look: as a created pilot's (scripts/chibi.gd, pilot_portrait.gd) plus 'portrait' (their own layered bust, assets/portraits/pilot/<id>.png) and 'voice' (their radio takes: audio/radio/<id>_<voice>.wav, data/radio_lines.json callsigns.persona_voices). tsf: a livery, or the name of one in the story's 'liveries'. Keep the look in step with scripts/lounge_cast.gd CAST (s4).",
+ "kirishima": {
+  "name": "KIRISHIMA",
+  "full": "YUMA KIRISHIMA",
+  "callsign": "HOTARU-4",
+  "rank": "CADET",
+  "about": "Cadet Yuma Kirishima (posthumously 2nd Lt.) (霧島 悠真), 19, Hotaru-4. From Kyushu; his older brother Takeru was 1st Lt. Tachibana's wingman and died covering her at Kumamoto, and she brought his tag home to their mother. Yuma wears it on a chain over his collar. Earnest, stubborn, hot-blooded and fiercely loyal; second in the class to Ogata and never lets him forget the gap is closing; easy with Fujimura (two country boys), a big brother to Iwasaki. Tachibana is harder on him than on anyone, and he knows why.",
+  "look": {
+   "body": "male",
+   "head": "human",
+   "head_row": "s4",
+   "portrait": "kirishima",
+   "hair_style": 0,
+   "hair": "#2a1f18",
+   "eyes": "#6e4626",
+   "skin": 1,
+   "voice": "h4",
+   "suit": "#b8cc30",
+   "suit_base": "#1c1e26",
+   "plate": "#8c929e",
+   "glow": "#d8f040",
+   "officer": false
+  },
+  "tsf": "trainee",
+  "rank_posthumous": "2ND LT."
+ }
+}

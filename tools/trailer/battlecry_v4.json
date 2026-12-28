@@ -1,0 +1,84 @@
+{
+ "_doc": "Trailer v4 battle cry, round 4 (the Developer 2026-10-18: round 3's #1 (Tachibana) getting there; the held 'ai' 1.5 s max, try ~0.5 / 1.0 / 1.5 s; a tonsil-ripping, voice-box-tearing scream). One breath, gaps squeezed to 0.05 s, no tempo change; the written vowel length sets the hold group. node tools/trailer/record.mjs tools/trailer/battlecry_v4.json <dir> --takes 10; python tools/trailer/cry_gaps.py --target <s> <takes> (gap, hold bucket, rasp). cry4b_*: a second pass with hoarser, more ragged tags and a longer written vowel for the 1.5 s group.",
+ "voices": {},
+ "lines": [
+  {
+   "id": "cry4_h05",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[screaming at the top of her lungs] [fast] [in one breath] [desperate fury] [raw throat-tearing scream] [voice cracking]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァいッ！"
+  },
+  {
+   "id": "cry4_h10",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[screaming at the top of her lungs] [fast] [in one breath] [desperate fury] [raw throat-tearing scream] [voice cracking]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァいッ！"
+  },
+  {
+   "id": "cry4_h15",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[screaming at the top of her lungs] [fast] [in one breath] [desperate fury] [raw throat-tearing scream] [voice cracking]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァいッ！"
+  },
+  {
+   "id": "cry4b_h05",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[hoarse] [fast] [in one breath] [growling] [shrieking until her voice breaks] [raw throat-tearing scream] [voice cracking]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァいッ！"
+  },
+  {
+   "id": "cry4b_h10",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[hoarse] [fast] [in one breath] [growling] [shrieking until her voice breaks] [raw throat-tearing scream] [voice cracking]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァいッ！"
+  },
+  {
+   "id": "cry4b_h15",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[hoarse] [fast] [in one breath] [growling] [shrieking until her voice breaks] [raw throat-tearing scream] [voice cracking]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァァァァァいッ！"
+  }
+ ]
+}

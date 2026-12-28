@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "name": "quarters_sidedoors",
+      "size": "1536x1024",
+      "refs": ["assets/lounge/quarters.png"],
+      "prompt": "Edit of the reference image. The same pilots' QUARTERS corridor for a military base, crisp 16-bit pixel art, top-down 3/4 view like a JRPG. Keep EXACTLY the same framing, room outline and size, camera angle, palette, lighting, floor tiles and wall style, and keep the north wall with the eight bedroom doors 01-08 exactly as they are. Changes: (1) Remove the WASHROOM door alcove at the lower left and the LOUNGE door alcove at the lower right completely: the tiled floor now continues all the way to the left and right side walls there. (2) In the LEFT (west) side wall, halfway down, put a sliding metal door seen SIDE-ON: it is set into the left wall so we only see it edge-on as a tall, narrow dark-metal door frame running along the wall line (about 120 px long top-to-bottom on screen and 30 px wide), two closed door panels meeting in its middle, a small green status lamp on the wall just above it, and a small backlit sign reading WASHROOM with a shower icon on the wall next to it. (3) In the RIGHT (east) side wall, halfway down, the same side-on sliding door with a small sign reading LOUNGE. (4) Keep the two red benches, the lockers, the two notice boards, the plants, the water cooler and the green crates, but pushed tight against the bottom (south) wall in one neat row, so the floor in front of both side doors is completely clear. (5) The yellow floor guide line loops around the corridor and runs to both side doors. No people."
+    },
+    {
+      "name": "washroom_sidedoor",
+      "size": "1536x1024",
+      "refs": ["assets/lounge/washroom.png"],
+      "prompt": "Edit of the reference image. The same WASHROOM for a military base, crisp 16-bit pixel art, top-down 3/4 view like a JRPG. Keep EXACTLY the same framing, room outline, camera angle, palette, lighting, tiles and wall style, and keep the four shower cubicles with curtains (top left), the three toilet stalls 1 2 3 (top right), the lockers with the wooden bench along the left wall, and the wooden bench in the middle exactly where they are. Changes: (1) Remove the entrance door, its WASHROOM sign, its two lamps and the little entry vestibule at the bottom centre: the bottom (south) wall is now one plain continuous low wall. (2) Remove the yellow WET FLOOR sign. (3) On the RIGHT (east) wall keep the sink counter with the mirror but make it shorter, only THREE sinks, in the upper part of the right wall. (4) In the lower part of the RIGHT (east) wall, below the sinks, put the entrance: a sliding metal door seen SIDE-ON, set into the right wall so we only see it edge-on as a tall, narrow dark-metal door frame running along the wall line (about 120 px long top-to-bottom on screen and 30 px wide), two closed door panels meeting in its middle, a small green status lamp on the wall just above it and a small backlit sign reading WASHROOM. Move the plant to the bottom-right corner. No people."
+    }
+  ]
+}

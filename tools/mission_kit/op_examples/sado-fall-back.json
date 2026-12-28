@@ -1,0 +1,27 @@
+{
+ "format": "ndiv.variant.1", "title": "SADO ISLAND: FALL BACK", "base": "sado_island", "zone": "sado", "grade": "B", "seed": 1,
+ "_note": "Hold HATANO with four tanks. When BETA get into the town the assault stops and the flight falls back to a mark in MANO, where eight more tanks wait. When it gets there, three heavier waves set off from a spawn point on the flank (a tunnel exit, if you like): nothing of them is on the map before that. Hold the mark for 8 minutes to win; BETA at the mark lose it. The spawn point is inland of the sea walls (the sheet's walls), or its waves would be stuck behind them. See OPERATIONS.md, What players ask for.",
+ "changes": {
+  "respawns": 3,
+  "place": {"add": {
+   "town_tanks": {"kind": "ally", "type": "mbt", "at": [-430, -60], "count": 4, "face": 0, "orders": "hold"},
+   "mano_tanks": {"kind": "ally", "type": "mbt", "at": [-2900, 1875], "count": 8, "face": 270, "orders": "hold"},
+   "north_gate": {"kind": "spawn", "at": [-430, -4200], "pace": "assault"},
+   "tunnel_exit": {"kind": "spawn", "at": [-5600, 500], "pace": "flank"},
+   "mano_rp": {"kind": "respawn", "at": [-1600, 2600], "face": 270}
+  }},
+  "director": {"sets": {
+   "assault": {"label": "ASSAULT", "size": 400, "mix": "mixed", "first": 30, "every": 75, "toward": [-430, -60]},
+   "flank": {"label": "FLANK", "start": false, "size": 300, "mix": "heavy", "first": 10, "every": 120, "waves": 3, "toward": [-2900, 1875]}
+  }},
+  "events": [
+   {"id": "start", "when": {"reached": "deploy", "t": 5}, "do": [["objective", "HOLD HATANO"], ["mark", [-430, -60], "HATANO"], ["say", "cp_op_hold_position"]]},
+   {"id": "supplies", "when": {"reached": "deploy", "t": 180}, "every": 180, "do": [["supply_drop"]]},
+   {"id": "town_lost", "after": ["start"], "when": {"enter": {"who": "beta", "at": [-430, -60], "r": 310}}, "do": [["waves", "assault", "off"], ["objective", "FALL BACK"], ["mark", [-2900, 1875], "FALL BACK"], ["say", "cp_op_fall_back"]]},
+   {"id": "tanks_back", "after": ["town_lost"], "when": {"t": 5}, "do": [["ally_order", "op_town_tanks", "retreat", [-2900, 1875]]]},
+   {"id": "flank_on", "after": ["town_lost"], "when": {"enter": {"who": "flight", "at": [-2900, 1875], "r": 400}}, "do": [["waves", "flank", "on"], ["objective", "HOLD HERE"], ["urgent", "cp_op_flank"]]},
+   {"id": "held", "after": ["flank_on"], "when": {"t": 480}, "do": [["say", "cp_op_success_held"], ["win"]]},
+   {"id": "overrun", "after": ["flank_on"], "when": {"enter": {"who": "beta", "at": [-2900, 1875], "r": 75}}, "do": [["say", "cp_op_objective_lost"], ["lose"]]}
+  ]
+ }
+}

@@ -1,0 +1,102 @@
+{
+  "name": "99 式电磁炮 / TYPE 99 EM",
+  "model": "res://xinba/assets/mods/ndiv_rail99/rail99.scn",
+  "points": {
+    "muzzle": [
+      0,
+      1.5316,
+      -13.68878
+    ],
+    "port": [
+      1.35,
+      1.28,
+      0.02
+    ],
+    "mag": [
+      0,
+      2.74,
+      0.21
+    ],
+    "grip": [
+      0,
+      0.82,
+      -0.2
+    ],
+    "mag_size": [
+      0.86,
+      1.45,
+      1.1
+    ],
+    "rake": 0.23,
+    "wrist": 30,
+    "two_hand": true,
+    "two_support": [
+      -0.8,
+      -0.149,
+      -3.32
+    ],
+    "two_palm": [
+      0,
+      -0.00896,
+      -3.68
+    ],
+    "two_butt": [
+      0,
+      1.86,
+      4.16
+    ],
+    "reload_pitch": 48,
+    "reload_roll": -0.78
+  },
+  "heat": {
+    "barrel_z": [
+      -13.68878,
+      -6.19
+    ],
+    "bore_y": 1.5316,
+    "bore_r": 0.22
+  },
+  "calibre": "EM-99",
+  "order": 39,
+  "issued": true,
+  "about": "日本帝国 · 电磁投射试验 / Railgun trials",
+  "stats": {
+    "rate": 2.0,
+    "dmg": 50,
+    "spread": 0.0004,
+    "mag": 10,
+    "speed": 1600,
+    "pen": 1,
+    "reload": 10.0,
+    "spares": 3,
+    "sway": 0.055,
+    "kick": 2.65,
+    "bloom_rounds": 4,
+    "bloom": 1.4,
+    "pellets": 1
+  },
+  "modes": [
+    "SEMI"
+  ],
+  "scope": [
+    6,
+    12,
+    20,
+    30
+  ],
+  "sounds": {
+    "fire": "res://xinba/assets/mods/ndiv_rail99/rail99.wav"
+  },
+  "picker": "two_handed",
+  "requires_tech": "xb_gun_rail99",
+  "projectile": {
+    "kind": "beam",
+    "range": 1600,
+    "width": 6,
+    "pierce": 20,
+    "tracer": {
+      "color": "#9edcff",
+      "width": 4
+    }
+  }
+}

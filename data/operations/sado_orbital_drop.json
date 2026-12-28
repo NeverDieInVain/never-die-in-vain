@@ -1,0 +1,20 @@
+{
+	"format": "ndiv.variant.1",
+	"title": "SADO ISLAND - ORBITAL DROP",
+	"base": "sado_island",
+	"zone": "sado",
+	"grade": "B",
+	"seed": "fresh",
+	"changes": {
+		"insertion": "orbital",
+		"place": {
+			"add": {
+				"kuninaka": {
+					"kind": "start",
+					"at": [-35, 3350],
+					"face": 281
+				}
+			}
+		}
+	}
+}

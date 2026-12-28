@@ -1,0 +1,119 @@
+{
+ "id": "sado_island",
+ "stages": [
+  {
+   "id": "start",
+   "name": "RESERVE PAD",
+   "variants": [
+    "pad"
+   ]
+  }
+ ],
+ "weathers": {
+  "clear": 1
+ },
+ "grades": {
+  "order": [
+   "B"
+  ],
+  "default": "B",
+  "B": {
+   "allowed": true,
+   "tier": "hard",
+   "desc": "Open operation on Sado Island.",
+   "weights": {
+    "start": {
+     "pad": 1
+    }
+   }
+  }
+ },
+ "objective": {
+  "en": "SADO ISLAND",
+  "ja": "佐渡島"
+ },
+ "mission": {
+  "zone": "sado",
+  "weather": "clear",
+  "player_wing": "TAKA",
+  "generated_wing": true,
+  "steps": [
+   "DEPLOY"
+  ],
+  "briefer": {
+   "name": "COMMAND",
+   "portrait": "hq"
+  },
+  "params": [
+   [
+    "BASE",
+    "Kuninaka reserve pad"
+   ],
+   [
+    "SECTOR",
+    "Mano Bay to Ryotsu Port"
+   ]
+  ],
+  "formations": [],
+  "allies": []
+ },
+ "story": {
+  "title": "SADO ISLAND",
+  "flight_name": "TAKA",
+  "debrief_title": "SADO ISLAND",
+  "player_label": "04",
+  "sortie": true,
+  "open_map": true,
+  "player_spot": [
+   0,
+   0
+  ],
+  "beta_speed": 1,
+  "death_debrief": 9,
+  "flight": [],
+  "flight_slots": {
+   "01": [
+    -50,
+    0,
+    40
+   ],
+   "02": [
+    50,
+    0,
+    40
+   ],
+   "03": [
+    -95,
+    0,
+    85
+   ],
+   "04": [
+    95,
+    0,
+    85
+   ]
+  },
+  "flight_flanks": {
+   "01": [
+    -70,
+    0,
+    -15
+   ],
+   "02": [
+    70,
+    0,
+    -15
+   ],
+   "03": [
+    -120,
+    0,
+    30
+   ],
+   "04": [
+    120,
+    0,
+    30
+   ]
+  }
+ }
+}

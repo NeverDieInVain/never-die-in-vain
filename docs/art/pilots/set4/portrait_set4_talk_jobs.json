@@ -1,0 +1,148 @@
+{
+ "items": [
+  {
+   "name": "portrait-s4_fbob-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_fbob-20261102162834.png"
+   ]
+  },
+  {
+   "name": "portrait-s4_fponytail-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_fponytail-20261102163702.png"
+   ]
+  },
+  {
+   "name": "portrait-s4_fpigtails-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_fpigtails-20261102163710.png"
+   ]
+  },
+  {
+   "name": "portrait-s4_fmedium-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_fmedium-20261102163708.png"
+   ]
+  },
+  {
+   "name": "portrait-s4_fpixie-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_fpixie-20261102163710.png"
+   ]
+  },
+  {
+   "name": "portrait-s4_fbraid-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_fbraid-20261102163706.png"
+   ]
+  },
+  {
+   "name": "portrait-s4_ftwintails-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_ftwintails-20261102163711.png"
+   ]
+  },
+  {
+   "name": "portrait-s4_ftopbun-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_ftopbun-20261102163706.png"
+   ]
+  },
+  {
+   "name": "portrait-s4_fspacebuns-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_fspacebuns-20261102163709.png"
+   ]
+  },
+  {
+   "name": "portrait-s4_mcrewcut-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_mcrewcut-20261102163654.png"
+   ]
+  },
+  {
+   "name": "portrait-s4_mspiky-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_mspiky-20261102163708.png"
+   ]
+  },
+  {
+   "name": "portrait-s4_mmedium-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_mmedium-20261102163709.png"
+   ]
+  },
+  {
+   "name": "portrait-s4_msidepart-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_msidepart-20261102163703.png"
+   ]
+  },
+  {
+   "name": "portrait-s4_mslickback-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_mslickback-20261102163706.png"
+   ]
+  },
+  {
+   "name": "portrait-s4_mmessy-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_mmessy-20261102163711.png"
+   ]
+  },
+  {
+   "name": "portrait-s4_mreceding-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_mreceding-20261102163712.png"
+   ]
+  }
+ ]
+}

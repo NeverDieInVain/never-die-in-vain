@@ -1,0 +1,68 @@
+{
+ "models": "rooms/bedroom_dress_models.py",
+ "scale": 1.3,
+ "style_ref": [
+  470,
+  330,
+  384,
+  256
+ ],
+ "picture": "assets/lounge/hub_bedrooms/bedroom_03_dressed.png",
+ "about": "Bedroom 03 (gym: a competitive athlete - the desk pushed west, a weight corner by the locker). tools/hub3d/dress.py.",
+ "new": [
+  {
+   "name": "weight_bench",
+   "model": "weight_bench",
+   "at": [
+    918,
+    560
+   ],
+   "rot": 0,
+   "prompt": "a small black padded weight bench with a steel frame, a rack of three pairs of black dumbbells beside it, a black kettlebell on the floor, a pair of red lifting gloves on the pad"
+  },
+  {
+   "name": "gym_desk",
+   "model": "gym_desk",
+   "on_prop": "desk",
+   "at": [
+    764,
+    446
+   ],
+   "over": true,
+   "prompt": "a white protein tub with a blue lid, two shaker bottles (pale blue and orange), a taped-up training notebook and a red stopwatch on the desk"
+  },
+  {
+   "name": "towel_chair",
+   "model": "towel_chair",
+   "on_prop": "chair",
+   "at": [
+    852,
+    480
+   ],
+   "over": true,
+   "prompt": "a white gym towel slung over the desk chair's back, hanging down",
+   "params": {}
+  },
+  {
+   "name": "shoes",
+   "model": "shoes",
+   "at": [
+    880,
+    742
+   ],
+   "rot": 0,
+   "prompt": "a pair of white running shoes with orange soles kicked off near the door, laces loose"
+  },
+  {
+   "name": "schedule",
+   "model": "schedule",
+   "on_wall": [
+    915,
+    345
+   ],
+   "wall": true,
+   "over": true,
+   "prompt": "a training schedule pinned to the wall with every day ticked off in red, and a small photo of a race beside it"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+  "format": "ndiv.plan.1",
+  "title": "Thirty Minutes at Kitayama",
+  "map": "kitayama",
+  "seed": 79,
+  "briefing": "Hold the valley for thirty minutes. Keep at least one Steel tank alive. Each minute the northern herd replaces its losses at the pass. Watch from above or fly Raven.",
+  "start": {
+    "view": "spectator",
+    "takeover": [
+      "raven"
+    ]
+  },
+  "groups": {
+    "steel": {
+      "unit": "mbt",
+      "at": [
+        -300,
+        1950
+      ],
+      "count": 12,
+      "heading_deg": 0,
+      "formation": "line",
+      "spacing_m": 36,
+      "orders": [
+        {
+          "do": "hold"
+        }
+      ]
+    },
+    "raven": {
+      "unit": "f15",
+      "at": [
+        -575,
+        2100
+      ],
+      "count": 4,
+      "formation": "wedge",
+      "spacing_m": 70,
+      "heading_deg": 0,
+      "orders": [
+        {
+          "do": "move",
+          "to": [
+            -290,
+            1660
+          ]
+        }
+      ]
+    },
+    "assault": {
+      "unit": "beta_mixed",
+      "count": 16,
+      "at": [
+        -300,
+        450
+      ],
+      "heading_deg": 180,
+      "formation": "front",
+      "width_m": 240,
+      "repeat_s": 60,
+      "orders": [
+        {
+          "do": "advance",
+          "to": [
+            -300,
+            1950
+          ]
+        }
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "hold",
+      "type": "protect",
+      "group": "steel",
+      "seconds": 1800,
+      "min_alive": 1
+    }
+  ],
+  "events": [
+    {
+      "id": "brief",
+      "when": "time",
+      "value": 0,
+      "action": "stage",
+      "text": "Defend Steel for thirty minutes. Watch the northern pass.",
+      "cue": "defend"
+    },
+    {
+      "id": "incoming",
+      "when": "time",
+      "value": 60,
+      "action": "signal",
+      "cue": "wave"
+    },
+    {
+      "id": "final",
+      "when": "time",
+      "value": 1740,
+      "action": "stage",
+      "text": "One minute until relief. Keep at least one tank alive.",
+      "cue": "survive"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+[
+ {
+  "room": "offices",
+  "n": 1,
+  "name": "lounge-door-lane-jog",
+  "box": [
+   495,
+   540,
+   50,
+   252
+  ],
+  "kind": "GPT patch edge (the LOUNGE side-door repaint, b497087d): the yellow lane jogs 4 px at the patch's top edge (y 556), a pale ghost of the old lane beside it, the tile seams beside it broken",
+  "fix": "the lane strip from the painting before the side-door repaint (a53724af: the lane straight there), exact pixels; GPT straightened the leaning lane and smeared blue in both takes: rejected",
+  "before": "docs/media/rooms3d/offices/seams/seam_01_lounge-door-lane-jog.png#left",
+  "after": "docs/media/rooms3d/offices/seams/seam_01_lounge-door-lane-jog.png#right"
+ },
+ {
+  "room": "offices",
+  "n": 2,
+  "name": "lounge-sign-remnant",
+  "box": [
+   514,
+   552,
+   40,
+   50
+  ],
+  "kind": "(part of seam 1: the old LOUNGE plate and the lane jog just above and right of the new sign)",
+  "fix": "GPT repaint (registered, drift-checked, membrane-blended) of the small patch, the lane straight through it",
+  "before": "docs/media/rooms3d/offices/seams/seam_02_lounge-sign-remnant.png#left",
+  "after": "docs/media/rooms3d/offices/seams/seam_02_lounge-sign-remnant.png#right"
+ },
+ {
+  "room": "offices",
+  "n": 3,
+  "name": "lounge-door-foot-streaks",
+  "box": [
+   426,
+   784,
+   40,
+   30
+  ],
+  "kind": "GPT patch edge (the LOUNGE side door repaint stops above the wall's plinth: the old wall face shows through as streaks under the door panel)",
+  "fix": "the door panel continued down to the plinth along the wall's lean from its own painted rows (exact pixels)",
+  "before": "docs/media/rooms3d/offices/seams/seam_03_lounge-door-foot-streaks.png#left",
+  "after": "docs/media/rooms3d/offices/seams/seam_03_lounge-door-foot-streaks.png#right"
+ },
+ {
+  "room": "offices",
+  "n": 4,
+  "name": "stores-door-and-plaques",
+  "box": [
+   670,
+   200,
+   220,
+   70
+  ],
+  "kind": "not a seam",
+  "fix": "checked: the a53724af wall-decoration edit (STORES hazard poster, crest plaque): the props cover their patches, the wall round them continuous",
+  "before": "docs/media/rooms3d/offices/seams/seam_04_stores-door-and-plaques.png#left",
+  "after": "docs/media/rooms3d/offices/seams/seam_04_stores-door-and-plaques.png#right"
+ },
+ {
+  "room": "offices",
+  "n": 5,
+  "name": "east-wall-foot",
+  "box": [
+   1010,
+   540,
+   50,
+   70
+  ],
+  "kind": "not a seam",
+  "fix": "checked: the a53724af east wall foot edit: the floor tiles meet the wall cleanly",
+  "before": "docs/media/rooms3d/offices/seams/seam_05_east-wall-foot.png#left",
+  "after": "docs/media/rooms3d/offices/seams/seam_05_east-wall-foot.png#right"
+ },
+ {
+  "room": "offices",
+  "n": 6,
+  "name": "bench-plant-cooler-board",
+  "box": [
+   600,
+   690,
+   440,
+   160
+  ],
+  "kind": "not a seam",
+  "fix": "checked: the south props' outlines and shadows against the shell: no halo, ring or cut shadow",
+  "before": "docs/media/rooms3d/offices/seams/seam_06_bench-plant-cooler-board.png#left",
+  "after": "docs/media/rooms3d/offices/seams/seam_06_bench-plant-cooler-board.png#right"
+ },
+ {
+  "room": "offices",
+  "n": 7,
+  "name": "north-wall-door-sills",
+  "box": [
+   480,
+   330,
+   580,
+   70
+  ],
+  "kind": "not a seam",
+  "fix": "checked: the three door sills and the wall foot: continuous",
+  "before": "docs/media/rooms3d/offices/seams/seam_07_north-wall-door-sills.png#left",
+  "after": "docs/media/rooms3d/offices/seams/seam_07_north-wall-door-sills.png#right"
+ }
+]

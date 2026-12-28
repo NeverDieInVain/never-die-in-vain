@@ -1,0 +1,350 @@
+{
+ "_doc": "The HAMANOURA COAST (data/zones/coast.json, the zone builder's): LASERJAGD's role table is derived from the zone's own role points (SortieGen.derive_roles); this partial table only adds what the points can't say (extends_derived): the ways from the starts to the line round the coastal range (the airstrip's straight line to the line crosses 400-700 m peaks).",
+ "zone": "coast",
+ "open": {"start": [-5600, 3100], "heading": [-5600, 0], "name": "FARP HAMANOURA", "map": "HAMANOURA COAST"},
+ "extends_derived": true,
+ "_horde_doc": "LASERJAGD - HORDE's slices here (role nest.h0..h7, SortieGen._horde_slice; the Developer 2026-11-18: \"more dispersed ... cover a HUGE area\"): two rows across the coastal plain between the shore (~6.3 km north of the line) and the line, ~11 km wide, each ~2.3 x 1.6 km, 98-100% on land (the default spacing x3 put half of them in the sea). h0..h3 the back row by the shore, h4..h7 the front row ~3 km from the line.",
+ "horde": [{"c": [-4750, -3650], "rx": 700, "rz": 400}, {"c": [-3450, -4000], "rx": 700, "rz": 400}, {"c": [-1950, -4000], "rx": 700, "rz": 400}, {"c": [-450, -3950], "rx": 700, "rz": 400}, {"c": [-4200, -3000], "rx": 700, "rz": 400}, {"c": [-2700, -3100], "rx": 700, "rz": 400}, {"c": [-1200, -3100], "rx": 700, "rz": 400}, {"c": [300, -3150], "rx": 700, "rz": 400}],
+ "_horde_clusters_doc": "LASERJAGD - HORDE v3's Laser-class clusters (role nest.c0..c3): between the wall's two rows across the coastal plain (the wall: \"horde\", its slices widened to overlap).",
+ "horde_clusters": [[-4050, -3550], [-2450, -3600], [-950, -3600], [250, -3650]],
+ "rtb": {
+  "pad": [
+   [
+    -2000,
+    500
+   ],
+   [
+    2500,
+    2000
+   ],
+   [
+    2600,
+    6000
+   ]
+  ],
+  "farp": [
+   [
+    -2000,
+    500
+   ],
+   [
+    -4200,
+    2200
+   ]
+  ],
+  "post": [
+   [
+    -2000,
+    500
+   ]
+  ]
+ },
+ "_evac_doc": "REFUGEE EXTRACTION (data/sorties/refugee/, docs/sortie_modules.md): the towns a refugee sortie can evacuate, by the TOWN stage's variant (large / small / port). Packs name these as role:town.<key> (the rolled town's). c/r the town; muster the bus station (where the crowds walk to and the convoys load); lot where the convoys wait (on the road out); districts where the crowds come from; routes.main / routes.alt the roads out (alt: the bridge is down); exit where a vehicle counts as out (behind the army's line); axes.main / flank / sea the BETA's ways in (from: where a wave forms up out of sight, to: the town's edge it goes for); hold the flight's first post; arrive where the flight comes in; army the outskirts' positions (face deg, 0 north, 90 west); high the high ground a Laser-class group sets up on; trapped the district civilians get cut off in; breakdown / bridge places on the main road; bay (by sea) where packs come up out of the water by the piers; strike where a Destroyer-class charge goes for (the road out's first points; by sea the way down to the quay); port (Minato): berths for the ships and their way out to sea. lines: per-town takes of the generic lines (aliases); names: the town's own words for the packs' {evac_watch} {evac_guard} {hold_obj} {hold2_obj} {hold_label} {trapped_key} (sortie.json evac_names: by road). evac_by (the table's): sea = every town here goes by ship from the quay, no buses (the coast: the Developer 2026-10-22, \"for this map they should just go by ship\"; only Minato has a quay, so the coast rolls Minato).",
+ "evac_by": "sea",
+ "evac": {
+  "large": {
+   "name": "HAMAMACHI",
+   "name_ja": "浜町",
+   "c": [-3100, -4500],
+   "r": 360,
+   "muster": [-3100, -4450],
+   "lot": [-3080, -4150],
+   "districts": [[-3350, -4750], [-2850, -4780], [-3400, -4300], [-2800, -4300]],
+   "routes": {"main": [[-3080, -4150], [-3100, -3600], [-2000, -3392], [-1000, -3203], [-300, -3070]], "alt": [[-3080, -4150], [-2700, -4050], [-2350, -3700], [-2000, -3392], [-300, -3070]]},
+   "exit": [-300, -3070],
+   "axes": {"main": {"from": [-8200, -5300], "to": [-3520, -4520], "name": "THE DELTA", "name_ja": "三角州", "side": "W", "fire": [-4802, -4734], "near": [-3964, -4594], "post": [-3776, -4563], "front": [-0.986, -0.164]}, "flank": {"from": [-5200, -6100], "to": [-3330, -4870], "name": "THE WEST DUNES", "name_ja": "西の砂丘", "side": "N", "fire": [-4416, -5584], "near": [-3706, -5117], "post": [-3547, -5013], "front": [-0.835, -0.55]}, "sea": {"from": [-1700, -9300], "to": [-2950, -4880], "name": "THE BEACH", "name_ja": "浜", "side": "N", "fire": [-2596, -6131], "near": [-2828, -5313], "post": [-2879, -5130], "front": [0.272, -0.962]}},
+   "hold": [-3150, -4980],
+   "arrive": [-2950, -3500],
+   "army": [{"at": [-3560, -4720], "face": 90}, {"at": [-3000, -4950], "face": 0}],
+   "high": [-2000, -6100],
+   "trapped": [-3360, -4720],
+   "breakdown": [-2000, -3392],
+   "bridge": [-3090, -3700],
+   "lines": {},
+   "strike": [[-3100, -3600], [-2000, -3392]],
+   "via": {"pad": [[2600, 6000], [2500, 2000], [-2000, 500], [-2600, -1800]], "farp": [[-4200, 2200], [-2600, -300]], "station": []}
+  },
+  "small": {
+   "name": "NISHIHAMA",
+   "name_ja": "西浜",
+   "c": [-6400, -2700],
+   "r": 220,
+   "muster": [-6400, -2650],
+   "lot": [-6280, -2920],
+   "districts": [[-6560, -2830], [-6230, -2850], [-6580, -2560], [-6220, -2560]],
+   "routes": {"main": [[-6280, -2920], [-6150, -3323], [-5600, -3373], [-5000, -3427], [-4400, -3482]], "alt": [[-6280, -2920], [-6150, -3323], [-5600, -3170], [-5300, -3400], [-4400, -3482]]},
+   "exit": [-4400, -3482],
+   "axes": {"main": {"from": [-9600, -5000], "to": [-6680, -2900], "name": "THE DELTA", "name_ja": "三角州", "side": "W", "fire": [-7735, -3659], "near": [-7045, -3163], "post": [-6891, -3052], "front": [-0.812, -0.584]}, "flank": {"from": [-5300, -6000], "to": [-6300, -2960], "name": "THE BEACH ROAD", "name_ja": "浜の道", "side": "N", "fire": [-5894, -4195], "near": [-6159, -3387], "post": [-6219, -3207], "front": [0.312, -0.95]}, "sea": {"from": [-5200, -9200], "to": [-6200, -2980], "name": "THE WEST BEACH", "name_ja": "西の浜", "side": "N", "fire": [-5994, -4264], "near": [-6129, -3424], "post": [-6159, -3237], "front": [0.159, -0.987]}},
+   "hold": [-6480, -3060],
+   "arrive": [-6000, -1800],
+   "army": [{"at": [-6820, -2980], "face": 60}, {"at": [-6020, -3100], "face": 0}],
+   "high": [-5600, -5950],
+   "trapped": [-6560, -2820],
+   "breakdown": [-4900, -3436],
+   "bridge": [-5600, -3373],
+   "lines": {},
+   "strike": [[-6150, -3323], [-5600, -3373]],
+   "via": {"pad": [[2600, 6000], [2500, 2000], [-2000, 500], [-4800, -300]], "farp": [[-6800, 2300], [-8300, 1300], [-6900, -1200]], "station": []}
+  },
+  "port": {
+   "name": "MINATO",
+   "name_ja": "港",
+   "c": [5000, -3150],
+   "r": 380,
+   "style": "port",
+   "muster": [5000, -3480],
+   "lot": [4700, -2850],
+   "districts": [[4700, -3150], [5300, -3150], [4800, -2900], [5250, -2950]],
+   "routes": {"main": [[4700, -2850], [4700, -2442], [3800, -2567], [2850, -2700], [2584, -2724], [2662, -2000], [2782, -1000]], "alt": [[4700, -2850], [4950, -2250], [4300, -2050], [3800, -2567], [2850, -2700], [2584, -2724], [2662, -2000], [2782, -1000]]},
+   "exit": [2782, -1000],
+   "axes": {"main": {"from": [8700, -3100], "to": [5520, -3050], "name": "THE HEADLAND", "name_ja": "岬", "side": "E", "fire": [6820, -3070], "near": [5970, -3057], "post": [5780, -3054], "front": [1.0, -0.016]}, "flank": {"from": [1500, -3550], "to": [4430, -3260], "name": "THE PADDIES", "name_ja": "田んぼ", "side": "W", "fire": [3136, -3388], "near": [3982, -3304], "post": [4171, -3286], "front": [-0.995, -0.098]}},
+   "hold": [4700, -3380],
+   "arrive": [4300, -2400],
+   "army": [{"at": [6000, -3150], "face": -60}, {"at": [4150, -3420], "face": 60}],
+   "high": [7800, -4500],
+   "trapped": [5400, -3300],
+   "breakdown": [3500, -2609],
+   "bridge": [4400, -2484],
+   "bay": [[4600, -3950], [5400, -3950]],
+   "port": {"berths": [[4760, -3730], [5060, -3770], [5360, -3730]], "sail": [[5100, -4400], [5150, -5600], [5000, -7600], [5000, -9800]]},
+   "strike": [[4850, -3260], [5000, -3420]],
+   "lines": {"st_rf_ev_square": "st_rf_ev_quay", "st_rf_cp_town": "st_rf_cp_quay", "st_rf_01_posts": "st_rf_01_quay", "st_rf_01_pair_square": "st_rf_01_pair_quay", "st_rf_ev_grapplers": "st_rf_ev_grapplers_quay"},
+   "names": {"evac_watch": "KEEP THE WAY TO THE QUAY OPEN", "evac_guard": "THE QUAY - DON'T LET THEM AT THE SHIPS", "hold_obj": "HOLD THE WAY TO THE QUAY", "hold2_obj": "HOLD THE QUAY - THEY'RE COMING HARDER", "hold_label": "HOLD - TOWN TO QUAY", "trapped_key": "KILL THE PACK - THEY'LL RUN FOR THE QUAY"},
+   "via": {"pad": [[2600, 6000], [2750, 1000], [2800, -1200]], "farp": [[-4200, 2200], [-2000, 500], [2700, -400]], "station": []}
+  }
+ },
+ "snd": {
+  "_doc": "SEARCH AND DESTROY on the HAMANOURA COAST: the line runs along the coastal plain (z ~ -1000), the sea and the BETA to the north; the groups roam south into the foothills and the road valley. Written by tools/sortie/gen_snd.py.",
+  "breaches": [
+   {
+    "id": "west",
+    "name": "THE WEST FOOTHILLS",
+    "at": [
+     -5000,
+     -1200
+    ],
+    "spawn": [
+     [
+      -5100,
+      -250
+     ],
+     [
+      -4500,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "centre",
+    "name": "UNDER THE TAKADAI BLUFF",
+    "at": [
+     -2000,
+     -800
+    ],
+    "spawn": [
+     [
+      -2200,
+      150
+     ],
+     [
+      -1600,
+      300
+     ]
+    ]
+   },
+   {
+    "id": "east",
+    "name": "THE ROAD VALLEY'S MOUTH",
+    "at": [
+     3300,
+     -1100
+    ],
+    "spawn": [
+     [
+      3100,
+      -150
+     ],
+     [
+      2700,
+      250
+     ]
+    ]
+   }
+  ],
+  "targets": [
+   {
+    "id": "kawabe",
+    "kind": "town",
+    "name": "KAWABE",
+    "name_ja": "川辺",
+    "at": [
+     3300,
+     2200
+    ],
+    "r": 230,
+    "pop": 1600
+   },
+   {
+    "id": "road",
+    "kind": "road",
+    "name": "THE VALLEY ROAD",
+    "name_ja": "谷の道路",
+    "at": [
+     3200,
+     4600
+    ],
+    "r": 260,
+    "pop": 800
+   },
+   {
+    "id": "farp",
+    "kind": "farp",
+    "name": "THE WEST FARP",
+    "name_ja": "西前進補給点",
+    "at": [
+     -5600,
+     3100
+    ],
+    "r": 200,
+    "pop": 60
+   },
+   {
+    "id": "post",
+    "kind": "post",
+    "name": "THE TAKADAI POST",
+    "name_ja": "高台補給所",
+    "at": [
+     -1500,
+     1200
+    ],
+    "r": 180,
+    "pop": 80
+   },
+   {
+    "id": "guns",
+    "kind": "guns",
+    "name": "THE CORPS GUNS",
+    "name_ja": "軍団砲兵陣地",
+    "at": [
+     -500,
+     3700
+    ],
+    "r": 250,
+    "pop": 120
+   },
+   {
+    "id": "depot",
+    "kind": "depot",
+    "name": "THE SUPPLY DEPOT",
+    "name_ja": "補給廠",
+    "at": [
+     -3000,
+     2600
+    ],
+    "r": 250,
+    "pop": 150
+   }
+  ],
+  "roads": [
+   {
+    "id": "valley",
+    "name": "THE VALLEY ROAD",
+    "name_ja": "谷の道路",
+    "pts": [
+     [
+      3017,
+      1000
+     ],
+     [
+      3108,
+      2000
+     ],
+     [
+      3171,
+      3000
+     ],
+     [
+      3203,
+      4000
+     ],
+     [
+      3207,
+      5000
+     ],
+     [
+      3188,
+      6000
+     ],
+     [
+      3158,
+      7000
+     ]
+    ],
+    "threat": [
+     600,
+     300
+    ]
+   }
+  ],
+  "sectors": [
+   {
+    "name": "WEST",
+    "c": [
+     -4800,
+     1200
+    ],
+    "r": 1600
+   },
+   {
+    "name": "CENTRE",
+    "c": [
+     -1800,
+     1700
+    ],
+    "r": 1500
+   },
+   {
+    "name": "EAST",
+    "c": [
+     2600,
+     1300
+    ],
+    "r": 1500
+   },
+   {
+    "name": "SOUTH",
+    "c": [
+     -1500,
+     3800
+    ],
+    "r": 1700
+   }
+  ],
+  "cutoffs": [
+   {
+    "name": "THE 3RD COMPANY'S MORTARS",
+    "name_ja": "第三中隊迫撃砲班",
+    "at": [
+     -3600,
+     700
+    ],
+    "from": [
+     -4800,
+     -300
+    ]
+   },
+   {
+    "name": "THE 1ST TANK PLATOON",
+    "name_ja": "戦車第一小隊",
+    "at": [
+     1200,
+     900
+    ],
+    "from": [
+     2600,
+     -200
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_pods_end. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "kurenai",
+   "en": "Quiet. That was a mess, and you were all enjoying yourselves far too much. Still, it's the best work I've seen from a class in quite a while.",
+   "ja": "静かに。ひどく雑だったし、君たちは楽しみすぎだ。だが、ここしばらく見たクラスの中では一番よかった。",
+   "vo": "i2_pods_end_01",
+   "v4_tag": "[warm]"
+  }
+ ]
+}

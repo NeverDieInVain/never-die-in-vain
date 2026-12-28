@@ -1,0 +1,115 @@
+{
+ "stage": "comp",
+ "id": "lasers",
+ "name": "LASER-CLASS ON THE HIGH GROUND",
+ "about": "A Laser-class group walks up onto the high ground over the town: the sky over the streets closes, and the convoys' air cover with it. Kill them, low, through the buildings.",
+ "threat": 3,
+ "weight": {
+  "D": 0,
+  "C": 1,
+  "B": 2,
+  "A": 3,
+  "S": 3
+ },
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:town.hold"
+ },
+ "facts": [
+  {
+   "en": "LASER-CLASS ON THE HIGH GROUND",
+   "ja": "高地にレーザー級",
+   "when": "beat:comp_lz"
+  }
+ ],
+ "formations": [
+  {
+   "group": "comp_lz",
+   "at": "role:town.high",
+   "rx": 140.0,
+   "rz": 120.0,
+   "count": 90,
+   "lasers": 5,
+   "laser_spread": 60.0,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "warrior": 0.4
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "comp_lz",
+   "objective": "LASER-CLASS ON THE HIGH GROUND - KILL THEM",
+   "key": "STAY LOW - USE THE GROUND AND THE BUILDINGS",
+   "waypoint": "group:comp_lz",
+   "marker": "route",
+   "pilot": "fight",
+   "start": "role:town.hold",
+   "start_heading": "role:town.high",
+   "lead": {
+    "mode": "fight",
+    "to": "role:town.high",
+    "speed": 30.0
+   },
+   "cues": [
+    [
+     0.0,
+     "wake",
+     "comp_lz"
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_rf_cp_lasers"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_01_lasers"
+    ],
+    [
+     14.0,
+     "say",
+     "st_rf_03_pinned"
+    ]
+   ],
+   "until": {
+    "lasers_dead": "comp_lz",
+    "t": 240.0
+   },
+   "next": "comp_lz_done"
+  },
+  {
+   "id": "comp_lz_done",
+   "objective": "BACK TO THE TOWN",
+   "key": "",
+   "waypoint": "role:town.hold",
+   "pilot": "fight",
+   "start": "role:town.high",
+   "start_heading": "role:town.hold",
+   "lead": {
+    "mode": "fight",
+    "to": "role:town.hold",
+    "speed": 40.0
+   },
+   "cues": [
+    [
+     0.3,
+     "say",
+     "st_rf_01_lasers_done"
+    ]
+   ],
+   "until": {
+    "cues": 1.0,
+    "t": 15.0
+   },
+   "next": "@next"
+  }
+ ]
+}

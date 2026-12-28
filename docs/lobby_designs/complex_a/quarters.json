@@ -1,0 +1,819 @@
+{
+ "room": "quarters",
+ "name": "THE QUARTERS: CORRIDOR (option A)",
+ "plan": "redesign-2026-10-20",
+ "face_h": 200,
+ "floor": [
+  [
+   0,
+   0,
+   1800,
+   380
+  ]
+ ],
+ "props": [
+  {
+   "label": "bench",
+   "kind": "furn",
+   "rect": [
+    300,
+    0,
+    100,
+    40
+   ],
+   "facing": "S",
+   "height": 22,
+   "coll": [
+    306,
+    6,
+    88,
+    28
+   ]
+  },
+  {
+   "label": "bench",
+   "kind": "furn",
+   "rect": [
+    600,
+    0,
+    100,
+    40
+   ],
+   "facing": "S",
+   "height": 22,
+   "coll": [
+    606,
+    6,
+    88,
+    28
+   ]
+  },
+  {
+   "label": "bench",
+   "kind": "furn",
+   "rect": [
+    900,
+    0,
+    100,
+    40
+   ],
+   "facing": "S",
+   "height": 22,
+   "coll": [
+    906,
+    6,
+    88,
+    28
+   ]
+  },
+  {
+   "label": "bench",
+   "kind": "furn",
+   "rect": [
+    1210,
+    0,
+    140,
+    40
+   ],
+   "facing": "S",
+   "height": 22,
+   "coll": [
+    1216,
+    6,
+    128,
+    28
+   ]
+  },
+  {
+   "label": "WARDROBE",
+   "kind": "use",
+   "rect": [
+    0,
+    50,
+    56,
+    120
+   ],
+   "facing": "E",
+   "height": 100,
+   "coll": [
+    6,
+    56,
+    44,
+    108
+   ]
+  },
+  {
+   "label": "LOCKERS",
+   "kind": "furn",
+   "rect": [
+    0,
+    200,
+    56,
+    150
+   ],
+   "facing": "E",
+   "height": 110,
+   "coll": [
+    6,
+    206,
+    44,
+    138
+   ]
+  },
+  {
+   "label": "NOTICE",
+   "kind": "furn",
+   "rect": [
+    1780,
+    80,
+    20,
+    160
+   ],
+   "facing": "W",
+   "height": 70,
+   "coll": [
+    1782,
+    82,
+    16,
+    156
+   ]
+  }
+ ],
+ "decor": [],
+ "zones": [],
+ "keep_clear": [],
+ "signs": [
+  {
+   "rect": [
+    170,
+    -178,
+    60,
+    24
+   ],
+   "text": "01",
+   "colour": "#dfe4ec",
+   "kind": "wall"
+  },
+  {
+   "rect": [
+    470,
+    -178,
+    60,
+    24
+   ],
+   "text": "02",
+   "colour": "#dfe4ec",
+   "kind": "wall"
+  },
+  {
+   "rect": [
+    770,
+    -178,
+    60,
+    24
+   ],
+   "text": "03",
+   "colour": "#dfe4ec",
+   "kind": "wall"
+  },
+  {
+   "rect": [
+    1070,
+    -178,
+    60,
+    24
+   ],
+   "text": "04",
+   "colour": "#dfe4ec",
+   "kind": "wall"
+  },
+  {
+   "rect": [
+    1440,
+    -178,
+    120,
+    24
+   ],
+   "text": "SHOWERS",
+   "colour": "#7fd4ff",
+   "kind": "wall"
+  },
+  {
+   "rect": [
+    320,
+    244,
+    60,
+    26
+   ],
+   "text": "05",
+   "colour": "#dfe4ec",
+   "kind": "floor"
+  },
+  {
+   "rect": [
+    620,
+    244,
+    60,
+    26
+   ],
+   "text": "06",
+   "colour": "#dfe4ec",
+   "kind": "floor"
+  },
+  {
+   "rect": [
+    920,
+    244,
+    60,
+    26
+   ],
+   "text": "07",
+   "colour": "#dfe4ec",
+   "kind": "floor"
+  },
+  {
+   "rect": [
+    1220,
+    244,
+    60,
+    26
+   ],
+   "text": "08",
+   "colour": "#dfe4ec",
+   "kind": "floor"
+  },
+  {
+   "rect": [
+    1560,
+    244,
+    120,
+    26
+   ],
+   "text": "LOBBY",
+   "colour": "#8fe39a",
+   "kind": "floor"
+  }
+ ],
+ "doors": [
+  {
+   "id": "r1",
+   "label": "ROOM 01",
+   "leads": "Bedroom 1",
+   "side": "N",
+   "c": 200,
+   "w": 110,
+   "line": 0,
+   "heavy": false,
+   "to": "bedroom",
+   "to_door": "door",
+   "room": 1,
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    145,
+    -130,
+    110,
+    130
+   ],
+   "gate": [
+    155,
+    -75,
+    90,
+    100
+   ],
+   "trigger": [
+    120,
+    0,
+    160,
+    60
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "ROOM 02",
+   "leads": "Bedroom 2",
+   "side": "N",
+   "c": 500,
+   "w": 110,
+   "line": 0,
+   "heavy": false,
+   "to": "bedroom",
+   "to_door": "door",
+   "room": 2,
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    445,
+    -130,
+    110,
+    130
+   ],
+   "gate": [
+    455,
+    -75,
+    90,
+    100
+   ],
+   "trigger": [
+    420,
+    0,
+    160,
+    60
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "ROOM 03",
+   "leads": "Bedroom 3",
+   "side": "N",
+   "c": 800,
+   "w": 110,
+   "line": 0,
+   "heavy": false,
+   "to": "bedroom",
+   "to_door": "door",
+   "room": 3,
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    745,
+    -130,
+    110,
+    130
+   ],
+   "gate": [
+    755,
+    -75,
+    90,
+    100
+   ],
+   "trigger": [
+    720,
+    0,
+    160,
+    60
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "ROOM 04",
+   "leads": "Bedroom 4",
+   "side": "N",
+   "c": 1100,
+   "w": 110,
+   "line": 0,
+   "heavy": false,
+   "to": "bedroom",
+   "to_door": "door",
+   "room": 4,
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    1045,
+    -130,
+    110,
+    130
+   ],
+   "gate": [
+    1055,
+    -75,
+    90,
+    100
+   ],
+   "trigger": [
+    1020,
+    0,
+    160,
+    60
+   ]
+  },
+  {
+   "id": "showers",
+   "label": "SHOWERS",
+   "leads": "Showers + toilets",
+   "side": "N",
+   "c": 1500,
+   "w": 120,
+   "line": 0,
+   "heavy": false,
+   "to": "showers",
+   "to_door": "quarters",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    1440,
+    -130,
+    120,
+    130
+   ],
+   "gate": [
+    1450,
+    -75,
+    100,
+    100
+   ],
+   "trigger": [
+    1415,
+    0,
+    170,
+    60
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "ROOM 05",
+   "leads": "Bedroom 5",
+   "side": "S",
+   "c": 350,
+   "w": 110,
+   "line": 380,
+   "heavy": false,
+   "to": "bedroom_n",
+   "to_door": "door",
+   "room": 5,
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    295,
+    376,
+    110,
+    22
+   ],
+   "gate": [
+    305,
+    355,
+    90,
+    100
+   ],
+   "trigger": [
+    270,
+    310,
+    160,
+    70
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "ROOM 06",
+   "leads": "Bedroom 6",
+   "side": "S",
+   "c": 650,
+   "w": 110,
+   "line": 380,
+   "heavy": false,
+   "to": "bedroom_n",
+   "to_door": "door",
+   "room": 6,
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    595,
+    376,
+    110,
+    22
+   ],
+   "gate": [
+    605,
+    355,
+    90,
+    100
+   ],
+   "trigger": [
+    570,
+    310,
+    160,
+    70
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "ROOM 07",
+   "leads": "Bedroom 7",
+   "side": "S",
+   "c": 950,
+   "w": 110,
+   "line": 380,
+   "heavy": false,
+   "to": "bedroom_n",
+   "to_door": "door",
+   "room": 7,
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    895,
+    376,
+    110,
+    22
+   ],
+   "gate": [
+    905,
+    355,
+    90,
+    100
+   ],
+   "trigger": [
+    870,
+    310,
+    160,
+    70
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "ROOM 08",
+   "leads": "Bedroom 8",
+   "side": "S",
+   "c": 1250,
+   "w": 110,
+   "line": 380,
+   "heavy": false,
+   "to": "bedroom_n",
+   "to_door": "door",
+   "room": 8,
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    1195,
+    376,
+    110,
+    22
+   ],
+   "gate": [
+    1205,
+    355,
+    90,
+    100
+   ],
+   "trigger": [
+    1170,
+    310,
+    160,
+    70
+   ]
+  },
+  {
+   "id": "lounge",
+   "label": "LOBBY",
+   "leads": "Back to the lobby",
+   "side": "S",
+   "c": 1620,
+   "w": 140,
+   "line": 380,
+   "heavy": false,
+   "to": "lounge",
+   "to_door": "quarters",
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    1550,
+    376,
+    140,
+    22
+   ],
+   "gate": [
+    1560,
+    355,
+    120,
+    100
+   ],
+   "trigger": [
+    1525,
+    310,
+    190,
+    70
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    325,
+    30
+   ],
+   "face": 3.141593,
+   "group": "bench",
+   "approach": [
+    325,
+    70
+   ]
+  },
+  {
+   "at": [
+    375,
+    30
+   ],
+   "face": 3.141593,
+   "group": "bench",
+   "approach": [
+    375,
+    70
+   ]
+  },
+  {
+   "at": [
+    625,
+    30
+   ],
+   "face": 3.141593,
+   "group": "bench",
+   "approach": [
+    625,
+    70
+   ]
+  },
+  {
+   "at": [
+    675,
+    30
+   ],
+   "face": 3.141593,
+   "group": "bench",
+   "approach": [
+    675,
+    70
+   ]
+  },
+  {
+   "at": [
+    925,
+    30
+   ],
+   "face": 3.141593,
+   "group": "bench",
+   "approach": [
+    925,
+    70
+   ]
+  },
+  {
+   "at": [
+    975,
+    30
+   ],
+   "face": 3.141593,
+   "group": "bench",
+   "approach": [
+    975,
+    70
+   ]
+  },
+  {
+   "at": [
+    1235,
+    30
+   ],
+   "face": 3.141593,
+   "group": "bench",
+   "approach": [
+    1235,
+    70
+   ]
+  },
+  {
+   "at": [
+    1325,
+    30
+   ],
+   "face": 3.141593,
+   "group": "bench",
+   "approach": [
+    1325,
+    70
+   ]
+  }
+ ],
+ "stands": [
+  {
+   "at": [
+    1730,
+    160
+   ],
+   "kind": "notice"
+  },
+  {
+   "at": [
+    110,
+    270
+   ],
+   "kind": "lockers"
+  }
+ ],
+ "uses": [
+  {
+   "at": [
+    95,
+    110
+   ],
+   "label": "WARDROBE",
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   1620,
+   320
+  ],
+  [
+   1570,
+   300
+  ],
+  [
+   1670,
+   300
+  ],
+  [
+   1620,
+   260
+  ]
+ ],
+ "plants": [],
+ "lamps": [
+  [
+   350,
+   0
+  ],
+  [
+   650,
+   0
+  ],
+  [
+   950,
+   0
+  ],
+  [
+   1300,
+   0
+  ]
+ ],
+ "floor_marks": [],
+ "south_rim": 380,
+ "editor_notes": [],
+ "editor_sketch": [],
+ "walk_poly": [
+  [
+   0,
+   0
+  ],
+  [
+   1800,
+   0
+  ],
+  [
+   1800,
+   380
+  ],
+  [
+   0,
+   380
+  ]
+ ],
+ "art_floor": [
+  [
+   0,
+   0,
+   1800,
+   380
+  ]
+ ],
+ "image": [
+  -80,
+  -240,
+  1960,
+  730
+ ],
+ "plan_issues": [],
+ "editor": {
+  "saved": "2026-10-20T21:48:23.198Z",
+  "from": "complex_a/quarters"
+ }
+}

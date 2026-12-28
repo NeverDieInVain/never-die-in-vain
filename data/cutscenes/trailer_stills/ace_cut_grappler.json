@@ -1,0 +1,125 @@
+{
+ "title": "TRAILER STILL ace_cut_grappler",
+ "about": "Ace's sword through a Grappler-class",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "ace",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": {
+    "main": "#5e8f3c",
+    "trim": "#27301f",
+    "accent": "#e8c43a",
+    "pattern": "solid",
+    "decals": {
+     "chest": "frog",
+     "l_shoulder": "number"
+    }
+   },
+   "number": 4,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "sword": "one"
+  },
+  {
+   "id": "g1",
+   "kind": "grappler",
+   "mid": 6,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -12
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -12
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 2.1,
+   "do": "slash",
+   "actor": "ace",
+   "var": 0,
+   "hit": "g1"
+  },
+  {
+   "t": 2.45,
+   "do": "kill",
+   "actor": "g1"
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    22,
+    9,
+    -20
+   ],
+   "look": [
+    0,
+    9,
+    -6
+   ],
+   "fov": 46,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    22,
+    9,
+    -20
+   ],
+   "look": [
+    0,
+    9,
+    -6
+   ],
+   "fov": 46,
+   "roll": 0
+  }
+ ]
+}

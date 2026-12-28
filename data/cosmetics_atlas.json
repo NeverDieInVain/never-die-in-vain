@@ -1,0 +1,369 @@
+{
+ "overlay": {
+  "cell": [
+   48,
+   56
+  ],
+  "anchor": [
+   24,
+   50
+  ],
+  "cols": 20,
+  "classes": [
+   "human",
+   "frog",
+   "apu",
+   "peepo",
+   "wojak",
+   "doge",
+   "chad"
+  ],
+  "entries": {
+   "hat_forage": {
+    "human": 0,
+    "frog": 1,
+    "apu": 2,
+    "peepo": 3,
+    "wojak": 4,
+    "doge": 5,
+    "chad": 6
+   },
+   "eye_range": {
+    "human": 7,
+    "frog": 8,
+    "apu": 9,
+    "peepo": 10,
+    "wojak": 11,
+    "doge": 12,
+    "chad": 13
+   },
+   "face_plaster": {
+    "human": 14,
+    "frog": 15,
+    "apu": 16,
+    "peepo": 17,
+    "wojak": 18,
+    "doge": 19,
+    "chad": 20
+   },
+   "hat_beanie": {
+    "human": 21,
+    "frog": 22,
+    "apu": 23,
+    "peepo": 24,
+    "wojak": 25,
+    "doge": 26,
+    "chad": 27
+   },
+   "hat_ballcap": {
+    "human": 28,
+    "frog": 29,
+    "apu": 30,
+    "peepo": 31,
+    "wojak": 32,
+    "doge": 33,
+    "chad": 34
+   },
+   "hat_bandana": {
+    "human": 35,
+    "frog": 36,
+    "apu": 37,
+    "peepo": 38,
+    "wojak": 39,
+    "doge": 40,
+    "chad": 41
+   },
+   "eye_roundspecs": {
+    "human": 42,
+    "frog": 43,
+    "apu": 44,
+    "peepo": 45,
+    "wojak": 46,
+    "doge": 47,
+    "chad": 48
+   },
+   "eye_goggles": {
+    "human": 49,
+    "frog": 50,
+    "apu": 51,
+    "peepo": 52,
+    "wojak": 53,
+    "doge": 54,
+    "chad": 55
+   },
+   "face_xplaster": {
+    "human": 56,
+    "frog": 57,
+    "apu": 58,
+    "peepo": 59,
+    "wojak": 60,
+    "doge": 61,
+    "chad": 62
+   },
+   "face_mask": {
+    "human": 63,
+    "frog": 64,
+    "apu": 65,
+    "peepo": 66,
+    "wojak": 67,
+    "doge": 68,
+    "chad": 69
+   },
+   "hat_beret": {
+    "human": 70,
+    "frog": 71,
+    "apu": 72,
+    "peepo": 73,
+    "wojak": 74,
+    "doge": 75,
+    "chad": 76
+   },
+   "hat_helmet": {
+    "human": 77,
+    "frog": 78,
+    "apu": 79,
+    "peepo": 80,
+    "wojak": 81,
+    "doge": 82,
+    "chad": 83
+   },
+   "hat_aviator": {
+    "human": 84,
+    "frog": 85,
+    "apu": 86,
+    "peepo": 87,
+    "wojak": 88,
+    "doge": 89,
+    "chad": 90
+   },
+   "hat_party": {
+    "human": 91,
+    "frog": 92,
+    "apu": 93,
+    "peepo": 94,
+    "wojak": 95,
+    "doge": 96,
+    "chad": 97
+   },
+   "eye_aviators": {
+    "human": 98,
+    "frog": 99,
+    "apu": 100,
+    "peepo": 101,
+    "wojak": 102,
+    "doge": 103,
+    "chad": 104
+   },
+   "eye_patch": {
+    "human": 105,
+    "frog": 106,
+    "apu": 107,
+    "peepo": 108,
+    "wojak": 109,
+    "doge": 110,
+    "chad": 111
+   },
+   "eye_3d": {
+    "human": 112,
+    "frog": 113,
+    "apu": 114,
+    "peepo": 115,
+    "wojak": 116,
+    "doge": 117,
+    "chad": 118
+   },
+   "face_camo": {
+    "human": 119,
+    "frog": 120,
+    "apu": 121,
+    "peepo": 122,
+    "wojak": 123,
+    "doge": 124,
+    "chad": 125
+   },
+   "face_scar": {
+    "human": 126,
+    "frog": 127,
+    "apu": 128,
+    "peepo": 129,
+    "wojak": 130,
+    "doge": 131,
+    "chad": 132
+   },
+   "hat_peaked": {
+    "human": 133,
+    "frog": 134,
+    "apu": 135,
+    "peepo": 136,
+    "wojak": 137,
+    "doge": 138,
+    "chad": 139
+   },
+   "hat_catears": {
+    "human": 140,
+    "frog": 141,
+    "apu": 142,
+    "peepo": 143,
+    "wojak": 144,
+    "doge": 145,
+    "chad": 146
+   },
+   "hat_tophat": {
+    "human": 147,
+    "frog": 148,
+    "apu": 149,
+    "peepo": 150,
+    "wojak": 151,
+    "doge": 152,
+    "chad": 153
+   },
+   "eye_shutter": {
+    "human": 154,
+    "frog": 155,
+    "apu": 156,
+    "peepo": 157,
+    "wojak": 158,
+    "doge": 159,
+    "chad": 160
+   },
+   "eye_monocle": {
+    "human": 161,
+    "frog": 162,
+    "apu": 163,
+    "peepo": 164,
+    "wojak": 165,
+    "doge": 166,
+    "chad": 167
+   },
+   "face_stache": {
+    "human": 168,
+    "frog": 169,
+    "apu": 170,
+    "peepo": 171,
+    "wojak": 172,
+    "doge": 173,
+    "chad": 174
+   },
+   "acc_headphones": {
+    "human": 175,
+    "frog": 176,
+    "apu": 177,
+    "peepo": 178,
+    "wojak": 179,
+    "doge": 180,
+    "chad": 181
+   },
+   "hat_bicorne": {
+    "human": 182,
+    "frog": 183,
+    "apu": 184,
+    "peepo": 185,
+    "wojak": 186,
+    "doge": 187,
+    "chad": 188
+   },
+   "hat_kabuto": {
+    "human": 189,
+    "frog": 190,
+    "apu": 191,
+    "peepo": 192,
+    "wojak": 193,
+    "doge": 194,
+    "chad": 195
+   },
+   "eye_visor": {
+    "human": 196,
+    "frog": 197,
+    "apu": 198,
+    "peepo": 199,
+    "wojak": 200,
+    "doge": 201,
+    "chad": 202
+   },
+   "face_oni": {
+    "human": 203,
+    "frog": 204,
+    "apu": 205,
+    "peepo": 206,
+    "wojak": 207,
+    "doge": 208,
+    "chad": 209
+   },
+   "face_kitsune": {
+    "human": 210,
+    "frog": 211,
+    "apu": 212,
+    "peepo": 213,
+    "wojak": 214,
+    "doge": 215,
+    "chad": 216
+   },
+   "hat_crown": {
+    "human": 217,
+    "frog": 218,
+    "apu": 219,
+    "peepo": 220,
+    "wojak": 221,
+    "doge": 222,
+    "chad": 223
+   },
+   "eye_laser": {
+    "human": 224,
+    "frog": 225,
+    "apu": 226,
+    "peepo": 227,
+    "wojak": 228,
+    "doge": 229,
+    "chad": 230
+   },
+   "aura_halo": {
+    "human": 231,
+    "frog": 232,
+    "apu": 233,
+    "peepo": 234,
+    "wojak": 235,
+    "doge": 236,
+    "chad": 237
+   },
+   "hat_hachimaki": {
+    "human": 238,
+    "frog": 239,
+    "apu": 240,
+    "peepo": 241,
+    "wojak": 242,
+    "doge": 243,
+    "chad": 244
+   }
+  }
+ },
+ "hair": {
+  "cell": [
+   48,
+   64
+  ],
+  "rows": {
+   "hair_crop_f": 0,
+   "hair_crop_m": 1,
+   "hair_sidepart_f": 2,
+   "hair_sidepart_m": 3,
+   "hair_bedhead_f": 4,
+   "hair_bedhead_m": 5,
+   "hair_buns_f": 6,
+   "hair_buns_m": 7,
+   "hair_braid_f": 8,
+   "hair_braid_m": 9,
+   "hair_mohawk_f": 10,
+   "hair_mohawk_m": 11,
+   "hair_drills_f": 12,
+   "hair_drills_m": 13,
+   "hair_pompadour_f": 14,
+   "hair_pompadour_m": 15,
+   "hair_hime_f": 16,
+   "hair_hime_m": 17,
+   "hair_flame_f": 18,
+   "hair_flame_m": 19,
+   "hair_starlight_f": 20,
+   "hair_starlight_m": 21
+  }
+ }
+}

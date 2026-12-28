@@ -1,0 +1,302 @@
+[
+ {
+  "room": "hub",
+  "n": 1,
+  "name": "nw_alcove_floor",
+  "box": [
+   252,
+   188,
+   70,
+   104
+  ],
+  "kind": "smear (a blurred, hard-edged floor block in the painting)",
+  "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+  "before": "docs/media/hub3d/seams/seam_01_nw_alcove_floor.png",
+  "after": "docs/media/hub3d/seams/seam_01_nw_alcove_floor.png"
+ },
+ {
+  "room": "hub",
+  "n": 2,
+  "name": "quarters_nook_wall",
+  "box": [
+   98,
+   352,
+   170,
+   110
+  ],
+  "kind": "streaks and a hard-edged lighter panel (an old row-filled repaint)",
+  "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+  "before": "docs/media/hub3d/seams/seam_02_quarters_nook_wall.png",
+  "after": "docs/media/hub3d/seams/seam_02_quarters_nook_wall.png"
+ },
+ {
+  "room": "hub",
+  "n": 3,
+  "name": "ne_nook_wall_and_floor",
+  "box": [
+   1178,
+   58,
+   167,
+   280
+  ],
+  "kind": "a flat featureless wall band and a lighter floor block cutting the yellow lane (an old repaint of the nook)",
+  "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+  "before": "docs/media/hub3d/seams/seam_03_ne_nook_wall_and_floor.png",
+  "after": "docs/media/hub3d/seams/seam_03_ne_nook_wall_and_floor.png"
+ },
+ {
+  "room": "hub",
+  "n": 4,
+  "name": "west_wall_by_tv",
+  "box": [
+   52,
+   560,
+   56,
+   230
+  ],
+  "kind": "a horizontal paste edge on the west wall's top and face at y 746 and a plain repainted band above it",
+  "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+  "before": "docs/media/hub3d/seams/seam_04_west_wall_by_tv.png",
+  "after": "docs/media/hub3d/seams/seam_04_west_wall_by_tv.png"
+ },
+ {
+  "room": "hub",
+  "n": 5,
+  "name": "sofa_corner_step",
+  "box": [
+   182,
+   520,
+   326,
+   50
+  ],
+  "kind": "a brightness step and a doubled grid line at the sofa corner repaint's top edge (y 545)",
+  "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+  "before": "docs/media/hub3d/seams/seam_05_sofa_corner_step.png",
+  "after": "docs/media/hub3d/seams/seam_05_sofa_corner_step.png"
+ },
+ {
+  "room": "hub",
+  "n": 6,
+  "name": "mess_mat_top",
+  "box": [
+   578,
+   355,
+   379,
+   235
+  ],
+  "kind": "ghost blocks and stripes in the mess mat (the old, bigger table's chairs and shadows half painted out)",
+  "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+  "before": "docs/media/hub3d/seams/seam_06_mess_mat_top.png",
+  "after": "docs/media/hub3d/seams/seam_06_mess_mat_top.png"
+ },
+ {
+  "room": "hub",
+  "n": 7,
+  "name": "mess_mat_bottom",
+  "box": [
+   578,
+   590,
+   379,
+   110
+  ],
+  "kind": "ghost blocks in the mess mat and chair-leg ghosts on its south border",
+  "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+  "before": "docs/media/hub3d/seams/seam_07_mess_mat_bottom.png",
+  "after": "docs/media/hub3d/seams/seam_07_mess_mat_bottom.png"
+ },
+ {
+  "room": "hub",
+  "n": 8,
+  "name": "hall_apron",
+  "box": [
+   302,
+   928,
+   186,
+   44
+  ],
+  "kind": "smear (the apron where the HALL OF HEROES sign used to be: no tile grid)",
+  "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+  "before": "docs/media/hub3d/seams/seam_08_hall_apron.png",
+  "after": "docs/media/hub3d/seams/seam_08_hall_apron.png"
+ },
+ {
+  "room": "hub",
+  "n": 9,
+  "name": "east_wall_patch_by_jukebox",
+  "box": [
+   1410,
+   700,
+   42,
+   92
+  ],
+  "kind": "a lighter, soft-edged rectangle on the east wall's base and the floor beside it (an old paint-out where the first jukebox sprite stood)",
+  "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+  "before": "docs/media/hub3d/seams/seam_09_east_wall_patch_by_jukebox.png",
+  "after": "docs/media/hub3d/seams/seam_09_east_wall_patch_by_jukebox.png"
+ },
+ {
+  "room": "hub",
+  "n": 10,
+  "name": "west_walkway",
+  "box": [
+   108,
+   526,
+   74,
+   274
+  ],
+  "kind": "brightness steps: the walkway between the west wall and the sofa corner's mat is a lighter repainted strip, hard-edged at its top (y 545) and along x 175, with a lane fragment ending in it",
+  "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+  "before": "docs/media/hub3d/seams/seam_10_west_walkway.png",
+  "after": "docs/media/hub3d/seams/seam_10_west_walkway.png"
+ },
+ {
+  "room": "hub",
+  "n": 101,
+  "name": "pool_table_ring",
+  "box": [
+   1080,
+   560,
+   250,
+   180
+  ],
+  "kind": "not a seam",
+  "fix": "the pasted paint's ring meets the floor without a step; the tile grid runs straight through it (2x and contrast-stretched checked)",
+  "before": "docs/media/hub3d/seams/not_01_pool_table_ring.png",
+  "after": "docs/media/hub3d/seams/not_01_pool_table_ring.png"
+ },
+ {
+  "room": "hub",
+  "n": 102,
+  "name": "tv_floor_ring",
+  "box": [
+   120,
+   600,
+   60,
+   160
+  ],
+  "kind": "not a seam",
+  "fix": "the TV's own ring on the floor: no step against the floor round it (the wall beside it is seam 4)",
+  "before": "docs/media/hub3d/seams/not_02_tv_floor_ring.png",
+  "after": "docs/media/hub3d/seams/not_02_tv_floor_ring.png"
+ },
+ {
+  "room": "hub",
+  "n": 103,
+  "name": "floor_insignia",
+  "box": [
+   680,
+   240,
+   180,
+   100
+  ],
+  "kind": "not a seam",
+  "fix": "a faded insignia painted on the floor on purpose (a decal), not a repaint edge",
+  "before": "docs/media/hub3d/seams/not_03_floor_insignia.png",
+  "after": "docs/media/hub3d/seams/not_03_floor_insignia.png"
+ },
+ {
+  "room": "hub",
+  "n": 104,
+  "name": "posters_rosters_clock",
+  "box": [
+   130,
+   250,
+   520,
+   220
+  ],
+  "kind": "not a seam",
+  "fix": "the wall hangings' own outlines; the walls behind them continue cleanly",
+  "before": "docs/media/hub3d/seams/not_04_posters_rosters_clock.png",
+  "after": "docs/media/hub3d/seams/not_04_posters_rosters_clock.png"
+ },
+ {
+  "room": "hub",
+  "n": 105,
+  "name": "sofa_mat_borders",
+  "box": [
+   140,
+   545,
+   370,
+   255
+  ],
+  "kind": "not a seam",
+  "fix": "the yellow-bordered mat and its west lane line are painted features; only the top edge of that repaint steps (seam 5)",
+  "before": "docs/media/hub3d/seams/not_05_sofa_mat_borders.png",
+  "after": "docs/media/hub3d/seams/not_05_sofa_mat_borders.png"
+ },
+ {
+  "room": "hub",
+  "n": 106,
+  "name": "quarters_side_door_wall",
+  "box": [
+   40,
+   470,
+   60,
+   240
+  ],
+  "kind": "not a seam",
+  "fix": "the west wall's side door and lamp as redesigned: one continuous painting, no step",
+  "before": "docs/media/hub3d/seams/not_06_quarters_side_door_wall.png",
+  "after": "docs/media/hub3d/seams/not_06_quarters_side_door_wall.png"
+ },
+ {
+  "room": "hub",
+  "n": 107,
+  "name": "offices_east_wall",
+  "box": [
+   1420,
+   520,
+   60,
+   200
+  ],
+  "kind": "not a seam",
+  "fix": "the OFFICES door column as redesigned: continuous",
+  "before": "docs/media/hub3d/seams/not_07_offices_east_wall.png",
+  "after": "docs/media/hub3d/seams/not_07_offices_east_wall.png"
+ },
+ {
+  "room": "hub",
+  "n": 108,
+  "name": "ne_corridor_bench_nook",
+  "box": [
+   1290,
+   340,
+   125,
+   160
+  ],
+  "kind": "not a seam",
+  "fix": "fixed last round (the bench's decal); the painting there is the original",
+  "before": "docs/media/hub3d/seams/not_08_ne_corridor_bench_nook.png",
+  "after": "docs/media/hub3d/seams/not_08_ne_corridor_bench_nook.png"
+ },
+ {
+  "room": "hub",
+  "n": 109,
+  "name": "hangar_stairs_south_wall",
+  "box": [
+   540,
+   720,
+   960,
+   300
+  ],
+  "kind": "not a seam",
+  "fix": "the original painting, untouched by any repaint",
+  "before": "docs/media/hub3d/seams/not_09_hangar_stairs_south_wall.png",
+  "after": "docs/media/hub3d/seams/not_09_hangar_stairs_south_wall.png"
+ },
+ {
+  "room": "hub",
+  "n": 110,
+  "name": "mess_mat_border_corners",
+  "box": [
+   566,
+   340,
+   406,
+   372
+  ],
+  "kind": "not a seam",
+  "fix": "the yellow border itself runs clean; only the mat inside it is redone (seams 6 and 7)",
+  "before": "docs/media/hub3d/seams/not_10_mess_mat_border_corners.png",
+  "after": "docs/media/hub3d/seams/not_10_mess_mat_border_corners.png"
+ }
+]

@@ -1,0 +1,488 @@
+{
+ "room": "showers",
+ "name": "THE SHOWERS (redesign)",
+ "plan": "redesign-2026-10-20",
+ "face_h": 200,
+ "floor": [
+  [
+   0,
+   0,
+   1100,
+   560
+  ]
+ ],
+ "props": [
+  {
+   "label": "SHOWER 1",
+   "kind": "use",
+   "rect": [
+    20,
+    0,
+    100,
+    130
+   ],
+   "facing": "S",
+   "height": 150,
+   "coll": [
+    26,
+    6,
+    88,
+    118
+   ]
+  },
+  {
+   "label": "SHOWER 2",
+   "kind": "use",
+   "rect": [
+    130,
+    0,
+    100,
+    130
+   ],
+   "facing": "S",
+   "height": 150,
+   "coll": [
+    136,
+    6,
+    88,
+    118
+   ]
+  },
+  {
+   "label": "SHOWER 3",
+   "kind": "use",
+   "rect": [
+    240,
+    0,
+    100,
+    130
+   ],
+   "facing": "S",
+   "height": 150,
+   "coll": [
+    246,
+    6,
+    88,
+    118
+   ]
+  },
+  {
+   "label": "SHOWER 4",
+   "kind": "use",
+   "rect": [
+    350,
+    0,
+    100,
+    130
+   ],
+   "facing": "S",
+   "height": 150,
+   "coll": [
+    356,
+    6,
+    88,
+    118
+   ]
+  },
+  {
+   "label": "BASIN 1",
+   "kind": "use",
+   "rect": [
+    500,
+    0,
+    60,
+    45
+   ],
+   "facing": "S",
+   "height": 60,
+   "coll": [
+    506,
+    6,
+    48,
+    33
+   ]
+  },
+  {
+   "label": "BASIN 2",
+   "kind": "use",
+   "rect": [
+    570,
+    0,
+    60,
+    45
+   ],
+   "facing": "S",
+   "height": 60,
+   "coll": [
+    576,
+    6,
+    48,
+    33
+   ]
+  },
+  {
+   "label": "BASIN 3",
+   "kind": "use",
+   "rect": [
+    640,
+    0,
+    60,
+    45
+   ],
+   "facing": "S",
+   "height": 60,
+   "coll": [
+    646,
+    6,
+    48,
+    33
+   ]
+  },
+  {
+   "label": "STALL 1",
+   "kind": "use",
+   "rect": [
+    750,
+    0,
+    100,
+    130
+   ],
+   "facing": "S",
+   "height": 150,
+   "coll": [
+    756,
+    6,
+    88,
+    118
+   ]
+  },
+  {
+   "label": "STALL 2",
+   "kind": "use",
+   "rect": [
+    860,
+    0,
+    100,
+    130
+   ],
+   "facing": "S",
+   "height": 150,
+   "coll": [
+    866,
+    6,
+    88,
+    118
+   ]
+  },
+  {
+   "label": "STALL 3",
+   "kind": "use",
+   "rect": [
+    970,
+    0,
+    100,
+    130
+   ],
+   "facing": "S",
+   "height": 150,
+   "coll": [
+    976,
+    6,
+    88,
+    118
+   ]
+  },
+  {
+   "label": "bench",
+   "kind": "furn",
+   "rect": [
+    400,
+    320,
+    300,
+    40
+   ],
+   "facing": "N",
+   "height": 22,
+   "coll": [
+    406,
+    326,
+    288,
+    28
+   ]
+  },
+  {
+   "label": "towels",
+   "kind": "furn",
+   "rect": [
+    1080,
+    240,
+    20,
+    120
+   ],
+   "facing": "W",
+   "height": 70,
+   "coll": [
+    1082,
+    242,
+    16,
+    116
+   ]
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    8,
+    508,
+    44,
+    44
+   ],
+   "facing": "S",
+   "height": 50,
+   "coll": [
+    14,
+    514,
+    32,
+    32
+   ]
+  }
+ ],
+ "decor": [
+  {
+   "label": "mirror",
+   "rect": [
+    495,
+    0,
+    220,
+    18
+   ]
+  }
+ ],
+ "zones": [],
+ "keep_clear": [],
+ "signs": [],
+ "doors": [
+  {
+   "id": "quarters",
+   "label": "QUARTERS",
+   "leads": "Back to the quarters",
+   "side": "S",
+   "c": 550,
+   "w": 130,
+   "line": 560,
+   "heavy": false,
+   "to": "quarters",
+   "to_door": "showers",
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    485,
+    556,
+    130,
+    22
+   ],
+   "gate": [
+    495,
+    535,
+    110,
+    100
+   ],
+   "trigger": [
+    460,
+    490,
+    180,
+    70
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    450,
+    340
+   ],
+   "face": 0,
+   "group": "bench",
+   "approach": [
+    450,
+    300
+   ]
+  },
+  {
+   "at": [
+    550,
+    340
+   ],
+   "face": 0,
+   "group": "bench",
+   "approach": [
+    550,
+    300
+   ]
+  },
+  {
+   "at": [
+    650,
+    340
+   ],
+   "face": 0,
+   "group": "bench",
+   "approach": [
+    650,
+    300
+   ]
+  }
+ ],
+ "stands": [],
+ "uses": [
+  {
+   "at": [
+    70,
+    165
+   ],
+   "label": "SHOWER 1",
+   "kind": "use"
+  },
+  {
+   "at": [
+    180,
+    165
+   ],
+   "label": "SHOWER 2",
+   "kind": "use"
+  },
+  {
+   "at": [
+    290,
+    165
+   ],
+   "label": "SHOWER 3",
+   "kind": "use"
+  },
+  {
+   "at": [
+    400,
+    165
+   ],
+   "label": "SHOWER 4",
+   "kind": "use"
+  },
+  {
+   "at": [
+    530,
+    85
+   ],
+   "label": "BASIN 1",
+   "kind": "use"
+  },
+  {
+   "at": [
+    600,
+    85
+   ],
+   "label": "BASIN 2",
+   "kind": "use"
+  },
+  {
+   "at": [
+    670,
+    85
+   ],
+   "label": "BASIN 3",
+   "kind": "use"
+  },
+  {
+   "at": [
+    800,
+    165
+   ],
+   "label": "STALL 1",
+   "kind": "use"
+  },
+  {
+   "at": [
+    910,
+    165
+   ],
+   "label": "STALL 2",
+   "kind": "use"
+  },
+  {
+   "at": [
+    1020,
+    165
+   ],
+   "label": "STALL 3",
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   550,
+   500
+  ],
+  [
+   500,
+   480
+  ],
+  [
+   600,
+   480
+  ]
+ ],
+ "plants": [],
+ "lamps": [
+  [
+   470,
+   0
+  ],
+  [
+   730,
+   0
+  ]
+ ],
+ "floor_marks": [],
+ "south_rim": 560,
+ "editor_notes": [],
+ "editor_sketch": [],
+ "walk_poly": [
+  [
+   0,
+   0
+  ],
+  [
+   1100,
+   0
+  ],
+  [
+   1100,
+   560
+  ],
+  [
+   0,
+   560
+  ]
+ ],
+ "art_floor": [
+  [
+   0,
+   0,
+   1100,
+   560
+  ]
+ ],
+ "image": [
+  -80,
+  -240,
+  1260,
+  910
+ ],
+ "plan_issues": [],
+ "editor": {
+  "saved": "2026-10-20T21:48:23.770Z",
+  "from": "complex_a/showers"
+ }
+}

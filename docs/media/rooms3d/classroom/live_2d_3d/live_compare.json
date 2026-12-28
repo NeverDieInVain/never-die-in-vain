@@ -1,0 +1,26 @@
+{
+ "lounge_classroom3d_0_desks": {
+  "exact_pct": 95.85785590277777,
+  "within4_pct": 98.93294270833334,
+  "within4_or_1px_tie_pct": 99.97916666666666,
+  "max": 226
+ },
+ "lounge_classroom3d_1_lectern": {
+  "exact_pct": 81.63780381944444,
+  "within4_pct": 95.23621961805556,
+  "within4_or_1px_tie_pct": 99.74446614583333,
+  "max": 251
+ },
+ "lounge_classroom3d_2_computers_w": {
+  "exact_pct": 99.10362413194444,
+  "within4_pct": 99.76443142361111,
+  "within4_or_1px_tie_pct": 99.86512586805556,
+  "max": 225
+ },
+ "lounge_classroom3d_3_door": {
+  "exact_pct": 82.82877604166666,
+  "within4_pct": 95.15028211805556,
+  "within4_or_1px_tie_pct": 99.79405381944444,
+  "max": 242
+ }
+}

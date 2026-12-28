@@ -1,0 +1,82 @@
+{
+  "model": "res://xinba/assets/mods/ndiv_j36l/j36l.scn",
+  "points": {
+    "muzzle": [
+      0.0,
+      1.45998,
+      -8.6359
+    ],
+    "mag": [
+      0.0,
+      -0.4854,
+      1.6483
+    ],
+    "grip": [
+      0,
+      0.82,
+      -0.2
+    ],
+    "port": [
+      0.36,
+      1.39,
+      0.46
+    ],
+    "mag_size": [
+      0.58,
+      1.42,
+      0.76
+    ],
+    "rake": 0.377,
+    "wrist": 30.0,
+    "reload_pitch": 18.0,
+    "reload_roll": -0.74
+  },
+  "heat": {
+    "barrel_z": [
+      -8.6359,
+      -7.4159
+    ],
+    "bore_y": 1.45998,
+    "bore_r": 0.12
+  },
+  "name": "歼-36L 蓝光长枪 / J-36L",
+  "calibre": "J36-L",
+  "order": 35,
+  "issued": true,
+  "about": "中华战线 · 定向能武器 / Directed energy",
+  "stats": {
+    "rate": 6.2,
+    "dmg": 10.2,
+    "spread": 0.0011,
+    "mag": 280,
+    "speed": 1580,
+    "pen": 0.98,
+    "reload": 2.9,
+    "spares": 2,
+    "sway": 0.025,
+    "kick": 1.26,
+    "bloom_rounds": 14,
+    "bloom": 1.65,
+    "pellets": 1
+  },
+  "modes": [
+    "AUTO",
+    "SEMI",
+    "BURST"
+  ],
+  "sounds": {
+    "fire": "res://xinba/assets/mods/ndiv_j36l/j36l.wav"
+  },
+  "picker": "one_handed",
+  "requires_tech": "xb_gun_j36l",
+  "projectile": {
+    "kind": "beam",
+    "range": 1600,
+    "width": 1.0,
+    "pierce": 20,
+    "tracer": {
+      "color": "#36baff",
+      "width": 1.5
+    }
+  }
+}

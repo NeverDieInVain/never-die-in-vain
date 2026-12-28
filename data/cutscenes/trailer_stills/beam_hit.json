@@ -1,0 +1,107 @@
+{
+ "title": "TRAILER STILL beam_hit",
+ "about": "a beam burning through an A-6",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "a6",
+   "kind": "a6",
+   "seabed": true,
+   "mid": 8,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 2.2,
+   "do": "beam",
+   "from": [
+    -300,
+    30,
+    -2500
+   ],
+   "to": {
+    "actor": "a6",
+    "offset": [
+     0,
+     10,
+     0
+    ]
+   },
+   "dur": 1.0,
+   "width": 5
+  },
+  {
+   "t": 2.45,
+   "do": "boom",
+   "at": {
+    "actor": "a6",
+    "offset": [
+     0,
+     10,
+     0
+    ]
+   },
+   "size": 26
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    60,
+    6,
+    60
+   ],
+   "look": [
+    0,
+    10,
+    0
+   ],
+   "fov": 40,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    60,
+    6,
+    60
+   ],
+   "look": [
+    0,
+    10,
+    0
+   ],
+   "fov": 40,
+   "roll": 0
+  }
+ ]
+}

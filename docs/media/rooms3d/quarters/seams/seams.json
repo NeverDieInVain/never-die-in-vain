@@ -1,0 +1,184 @@
+[
+ {
+  "room": "quarters",
+  "n": 0,
+  "name": "west door",
+  "box": [
+   16,
+   600,
+   166,
+   240
+  ],
+  "kind": "painting seam",
+  "fix": "GPT repaint of the patch, registered, drift 3.2",
+  "image": "seam_00_west_door.png"
+ },
+ {
+  "room": "quarters",
+  "n": 1,
+  "name": "east door",
+  "box": [
+   1424,
+   600,
+   106,
+   226
+  ],
+  "kind": "painting seam",
+  "fix": "GPT repaint of the patch, registered, drift 3.1",
+  "image": "seam_01_east_door.png"
+ },
+ {
+  "room": "quarters",
+  "n": 2,
+  "name": "west lane",
+  "box": [
+   76,
+   522,
+   96,
+   46
+  ],
+  "kind": "painting seam",
+  "fix": "GPT repaint of the patch, registered, drift 3.3",
+  "image": "seam_02_west_lane.png"
+ },
+ {
+  "room": "quarters",
+  "n": 3,
+  "name": "east lane",
+  "box": [
+   1376,
+   545,
+   94,
+   23
+  ],
+  "kind": "painting seam",
+  "fix": "GPT repaint of the patch, registered, drift 4.8",
+  "image": "seam_03_east_lane.png"
+ },
+ {
+  "room": "quarters",
+  "n": 4,
+  "name": "north rug floor",
+  "box": [
+   860,
+   365,
+   200,
+   165
+  ],
+  "kind": "edit halo (minor)",
+  "fix": "floor round the north rug restored to the original painting's pixels (the rug itself kept)",
+  "image": null
+ },
+ {
+  "room": "bedroom_1",
+  "n": 0,
+  "name": "whole room",
+  "box": [
+   430,
+   120,
+   680,
+   830
+  ],
+  "kind": "not a seam",
+  "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+  "image": null
+ },
+ {
+  "room": "bedroom_2",
+  "n": 0,
+  "name": "whole room",
+  "box": [
+   430,
+   120,
+   680,
+   830
+  ],
+  "kind": "not a seam",
+  "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+  "image": null
+ },
+ {
+  "room": "bedroom_3",
+  "n": 0,
+  "name": "whole room",
+  "box": [
+   430,
+   120,
+   680,
+   830
+  ],
+  "kind": "not a seam",
+  "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+  "image": null
+ },
+ {
+  "room": "bedroom_4",
+  "n": 0,
+  "name": "whole room",
+  "box": [
+   430,
+   120,
+   680,
+   830
+  ],
+  "kind": "not a seam",
+  "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+  "image": null
+ },
+ {
+  "room": "bedroom_5",
+  "n": 0,
+  "name": "whole room",
+  "box": [
+   430,
+   120,
+   680,
+   830
+  ],
+  "kind": "not a seam",
+  "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+  "image": null
+ },
+ {
+  "room": "bedroom_6",
+  "n": 0,
+  "name": "whole room",
+  "box": [
+   430,
+   120,
+   680,
+   830
+  ],
+  "kind": "not a seam",
+  "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+  "image": null
+ },
+ {
+  "room": "bedroom_7",
+  "n": 0,
+  "name": "whole room",
+  "box": [
+   430,
+   120,
+   680,
+   830
+  ],
+  "kind": "not a seam",
+  "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+  "image": null
+ },
+ {
+  "room": "bedroom_8",
+  "n": 0,
+  "name": "whole room",
+  "box": [
+   430,
+   120,
+   680,
+   830
+  ],
+  "kind": "not a seam",
+  "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+  "image": null
+ }
+]

@@ -1,0 +1,16 @@
+{
+ "format": "ndiv.variant.1", "title": "ASHFALL: THE HOLES", "base": "ashfall_city", "zone": "ashfall", "grade": "B", "seed": 1,
+ "_note": "Two BETA generators. The first keeps 100 Tank-class round its hole from the start: as they're killed, more come up, about 60 a minute. The second is off until 1:00, keeps 60 with some Grappler-class, and stops at 3:00. See OPERATIONS.md, \"A BETA generator\".",
+ "changes": {
+  "respawns": 5,
+  "place": {"add": {
+    "north_hole": {"kind": "generator", "at": [0, -900], "count": 100, "rate": 60},
+    "east_hole": {"kind": "generator", "at": [1200, 200], "count": 60, "rate": 90, "grappler": 0.2, "off": true}
+  }},
+  "events": [
+   {"id": "east_opens", "when": {"reached": "deploy", "t": 60}, "do": [["waves", "op_east_hole", "on"], ["mark", [1200, 200], "SECOND HOLE", 300]]},
+   {"id": "east_stops", "when": {"reached": "deploy", "t": 180}, "do": [["waves", "op_east_hole", "off"], ["unmark"]]},
+   {"id": "supplies", "when": {"reached": "deploy", "t": 180}, "every": 180, "do": [["supply_drop"], ["say", "cp_op_supply_inbound"]]},
+   {"id": "won", "when": {"kills": 500}, "do": [["say", "cp_op_success"], ["win"]]}
+  ]
+ }}

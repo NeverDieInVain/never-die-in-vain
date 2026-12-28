@@ -1,0 +1,65 @@
+{
+ "id": "training_survival",
+ "name": "COMBAT SURVIVAL (KURENAI'S SIMULATOR)",
+ "name_ja": "戦闘生存訓練",
+ "difficulty": "E",
+ "difficulty_name": "SIMULATOR - OPTIONAL",
+ "simulation": true,
+ "order": 11,
+ "category": "training",
+ "description": "Optional, any time, alone or with the others in your lobby. Captain Kurenai on staying alive: the Type 87's 36 mm, the G switch to its 120 mm barrel, chaff and the laser ceiling, a low run on the deck, the radio wheel and formation lock, flying home on a crippled leg, and ejecting. Every target is a static training dummy.",
+ "steps": [
+  "36 MM",
+  "120 MM",
+  "CHAFF",
+  "LOW RUN",
+  "RADIO",
+  "LEG",
+  "EJECT"
+ ],
+ "slides": [
+  {
+   "step": -1,
+   "title": "SIMULATOR: COMBAT SURVIVAL",
+   "show": "overview",
+   "lines": [
+    "tr_sv1"
+   ]
+  },
+  {
+   "step": 0,
+   "title": "PROGRAMME",
+   "show": "params",
+   "lines": [
+    "tr_sv2"
+   ]
+  }
+ ],
+ "briefing": [
+  {"line": "tr_sv1", "title": "COMBAT SURVIVAL", "slide": {"kind": "cover", "head": "COMBAT SURVIVAL", "sub": "CAPT. KURENAI'S SIMULATOR", "figs": ["stand", "noe", "down"], "points": ["The right barrel for the target", "Staying under the laser ceiling", "Getting a crippled machine home", "Getting out of one"]}},
+  {"line": "tr_sv2", "title": "PROGRAMME", "slide": {"kind": "cards", "head": "WHAT YOU'LL PRACTISE", "cards": [{"pic": "shot", "name": "36 MM", "key": "LEFT / RIGHT CLICK"}, {"pic": "shell", "name": "120 MM", "key": "G"}, {"pic": "chaff", "name": "CHAFF", "key": "Y"}, {"pic": "low", "name": "LOW RUN", "key": "CTRL"}, {"pic": "radio", "name": "RADIO WHEEL", "key": "6"}, {"pic": "eject", "name": "EJECT", "key": "J"}]}}
+ ],
+ "formations": [],
+ "params": [
+  [
+   "MODE",
+   "Simulator: no casualties. Lose the machine and the step restarts"
+  ],
+  [
+   "PROGRAMME",
+   "36 mm  >  120 mm  >  chaff  >  low run  >  radio wheel  >  crippled leg  >  eject"
+  ],
+  [
+   "FIT",
+   "GUN SWEEPER: AC Type 87 x2, 87-P pylon guns"
+  ],
+  [
+   "TARGETS",
+   "Static training dummies"
+  ],
+  [
+   "LASER CEILING",
+   "Simulated at 80 m above the ground"
+  ]
+ ]
+}

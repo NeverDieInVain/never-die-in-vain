@@ -1,0 +1,303 @@
+{
+ "stage": "beach",
+ "id": "pitched",
+ "name": "THE PITCHED BATTLE",
+ "about": "About a thousand BETA spread over our sector, the strand to the plain's edge, more rolling down off the plain in columns: a thinning operation, a pitched battle. The A-6s ashore at the start, the A-10s in a couple of minutes later.",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": [
+   0,
+   6500
+  ]
+ },
+ "facts": [
+  {
+   "en": "OBJECTIVE: THIN OUT THE BETA ON THE BEACH",
+   "ja": "目標：海岸のBETAを間引け",
+   "when": "brief"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hh_beach",
+   "objective": "THE PITCHED BATTLE - THIN THEM OUT",
+   "key": "PICK THEM OFF - KEEP MOVING",
+   "waypoint": "near:*",
+   "near_c": [
+    0,
+    6800
+   ],
+   "near_r": 3000.0,
+   "plan_label": "NEAREST PACK",
+   "pilot": "fight",
+   "start": [
+    0,
+    8100
+   ],
+   "start_heading": [
+    0,
+    6500
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": "@waypoint",
+    "speed": 110.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "director": "hh_beach",
+   "cues": [
+    [
+     0.0,
+     "unlurk",
+     "apron"
+    ],
+    [
+     0.0,
+     "unlurk",
+     "lz"
+    ],
+    [
+     0.0,
+     "unlurk",
+     "beach_l"
+    ],
+    [
+     0.0,
+     "wake",
+     "beach_l"
+    ],
+    [
+     0.3,
+     "say",
+     "st_hh_cp_horde"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hh_01_beach"
+    ],
+    [
+     50.0,
+     "advance",
+     "hh_cols",
+     "flight",
+     12.0
+    ],
+    [
+     55.0,
+     "say",
+     "st_hh_02_columns"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_hh_03_columns"
+    ],
+    [
+     60.0,
+     "ally_order",
+     "a6_e",
+     "go",
+     [
+      -400,
+      7000
+     ]
+    ],
+    [
+     60.0,
+     "ally_order",
+     "a6_gate",
+     "go",
+     [
+      1300,
+      7000
+     ]
+    ],
+    [
+     120.0,
+     "ally_order",
+     "a6_far_w",
+     "go",
+     [
+      -4800,
+      6700
+     ]
+    ],
+    [
+     120.0,
+     "ally_order",
+     "a6_far_e",
+     "go",
+     [
+      5200,
+      6700
+     ]
+    ],
+    [
+     170.0,
+     "ally_order",
+     "a6_e",
+     "go",
+     [
+      -300,
+      6400
+     ]
+    ],
+    [
+     170.0,
+     "ally_order",
+     "a6_gate",
+     "go",
+     [
+      1200,
+      6400
+     ]
+    ],
+    [
+     100.0,
+     "ally_order",
+     "a10",
+     "go",
+     [
+      -650,
+      7700
+     ]
+    ],
+    [
+     101.0,
+     "say",
+     "st_hh_cf_a10"
+    ],
+    [
+     170.0,
+     "wake",
+     "hh_cols2"
+    ],
+    [
+     170.0,
+     "advance",
+     "hh_cols2",
+     "flight",
+     12.0,
+     2400.0
+    ],
+    [
+     172.0,
+     "say",
+     "st_hh_cp_surge"
+    ],
+    [
+     173.0,
+     "music_after",
+     "res://audio/music/brass_and_steel.mp3",
+     0.0,
+     0.0,
+     199.4,
+     0.0,
+     0.0
+    ]
+   ],
+   "until": {
+    "cleared": [
+     [
+      "hh_bluff",
+      "hh_strand",
+      "hh_plain",
+      "hh_cols"
+     ],
+     0.3
+    ],
+    "kills": 1100,
+    "t": 420.0
+   },
+   "next": "hh_secure"
+  },
+  {
+   "id": "hh_secure",
+   "director": "hh_trickle",
+   "objective": "BEACH SECURE",
+   "key": "FINISH WHAT'S LEFT ON THE STRAND",
+   "waypoint": "near:*",
+   "near_c": [
+    0,
+    7200
+   ],
+   "near_r": 1600.0,
+   "plan_label": "NEAREST PACK",
+   "pilot": "fight",
+   "start": [
+    0,
+    6500
+   ],
+   "start_heading": [
+    0,
+    5650
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": "@waypoint",
+    "speed": 110.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "fleet_aim",
+     [
+      [
+       0,
+       4500
+      ],
+      [
+       -1300,
+       4700
+      ],
+      [
+       1300,
+       4700
+      ],
+      [
+       -600,
+       3950
+      ],
+      [
+       600,
+       3950
+      ]
+     ]
+    ],
+    [
+     0.3,
+     "say_exit",
+     {
+      "t": "st_hh_cp_secure_t",
+      "": "st_hh_cp_secure"
+     }
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hh_01_secure"
+    ],
+    [
+     1.0,
+     "mop_up",
+     [
+      "hh_strand"
+     ],
+     8.0
+    ]
+   ],
+   "until": {
+    "cues": 0.5,
+    "t": 25.0
+   },
+   "next": "@next"
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "room": "hall",
+ "area": "hall",
+ "about": "THE HALL OF HEROES (the lounge area 'hall' of the hub lobby): the memorial wall, the memorial table, the bench. Painted without convergence: its camera is cam_parallel.py's. docs/hub3d_room_pipeline.md.",
+ "picture": "assets/lounge/hall.png",
+ "original": "assets/lounge/hall.png",
+ "layout_file": "assets/lounge/hub/hall.json",
+ "out": "assets/lounge/rooms3d/hall",
+ "layout_module": "rooms/hall_layout.py",
+ "target_sprites": false,
+ "shell_protect": [
+  [
+   630,
+   70,
+   905,
+   130
+  ]
+ ],
+ "walk": {
+  "extra_2d": [],
+  "landing": []
+ },
+ "cam_parallel": {
+  "depth_m": 4000.0,
+  "cx": 768.0
+ },
+ "cam_solve": {
+  "tile_m": 2.4,
+  "row_pitch_guess": 55.0,
+  "row_min_rel": 0.25,
+  "floor_box": [
+   195,
+   535,
+   1340,
+   770
+  ],
+  "exclude": [
+   [
+    600,
+    555,
+    935,
+    665
+   ],
+   [
+    225,
+    670,
+    290,
+    770
+   ],
+   [
+    1250,
+    670,
+    1315,
+    770
+   ]
+  ],
+  "seam_runs": [
+   [
+    [
+     612,
+     652
+    ],
+    [
+     417,
+     482,
+     564,
+     637,
+     710,
+     791
+    ]
+   ],
+   [
+    [
+     668,
+     708
+    ],
+    [
+     986,
+     1045,
+     1111,
+     1190,
+     1270
+    ]
+   ]
+  ]
+ },
+ "shell_room_words": "a military base's memorial hall (the Hall of Heroes: a wall of name plaques)",
+ "shell_prompt_extra": {
+  "w00": "\n\nHere a hanging banner (a cloth flag on a rod) has been removed from the alcove: behind it is the alcove's plain flat back wall, the same light grey wall panels with thin seams as around the smudge, evenly lit. NO banner, NO flag, NO cloth, NO rod, NO hook: bare wall panels only.",
+  "w01": "\n\nHere a hanging banner (a cloth flag on a rod) has been removed from the alcove: behind it is the alcove's plain flat back wall, the same light grey wall panels with thin seams as around the smudge, evenly lit. NO banner, NO flag, NO cloth, NO rod, NO hook: bare wall panels only.",
+  "w02": "\n\nHere a long memorial table (with candles and flowers), army crates and potted plants have been removed: behind them is the foot of the memorial wall (its dark ledge and skirting running straight across at the same height as either side) and in front the dark floor tiles of the hall with their thin grid lines. NO table, NO crates, NO plants, NO candles, NO flowers: bare wall foot and bare floor only.\n\nIMPORTANT, the side alcove (the recess where the banner hangs, beside the memorial wall): its back wall has a dark horizontal ledge band (a dark metal rail) running straight across the whole alcove just above where the plant stood, at the same height as the piece of it visible beside the smudge; keep that band running straight across, and below it the same light grey wall panels as above it, down to the alcove floor. An earlier attempt dropped the band and was REJECTED.",
+  "w03": "\n\nHere a long memorial table (with candles and flowers), army crates and potted plants have been removed: behind them is the foot of the memorial wall (its dark ledge and skirting running straight across at the same height as either side) and in front the dark floor tiles of the hall with their thin grid lines. NO table, NO crates, NO plants, NO candles, NO flowers: bare wall foot and bare floor only.",
+  "w04": "\n\nHere a long memorial table (with candles and flowers), army crates and potted plants have been removed: behind them is the foot of the memorial wall (its dark ledge and skirting running straight across at the same height as either side) and in front the dark floor tiles of the hall with their thin grid lines. NO table, NO crates, NO plants, NO candles, NO flowers: bare wall foot and bare floor only.",
+  "w05": "\n\nHere a long memorial table (with candles and flowers), army crates and potted plants have been removed: behind them is the foot of the memorial wall (its dark ledge and skirting running straight across at the same height as either side) and in front the dark floor tiles of the hall with their thin grid lines. NO table, NO crates, NO plants, NO candles, NO flowers: bare wall foot and bare floor only.\n\nIMPORTANT, the side alcove (the recess where the banner hangs, beside the memorial wall): its back wall has a dark horizontal ledge band (a dark metal rail) running straight across the whole alcove just above where the plant stood, at the same height as the piece of it visible beside the smudge; keep that band running straight across, and below it the same light grey wall panels as above it, down to the alcove floor. An earlier attempt dropped the band and was REJECTED. The floor in front of the memorial wall and of the alcove is one flat, continuous floor of dark tiles: NO step, NO raised edge, NO dark line running across the floor. Earlier attempts put the band at the wrong height or drew a dark line across the floor and were REJECTED.",
+  "w06": "\n\nHere a wooden bench has been removed from the middle of the floor: bare dark floor tiles with thin grid lines only. NO bench.",
+  "w07": "\n\nHere a small floor lantern on a pedestal has been removed: bare dark floor tiles only (the warm lamp glow on the floor around it may stay soft). NO lantern.",
+  "w08": "\n\nHere a small floor lantern on a pedestal has been removed: bare dark floor tiles only (the warm lamp glow on the floor around it may stay soft). NO lantern."
+ },
+ "depth_gaps": [[660, 762, 874, 1024]],
+ "shell_neumann":[[1213, 372, 1221, 412]],
+ "compare_crops": [
+  [
+   "banner W + plaques",
+   [
+    160,
+    90,
+    520,
+    380
+   ]
+  ],
+  [
+   "memorial table W",
+   [
+    170,
+    380,
+    640,
+    560
+   ]
+  ],
+  [
+   "wreath + table E",
+   [
+    640,
+    380,
+    1140,
+    560
+   ]
+  ],
+  [
+   "crates + plant E",
+   [
+    1120,
+    380,
+    1370,
+    560
+   ]
+  ],
+  [
+   "bench",
+   [
+    590,
+    550,
+    950,
+    670
+   ]
+  ],
+  [
+   "lantern W",
+   [
+    200,
+    650,
+    320,
+    780
+   ]
+  ],
+  [
+   "door",
+   [
+    580,
+    740,
+    960,
+    1024
+   ]
+  ],
+  [
+   "sign",
+   [
+    600,
+    20,
+    940,
+    150
+   ]
+  ]
+ ],
+ "plant_rule": false,
+ "glows": [
+  {"prop": "candles_w1", "rect": [495, 546, 568, 612]},
+  {"prop": "candles_w2", "rect": [568, 546, 630, 612]},
+  {"prop": "lilies_mw", "rect": [630, 546, 705, 612]},
+  {"prop": "lilies_me", "rect": [833, 546, 907, 612]},
+  {"prop": "candles_e1", "rect": [907, 546, 965, 612]},
+  {"prop": "candles_e2", "rect": [965, 546, 1055, 612]},
+  {"prop": "lantern_w", "rect": [196, 640, 320, 768]},
+  {"prop": "lantern_e", "rect": [1216, 640, 1340, 768]}
+ ],
+ "marks": [
+  {"mode": "fill", "rect": [495, 546, 1055, 612], "under": true, "relight": false, "src": [195, 520, 1340, 770]},
+  {"mode": "fill", "rect": [196, 640, 320, 768], "under": true, "relight": false, "src": [195, 600, 1340, 770]},
+  {"mode": "fill", "rect": [1216, 640, 1340, 768], "under": true, "relight": false, "src": [195, 600, 1340, 770]}
+ ],
+ "camera_tool": "cam_parallel"
+}

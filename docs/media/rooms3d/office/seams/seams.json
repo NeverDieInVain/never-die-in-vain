@@ -1,0 +1,107 @@
+[
+ {
+  "room": "office",
+  "n": 1,
+  "name": "bookcase-shadow-step",
+  "box": [
+   290,
+   390,
+   90,
+   440
+  ],
+  "kind": "brightness step (the old bookcase's shadow taken out beside the cabinets' kept one)",
+  "fix": "the painting's own floor (with its shadow) back round the new bookcase",
+  "before": "docs/media/rooms3d/office/seams/seam_01_bookcase-shadow-step.png#left",
+  "after": "docs/media/rooms3d/office/seams/seam_01_bookcase-shadow-step.png#right"
+ },
+ {
+  "room": "office",
+  "n": 4,
+  "name": "south-wall-cap-patch",
+  "box": [
+   136,
+   812,
+   200,
+   98
+  ],
+  "kind": "paint-out join (lighter and darker blocks on the south wall's cap and face where the old bookcase's hole was)",
+  "fix": "the painting's own clean wall cap and face (exact)",
+  "before": "docs/media/rooms3d/office/seams/seam_04_south-wall-cap-patch.png#left",
+  "after": "docs/media/rooms3d/office/seams/seam_04_south-wall-cap-patch.png#right"
+ },
+ {
+  "room": "office",
+  "n": 6,
+  "name": "west-wall-step-at-cabinets",
+  "box": [
+   150,
+   352,
+   64,
+   80
+  ],
+  "kind": "paint-out join (the wall face and its cap jog sideways and change shade at the row where the old bookcase's top was)",
+  "fix": "GPT repaint (registered, drift-checked) of a band across the join, so the wall above runs into the wall below",
+  "before": "docs/media/rooms3d/office/seams/seam_06_west-wall-step-at-cabinets.png#left",
+  "after": "docs/media/rooms3d/office/seams/seam_06_west-wall-step-at-cabinets.png#right"
+ },
+ {
+  "room": "office",
+  "n": 7,
+  "name": "desk-floor",
+  "box": [
+   380,
+   240,
+   740,
+   420
+  ],
+  "kind": "not a seam",
+  "fix": "checked: last round's retouched floor under/round the desk, the chair and the rug: grid continuous, no light rectangle",
+  "before": "docs/media/rooms3d/office/seams/seam_07_desk-floor.png#left",
+  "after": "docs/media/rooms3d/office/seams/seam_07_desk-floor.png#right"
+ },
+ {
+  "room": "office",
+  "n": 8,
+  "name": "east-side",
+  "box": [
+   960,
+   140,
+   430,
+   700
+  ],
+  "kind": "not a seam",
+  "fix": "checked: console, plant, sofa, coffee table rings: no halos or steps",
+  "before": "docs/media/rooms3d/office/seams/seam_08_east-side.png#left",
+  "after": "docs/media/rooms3d/office/seams/seam_08_east-side.png#right"
+ },
+ {
+  "room": "office",
+  "n": 9,
+  "name": "north-strip",
+  "box": [
+   290,
+   170,
+   950,
+   160
+  ],
+  "kind": "not a seam",
+  "fix": "checked: flags, plants, her chair against the north wall: continuous",
+  "before": "docs/media/rooms3d/office/seams/seam_09_north-strip.png#left",
+  "after": "docs/media/rooms3d/office/seams/seam_09_north-strip.png#right"
+ },
+ {
+  "room": "office",
+  "n": 10,
+  "name": "west-wall-lamp-stretch",
+  "box": [
+   130,
+   640,
+   90,
+   180
+  ],
+  "kind": "not a seam",
+  "fix": "checked: the wall face by the lamp: the painting's own streaky panel, left as painted (two exact and two GPT repaints all read worse: rejected)",
+  "before": "docs/media/rooms3d/office/seams/seam_10_west-wall-lamp-stretch.png#left",
+  "after": "docs/media/rooms3d/office/seams/seam_10_west-wall-lamp-stretch.png#right"
+ }
+]

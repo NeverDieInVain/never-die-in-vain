@@ -1,0 +1,11 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_free_ibuki. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "ibuki",
+   "en": "The canteen does a rice ball on Thursdays that's nearly a real rice ball. I'll save you one if you remind me. If you don't, I'll have eaten it.",
+   "ja": "食堂ね、木曜日だけ、ほとんど本物のおにぎりが出るの。言ってくれたら取っておくよ。言ってくれなかったら、私が食べちゃってるから。",
+   "vo": "i2_free_ibuki_01"
+  }
+ ]
+}

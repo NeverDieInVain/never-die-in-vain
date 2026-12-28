@@ -1,0 +1,189 @@
+{
+ "room": "briefing",
+ "variant": "hub",
+ "source": "scripts/lounge.gd @ bc723e4a (the original hub lobby)",
+ "tex": "res://assets/lounge/briefing.png",
+ "image": [
+  0,
+  0,
+  1536,
+  1024
+ ],
+ "floor": [
+  [
+   300,
+   395,
+   950,
+   455
+  ]
+ ],
+ "props": [
+  {
+   "label": "PODIUM",
+   "rect": [
+    1075,
+    320,
+    125,
+    140
+   ],
+   "coll": [
+    1075,
+    320,
+    125,
+    140
+   ]
+  },
+  {
+   "label": "pillar",
+   "rect": [
+    270,
+    700,
+    80,
+    150
+   ],
+   "coll": [
+    270,
+    700,
+    80,
+    150
+   ]
+  },
+  {
+   "label": "pillar",
+   "rect": [
+    1190,
+    700,
+    80,
+    150
+   ],
+   "coll": [
+    1190,
+    700,
+    80,
+    150
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    540,
+    560
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  },
+  {
+   "at": [
+    685,
+    560
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  },
+  {
+   "at": [
+    850,
+    560
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  },
+  {
+   "at": [
+    995,
+    560
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  },
+  {
+   "at": [
+    545,
+    690
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  },
+  {
+   "at": [
+    685,
+    690
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  },
+  {
+   "at": [
+    850,
+    690
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  },
+  {
+   "at": [
+    990,
+    690
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  }
+ ],
+ "doors": [
+  {
+   "id": "lounge",
+   "label": "LOUNGE",
+   "kind": "front",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    708,
+    868,
+    110,
+    105
+   ],
+   "gate": [
+    720,
+    845,
+    90,
+    105
+   ],
+   "trigger": [
+    720,
+    845,
+    90,
+    105
+   ],
+   "to": "lounge",
+   "to_door": "briefing"
+  }
+ ],
+ "uses": [],
+ "spawns": [
+  [
+   765,
+   800
+  ]
+ ],
+ "stands": [],
+ "plan_issues": [],
+ "name": "THE BRIEFING ROOM",
+ "chair": "res://assets/lounge/brief_chair.png",
+ "lectern": [
+  1078,
+  314,
+  116,
+  144
+ ]
+}

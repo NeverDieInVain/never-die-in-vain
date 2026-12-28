@@ -1,0 +1,2305 @@
+{
+ "_doc": "Voice sheets: ONE per character (docs/voice_consistency.md). The single source of truth for which ElevenLabs voice a character has and how it is performed: tools/voice/voice_registry.mjs sync copies \"voice\" into radio_lines.json speakers / callsigns.voices / persona_voices (the game and the old tools read those), check fails on any drift. speakers: the radio_lines.json speaker ids it voices (pool:<key> sheets: the generated pilots with that pool voice; a pool entry = one voice + one performance, its bank holds every line). settings: eleven_v3, similarity 0.7, stability_default unless a line sets its own, clamped to the tier's band. descriptor: v3 tags put in front of every line (only where it was shown to help). refs: the approved reference clips (inventory keys: radio/<id>, body/<id>, cs/<clip>, briefing/<id>, pa/<id>, pilots/<key>/<clip>). fingerprint: computed from the refs by tools/voice/voiceprint.py build, per domain (radio / clean / pa): f0 = median pitch (MIDI semitones; f0_hz), f0_sd, range = 10th-90th percentile, bright = spectral centroid Hz, emb = resemblyzer d-vector (float16, base64), sim_refs = the lowest ref similarity. leeway: {f0: extra st, sim: lower floor} for one sheet.",
+ "tiers": {
+  "_doc": "Intensity tiers (calm < urgent < shout < scream) from a line's v3 tags: the first tier (scream, shout, urgent) whose words appear; callsign clips: calm / urgent -> shout / scream. The drift check allows each tier a pitch band (st below / above the print's median) and an embedding-similarity floor; extreme tiers get more leeway. Set by voiceprint.py calibrate on the accepted (shipped) clips.",
+  "words": {"scream": ["scream", "shriek", "agon", "hysteri", "terrified", "frantic", "anguish", "gurgl", "burning alive", "drowning", "sobbing", "crying", "voice breaking", "voice cracking", "hyperventilat", "choking"], "shout": ["shout", "yell", "roar", "bark", "furious", "enraged", "rage", "projecting", "fierce"], "urgent": ["urgent", "panick", "desperate", "breathless", "alarm", "strained", "pained", "determined", "tense", "out of breath", "panting", "excited", "gasping", "frightened", "scared"]},
+  "f0_down": {"calm": 5.6, "urgent": 7.0, "shout": 8.1, "scream": 12.0},
+  "f0_up": {"calm": 10.7, "urgent": 13.8, "shout": 13.8, "scream": 13.8},
+  "sim_floor": {"calm": -0.152, "urgent": -0.184, "shout": -0.259, "scream": -0.356},
+  "short_sim": 0.09,
+  "cross_domain_sim": 0.03,
+  "sibling_min_gap": 3.0,
+  "calib_quantile": 0.99,
+  "max_attempts": 4,
+  "calibration": {
+   "quantile": 0.99,
+   "fit_clips": 5874,
+   "fp_heldout": "148/5802 (2.6%)",
+   "fp_short_clips": "321/40664 (0.8%)",
+   "fp_all_shipped": "565/52340 (1.1%)",
+   "per_tier_heldout": {"calm": "79/2278", "urgent": "34/1351", "shout": "22/1425", "scream": "13/748"},
+   "impostor_accepted": "3290/11814 (27.8%)",
+   "random_other_voice_accepted": "1606/11814 (13.6%)",
+   "sibling_accepted": "1216/2025 (60.0%)",
+   "sibling_accepted_by_gap": {"3-5 st": "760/1104", "5-8 st": "456/921"},
+   "sibling_pairs": {"AO->pool:papaji": "1/1", "AW->AR1": "2/2", "AW->LN": "2/2", "AW->pool:ryusei": "2/2", "DR->PV": "2/3", "DR->pool:goro": "3/3", "EV->pool:ayame": "20/22", "FD->AT": "1/2", "FD->N2": "1/2", "LN->AW": "7/13", "LN->GU": "10/13", "S2->pool:kurea": "28/29", "S6->pool:sora": "13/31", "pool:ayame->EV": "47/61", "pool:goro->DR": "105/189", "pool:kuon->CV4": "37/62", "pool:kurea->S2": "144/201", "pool:papaji->AO": "33/60", "pool:ryu->N1": "98/195", "pool:ryu->PT": "141/195", "pool:ryusei->AW": "106/193", "pool:ryusei->GU": "138/193", "pool:shohei->K2": "34/56", "pool:sora->S6": "79/188", "pool:takamasa->AT": "24/58", "pool:takamasa->N2": "19/58", "pool:ted->CV3": "119/191"}
+  },
+  "f0_min_w": {"calm": 2.0, "urgent": 3.0, "shout": 4.0, "scream": 6.0},
+  "f0_k": {"calm": 4.06, "urgent": 4.06, "shout": 4.06, "scream": 4.5},
+  "tier_min_n": 15,
+  "short_f0": 1.5,
+  "spread_floor": 1.5,
+  "tier_offset": {"calm": 0.0, "urgent": 2.0, "shout": 7.5, "scream": 8.5}
+ },
+ "sheets": {
+  "C5": {
+   "character": "Shirasagi (the intro's flight 2)",
+   "kind": "story",
+   "voice": "Yashiro (Saori)",
+   "speakers": ["C5"],
+   "exclusive": true,
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "The intro (2026-10-25): Cadet Shirasagi, 20, Kyoto, an old military family: tall, elegant, impeccably polite with a needle in it; flight 2's lead, Kagari's rival.",
+   "refs": []
+  },
+  "C6": {
+   "character": "Kogarashi (the intro's flight 2)",
+   "kind": "story",
+   "voice": "Hana (Irohauta)",
+   "speakers": ["C6"],
+   "exclusive": true,
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "The intro: Cadet Kogarashi, 19, Muroran: small, loud, always moving, a mechanic's daughter who talks to her TSF.",
+   "refs": []
+  },
+  "C7": {
+   "character": "Ibuki (the intro's flight 2)",
+   "kind": "story",
+   "voice": "Morishita (Fumi)",
+   "speakers": ["C7"],
+   "exclusive": true,
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "The intro: Cadet Ibuki, 20, an Iwate farm girl: tall, warm, unflappable, always hungry; the class's big sister.",
+   "refs": []
+  },
+  "C8": {
+   "character": "Shigure (the intro's flight 2)",
+   "kind": "story",
+   "voice": "Hana (Sumire)",
+   "speakers": ["C8"],
+   "exclusive": true,
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "The intro: Cadet Shigure, 18, Sendai: bookish, nervous, top of the written exams, freezes when it gets loud.",
+   "refs": []
+  },
+  "CP": {
+   "character": "CP (control officer)",
+   "kind": "story",
+   "voice": "Tachibana (Hiromi)",
+   "speakers": ["CP"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-19: Lily -> Tachibana (Hiromi) on eleven_v4, the docs/VOICE_PROMPTING.md way (the Developer: 'Replace hiromi as the new CP'). Lily's refs and fingerprint dropped",
+   "exclusive": true,
+   "descriptor": null,
+   "about": "control officer: older, stern Japanese woman, clipped military delivery. A military professional under stress: alarmed, urgent and clipped when it goes wrong, never shrieking, panicking or breaking down",
+   "performance": "military professional under stress: alarmed, urgent and clipped; never shrieking, panicking, sobbing or breaking down (the Developer 2026-10-20, THE CAPTAIN'S WING report #6: 'CP's performance swings too far into panic sometimes, she should be alarmed but she is a military professional'). The QC brief for her takes.",
+   "tag_ban": {
+    "panicked": "alarmed",
+    "panicking": "alarmed",
+    "screaming": "urgent",
+    "shrieking": "urgent",
+    "frantic": "urgent",
+    "desperate": "urgent",
+    "distraught": "grim",
+    "hysterical": "urgent",
+    "sobbing": "grim",
+    "terrified": "alarmed",
+    "furious": "stern",
+    "shouting": "clipped"
+   },
+   "tag_ban_doc": "A line's delivery tag here becomes its stand-in before the take (voice_sheet.mjs cleanTags: lines.mjs, callsigns.mjs bodies): her lines' tags can't push her into panic. radio_gating checks THE CAPTAIN'S WING's CP lines carry none of them.",
+   "refs": []
+  },
+  "02": {
+   "character": "Tsukikage (Zero-2)",
+   "kind": "story",
+   "voice": "Jessica",
+   "speakers": ["02"],
+   "exclusive": true,
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": "[low voice]",
+   "about": "young female pilot, the wing's steady second",
+   "refs": ["body/op_ammo_02", "radio/a6", "radio/st_ml_02_seismic", "body/st_ml_02_ceiling", "radio/op_plateau_02"],
+   "fingerprint": {"radio": {"n": 5, "f0": 55.38, "f0_hz": 200.3, "f0_calm": 54.0, "f0_sd": 1.36, "range": [51.6, 57.12], "bright": 1361, "sim_refs": 0.84, "emb": "4zRONaazkrKvLyexWaxyKTidvy+osBMuhCDaJJUx97AarUEylS/WrW0kxS9nLKMtj6kJr0StVLHitQWtBS15sR2sMS76JQ8iK6iKqaaoMa0jMdapFrHhrwctdi4mLKotjyk3qT8ucy0qLXWnFzDGMM8nVhzHrGGou6+eLhIqwy0=", "tiers": {"calm": [-0.76, 2.4, 35], "urgent": [5.43, 5.28, 40], "shout": [10.53, 1.88, 32], "scream": [9.28, 2.05, 26]}}, "main": "radio"},
+   "descriptor_test": "2026-10-20, 6 lines x 2 seeds: pass 12/12 vs 10/12 without, pitch spread 4.4 vs 6.0 st, identity 0.064 vs 0.039 (st_rf_02_bus went high-pitched Jessica without it, 0/2)"
+  },
+  "03": {
+   "character": "Hayabusa (Zero-3)",
+   "kind": "story",
+   "voice": "Laura",
+   "speakers": ["03"],
+   "exclusive": true,
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "young female pilot, mouthy, nervy",
+   "refs": ["radio/st_ml_03_four", "radio/st_rf_03_lull", "radio/st_sj_03_short", "body/st_ml_03_four", "radio/st_ml_03_far"],
+   "fingerprint": {"radio": {"n": 5, "f0": 57.12, "f0_hz": 221.6, "f0_calm": 57.12, "f0_sd": 1.38, "range": [51.91, 62.52], "bright": 1366, "sim_refs": 0.848, "emb": "FTa8Mxi0c6TRnlmyDRx/MWovTy0ftFqvYSquqygsNrFMpFIkHzWkq2Ag5DEMLw4w1DSepfaTSSo9sLCqPi+orSOjCjGPMV0sNS1/LEGtmS/fKqStYKxPILIvIa5CptUqbpinqgQsMTBkL/ysxywSLeeuzyltLF8tO6bvKxApIyg=", "tiers": {"calm": [0.57, 2.73, 44], "urgent": [1.38, 4.12, 23], "shout": [7.79, 2.17, 42], "scream": [7.57, 3.23, 42]}}, "main": "radio"}
+  },
+  "01": {
+   "character": "Kagari (Zero-1)",
+   "kind": "story",
+   "voice": "Bella",
+   "speakers": ["01"],
+   "exclusive": true,
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "the wing leader: young woman ~21, calm, decisive, warm authority; a natural leader the others trust",
+   "refs": ["radio/lj_01_divert", "radio/st_sj_01_launch", "radio/st_sj_01_sweep", "radio/st_sj_01_line", "radio/st_sj_01_launch_post"],
+   "fingerprint": {"radio": {"n": 5, "f0": 59.0, "f0_hz": 246.9, "f0_calm": 57.62, "f0_sd": 0.99, "range": [54.96, 63.12], "bright": 1077, "sim_refs": 0.882, "emb": "mTfsMYi166p1qXaxNh8gmiyduC6Wn5YuB7OIrMgtQrU/mnYkgq3gqAizXaWDq5eyfy+eKu4vTzFZrNmgPbE7rR4pqiyJMVwsUCHHKeSsYiurJcCs5aYqqw8vHixaosMsyC7kJpkt4SyeLUSthjFVLmch/iwcLPuvDqv8JJ0lOSY=", "tiers": {"calm": [-0.94, 2.2, 40], "urgent": [4.41, 2.93, 54], "shout": [6.5, 1.66, 67], "scream": [6.44, 2.11, 20]}}, "main": "radio"}
+  },
+  "KU": {
+   "character": "Capt. Kurenai",
+   "kind": "story",
+   "voice": "jJH9j1J5pEC0SFXDPiIE",
+   "recast": "2026-12-12: Chihiro -> Kurenai 1 (jJH9j1J5pEC0SFXDPiIE, our designed voice: a composed squadron commander, steady, quietly warm) on eleven_v4, every line re-recorded with a GPT-picked tag for its moment (the Developer: 'switch to kurenai 1 and re-record all lines in her voice with tags appropriate to the situation'). Before that, 2026-11-19: Matilda -> Chihiro (Ol5Qb9bUqOrBVYTa8Sa1, a library voice used by id) on eleven_v4, the docs/VOICE_PROMPTING.md way (the Developer: 'replace her, its vastly better'). Matilda's refs and fingerprint dropped",
+   "speakers": ["KU"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "exclusive": true,
+   "descriptor": null,
+   "about": "the wing's commanding officer, running the simulator from the control room: a stern-but-warm veteran captain (teasing underneath). Formal calls address the play",
+   "refs": []
+  },
+  "S1": {
+   "character": "1st Lt. Tachibana (Hotaru-1)",
+   "kind": "story",
+   "voice": "xjyeWn7O1uDRE03UrL6B",
+   "recast": "2026-12-12: a new designed voice on eleven_v4, Claude Actors - Tachibana, Hotaru-1 (hoarse alto, 25-29) (the Developer: 'tachibana needs a new actor ... she was a bit deeper / hoarser'); was Tachibana (Designed) on v3 (m37ITaTDTRWKw5Q3wKeU). v3 refs and fingerprint dropped",
+   "speakers": ["S1"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "exclusive": true,
+   "descriptor": null,
+   "about": "Story Mission 1. First Lt. Ayane Tachibana (立花 綾音), 25, Hotaru-1: Kyushu veteran turned instructor, leads the six rookies of Hotaru Flight. Assertive, punchy, f",
+   "refs": []
+  },
+  "S2": {
+   "character": "Morishita",
+   "kind": "story",
+   "voice": "Morishita (Kurea)",
+   "speakers": ["S2"],
+   "exclusive": true,
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "Cadet Kaede Morishita (森下 楓), 18, Hotaru-2: class representative, the steady kind big sister. Her tank is holed in the escape; she dies in the last stand.",
+   "refs": ["radio/p1_s2_end", "radio/st_bt_a1_04", "radio/p1_s2_land", "radio/st_s2_jinx", "radio/tu2_s2_easy"],
+   "fingerprint": {"radio": {"n": 5, "f0": 61.5, "f0_hz": 285.3, "f0_calm": 61.5, "f0_sd": 0.82, "range": [55.75, 67.25], "bright": 1363, "sim_refs": 0.842, "emb": "5DbqnFaufqx0poKxx6TdMWcsOizAsleoiCqUrwMsEbCerssvFi6FNKIsEDKJL8ix4DN3LwYrXCuosmQq8qg1sowtqjHdMcKipSgFqFgfFTDMp6awLaQ8rAcslC68LNQqdi0FMDQs9S88LLevwi+FLzQwvynWoEylDKzgLnWjbi4=", "tiers": {"calm": [-0.31, 2.53, 19], "urgent": [3.38, 2.43, 10], "shout": [3.38, 1.73, 13], "scream": [2.41, 2.08, 40]}}, "main": "radio"},
+   "descriptor_test": "2026-10-20, [high-pitched voice] [young girl]: no help (pass 9/12 vs 10/12, spread 3.1 vs 2.3 st; st_s2_nogood still slips to the pool Kurea register): left off"
+  },
+  "S3": {
+   "character": "Ogata",
+   "kind": "story",
+   "voice": "Ogata (Akira)",
+   "speakers": ["S3"],
+   "exclusive": true,
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "Cadet Shun Ogata (緒方 駿), 19, Hotaru-3: top of the class, cocky, counts kills as points. The first to die (a Grappler-class).",
+   "refs": ["radio/p1_s3_fire", "radio/tu2_s3_tease", "radio/st_s3_bet", "radio/st_s3_points", "radio/p1_s3_end"],
+   "fingerprint": {"radio": {"n": 5, "f0": 48.88, "f0_hz": 137.6, "f0_calm": 48.88, "f0_sd": 0.41, "range": [46.11, 53.51], "bright": 1315, "sim_refs": 0.862, "emb": "ObYgLnMpObT8toKr9Rh5rGEpuzCkqH+kPifFMW+sTrPPpzM0r6lkLRytmzGzL/ErbKgZrgEr7yxCtIOjwKB+sS6oIaBsMW8vHi4wLK+vRClBqiGreqmPrvssWKrRqCEtWi6VnbclkB1sMA6tqi4yLgqr3C+UGRGlm64oLHUpaKk=", "tiers": {"calm": [0.62, 2.66, 23], "urgent": [-0.07, 2.4, 3], "shout": [7.24, 4.98, 36], "scream": [10.99, 3.3, 15]}}, "main": "radio"}
+  },
+  "S5": {
+   "character": "Kurosawa",
+   "kind": "story",
+   "voice": "Kurosawa (Itsuki)",
+   "speakers": ["S5"],
+   "exclusive": true,
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "Cadet Rin Kurosawa (黒沢 凛), 18, Hotaru-5: cold, precise, an officer's daughter. Takes command when Tachibana dies, gets the survivors down to NOE; dies in the la",
+   "refs": ["radio/st_bt_b_09", "radio/st_bt_a2_04", "radio/st_s5_shutup", "radio/st_s5_check", "radio/st_s5_three"],
+   "fingerprint": {"radio": {"n": 5, "f0": 57.38, "f0_hz": 224.8, "f0_calm": 57.06, "f0_sd": 0.71, "range": [54.38, 60.76], "bright": 1235, "sim_refs": 0.857, "emb": "gzYJNUW1PLFjlGKgVyV/qYqhNSrYKtcpoC7LspExcLMuKQMxiClpMQ+0/a6MLryg/ixip8YsO6+vIhAuKK+JqfcoUSxaL5+qMS6iJTolKTEtsFKsmK1Br6oyNy2NKKgtGh1tLFom/i9ML0Otey4RMCwoGKT/pa+qHKzXKZIwZaQ=", "tiers": {"calm": [-1.26, 1.93, 26], "urgent": [1.99, 3.24, 23], "shout": [6.74, 2.23, 29], "scream": [7.65, 2.32, 32]}}, "main": "radio"}
+  },
+  "S6": {
+   "character": "Iwasaki",
+   "kind": "story",
+   "voice": "Iwasaki (Sora)",
+   "speakers": ["S6"],
+   "exclusive": true,
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "Cadet Haruto Iwasaki (岩崎 陽翔), 18, Hotaru-6: the youngest, graduated early, talks when scared. Panics and climbs when the lasers open up; lasered.",
+   "refs": ["radio/p1_s6_climb", "radio/tu2_s6_q2", "radio/tu2_s6_lasers6", "radio/p1_s6_card", "radio/tu2_s6_q1"],
+   "fingerprint": {"radio": {"n": 5, "f0": 51.38, "f0_hz": 159.0, "f0_calm": 49.62, "f0_sd": 2.64, "range": [43.55, 59.63], "bright": 1387, "sim_refs": 0.855, "emb": "CLJnNVMoIbZesVQhwLPHozYwlCzApeyy2qwkpBavyrRwtHKq9zOvLT6vnieyMQ0uyh8wp1ExzSv5rLmtKyXiq1otPyBCMbgotq8SK8aflyOnnDOucqxcrmQudi9YLFInTCyjEnQgVil0MJetvi9oLC4l0CTwqT6pJqgCq/wvCyY=", "tiers": {"calm": [-0.88, 3.31, 19], "urgent": [4.43, 2.94, 12], "shout": [9.84, 0.57, 4], "scream": [11.34, 5.14, 28]}}, "main": "radio"}
+  },
+  "S7": {
+   "character": "Fujimura",
+   "kind": "story",
+   "voice": "falA96044myKdju8vr6X",
+   "recast": "2026-12-12: a new designed voice on eleven_v4, Claude Actors - Fujimura, Hotaru-7 (soft low tenor, 21-24) (the Developer: the weakest of the cadets, 'definetely re-do him'); was Fujimura (Asahi) on v3. v3 refs and fingerprint dropped",
+   "speakers": ["S7"],
+   "exclusive": true,
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "descriptor": null,
+   "about": "Cadet Daichi Fujimura (藤村 大地), 19, Hotaru-7: quiet farm boy from Akita, the class's weakest flyer, never quits. Crashes flying flat out at NOE height.",
+   "refs": []
+  },
+  "HQ": {
+   "character": "Col. Kuze",
+   "kind": "story",
+   "voice": "Kuze (Masafumi)",
+   "speakers": ["HQ"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.5,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "exclusive": true,
+   "descriptor": null,
+   "about": "Story Mission 1. Colonel Seiichiro Kuze (久世 征一郎), late 50s, regional HQ: stern, formal and cold, measured (whole sentences, never choppy), dismissive; never raises his voice because he doesn't need to. Refuses ",
+   "refs": ["briefing/sj_b_resupply_conv_late", "briefing/rf_b_one", "briefing/sj_b_open_wraith", "briefing/sj_b_engaged", "briefing/sj_b_resupply_late", "body/st_ml_hq_release", "body/st_hq_order", "body/st_ml_hq_deny", "pa/pa_fu_kuze", "pa/pa_scrub_hq"],
+   "fingerprint": {"radio": {"n": 3, "f0": 47.12, "f0_hz": 124.4, "f0_calm": 47.12, "f0_sd": 0.16, "range": [41.2, 51.62], "bright": 1391, "sim_refs": 0.886, "emb": "/7YZK24rFTZvCY2gmrPksOstDyfAsaKwlSt/qi0zyLLSJzszNaenKMAkiy8JMneZjCtSqxwuri2OsRSutKz6r7ckv6e+MX4na6j6K2utOiawq3stWq3IpG0y2qaPIywtLCwmMPctBi5PLHyltykdpUUsRCRBL5Kx1qWwqO8tBC4=", "tiers": {"calm": [-0.12, 0.84, 8]}}, "clean": {"n": 5, "f0": 46.38, "f0_hz": 119.1, "f0_calm": 46.12, "f0_sd": 0.58, "range": [40.85, 51.25], "bright": 1190, "sim_refs": 0.956, "emb": "mbBEL7c2nTm1KNMzwCsiMxGssjMCJGcezasHr8UtcK8dpJgtAS48J86rGqSELPmZBixlpJIsSCQQqwqUMSNjqpokNynNKdahEpJlJwul/yWjnQCp0qurqNAuPxiUI/IlKShTGF6WOyR+KmareCcQLF2gmykXqP6RsajcpXqjD6Q=", "tiers": {"calm": [0.62, 1.54, 73], "shout": [2.34, 1.11, 12]}}, "pa": {"n": 2, "f0": 48.44, "f0_hz": 134.2, "f0_calm": 44.69, "f0_sd": 1.81, "range": [40.96, 51.94], "bright": 1506, "sim_refs": 0.906, "emb": "6bVWISM0qzeblegvIaEcpnstVyjnsp8qG6bdsN8wh6/QK4MpyTGGLY4uxSXprWqunC9Zs4ahhqzRrXuw4aZtqXWhcKn1LK+rCaDOKmYsfycCo8EoSqw+r0YtBibhI6MgBywXL8swIC6eLNMgajSBqCknFCnNrHKzN6xmKJAp4i0=", "tiers": {}}, "main": "clean"}
+  },
+  "AR1": {
+   "character": "3Rd Mech",
+   "kind": "story",
+   "voice": "Army (Ryusei)",
+   "speakers": ["AR1"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "LASERJAGD: the 3rd Mechanised Regiment's commander on an open channel, being overrun. An older, gruff, deep-voiced officer: barking, roaring over guns and engin",
+   "refs": ["radio/lj_ar_call1", "radio/lj_ar_tanks", "radio/lj_ar_call2", "radio/lj_ar_saved", "radio/lj_ar_last"],
+   "fingerprint": {"radio": {"n": 5, "f0": 58.25, "f0_hz": 236.5, "f0_calm": 50.75, "f0_sd": 2.05, "range": [51.5, 64.12], "bright": 1442, "sim_refs": 0.779, "emb": "MbhELKWtwKmgsBeurqilr1O0hS/Ls4GyHi9Emo005a3wrTAktBh3MDekDSTaKJMniabvMIkt+y3csPao5qpFsLWjHS2xM3MhoqsiLkixNSkXqXUajKhzo8svgSWsLYwvUCwqLF0O/i4dLfywwSx0JKgstQ9pLQKwEiZErhswyig=", "tiers": {"shout": [0.0, 1.47, 5]}}, "main": "radio"}
+  },
+  "LN": {
+   "character": "Nakamura Line",
+   "kind": "story",
+   "voice": "Army (Ryusei)",
+   "speakers": ["LN"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-20: same voice on eleven_v4 (sorties mute v3 voices; the Developer: 'there was an army guy line though he had no voice'). v3 refs and fingerprint dropped",
+   "descriptor": null,
+   "about": "Modular LASERJAGD (data/radio_lines_sortie.json st_sj_ln_*): the company commander on the Nakamura Line the flight crosses (and may come back to hold): older, g"
+  },
+  "PT": {
+   "character": "Hill 512",
+   "kind": "story",
+   "voice": "Army (Ryu)",
+   "speakers": ["PT"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-20: same voice on eleven_v4 (sorties mute v3 voices; the Developer: 'there was an army guy line though he had no voice'). v3 refs and fingerprint dropped",
+   "descriptor": null,
+   "about": "Modular LASERJAGD: the crew chief of the Hill 512 resupply post on the western ridge: deep, gruff, shouting the flight off his exposed ridge."
+  },
+  "FP": {
+   "character": "Farp Kamiyama",
+   "kind": "story",
+   "voice": "Army (Ryu)",
+   "speakers": ["FP"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-20: same voice on eleven_v4 (sorties mute v3 voices; the Developer: 'there was an army guy line though he had no voice'). v3 refs and fingerprint dropped",
+   "descriptor": null,
+   "about": "Modular LASERJAGD: the forward arming and refuelling point's crew chief: gruff, hurried, shouting over engines."
+  },
+  "FD": {
+   "character": "Artillery",
+   "kind": "story",
+   "voice": "Army (Takamasa)",
+   "speakers": ["FD"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-20: same voice on eleven_v4 (sorties mute v3 voices; the Developer: 'there was an army guy line though he had no voice'). v3 refs and fingerprint dropped",
+   "descriptor": null,
+   "about": "Modular LASERJAGD: the corps artillery's fire direction centre: an energetic officer calling the fire mission (shot, splash), bitter about the AL-round ban over"
+  },
+  "AR2": {
+   "character": "3Rd Mech",
+   "kind": "story",
+   "voice": "Army (Ryu)",
+   "speakers": ["AR2"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "LASERJAGD: a 3rd Mechanised NCO on the same channel: deep, powerful, roaring at his men to keep firing (Ryu, shared library: Gemini picked it over Kuze (Henry),",
+   "refs": ["radio/lj_ar_help", "radio/lj_ar_fight"],
+   "fingerprint": {"radio": {"n": 2, "f0": 54.91, "f0_hz": 194.9, "f0_calm": 47.41, "f0_sd": 2.09, "range": [48.26, 62.29], "bright": 1334, "sim_refs": 0.871, "emb": "Cbf8LaEc8y82Ki20qKNUsrOsySq4rcytI68esQss5rJMHXak8pMrMnodTqj6MeUuLiRIrJEunaLZtKwpWaAprH2pzKG9MFksWK/kMFa0aygvqeWrC66skCwxtSa/sA0Q4jKQI8atlaEpklmpjim5MhwqhqGsMKuwFygsrUkrKJw=", "tiers": {}}, "main": "radio"}
+  },
+  "GU": {
+   "character": "Ground Unit",
+   "kind": "story",
+   "voice": "Army (Ryusei)",
+   "speakers": ["GU"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-29: same voice on eleven_v4 (sorties mute v3 voices: MISCONDUCT's army unit under friendly fire, st_mc_ar_*, was silent; the Developer: 'make sure non TSF pilot actors are voice acted as well in the mission'). v3 refs and fingerprint dropped",
+   "descriptor": null,
+   "about": "MISCONDUCT (scripts/misconduct.gd): whichever army unit a TSF is firing on, on the open net: furious, panicked, under fire from their own side.",
+   "refs": []
+  },
+  "V1": {
+   "character": "Valkyrie-1",
+   "kind": "story",
+   "voice": "Tachibana (Hiromi)",
+   "speakers": ["V1"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "LASERJAGD: the leader of Valkyrie Flight (the western Laser-class group): cool, clipped, fierce.",
+   "refs": ["radio/lj_v1_done", "radio/lj_v1_mid", "radio/lj_v1_go"],
+   "fingerprint": {"radio": {"n": 3, "f0": 61.25, "f0_hz": 281.2, "f0_calm": 54.12, "f0_sd": 2.1, "range": [56.0, 64.12], "bright": 1319, "sim_refs": 0.891, "emb": "6jS9MEWsybGWLZ2yoStjNVwwKicytTOrwi+OqgYw47TGrAMw3pukM2MjNCivsLOmoywLp4EwhjFWst8rSatysn+nDTDgKS8quSTwLHalKC3FqFWiuigiIbwvFy9OLLssYygCKbAu+CRZL32ubTD+IXelViz3nkanVLBQMIEtFJo=", "tiers": {}}, "main": "radio"}
+  },
+  "K1": {
+   "character": "Kiji-1",
+   "kind": "story",
+   "voice": "Kuze (Akio)",
+   "speakers": ["K1"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "LASERJAGD: the leader of Kiji Flight (the eastern Laser-class group): young male pilot, cocky at first, then frantic and fighting to the end (never whimpering).",
+   "refs": ["radio/lj_k1_last", "radio/lj_k1_hit", "radio/lj_k1_go"],
+   "fingerprint": {"radio": {"n": 3, "f0": 53.75, "f0_hz": 182.3, "f0_calm": 48.88, "f0_sd": 2.56, "range": [49.55, 57.85], "bright": 1351, "sim_refs": 0.821, "emb": "6bXYJlGzIbGYrwGP6TTzsM8wVDU5sLuwpqfkKi4yK64/qG4yNjAnLiysnDFiMayYAayjsCouhiqUrPGkT6vEs4ctTy2Kp+6tWSH8qBukxxhdp/Gkgq31qPkxhS2MLMsvkytoqpgvgi17JkyrvDChKrEj6KBImoGuDJ2IIWQxLic=", "tiers": {}}, "main": "radio"}
+  },
+  "K2": {
+   "character": "Kiji-2",
+   "kind": "story",
+   "voice": "Kuze (Shohei)",
+   "speakers": ["K2"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "LASERJAGD: Kiji-2: young male pilot, shouting, frantic, fighting.",
+   "refs": ["radio/lj_k2_up", "radio/lj_k2_beg"],
+   "fingerprint": {"radio": {"n": 2, "f0": 55.25, "f0_hz": 198.8, "f0_calm": 47.25, "f0_sd": 2.25, "range": [44.67, 57.06], "bright": 1525, "sim_refs": 0.82, "emb": "GbUzLCMxra/5tPuiw64eMLQtny2Cr4uqNa8Vspcxua8bLdYskxw9ouombC2sMdUsYCVjrbcsHqkdsGaxEqw7tdonmiufMhWoDCvDLDkydyzRonqwAysisrwstCd3o+wsOyqEGV0ucC6lMN4vLTRBMNgqrjDnpvOwmKjgI/YqKC0=", "tiers": {}}, "main": "radio"}
+  },
+  "OB": {
+   "character": "Maj. Oba",
+   "kind": "story",
+   "voice": "Army (Oba)",
+   "speakers": ["OB"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "Story Mission 2 (THE MINAMIDA LINE). Major Tetsuo Oba (大庭 鉄雄), early 50s, commands the 2nd Battalion holding the Minamida Line (radio callsign ISHIGAKI, 石垣, 'st",
+   "refs": ["radio/st_ml_ob_sandbags", "radio/st_ml_ob_rockets", "radio/st_ml_ob_hello", "radio/st_ml_ob_regional", "radio/st_ml_ob_tally"],
+   "fingerprint": {"radio": {"n": 5, "f0": 56.62, "f0_hz": 215.3, "f0_calm": 56.62, "f0_sd": 1.28, "range": [48.6, 60.51], "bright": 1714, "sim_refs": 0.896, "emb": "KradJWekCK7QL8QnxLXiFTewFJwzsRuxri/ErRkvA595lO4wx7E5JEqcvjFWMiWvuq9LqR+r8zO8MOKmqqMKsJKwgzG/LUyvuSAHorWjay0NLhqty6DDLdyk1yp/JekzCJRAMGSq/5xPNByxVSzdLGcncyCuMA+glKL0Kx4udSc=", "tiers": {"calm": [-0.28, 2.26, 8], "shout": [6.26, 1.74, 7]}}, "main": "radio"}
+  },
+  "AS": {
+   "character": "Sector 3",
+   "kind": "story",
+   "voice": "Army (Kanda)",
+   "speakers": ["AS"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "Story Mission 2: Sergeant Major Kanda, the senior NCO in Sector Three's fire trench: a veteran's cigarette-and-shrapnel rasp, roaring at his men over the guns, ",
+   "refs": ["radio/st_ml_as_grappler", "radio/st_ml_as_contact"],
+   "fingerprint": {"radio": {"n": 2, "f0": 63.38, "f0_hz": 317.9, "f0_calm": 55.38, "f0_sd": 0.75, "range": [60.2, 65.44], "bright": 1665, "sim_refs": 0.928, "emb": "ybH2J2arEyi0KnohE7MPLUGxvTGQrdOwmy6IrIsrpSrfqbmgG7THrsop9TPbMNMmt7IRsLuu9DCzMwWgcq0MsLyxvjEOL2KxeTDKMBkxGaoMML6hYbQWKGAkbK2XIpytbjDIrP0xlitPkCWtIS9OsPUt2zDWr/KtAK1KqXAptCo=", "tiers": {}}, "main": "radio"}
+  },
+  "AT": {
+   "character": "Outpost 2",
+   "kind": "story",
+   "voice": "Army (Takamasa)",
+   "speakers": ["AT"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "Story Mission 2: 2nd Lt. Sone, commanding Outpost Two (two IFVs and a tank 550 m in front of the line): young, shouting, panicked as the probe overruns the outp",
+   "refs": ["radio/st_ml_at_cut", "radio/st_ml_at_outpost"],
+   "fingerprint": {"radio": {"n": 2, "f0": 57.56, "f0_hz": 227.3, "f0_calm": 49.56, "f0_sd": 0.44, "range": [45.39, 60.88], "bright": 1471, "sim_refs": 0.844, "emb": "UrVWLHyxSrVwq7KpwrHLHhO0ri8JrkyxlaUer9gghbFMq92oLDAHKlWwCi2ZrDqyjqwvMVMqFiG0rtaddbKMsPEwGDKJMJGgNqrGKXSq8aPcKV+pY7AdsaMoIixPo/arZynZGgym5DLpLz2vYjDvK4guQauDLnGxZ64zqJMy1qk=", "tiers": {}}, "main": "radio"}
+  },
+  "DP": {
+   "character": "Kamiyama Depot",
+   "kind": "story",
+   "voice": "Army (Hirano)",
+   "speakers": ["DP"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "FIREFLIES: Warrant Officer Hirano, the Kamiyama depot's quartermaster (sixty depot troops, four guns, eight million litres of fuel): a gruff, short-tempered old",
+   "refs": ["radio/st_dp_hello", "radio/an_cmd_east", "radio/st_dp_last", "radio/st_dp_spark", "radio/st_dp_north"],
+   "fingerprint": {"radio": {"n": 5, "f0": 63.0, "f0_hz": 311.1, "f0_calm": 56.38, "f0_sd": 0.97, "range": [53.61, 66.71], "bright": 1598, "sim_refs": 0.831, "emb": "SLVXL2+pVJj5rKUx8q+isMO0pC45tO6ijy1gqVYxFKqgHFOr0q11LBksATBRLFElF64FL+8lszQFqHyvG6pIrNYWnjE4K5ExqCrfpjWpG7BEJkovMqjbqsemITA4LfwwA6pVLEKwvahmMK0rUB3YML+tY5mULF6tl6yStvGsOSc=", "tiers": {"shout": [0.88, 0.7, 3]}}, "main": "radio"}
+  },
+  "SG": {
+   "character": "Honour Guard",
+   "kind": "story",
+   "voice": "Army (Oba)",
+   "speakers": ["SG"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "FIREFLIES' funeral: the honour guard's sergeant: a gruff, gravelly ~55 baritone at parade-ground volume, every command sharp and LOUD; live (dry), never a radio",
+   "refs": ["radio/st_fu_ute2", "radio/fs_sg_nerae", "radio/st_fu_kamae", "radio/st_fu_ute1"],
+   "fingerprint": {"clean": {"n": 4, "f0": 65.0, "f0_hz": 349.2, "f0_calm": 57.5, "f0_sd": 3.33, "range": [48.56, 67.0], "bright": 1604, "sim_refs": 0.785, "emb": "EbCEpPosoi0zrg2jwbOrruyyKC8wrWwm0zD+rvctMqwhqLUxASsnMVus9zBlNCKxXaUXq6YmNTHAKBGo0S7ssfywADU0MLCtNbDbo8gtkCxIqpQtH7DtqF6tOyq3r08ycSntL1IiTqTvMvCvoK5qMXmtwrBaMbCnWiWwMyskHqk=", "tiers": {"shout": [-0.59, 2.19, 6]}}, "main": "clean"}
+  },
+  "N1": {
+   "character": "Army Net",
+   "kind": "story",
+   "voice": "ft4S7uJtotXoBiXBLkzh",
+   "speakers": ["N1"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-19: the army net's men recast on eleven_v4 by voice id (Tonatsu, a library voice not saved to the account), the docs/VOICE_PROMPTING.md way (the Developer of Samurai and Tonatsu: 'use both'). Old refs and fingerprint dropped",
+   "descriptor": null,
+   "about": "FIREFLIES: a depot section leader on the army net (scripts/army_net.gd): the depot's troops being overrun, heard faint under the radio; post-processed by tools/",
+   "refs": []
+  },
+  "N2": {
+   "character": "Army Net",
+   "kind": "story",
+   "voice": "ft4S7uJtotXoBiXBLkzh",
+   "speakers": ["N2"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-19: the army net's men recast on eleven_v4 by voice id (Tonatsu, a library voice not saved to the account), the docs/VOICE_PROMPTING.md way (the Developer of Samurai and Tonatsu: 'use both'). Old refs and fingerprint dropped",
+   "descriptor": null,
+   "about": "FIREFLIES: a young private on the army net (scripts/army_net.gd): the depot's troops being overrun, heard faint under the radio; post-processed by tools/voice/a",
+   "refs": []
+  },
+  "N3": {
+   "character": "Army Net",
+   "kind": "story",
+   "voice": "TlxVR97quVHvTxE8Qkcm",
+   "speakers": ["N3"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-19: the army net's men recast on eleven_v4 by voice id (Samurai, a library voice not saved to the account), the docs/VOICE_PROMPTING.md way (the Developer of Samurai and Tonatsu: 'use both'). Old refs and fingerprint dropped",
+   "descriptor": null,
+   "about": "FIREFLIES: an older corporal on the army net (scripts/army_net.gd): the depot's troops being overrun, heard faint under the radio; post-processed by tools/voice",
+   "refs": []
+  },
+  "BD": {
+   "character": "Duty Officer",
+   "kind": "story",
+   "voice": "Army (Kanda)",
+   "speakers": ["BD"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "the base's duty NCO on the PA (data/pa_lines.json ambient): split off N3's sheet 2026-11-19 when the army net's men were recast, so it stays Kanda",
+   "refs": []
+  },
+  "N4": {
+   "character": "Army Net",
+   "kind": "story",
+   "voice": "TlxVR97quVHvTxE8Qkcm",
+   "speakers": ["N4"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-19: the army net's men recast on eleven_v4 by voice id (Samurai, a library voice not saved to the account), the docs/VOICE_PROMPTING.md way (the Developer of Samurai and Tonatsu: 'use both'). Old refs and fingerprint dropped",
+   "descriptor": null,
+   "about": "FIREFLIES: the depot's platoon sergeant on the army net (scripts/army_net.gd): the depot's troops being overrun, heard faint under the radio; post-processed by ",
+   "refs": []
+  },
+  "NF1": {
+   "character": "Army Net",
+   "kind": "story",
+   "voice": "Army (Aoi)",
+   "speakers": ["NF1"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); same voice",
+   "descriptor": null,
+   "about": "The army net (data/radio_lines_armynet.json): a woman signals corporal, mid twenties, radio operator at a command post being overrun; frantic, out of breath, shouting into the handset.",
+   "refs": []
+  },
+  "NF2": {
+   "character": "Army Net",
+   "kind": "story",
+   "voice": "Army (Haruna)",
+   "speakers": ["NF2"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); same voice",
+   "descriptor": null,
+   "about": "The army net (data/radio_lines_armynet.json): a nineteen-year-old woman private in her first battle; breathless, crying, screaming in raw terror.",
+   "refs": []
+  },
+  "OD": {
+   "character": "HALBERD-1 (the orbital divers' lead)",
+   "kind": "story",
+   "voice": "AWE3RsmP8a6PnRDdiWsB",
+   "speakers": [
+    "OD"
+   ],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {
+     "calm": [
+      0.5,
+      0.5
+     ],
+     "urgent": [
+      0.5,
+      0.5
+     ],
+     "shout": [
+      0.5,
+      0.5
+     ],
+     "scream": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "recast": "2026-12-13: Claude Actors - HALBERD-1 (macho Texan, 40s), designed for the part, over the first voice (cocky American, 30s: 'needs to be more manly and macho') and three others (the Developer: 'use C texan')",
+   "descriptor": null,
+   "about": "THE ORBITAL DIVERS (scripts/orbital_divers.gd): the UN squad's lead, a big Texan ace in his forties: heavy, rough, loud. Speaks English over the net.",
+   "refs": []
+  },
+  "CF": {
+   "character": "CP (fleet strike control, OPERATION: BEACHHEAD)",
+   "kind": "story",
+   "voice": "EcqwfdOHasIiUZHgwSmw",
+   "speakers": ["CF"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); recast to Claude Actors - BEACHHEAD Fleet CP (woman, late 30s), a new designed voice",
+   "exclusive": true,
+   "descriptor": null,
+   "about": "OPERATION: BEACHHEAD's control officer (the fleet's strike control in the flagship's CIC, not the usual CP): recast 2026-11-21, a cool, composed woman lieutenant commander in her late thirties, long black hair in a low ponytail, glasses, a scar through one eyebrow; low smoky mezzo, crisp clipped naval orders, sharpening under pressure, never shrill (voice: Claude Actors - BEACHHEAD Fleet CP).",
+   "tag_ban": {"panicked": "alarmed", "panicking": "alarmed", "hysterical": "urgent", "shrieking": "urgent", "sobbing": "grim", "terrified": "alarmed"},
+   "refs": []
+  },
+  "NF3": {
+   "character": "Army Net",
+   "kind": "story",
+   "voice": "Army (Saeko)",
+   "speakers": ["NF3"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); same voice",
+   "descriptor": null,
+   "about": "The army net (data/radio_lines_armynet.json): a woman company commander in her thirties; husky, hoarse, barking furious orders over gunfire.",
+   "refs": []
+  },
+  "NV1": {
+   "character": "Fleet Net",
+   "kind": "story",
+   "voice": "Fleet (Rinko)",
+   "speakers": ["NV1"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); same voice",
+   "descriptor": null,
+   "about": "The fleet net (data/radio_lines_armynet.json fn_*): the flagship's operations officer, a woman in her thirties in the CIC directing the bombardment; fast, firm, commanding.",
+   "refs": []
+  },
+  "NV2": {
+   "character": "Fleet Net",
+   "kind": "story",
+   "voice": "Fleet (Mio)",
+   "speakers": ["NV2"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); same voice",
+   "descriptor": null,
+   "about": "The fleet net (data/radio_lines_armynet.json fn_*): the TSF carrier's deck control officer, a young woman in her twenties; frantic and breathless over jet noise.",
+   "refs": []
+  },
+  "NV3": {
+   "character": "Fleet Net",
+   "kind": "story",
+   "voice": "Fleet (Kyoko)",
+   "speakers": ["NV3"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); same voice",
+   "descriptor": null,
+   "about": "The fleet net (data/radio_lines_armynet.json fn_*): landing-craft control, a woman in her forties; low raspy alto, hard and furious.",
+   "refs": []
+  },
+  "NV4": {
+   "character": "Fleet Net",
+   "kind": "story",
+   "voice": "82WwgrKaQzfLi1IzDPZj",
+   "speakers": ["NV4"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); recast to Claude Actors - Destroyer Captain (gravel, 60), a new designed voice",
+   "descriptor": null,
+   "about": "The fleet net (data/radio_lines_armynet.json fn_*): a destroyer captain in his late fifties on a burning bridge; gravelly, defiant.",
+   "refs": []
+  },
+  "NV5": {
+   "character": "Fleet Net",
+   "kind": "story",
+   "voice": "Fleet (Tsuda)",
+   "speakers": ["NV5"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); same voice",
+   "descriptor": null,
+   "about": "The fleet net (data/radio_lines_armynet.json fn_*): the TSF carrier's air boss, a man in his forties; loud, barking orders over jet engines.",
+   "refs": []
+  },
+  "NV6": {
+   "character": "Fleet Net",
+   "kind": "story",
+   "voice": "Fleet (Isao)",
+   "speakers": ["NV6"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); same voice",
+   "descriptor": null,
+   "about": "The fleet net (data/radio_lines_armynet.json fn_*): the A-6 Wadatsumi battalion's operations officer, a man in his thirties; tense, breathing hard.",
+   "refs": []
+  },
+  "S8": {
+   "character": "Asakura",
+   "kind": "story",
+   "voice": "Pilot (Kano)",
+   "speakers": ["S8"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "exclusive": true,
+   "descriptor": null,
+   "about": "Cadet Hinata Asakura (朝倉 ひなた), 18, Hotaru-8: loud, funny, fearless, the flight's morale, always joking on the radio; Ogata's childhood friend from the same Send",
+   "refs": ["radio/st_s8_kills", "radio/st_s8_bet", "radio/tu2_s8_tease", "radio/p2_s8_bet", "radio/st_bt_a1_01"],
+   "fingerprint": {"radio": {"n": 5, "f0": 65.38, "f0_hz": 356.9, "f0_calm": 65.38, "f0_sd": 0.35, "range": [60.62, 68.88], "bright": 1489, "sim_refs": 0.923, "emb": "nzRyrK6wkahOsMytYqVepg8s+DHJoJevvjNYtB6vtCw6rXcvIabSpcmwsy97qBSrVDHTLg0n8SkEseMxr6ayqUY1NDXLMYywlZy6MCCwOikHLRQtc6ger2Is5yxpKs2mAi7cLO0phqVrMuSu7TA+MGSs6S3irF+uAKuDKUoooCY=", "tiers": {"calm": [-0.0, 0.51, 13], "urgent": [-0.13, 1.26, 9], "shout": [0.5, 2.18, 17], "scream": [-1.94, 2.0, 11]}}, "main": "radio"}
+  },
+  "EV": {
+   "character": "Evac Control",
+   "kind": "story",
+   "voice": "D7DlNc07P3n4UHcoa4by",
+   "speakers": ["EV"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-29: on eleven_v4 in SEAWALL's evacuation control voice (Claude Actors - SEAWALL Evac Control (warm alto, 40s), SWE's), so the shared evac lines (st_rf_ev_* from scripts/evac.gd / evac_pressure.gd, st_mc_ev_*) are heard in sorties (the Developer: 'make sure non TSF pilot actors are voice acted as well in the mission'); was Tachibana (Ayame) on v3. v3 refs and fingerprint dropped",
+   "descriptor": null,
+   "about": "REFUGEE EXTRACTION: the town's evacuation control (a municipal disaster officer, a woman in her forties running the square and the convoys off a field radio). S",
+   "refs": []
+  },
+  "AO": {
+   "character": "Armour",
+   "kind": "story",
+   "leeway": {
+    "f0": 3.5
+   },
+   "voice": "Army (PapaJi)",
+   "speakers": ["AO"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "REFUGEE EXTRACTION: the armoured company commander holding the town's outskirts: deep, gruff, steady until his position is overrun.",
+   "refs": ["radio/st_sd_ao_cutoff", "radio/st_rf_ao_contact", "radio/st_cw_amb_ao_target", "radio/st_rf_ao_rearm", "radio/st_rf_ao_heavy"],
+   "fingerprint": {"radio": {"n": 5, "f0": 57.0, "f0_hz": 220.0, "f0_calm": 49.5, "f0_sd": 2.92, "range": [47.75, 60.62], "bright": 1247, "sim_refs": 0.776, "emb": "EbbZroy1ubEUMsgs57DoMjytTjKdpEOtK6kjsIYlMK8gLbop96kXLi6pXSikL0KoTiqRpmcvEzSdslaxf6YlsAkwD61GMDsozTCuM3GXUCy4LRmsKK5ymb8uky/QKw+kMSiMKestDDBeLLqwJjJ7Hh4tHpXEJ/6m/6u8I4QtOCs=", "tiers": {"shout": [0.0, 3.98, 10]}}, "main": "radio"}
+  },
+  "DR": {
+   "character": "Convoy",
+   "kind": "story",
+   "voice": "Driver (Kansai)",
+   "speakers": ["DR"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-29: same voice on eleven_v4 (sorties mute v3 voices: the convoy drivers' st_rf_dr_* from scripts/evac.gd were silent in THE SEAWALL; the Developer: 'make sure non TSF pilot actors are voice acted as well in the mission'). v3 refs and fingerprint dropped",
+   "descriptor": null,
+   "about": "REFUGEE EXTRACTION: a convoy's lead driver (a bus driver in his fifties, Kansai speech): brave, salty, terrified when they're on him.",
+   "refs": []
+  },
+  "CV1": {
+   "character": "Civilians",
+   "kind": "story",
+   "voice": "Pilot (Seya)",
+   "speakers": ["CV1"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "REFUGEE EXTRACTION: a woman in the crowd, heard faint on the army net (tools/voice/armynet.py).",
+   "refs": ["radio/st_sd_cv1_rep", "radio/st_sd_cv1_rep2"],
+   "fingerprint": {"radio": {"n": 2, "f0": 66.62, "f0_hz": 383.6, "f0_calm": 58.12, "f0_sd": 0.0, "range": [57.12, 71.22], "bright": 1365, "sim_refs": 0.948, "emb": "hDZPsc+xVx24sQCtyrDQr9owsTSmp/SstTIspbutx6YRsLWmvKVbqJUlAag4HfCsYy0wLQWx1K4AsyIwvClqntQuAjE/JQ6xCaVrMK2uV6UHrZwnvqcYqQQ0NJr0MfCrfx+GKKIx7Jk0M7SqYy8Jr2MTvC7QqVosprDLJ3cxJaw=", "tiers": {}}, "main": "radio"}
+  },
+  "CV2": {
+   "character": "Civilians",
+   "kind": "story",
+   "voice": "Kuze (Jun)",
+   "speakers": ["CV2"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "REFUGEE EXTRACTION: an old man in the crowd, heard faint on the army net.",
+   "refs": ["radio/st_sd_cv2_rep2", "radio/st_sd_cv2_rep"],
+   "fingerprint": {"radio": {"n": 2, "f0": 51.25, "f0_hz": 157.8, "f0_calm": 49.25, "f0_sd": 4.5, "range": [46.38, 56.64], "bright": 1440, "sim_refs": 0.839, "emb": "urIsLLsuyi/0FBuwwikNqQqwFC30IR+tpiruqh8wbLKuKjwuGaOso4IkvDT+MoWycyQVsGIsXx3ZsD+pbqhlsVoyE65Wqr8lN63apf2efDDkpI0aah2JrtevhCyxo/ysHy0gLRQmxafIMVmuuDKyKScoWi1vLOOxejPDrCo1jDU=", "tiers": {}}, "main": "radio"}
+  },
+  "BL": {
+   "character": "Strike Lead",
+   "kind": "story",
+   "voice": "Army (Oba)",
+   "speakers": ["BL"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-20: same voice on eleven_v4 (sorties mute v3 voices; the Developer: 'there was an army guy line though he had no voice'). v3 refs and fingerprint dropped",
+   "descriptor": null,
+   "about": "Modular LASERJAGD: the heavy bombers' strike lead on the open net (data/radio_lines_sortie.json st_sj_bl_*): an air force bomber pilot mid-run, shouting over his engines: fierce and urgent at check-in, exultant on the hits, screaming when the beams find him (Army (Oba) since 2026-10-22, the Developer's LASERJAGD note #7: Army (Shimura) read as 'a salaryman congratulating a sales team hitting a sales target'; Oba is out of the pilot pool: no wingmate sounds like him)"
+  },
+  "CV3": {
+   "character": "Civilians",
+   "kind": "story",
+   "voice": "Army (Ted)",
+   "speakers": ["CV3"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "REFUGEE EXTRACTION: a man in the crowd, heard faint on the army net.",
+   "refs": ["radio/st_sd_cv3_rep", "radio/st_sd_cv3_rep2"],
+   "fingerprint": {"radio": {"n": 2, "f0": 60.44, "f0_hz": 268.3, "f0_calm": 52.94, "f0_sd": 0.19, "range": [54.06, 64.12], "bright": 1334, "sim_refs": 0.904, "emb": "W7emrqSyH62lqOssdCi0KJW0PCyBrzsoAi05LQow1bIqqOMslactMLesgzKwMi6pfq02sPUw0DDKs0moBDO5obGghSoPLDuxXKsDLMGvMihyI0EnAin7sCEwvC11rpKtvSkKMPQsAi3TLPStLC0Em9QrFCjMLbSvTigXJ6sxEi4=", "tiers": {}}, "main": "radio"}
+  },
+  "CV4": {
+   "character": "Civilians",
+   "kind": "story",
+   "voice": "Pilot (Kuon)",
+   "speakers": ["CV4"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "REFUGEE EXTRACTION: a girl in the crowd, heard faint on the army net.",
+   "refs": ["radio/st_sd_cv4_hit", "radio/st_sd_cv4_rep"],
+   "fingerprint": {"radio": {"n": 2, "f0": 63.12, "f0_hz": 313.4, "f0_calm": 54.62, "f0_sd": 0.25, "range": [54.58, 72.19], "bright": 1644, "sim_refs": 0.85, "emb": "bTRXshWy0LFMrna0+LBbsNMwWDMGojKgbjJZspuyP60VKMElwDKWpikuICmCJ4Wpzy1DqVIyGDBesCUv+bD/qY4qdRxhraCsribBLLcxX630ik2qn6har6E0xqoGLuUoQjBvLuwsZKxMLrKw4yH5LhsvgSHWLbSvbql0JkwjJ6w=", "tiers": {}}, "main": "radio"}
+  },
+  "MD": {
+   "character": "Medic",
+   "kind": "story",
+   "voice": "Army (Kanda)",
+   "speakers": ["MD"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "an army combat medic in the trench line under a BETA probe, on the open net: THE CAPTAIN'S WING's ambient chatter (SortieChatter): hoarse, urgent, working on th",
+   "refs": ["radio/st_cw_amb_md_drag", "radio/st_cw_amb_md_stay", "radio/st_cw_amb_md_call"],
+   "fingerprint": {"radio": {"n": 3, "f0": 65.12, "f0_hz": 351.8, "f0_calm": 57.62, "f0_sd": 0.82, "range": [60.94, 67.5], "bright": 1708, "sim_refs": 0.906, "emb": "27Ktlk2yF60LKIssubJGmfCxDy91sYupHjCirR8xJSajJ0+tJrRTor0bjTHVL2opArJQq1WwZDOCMBomZbDSrweykDT6Liyy7jAfLfcp2a0gMFcdObRVrmImx6liLjCxiy8xo/owCSSdm8qu/xzRr8wtZy+XrXsmNijequSZNSw=", "tiers": {"shout": [0.0, 0.62, 3]}}, "main": "radio"}
+  },
+  "PV": {
+   "character": "Line Infantry",
+   "kind": "story",
+   "voice": "Army (Goro)",
+   "speakers": ["PV"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "a young army private in the trench line under a BETA probe, on the open net: THE CAPTAIN'S WING's ambient chatter (SortieChatter): frightened, breathless, close",
+   "refs": ["radio/st_cw_amb_pv_panic", "radio/st_cw_amb_pv_hands"],
+   "fingerprint": {"radio": {"n": 2, "f0": 54.81, "f0_hz": 193.9, "f0_calm": 46.31, "f0_sd": 3.44, "range": [49.52, 57.69], "bright": 1377, "sim_refs": 0.81, "emb": "0rFgMjIjSLSAti8pOzBSmX4wby4vJE2vSiLrsFsV8bKyIV40gqvCLOGwKaFyLywqkap+sWEmTCj4sNStRbJ8sTErSjBXMqGqLaklKDWr+DAXJD2wVa71rP4s8inEqkgqQS3gLdsuqi97M8alkCKFMHQmLKkXq+GwL65sJoEoRyw=", "tiers": {}}, "main": "radio"}
+  },
+  "PO": {
+   "character": "Prefectural Police",
+   "kind": "story",
+   "voice": "Army (Shimura)",
+   "speakers": ["PO"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "SEARCH AND DESTROY (data/radio_lines_snd.json st_sd_po_*): a prefectural police officer on the open net behind the broken line, getting people out of the farms ",
+   "refs": ["radio/st_sd_po_rep2", "radio/st_sd_po_rep"],
+   "fingerprint": {"radio": {"n": 2, "f0": 53.0, "f0_hz": 174.6, "f0_calm": 45.5, "f0_sd": 1.0, "range": [47.94, 58.31], "bright": 1381, "sim_refs": 0.916, "emb": "L7bmH02ytrAxJcaxUDHzMDOt/TTdnmqshC2fsKcmz7KKMLMzv6n1JIYuNiogM+ekNqpLrO8sTTB/ruqpFqJNLSihTSsjNIct5rHjrCIqPSXGsPwkiqedpiItFibbKoqvDyesLrEtMjBmKoOyaTAargIxDiZXqf6tyq0kn/kl5y0=", "tiers": {}}, "main": "radio"}
+  },
+  "AW": {
+   "character": "Observation Post",
+   "kind": "story",
+   "voice": "Army (Ryusei)",
+   "speakers": ["AW"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "SEARCH AND DESTROY: an army observation post's NCO calling in a BETA group he can see from his hide: tense, fast, precise, trying to keep his voice down and fai",
+   "refs": ["radio/st_sd_aw_rep", "radio/st_sd_aw_rep2"],
+   "fingerprint": {"radio": {"n": 2, "f0": 56.94, "f0_hz": 219.2, "f0_calm": 54.94, "f0_sd": 0.56, "range": [53.27, 60.19], "bright": 1428, "sim_refs": 0.929, "emb": "i7YaJJyoJCQZrTCm4S1OsHKxqjHptMuwVTD6qlA1pa6xsLYsSy68JH2mpixdLf+oyKqDLAIw2i8AsDoahh3TtFus8i2TMpQpMya/LQ+sGKX5p4ghkyLRqnYycymVKnks164XMFwscyk0MXgtIi7HqEsoKCtUJYOwNSp+IHsymS4=", "tiers": {}}, "main": "radio"}
+  },
+  "DE": {
+   "character": "Supply Depot",
+   "kind": "story",
+   "voice": "Army (Hirano)",
+   "speakers": ["DE"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "SEARCH AND DESTROY: a supply depot's quartermaster sergeant as the BETA come over the fence: screaming, panicked, the end of his position.",
+   "refs": ["radio/st_sd_de_hit"],
+   "fingerprint": {"radio": {"n": 1, "f0": 63.88, "f0_hz": 327.3, "f0_calm": 55.38, "f0_sd": 0.0, "range": [48.59, 66.62], "bright": 1594, "sim_refs": 1.0, "emb": "DbWDJ7CqgS75sDwj1q+7qtyzZCqIs5wnKzAIoRczRCsgJOMgYa+npGkg1qAlMkElWqgBK+ComzCCowGwQbAgrVuu8DKoKbMwKbAtqjswJ6gbq2QsHSRqLo8ua66/L+kt+qoQLtqx8Ca1NSsqQCvdMpQmKSniKcOvHCf5s1CuijI=", "tiers": {}}, "main": "radio"}
+  },
+  "KD": {
+   "character": "Convoy - A Child",
+   "kind": "story",
+   "voice": "Civilian (Koume)",
+   "speakers": ["KD"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "SEARCH AND DESTROY's convoy: a boy of about eight on the lead evacuation bus, heard over the driver's open mic: pressed to the window, awed by the TSFs overhead",
+   "refs": ["radio/st_sd_kd_wow", "radio/st_sd_kd_bye"],
+   "fingerprint": {"radio": {"n": 2, "f0": 66.34, "f0_hz": 377.4, "f0_calm": 61.59, "f0_sd": 0.41, "range": [56.44, 71.12], "bright": 1451, "sim_refs": 0.902, "emb": "2jUosP2x4qf6shWxOLAlHs4udjGqrSUo5DFEsiGplKijpdksDi/xFHGxUS/1IzCs3h1jpDIuUy3pso0r5SFjrsAzgTTbLYevoSoJLqKuzKTirvswwK/2rlUvOC50LVatHC4NLn0svZYXMwCx+Kg/JE+s+yzPHhqwaKhNo9kwI7E=", "tiers": {}}, "main": "radio"}
+  },
+  "MO": {
+   "character": "Convoy - A Mother",
+   "kind": "story",
+   "voice": "Tachibana (Satomi)",
+   "speakers": ["MO"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "SEARCH AND DESTROY's convoy: the boy's mother on the same bus, heard over the driver's open mic: frightened, holding it together for her son.",
+   "refs": ["radio/st_sd_mo_window"],
+   "fingerprint": {"radio": {"n": 1, "f0": 59.38, "f0_hz": 252.3, "f0_calm": 57.38, "f0_sd": 0.0, "range": [54.25, 64.75], "bright": 1478, "sim_refs": 1.0, "emb": "5Tb/I2ywwbBQqDOzza5oL1srJzDDsjEqkS0Jn4wuILXYrosqby+VLnWU/TKQpN+w1ClRHguoGSmvsdAoPh04qdaqSDRaMnGURac+rUosQy7spkMs3S3DsDwYE6s8KQEnLTEzMgcmHTHJqrWpyqp0M3AfRqusrP4k36+lIDosPys=", "tiers": {}}, "main": "radio"}
+  },
+  "YA": {
+   "character": "Capt. Yashiro",
+   "kind": "story",
+   "voice": "Yashiro (Kinako)",
+   "speakers": ["YA"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.3, 0.6], "urgent": [0.3, 0.6], "shout": [0.2, 0.6], "scream": [0.2, 0.6]}
+   },
+   "exclusive": true,
+   "descriptor": null,
+   "about": "1st Lt. Tokiko Yashiro (屋代 時子), 34, the base's training and intelligence officer (docs/characters/yashiro.md): a grounded former TSF pilot who lectures in the classrooms. A WARM, kind, patient teacher: clear, gentle and engaged, never sleepy or slow; quietly sincere, with real emotion, when she talks about losses. Shared library 'Kinako - Warm Japanese Narrator' (picked 2026-10-24 by a blind Gemini audition over Kei, Popo and Saori). Read in Japanese, one continuous take per session (tools/voice/news_take.mjs docs/characters/yashiro_lecture_samples.json); samples in audio/lecture/yashiro/.",
+   "refs": []
+  },
+  "ME_bright": {
+   "character": "the player (bright voice)",
+   "kind": "player",
+   "voice": "Alice",
+   "speakers": ["ME_bright"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "exclusive": true,
+   "descriptor": null,
+   "about": "the player's own pilot, a young man: 'deep' = deep, gravelly, battle-worn; 'hero' = higher, earnest anime-protagonist cadence. Files: audio/radio/<id>_deep.wav ",
+   "refs": ["radio/me_bt_laugh_bright", "radio/me_bt_promise_bright", "radio/me_onfoot_bright", "radio/op_ammo_me_bright", "radio/st_ml_me_beg_bright"],
+   "fingerprint": {"radio": {"n": 5, "f0": 58.62, "f0_hz": 241.7, "f0_calm": 56.62, "f0_sd": 1.9, "range": [53.79, 62.41], "bright": 1357, "sim_refs": 0.785, "emb": "KzfoNE21ta/AKC+zYK5SLVklhi3+raAtba/GsLikwLE6INIvbygyq5Sxna9aLWOYMS9BmW8r0yCDq5asrKH6sAqslCWTM/aqIy7ALKOaxywZJSet36ZMo04xVi5UsBQuJiXoKzowUixVMIutci/bpq2tOy7nsBqw8qrTo7wvKio=", "tiers": {"calm": [-2.74, 1.34, 11], "urgent": [1.35, 2.83, 22], "shout": [3.76, 2.32, 23], "scream": [6.13, 2.13, 15]}}, "main": "radio"}
+  },
+  "ME_cool": {
+   "character": "the player (cool voice)",
+   "kind": "player",
+   "voice": "Sarah",
+   "speakers": ["ME_cool"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "exclusive": true,
+   "descriptor": null,
+   "about": "the player's own pilot, a young man: 'deep' = deep, gravelly, battle-worn; 'hero' = higher, earnest anime-protagonist cadence. Files: audio/radio/<id>_deep.wav ",
+   "refs": ["radio/op_more_me_cool", "radio/op_fuel_me_cool", "radio/me_sd_cool", "radio/me_clear_cool", "radio/op_bombers_me_cool"],
+   "fingerprint": {"radio": {"n": 5, "f0": 58.25, "f0_hz": 236.5, "f0_calm": 57.62, "f0_sd": 0.93, "range": [53.88, 61.25], "bright": 1231, "sim_refs": 0.775, "emb": "6jYtNfi0IaumJZ2x06luJEio/iXgFk8l0a/yrh4tjLBNrFsw2C5ZKAWxyySRLeMcQC6arYYxPqkbsV+zhioNru2p5imPMRSyoSmqKEuYkivFnaQrGa4Xq5kz5CzmoKgvBK3/MkQs6i6+MJSqe6hRqXWxKiiOqFqqoqlWLgElGBs=", "tiers": {"calm": [-1.25, 1.76, 11], "urgent": [1.28, 2.91, 22], "shout": [3.5, 2.28, 23], "scream": [7.12, 3.06, 15]}}, "main": "radio"}
+  },
+  "ME_tsf_m1": {"character": "the player (Young protagonist (m))", "kind": "player", "voice": "oeW8QXYVFgY9U2pu4281", "speakers": ["ME_tsf_m1"], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "exclusive": true, "descriptor": null, "about": "a designed TSF pilot voice as the player's own (also pool voice tsf_m1); files audio/radio/<id>_tsf_m1.wav (2026-11-20)", "refs": [], "fingerprint": {"radio": {"n": 5, "f0": 48.06, "f0_hz": 131.3, "f0_calm": 48.06, "f0_sd": 3.64, "range": [39.76, 54.25], "bright": 1378, "sim_refs": 0.78, "emb": "V7eWpNS0VK5gK5mqYrJbLx6SFzEBqMKxNat6qhokf7CJqCQxja9SLyyplDFHMqMpUqqisIow3yqvryKkiK78sU0wyqg8MZ0eVq5jLVqsaDBrsLKxcq9vqDQx+S1zrfcamyz4KmwssCu1LRarFjHIJsElZTCcJ0isjaikJDQy2hw=", "tiers": {"calm": [-1.06, 2.74, 10], "urgent": [8.31, 7.54, 22], "shout": [15.19, 3.61, 23], "scream": [14.81, 5.01, 15]}}, "main": "radio"}, "gender": "male"},
+  "ME_tsf_m2": {"character": "the player (Older veteran (m))", "kind": "player", "voice": "uWzoWo6qcYDspZ7IX8Jo", "speakers": ["ME_tsf_m2"], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "exclusive": true, "descriptor": null, "about": "a designed TSF pilot voice as the player's own (also pool voice tsf_m2); files audio/radio/<id>_tsf_m2.wav (2026-11-20)", "refs": [], "fingerprint": {"radio": {"n": 5, "f0": 48.06, "f0_hz": 131.3, "f0_calm": 48.06, "f0_sd": 3.64, "range": [39.76, 54.25], "bright": 1378, "sim_refs": 0.78, "emb": "V7eWpNS0VK5gK5mqYrJbLx6SFzEBqMKxNat6qhokf7CJqCQxja9SLyyplDFHMqMpUqqisIow3yqvryKkiK78sU0wyqg8MZ0eVq5jLVqsaDBrsLKxcq9vqDQx+S1zrfcamyz4KmwssCu1LRarFjHIJsElZTCcJ0isjaikJDQy2hw=", "tiers": {"calm": [-1.06, 2.74, 10], "urgent": [8.31, 7.54, 22], "shout": [15.19, 3.61, 23], "scream": [14.81, 5.01, 15]}}, "main": "radio"}, "gender": "male"},
+  "ME_tsf_m4": {"character": "the player (Moody lone wolf (m))", "kind": "player", "voice": "enZlUQQpQDaRLXJDkEzr", "speakers": ["ME_tsf_m4"], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "exclusive": true, "descriptor": null, "about": "a designed TSF pilot voice as the player's own (also pool voice tsf_m4); files audio/radio/<id>_tsf_m4.wav (2026-11-20)", "refs": [], "fingerprint": {"radio": {"n": 5, "f0": 48.06, "f0_hz": 131.3, "f0_calm": 48.06, "f0_sd": 3.64, "range": [39.76, 54.25], "bright": 1378, "sim_refs": 0.78, "emb": "V7eWpNS0VK5gK5mqYrJbLx6SFzEBqMKxNat6qhokf7CJqCQxja9SLyyplDFHMqMpUqqisIow3yqvryKkiK78sU0wyqg8MZ0eVq5jLVqsaDBrsLKxcq9vqDQx+S1zrfcamyz4KmwssCu1LRarFjHIJsElZTCcJ0isjaikJDQy2hw=", "tiers": {"calm": [-1.06, 2.74, 10], "urgent": [8.31, 7.54, 22], "shout": [15.19, 3.61, 23], "scream": [14.81, 5.01, 15]}}, "main": "radio"}, "gender": "male"},
+  "ME_tsf_m6": {"character": "the player (Action hero (m))", "kind": "player", "voice": "Sefr2dtrMQiYmgsxtWsu", "speakers": ["ME_tsf_m6"], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "exclusive": true, "descriptor": null, "about": "a designed TSF pilot voice as the player's own (also pool voice tsf_m6); files audio/radio/<id>_tsf_m6.wav (2026-11-20)", "refs": [], "fingerprint": {"radio": {"n": 5, "f0": 48.06, "f0_hz": 131.3, "f0_calm": 48.06, "f0_sd": 3.64, "range": [39.76, 54.25], "bright": 1378, "sim_refs": 0.78, "emb": "V7eWpNS0VK5gK5mqYrJbLx6SFzEBqMKxNat6qhokf7CJqCQxja9SLyyplDFHMqMpUqqisIow3yqvryKkiK78sU0wyqg8MZ0eVq5jLVqsaDBrsLKxcq9vqDQx+S1zrfcamyz4KmwssCu1LRarFjHIJsElZTCcJ0isjaikJDQy2hw=", "tiers": {"calm": [-1.06, 2.74, 10], "urgent": [8.31, 7.54, 22], "shout": [15.19, 3.61, 23], "scream": [14.81, 5.01, 15]}}, "main": "radio"}, "gender": "male"},
+  "ME_tsf_f1": {"character": "the player (Tomboy ace (f))", "kind": "player", "voice": "9YsyqQx5zoEFhq83Sban", "speakers": ["ME_tsf_f1"], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "exclusive": true, "descriptor": null, "about": "a designed TSF pilot voice as the player's own (also pool voice tsf_f1); files audio/radio/<id>_tsf_f1.wav (2026-11-20)", "refs": [], "fingerprint": {"radio": {"n": 5, "f0": 48.06, "f0_hz": 131.3, "f0_calm": 48.06, "f0_sd": 3.64, "range": [39.76, 54.25], "bright": 1378, "sim_refs": 0.78, "emb": "V7eWpNS0VK5gK5mqYrJbLx6SFzEBqMKxNat6qhokf7CJqCQxja9SLyyplDFHMqMpUqqisIow3yqvryKkiK78sU0wyqg8MZ0eVq5jLVqsaDBrsLKxcq9vqDQx+S1zrfcamyz4KmwssCu1LRarFjHIJsElZTCcJ0isjaikJDQy2hw=", "tiers": {"calm": [-1.06, 2.74, 10], "urgent": [8.31, 7.54, 22], "shout": [15.19, 3.61, 23], "scream": [14.81, 5.01, 15]}}, "main": "radio"}, "gender": "female"},
+  "ME_tsf_f2": {"character": "the player (Ice-queen elite (f))", "kind": "player", "voice": "YYZhcUmJjYmI2hhmQTWN", "speakers": ["ME_tsf_f2"], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "exclusive": true, "descriptor": null, "about": "a designed TSF pilot voice as the player's own (also pool voice tsf_f2); files audio/radio/<id>_tsf_f2.wav (2026-11-20)", "refs": [], "fingerprint": {"radio": {"n": 5, "f0": 48.06, "f0_hz": 131.3, "f0_calm": 48.06, "f0_sd": 3.64, "range": [39.76, 54.25], "bright": 1378, "sim_refs": 0.78, "emb": "V7eWpNS0VK5gK5mqYrJbLx6SFzEBqMKxNat6qhokf7CJqCQxja9SLyyplDFHMqMpUqqisIow3yqvryKkiK78sU0wyqg8MZ0eVq5jLVqsaDBrsLKxcq9vqDQx+S1zrfcamyz4KmwssCu1LRarFjHIJsElZTCcJ0isjaikJDQy2hw=", "tiers": {"calm": [-1.06, 2.74, 10], "urgent": [8.31, 7.54, 22], "shout": [15.19, 3.61, 23], "scream": [14.81, 5.01, 15]}}, "main": "radio"}, "gender": "female"},
+  "ME_tsf_f8": {"character": "the player (Tsundere rookie (f))", "kind": "player", "voice": "WaIXrerMbKM4KIad4FSN", "speakers": ["ME_tsf_f8"], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "exclusive": true, "descriptor": null, "about": "a designed TSF pilot voice as the player's own (also pool voice tsf_f8); files audio/radio/<id>_tsf_f8.wav (2026-11-20)", "refs": [], "fingerprint": {"radio": {"n": 5, "f0": 48.06, "f0_hz": 131.3, "f0_calm": 48.06, "f0_sd": 3.64, "range": [39.76, 54.25], "bright": 1378, "sim_refs": 0.78, "emb": "V7eWpNS0VK5gK5mqYrJbLx6SFzEBqMKxNat6qhokf7CJqCQxja9SLyyplDFHMqMpUqqisIow3yqvryKkiK78sU0wyqg8MZ0eVq5jLVqsaDBrsLKxcq9vqDQx+S1zrfcamyz4KmwssCu1LRarFjHIJsElZTCcJ0isjaikJDQy2hw=", "tiers": {"calm": [-1.06, 2.74, 10], "urgent": [8.31, 7.54, 22], "shout": [15.19, 3.61, 23], "scream": [14.81, 5.01, 15]}}, "main": "radio"}, "gender": "female"},
+  "ME_hero": {
+   "character": "the player (hero voice)",
+   "kind": "player",
+   "voice": "Liam",
+   "speakers": ["ME_hero"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "exclusive": true,
+   "descriptor": null,
+   "about": "the player's own pilot, a young man: 'deep' = deep, gravelly, battle-worn; 'hero' = higher, earnest anime-protagonist cadence. Files: audio/radio/<id>_deep.wav ",
+   "refs": ["radio/op_bombers_me_hero", "radio/op_tired_me_hero", "radio/me_onfoot_hero", "radio/op_more_me_hero", "body/me_hit_hero"],
+   "fingerprint": {"radio": {"n": 5, "f0": 48.06, "f0_hz": 131.3, "f0_calm": 48.06, "f0_sd": 3.64, "range": [39.76, 54.25], "bright": 1378, "sim_refs": 0.78, "emb": "V7eWpNS0VK5gK5mqYrJbLx6SFzEBqMKxNat6qhokf7CJqCQxja9SLyyplDFHMqMpUqqisIow3yqvryKkiK78sU0wyqg8MZ0eVq5jLVqsaDBrsLKxcq9vqDQx+S1zrfcamyz4KmwssCu1LRarFjHIJsElZTCcJ0isjaikJDQy2hw=", "tiers": {"calm": [-1.06, 2.74, 10], "urgent": [8.31, 7.54, 22], "shout": [15.19, 3.61, 23], "scream": [14.81, 5.01, 15]}}, "main": "radio"}
+  },
+  "ME_deep": {
+   "character": "the player (deep voice)",
+   "kind": "player",
+   "voice": "Player (Deep)",
+   "speakers": ["ME_deep"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "exclusive": true,
+   "descriptor": null,
+   "about": "the player's own pilot, a young man: 'deep' = deep, gravelly, battle-worn; 'hero' = higher, earnest anime-protagonist cadence. Files: audio/radio/<id>_deep.wav ",
+   "refs": ["radio/op_bombers_me_deep", "radio/op_more_me_deep", "radio/me_bt_agree_deep", "radio/st_ml_me_beg_deep", "radio/me_bt_laugh_deep"],
+   "fingerprint": {"radio": {"n": 5, "f0": 59.31, "f0_hz": 251.4, "f0_calm": 57.31, "f0_sd": 5.02, "range": [47.74, 64.38], "bright": 1526, "sim_refs": 0.772, "emb": "A7boMrMvW7Emsxau0rSErPGwcC9ItH6sb7B3qHEsILOuJ3UyeSl2LfOuOjHbLhcw5am0KDEx+TBDsdOo3yyXsCup1Cy0LpumFidepjayBqIVqcKphynSr+YuhqVepoQs8axLEIupGCTDLRKqGilmMUYbgxD7LEayWixIrDgqfqA=", "tiers": {"calm": [-9.06, 1.51, 10], "urgent": [-0.44, 6.84, 22], "shout": [4.88, 2.2, 23], "scream": [2.94, 3.97, 15]}}, "main": "radio"}
+  },
+  "ME_h4": {
+   "character": "2nd Lt. Yuma Kirishima (Hotaru-4, the FIREFLIES persona)",
+   "kind": "persona",
+   "voice": "Pilot (Daisuke)",
+   "recast": "2026-12-19: every line re-recorded on eleven_v4 in the same voice (the Developer: his Prologue 3 screams sounded silly, then \"redo all his lines properly , higher quality v4\"); per-line delivery in the ME lines' v4_tags / v4_says / v4_louds under \"h4\". v3 refs and fingerprint dropped",
+   "speakers": ["ME_h4"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "exclusive": true,
+   "descriptor": null,
+   "about": "the player as a story's premade pilot",
+   "refs": []
+  },
+  "pool:kontomo": {"character": "generated pilots voiced by Kontomo (v4)", "kind": "pool", "voice": "Kontomo (v4)", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "the 2026-11-19 v4 suite voice (docs/VOICE_PROMPTING.md)", "gender": "female", "refs": []},
+  "pool:tsf_m1": {"character": "generated pilots voiced by Japanese Male TSF Pilot 1", "kind": "pool", "voice": "Japanese Male TSF Pilot 1", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "male", "refs": []},
+  "pool:tsf_m2": {"character": "generated pilots voiced by Japanese Male TSF Pilot 2", "kind": "pool", "voice": "Japanese Male TSF Pilot 2", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "male", "refs": []},
+  "pool:tsf_m3": {"character": "generated pilots voiced by Japanese Male TSF Pilot 3", "kind": "pool", "voice": "Japanese Male TSF Pilot 3", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "male", "refs": []},
+  "pool:tsf_m4": {"character": "generated pilots voiced by Japanese Male TSF Pilot 4", "kind": "pool", "voice": "Japanese Male TSF Pilot 4", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "male", "refs": []},
+  "pool:tsf_m5": {"character": "generated pilots voiced by Japanese Male TSF Pilot 5", "kind": "pool", "voice": "Japanese Male TSF Pilot 5", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "male", "refs": []},
+  "pool:tsf_m6": {"character": "generated pilots voiced by Japanese Male TSF Pilot 6", "kind": "pool", "voice": "Japanese Male TSF Pilot 6", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "male", "refs": []},
+  "pool:tsf_m7": {"character": "generated pilots voiced by Japanese Male TSF Pilot 7", "kind": "pool", "voice": "Japanese Male TSF Pilot 7", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "male", "refs": []},
+  "pool:tsf_m8": {"character": "generated pilots voiced by Japanese Male TSF Pilot 8", "kind": "pool", "voice": "Japanese Male TSF Pilot 8", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "male", "refs": []},
+  "pool:tsf_f1": {"character": "generated pilots voiced by Japanese Female TSF Pilot 1", "kind": "pool", "voice": "Japanese Female TSF Pilot 1", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "female", "refs": []},
+  "pool:tsf_f2": {"character": "generated pilots voiced by Japanese Female TSF Pilot 2", "kind": "pool", "voice": "Japanese Female TSF Pilot 2", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "female", "refs": []},
+  "pool:tsf_f3": {"character": "generated pilots voiced by Japanese Female TSF Pilot 3", "kind": "pool", "voice": "Japanese Female TSF Pilot 3", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "female", "refs": []},
+  "pool:tsf_f4": {"character": "generated pilots voiced by Japanese Female TSF Pilot 4", "kind": "pool", "voice": "Japanese Female TSF Pilot 4", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "female", "refs": []},
+  "pool:tsf_f5": {"character": "generated pilots voiced by Japanese Female TSF Pilot 5", "kind": "pool", "voice": "Japanese Female TSF Pilot 5", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "female", "refs": []},
+  "pool:tsf_f6": {"character": "generated pilots voiced by Japanese Female TSF Pilot 6", "kind": "pool", "voice": "Japanese Female TSF Pilot 6", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "female", "refs": []},
+  "pool:tsf_f7": {"character": "generated pilots voiced by Japanese Female TSF Pilot 7", "kind": "pool", "voice": "Japanese Female TSF Pilot 7", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "female", "refs": []},
+  "pool:tsf_f8": {"character": "generated pilots voiced by Japanese Female TSF Pilot 8", "kind": "pool", "voice": "Japanese Female TSF Pilot 8", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "designed TSF pilot voice, eleven_v4 suite (2026-11-20)", "gender": "female", "refs": []},
+  "pool:orange": {"character": "generated pilots voiced by Orange (v4)", "kind": "pool", "voice": "Orange (v4)", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "the 2026-11-19 v4 suite voice (docs/VOICE_PROMPTING.md)", "gender": "female", "refs": []},
+  "pool:kaori": {"character": "generated pilots voiced by Kaori (v4)", "kind": "pool", "voice": "Kaori (v4)", "speakers": [], "settings": {"model": "eleven_v4", "similarity_boost": 0.75, "stability_default": 0.5, "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}}, "descriptor": null, "about": "the 2026-11-19 v4 suite voice (docs/VOICE_PROMPTING.md)", "gender": "female", "refs": []},
+  "pool:hiromi": {
+   "character": "generated pilots voiced by Tachibana (Hiromi)",
+   "kind": "pool",
+   "voice": "Tachibana (Hiromi)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "cool, fierce (LASERJAGD's Valkyrie-1)",
+   "gender": "female",
+   "refs": ["pilots/hiromi/line_bt_m_twelve_a.a", "pilots/hiromi/line_humour.c", "pilots/hiromi/line_intro_lead.a", "pilots/hiromi/line_lull.a", "pilots/hiromi/line_bt_count_b.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 57.38, "f0_hz": 224.8, "f0_calm": 56.5, "f0_sd": 0.54, "range": [54.75, 60.5], "bright": 1206, "sim_refs": 0.918, "emb": "7TRUqGk0vLWOMpqwaSbwMuYtb6xTtI+vUTP3sZUyDbOQrxY036ixLjMmsqrqqKYeHDDgqPIxcS/yr4gpyKrFr1SpT6bpKMmqyqVULomupafbqosntq37pw8x9ylBGO2omyswpo4vxSLsLxupniF/Itgb1SVXJeCYySWOKkwpUys=", "tiers": {"calm": [-0.76, 1.74, 129], "urgent": [0.68, 3.1, 67], "shout": [5.62, 1.61, 56], "scream": [6.43, 2.44, 22]}}, "main": "radio"}
+  },
+  "pool:mei": {
+   "character": "generated pilots voiced by Morishita (Mei)",
+   "kind": "pool",
+   "voice": "Morishita (Mei)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "soft young voice",
+   "gender": "female",
+   "refs": ["pilots/mei/line_humour.a", "pilots/mei/line_sl_clear.a", "pilots/mei/line_plateau.a", "pilots/mei/line_sl_joker.a", "pilots/mei/line_lull.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 64.12, "f0_hz": 332.0, "f0_calm": 64.12, "f0_sd": 0.5, "range": [60.88, 66.0], "bright": 1351, "sim_refs": 0.907, "emb": "6jVrtGitCK+3rGclJqiTKMemiyKlsCexOJa6KOowNbQqqgo08C58sbit661Cpd0xI6ytsmgwhDCXtAewuio2sAQw7jIgLGUpwSzqILgs/TFnJZWwV6fSq9AwXCIsMA+jUpkiJ9ItcShlLEOxqC6WLl0khakVrPKpqpVMKQgpBYE=", "tiers": {"calm": [-0.5, 2.56, 36], "urgent": [3.07, 3.04, 25], "shout": [2.38, 1.28, 39], "scream": [2.25, 2.58, 20]}}, "main": "radio"}
+  },
+  "pool:kuon": {
+   "character": "generated pilots voiced by Pilot (Kuon)",
+   "kind": "pool",
+   "voice": "Pilot (Kuon)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Kuon - Cheerful, Clear and Steady'",
+   "gender": "female",
+   "refs": ["pilots/kuon/line_contact.c", "pilots/kuon/line_scare.a", "pilots/kuon/line_plateau.a", "pilots/kuon/line_humour.a", "pilots/kuon/line_latched_clear.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 64.5, "f0_hz": 339.3, "f0_calm": 62.5, "f0_sd": 1.55, "range": [59.35, 69.15], "bright": 1356, "sim_refs": 0.836, "emb": "mze8taSwQa4KsxutWrQJrnIuzjSGHB8rvTDsrPmkgawOsJAs8jFNqKYmGqwclx+sOabWrQQxOyhKrZQrtq5ksYasEJzSLPas3Cg2J1KqzZhepMutMa3MrUQysqL/K6sp4iIbLOQsO6H+K4+w9DCGpUUl/C0+LxusRK8iHA4sdp0=", "tiers": {"calm": [-0.25, 2.18, 37], "urgent": [-0.94, 1.31, 25], "shout": [-0.94, 0.95, 38], "scream": [-1.59, 1.22, 20]}}, "main": "radio"}
+  },
+  "pool:seya": {
+   "character": "generated pilots voiced by Pilot (Seya)",
+   "kind": "pool",
+   "voice": "Pilot (Seya)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Seyana Seya': Kansai voice actor, wide range",
+   "gender": "female",
+   "refs": ["pilots/seya/line_c_fuel.a", "pilots/seya/line_humour.a", "pilots/seya/line_intro_lead.a", "pilots/seya/line_c_short.a", "pilots/seya/line_plateau.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 60.38, "f0_hz": 267.4, "f0_calm": 60.38, "f0_sd": 1.31, "range": [51.62, 63.5], "bright": 1273, "sim_refs": 0.877, "emb": "GThTti6wNa4as06sZK7+rDkt3TK0qyWw4ivnrzwunLBor58uNailMtepM7CoMM+sgS/DqqEp263xrUkZM6M1r2MsAyz3MMmujqyejW2eYimSJLkenaw3qkAumihIJdIqYBqEMJgsGjDoMB+vOTBcLGcr2Cn9JYsSQLA1K64n7hs=", "tiers": {"calm": [0.49, 2.93, 33], "urgent": [2.43, 3.61, 24], "shout": [5.37, 1.81, 41], "scream": [2.81, 1.54, 22]}}, "main": "radio"}
+  },
+  "pool:akari": {
+   "character": "generated pilots voiced by Pilot (Akari)",
+   "kind": "pool",
+   "voice": "Pilot (Akari)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Akari - Bright & Natural'",
+   "gender": "female",
+   "refs": ["pilots/akari/line_intro_nerves.a", "pilots/akari/line_sl_search.a", "pilots/akari/line_c_fuel.a", "pilots/akari/line_sd.a", "pilots/akari/line_home.b"],
+   "fingerprint": {"radio": {"n": 5, "f0": 54.75, "f0_hz": 193.2, "f0_calm": 54.75, "f0_sd": 1.54, "range": [43.85, 57.75], "bright": 1096, "sim_refs": 0.859, "emb": "Jjb4sBowUrTCLbAhaDHdJY+zk7Euqm8o6rE7pVUw2bEbqxsxLhd2q4Muk6opIkKo4CPDsdAzSCv3s9Iuta86su80zS5CL8GuJam0ruehVK3iLliwYbBJqk4p+SYhpqgpyCszHm4oSyQULEaseCbTKlMuWi7un7CtE62+nV4kjiY=", "tiers": {"calm": [1.06, 2.04, 38], "urgent": [2.88, 3.46, 27], "shout": [7.25, 2.42, 34], "scream": [7.78, 4.49, 20]}}, "main": "radio"}
+  },
+  "pool:ember": {
+   "character": "generated pilots voiced by Pilot (Ember)",
+   "kind": "pool",
+   "voice": "Pilot (Ember)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Ember - Energetic, Confident Protagonist'",
+   "gender": "female",
+   "refs": ["pilots/ember/line_sd.a", "pilots/ember/line_c_short.a", "pilots/ember/line_escort_kids.a", "pilots/ember/line_c_fuel.a", "pilots/ember/line_sl_search.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 57.0, "f0_hz": 220.0, "f0_calm": 57.0, "f0_sd": 1.73, "range": [51.45, 59.62], "bright": 1310, "sim_refs": 0.817, "emb": "CjeLqrSYVrWuLVSubq/mKXcoCCxTscMuKS0SspsyQ7V9jBsyUTGMNEypxSQTLgowwDAurLSfsKKdsP6l/JuKrB4poy5sLW8uhCurJZWsUCw1Kh0Uqq7Gr0UtEiuJIw0pgy7tKIEusK05Gr+sKjKHKmYnPi+tJi2qZJ80MEYoMiw=", "tiers": {"calm": [-0.62, 3.96, 34], "urgent": [8.81, 5.0, 24], "shout": [8.19, 1.91, 39], "scream": [6.56, 2.16, 20]}}, "main": "radio"}
+  },
+  "pool:blondie": {
+   "character": "generated pilots voiced by Pilot (Blondie)",
+   "kind": "pool",
+   "voice": "Pilot (Blondie)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Blondie - Intense Woman'",
+   "gender": "female",
+   "refs": ["pilots/blondie/line_divert.a", "pilots/blondie/line_c_exposure.a", "pilots/blondie/line_sl_clear.a", "pilots/blondie/line_n_promise.a", "pilots/blondie/line_fuel.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 63.0, "f0_hz": 311.1, "f0_calm": 62.12, "f0_sd": 1.71, "range": [58.27, 67.5], "bright": 1441, "sim_refs": 0.792, "emb": "STiFtL6xhqkksUSsHrLHr/ctGTS4F2wsGygPsM4wrLJ6rjYrATFrL7atWynwKrqnMzFdrzQwOi5+rqSrpqxvrxcwNjCvMnulXiyPLauooSz9pZuoiK/xJSsu9SlOi/yloSk3qNEvbSw3MHoiEC98LYmi8BWbKAer2CUnKdok4SI=", "tiers": {"calm": [0.0, 3.82, 34], "urgent": [1.0, 2.88, 25], "shout": [1.5, 1.41, 38], "scream": [0.5, 1.42, 21]}}, "main": "radio"}
+  },
+  "pool:ryusei": {
+   "character": "generated pilots voiced by Army (Ryusei)",
+   "kind": "pool",
+   "voice": "Army (Ryusei)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "gruff, roaring (LASERJAGD's 3rd Mech commander)",
+   "gender": "male",
+   "refs": ["pilots/ryusei/line_bt_m_arty_a.a", "pilots/ryusei/line_bt_quiet_a.a", "pilots/ryusei/line_bt_m_twelve_a.a", "pilots/ryusei/line_bt_m_hold_b.a", "pilots/ryusei/line_bt_names_b.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 50.12, "f0_hz": 147.9, "f0_calm": 49.38, "f0_sd": 0.78, "range": [46.38, 54.15], "bright": 1236, "sim_refs": 0.878, "emb": "Dbi6rs6qOrGgrVW0ey5psUiwoDGYsK6l0KZcrBE0p7P/sawumS+zMPCs16drKsAmHzD4KUEjGJpksJopBKcms/+otiyWMQWrspREMAOsb5+QqWUVOKYIrGwwx6rvLuksjzCIrgwkNS3IKnuvXS6NLGMsGCyBnMuso6uOJ34tbyY=", "tiers": {"calm": [0.51, 2.67, 126], "urgent": [2.19, 4.64, 67], "shout": [9.88, 2.4, 58], "scream": [13.63, 3.96, 22]}}, "main": "radio"}
+  },
+  "pool:ryu": {
+   "character": "generated pilots voiced by Army (Ryu)",
+   "kind": "pool",
+   "voice": "Army (Ryu)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "deep, powerful",
+   "gender": "male",
+   "refs": ["pilots/ryu/line_humour.b", "pilots/ryu/line_bt_m_help_a.a", "pilots/ryu/line_bt_m_diverted_b.a", "pilots/ryu/line_bombers.a", "pilots/ryu/line_bt_m_arty_a.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 46.0, "f0_hz": 116.5, "f0_calm": 44.69, "f0_sd": 0.75, "range": [40.1, 49.88], "bright": 1098, "sim_refs": 0.905, "emb": "dLYKqaUweC2WLIi2Yq4dtDMsNaQMsbqx3Kwhtn8tZ7M4pPKssy1dJGIqyCy+LRCqti2+tIMuKaaKsWCodamWpHchBS2jK8sqNS1iqZKrNywHq9al1auTr7cuCiZnJLkdjShIKXwofSrpJsCtlydfMIKWEBjlqEuj3K1MJX4o7Ko=", "tiers": {"calm": [-0.62, 2.09, 128], "urgent": [0.75, 2.5, 67], "shout": [7.75, 4.0, 50], "scream": [14.0, 5.08, 21]}}, "main": "radio"}
+  },
+  "pool:takamasa": {
+   "character": "generated pilots voiced by Army (Takamasa)",
+   "kind": "pool",
+   "voice": "Army (Takamasa)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "energetic 50s",
+   "gender": "male",
+   "refs": ["pilots/takamasa/line_sl_search.a", "pilots/takamasa/line_lull.a", "pilots/takamasa/line_humour.a", "pilots/takamasa/line_tired.a", "pilots/takamasa/line_plateau.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 44.0, "f0_hz": 103.8, "f0_calm": 44.0, "f0_sd": 1.12, "range": [39.88, 49.38], "bright": 1198, "sim_refs": 0.829, "emb": "fLatJgOt7bT3sxYyUqdYLPsmfijfnFSuzKves3cwG7XWKEssoCsLFrkvmKQbq9MsDjL7q04jeadesMOonq/TsqmoMTA1MDesGy+irlmoPjCnotEt8LHyl1wyFqjRoBYsPy0OMFEsoixoK+KxGCz8KpYsZy7YH7uuHqj8IcInoSw=", "tiers": {"calm": [0.94, 2.02, 34], "urgent": [4.62, 4.33, 24], "shout": [10.81, 4.16, 40], "scream": [15.0, 6.18, 21]}}, "main": "radio"}
+  },
+  "pool:goro": {
+   "character": "generated pilots voiced by Army (Goro)",
+   "kind": "pool",
+   "voice": "Army (Goro)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "Kansai, casual",
+   "gender": "male",
+   "refs": ["pilots/goro/line_bt_m_arty_b.a", "pilots/goro/line_intro_nerves.a", "pilots/goro/line_bt_m_vague_b.a", "pilots/goro/line_bt_names_b.a", "pilots/goro/line_bt_m_ridge_a.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 46.25, "f0_hz": 118.2, "f0_calm": 46.25, "f0_sd": 0.53, "range": [39.75, 48.84], "bright": 1109, "sim_refs": 0.894, "emb": "yrREJN+naLPYs380iy4Gq7s1erGLL8AvLyLks1IwbbTKMGIroKS1KIuk6aDeLBek5DJgGZsrcTKOsNotgjHCsbys4y60L6KsKCBWq2KnZCaZpo6t9p4/reItGZ19HyWouCwlK80qeDC5JR6w1y4GKTorVCbhqXGu4Sa0IkwqQ5Y=", "tiers": {"calm": [-0.69, 2.53, 125], "urgent": [1.22, 5.66, 64], "shout": [11.5, 2.59, 55], "scream": [12.88, 4.1, 21]}}, "main": "radio"}
+  },
+  "pool:shohei": {
+   "character": "generated pilots voiced by Kuze (Shohei)",
+   "kind": "pool",
+   "voice": "Kuze (Shohei)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shouting, frantic (LASERJAGD's Kiji-2)",
+   "gender": "male",
+   "refs": ["pilots/shohei/line_lull.a", "pilots/shohei/line_intro_lead.a", "pilots/shohei/line_sl_search.a", "pilots/shohei/line_humour.a", "pilots/shohei/line_home.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 41.38, "f0_hz": 89.2, "f0_calm": 41.38, "f0_sd": 0.85, "range": [38.38, 47.5], "bright": 1280, "sim_refs": 0.785, "emb": "cbZGGAgw5bPqsiSt7K/AKpCqSaTUrn4w0ShXsGErebHxLIyqAS+0Ki2jqS/DqqAkxjN2sP4wQaVTrmKtrqxLsigtHDKNMfmgN6kenwQzIKAVrXeZzrCTrpAyRaH+sM+n0zD8r+cvJ64VLpOx1SjVLksksy33LU+tQbEapomp1qU=", "tiers": {"calm": [0.96, 3.23, 32], "urgent": [5.31, 4.62, 24], "shout": [11.12, 5.24, 39], "scream": [10.99, 6.57, 21]}}, "main": "radio"}
+  },
+  "pool:ishibashi": {
+   "character": "generated pilots voiced by Pilot (Ishibashi)",
+   "kind": "pool",
+   "voice": "Pilot (Ishibashi)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Ishibashi': deep, strong, smoky",
+   "gender": "male",
+   "refs": ["pilots/ishibashi/line_sl_search.a", "pilots/ishibashi/line_bt_m_streak_b.a", "pilots/ishibashi/line_bt_m_twelve_a.a", "pilots/ishibashi/line_bt_m_vague_b.a", "pilots/ishibashi/line_bt_m_nofix_a.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 45.88, "f0_hz": 115.7, "f0_calm": 45.0, "f0_sd": 0.76, "range": [41.0, 49.62], "bright": 1086, "sim_refs": 0.896, "emb": "8rYIsryyFa40Nfiynykinagzh6ALNbQokqInH0s0dLHEtOgs+yQvJxabki5wLp0nVzCQrV4vPym/rQQknK1hrwemQih8LHqlLC1BI0isgSsVpTWsgq77odMtPyurLKEryiaGk7EtVSZkLemsmC73J5erLylwKjytcaiZoYsvzyM=", "tiers": {"calm": [-0.76, 1.65, 127], "urgent": [0.93, 2.77, 67], "shout": [7.93, 3.98, 55], "scream": [13.71, 5.74, 22]}}, "main": "radio"}
+  },
+  "pool:nayuta": {
+   "character": "generated pilots voiced by Pilot (Nayuta)",
+   "kind": "pool",
+   "voice": "Pilot (Nayuta)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Nayuta - Dark Anime Hero'",
+   "gender": "male",
+   "refs": ["pilots/nayuta/line_relief.d", "pilots/nayuta/line_gripe.a", "pilots/nayuta/line_bt_crew_a.a", "pilots/nayuta/line_sl_search.a", "pilots/nayuta/line_bt_names_a.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 45.25, "f0_hz": 111.6, "f0_calm": 44.44, "f0_sd": 0.78, "range": [39.33, 54.52], "bright": 1469, "sim_refs": 0.898, "emb": "zLaXKsMzQRl+swK4EbX/L/KvUq9hL74tNDKcKmIxRakaKDwmmSb2LkiusSECoH6k1zCYrugrHymZrPOnyypNrbwuOy0JK82lwSKnmtGo3y8mmlahxa5LrCYwyjCiKb8lhaUqJsUdRi+apdOrgyECLxMppCeJHFuorqxMKSsoLaE=", "tiers": {"calm": [-0.12, 1.71, 115], "urgent": [0.75, 1.53, 59], "shout": [4.06, 3.83, 55], "scream": [9.75, 6.23, 21]}}, "main": "radio"}
+  },
+  "pool:mitsuwo": {
+   "character": "generated pilots voiced by Pilot (Mitsuwo)",
+   "kind": "pool",
+   "voice": "Pilot (Mitsuwo)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Mitsuwo': high energy",
+   "gender": "male",
+   "refs": ["pilots/mitsuwo/line_lull.a", "pilots/mitsuwo/line_sl_joker.a", "pilots/mitsuwo/line_c_short.a", "pilots/mitsuwo/line_n_food.a", "pilots/mitsuwo/line_plateau.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 49.25, "f0_hz": 140.6, "f0_calm": 49.25, "f0_sd": 1.41, "range": [46.38, 55.12], "bright": 1125, "sim_refs": 0.851, "emb": "ULbBKEItq7JLsYWlKKz1smcxAymYr5mt9a9htUMxX7NuKhMvLyziL5CsU63lKxssOTN/Jj0sKzEqtIAcKCuUrCuq6ix/MCQlQJygMGqkDyn1LBOa2bFlqKExCTH+qpunJ6xUKHspiieprLmwkybnMMsemyn4qbisP60CKQYvAKc=", "tiers": {"calm": [0.94, 3.4, 32], "urgent": [10.12, 5.62, 24], "shout": [11.62, 3.32, 41], "scream": [14.0, 3.76, 21]}}, "main": "radio"}
+  },
+  "pool:charlie": {
+   "character": "generated pilots voiced by Charlie",
+   "kind": "pool",
+   "voice": "Charlie",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "premade 'Charlie - Deep, Confident, Energetic' (Australian)",
+   "gender": "male",
+   "refs": ["pilots/charlie/line_sl_search.a", "pilots/charlie/line_c_fuel.a", "pilots/charlie/line_sl_joker.a", "pilots/charlie/line_intro_lead.a", "pilots/charlie/line_escort_kids.b"],
+   "fingerprint": {"radio": {"n": 5, "f0": 46.25, "f0_hz": 118.2, "f0_calm": 46.25, "f0_sd": 0.74, "range": [41.0, 50.41], "bright": 1198, "sim_refs": 0.829, "emb": "sbe+sQWwlh9UMQq20q1gnG0xQZ/UMKguBZp8J1k1m6uxqoguoC1xLiWk564SMqomLC+TpxQw6ilosT0rSa5LsAqkYCyaMDOqZa10nTessi9eLyGq+yE7nz4v5CqpGnOhzSgwqj4ruCjNLYOwiC5ALZQYJx2rLF6w/a9aqFovViI=", "tiers": {"calm": [1.06, 3.93, 32], "urgent": [7.62, 5.67, 24], "shout": [11.62, 3.93, 41], "scream": [13.91, 4.87, 22]}}, "main": "radio"}
+  },
+  "pool:harry": {
+   "character": "generated pilots voiced by Harry",
+   "kind": "pool",
+   "voice": "Harry",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "premade 'Harry - Fierce Warrior'",
+   "gender": "male",
+   "refs": ["pilots/harry/line_sl_search.a", "pilots/harry/line_scare.a", "pilots/harry/line_fuel.a", "pilots/harry/line_lull.a", "pilots/harry/line_sl_clear.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 54.5, "f0_hz": 190.4, "f0_calm": 53.62, "f0_sd": 1.3, "range": [48.5, 57.26], "bright": 1338, "sim_refs": 0.84, "emb": "4LZ8rLqtBLUupgawCrJ5LF2ukDSCsNupkK+UrwE0UqzbKT8mGDFqMm+uELGTKB8tDTAqMGMurC0DsqusFLDiq26jITOFK5yhTihVpS2t1qyhrbatzqy9sYMkJS3VKosuKSpZJO4q2C8lMKKtDysBrModj6lpJ8mqciq3K8MuP6g=", "tiers": {"calm": [-0.94, 4.21, 32], "urgent": [5.12, 4.98, 25], "shout": [8.62, 2.34, 38], "scream": [9.5, 5.27, 21]}}, "main": "radio"}
+  },
+  "pool:ayame": {
+   "character": "generated pilots voiced by Tachibana (Ayame)",
+   "kind": "pool",
+   "voice": "Tachibana (Ayame)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "cool, classy",
+   "gender": "female",
+   "refs": ["pilots/ayame/line_lull.a", "pilots/ayame/line_sd.a", "pilots/ayame/line_intro_lead.a", "pilots/ayame/line_divert.a", "pilots/ayame/line_humour.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 55.25, "f0_hz": 198.8, "f0_calm": 55.12, "f0_sd": 0.6, "range": [52.52, 58.61], "bright": 1115, "sim_refs": 0.917, "emb": "DTf3q38up7RJMK+uGjDmLakmsKRQtF2NCibksTcyhLR7rDkxw6GiMDEkMikxLP8uDjJIKiQzJ6M/sQIsV650r24v6SkOM8upTq4RpwIptaL+pMWt1rCbpGWkWhkNrNkhY5p8nVKoHifJLFasfzGLJyWoTDJEImCl/CUWL+4qCCk=", "tiers": {"calm": [0.34, 1.46, 36], "urgent": [2.62, 3.08, 25], "shout": [6.12, 2.1, 34], "scream": [9.0, 2.59, 19]}}, "main": "radio"}
+  },
+  "pool:kriti": {
+   "character": "generated pilots voiced by Pilot (Kriti)",
+   "kind": "pool",
+   "voice": "Pilot (Kriti)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Kriti - Dramatic Angry Woman'",
+   "gender": "female",
+   "refs": ["pilots/kriti/line_sl_search.a", "pilots/kriti/line_c_fuel.a", "pilots/kriti/line_c_short.a", "pilots/kriti/line_lull.a", "pilots/kriti/line_n_locker.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 59.88, "f0_hz": 259.7, "f0_calm": 59.88, "f0_sd": 0.96, "range": [57.0, 64.34], "bright": 1220, "sim_refs": 0.834, "emb": "1jdrsKKtC7O2qRytDLGwoe2dGSjcrX8qIaXMqAM0vrPzqUEzECSBKZmxnKsiJM4xJi3mraUvlDBMrR+uhySMsH0psC9UKckuICqxKGCpITCvpJ6fT65crXoyOi5IJN8dOqvCJTMyOyyiMdyzVC/gLT0oGixHKRawg6mEKD0ryp0=", "tiers": {"calm": [1.06, 3.47, 32], "urgent": [3.24, 3.2, 25], "shout": [4.99, 1.73, 39], "scream": [3.99, 2.05, 21]}}, "main": "radio"}
+  },
+  "pool:anastasia": {
+   "character": "generated pilots voiced by Pilot (Anastasia)",
+   "kind": "pool",
+   "voice": "Pilot (Anastasia)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Anastasia': Russian accent",
+   "gender": "female",
+   "refs": ["pilots/anastasia/line_lull.a", "pilots/anastasia/line_plateau.a", "pilots/anastasia/line_intro_nerves.a", "pilots/anastasia/line_c_fuel.a", "pilots/anastasia/line_home.b"],
+   "fingerprint": {"radio": {"n": 5, "f0": 49.0, "f0_hz": 138.6, "f0_calm": 49.0, "f0_sd": 1.26, "range": [42.76, 53.75], "bright": 1331, "sim_refs": 0.878, "emb": "pzAZHhUyNrVMLOMpPyZ0Mk4xdaypsgWghjU9rFurpa86r1usrTTPLouztLByMmuw6KfEsa+vRh6hLAayIK1uJP8vIC1qMKqpf51IKxiy6CBgJ+CtBq97nc4yeaU/Lfisai02qMmgbipZLPGiRzAVLrUsEB2OpyCsKKrjqNUsiyc=", "tiers": {"calm": [0.69, 1.92, 34], "urgent": [3.62, 4.27, 25], "shout": [7.03, 2.96, 32], "scream": [10.38, 6.86, 19]}}, "main": "radio"}
+  },
+  "pool:papaji": {
+   "character": "generated pilots voiced by Army (PapaJi)",
+   "kind": "pool",
+   "voice": "Army (PapaJi)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "deep",
+   "gender": "male",
+   "refs": ["pilots/papaji/line_sl_search.a", "pilots/papaji/line_intro_lead.a", "pilots/papaji/line_sd.a", "pilots/papaji/line_n_locker.a", "pilots/papaji/line_plateau.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 42.0, "f0_hz": 92.5, "f0_calm": 42.0, "f0_sd": 1.57, "range": [37.25, 63.73], "bright": 1132, "sim_refs": 0.916, "emb": "6bV0sh61grT4MuIvsLLMLysgGTDCoDaw3gs3sKupDbNMKtUwOS4DMdyxgCxbpN+v8TArrd0oRjCnsVKx8y3nsFYzFqVFKHwoXSozLvgmj6YiJ8Ol77BPnA0qryjNMder0iwupKikTiy8K6OpXSsyKBGmiSpWpECoqSR1KTwpZyk=", "tiers": {"calm": [0.12, 3.39, 35], "urgent": [6.88, 6.79, 25], "shout": [14.62, 3.93, 35], "scream": [17.56, 6.54, 20]}}, "main": "radio"}
+  },
+  "pool:shimura": {
+   "character": "generated pilots voiced by Army (Shimura)",
+   "kind": "pool",
+   "voice": "Army (Shimura)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "",
+   "gender": "male",
+   "refs": ["pilots/shimura/line_humour.b", "pilots/shimura/line_bt_m_vague_b.a", "pilots/shimura/line_bt_pairs_a.a", "pilots/shimura/line_bt_awake_a.a", "pilots/shimura/line_bt_seat_a.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 48.0, "f0_hz": 130.8, "f0_calm": 46.25, "f0_sd": 0.86, "range": [45.12, 52.62], "bright": 1230, "sim_refs": 0.909, "emb": "ebYhsvOxObIBoiCxYjNwK8uyqTQoHR+qKzAnsAWuxbU3MgQ0si6irGmm+quPMnYp+C5qpLQtHiiHqvYQGCRqoKko9S7ALR0uo63Uob4bkylEpBWoi6+MoN4ufCyJKzKoBiaVLJoqUSmBLI+vdizFLUcuLy4oou2lW6X7JkUuiSk=", "tiers": {"calm": [-0.38, 1.31, 125], "urgent": [0.44, 3.63, 65], "shout": [8.75, 3.99, 49], "scream": [10.62, 6.34, 19]}}, "main": "radio"}
+  },
+  "pool:chosuke": {
+   "character": "generated pilots voiced by Army (Chosuke)",
+   "kind": "pool",
+   "voice": "Army (Chosuke)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "",
+   "gender": "male",
+   "refs": ["pilots/chosuke/line_wd_clean.a", "pilots/chosuke/line_plateau.a", "pilots/chosuke/line_bt_p_angry_b.a", "pilots/chosuke/line_humour.b", "pilots/chosuke/line_bt_m_twelve_a.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 42.62, "f0_hz": 95.9, "f0_calm": 41.75, "f0_sd": 0.83, "range": [40.1, 50.7], "bright": 1182, "sim_refs": 0.905, "emb": "e7ersOuzY7PAMRaY67S1LWSsaDFpo3+ySawHsm4sPbMcr0UwhS4SMJmxkSBPrskmIzFMsfQnVyKIsFEmgqICsiwpGCz+L4kkZZ1MreCkn5ajrNunEq4sJPYv1yrML/slsShKJH8h0qtVLXGvEiz4K+4joShzqtitgKpcJz0sORw=", "tiers": {"calm": [0.44, 2.05, 120], "urgent": [2.32, 5.46, 63], "shout": [14.13, 4.41, 57], "scream": [16.16, 5.96, 22]}}, "main": "radio"}
+  },
+  "pool:ted": {
+   "character": "generated pilots voiced by Army (Ted)",
+   "kind": "pool",
+   "voice": "Army (Ted)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "Kansai",
+   "gender": "male",
+   "refs": ["pilots/ted/line_c_fuel.a", "pilots/ted/line_sl_search.a", "pilots/ted/line_humour.c", "pilots/ted/line_bt_m_streak_a.a", "pilots/ted/line_n_fuel.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 48.75, "f0_hz": 136.6, "f0_calm": 48.75, "f0_sd": 1.51, "range": [45.1, 53.1], "bright": 1295, "sim_refs": 0.868, "emb": "5LYPs9qzUbICLlYzjx01sI+0K60ctLkzUTChJoAkorUcsCMoxCXGrEao+CoxLZMkezCWq0swNK/5sBQuuKxZrQwdnCugLG+fFiH7LAmtjaKqoaemSZ8OJS8tJAPlJRWWESkcLHAs2CQVL9asPittKR2ini3xKmqt9KNXLEcv6RI=", "tiers": {"calm": [-0.25, 3.25, 126], "urgent": [2.38, 6.66, 65], "shout": [13.44, 2.27, 61], "scream": [14.69, 2.65, 24]}}, "main": "radio"}
+  },
+  "pool:akio": {
+   "character": "generated pilots voiced by Kuze (Akio)",
+   "kind": "pool",
+   "voice": "Kuze (Akio)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "cocky then frantic (LASERJAGD's Kiji-1)",
+   "gender": "male",
+   "refs": ["pilots/akio/line_lull.a", "pilots/akio/line_intro_lead.a", "pilots/akio/line_scare.a", "pilots/akio/line_plateau.a", "pilots/akio/line_ammo.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 51.62, "f0_hz": 161.3, "f0_calm": 51.25, "f0_sd": 0.58, "range": [50.0, 55.38], "bright": 1268, "sim_refs": 0.876, "emb": "ebT3rciwWLRbsECuxDRysGgwFjNwshWoV6tlLg01e6utmA81FjQyJmyveTBvKKqv6C8FsPAnNS1yqQCpLiZpsYop9y9Dqp8dlyuTqecemyIMJ54rLLF2qMQt36RTqRAu4y32Kt0sTSyuLcCuky2QKf0piS6EoOCk2a1RsLIoUKo=", "tiers": {"calm": [0.51, 2.14, 35], "urgent": [3.88, 3.56, 25], "shout": [6.51, 2.46, 39], "scream": [8.76, 3.23, 20]}}, "main": "radio"}
+  },
+  "pool:piropiro": {
+   "character": "generated pilots voiced by Kuze (Piropiro)",
+   "kind": "pool",
+   "voice": "Kuze (Piropiro)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "anime 40s, light",
+   "gender": "male",
+   "refs": ["pilots/piropiro/line_bt_m_twelve_b.a", "pilots/piropiro/line_bt_odds_b.a", "pilots/piropiro/line_bt_seat_a.a", "pilots/piropiro/line_bt_m_nest_a.a", "pilots/piropiro/line_bt_m_noarty_b.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 46.0, "f0_hz": 116.5, "f0_calm": 45.12, "f0_sd": 0.61, "range": [43.62, 48.74], "bright": 1231, "sim_refs": 0.886, "emb": "obdSsAWkVatDKRK2uRzMmKiwtCv9o96s+CvAr5UwA7SUKueq7DK4H4iwP7BcMRAkBDDML1AvAaaCrE2d1qRkteAuwy0ELEWbUSg/pW2sWifMqeytvLDMLlswVS7JK1qq6CwoLDuZ+SyQLsmw8C+qKyOrySmxJY8hLaYbIGItcqU=", "tiers": {"calm": [0.12, 1.62, 126], "urgent": [0.94, 3.49, 63], "shout": [12.34, 3.76, 54], "scream": [16.06, 4.15, 22]}}, "main": "radio"}
+  },
+  "pool:sawaro": {
+   "character": "generated pilots voiced by Pilot (Sawaro)",
+   "kind": "pool",
+   "voice": "Pilot (Sawaro)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Sawaro - Japanese Actor Voice'",
+   "gender": "male",
+   "refs": ["pilots/sawaro/line_bt_p_breathe_a.a", "pilots/sawaro/line_bt_m_exact_a.a", "pilots/sawaro/line_bt_m_bombers_a.a", "pilots/sawaro/line_humour.b", "pilots/sawaro/line_plateau.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 41.88, "f0_hz": 91.8, "f0_calm": 41.12, "f0_sd": 0.62, "range": [37.08, 59.4], "bright": 1258, "sim_refs": 0.897, "emb": "Fbb4sP2x7C8vNJEyp7QOtAU0Zq5ArwuoLy3GL+Mk67OKLoU15S1MGDKpUKyTJ4Gb7SwfL0MulKTJrV6q7ap3sGUphi+fLZWsI6xtJfulfiY1J/In7KQ+qt0swSz3pDWrMDHsqtUuty13lSWoBS+OL0Yn/ywHIU6rjqc5KScp66k=", "tiers": {"calm": [-1.01, 1.74, 125], "urgent": [0.81, 3.76, 67], "shout": [9.56, 5.19, 54], "scream": [11.12, 6.5, 22]}}, "main": "radio"}
+  },
+  "pool:osaka": {
+   "character": "generated pilots voiced by Pilot (Osaka)",
+   "kind": "pool",
+   "voice": "Pilot (Osaka)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Osaka Merchant': warm, energetic Kansai",
+   "gender": "male",
+   "refs": ["pilots/osaka/line_sl_search.a", "pilots/osaka/line_lull.a", "pilots/osaka/line_humour.a", "pilots/osaka/line_intro_nerves.a", "pilots/osaka/line_intro_dirt.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 47.62, "f0_hz": 128.0, "f0_calm": 47.62, "f0_sd": 0.81, "range": [42.8, 51.23], "bright": 1106, "sim_refs": 0.83, "emb": "y7Wnst2tZa+PKD4h7TEIrvKwlzHQq80uIyvRsDwwj7MlsG4uDjDhLKUxdSzQtMcsPalvLREgJKwxJxGzoCnTsVYuHS0qM7uq9KmkIcis5ywNr0SyErCtrNks8S+BLCyupi3MMEcx7ClkMUqtTCclIwitmSRJKlieT6dor9UgKis=", "tiers": {"calm": [0.51, 3.5, 33], "urgent": [8.26, 6.05, 23], "shout": [12.88, 4.0, 38], "scream": [13.94, 4.81, 20]}}, "main": "radio"}
+  },
+  "pool:minto": {
+   "character": "generated pilots voiced by Pilot (Minto)",
+   "kind": "pool",
+   "voice": "Pilot (Minto)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Minto': bright, expressive",
+   "gender": "male",
+   "refs": ["pilots/minto/line_lull.a", "pilots/minto/line_sl_search.a", "pilots/minto/line_c_short.a", "pilots/minto/line_home.b", "pilots/minto/line_plateau.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 46.12, "f0_hz": 117.4, "f0_calm": 46.12, "f0_sd": 0.61, "range": [43.38, 50.0], "bright": 1344, "sim_refs": 0.902, "emb": "PLTIAmom1K1vtbsxnTC5rZssK6gJsN8ybi+UsCEz8650qcUyqS2rKlYaDSeiKfiumTOvsOywcjIftIuv97IMrOCsL6L9MjouUKLLqHElniXiLHIiWq0WodkruS5dIMuwjqgGMDIzHDA4Lvit1ZinHZ8kAiQlKnCs8ax3qosl8Cc=", "tiers": {"calm": [1.07, 1.99, 36], "urgent": [6.26, 3.95, 24], "shout": [10.63, 4.71, 39], "scream": [15.88, 3.52, 21]}}, "main": "radio"}
+  },
+  "pool:callum": {
+   "character": "generated pilots voiced by Callum",
+   "kind": "pool",
+   "voice": "Callum",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "premade 'Callum - Husky Trickster'",
+   "gender": "male",
+   "refs": ["pilots/callum/line_c_fuel.a", "pilots/callum/line_scare.a", "pilots/callum/line_sl_joker.a", "pilots/callum/line_intro_lead.a", "pilots/callum/line_home.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 48.12, "f0_hz": 131.8, "f0_calm": 47.81, "f0_sd": 1.87, "range": [39.86, 51.89], "bright": 1194, "sim_refs": 0.82, "emb": "KbgwsO6wV7KQIYqsRrFiLucw3yRAKrIs5Ku9spQ0m6cQMrsoojAKMGknYK2DK58wvy/PqLwtuyeZsw0nGKyQsgsqlSziMYarZSNIKZCtTy9jpq6lI6U1JWkwbSSlLlcsTyhvqZQukJ9NLKuxJi9qMfwhHykzKxygKyhBJ8stqSc=", "tiers": {"calm": [-0.31, 3.76, 36], "urgent": [4.57, 6.3, 25], "shout": [10.01, 3.9, 39], "scream": [13.44, 4.17, 20]}}, "main": "radio"}
+  },
+  "pool:george": {
+   "character": "generated pilots voiced by George",
+   "kind": "pool",
+   "voice": "George",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "premade 'George' (British)",
+   "gender": "male",
+   "refs": ["pilots/george/line_sl_search.a", "pilots/george/line_lull.a", "pilots/george/line_divert.a", "pilots/george/line_intro_lead.a", "pilots/george/line_escort_kids.b"],
+   "fingerprint": {"radio": {"n": 5, "f0": 49.62, "f0_hz": 143.7, "f0_calm": 49.12, "f0_sd": 0.53, "range": [45.0, 53.12], "bright": 1157, "sim_refs": 0.869, "emb": "1bYXrcexQ7VJH0uy26jDKLiudjNxrd+uLbE+r5wyG7HhrNwz7DAWKSGtramILY+UxS1BrrEwKaB5JDUnFCxPrQerbTLOMaswxiKXLuSkTbA6LRCs7iVQpFszSjLvLiyrbyhyqF+e4y0VLqmoSSwrLTedlCZaH+2kUiVFoWgnsxI=", "tiers": {"calm": [-0.43, 3.18, 32], "urgent": [3.44, 4.42, 25], "shout": [8.19, 2.35, 33], "scream": [9.91, 5.49, 18]}}, "main": "radio"}
+  },
+  "pool:chris": {
+   "character": "generated pilots voiced by Chris",
+   "kind": "pool",
+   "voice": "Chris",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "premade 'Chris'",
+   "gender": "male",
+   "refs": ["pilots/chris/line_humour.a", "pilots/chris/line_lull.a", "pilots/chris/line_intro_lead.a", "pilots/chris/line_ammo.a", "pilots/chris/line_scare.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 44.62, "f0_hz": 107.6, "f0_calm": 44.19, "f0_sd": 0.79, "range": [40.38, 48.88], "bright": 1270, "sim_refs": 0.816, "emb": "cbcMsii0DLP7MQwpFK12Ja+cBTChrquoqqG4sXEx27CfL+ovKjCeLaoqe6jPn3CsGTCGraYlEq8SsWApDKixsecpES3/Mv0qfK0/L7CwEzJqr8atgLJrrTgwziqAor8uSRDVnnImTazRLDOwpypXKHusFSlsJd6rLK99qLAwSak=", "tiers": {"calm": [-0.62, 3.53, 36], "urgent": [3.88, 4.94, 26], "shout": [10.51, 2.75, 38], "scream": [14.07, 5.05, 20]}}, "main": "radio"}
+  },
+  "pool:roger": {
+   "character": "generated pilots voiced by Roger",
+   "kind": "pool",
+   "voice": "Roger",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "premade 'Roger'",
+   "gender": "male",
+   "refs": ["pilots/roger/line_c_fuel.a", "pilots/roger/line_lull.a", "pilots/roger/line_sl_joker.a", "pilots/roger/line_ammo.a", "pilots/roger/line_intro_lead.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 47.19, "f0_hz": 124.8, "f0_calm": 46.69, "f0_sd": 0.98, "range": [42.4, 52.12], "bright": 1278, "sim_refs": 0.823, "emb": "j7cos7i026xfMTMs1LGRGlgxMararxwp5au/KIM06Se9KQAyOSKNLbCe6CGDLn4glyqXI7Azoa13q5Sj6jEUr+IsPZ4aMDEsW6XqKxIqmKQpqm4gbKioMVkrgaSjMTqtaTAwq1spriW5LZWzZi4iKcosXCJOLIWw3K0mpMMubSo=", "tiers": {"calm": [-0.5, 3.95, 35], "urgent": [6.87, 5.73, 25], "shout": [11.94, 3.21, 35], "scream": [12.69, 4.38, 20]}}, "main": "radio"}
+  },
+  "pool:will": {
+   "character": "generated pilots voiced by Will",
+   "kind": "pool",
+   "voice": "Will",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "premade 'Will'",
+   "gender": "male",
+   "refs": ["pilots/will/line_lull.a", "pilots/will/line_humour.a", "pilots/will/line_plateau.a", "pilots/will/line_scare.a", "pilots/will/line_sd.c"],
+   "fingerprint": {"radio": {"n": 5, "f0": 45.38, "f0_hz": 112.4, "f0_calm": 44.0, "f0_sd": 0.99, "range": [40.38, 49.45], "bright": 1299, "sim_refs": 0.891, "emb": "ZLYFKEupH7RHst0l7LQdK7gtuiJQsLSj/qxmsLQyM7LvLeAwAjJ1KT+hEKUvqAapBS80q1gvtCj5r4MgIKzhs6eovTLKMW4uaimaLJas3CtQJDimdbRjq44xwy5BLAcpa6RPLV8vUi6YJjwl/C1RKLOjFzAnqhOwJZ3WqX4qqiw=", "tiers": {"calm": [1.03, 3.28, 36], "urgent": [5.49, 5.15, 25], "shout": [9.12, 2.81, 38], "scream": [12.06, 5.76, 20]}}, "main": "radio"}
+  },
+  "pool:mitsuki": {
+   "character": "generated pilots voiced by Pilot (Mitsuki)",
+   "kind": "pool",
+   "voice": "Pilot (Mitsuki)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Mitsuki - inviting, Steady and Clear': lively, vibrant",
+   "gender": "female",
+   "refs": ["pilots/mitsuki/line_bt_count_b.a", "pilots/mitsuki/line_humour.a", "pilots/mitsuki/line_bt_awake_a.a", "pilots/mitsuki/line_humour.b", "pilots/mitsuki/line_bt_count_a.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 58.88, "f0_hz": 245.2, "f0_calm": 57.38, "f0_sd": 0.33, "range": [55.25, 61.88], "bright": 1058, "sim_refs": 0.912, "emb": "RTd+tdmvAbDOsEqh16oEJ4Abj6x8pJWpuysWs/Qn4LHEnasy8iuXMPK0tzEaH0osuDBAmLMyj61GqDyuyazMro6Wsy0MMN4c+iJvp3+w/RetLKyuBqvirHQvei2dJGgp9CwgL9owhyxnLzaukC2PLjQZTTBUKQevKqhYK10t0yU=", "tiers": {"calm": [-0.76, 2.25, 129], "urgent": [1.84, 3.98, 66], "shout": [6.62, 2.05, 56], "scream": [6.24, 2.36, 25]}}, "main": "radio"}
+  },
+  "pool:yuki": {
+   "character": "generated pilots voiced by Pilot (Yuki)",
+   "kind": "pool",
+   "voice": "Pilot (Yuki)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Yuki': composed anime teen tone; noise floor about -46 dB (under the radio hiss)",
+   "gender": "female",
+   "refs": ["pilots/yuki/line_escort_kids.b", "pilots/yuki/line_bt_m_reports_a.a", "pilots/yuki/line_bt_m_nofix_a.a", "pilots/yuki/line_bt_m_reports_b.a", "pilots/yuki/line_bt_awake_b.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 63.0, "f0_hz": 311.1, "f0_calm": 61.0, "f0_sd": 0.12, "range": [52.51, 66.58], "bright": 1129, "sim_refs": 0.93, "emb": "IzjTtn2vY6Wisq+pV6imsIMoaDFrpVWw3pr4pwwrQbKqsH0po6jGNNggfq8ALu+pNC+Qrrwlx6l5si2ocijzrwguFDHILQaav6YbJYaosixKKAGocaoeprEwManfJVYpQSu2qtswzyyOKTqu6C1zLuQndCyyp1mrqCN2IGqcmaU=", "tiers": {"calm": [0.19, 1.95, 131], "urgent": [1.25, 2.4, 69], "shout": [2.38, 2.33, 52], "scream": [-0.81, 1.18, 24]}}, "main": "radio"}
+  },
+  "pool:sakuya": {
+   "character": "generated pilots voiced by Pilot (Sakuya)",
+   "kind": "pool",
+   "voice": "Pilot (Sakuya)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Sakuya - Cheerful and Clear': cute, slightly cool",
+   "gender": "female",
+   "refs": ["pilots/sakuya/line_sl_search.a", "pilots/sakuya/line_bt_m_hold_a.a", "pilots/sakuya/line_bt_m_diverted_b.a", "pilots/sakuya/line_intro_lead.a", "pilots/sakuya/line_bt_p_angry_b.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 61.5, "f0_hz": 285.3, "f0_calm": 61.25, "f0_sd": 0.44, "range": [57.5, 66.55], "bright": 1194, "sim_refs": 0.904, "emb": "pTgatOCplq8MsGqxp6rvqBeqOKi9sOastrD4qEUvbbIcr+8vGqwyKUCqOyQfMcquODW1oesxUytnrsiwiqmBr4Kl2C2/MKaxVBvmIx2rpSy6pZSskK3MnmgxfqCzLDWlUSwdKMUqrqHXLNClgizTLcKmGCz6IImrQihpoAwsQyQ=", "tiers": {"calm": [-0.75, 2.05, 128], "urgent": [1.63, 3.04, 66], "shout": [4.56, 2.01, 57], "scream": [1.62, 2.36, 23]}}, "main": "radio"}
+  },
+  "pool:mio": {
+   "character": "generated pilots voiced by Pilot (Mio)",
+   "kind": "pool",
+   "voice": "Pilot (Mio)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Mio - Casual and Friendly': mid-range, slightly husky, not the anime type",
+   "gender": "female",
+   "refs": ["pilots/mio/line_bt_m_ridge_a.a", "pilots/mio/line_bt_m_twelve_a.a", "pilots/mio/line_bt_m_nofix_b.a", "pilots/mio/line_intro_lead.a", "pilots/mio/line_bt_m_hold_a.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 55.88, "f0_hz": 206.2, "f0_calm": 55.44, "f0_sd": 0.7, "range": [50.65, 59.46], "bright": 989, "sim_refs": 0.864, "emb": "MDdOKLUuo7X2MfclwJPcsg6017HcL8wuJLOSsCIt7KzOL6ExFDJHMHKpGyrCKzOvLqjxpwMv1SthrU8qkqugr3MH/is5MHettBBvqEWloSpmpy4nGrGkpfIwOS1nKeilpCqgHRouyy/TL2qtbDASLzwqly/hIhikL6sUqmgvgqQ=", "tiers": {"calm": [0.56, 1.95, 133], "urgent": [2.74, 3.11, 70], "shout": [8.24, 2.2, 56], "scream": [9.24, 2.32, 24]}}, "main": "radio"}
+  },
+  "reserved:mithiru": {
+   "character": "kept aside for a special purpose (the Developer 2026-11-02); was the generated pilots' Pilot (Mithiru)",
+   "kind": "reserved",
+   "voice": "Pilot (Mithiru)",
+   "speakers": [],
+   "exclusive": true,
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Mithiru - Husky': low, raspy; the audition's top female (noise floor about -43 dB, under the radio hiss)",
+   "gender": "female",
+   "refs": ["pilots/mithiru/line_sd.a", "pilots/mithiru/line_bt_p_angry_b.a", "pilots/mithiru/line_humour.b", "pilots/mithiru/line_humour.c", "pilots/mithiru/line_bt_m_arty_a.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 54.0, "f0_hz": 185.0, "f0_calm": 52.88, "f0_sd": 0.62, "range": [47.69, 55.69], "bright": 1035, "sim_refs": 0.912, "emb": "YDAdL1g2urbDNVudJ6TVsDoz+jXQsAgu7ixdJUeMba50KTmhHKbOJlWtqycvKeYorDFErW8sVZy7rwqpBJ80sZotXCyYMkmjNqnrJzKewy2goY6r5q0TIBowu6fDLYim3ykgKP4lDSxALGOs4Cz/K4ks7SgDHlere6KzIboqgqY=", "tiers": {"calm": [-0.25, 0.97, 128], "urgent": [0.25, 2.07, 65], "shout": [5.5, 2.52, 55], "scream": [9.09, 3.81, 22]}}, "main": "radio"}
+  },
+  "pool:yuna": {
+   "character": "generated pilots voiced by Pilot (Yuna)",
+   "kind": "pool",
+   "voice": "Pilot (Yuna)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Yuna - Cute & fantastic': higher-pitched, youthful, clear; took Mithiru's place in the casting 2026-11-02",
+   "gender": "female",
+   "refs": ["pilots/yuna/line_ow_you_did.a", "pilots/yuna/line_bt_music_a.a", "pilots/yuna/line_bt_m_hold_a.a", "pilots/yuna/line_sl_search.a", "pilots/yuna/line_humour.e"],
+   "fingerprint": {"radio": {"n": 5, "f0": 59.75, "f0_hz": 257.9, "f0_calm": 58.12, "f0_sd": 0.78, "range": [53.75, 63.88], "bright": 1133, "sim_refs": 0.891, "emb": "dTjssmyxibG5r12wHqNWrB+QjCr8r1usvKnjsDcx27IIoqkwSZ5UNHGt3KiMMF8gRTPOGbop0aZ/HK0eN6g0sN0qDTEdMdGq5ZtdKFKsBypwJgerda54q0UxOCh+KLMseCjtIdUsci2/MNqxDih2K2kuGC86IJSucKtdKX6a1Sc=", "tiers": {"calm": [-1.19, 2.06, 217], "urgent": [1.59, 3.39, 106], "shout": [5.75, 1.72, 125], "scream": [4.5, 2.01, 57]}}, "main": "radio"}
+  },
+  "pool:motoko": {
+   "character": "generated pilots voiced by Pilot (Motoko)",
+   "kind": "pool",
+   "voice": "Pilot (Motoko)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Motoko Yawata': a woman in her 40s with an overwhelming presence",
+   "gender": "female",
+   "refs": ["pilots/motoko/line_sl_joker.a", "pilots/motoko/line_humour.b", "pilots/motoko/line_sl_search.a", "pilots/motoko/line_humour.c", "pilots/motoko/line_bt_m_nofix_a.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 55.88, "f0_hz": 206.2, "f0_calm": 54.88, "f0_sd": 0.63, "range": [50.98, 59.33], "bright": 1271, "sim_refs": 0.889, "emb": "wDUHMtasX7QsKRquXbFDsLGvKTEzqG8y1ampskk0ILTYl8AzKC0UMeWtTqvuMKGsGi1TsFsxkAkmqcWppicpsTww7COcM76s8ShxrDysuS5iKzsoUqz8qswwYSxOKYEsryllKCEwvSsML2utyC8TLOMk3iUzIIeq3KtgJS0ne6g=", "tiers": {"calm": [-0.07, 2.23, 128], "urgent": [2.37, 4.6, 66], "shout": [9.74, 2.11, 58], "scream": [8.31, 2.38, 22]}}, "main": "radio"}
+  },
+  "pool:rei": {
+   "character": "generated pilots voiced by Pilot (Rei)",
+   "kind": "pool",
+   "voice": "Pilot (Rei)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Rei - Japanese Young Lady': low, calm",
+   "gender": "female",
+   "refs": ["pilots/rei/line_bt_m_twelve_a.a", "pilots/rei/line_bt_m_hold_a.a", "pilots/rei/line_humour.c", "pilots/rei/line_wd_clean.b", "pilots/rei/line_sl_search.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 57.25, "f0_hz": 223.2, "f0_calm": 57.06, "f0_sd": 1.12, "range": [54.55, 61.12], "bright": 1191, "sim_refs": 0.869, "emb": "9Tebq0Ov/rKZqHOma7BqqiauvCk2rTSa3irLr6s2CbbdK7ouaymiMA2tMSkFLUkt4zEfricugS1ooYaoJK0vsAAvaC82KYkelai9LSWoeqxCLfet/yXSrGIxFCVUJ/ormi8VLHYtSCQ+KaesSyxSGsOmjS9ooiOtCql0KdIu+R0=", "tiers": {"calm": [0.12, 1.66, 129], "urgent": [1.12, 3.79, 67], "shout": [7.75, 2.2, 51], "scream": [6.12, 2.73, 21]}}, "main": "radio"}
+  },
+  "pool:miki": {
+   "character": "generated pilots voiced by Pilot (Miki)",
+   "kind": "pool",
+   "voice": "Pilot (Miki)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Miki - Bright, Natural, Expressive'",
+   "gender": "female",
+   "refs": ["pilots/miki/line_wd_clean.a", "pilots/miki/line_bt_m_noarty_b.a", "pilots/miki/line_bt_sky_a.a", "pilots/miki/line_bt_m_twelve_a.a", "pilots/miki/line_humour.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 58.75, "f0_hz": 243.4, "f0_calm": 58.75, "f0_sd": 1.57, "range": [52.79, 61.92], "bright": 1274, "sim_refs": 0.898, "emb": "oTe5rkOuX7OErXGpUrFHrg6t+C0nrAciHiwSsPM0BrT7LmUwzyyvL8SpzC/JLh4xdTIYqUkpzBnBrKmiH6z3rQYn3i2vIUco7KvFL6GrF6HILFexkKoor2EyPi8nKVosoSwcoksw4iubLv+yvzGPKo+mMSt6HVivQp0JLHIsmKY=", "tiers": {"calm": [-0.12, 2.7, 129], "urgent": [1.75, 3.54, 67], "shout": [6.62, 1.86, 62], "scream": [5.38, 2.14, 25]}}, "main": "radio"}
+  },
+  "pool:leira": {
+   "character": "generated pilots voiced by Pilot (Leira)",
+   "kind": "pool",
+   "voice": "Pilot (Leira)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Leira - Elegant Lady'",
+   "gender": "female",
+   "refs": []
+  },
+  "pool:romaco": {
+   "character": "generated pilots voiced by Pilot (Romaco)",
+   "kind": "pool",
+   "voice": "Pilot (Romaco)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Romaco - Cheerful, Clear and Full'",
+   "gender": "female",
+   "refs": []
+  },
+  "pool:tsuki": {
+   "character": "generated pilots voiced by Pilot (Tsuki)",
+   "kind": "pool",
+   "voice": "Pilot (Tsuki)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Tsuki - Tender, Cheerful & Friendly': soft Kansai, middle-aged",
+   "gender": "female",
+   "refs": ["pilots/tsuki/line_c_fuel.a", "pilots/tsuki/line_bt_m_nofix_a.a", "pilots/tsuki/line_tired.a", "pilots/tsuki/line_bt_letter_b.a", "pilots/tsuki/line_bt_awake_b.a"],
+   "fingerprint": {"radio": {"n": 5, "f0": 58.5, "f0_hz": 239.9, "f0_calm": 58.12, "f0_sd": 0.29, "range": [55.1, 60.0], "bright": 1137, "sim_refs": 0.905, "emb": "mjeVtYCtKbHNpr0sii7JolWptKR/of+15JsuLJI0XrViMICqyCvmJmexOKUZGy4wuy5Jq2Um6iqlq9go8ay8pSQtrSckMp6q6Sg6HmimHqh2pcAr8a/upMct9S/nGKsfJSnmJGgsDCzQMDOuaCtrK42oxSYnqWqnMSfCLeUr2yM=", "tiers": {"calm": [-0.12, 1.08, 129], "urgent": [0.62, 1.95, 65], "shout": [5.25, 1.9, 51], "scream": [7.5, 2.29, 21]}}, "main": "radio"}
+  },
+  "pool:aki": {
+   "character": "generated pilots voiced by Pilot (Aki)",
+   "kind": "pool",
+   "voice": "Pilot (Aki)",
+   "speakers": [],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "shared 'Aki - Friendly, Clear and Natural': calm anime character",
+   "gender": "female",
+   "refs": []
+  },
+  "FL1": {
+   "character": "Okuyama Line (company commander)",
+   "kind": "story",
+   "voice": "Army (Ryusei)",
+   "speakers": ["FL1"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "FIREFLIES (the Developer 2026-10-20): the Fourth Company commander on the Okuyama line, the regiment's forward line north of the Kamiyama depot, on the open net",
+   "refs": ["radio/st_fl_ridge1"],
+   "fingerprint": {"radio": {"n": 1, "f0": 58.88, "f0_hz": 245.2, "f0_calm": 51.38, "f0_sd": 0.0, "range": [51.1, 64.25], "bright": 1502, "sim_refs": 1.0, "emb": "D7YoLm6ou5zstNYs4iz8qLuusCmKtKqsSS83sN40xq4fr1os+qGDMDkwNK0Bk2AtfzHrLsktbS4rsFKwDJnHrhOt3zGlNOUs2aUTpjypRyndqXIs661cnO0xHCigLFMwU6RZIPQsbSE5FD6voCvaKHcwQKxzoQ2zOLDlpmkrYKw=", "tiers": {}}, "main": "radio"}
+  },
+  "FL2": {
+   "character": "Okuyama Line (young soldier)",
+   "kind": "story",
+   "voice": "Army (Takamasa)",
+   "speakers": ["FL2"],
+   "settings": {
+    "model": "eleven_v3",
+    "similarity_boost": 0.7,
+    "stability_default": 0.0,
+    "stability": {"calm": [0, 0.5], "urgent": [0, 0.5], "shout": [0, 0.5], "scream": [0, 0.5]}
+   },
+   "descriptor": null,
+   "about": "FIREFLIES: a young soldier on the Okuyama line on the same net, screaming that they are on every ridge, cut off mid-word.",
+   "refs": ["radio/st_fl_ridge2"],
+   "fingerprint": {"radio": {"n": 1, "f0": 58.38, "f0_hz": 238.2, "f0_calm": 49.88, "f0_sd": 0.0, "range": [49.15, 62.98], "bright": 1479, "sim_refs": 1.0, "emb": "7bWnJY2u4rSbr4YWLbT2qr+rkzAurmCyGKydsTKq/bD7kRwrvy3MLMGt8iYoJZCmPq3ILEUvMi3trKisv7FksNMsbTAiNVSNMzGoquQioywWJrmtCCPOrtioVaUApVIk7aauL5omzSnvMM+uUTG1I+4uTa5iNKawAig7rcwwd6w=", "tiers": {}}, "main": "radio"}
+  },
+  "SC": {
+   "character": "Carrier Captain",
+   "kind": "story",
+   "voice": "rgWjnV24AzeiTEnNmw3j",
+   "speakers": ["SC"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); Claude Actors - Carrier Captain (deep, 50s), a new designed voice",
+   "descriptor": null,
+   "about": "OPERATION: BEACHHEAD: the TSF carrier's captain on the ship's net: a veteran naval officer in his fifties, very deep rich bass, slow weighty orders, calm as iron.",
+   "refs": []
+  },
+  "W1": {
+   "character": "Wadatsumi-1",
+   "kind": "story",
+   "voice": "9YsyqQx5zoEFhq83Sban",
+   "speakers": ["W1"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); Japanese Female TSF Pilot 1 (husky tomboy ace)",
+   "descriptor": null,
+   "about": "OPERATION: BEACHHEAD: the A-6 battalion's lead (Type-81 Wadatsumi), a woman officer: tense under the water, shouting once ashore.",
+   "refs": []
+  },
+  "SH1": {
+   "character": "Shiden Flight (drift)",
+   "kind": "story",
+   "voice": "enZlUQQpQDaRLXJDkEzr",
+   "speakers": ["SH1"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); Japanese Male TSF Pilot 4 (low, cool)",
+   "descriptor": null,
+   "about": "OPERATION: BEACHHEAD, the drift ambush: Shiden-1, young male flight lead, calm then frantic.",
+   "refs": []
+  },
+  "SH2": {
+   "character": "Shiden Flight (drift)",
+   "kind": "story",
+   "voice": "ZDJLhimxzswM9TgqvUqC",
+   "speakers": ["SH2"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); Japanese Female TSF Pilot 3 (bright, high)",
+   "descriptor": null,
+   "about": "OPERATION: BEACHHEAD, the drift ambush: Shiden-2, young female pilot, quiet then panicked.",
+   "refs": []
+  },
+  "SH3": {
+   "character": "Shiden Flight (drift)",
+   "kind": "story",
+   "voice": "c3Bt1gBAi085ZdlIM0Tg",
+   "speakers": ["SH3"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); Japanese Male TSF Pilot 7 (soft, young)",
+   "descriptor": null,
+   "about": "OPERATION: BEACHHEAD, the drift ambush: Shiden-3, young male pilot, uneasy then panicked.",
+   "refs": []
+  },
+  "WA": {
+   "character": "Army Net (Wadatsumi)",
+   "kind": "story",
+   "voice": "RkkiNLf8eqZ6BYK8mrdZ",
+   "speakers": ["WA"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); Claude Actors - Wadatsumi Pilot A (buff, 30s)",
+   "descriptor": null,
+   "about": "The army net, a beach landing (an_beach_wd_*): a big, tough A-6 Wadatsumi pilot in his thirties, deep burly baritone, loud and macho.",
+   "refs": []
+  },
+  "WB": {
+   "character": "Army Net (Wadatsumi)",
+   "kind": "story",
+   "voice": "6Sj5XM1TOxlqD6mUx8OV",
+   "speakers": ["WB"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); Claude Actors - Wadatsumi Pilot B (buff, 40s)",
+   "descriptor": null,
+   "about": "The army net, a beach landing (an_beach_wd_*): a hulking veteran A-6 Wadatsumi sergeant in his forties, coarse gravelly bass.",
+   "refs": []
+  },
+  "TA": {
+   "character": "Army Net (A-10)",
+   "kind": "story",
+   "voice": "dH7CaYeeJS75rZ7CshXK",
+   "speakers": ["TA"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); Claude Actors - A-10 Pilot A (buff, 30s)",
+   "descriptor": null,
+   "about": "The army net, a beach landing (an_beach_tb_*): a brawny, cocky A-10 pilot in his thirties, deep rasping baritone, macho swagger.",
+   "refs": []
+  },
+  "TB": {
+   "character": "Army Net (A-10)",
+   "kind": "story",
+   "voice": "fm9857zkdz21YZxNFCaS",
+   "speakers": ["TB"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-21: on eleven_v4 for the Hive sequence (sorties mute v3 voices; the Developer: 'revoice any and all missing lines from the hive mission sequence'); Claude Actors - A-10 Pilot B (buff, 40s)",
+   "descriptor": null,
+   "about": "The army net, a beach landing (an_beach_tb_*): a massive, stoic A-10 pilot in his forties, dark rumbling bass, immovable.",
+   "refs": []
+  },
+  "SWE": {
+   "character": "Seawall Evac Control",
+   "kind": "story",
+   "voice": "D7DlNc07P3n4UHcoa4by",
+   "speakers": ["SWE"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-29: THE SEAWALL on eleven_v4 (sorties mute v3 voices; the Developer: 'fill any unrecorded lines with quality ElevenLabs takes (use new actors where necessary)'); Claude Actors - SEAWALL Evac Control (warm alto, 40s), a new designed voice (REFUGEE's EV keeps its v3 sheet)",
+   "descriptor": null,
+   "about": "THE SEAWALL: Shiomi's civil-defence evacuation control (st_sw_ev_*), a municipal officer in her forties holding it together on the radio while the town is evacuated; breaks only when the BETA reach the bus queue.",
+   "refs": []
+  },
+  "SWA": {
+   "character": "Seawall Wall Commander",
+   "kind": "story",
+   "voice": "QeHH7YpFcQz2GBbczQiB",
+   "speakers": ["SWA"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-29: THE SEAWALL on eleven_v4 (sorties mute v3 voices; the Developer: 'fill any unrecorded lines with quality ElevenLabs takes (use new actors where necessary)'); Claude Actors - SEAWALL Wall Commander (gravel, 50s), a new designed voice (REFUGEE's AO keeps its v3 sheet)",
+   "descriptor": null,
+   "about": "THE SEAWALL: the sea wall's garrison commander (st_sw_wall_*), gruff, hoarse veteran army officer in his fifties, steady until the wall goes.",
+   "refs": []
+  },
+  "SD": {
+   "character": "Shiden Lead (Seawall)",
+   "kind": "story",
+   "voice": "JC0833DrjsULXI36R8Xn",
+   "speakers": ["SD"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-29: THE SEAWALL on eleven_v4 (sorties mute v3 voices; the Developer: 'fill any unrecorded lines with quality ElevenLabs takes (use new actors where necessary)'); Claude Actors - SHIDEN Flight Lead (firm, 20s), a new designed voice (was Pilot (Sakuya) on v3, no sheet)",
+   "descriptor": null,
+   "about": "THE SEAWALL: SHIDEN flight's lead on the net (st_sw_sd_*), a tough, battle-hardened young woman TSF pilot, fast punchy reports from the thick of it.",
+   "refs": []
+  },
+  "GN": {
+   "character": "Maj. Gen. Arima",
+   "kind": "story",
+   "voice": "mukzM9iWr9Za6EKgGRHo",
+   "speakers": ["GN"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-11-29: THE SEAWALL on eleven_v4 (sorties mute v3 voices; the Developer: 'fill any unrecorded lines with quality ElevenLabs takes (use new actors where necessary)'); Claude Actors - Maj. Gen. Arima (cold, 60), a new designed voice (was Kuze (Henry) on v3, no sheet)",
+   "descriptor": null,
+   "about": "THE SEAWALL: Major General Arima, Eleventh Army HQ, late 50s: cold, formal, final. Orders Shiomi abandoned and the rescue ended.",
+   "refs": []
+  },
+  "HX": {
+   "character": "Unlisted Flight Leader (INTERCEPT)",
+   "kind": "story",
+   "voice": "9TlxsDLHh8lw7EHnwuWI",
+   "speakers": ["HX"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-12-21: the unvoiced command lines of INTERCEPT, CULLING OPERATION, DEEP STRIKE and INCURSION recorded on eleven_v4 (the Developer: 'record them all but make sure japanese kanji etc is done properly and suitable voices are used (not crappy pre-recorded ones on v3 in most cases)'); Claude Actors - INTERCEPT Rogue Leader (dry hoarse baritone, 40s), a new designed voice (had no voice)",
+   "descriptor": null,
+   "about": "INTERCEPT: the unlisted flight's leader (st_ic_hx_*): a cold, tired Japanese man around forty, ex-army; no name, no unit, ever. Low, dry, slightly hoarse, flat and controlled, never theatrical.",
+   "refs": []
+  },
+  "FS": {
+   "character": "Crew Chief (CULLING OPERATION)",
+   "kind": "story",
+   "voice": "iukjNedy0ye6L3P1YcRh",
+   "speakers": ["FS", "RP"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-12-21: the unvoiced command lines of INTERCEPT, CULLING OPERATION, DEEP STRIKE and INCURSION recorded on eleven_v4 (the Developer: 'record them all but make sure japanese kanji etc is done properly and suitable voices are used (not crappy pre-recorded ones on v3 in most cases)'); Claude Actors - CULL Crew Chief (gravel, 50s), a new designed voice (was Army (Ryu) on v3, no sheet)",
+   "descriptor": null,
+   "about": "CULLING OPERATION: the crew chief who sees the flight off at the start (FS: FARP Sunada, RP: the rim post; one or the other, never both in a sortie): gruff, hurried, shouting over engines, warm underneath.",
+   "refs": []
+  },
+  "FB": {
+   "character": "Firebase Hagane Radio Operator",
+   "kind": "story",
+   "voice": "a0tzgPvMgnhrnfS9TWdx",
+   "speakers": ["FB"],
+   "settings": {
+    "model": "eleven_v4",
+    "similarity_boost": 0.75,
+    "stability_default": 0.5,
+    "stability": {"calm": [0.5, 0.5], "urgent": [0.5, 0.5], "shout": [0.5, 0.5], "scream": [0.5, 0.5]}
+   },
+   "recast": "2026-12-21: the unvoiced command lines of INTERCEPT, CULLING OPERATION, DEEP STRIKE and INCURSION recorded on eleven_v4 (the Developer: 'record them all but make sure japanese kanji etc is done properly and suitable voices are used (not crappy pre-recorded ones on v3 in most cases)'); Claude Actors - Firebase Radio Operator (tense tenor, 20s), a new designed voice (was Army (Ryu) on v3, no sheet)",
+   "descriptor": null,
+   "about": "CULLING OPERATION v2: the gun line's young radio operator at Firebase Hagane when the Destroyer-class wall breaks in (st_cl_fb_hit): frantic, raw fear through his discipline.",
+   "refs": []
+  }
+ }
+}

@@ -1,0 +1,1856 @@
+{
+ "id": "sakaigawa",
+ "name": "THE SAKAIGAWA LINE",
+ "name_ja": "境川防衛線",
+ "about": "A front-line map (the Developer 2026-11-27: 'a front line laid down across the map around its halfway line ... behind the line, forests are still green, maybe a few tiny intact towns etc, roads still driveable. Beyond the front line, its bombed out, forests bare, land pitted and cratered, towns and roads destroyed, landscape wrecked ... the layout should be North south ... beta coming from west'). Written by tools/gen_sakaigawa.py: edit that and re-run it. THE LINE runs north-south down the middle (x ~ 0) from the MINAMI-MINE range's foot to the shore; the BETA hold everything west of it, the wrecked country (front_band deep: craters, dead forest, the ruins of KANDA, ONO and NISHIMURA, the Sakaigawa river in no man's land, the OGAMI ridge far out); east of it the land is still green and lived in (YASUDA, MINOSE, FUKUDA; the lateral road, the national road, the FARP, the forward airfield pad). The sea is the north edge. World coordinates as every zone: x east, z south, metres.",
+ "heights": "res://data/zones/sakaigawa_h.bin",
+ "map": "res://data/zones/sakaigawa_map.bin",
+ "seed": 7127,
+ "chaff_allowed": true,
+ "front_band": {
+  "deep": 0.62,
+  "_doc": "THE WRECKED COUNTRY (FrontBand.deep): the war-torn band never thins out on the BETA's side: craters, dead trees and fallow fields to the west edge"
+ },
+ "sea": {
+  "level": 0.0,
+  "colour_deep": [
+   0.07,
+   0.14,
+   0.18
+  ],
+  "colour_shallow": [
+   0.16,
+   0.33,
+   0.32
+  ],
+  "waves": 0.4
+ },
+ "road": [
+  -420.0,
+  5200.0,
+  -160.0,
+  2100.0,
+  -0.7,
+  5200.0
+ ],
+ "road_z": [
+  -11600.0,
+  10800.0
+ ],
+ "terrain": {
+  "base": 46.0,
+  "roll": 8.0,
+  "rough": 3.5
+ },
+ "cover": {
+  "farm": 0.58,
+  "forest": 0.5,
+  "treeline": 900.0,
+  "hill_min": 0.25,
+  "farm_max": 190.0,
+  "trees": 0.6,
+  "tree_near": 90.0,
+  "tree_mid": 240.0,
+  "farm_items": 0.16,
+  "ground_detail": 0.5
+ },
+ "farms": 30,
+ "defences": {
+  "_doc": "THE LINE'S INSTALLATIONS (scripts/seawall_towers.gd, a zone's \"ridge\" sites; the Developer 2026-11-27: 'more fortifications, gun emplacements, radar towers etc really sell the front line aesthetic'): twin-gun batteries dug in ~1 km behind the trenches firing long over them onto the BETA (ridge_front / ridge_reach), radar masts and relay towers on the rises behind. The Laser-class shoot at them when they have a line (lore: advanced technology).",
+  "ridge_front": [
+   -1,
+   0
+  ],
+  "ridge_reach": 3400.0,
+  "ridge": [
+   {
+    "kind": "battery",
+    "at": [
+     1407.0,
+     5900
+    ]
+   },
+   {
+    "kind": "battery",
+    "at": [
+     1082.0,
+     3700
+    ]
+   },
+   {
+    "kind": "battery",
+    "at": [
+     1172.0,
+     1400
+    ]
+   },
+   {
+    "kind": "battery",
+    "at": [
+     1235.0,
+     -1500
+    ]
+   },
+   {
+    "kind": "battery",
+    "at": [
+     877.0,
+     -3800
+    ]
+   },
+   {
+    "kind": "battery",
+    "at": [
+     1197.0,
+     -6100
+    ]
+   },
+   {
+    "kind": "radar",
+    "at": [
+     2300,
+     2500
+    ]
+   },
+   {
+    "kind": "radar",
+    "at": [
+     2600,
+     7200
+    ]
+   },
+   {
+    "kind": "radar",
+    "at": [
+     1900,
+     -5000
+    ]
+   },
+   {
+    "kind": "comm",
+    "at": [
+     3300,
+     900
+    ]
+   },
+   {
+    "kind": "comm",
+    "at": [
+     3600,
+     -2500
+    ]
+   },
+   {
+    "kind": "comm",
+    "at": [
+     2900,
+     5200
+    ]
+   },
+   {
+    "kind": "comm",
+    "at": [
+     3100,
+     -7600
+    ]
+   }
+  ]
+ },
+ "mountain": {
+  "alt0": 300.0,
+  "alt1": 820.0
+ },
+ "features": [
+  {
+   "type": "range",
+   "name": "MINAMI-MINE",
+   "pts": [
+    [
+     -17500,
+     14600
+    ],
+    [
+     -9500,
+     13400
+    ],
+    [
+     -2500,
+     14300
+    ],
+    [
+     4500,
+     13300
+    ],
+    [
+     11000,
+     14000
+    ],
+    [
+     17500,
+     13500
+    ]
+   ],
+   "w": 3600.0,
+   "h": 900.0,
+   "rough": 0.55,
+   "wild": true
+  },
+  {
+   "type": "range",
+   "name": "the OGAMI ridge",
+   "pts": [
+    [
+     -12600,
+     9800
+    ],
+    [
+     -11400,
+     4200
+    ],
+    [
+     -12300,
+     -1500
+    ],
+    [
+     -11200,
+     -6800
+    ],
+    [
+     -12200,
+     -10800
+    ]
+   ],
+   "w": 2300.0,
+   "h": 250.0,
+   "rough": 0.45,
+   "wild": true
+  },
+  {
+   "type": "range",
+   "name": "the rear hills",
+   "pts": [
+    [
+     9800,
+     11200
+    ],
+    [
+     12200,
+     8200
+    ],
+    [
+     10900,
+     5200
+    ],
+    [
+     13600,
+     3000
+    ],
+    [
+     16800,
+     3600
+    ]
+   ],
+   "w": 2600.0,
+   "h": 260.0,
+   "rough": 0.4,
+   "wild": true
+  },
+  {
+   "type": "range",
+   "name": "the rear hills, east",
+   "pts": [
+    [
+     14800,
+     11000
+    ],
+    [
+     16200,
+     7000
+    ]
+   ],
+   "w": 2200.0,
+   "h": 300.0,
+   "rough": 0.4,
+   "wild": true
+  },
+  {
+   "type": "range",
+   "name": "the east downs",
+   "pts": [
+    [
+     11200,
+     -5200
+    ],
+    [
+     13800,
+     -7600
+    ],
+    [
+     12600,
+     -10600
+    ]
+   ],
+   "w": 2200.0,
+   "h": 150.0,
+   "rough": 0.35,
+   "wild": true
+  },
+  {
+   "type": "range",
+   "name": "the south foothills",
+   "pts": [
+    [
+     -10200,
+     10600
+    ],
+    [
+     -6200,
+     9600
+    ],
+    [
+     -2400,
+     10500
+    ],
+    [
+     1800,
+     9700
+    ],
+    [
+     6200,
+     10600
+    ]
+   ],
+   "w": 1700.0,
+   "h": 170.0,
+   "rough": 0.45,
+   "wild": true
+  },
+  {
+   "type": "range",
+   "name": "the far west",
+   "pts": [
+    [
+     -15600,
+     10500
+    ],
+    [
+     -14700,
+     5200
+    ],
+    [
+     -15800,
+     -200
+    ],
+    [
+     -14600,
+     -5600
+    ],
+    [
+     -15500,
+     -11000
+    ]
+   ],
+   "w": 2100.0,
+   "h": 190.0,
+   "rough": 0.45,
+   "wild": true
+  },
+  {
+   "type": "hills",
+   "name": "the country's swells",
+   "rect": [
+    -17000,
+    -12000,
+    17000,
+    12500
+   ],
+   "h": 36.0,
+   "edge": 800.0,
+   "scale": 1500.0
+  },
+  {
+   "type": "basin",
+   "name": "no man's plain",
+   "c": [
+    -5600,
+    0
+   ],
+   "r": 5200.0,
+   "floor": 42.0,
+   "side": 3400.0
+  },
+  {
+   "type": "basin",
+   "name": "the rear plain",
+   "c": [
+    4300,
+    -800
+   ],
+   "r": 4300.0,
+   "floor": 48.0,
+   "side": 3400.0
+  },
+  {
+   "type": "plateau",
+   "name": "knoll: TENJIN",
+   "c": [
+    -5200,
+    3300
+   ],
+   "r": 90.0,
+   "h": 112.0,
+   "edge": 700.0,
+   "wild": "all"
+  },
+  {
+   "type": "plateau",
+   "name": "knoll: KOJIN",
+   "c": [
+    -7600,
+    -900
+   ],
+   "r": 90.0,
+   "h": 120.0,
+   "edge": 750.0,
+   "wild": "all"
+  },
+  {
+   "type": "plateau",
+   "name": "knoll: INARI",
+   "c": [
+    -5400,
+    -3600
+   ],
+   "r": 90.0,
+   "h": 108.0,
+   "edge": 650.0,
+   "wild": "all"
+  },
+  {
+   "type": "plateau",
+   "name": "knoll: MYOKEN",
+   "c": [
+    -8600,
+    2900
+   ],
+   "r": 90.0,
+   "h": 125.0,
+   "edge": 750.0,
+   "wild": "all"
+  },
+  {
+   "type": "plateau",
+   "name": "knoll: SENGEN",
+   "c": [
+    -2900,
+    -6600
+   ],
+   "r": 90.0,
+   "h": 98.0,
+   "edge": 600.0,
+   "wild": "all"
+  },
+  {
+   "type": "plateau",
+   "name": "rise: RADAR HILL",
+   "c": [
+    2300,
+    2500
+   ],
+   "r": 110.0,
+   "h": 128.0,
+   "edge": 800.0,
+   "wild": "edge"
+  },
+  {
+   "type": "plateau",
+   "name": "rise: GUN HILL",
+   "c": [
+    3100,
+    -3300
+   ],
+   "r": 140.0,
+   "h": 112.0,
+   "edge": 800.0,
+   "wild": "edge"
+  },
+  {
+   "type": "plateau",
+   "name": "rise: MINAMI HILL",
+   "c": [
+    2600,
+    7200
+   ],
+   "r": 110.0,
+   "h": 150.0,
+   "edge": 800.0,
+   "wild": "edge"
+  },
+  {
+   "type": "coast",
+   "name": "the north shore",
+   "pts": [
+    [
+     -17500,
+     -12500
+    ],
+    [
+     -12500,
+     -13100
+    ],
+    [
+     -8000,
+     -12600
+    ],
+    [
+     -3500,
+     -12950
+    ],
+    [
+     0,
+     -12700
+    ],
+    [
+     4200,
+     -13000
+    ],
+    [
+     8500,
+     -12600
+    ],
+    [
+     13000,
+     -13050
+    ],
+    [
+     17500,
+     -12700
+    ]
+   ],
+   "sea": [
+    0,
+    -15600
+   ],
+   "beach": 70.0,
+   "dunes": 5.0,
+   "dune_w": 240.0,
+   "plain": 1500.0,
+   "shelf": 800.0,
+   "shelf_depth": 7.0,
+   "depth": 55.0,
+   "wiggle": 110.0,
+   "cliffs": [
+    {
+     "c": [
+      -13500,
+      -13000
+     ],
+     "r": 2600.0,
+     "h": 40.0
+    },
+    {
+     "c": [
+      13500,
+      -13000
+     ],
+     "r": 2800.0,
+     "h": 46.0
+    }
+   ]
+  },
+  {
+   "type": "islands",
+   "name": "offshore",
+   "list": [
+    {
+     "c": [
+      6200,
+      -15200
+     ],
+     "r": 520.0,
+     "h": 38.0
+    },
+    {
+     "c": [
+      -4800,
+      -15400
+     ],
+     "r": 380.0,
+     "h": 26.0
+    },
+    {
+     "c": [
+      11800,
+      -15500
+     ],
+     "r": 300.0,
+     "h": 20.0
+    }
+   ]
+  },
+  {
+   "type": "farp",
+   "id": "farp",
+   "c": [
+    2700,
+    -900
+   ],
+   "r": 110.0,
+   "start": true,
+   "yaw": 90.0
+  },
+  {
+   "type": "pad",
+   "id": "airfield",
+   "c": [
+    12400,
+    -2600
+   ],
+   "r": 60.0,
+   "yaw": 90.0
+  },
+  {
+   "type": "city",
+   "id": "kanda",
+   "name": "KANDA",
+   "name_ja": "神田",
+   "plan": "res://data/cities/sakaigawa_kanda.json",
+   "c": [
+    -4300.0,
+    -300.0
+   ],
+   "r": 403.9,
+   "outline": [
+    [
+     -4659.2,
+     -490.4
+    ],
+    [
+     -4590.3,
+     -495.2
+    ],
+    [
+     -4521.5,
+     -500.0
+    ],
+    [
+     -4452.7,
+     -504.8
+    ],
+    [
+     -4383.8,
+     -509.7
+    ],
+    [
+     -4315.0,
+     -514.5
+    ],
+    [
+     -4246.2,
+     -519.3
+    ],
+    [
+     -4177.3,
+     -524.1
+    ],
+    [
+     -4108.5,
+     -528.9
+    ],
+    [
+     -4039.7,
+     -533.7
+    ],
+    [
+     -3970.8,
+     -538.5
+    ],
+    [
+     -3966.0,
+     -468.7
+    ],
+    [
+     -3961.1,
+     -398.9
+    ],
+    [
+     -3956.2,
+     -329.1
+    ],
+    [
+     -3951.3,
+     -259.2
+    ],
+    [
+     -3946.4,
+     -189.4
+    ],
+    [
+     -3941.5,
+     -119.6
+    ],
+    [
+     -4010.4,
+     -114.8
+    ],
+    [
+     -4079.2,
+     -109.9
+    ],
+    [
+     -4148.0,
+     -105.1
+    ],
+    [
+     -4216.9,
+     -100.3
+    ],
+    [
+     -4285.7,
+     -95.5
+    ],
+    [
+     -4354.5,
+     -90.7
+    ],
+    [
+     -4423.4,
+     -85.9
+    ],
+    [
+     -4492.2,
+     -81.1
+    ],
+    [
+     -4561.0,
+     -76.2
+    ],
+    [
+     -4629.9,
+     -71.4
+    ],
+    [
+     -4634.7,
+     -141.3
+    ],
+    [
+     -4639.6,
+     -211.1
+    ],
+    [
+     -4644.5,
+     -280.9
+    ],
+    [
+     -4649.4,
+     -350.8
+    ],
+    [
+     -4654.3,
+     -420.6
+    ]
+   ],
+   "traffic": false,
+   "cars": false,
+   "ruin": {
+    "houses": 0.92,
+    "big": 0.6,
+    "scarred": 0.95,
+    "core": 0.3,
+    "_doc": "THE RUINED TOWNS (CityBuild._ruin_pick): months under the guns of both sides, worse than TAKANE's"
+   }
+  },
+  {
+   "type": "city",
+   "id": "ono",
+   "name": "ONO",
+   "name_ja": "大野",
+   "plan": "res://data/cities/sakaigawa_ono.json",
+   "c": [
+    -7900.0,
+    -4700.0
+   ],
+   "r": 403.9,
+   "outline": [
+    [
+     -8192.8,
+     -4982.0
+    ],
+    [
+     -8125.3,
+     -4967.7
+    ],
+    [
+     -8057.8,
+     -4953.3
+    ],
+    [
+     -7990.3,
+     -4939.0
+    ],
+    [
+     -7922.8,
+     -4924.6
+    ],
+    [
+     -7855.3,
+     -4910.3
+    ],
+    [
+     -7787.8,
+     -4896.0
+    ],
+    [
+     -7720.3,
+     -4881.6
+    ],
+    [
+     -7652.8,
+     -4867.3
+    ],
+    [
+     -7585.3,
+     -4852.9
+    ],
+    [
+     -7517.8,
+     -4838.6
+    ],
+    [
+     -7532.4,
+     -4770.1
+    ],
+    [
+     -7546.9,
+     -4701.6
+    ],
+    [
+     -7561.5,
+     -4633.2
+    ],
+    [
+     -7576.1,
+     -4564.7
+    ],
+    [
+     -7590.6,
+     -4496.2
+    ],
+    [
+     -7605.2,
+     -4427.8
+    ],
+    [
+     -7672.7,
+     -4442.1
+    ],
+    [
+     -7740.1,
+     -4456.4
+    ],
+    [
+     -7807.6,
+     -4470.8
+    ],
+    [
+     -7875.1,
+     -4485.1
+    ],
+    [
+     -7942.6,
+     -4499.5
+    ],
+    [
+     -8010.1,
+     -4513.8
+    ],
+    [
+     -8077.6,
+     -4528.2
+    ],
+    [
+     -8145.1,
+     -4542.5
+    ],
+    [
+     -8212.6,
+     -4556.9
+    ],
+    [
+     -8280.1,
+     -4571.2
+    ],
+    [
+     -8265.5,
+     -4639.7
+    ],
+    [
+     -8251.0,
+     -4708.1
+    ],
+    [
+     -8236.4,
+     -4776.6
+    ],
+    [
+     -8221.9,
+     -4845.1
+    ],
+    [
+     -8207.3,
+     -4913.6
+    ]
+   ],
+   "traffic": false,
+   "cars": false,
+   "ruin": {
+    "houses": 0.92,
+    "big": 0.6,
+    "scarred": 0.95,
+    "core": 0.3,
+    "_doc": "THE RUINED TOWNS (CityBuild._ruin_pick): months under the guns of both sides, worse than TAKANE's"
+   }
+  },
+  {
+   "type": "city",
+   "id": "nishimura",
+   "name": "NISHIMURA",
+   "name_ja": "西村",
+   "plan": "res://data/cities/sakaigawa_nishimura.json",
+   "c": [
+    -6600.0,
+    5600.0
+   ],
+   "r": 403.9,
+   "outline": [
+    [
+     -6977.1,
+     5448.2
+    ],
+    [
+     -6909.1,
+     5436.2
+    ],
+    [
+     -6841.2,
+     5424.2
+    ],
+    [
+     -6773.2,
+     5412.2
+    ],
+    [
+     -6705.3,
+     5400.2
+    ],
+    [
+     -6637.3,
+     5388.3
+    ],
+    [
+     -6569.4,
+     5376.3
+    ],
+    [
+     -6501.4,
+     5364.3
+    ],
+    [
+     -6433.5,
+     5352.3
+    ],
+    [
+     -6365.5,
+     5340.3
+    ],
+    [
+     -6297.6,
+     5328.4
+    ],
+    [
+     -6285.4,
+     5397.3
+    ],
+    [
+     -6273.3,
+     5466.2
+    ],
+    [
+     -6261.1,
+     5535.2
+    ],
+    [
+     -6249.0,
+     5604.1
+    ],
+    [
+     -6236.8,
+     5673.0
+    ],
+    [
+     -6224.6,
+     5742.0
+    ],
+    [
+     -6292.6,
+     5754.0
+    ],
+    [
+     -6360.5,
+     5765.9
+    ],
+    [
+     -6428.5,
+     5777.9
+    ],
+    [
+     -6496.5,
+     5789.9
+    ],
+    [
+     -6564.4,
+     5801.9
+    ],
+    [
+     -6632.4,
+     5813.9
+    ],
+    [
+     -6700.3,
+     5825.8
+    ],
+    [
+     -6768.3,
+     5837.8
+    ],
+    [
+     -6836.2,
+     5849.8
+    ],
+    [
+     -6904.2,
+     5861.8
+    ],
+    [
+     -6916.3,
+     5792.9
+    ],
+    [
+     -6928.5,
+     5723.9
+    ],
+    [
+     -6940.6,
+     5655.0
+    ],
+    [
+     -6952.8,
+     5586.0
+    ],
+    [
+     -6964.9,
+     5517.1
+    ]
+   ],
+   "traffic": false,
+   "cars": false,
+   "ruin": {
+    "houses": 0.92,
+    "big": 0.6,
+    "scarred": 0.95,
+    "core": 0.3,
+    "_doc": "THE RUINED TOWNS (CityBuild._ruin_pick): months under the guns of both sides, worse than TAKANE's"
+   }
+  },
+  {
+   "type": "city",
+   "id": "yasuda",
+   "name": "YASUDA",
+   "name_ja": "安田",
+   "plan": "res://data/cities/sakaigawa_yasuda.json",
+   "c": [
+    3900.0,
+    4300.0
+   ],
+   "r": 293.0,
+   "outline": [
+    [
+     3649.5,
+     4148.0
+    ],
+    [
+     3702.2,
+     4153.5
+    ],
+    [
+     3754.9,
+     4159.1
+    ],
+    [
+     3807.6,
+     4164.6
+    ],
+    [
+     3860.4,
+     4170.1
+    ],
+    [
+     3913.1,
+     4175.7
+    ],
+    [
+     3965.8,
+     4181.2
+    ],
+    [
+     4018.5,
+     4186.8
+    ],
+    [
+     4071.2,
+     4192.3
+    ],
+    [
+     4123.9,
+     4197.8
+    ],
+    [
+     4176.6,
+     4203.4
+    ],
+    [
+     4172.3,
+     4244.8
+    ],
+    [
+     4167.9,
+     4286.3
+    ],
+    [
+     4163.5,
+     4327.7
+    ],
+    [
+     4159.2,
+     4369.1
+    ],
+    [
+     4154.8,
+     4410.6
+    ],
+    [
+     4150.5,
+     4452.0
+    ],
+    [
+     4097.8,
+     4446.5
+    ],
+    [
+     4045.1,
+     4440.9
+    ],
+    [
+     3992.4,
+     4435.4
+    ],
+    [
+     3939.6,
+     4429.9
+    ],
+    [
+     3886.9,
+     4424.3
+    ],
+    [
+     3834.2,
+     4418.8
+    ],
+    [
+     3781.5,
+     4413.2
+    ],
+    [
+     3728.8,
+     4407.7
+    ],
+    [
+     3676.1,
+     4402.2
+    ],
+    [
+     3623.4,
+     4396.6
+    ],
+    [
+     3627.7,
+     4355.2
+    ],
+    [
+     3632.1,
+     4313.7
+    ],
+    [
+     3636.5,
+     4272.3
+    ],
+    [
+     3640.8,
+     4230.9
+    ],
+    [
+     3645.2,
+     4189.4
+    ]
+   ],
+   "traffic": false,
+   "cars": true
+  },
+  {
+   "type": "city",
+   "id": "minose",
+   "name": "MINOSE",
+   "name_ja": "箕瀬",
+   "plan": "res://data/cities/sakaigawa_minose.json",
+   "c": [
+    7300.0,
+    -700.0
+   ],
+   "r": 403.9,
+   "outline": [
+    [
+     6944.2,
+     -896.6
+    ],
+    [
+     7013.1,
+     -900.3
+    ],
+    [
+     7082.0,
+     -903.9
+    ],
+    [
+     7150.9,
+     -907.5
+    ],
+    [
+     7219.8,
+     -911.1
+    ],
+    [
+     7288.7,
+     -914.7
+    ],
+    [
+     7357.7,
+     -918.3
+    ],
+    [
+     7426.6,
+     -921.9
+    ],
+    [
+     7495.5,
+     -925.5
+    ],
+    [
+     7564.4,
+     -929.2
+    ],
+    [
+     7633.3,
+     -932.8
+    ],
+    [
+     7636.9,
+     -862.9
+    ],
+    [
+     7640.6,
+     -793.0
+    ],
+    [
+     7644.3,
+     -723.0
+    ],
+    [
+     7647.9,
+     -653.1
+    ],
+    [
+     7651.6,
+     -583.2
+    ],
+    [
+     7655.3,
+     -513.3
+    ],
+    [
+     7586.4,
+     -509.7
+    ],
+    [
+     7517.4,
+     -506.1
+    ],
+    [
+     7448.5,
+     -502.5
+    ],
+    [
+     7379.6,
+     -498.9
+    ],
+    [
+     7310.7,
+     -495.3
+    ],
+    [
+     7241.8,
+     -491.7
+    ],
+    [
+     7172.9,
+     -488.1
+    ],
+    [
+     7104.0,
+     -484.4
+    ],
+    [
+     7035.1,
+     -480.8
+    ],
+    [
+     6966.2,
+     -477.2
+    ],
+    [
+     6962.5,
+     -547.1
+    ],
+    [
+     6958.9,
+     -617.0
+    ],
+    [
+     6955.2,
+     -686.9
+    ],
+    [
+     6951.5,
+     -756.8
+    ],
+    [
+     6947.9,
+     -826.7
+    ]
+   ],
+   "traffic": false,
+   "cars": true
+  },
+  {
+   "type": "city",
+   "id": "fukuda",
+   "name": "FUKUDA",
+   "name_ja": "福田",
+   "plan": "res://data/cities/sakaigawa_fukuda.json",
+   "c": [
+    4300.0,
+    -6300.0
+   ],
+   "r": 293.0,
+   "outline": [
+    [
+     4020.2,
+     -6386.9
+    ],
+    [
+     4072.7,
+     -6394.3
+    ],
+    [
+     4125.2,
+     -6401.7
+    ],
+    [
+     4177.6,
+     -6409.0
+    ],
+    [
+     4230.1,
+     -6416.4
+    ],
+    [
+     4282.6,
+     -6423.8
+    ],
+    [
+     4335.1,
+     -6431.2
+    ],
+    [
+     4387.6,
+     -6438.5
+    ],
+    [
+     4440.1,
+     -6445.9
+    ],
+    [
+     4492.5,
+     -6453.3
+    ],
+    [
+     4545.0,
+     -6460.7
+    ],
+    [
+     4550.8,
+     -6419.4
+    ],
+    [
+     4556.6,
+     -6378.1
+    ],
+    [
+     4562.4,
+     -6336.9
+    ],
+    [
+     4568.2,
+     -6295.6
+    ],
+    [
+     4574.0,
+     -6254.4
+    ],
+    [
+     4579.8,
+     -6213.1
+    ],
+    [
+     4527.3,
+     -6205.7
+    ],
+    [
+     4474.8,
+     -6198.3
+    ],
+    [
+     4422.4,
+     -6191.0
+    ],
+    [
+     4369.9,
+     -6183.6
+    ],
+    [
+     4317.4,
+     -6176.2
+    ],
+    [
+     4264.9,
+     -6168.8
+    ],
+    [
+     4212.4,
+     -6161.5
+    ],
+    [
+     4159.9,
+     -6154.1
+    ],
+    [
+     4107.5,
+     -6146.7
+    ],
+    [
+     4055.0,
+     -6139.3
+    ],
+    [
+     4049.2,
+     -6180.6
+    ],
+    [
+     4043.4,
+     -6221.9
+    ],
+    [
+     4037.6,
+     -6263.1
+    ],
+    [
+     4031.8,
+     -6304.4
+    ],
+    [
+     4026.0,
+     -6345.6
+    ]
+   ],
+   "traffic": false,
+   "cars": true
+  },
+  {
+   "type": "road",
+   "name": "the national road",
+   "pts": [
+    [
+     15800,
+     -1500
+    ],
+    [
+     11500,
+     -1100
+    ],
+    [
+     7659.5,
+     -718.8
+    ]
+   ],
+   "w": 9.0,
+   "paved": true
+  },
+  {
+   "type": "road",
+   "name": "the national road, forward",
+   "pts": [
+    [
+     6940.5,
+     -681.2
+    ],
+    [
+     5300,
+     -500
+    ],
+    [
+     2600,
+     -500
+    ],
+    [
+     300,
+     -350
+    ]
+   ],
+   "w": 9.0,
+   "paved": true
+  },
+  {
+   "type": "road",
+   "name": "the old national road",
+   "pts": [
+    [
+     -300,
+     -350
+    ],
+    [
+     -2200,
+     -250
+    ],
+    [
+     -3940.9,
+     -325.1
+    ]
+   ],
+   "w": 9.0,
+   "paved": true
+  },
+  {
+   "type": "road",
+   "name": "the old road west",
+   "pts": [
+    [
+     -4659.1,
+     -274.9
+    ],
+    [
+     -7300,
+     -700
+    ],
+    [
+     -10200,
+     -300
+    ],
+    [
+     -13000,
+     -900
+    ],
+    [
+     -15800,
+     -500
+    ]
+   ],
+   "w": 9.0,
+   "paved": true
+  },
+  {
+   "type": "road",
+   "name": "the Ono road",
+   "pts": [
+    [
+     -4659.1,
+     -274.9
+    ],
+    [
+     -5900,
+     -2300
+    ],
+    [
+     -7547.9,
+     -4625.2
+    ]
+   ],
+   "w": 7.0
+  },
+  {
+   "type": "road",
+   "name": "the Nishimura road",
+   "pts": [
+    [
+     -4659.1,
+     -274.9
+    ],
+    [
+     -5300,
+     2400
+    ],
+    [
+     -6000,
+     4300
+    ],
+    [
+     -6245.5,
+     5537.5
+    ]
+   ],
+   "w": 7.0
+  },
+  {
+   "type": "road",
+   "name": "the Yasuda road",
+   "pts": [
+    [
+     4742.3,
+     4200
+    ],
+    [
+     4168.5,
+     4328.2
+    ]
+   ],
+   "w": 7.0
+  },
+  {
+   "type": "road",
+   "name": "the Yasuda track",
+   "pts": [
+    [
+     3631.5,
+     4271.8
+    ],
+    [
+     2300,
+     4100
+    ],
+    [
+     500,
+     4300
+    ]
+   ],
+   "w": 6.0
+  },
+  {
+   "type": "road",
+   "name": "the Fukuda road",
+   "pts": [
+    [
+     5504.8,
+     -6400
+    ],
+    [
+     4567.4,
+     -6337.6
+    ]
+   ],
+   "w": 7.0
+  },
+  {
+   "type": "road",
+   "name": "the Fukuda track",
+   "pts": [
+    [
+     4032.6,
+     -6262.4
+    ],
+    [
+     2400,
+     -5900
+    ],
+    [
+     400,
+     -5600
+    ]
+   ],
+   "w": 6.0
+  },
+  {
+   "type": "road",
+   "name": "the airfield road",
+   "pts": [
+    [
+     12400,
+     -2500
+    ],
+    [
+     11900,
+     -1700
+    ],
+    [
+     11500,
+     -1100
+    ]
+   ],
+   "w": 7.0
+  },
+  {
+   "type": "river",
+   "name": "the Sakaigawa",
+   "pts": [
+    [
+     -1500,
+     13200
+    ],
+    [
+     -1100,
+     10200
+    ],
+    [
+     -700,
+     7600
+    ],
+    [
+     -1150,
+     5000
+    ],
+    [
+     -800,
+     2400
+    ],
+    [
+     -1000,
+     -300
+    ],
+    [
+     -750,
+     -3000
+    ],
+    [
+     -1150,
+     -5600
+    ],
+    [
+     -850,
+     -8600
+    ],
+    [
+     -1050,
+     -11400
+    ],
+    [
+     -950,
+     -13300
+    ]
+   ],
+   "hw": 20.0,
+   "depth": 4.5,
+   "bank": 150.0
+  }
+ ],
+ "waypoints": {
+  "pad": {
+   "x": 12400.0,
+   "z": -2600.0,
+   "yaw": 90.0,
+   "ground": true,
+   "note": "the forward airfield's TSF pad (the default start)"
+  },
+  "start_1": {
+   "x": 12400.0,
+   "z": -2600.0,
+   "role": "start",
+   "yaw": 90.0,
+   "ground": true,
+   "note": "the forward airfield's pad, 12 km behind the line"
+  },
+  "front_1": {
+   "x": 450.0,
+   "z": 5000.0,
+   "role": "front",
+   "yaw": 90.0,
+   "line": "a",
+   "note": "the line, south"
+  },
+  "front_2": {
+   "x": 275.0,
+   "z": -0.0,
+   "role": "front",
+   "yaw": 90.0,
+   "line": "a",
+   "note": "the line where the national road crosses it"
+  },
+  "front_3": {
+   "x": 50.0,
+   "z": -5000.0,
+   "role": "front",
+   "yaw": 90.0,
+   "line": "a",
+   "note": "the line, north"
+  },
+  "overwatch_radar": {
+   "x": 2300.0,
+   "z": 2500.0,
+   "role": "overwatch",
+   "yaw": 90.0,
+   "note": "RADAR HILL"
+  },
+  "laser_1": {
+   "x": -5200.0,
+   "z": 3300.0,
+   "role": "laser",
+   "note": "knoll: TENJIN"
+  },
+  "laser_2": {
+   "x": -7600.0,
+   "z": -900.0,
+   "role": "laser",
+   "note": "knoll: KOJIN"
+  },
+  "laser_3": {
+   "x": -5400.0,
+   "z": -3600.0,
+   "role": "laser",
+   "note": "knoll: INARI"
+  },
+  "laser_4": {
+   "x": -8600.0,
+   "z": 2900.0,
+   "role": "laser",
+   "note": "knoll: MYOKEN"
+  },
+  "beta_1": {
+   "x": -13500.0,
+   "z": -0.0,
+   "role": "beta",
+   "note": "beyond the OGAMI ridge: where they come from"
+  },
+  "extract_1": {
+   "x": 2700.0,
+   "z": -900.0,
+   "role": "extract",
+   "note": "back behind the line: the FARP"
+  }
+ }
+}

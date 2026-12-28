@@ -1,0 +1,30 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_photo. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "kogarashi",
+   "en": "Wait, nobody move! I got the old camera working! Everyone squeeze in, quick, it's on a timer!",
+   "ja": "待って、みんな動かないで！ あの古いカメラ、直したの！ 早く集まって、タイマー動いてるから！",
+   "vo": "i2_photo_01"
+  },
+  {
+   "who": "tsukikage",
+   "en": "Is it going to catch fire again?",
+   "ja": "また火を噴くの？",
+   "vo": "i2_photo_02"
+  },
+  {
+   "who": "kogarashi",
+   "en": "Probably not!",
+   "ja": "たぶん噴かない！",
+   "vo": "i2_photo_03"
+  },
+  {
+   "who": "hayabusa",
+   "en": "New kid, get in the middle, before she changes her mind.",
+   "ja": "ほら新人、真ん中に入って。小枯の気が変わらないうちに。",
+   "vo": "i2_photo_04",
+   "say": "ほら新人、真ん中に入って。こがらしの気が変わらないうちに。"
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "stage": "comp",
+ "id": "breakdown",
+ "name": "A CONVOY BREAKS DOWN",
+ "about": "A convoy's lead bus dies on the road out with a full load behind it; the crews need time to get it moving, and a pack has seen them. (By road only; by sea: the trapped street.)",
+ "threat": 2,
+ "weight": {
+  "all": 2
+ },
+ "needs": "evac_road",
+ "else": "trapped",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:town.breakdown"
+ },
+ "facts": [
+  {
+   "en": "A CONVOY BROKEN DOWN ON THE ROAD",
+   "ja": "車列が路上で故障",
+   "when": "beat:comp_bd"
+  }
+ ],
+ "formations": [
+  {
+   "group": "bd_pack",
+   "at": "role:town.axes.flank.from",
+   "rx": 220.0,
+   "rz": 160.0,
+   "count": 150,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.7,
+    "warrior": 0.3
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "comp_bd",
+   "objective": "A CONVOY'S IN TROUBLE - GUARD IT",
+   "key": "THEY NEED TIME TO FIX IT - KEEP THE BETA OFF",
+   "waypoint": "evac_breakdown",
+   "marker": "near",
+   "marker_r": 300.0,
+   "marker_label": "CONVOY",
+   "pilot": "fight",
+   "start": "role:town.breakdown",
+   "start_heading": "role:town.axes.flank.near",
+   "lead": {
+    "mode": "fight",
+    "to": "role:town.breakdown",
+    "speed": 40.0
+   },
+   "cues": [
+    [
+     0.0,
+     "evac_breakdown"
+    ],
+    [
+     26.0,
+     "wake",
+     "bd_pack"
+    ],
+    [
+     26.0,
+     "advance",
+     "bd_pack",
+     "role:town.breakdown",
+     18.0,
+     1500.0
+    ]
+   ],
+   "until": {
+    "breakdown_done": true,
+    "t": 170.0
+   },
+   "next": "comp_bd_go"
+  },
+  {
+   "id": "comp_bd_go",
+   "objective": "THEY'RE MOVING AGAIN",
+   "key": "BACK TO THE TOWN",
+   "waypoint": "role:town.hold",
+   "pilot": "fight",
+   "start": "role:town.breakdown",
+   "start_heading": "role:town.hold",
+   "lead": {
+    "mode": "fight",
+    "to": "role:town.hold",
+    "speed": 40.0
+   },
+   "cues": [
+    [
+     0.3,
+     "evac_verdict_bd"
+    ]
+   ],
+   "until": {
+    "cues": 1.0,
+    "t": 15.0
+   },
+   "next": "@next"
+  }
+ ]
+}

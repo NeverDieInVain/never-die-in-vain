@@ -1,0 +1,300 @@
+{
+ "_doc": "GROUND DETAIL / RELIEF comparison scenes (tools/style/detail_shots.sh): loaded with -- --debug-scenes-file=res://tools/style/detail_scenes.json --debug-scene=<id>. Kitayama, clear, no BETA. Positions from GroundDetail's --ground-detail-log.",
+ "presets": [
+  {
+   "zone": "kitayama",
+   "weather": "clear",
+   "category": "WORLD / TERRAIN",
+   "id": "gd_noe",
+   "name": "GROUND DETAIL: NOE",
+   "about": "NOE up the valley from the flyover's start, the chase view.",
+   "start": {
+    "x": -500.0,
+    "z": 10500.0,
+    "yaw": 0.0
+   },
+   "player": {
+    "state": "noe",
+    "speed": 60,
+    "invuln": true,
+    "prey": false
+   },
+   "view": "chase"
+  },
+  {
+   "zone": "kitayama",
+   "weather": "clear",
+   "category": "WORLD / TERRAIN",
+   "id": "gd_hover",
+   "name": "GROUND DETAIL: HOVER 15 M",
+   "about": "Hovering 15 m up, boulders ahead, the cockpit.",
+   "start": {
+    "x": -469.0,
+    "z": 10844.0,
+    "yaw": -0.0
+   },
+   "player": {
+    "state": "hover",
+    "alt": 15,
+    "invuln": true,
+    "prey": false
+   },
+   "view": "cockpit"
+  },
+  {
+   "zone": "kitayama",
+   "weather": "clear",
+   "category": "WORLD / TERRAIN",
+   "id": "gd_foot",
+   "name": "GROUND DETAIL: ON FOOT",
+   "about": "On foot by an old fence, over the shoulder.",
+   "start": {
+    "x": -350.0,
+    "z": 11384.0,
+    "yaw": -0.0
+   },
+   "player": {
+    "state": "foot",
+    "walk": 6,
+    "invuln": true,
+    "prey": false
+   },
+   "view": "foot_chase"
+  },
+  {
+   "zone": "kitayama",
+   "weather": "clear",
+   "category": "WORLD / TERRAIN",
+   "id": "gd_high",
+   "name": "GROUND DETAIL: HIGH",
+   "about": "Hovering 220 m up over the valley, the cockpit.",
+   "start": {
+    "x": -500.0,
+    "z": 10900.0,
+    "yaw": 0.0
+   },
+   "player": {
+    "state": "hover",
+    "alt": 220,
+    "invuln": true,
+    "prey": false
+   },
+   "view": "cockpit"
+  },
+  {
+   "zone": "kitayama",
+   "weather": "clear",
+   "category": "WORLD / TERRAIN",
+   "id": "gd_hill",
+   "name": "GROUND DETAIL: HILLSIDE BOULDERS",
+   "about": "Boulders up a hillside, hovering 20 m, the chase view.",
+   "start": {
+    "x": -5351.0,
+    "z": 10526.9,
+    "yaw": 30.0
+   },
+   "player": {
+    "state": "hover",
+    "alt": 20,
+    "invuln": true,
+    "prey": false
+   },
+   "view": "chase"
+  },
+  {
+   "zone": "kitayama",
+   "weather": "clear",
+   "category": "WORLD / TERRAIN",
+   "id": "gd_shrine",
+   "name": "GROUND DETAIL: ROADSIDE SHRINE",
+   "about": "On foot by a roadside shrine.",
+   "start": {
+    "x": 516.0,
+    "z": 8546.0,
+    "yaw": 90.0
+   },
+   "player": {
+    "state": "foot",
+    "walk": 4,
+    "invuln": true,
+    "prey": false
+   },
+   "view": "foot_chase"
+  },
+  {
+   "zone": "kitayama",
+   "weather": "clear",
+   "category": "WORLD / TERRAIN",
+   "id": "gd_road",
+   "name": "GROUND DETAIL: ROADSIDE",
+   "about": "Standing by the main road: a sign, jizo, a fence, the chase view.",
+   "start": {
+    "x": 451.0,
+    "z": 10509.0,
+    "yaw": -180.0
+   },
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "view": "chase"
+  },
+  {
+   "zone": "kitayama",
+   "weather": "clear",
+   "category": "WORLD / TERRAIN",
+   "id": "gd_fly",
+   "name": "GROUND DETAIL: NOE OVER THE HILLS",
+   "about": "NOE west at speed over the open hills (boulders, walls, poles): pop-in checks.",
+   "start": {
+    "x": -3000.0,
+    "z": 11800.0,
+    "yaw": 90.0
+   },
+   "player": {
+    "state": "noe",
+    "speed": 150,
+    "invuln": true,
+    "prey": false,
+    "boost": true
+   },
+   "view": "chase"
+  },
+  {
+   "zone": "kitayama",
+   "weather": "clear",
+   "category": "WORLD / TERRAIN",
+   "id": "gd_flyover",
+   "name": "GROUND DETAIL: TERRAIN FLYOVER",
+   "about": "As data/debug_scenes.json terrain_flyover: up the valley at NOE speed.",
+   "start": {
+    "x": -500.0,
+    "z": 10500.0,
+    "yaw": 0.0
+   },
+   "player": {
+    "state": "noe",
+    "speed": 190.0,
+    "invuln": true,
+    "boost": true
+   },
+   "view": "chase"
+  },
+  {
+   "zone": "kitayama",
+   "weather": "clear",
+   "category": "WORLD / TERRAIN",
+   "id": "gd_smash",
+   "name": "GROUND DETAIL: SMASH",
+   "about": "Walking the TSF through an old fence (drive it with --realkeys=W@1+20): the client-side smash.",
+   "start": {
+    "x": -312.0,
+    "z": 10700.0,
+    "yaw": 0.0
+   },
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "view": "chase"
+  },
+  {
+   "zone": "kitayama",
+   "weather": "clear",
+   "category": "WORLD / TERRAIN",
+   "id": "gd_smash_farm",
+   "name": "GROUND DETAIL: SMASH (FARM)",
+   "about": "Walking the TSF down a row of straw stacks (drive it with --realkeys=W@1+20): FARM ITEMS in the client-side smash.",
+   "start": {
+    "x": -176.0,
+    "z": -15740.0,
+    "yaw": 0.0
+   },
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "view": "chase"
+  },
+  {
+   "zone": "kitayama",
+   "weather": "clear",
+   "category": "WORLD / TERRAIN",
+   "id": "gd_smash_rocks",
+   "name": "GROUND DETAIL: SMASH (ROCKS)",
+   "about": "Walking the TSF along the edge of a boulder cluster, the stones to its left (drive it with --realkeys=W@1+20): the client-side smash.",
+   "start": {
+    "x": -540.0,
+    "z": 10830.0,
+    "yaw": 0.0
+   },
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "view": "chase"
+  },
+  {
+   "zone": "kitayama",
+   "weather": "clear",
+   "category": "WORLD / TERRAIN",
+   "id": "gd_big_rocks",
+   "name": "BIG ROCKS: A FIELD BOULDER",
+   "about": "Standing 75 m from a big field boulder (scripts/landmark_rocks.gd), the boulder ahead left of the TSF, the chase view (walk into it with --realkeys=W@1+8 from gd_big_rocks_hit): in every ground style.",
+   "start": {
+    "x": -137.0,
+    "z": 11734.0,
+    "yaw": 0.0
+   },
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "view": "chase"
+  },
+  {
+   "zone": "kitayama",
+   "weather": "clear",
+   "category": "WORLD / TERRAIN",
+   "id": "gd_pole_snap",
+   "name": "GROUND DETAIL: POLE SNAPPED",
+   "about": "NOE low into a utility pole (with --keys=C*3@0.2 to hold it down): over SNAP_SPEED it snaps, the top flies on and the stump stays.",
+   "start": {
+    "x": -120.0,
+    "z": 10743.0,
+    "yaw": 90.0
+   },
+   "player": {
+    "state": "noe",
+    "speed": 70,
+    "invuln": true,
+    "prey": false
+   },
+   "view": "chase"
+  },
+  {
+   "zone": "kitayama",
+   "weather": "clear",
+   "category": "WORLD / TERRAIN",
+   "id": "gd_pole_tip",
+   "name": "GROUND DETAIL: POLE KNOCKED OVER",
+   "about": "Walking the TSF into a utility pole (drive it with --realkeys=W@1+3.2; a fixed view: --shot-cam=-300,10790,6,-275,10705,5): under SNAP_SPEED it tips over about its foot and lies there.",
+   "start": {
+    "x": -225.0,
+    "z": 10707.0,
+    "yaw": 90.0
+   },
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "view": "chase"
+  }
+ ]
+}

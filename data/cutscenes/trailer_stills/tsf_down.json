@@ -1,0 +1,120 @@
+{
+ "title": "TRAILER STILL tsf_down",
+ "about": "Kogarashi's machine down, burning",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "kogarashi",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "IMPERIAL WHITE",
+   "number": 6,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      1.5,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 30,
+     "mode": "ground",
+     "pitch": 78
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      1.5,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 40,
+   "area": [
+    60,
+    20
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -40
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -34
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0.5,
+   "do": "boom",
+   "at": [
+    0,
+    3,
+    2
+   ],
+   "size": 10
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    20,
+    8,
+    24
+   ],
+   "look": [
+    0,
+    3,
+    0
+   ],
+   "fov": 42,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    20,
+    8,
+    24
+   ],
+   "look": [
+    0,
+    3,
+    0
+   ],
+   "fov": 42,
+   "roll": 0
+  }
+ ]
+}

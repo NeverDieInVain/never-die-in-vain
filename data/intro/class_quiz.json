@@ -1,0 +1,298 @@
+{
+ "_doc": "Yashiro's review questions (scripts/intro.gd _quiz): each 'ask' line(s), the choices (one ok), her reply to a right answer and the dressing-down for a wrong one. Just for fun: wrong answers are never a game over. vo ids in_quiz_*.",
+ "speakers": {},
+ "questions": [
+  {
+   "ask": [
+    {
+     "who": "yashiro",
+     "en": "A Laser-class group is reported in your sector. What is the first thing you do?",
+     "ja": "担当区域でレーザー級の群れが報告されました。最初にやることは？",
+     "vo": "in_quiz_01"
+    }
+   ],
+   "options": [
+    {
+     "en": "Climb, to get a better look at them.",
+     "ja": "上昇して、よく見えるようにする。",
+     "ok": false
+    },
+    {
+     "en": "Drop to NOE and keep below the ridge line.",
+     "ja": "NOEに降りて、稜線より下に隠れる。",
+     "ok": true
+    },
+    {
+     "en": "Fire chaff and hold your altitude.",
+     "ja": "チャフを撒いて、高度を維持する。",
+     "ok": false
+    }
+   ],
+   "right": [
+    {
+     "who": "yashiro",
+     "en": "Correct. Height is death. They see you, they shoot you, and they don't miss.",
+     "ja": "正解。高度は死です。見られたら撃たれる。そして彼らは外さない。",
+     "vo": "in_quiz_02"
+    }
+   ],
+   "wrong": [
+    {
+     "who": "yashiro",
+     "en": "No. Height is death. If a Laser-class can see you, it has already killed you; it just hasn't finished yet. Down, low, behind the ground. Every time.",
+     "ja": "違います。高度は死です。レーザー級に見られた時点で、あなたはもう死んでいる。まだ終わっていないだけ。低く、地面の陰に。毎回です。",
+     "vo": "in_quiz_03"
+    },
+    {
+     "who": "yashiro",
+     "en": "Write that one in your notebook twice.",
+     "ja": "それはノートに二回書いておきなさい。",
+     "vo": "in_quiz_04"
+    }
+   ]
+  },
+  {
+   "ask": [
+    {
+     "who": "yashiro",
+     "en": "Why do we avoid hovering in a fight?",
+     "ja": "戦闘中、ホバリングを避けるのはなぜ？",
+     "vo": "in_quiz_05"
+    }
+   ],
+   "options": [
+    {
+     "en": "It burns propellant fast, and you're a target that isn't moving.",
+     "ja": "推進剤を大量に食うし、止まった的になるから。",
+     "ok": true
+    },
+    {
+     "en": "It overheats the rifles.",
+     "ja": "ライフルが過熱するから。",
+     "ok": false
+    },
+    {
+     "en": "It's against regulations.",
+     "ja": "規則で禁止されているから。",
+     "ok": false
+    }
+   ],
+   "right": [
+    {
+     "who": "yashiro",
+     "en": "Good. Jump, land, move. Hover only when you have to, and never for long.",
+     "ja": "よろしい。跳んで、降りて、動く。ホバリングは必要なときだけ、短く。",
+     "vo": "in_quiz_06"
+    }
+   ],
+   "wrong": [
+    {
+     "who": "yashiro",
+     "en": "No. Hovering eats your propellant, and a machine hanging still in the air is the easiest target there is. The rifles don't care either way.",
+     "ja": "違います。ホバリングは推進剤を食いつぶすし、宙に止まっている機体はいちばん簡単な的です。ライフルは関係ありません。",
+     "vo": "in_quiz_07"
+    }
+   ]
+  },
+  {
+   "ask": [
+    {
+     "who": "yashiro",
+     "en": "A Tank-class has latched onto your machine's leg. What now?",
+     "ja": "戦車級が機体の脚に取り付きました。どうする？",
+     "vo": "in_quiz_08"
+    }
+   ],
+   "options": [
+    {
+     "en": "Keep flying. It'll fall off on its own.",
+     "ja": "そのまま飛ぶ。そのうち落ちる。",
+     "ok": false
+    },
+    {
+     "en": "Get it off now: a hard manoeuvre to throw it, or the knife.",
+     "ja": "すぐに剥がす。急機動で振り落とすか、ナイフで。",
+     "ok": true
+    },
+    {
+     "en": "Eject before it reaches the cockpit.",
+     "ja": "コックピットに届く前に脱出する。",
+     "ok": false
+    }
+   ],
+   "right": [
+    {
+     "who": "yashiro",
+     "en": "Yes. Right away. One becomes three, three become a pile, and a pile becomes a funeral.",
+     "ja": "そう、すぐに。一匹は三匹になり、三匹は山になり、山は葬式になる。",
+     "vo": "in_quiz_09"
+    }
+   ],
+   "wrong": [
+    {
+     "who": "yashiro",
+     "en": "No. They don't fall off. They chew. One becomes three, three become a pile, and a pile becomes a funeral. You throw it off, or you cut it off, now.",
+     "ja": "違います。落ちません。噛むんです。一匹は三匹に、三匹は山に、山は葬式になる。振り落とすか、切り落とすか。今すぐに。",
+     "vo": "in_quiz_10"
+    },
+    {
+     "who": "shigure",
+     "en": "(very quietly) ...Pile becomes a funeral.",
+     "ja": "（すごく小さな声で）……山は、葬式になる。",
+     "say": "……山は、葬式になる。",
+     "vo": "in_quiz_11"
+    }
+   ]
+  },
+  {
+   "ask": [
+    {
+     "who": "yashiro",
+     "en": "A Destroyer-class is charging you head on. Where do you shoot it?",
+     "ja": "突撃級が正面から突っ込んできます。どこを撃つ？",
+     "vo": "in_quiz_12"
+    }
+   ],
+   "options": [
+    {
+     "en": "Straight into the front plate, before it reaches you.",
+     "ja": "届く前に、正面の装甲に撃ち込む。",
+     "ok": false
+    },
+    {
+     "en": "Get out of its way, then hit the soft back and legs from the side or behind.",
+     "ja": "進路から外れて、横か後ろから柔らかい背中と脚を撃つ。",
+     "ok": true
+    },
+    {
+     "en": "Its eyes.",
+     "ja": "目を撃つ。",
+     "ok": false
+    }
+   ],
+   "right": [
+    {
+     "who": "yashiro",
+     "en": "Exactly. Its front is a wall. Step aside like a matador and shoot it in the back as it goes by.",
+     "ja": "その通り。正面は壁です。闘牛士みたいに横に避けて、通り過ぎる背中を撃つ。",
+     "vo": "in_quiz_13"
+    }
+   ],
+   "wrong": [
+    {
+     "who": "yashiro",
+     "en": "No. The front of a Destroyer-class will stop almost anything you can carry. You step aside, and you shoot its back as it goes by.",
+     "ja": "違います。突撃級の正面は、あなたが持てるほとんどの弾を止めます。横に避けて、通り過ぎる背中を撃つの。",
+     "vo": "in_quiz_14"
+    },
+    {
+     "who": "kogarashi",
+     "en": "(whispering) Eyes! Ha!",
+     "ja": "（小声で）目！　はは！",
+     "say": "目！　はは！",
+     "vo": "in_quiz_15"
+    },
+    {
+     "who": "yashiro",
+     "en": "Kogarashi, you said 'the horns' last week.",
+     "ja": "こがらしさん、先週あなたは『角』って答えたわよ。",
+     "vo": "in_quiz_16"
+    }
+   ]
+  },
+  {
+   "ask": [
+    {
+     "who": "yashiro",
+     "en": "Your flight lead calls 'weapons hold'. What does that mean?",
+     "ja": "小隊長が『ウェポンズ・ホールド』と言いました。意味は？",
+     "vo": "in_quiz_17"
+    }
+   ],
+   "options": [
+    {
+     "en": "Don't fire until the lead frees weapons.",
+     "ja": "隊長が射撃を許可するまで撃たない。",
+     "ok": true
+    },
+    {
+     "en": "Hold your rifle tight; contact is coming.",
+     "ja": "ライフルをしっかり持て、接敵が近い。",
+     "ok": false
+    },
+    {
+     "en": "Fire at Laser-class only.",
+     "ja": "レーザー級だけを撃て。",
+     "ok": false
+    }
+   ],
+   "right": [
+    {
+     "who": "yashiro",
+     "en": "Right. Hold means hold. Your lead can see things you can't.",
+     "ja": "正解。ホールドはホールド。隊長にはあなたに見えないものが見えている。",
+     "vo": "in_quiz_18"
+    }
+   ],
+   "wrong": [
+    {
+     "who": "yashiro",
+     "en": "No. It means you do not fire until your lead frees weapons. Your lead can see things you can't, and one nervous trigger can bring a whole wave down on a flight.",
+     "ja": "違います。隊長が許可するまで撃たないこと。隊長にはあなたに見えないものが見えているし、一発の焦った引き金が、群れ全部を小隊に呼び寄せることもある。",
+     "vo": "in_quiz_19"
+    }
+   ]
+  },
+  {
+   "ask": [
+    {
+     "who": "yashiro",
+     "en": "Last one. What does NOE stand for?",
+     "ja": "最後。NOEは何の略？",
+     "vo": "in_quiz_20"
+    }
+   ],
+   "options": [
+    {
+     "en": "No Operational Engagement.",
+     "ja": "ノー・オペレーショナル・エンゲージメント。",
+     "ok": false
+    },
+    {
+     "en": "Night Observation Equipment.",
+     "ja": "ナイト・オブザベーション・イクイップメント。",
+     "ok": false
+    },
+    {
+     "en": "Nap of the earth: flying as low as the ground will let you.",
+     "ja": "ナップ・オブ・ジ・アース。地面すれすれの低空飛行。",
+     "ok": true
+    }
+   ],
+   "right": [
+    {
+     "who": "yashiro",
+     "en": "Nap of the earth. Good. You'll spend most of your life down there.",
+     "ja": "ナップ・オブ・ジ・アース。よろしい。あなたは人生のほとんどをそこで過ごすことになるわ。",
+     "vo": "in_quiz_21"
+    }
+   ],
+   "wrong": [
+    {
+     "who": "yashiro",
+     "en": "Nap of the earth. Flying as low as the ground lets you. You'll spend most of your flying life down there, so I would like you to at least know its name.",
+     "ja": "ナップ・オブ・ジ・アース。地面が許す限りの低空飛行。あなたは飛行時間のほとんどをそこで過ごすのだから、名前くらいは覚えておいてほしいわね。",
+     "vo": "in_quiz_22"
+    }
+   ]
+  }
+ ],
+ "close": [
+  {
+   "who": "yashiro",
+   "en": "That's enough for today.",
+   "ja": "今日はここまで。",
+   "vo": "in_quiz_23"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "stats": {
+    "rate": 18.0,
+    "dmg": 2.52,
+    "speed": 1420,
+    "spread": 0.00275,
+    "mag": 2000,
+    "spares": 1,
+    "reload": 2.8,
+    "pen": 0.0,
+    "kick": 1.0,
+    "bloom_rounds": 30,
+    "bloom": 1.9,
+    "pellets": 1,
+    "sway": 0.0
+  },
+  "picker": "two_handed"
+}

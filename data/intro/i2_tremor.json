@@ -1,0 +1,30 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_tremor. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "tsukikage",
+   "en": "I went past the ops room earlier. They're picking up tremors in the mountains to the north.",
+   "ja": "さっき作戦室の前を通ったんだけど、北の山地で振動を観測してるって。",
+   "vo": "i2_tremor_01"
+  },
+  {
+   "who": "shirasagi",
+   "en": "A faulty sensor, I'm sure. Nothing gets over those mountains.",
+   "ja": "計器の故障でしょう。あの山を越えられるものなんて、ありませんわ。",
+   "vo": "i2_tremor_02"
+  },
+  {
+   "who": "hayabusa",
+   "en": "They sent a whole regiment north this afternoon, though.",
+   "ja": "そう言うけど、今日の午後に連隊がまるごと北へ行ったじゃん。",
+   "vo": "i2_tremor_03",
+   "say": "そう言うけど、今日のごごに連隊がまるごと北へ行ったじゃん。"
+  },
+  {
+   "who": "kagari",
+   "en": "That's nothing to do with us yet. Eat your rice ball.",
+   "ja": "まだ私たちには関係ないよ。おにぎり食べな。",
+   "vo": "i2_tremor_04"
+  }
+ ]
+}

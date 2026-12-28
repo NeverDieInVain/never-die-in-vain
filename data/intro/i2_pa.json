@@ -1,0 +1,16 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_pa. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "stage": "The PA crackles along the corridors."
+  },
+  {
+   "who": "kurenai",
+   "en": "All cadets, report to the briefing room now. Whoever arrives last cleans the simulator pods.",
+   "ja": "訓練生は全員、今すぐブリーフィングルームへ来い。最後に来た者には、シミュレーターポッドを掃除してもらう。",
+   "vo": "i2_pa_01",
+   "v4_tag": "[wry]",
+   "say": "くんれんせいは全員、今すぐブリーフィングルームへ来い。最後に来た者には、しみゅれーたーポッドを掃除してもらう。"
+  }
+ ]
+}

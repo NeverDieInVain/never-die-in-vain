@@ -1,0 +1,46 @@
+{
+  "name": "AIM-54CPP x4",
+  "about": "4 per side | 3000 m | 575 m/s",
+  "order": 23,
+  "requires_tech": "xb_rack_aim54cpp",
+  "model": "res://xinba/mod_assets/ndiv_racks/aim54cpp.tscn",
+  "issued": true,
+  "missiles": 4,
+  "salvo": 1,
+  "salvo_gap": 0.3,
+  "muzzle": [
+    0,
+    1.4,
+    -3.45
+  ],
+  "lock": {
+    "time_s": 0.4,
+    "max_locks": 6,
+    "per_target": 1,
+    "drop_s": 0.5,
+    "tones": true,
+    "priority": [
+      "laser",
+      "destroyer",
+      "grappler",
+      "tank",
+      "tsf",
+      "warrior"
+    ]
+  },
+  "projectile": {
+    "kind": "missile",
+    "speed": 575,
+    "accel": 200,
+    "launch_speed": 40,
+    "turn": 120,
+    "fuel": 9,
+    "arm": 30,
+    "lock_range": 3000,
+    "lock_cone": 5,
+    "radius": 60,
+    "damage": 240,
+    "falloff": 0.0,
+    "smoke": true
+  }
+}

@@ -1,0 +1,199 @@
+{
+	"_doc": "GAME OPERATIONS sheet for THE HIVE (COAST) on THE HIVE (COAST), at seed 1 and grade B (see OPERATIONS.md). Ids are for \"seed\": 1.",
+	"base": "open_hive_naval",
+	"beats": [
+		"deploy"
+	],
+	"changes": {
+		"active_cap": {
+			"max": 2000,
+			"min": 320
+		},
+		"insertion": [
+			"orbital"
+		],
+		"kill_goal": {
+			"max": 99,
+			"min": 1
+		},
+		"pvp": [
+			"teams",
+			"ffa"
+		],
+		"respawns": {
+			"max": 99,
+			"min": 1,
+			"unlimited": -1
+		},
+		"scale_players": {
+			"max": 8,
+			"min": 1
+		},
+		"squad_style": [
+			"close",
+			"mid",
+			"ranged"
+		],
+		"takeover": [
+			true,
+			false
+		],
+		"time_of_day": [
+			"dawn",
+			"day",
+			"dusk",
+			"night"
+		],
+		"weather": [
+			"clear",
+			"overcast",
+			"rain",
+			"storm",
+			"dusk",
+			"dusk_rain",
+			"fog"
+		]
+	},
+	"fight_beat": "deploy",
+	"flight_start": [
+		0,
+		6800
+	],
+	"front": {
+		"beta_come_from": "nowhere: an open map, with only the BETA you place or send in waves",
+		"home": [
+			0,
+			6800
+		]
+	},
+	"grade": "B",
+	"groups": [],
+	"pace_during": {},
+	"paces": [],
+	"places": [
+		{
+			"at": [
+				0,
+				14000
+			],
+			"kind": "waypoint",
+			"name": "start_1"
+		},
+		{
+			"at": [
+				-14700,
+				5600
+			],
+			"kind": "waypoint",
+			"name": "start_2"
+		},
+		{
+			"at": [
+				1500,
+				14500
+			],
+			"kind": "waypoint",
+			"name": "extract_1"
+		},
+		{
+			"at": [
+				-4000,
+				5300
+			],
+			"kind": "waypoint",
+			"name": "front_1"
+		},
+		{
+			"at": [
+				0,
+				5300
+			],
+			"kind": "waypoint",
+			"name": "front_2"
+		},
+		{
+			"at": [
+				4000,
+				5300
+			],
+			"kind": "waypoint",
+			"name": "front_3"
+		},
+		{
+			"at": [
+				0,
+				-1900
+			],
+			"kind": "waypoint",
+			"name": "laser_1"
+		},
+		{
+			"at": [
+				1650,
+				950
+			],
+			"kind": "waypoint",
+			"name": "laser_2"
+		},
+		{
+			"at": [
+				-1650,
+				950
+			],
+			"kind": "waypoint",
+			"name": "laser_3"
+		},
+		{
+			"at": [
+				3200,
+				3600
+			],
+			"kind": "waypoint",
+			"name": "laser_4"
+		},
+		{
+			"at": [
+				-3400,
+				3300
+			],
+			"kind": "waypoint",
+			"name": "laser_5"
+		},
+		{
+			"at": [
+				2600,
+				3900
+			],
+			"kind": "waypoint",
+			"name": "laser_6"
+		},
+		{
+			"at": [
+				0,
+				0
+			],
+			"kind": "waypoint",
+			"name": "monument"
+		},
+		{
+			"at": [
+				0,
+				12500
+			],
+			"kind": "waypoint",
+			"name": "fleet"
+		},
+		{
+			"at": [
+				0,
+				8000
+			],
+			"kind": "waypoint",
+			"name": "beach"
+		}
+	],
+	"seed": 1,
+	"units": [],
+	"voiced_lines": [],
+	"zone": "hive_naval"
+}

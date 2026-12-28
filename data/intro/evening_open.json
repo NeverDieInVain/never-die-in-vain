@@ -1,0 +1,14 @@
+{
+ "_doc": "The intro (scripts/intro.gd): evening_open. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "Dinner was curry. Hayabusa put hers on the rice. Now the lobby is warm and loud, the windows dark, and the class has spread out across it."
+  },
+  {
+   "who": "ibuki",
+   "en": "Hey! New one! Come and sit down, you've been walking around all day. Do you want a rice cracker? I have rice crackers.",
+   "ja": "おーい、新人さん！　座りなよ、一日中歩きっぱなしでしょ。おせんべい食べる？　あるよ、おせんべい。",
+   "vo": "in_evening_open_01"
+  }
+ ]
+}

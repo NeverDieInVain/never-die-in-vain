@@ -1,0 +1,2975 @@
+{
+ "id": "story_alarm",
+ "name": "THE ALARM",
+ "board_art": "res://assets/board/story_02.png",
+ "name_ja": "警報",
+ "difficulty": "B",
+ "difficulty_name": "STORY",
+ "simulation": false,
+ "story_mission": true,
+ "order": 3,
+ "category": "story",
+ "zone": "kitayama",
+ "start": "pad",
+ "embark": true,
+ "embark_at": 3.4,
+ "weather": "overcast",
+ "player_wing": "TAKA",
+ "weapons_auto": false,
+ "briefer": {
+  "name": "CAPT. KURENAI"
+ },
+ "description": "The klaxon's gone and the class are pilots as of this minute. Abnormal seismic contact has broken the Okuyama line, every wing is going north, and Hotaru Flight is alone at the Kamiyama depot. Follow Captain Kurenai up the valley and get to them.",
+ "steps": [
+  "BOARD",
+  "NORTH",
+  "THE DEPOT"
+ ],
+ "slides": [
+  {
+   "step": -1,
+   "title": "THE ALARM",
+   "show": "overview",
+   "lines": [
+    "al_b1",
+    "al_b2",
+    "al_b3"
+   ]
+  },
+  {
+   "step": 1,
+   "title": "ROUTE",
+   "show": "params",
+   "lines": [
+    "al_b4",
+    "al_b5"
+   ]
+  }
+ ],
+ "briefing": [
+  {
+   "line": "al_b1",
+   "title": "ABNORMAL SEISMIC CONTACT",
+   "cam": {
+    "fit": [
+     [
+      -6400,
+      -14950
+     ],
+     [
+      4000,
+      -14800
+     ],
+     "pad"
+    ],
+    "pad": 1800
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": "base",
+     "kind": "base",
+     "label": "KITAYAMA FORWARD AIRFIELD",
+     "keep": true
+    },
+    {
+     "t": "advance",
+     "from": [
+      5200,
+      -15900
+     ],
+     "to": [
+      1500,
+      -9400
+     ],
+     "col": "red"
+    },
+    {
+     "t": "advance",
+     "from": [
+      -10600,
+      -15900
+     ],
+     "to": [
+      -7600,
+      -8200
+     ],
+     "col": "red"
+    },
+    {
+     "t": "note",
+     "at": [
+      -1500,
+      -15100
+     ],
+     "text": "OKUYAMA LINE: BREACHED",
+     "col": "red"
+    }
+   ]
+  },
+  {
+   "line": "al_b2",
+   "title": "ALL WINGS TO THE NORTH",
+   "cam": {
+    "fit": [
+     "pad",
+     "story:p2"
+    ],
+    "pad": 1600
+   },
+   "do": [
+    {
+     "t": "ally",
+     "at": "pad",
+     "label": "KURENAI'S WING  x9",
+     "kind": "flight",
+     "ly": -18,
+     "delay": 0.8,
+     "keep": true
+    }
+   ]
+  },
+  {
+   "line": "al_b3",
+   "title": "HOTARU FLIGHT",
+   "cam": {
+    "fit": [
+     "story:depot",
+     "story:e3"
+    ],
+    "pad": 1500
+   },
+   "do": [
+    {
+     "t": "objective",
+     "at": "story:depot",
+     "r": 500.0,
+     "label": "KAMIYAMA DEPOT: HOTARU FLIGHT",
+     "keep": true
+    }
+   ]
+  },
+  {
+   "line": "al_b4",
+   "title": "ROUTE",
+   "chip": 1,
+   "cam": {
+    "fit": [
+     "pad",
+     "story:e3"
+    ],
+    "pad": 1500
+   },
+   "params": [
+    "ROUTE",
+    "LASER CLASS"
+   ],
+   "do": [
+    {
+     "t": "route",
+     "id": "north",
+     "pts": [
+      "pad",
+      [
+       2300.0,
+       9000.0
+      ],
+      [
+       1900.0,
+       6500.0
+      ],
+      [
+       1500.0,
+       4300.0
+      ],
+      [
+       1250.0,
+       1800.0
+      ],
+      [
+       850.0,
+       -700.0
+      ],
+      [
+       1050.0,
+       -2600.0
+      ],
+      [
+       1300.0,
+       -3700.0
+      ],
+      [
+       1450.0,
+       -4800.0
+      ],
+      [
+       2500.0,
+       -6300.0
+      ],
+      [
+       3000.0,
+       -7700.0
+      ],
+      [
+       2850.0,
+       -9050.0
+      ]
+     ],
+     "label": "ROUTE",
+     "flight": 9,
+     "keep": true
+    }
+   ]
+  },
+  {
+   "line": "al_b5",
+   "title": "TWO ELEMENTS",
+   "chip": 0,
+   "cam": {
+    "fit": [
+     "pad",
+     "story:o1"
+    ],
+    "pad": 1200
+   },
+   "params": [
+    "FLIGHT",
+    "ORDERS"
+   ],
+   "do": []
+  }
+ ],
+ "params": [
+  [
+   "FLIGHT",
+   "Capt. Kurenai, Kagari (01), Tsukikage (02), Hayabusa (03), you (04). Second element: Shirasagi, Kogarashi, Ibuki, Shigure"
+  ],
+  [
+   "ROUTE",
+   "Airfield > east side of the valley > the Kamiyama depot"
+  ],
+  [
+   "LASER CLASS",
+   "None reported in the valley"
+  ],
+  [
+   "ORDERS",
+   "Relieve Hotaru Flight. Break through anything on the way. Do as Capt. Kurenai says"
+  ]
+ ],
+ "formations": [
+  {
+   "wx": 850.0,
+   "z": -800.0,
+   "rx": 480.0,
+   "rz": 240.0,
+   "count": 60,
+   "nest": 0,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.7,
+    "warrior": 0.27,
+    "grappler": 0.02,
+    "destroyer": 0.01
+   }
+  },
+  {
+   "wx": 300.0,
+   "z": -1250.0,
+   "rx": 420.0,
+   "rz": 260.0,
+   "count": 60,
+   "nest": 0,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.7,
+    "warrior": 0.27,
+    "grappler": 0.02,
+    "destroyer": 0.01
+   }
+  },
+  {
+   "wx": 645.3,
+   "z": -1211.6,
+   "rx": 129.5452518642509,
+   "rz": 84.80684004196354,
+   "count": 48,
+   "nest": 0,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.7,
+    "warrior": 0.27,
+    "grappler": 0.02,
+    "destroyer": 0.01
+   }
+  },
+  {
+   "wx": 365.8,
+   "z": -357.7,
+   "rx": 95.6749463292951,
+   "rz": 73.73119094583309,
+   "count": 43,
+   "nest": 0,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.7,
+    "warrior": 0.27,
+    "grappler": 0.02,
+    "destroyer": 0.01
+   }
+  },
+  {
+   "wx": 901.3,
+   "z": -637.3,
+   "rx": 123.7968987582979,
+   "rz": 74.40728732086627,
+   "count": 50,
+   "nest": 0,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.7,
+    "warrior": 0.27,
+    "grappler": 0.02,
+    "destroyer": 0.01
+   }
+  },
+  {
+   "wx": 869.0,
+   "z": -1020.6,
+   "rx": 120.4054324456645,
+   "rz": 91.74458404131133,
+   "count": 46,
+   "nest": 0,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.7,
+    "warrior": 0.27,
+    "grappler": 0.02,
+    "destroyer": 0.01
+   }
+  },
+  {
+   "wx": 1500.0,
+   "z": -4900.0,
+   "rx": 520.0,
+   "rz": 260.0,
+   "count": 70,
+   "nest": 1,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.62,
+    "warrior": 0.3,
+    "grappler": 0.06,
+    "destroyer": 0.02
+   }
+  },
+  {
+   "wx": 2150.0,
+   "z": -4450.0,
+   "rx": 420.0,
+   "rz": 240.0,
+   "count": 70,
+   "nest": 1,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.62,
+    "warrior": 0.3,
+    "grappler": 0.06,
+    "destroyer": 0.02
+   }
+  },
+  {
+   "wx": 1887.0,
+   "z": -5468.7,
+   "rx": 114.97460328985923,
+   "rz": 76.43185379305666,
+   "count": 43,
+   "nest": 1,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.62,
+    "warrior": 0.3,
+    "grappler": 0.06,
+    "destroyer": 0.02
+   }
+  },
+  {
+   "wx": 1267.5,
+   "z": -5221.0,
+   "rx": 117.16865135185748,
+   "rz": 98.96071496792686,
+   "count": 56,
+   "nest": 1,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.62,
+    "warrior": 0.3,
+    "grappler": 0.06,
+    "destroyer": 0.02
+   }
+  },
+  {
+   "wx": 2052.0,
+   "z": -4654.1,
+   "rx": 88.32168860406402,
+   "rz": 98.8225863826049,
+   "count": 34,
+   "nest": 1,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.62,
+    "warrior": 0.3,
+    "grappler": 0.06,
+    "destroyer": 0.02
+   }
+  },
+  {
+   "wx": 2316.7,
+   "z": -5391.3,
+   "rx": 122.55790005191724,
+   "rz": 81.01458225681318,
+   "count": 42,
+   "nest": 1,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.62,
+    "warrior": 0.3,
+    "grappler": 0.06,
+    "destroyer": 0.02
+   }
+  },
+  {
+   "wx": 1517.3,
+   "z": -5462.8,
+   "rx": 95.69623524068318,
+   "rz": 104.61340001190938,
+   "count": 62,
+   "nest": 1,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.62,
+    "warrior": 0.3,
+    "grappler": 0.06,
+    "destroyer": 0.02
+   }
+  },
+  {
+   "wx": 1500.0,
+   "z": -9400.0,
+   "rx": 55.0,
+   "rz": 45.0,
+   "count": 16,
+   "lasers": 3,
+   "laser_spread": 45.0,
+   "nest": 2,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 1.0
+   }
+  },
+  {
+   "wx": 1180.0,
+   "z": -9720.0,
+   "rx": 55.0,
+   "rz": 45.0,
+   "count": 14,
+   "lasers": 3,
+   "laser_spread": 45.0,
+   "nest": 2,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 1.0
+   }
+  },
+  {
+   "wx": 1840.0,
+   "z": -9740.0,
+   "rx": 55.0,
+   "rz": 45.0,
+   "count": 12,
+   "lasers": 2,
+   "laser_spread": 45.0,
+   "nest": 2,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 1.0
+   }
+  },
+  {
+   "wx": 1500.0,
+   "z": -9500.0,
+   "rx": 700.0,
+   "rz": 480.0,
+   "count": 55,
+   "nest": 3,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.69,
+    "grappler": 0.26,
+    "destroyer": 0.0,
+    "warrior": 0.05
+   }
+  },
+  {
+   "wx": 900.0,
+   "z": -10000.0,
+   "rx": 520.0,
+   "rz": 300.0,
+   "count": 55,
+   "nest": 3,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.69,
+    "grappler": 0.26,
+    "destroyer": 0.0,
+    "warrior": 0.05
+   }
+  },
+  {
+   "wx": 2250.0,
+   "z": -9300.0,
+   "rx": 420.0,
+   "rz": 300.0,
+   "count": 55,
+   "nest": 3,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.69,
+    "grappler": 0.26,
+    "destroyer": 0.0,
+    "warrior": 0.05
+   }
+  },
+  {
+   "wx": 581.0,
+   "z": -9236.0,
+   "rx": 128.6008893599012,
+   "rz": 82.37657942712417,
+   "count": 45,
+   "nest": 3,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.68,
+    "grappler": 0.25,
+    "destroyer": 0.017,
+    "warrior": 0.053
+   }
+  },
+  {
+   "wx": 802.3,
+   "z": -9609.9,
+   "rx": 92.73928411640578,
+   "rz": 87.60046074479786,
+   "count": 53,
+   "nest": 3,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.68,
+    "grappler": 0.25,
+    "destroyer": 0.017,
+    "warrior": 0.053
+   }
+  },
+  {
+   "wx": 1910.5,
+   "z": -9081.3,
+   "rx": 112.55087331958755,
+   "rz": 97.5405129179141,
+   "count": 41,
+   "nest": 3,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.68,
+    "grappler": 0.25,
+    "destroyer": 0.017,
+    "warrior": 0.053
+   }
+  },
+  {
+   "wx": 540.2,
+   "z": -9658.2,
+   "rx": 117.56223748565411,
+   "rz": 87.38035749011898,
+   "count": 32,
+   "nest": 3,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.68,
+    "grappler": 0.25,
+    "destroyer": 0.017,
+    "warrior": 0.053
+   }
+  },
+  {
+   "wx": 1282.0,
+   "z": -8986.3,
+   "rx": 116.47036679834922,
+   "rz": 82.41738835670117,
+   "count": 56,
+   "nest": 3,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.68,
+    "grappler": 0.25,
+    "destroyer": 0.017,
+    "warrior": 0.053
+   }
+  }
+ ],
+ "story": {
+  "_doc": "THE ALARM: written by tools/intro/gen_alarm.py. FIREFLIES' day from Kurenai's class, straight after the new intro's klaxon. Hotaru's own lines (st_hq_court, st_s1_cut, st_s1_heading, st_cp_ceiling) heard over the net, the same Laser-class group that shoots Tachibana down.",
+  "title": "THE ALARM",
+  "debrief_title": "THE ALARM",
+  "debrief_sub": "TOO LATE   間に合わず",
+  "player_label": "04",
+  "zoom_who": "KURENAI",
+  "start": "pad",
+  "start_heading": "runway_n",
+  "player_spot": [
+   0.0,
+   0.0
+  ],
+  "hangar": {
+   "_doc": "Tutorial 2's hangar start (scripts/hangar_base.gd): the eight cadets in the bays, Kurenai already out on the apron at the head of the line.",
+   "at": [
+    1950.0,
+    11920.0
+   ],
+   "face": 0.0,
+   "column": [
+    "01",
+    "02",
+    "03",
+    "ME",
+    "C5",
+    "C6",
+    "C7",
+    "C8"
+   ],
+   "boarding": {
+    "01": -1.0,
+    "02": 0.8,
+    "C5": 2.0,
+    "03": 3.4,
+    "C7": 4.6,
+    "C6": 6.0,
+    "C8": 7.2
+   },
+   "walk_in": {
+    "C7": 4.0,
+    "C6": 9.0,
+    "C8": 12.0
+   },
+   "apron": "pad",
+   "apron_heading": "runway_n",
+   "base": {
+    "seed": 7,
+    "props": [
+     {
+      "type": "command",
+      "at": [
+       2065.0,
+       11885.0
+      ],
+      "face": 270.0,
+      "h": 16.0
+     },
+     {
+      "type": "ammo",
+      "at": [
+       1785.0,
+       12075.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "autocannon",
+      "at": [
+       2250.0,
+       10960.0
+      ],
+      "face": 0.0,
+      "elev": 25.0
+     },
+     {
+      "type": "autocannon",
+      "at": [
+       1500.0,
+       10960.0
+      ],
+      "face": 0.0,
+      "elev": 15.0
+     },
+     {
+      "type": "autocannon",
+      "at": [
+       2250.0,
+       13040.0
+      ],
+      "face": 180.0,
+      "elev": 20.0
+     },
+     {
+      "type": "searchlight",
+      "at": [
+       2295.0,
+       10905.0
+      ],
+      "face": 45.0
+     },
+     {
+      "type": "searchlight",
+      "at": [
+       1455.0,
+       10905.0
+      ],
+      "face": 315.0
+     },
+     {
+      "type": "searchlight",
+      "at": [
+       1455.0,
+       13095.0
+      ],
+      "face": 225.0
+     },
+     {
+      "type": "searchlight",
+      "at": [
+       2295.0,
+       13095.0
+      ],
+      "face": 135.0
+     },
+     {
+      "type": "searchlight",
+      "at": [
+       1868.0,
+       11895.0
+      ],
+      "face": 0.0,
+      "h": 10.0
+     },
+     {
+      "type": "searchlight",
+      "at": [
+       2032.0,
+       11895.0
+      ],
+      "face": 0.0,
+      "h": 10.0
+     },
+     {
+      "type": "gate",
+      "at": [
+       1950.0,
+       13110.0
+      ],
+      "face": 180.0
+     },
+     {
+      "type": "wall",
+      "at": [
+       1962.0,
+       13106.0
+      ],
+      "to": [
+       2030.0,
+       13106.0
+      ]
+     },
+     {
+      "type": "wall",
+      "at": [
+       1938.0,
+       13106.0
+      ],
+      "to": [
+       1870.0,
+       13106.0
+      ]
+     },
+     {
+      "type": "sign",
+      "at": [
+       1936.0,
+       13096.0
+      ],
+      "face": 180.0,
+      "col": "#c8302a"
+     },
+     {
+      "type": "road",
+      "w": 9.0,
+      "pts": [
+       [
+        1950.0,
+        13140.0
+       ],
+       [
+        1950.0,
+        12550.0
+       ],
+       [
+        1950.0,
+        12300.0
+       ],
+       [
+        1950.0,
+        12220.0
+       ],
+       [
+        1950.0,
+        12090.0
+       ]
+      ]
+     },
+     {
+      "type": "road",
+      "w": 8.0,
+      "pts": [
+       [
+        1820.0,
+        12090.0
+       ],
+       [
+        2070.0,
+        12090.0
+       ],
+       [
+        2070.0,
+        12220.0
+       ],
+       [
+        1820.0,
+        12220.0
+       ],
+       [
+        1820.0,
+        12090.0
+       ]
+      ]
+     },
+     {
+      "type": "road",
+      "w": 8.0,
+      "pts": [
+       [
+        1750.0,
+        12300.0
+       ],
+       [
+        2090.0,
+        12300.0
+       ],
+       [
+        2090.0,
+        12550.0
+       ],
+       [
+        1750.0,
+        12550.0
+       ],
+       [
+        1750.0,
+        12300.0
+       ]
+      ]
+     },
+     {
+      "type": "road",
+      "w": 8.0,
+      "pts": [
+       [
+        1820.0,
+        12090.0
+       ],
+       [
+        1560.0,
+        12090.0
+       ],
+       [
+        1560.0,
+        12220.0
+       ]
+      ]
+     },
+     {
+      "type": "road",
+      "w": 8.0,
+      "pts": [
+       [
+        2070.0,
+        12090.0
+       ],
+       [
+        2070.0,
+        11940.0
+       ]
+      ]
+     },
+     {
+      "type": "road",
+      "w": 7.0,
+      "pts": [
+       [
+        2270.0,
+        11000.0
+       ],
+       [
+        2270.0,
+        13000.0
+       ],
+       [
+        1480.0,
+        13000.0
+       ],
+       [
+        1480.0,
+        11000.0
+       ],
+       [
+        2270.0,
+        11000.0
+       ]
+      ]
+     },
+     {
+      "type": "sign",
+      "at": [
+       1942.0,
+       12104.0
+      ],
+      "face": 180.0,
+      "col": "#e8e6dc",
+      "n": "4"
+     },
+     {
+      "type": "sign",
+      "at": [
+       1810.0,
+       12102.0
+      ],
+      "face": 90.0,
+      "col": "#2a5ca8"
+     },
+     {
+      "type": "sign",
+      "at": [
+       2058.0,
+       11952.0
+      ],
+      "face": 180.0,
+      "col": "#e0b020"
+     },
+     {
+      "type": "barracks",
+      "at": [
+       1540.0,
+       11980.0
+      ],
+      "face": 90.0,
+      "len": 40.0,
+      "wid": 12.0,
+      "floors": 2
+     },
+     {
+      "type": "barracks",
+      "at": [
+       1540.0,
+       12040.0
+      ],
+      "face": 90.0,
+      "len": 40.0,
+      "wid": 12.0,
+      "floors": 2
+     },
+     {
+      "type": "barracks",
+      "at": [
+       1540.0,
+       12100.0
+      ],
+      "face": 90.0,
+      "len": 40.0,
+      "wid": 12.0,
+      "floors": 3
+     },
+     {
+      "type": "mess",
+      "at": [
+       1610.0,
+       12190.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "water_tower",
+      "at": [
+       1500.0,
+       12200.0
+      ],
+      "h": 20.0
+     },
+     {
+      "type": "mast",
+      "at": [
+       1590.0,
+       12140.0
+      ],
+      "h": 24.0
+     },
+     {
+      "type": "tent",
+      "at": [
+       1778.0,
+       12162.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "tent",
+      "at": [
+       1790.0,
+       12162.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "tent",
+      "at": [
+       1802.0,
+       12162.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "shed",
+      "at": [
+       1690.0,
+       12000.0
+      ],
+      "face": 90.0,
+      "len": 26.0,
+      "h": 13.0
+     },
+     {
+      "type": "shed",
+      "at": [
+       1690.0,
+       12045.0
+      ],
+      "face": 90.0,
+      "len": 26.0,
+      "h": 13.0
+     },
+     {
+      "type": "container",
+      "at": [
+       1690.0,
+       12110.0
+      ],
+      "face": 90.0,
+      "n": 3
+     },
+     {
+      "type": "container",
+      "at": [
+       1660.0,
+       12112.0
+      ],
+      "face": 90.0,
+      "n": 2
+     },
+     {
+      "type": "container",
+      "at": [
+       2090.0,
+       12110.0
+      ],
+      "face": 0.0,
+      "n": 4
+     },
+     {
+      "type": "generator",
+      "at": [
+       2000.0,
+       12015.0
+      ],
+      "face": 270.0
+     },
+     {
+      "type": "generator",
+      "at": [
+       1898.0,
+       11970.0
+      ],
+      "face": 90.0
+     },
+     {
+      "type": "bowser",
+      "at": [
+       2020.0,
+       12045.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "bowser",
+      "at": [
+       1800.0,
+       12600.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "bowser",
+      "at": [
+       1815.0,
+       12600.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "cart",
+      "at": [
+       1910.0,
+       11898.0
+      ],
+      "face": 20.0
+     },
+     {
+      "type": "cart",
+      "at": [
+       2038.0,
+       11902.0
+      ],
+      "face": 300.0
+     },
+     {
+      "type": "fuel_tank",
+      "at": [
+       1830.0,
+       12670.0
+      ],
+      "r": 6.0,
+      "h": 10.0
+     },
+     {
+      "type": "fuel_tank",
+      "at": [
+       1860.0,
+       12670.0
+      ],
+      "r": 6.0,
+      "h": 10.0
+     },
+     {
+      "type": "wall",
+      "at": [
+       1815.0,
+       12650.0
+      ],
+      "to": [
+       1875.0,
+       12650.0
+      ]
+     },
+     {
+      "type": "radar",
+      "at": [
+       2230.0,
+       11200.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "radar",
+      "at": [
+       2040.0,
+       11300.0
+      ],
+      "face": 300.0
+     },
+     {
+      "type": "mast",
+      "at": [
+       2050.0,
+       11340.0
+      ],
+      "h": 22.0
+     },
+     {
+      "type": "mast",
+      "at": [
+       2110.0,
+       11335.0
+      ],
+      "h": 18.0
+     },
+     {
+      "type": "crates",
+      "at": [
+       1912.0,
+       11908.0
+      ],
+      "face": 10.0
+     },
+     {
+      "type": "crates",
+      "at": [
+       1988.0,
+       11908.0
+      ],
+      "face": 80.0
+     },
+     {
+      "type": "crates",
+      "at": [
+       2018.0,
+       11955.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "crates",
+      "at": [
+       2078.0,
+       12045.0
+      ],
+      "face": 30.0
+     },
+     {
+      "type": "crates",
+      "at": [
+       2053.0,
+       11868.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "crates",
+      "at": [
+       1805.0,
+       12060.0
+      ],
+      "face": 60.0
+     },
+     {
+      "type": "bags",
+      "at": [
+       2020.0,
+       11940.0
+      ],
+      "to": [
+       2020.0,
+       11972.0
+      ],
+      "h": 1.2
+     },
+     {
+      "type": "bags",
+      "at": [
+       1855.0,
+       11830.0
+      ],
+      "to": [
+       1855.0,
+       11870.0
+      ],
+      "h": 1.4
+     },
+     {
+      "type": "wall",
+      "at": [
+       2084.0,
+       11940.0
+      ],
+      "to": [
+       2084.0,
+       12060.0
+      ]
+     }
+    ],
+    "soldiers": [
+     {
+      "at": [
+       1885.0,
+       11875.0
+      ],
+      "n": 5,
+      "r": 4.0,
+      "pose": "pass",
+      "face": 90.0
+     },
+     {
+      "at": [
+       2025.0,
+       11880.0
+      ],
+      "n": 5,
+      "r": 4.0,
+      "pose": "pass",
+      "face": 270.0
+     },
+     {
+      "at": [
+       2062.0,
+       11892.0
+      ],
+      "n": 6,
+      "r": 7.0,
+      "pose": "mix"
+     },
+     {
+      "at": [
+       2050.0,
+       11990.0
+      ],
+      "n": 6,
+      "r": 14.0,
+      "pose": "mix"
+     },
+     {
+      "at": [
+       2035.0,
+       11950.0
+      ],
+      "n": 2,
+      "r": 3.0,
+      "pose": "walk",
+      "face": 180.0,
+      "run": 70.0
+     },
+     {
+      "at": [
+       1860.0,
+       11990.0
+      ],
+      "n": 4,
+      "r": 10.0,
+      "pose": "mix"
+     },
+     {
+      "at": [
+       1950.0,
+       13100.0
+      ],
+      "n": 4,
+      "r": 5.0,
+      "pose": "idle",
+      "face": 180.0
+     },
+     {
+      "at": [
+       1785.0,
+       12075.0
+      ],
+      "n": 3,
+      "r": 4.0,
+      "pose": "load"
+     },
+     {
+      "at": [
+       2250.0,
+       10964.0
+      ],
+      "n": 3,
+      "r": 3.0,
+      "pose": "idle",
+      "face": 0.0
+     },
+     {
+      "at": [
+       1500.0,
+       10964.0
+      ],
+      "n": 3,
+      "r": 3.0,
+      "pose": "idle",
+      "face": 0.0
+     },
+     {
+      "at": [
+       2250.0,
+       13036.0
+      ],
+      "n": 3,
+      "r": 3.0,
+      "pose": "idle",
+      "face": 180.0
+     },
+     {
+      "at": [
+       1790.0,
+       12178.0
+      ],
+      "n": 5,
+      "r": 8.0,
+      "pose": "mix"
+     },
+     {
+      "at": [
+       1460.0,
+       11200.0
+      ],
+      "n": 2,
+      "r": 3.0,
+      "pose": "walk",
+      "face": 180.0,
+      "run": 300.0
+     },
+     {
+      "at": [
+       2290.0,
+       11700.0
+      ],
+      "n": 2,
+      "r": 3.0,
+      "pose": "walk",
+      "face": 180.0,
+      "run": 400.0
+     },
+     {
+      "at": [
+       1850.0,
+       13090.0
+      ],
+      "n": 2,
+      "r": 3.0,
+      "pose": "walk",
+      "face": 90.0,
+      "run": 300.0
+     },
+     {
+      "at": [
+       2090.0,
+       11835.0
+      ],
+      "n": 4,
+      "r": 6.0,
+      "pose": "idle",
+      "face": 270.0
+     },
+     {
+      "at": [
+       1575.0,
+       12040.0
+      ],
+      "n": 5,
+      "r": 10.0,
+      "pose": "mix"
+     },
+     {
+      "at": [
+       1610.0,
+       12172.0
+      ],
+      "n": 6,
+      "r": 9.0,
+      "pose": "idle",
+      "face": 0.0
+     },
+     {
+      "at": [
+       1560.0,
+       12140.0
+      ],
+      "n": 2,
+      "r": 3.0,
+      "pose": "walk",
+      "face": 0.0,
+      "run": 120.0
+     },
+     {
+      "at": [
+       1705.0,
+       12020.0
+      ],
+      "n": 4,
+      "r": 8.0,
+      "pose": "load"
+     }
+    ]
+   }
+  },
+  "lasers_secret": true,
+  "follow": {
+   "_doc": "Nobody waits (story.gd _follow): Kurenai calls you in, sharper each time, then slaves your machine to hers. 'leash' beats (the overwatch) hold you to the wing too.",
+   "who": "KU",
+   "r": 500.0,
+   "ring_r": 750.0,
+   "back_r": 280.0,
+   "after": 4.0,
+   "every": 9.0,
+   "forgive": 45.0,
+   "say": [
+    "st_ml_ku_form_a",
+    "st_ml_ku_form_b",
+    "st_ml_ku_form_c",
+    "st_ml_ku_slave_warn"
+   ],
+   "slave": {
+    "say": "st_ml_ku_slave",
+    "release": "st_ml_ku_slave_off",
+    "label": "KURENAI",
+    "min": 6.0,
+    "max": 45.0,
+    "hold": 1.5
+   }
+  },
+  "death_debrief": 9.0,
+  "success_endings": [
+   "A"
+  ],
+  "points": {
+   "o1": [
+    2300.0,
+    9000.0
+   ],
+   "o2": [
+    1900.0,
+    6500.0
+   ],
+   "o3": [
+    1500.0,
+    4300.0
+   ],
+   "p1_app": [
+    1250.0,
+    1800.0
+   ],
+   "p1": [
+    850.0,
+    -700.0
+   ],
+   "o5": [
+    1050.0,
+    -2600.0
+   ],
+   "p2_app": [
+    1300.0,
+    -3700.0
+   ],
+   "p2": [
+    1450.0,
+    -4800.0
+   ],
+   "e1": [
+    2500.0,
+    -6300.0
+   ],
+   "e2": [
+    3000.0,
+    -7700.0
+   ],
+   "e3": [
+    2850.0,
+    -9050.0
+   ],
+   "lz_group": [
+    1500.0,
+    -9400.0
+   ],
+   "h1": [
+    1150.0,
+    -10650.0
+   ],
+   "h2": [
+    -50.0,
+    -10300.0
+   ],
+   "h3": [
+    -650.0,
+    -8700.0
+   ],
+   "h4": [
+    -450.0,
+    -6500.0
+   ],
+   "h5": [
+    300.0,
+    -4300.0
+   ],
+   "h6": [
+    150.0,
+    -1800.0
+   ],
+   "h7": [
+    550.0,
+    1200.0
+   ],
+   "h8": [
+    1150.0,
+    4300.0
+   ],
+   "h9": [
+    1500.0,
+    6200.0
+   ],
+   "line": [
+    1500.0,
+    7100.0
+   ],
+   "depot": [
+    -6400.0,
+    -13350.0
+   ],
+   "home": "pad"
+  },
+  "groups": {
+   "pack1": 0,
+   "pack2": 1,
+   "lasers": 2,
+   "screen": 3
+  },
+  "radio_extra": [
+   "HQ",
+   "S1"
+  ],
+  "radio_command": [
+   "st_ml_ku_fourdown",
+   "st_ml_ku_eject",
+   "st_ml_ku_slave"
+  ],
+  "alias": {
+   "react_down_01": [
+    "react_down_01_KU",
+    "react_down_01"
+   ],
+   "react_down_02": [
+    "react_down_02_KU",
+    "react_down_02"
+   ],
+   "react_down_03": [
+    "react_down_03_KU",
+    "react_down_03"
+   ],
+   "grief_KUa": [
+    "st_ml_ku_grief_a"
+   ],
+   "grief_KUb": [
+    "st_ml_ku_grief_b"
+   ],
+   "grief_01a": [
+    "st_ml_01_grief_a"
+   ],
+   "grief_01b": [
+    "st_ml_01_grief_b"
+   ],
+   "grief_02a": [
+    "st_ml_02_grief_a"
+   ],
+   "grief_02b": [
+    "st_ml_02_grief_b"
+   ],
+   "grief_03a": [
+    "st_ml_03_grief_a"
+   ],
+   "grief_03b": [
+    "st_ml_03_grief_b"
+   ],
+   "cp_down_four": [
+    "cp_down_four_{flight}",
+    "cp_down_four"
+   ],
+   "signal_lost_04": [
+    "signal_lost_04_{flight}",
+    "signal_lost_04"
+   ],
+   "down_four_a": [],
+   "eject_four": [],
+   "sd_four": [],
+   "jumplost_four": []
+  },
+  "beta_speed": 1.15,
+  "cp_casualty_reports": false,
+  "radio_tail": 0.4,
+  "flight": [
+   {
+    "slot": 11,
+    "cs": "KU",
+    "label": "KU",
+    "name": "CAPT. KURENAI",
+    "park": [
+     -140.0,
+     0.0
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flank": [
+     0.0,
+     0.0,
+     -40.0
+    ],
+    "livery": 4,
+    "tough": true,
+    "class": "ACE",
+    "skill": {
+     "drift": 0.5,
+     "steer": 1.2,
+     "damp": 1.2,
+     "fidget": 0.3,
+     "flank": 0.0
+    }
+   },
+   {
+    "slot": 1,
+    "cs": "01",
+    "label": "01",
+    "name": "KAGARI",
+    "park": [
+     -105.0,
+     0.0
+    ],
+    "offset": [
+     -80.0,
+     0.0,
+     70.0
+    ],
+    "flank": [
+     -70.0,
+     0.0,
+     0.0
+    ],
+    "tough": true,
+    "skill": {
+     "drift": 1.0,
+     "steer": 1.0,
+     "damp": 1.0,
+     "fidget": 0.6
+    }
+   },
+   {
+    "slot": 2,
+    "cs": "02",
+    "label": "02",
+    "name": "TSUKIKAGE",
+    "park": [
+     -70.0,
+     0.0
+    ],
+    "offset": [
+     80.0,
+     0.0,
+     70.0
+    ],
+    "flank": [
+     70.0,
+     0.0,
+     0.0
+    ],
+    "tough": true,
+    "skill": {
+     "drift": 1.0,
+     "steer": 1.0,
+     "damp": 1.0,
+     "fidget": 0.6
+    }
+   },
+   {
+    "slot": 3,
+    "cs": "03",
+    "label": "03",
+    "name": "HAYABUSA",
+    "park": [
+     -35.0,
+     0.0
+    ],
+    "offset": [
+     160.0,
+     0.0,
+     140.0
+    ],
+    "flank": [
+     0.0,
+     0.0,
+     70.0
+    ],
+    "tough": true,
+    "skill": {
+     "drift": 1.0,
+     "steer": 1.0,
+     "damp": 1.0,
+     "fidget": 0.6
+    }
+   },
+   {
+    "slot": 5,
+    "cs": "C5",
+    "label": "05",
+    "name": "SHIRASAGI",
+    "park": [
+     35.0,
+     0.0
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     240.0
+    ],
+    "flank": [
+     0.0,
+     0.0,
+     130.0
+    ],
+    "tough": true,
+    "skill": {
+     "drift": 1.0,
+     "steer": 1.0,
+     "damp": 1.0,
+     "fidget": 0.6
+    }
+   },
+   {
+    "slot": 6,
+    "cs": "C6",
+    "label": "06",
+    "name": "KOGARASHI",
+    "park": [
+     70.0,
+     0.0
+    ],
+    "offset": [
+     -90.0,
+     0.0,
+     300.0
+    ],
+    "flank": [
+     -120.0,
+     0.0,
+     120.0
+    ],
+    "tough": true,
+    "skill": {
+     "drift": 1.0,
+     "steer": 1.0,
+     "damp": 1.0,
+     "fidget": 0.6
+    }
+   },
+   {
+    "slot": 7,
+    "cs": "C7",
+    "label": "07",
+    "name": "IBUKI",
+    "park": [
+     105.0,
+     0.0
+    ],
+    "offset": [
+     90.0,
+     0.0,
+     300.0
+    ],
+    "flank": [
+     120.0,
+     0.0,
+     120.0
+    ],
+    "tough": true,
+    "skill": {
+     "drift": 1.0,
+     "steer": 1.0,
+     "damp": 1.0,
+     "fidget": 0.6
+    }
+   },
+   {
+    "slot": 8,
+    "cs": "C8",
+    "label": "08",
+    "name": "SHIGURE",
+    "park": [
+     140.0,
+     0.0
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     360.0
+    ],
+    "flank": [
+     0.0,
+     0.0,
+     190.0
+    ],
+    "tough": true,
+    "skill": {
+     "drift": 1.0,
+     "steer": 1.0,
+     "damp": 1.0,
+     "fidget": 0.6
+    }
+   }
+  ],
+  "beats": [
+   {
+    "id": "hangar",
+    "objective": "BOARD YOUR TSF",
+    "key": "",
+    "waypoint": "pad",
+    "pilot": "wait",
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.0,
+      "safeties",
+      "safe",
+      "quiet"
+     ],
+     [
+      0.0,
+      "music",
+      "res://audio/lounge_music/NDIV-briefingroom1.mp3",
+      0.0,
+      0.0,
+      142.5,
+      -2.0,
+      3.0
+     ],
+     [
+      0.3,
+      "say",
+      "st_al_cp_board"
+     ],
+     [
+      0.3,
+      "say",
+      "st_al_c6_lift"
+     ],
+     [
+      0.3,
+      "say",
+      "st_al_c8_hands"
+     ],
+     [
+      0.3,
+      "say",
+      "st_al_c7_hands"
+     ],
+     [
+      0.3,
+      "say",
+      "st_al_03_loud"
+     ],
+     [
+      0.3,
+      "say",
+      "st_al_02_same"
+     ]
+    ],
+    "until": {
+     "boarded": 0.3
+    },
+    "next": "moveout"
+   },
+   {
+    "id": "moveout",
+    "objective": "STAND BY - HANGAR DOORS OPENING",
+    "key": "WAIT FOR CAPT. KURENAI",
+    "waypoint": "pad",
+    "pilot": "wait",
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.0,
+      "hangar",
+      "doors"
+     ],
+     [
+      0.2,
+      "say",
+      "st_al_cp_doors"
+     ],
+     [
+      0.4,
+      "say",
+      "st_al_ku_form"
+     ],
+     [
+      "after:st_al_ku_form+0.3",
+      "hangar",
+      "moveout"
+     ]
+    ],
+    "until": {
+     "cues": 0.3
+    },
+    "next": "fallin"
+   },
+   {
+    "id": "fallin",
+    "objective": "FOLLOW THE COLUMN OUT - FALL IN ON THE PAD",
+    "key": "W: WALK   MOUSE: TURN",
+    "waypoint": "pad",
+    "pilot": "file",
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "until": {
+     "near": 25.0,
+     "t": 60.0
+    },
+    "next": "pad"
+   },
+   {
+    "id": "pad",
+    "objective": "STAND BY ON THE PAD",
+    "key": "WAIT FOR CAPT. KURENAI",
+    "waypoint": "runway_n",
+    "pilot": "wait",
+    "start": "pad",
+    "start_heading": "runway_n",
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.0,
+      "weapons",
+      "free",
+      "quiet"
+     ],
+     [
+      0.0,
+      "safeties",
+      "armed",
+      "quiet"
+     ],
+     [
+      0.5,
+      "say",
+      "st_al_ku_launch"
+     ],
+     [
+      "+0.3",
+      "park",
+      false
+     ]
+    ],
+    "until": {
+     "cues": 0.4
+    },
+    "next": "launch"
+   },
+   {
+    "id": "launch",
+    "objective": "TAKE OFF - FORM ON KURENAI",
+    "key": "CTRL: NOE FLIGHT",
+    "waypoint": "lead",
+    "pilot": "follow",
+    "lead": {
+     "mode": "route",
+     "to": "o2",
+     "via": [
+      "o1"
+     ],
+     "speed": 95.0,
+     "agl": 60.0
+    },
+    "until": {
+     "airborne": true
+    },
+    "next": "north1"
+   },
+   {
+    "id": "north1",
+    "objective": "NORTH - RELIEVE HOTARU FLIGHT",
+    "key": "FOLLOW KURENAI",
+    "waypoint": "p1_app",
+    "pilot": "follow",
+    "start": "pad",
+    "start_heading": "o1",
+    "lead": {
+     "mode": "route",
+     "to": "p1_app",
+     "via": [
+      "o1",
+      "o2",
+      "o3"
+     ],
+     "speed": 150.0,
+     "accel": 30.0,
+     "agl": 70.0
+    },
+    "cues": [
+     [
+      0.0,
+      "music",
+      "res://audio/music/running_out_of_time_1.mp3",
+      0.0,
+      0.0,
+      162.5,
+      -5.0,
+      3.0
+     ],
+     [
+      5.0,
+      "say",
+      "st_al_01_breathe"
+     ],
+     [
+      5.0,
+      "say",
+      "st_al_c5_ele"
+     ],
+     [
+      5.0,
+      "say",
+      "st_al_c6_notexcited"
+     ],
+     [
+      "+3.0",
+      "say",
+      "st_al_cp_hotaru"
+     ],
+     [
+      "+0.2",
+      "say",
+      "st_al_ku_hotaru"
+     ],
+     [
+      "+2.0",
+      "say",
+      "st_al_03_know"
+     ],
+     [
+      "+0.1",
+      "say",
+      "st_al_02_know"
+     ]
+    ],
+    "until": {
+     "arrive": 300.0
+    },
+    "next": "pack1"
+   },
+   {
+    "id": "pack1",
+    "objective": "BREAK THROUGH",
+    "key": "KEEP MOVING - STAY WITH THE WING",
+    "waypoint": "mass:pack1",
+    "pilot": "fight",
+    "start": "p1_app",
+    "start_heading": "p1",
+    "awake": [
+     "pack1"
+    ],
+    "lead": {
+     "mode": "ring",
+     "to": "p1",
+     "speed": 70.0,
+     "standoff": 260.0
+    },
+    "cues": [
+     [
+      0.0,
+      "wake",
+      "pack1"
+     ],
+     [
+      0.0,
+      "music",
+      "res://audio/lounge_music/NDIV-Battle3.mp3",
+      0.0,
+      0.0,
+      171.4,
+      0.0,
+      1.5
+     ],
+     [
+      0.0,
+      "urgent",
+      "st_al_cp_contact1"
+     ],
+     [
+      0.3,
+      "say",
+      "st_al_ku_p1"
+     ],
+     [
+      6.0,
+      "say",
+      "st_al_03_real"
+     ],
+     [
+      13.0,
+      "say",
+      "st_al_c8_real"
+     ],
+     [
+      13.0,
+      "say",
+      "st_al_c7_real"
+     ],
+     [
+      22.0,
+      "say",
+      "st_al_01_real"
+     ],
+     [
+      32.0,
+      "say",
+      "st_al_c6_real"
+     ]
+    ],
+    "until": {
+     "cleared": [
+      "pack1",
+      0.4
+     ],
+     "t": 85.0
+    },
+    "next": "north2"
+   },
+   {
+    "id": "north2",
+    "objective": "NORTH - DON'T STOP",
+    "key": "FOLLOW KURENAI",
+    "waypoint": "p2_app",
+    "pilot": "follow",
+    "start": "p1",
+    "start_heading": "o5",
+    "lead": {
+     "mode": "route",
+     "to": "p2_app",
+     "via": [
+      "o5"
+     ],
+     "speed": 150.0,
+     "accel": 30.0,
+     "agl": 70.0
+    },
+    "cues": [
+     [
+      0.0,
+      "say",
+      "st_al_ku_p1done"
+     ],
+     [
+      0.0,
+      "say",
+      "st_al_c5_count"
+     ],
+     [
+      "+1.5",
+      "say",
+      "st_hq_court"
+     ],
+     [
+      "+0.0",
+      "say",
+      "st_s1_cut"
+     ],
+     [
+      "+0.6",
+      "cut",
+      "S1"
+     ],
+     [
+      "+0.8",
+      "say",
+      "st_al_01_court"
+     ],
+     [
+      "+0.2",
+      "say",
+      "st_al_ku_court"
+     ]
+    ],
+    "until": {
+     "arrive": 300.0
+    },
+    "next": "pack2"
+   },
+   {
+    "id": "pack2",
+    "objective": "BREAK THROUGH",
+    "key": "HIT THEM ON THE MOVE - WATCH THE DESTROYER-CLASS",
+    "waypoint": "mass:pack2",
+    "pilot": "fight",
+    "start": "p2_app",
+    "start_heading": "p2",
+    "awake": [
+     "pack2"
+    ],
+    "lead": {
+     "mode": "ring",
+     "to": "p2",
+     "speed": 70.0,
+     "standoff": 260.0
+    },
+    "cues": [
+     [
+      0.0,
+      "wake",
+      "pack2"
+     ],
+     [
+      0.0,
+      "urgent",
+      "st_al_cp_contact2"
+     ],
+     [
+      0.3,
+      "say",
+      "st_al_ku_p2"
+     ],
+     [
+      0.3,
+      "say",
+      "st_al_c5_p2"
+     ],
+     [
+      12.0,
+      "say",
+      "st_al_02_p2"
+     ],
+     [
+      12.0,
+      "say",
+      "st_al_03_p2"
+     ]
+    ],
+    "until": {
+     "cleared": [
+      "pack2",
+      0.4
+     ],
+     "t": 95.0
+    },
+    "next": "rise"
+   },
+   {
+    "id": "rise",
+    "objective": "CLIMB - OVER THE RIDGE",
+    "key": "FOLLOW KURENAI",
+    "waypoint": "lead",
+    "pilot": "follow",
+    "start": "p2",
+    "start_heading": "e1",
+    "lead": {
+     "mode": "route",
+     "to": "e1",
+     "speed": 95.0,
+     "accel": 22.0,
+     "agl": 300.0
+    },
+    "cues": [
+     [
+      0.0,
+      "music_out",
+      3.0,
+      false
+     ],
+     [
+      0.0,
+      "say",
+      "st_al_ku_p2done"
+     ]
+    ],
+    "until": {
+     "t": 9.0
+    },
+    "next": "lasers"
+   },
+   {
+    "id": "lasers",
+    "objective": "LASER IRRADIATION - DESCEND",
+    "key": "C: DIVE  -  GET UNDER THE CEILING",
+    "waypoint": "lead",
+    "pilot": "dive",
+    "start": "p2",
+    "start_heading": "e1",
+    "lead": {
+     "mode": "route",
+     "to": "e2",
+     "via": [
+      "e1"
+     ],
+     "speed": 120.0,
+     "accel": 22.0,
+     "agl": 90.0
+    },
+    "cues": [
+     [
+      0.0,
+      "alt",
+      "all",
+      90.0
+     ],
+     [
+      0.0,
+      "wake",
+      "lasers"
+     ],
+     [
+      0.0,
+      "charge_scale",
+      3.0
+     ],
+     [
+      0.0,
+      "laser_hold",
+      "st_s1_heading",
+      0.85,
+      2.6
+     ],
+     [
+      0.0,
+      "urgent",
+      "st_s1_heading"
+     ],
+     [
+      6.2,
+      "cut",
+      "S1"
+     ],
+     [
+      6.3,
+      "music",
+      "res://audio/music/running_out_of_time_2.mp3",
+      2.78,
+      23.427,
+      115.735,
+      0.0,
+      0.0
+     ],
+     [
+      6.4,
+      "laser_tell",
+      2.7
+     ],
+     [
+      6.5,
+      "urgent",
+      "st_al_ku_deck"
+     ],
+     [
+      6.5,
+      "lasers_known"
+     ],
+     [
+      6.5,
+      "advisory",
+      50.0,
+      "LASER CEILING 50 m (CP)"
+     ],
+     [
+      7.4,
+      "over",
+      "st_al_c8_deck"
+     ],
+     [
+      8.7,
+      "chaff",
+      "KU"
+     ],
+     [
+      8.7,
+      "over",
+      "st_al_ku_chaff"
+     ],
+     [
+      9.3,
+      "laser_salvo",
+      6,
+      0.3,
+      "KU"
+     ],
+     [
+      9.9,
+      "chaff",
+      "C6"
+     ],
+     [
+      9.9,
+      "over",
+      "st_al_c6_chaff"
+     ],
+     [
+      10.2,
+      "over",
+      "st_al_c7_beams"
+     ],
+     [
+      11.0,
+      "laser_wing",
+      "02",
+      "l_arm"
+     ],
+     [
+      11.0,
+      "zoom_show",
+      "02",
+      4.0,
+      6.0
+     ],
+     [
+      11.4,
+      "over",
+      "st_al_02_arm"
+     ],
+     [
+      11.7,
+      "chaff",
+      "02"
+     ],
+     [
+      11.9,
+      "over",
+      "st_al_c7_shigure"
+     ],
+     [
+      12.6,
+      "chaff",
+      "C8"
+     ],
+     [
+      12.6,
+      "over",
+      "st_al_c8_chaff"
+     ],
+     [
+      12.7,
+      "alt",
+      "all",
+      -1.0
+     ],
+     [
+      12.7,
+      "lead",
+      {
+       "mode": "route",
+       "to": "e2",
+       "via": [
+        "e1"
+       ],
+       "speed": 165.0,
+       "accel": 30.0,
+       "agl": 8.0
+      }
+     ],
+     [
+      12.8,
+      "say",
+      "st_al_03_tsuki"
+     ],
+     [
+      "+0.1",
+      "say",
+      "st_al_ku_fly"
+     ],
+     [
+      "+0.2",
+      "say",
+      "st_al_02_fly"
+     ],
+     [
+      "+0.5",
+      "say",
+      "st_al_03_deck"
+     ],
+     [
+      "+0.2",
+      "say",
+      "st_al_ku_noe"
+     ]
+    ],
+    "until": {
+     "cues": 0.5,
+     "t": 34.0
+    },
+    "next": "ridge"
+   },
+   {
+    "id": "ridge",
+    "objective": "UNDER THE RIDGE - STAY ON THE DECK",
+    "key": "FOLLOW KURENAI: UNDER 50 m",
+    "waypoint": "lead",
+    "pilot": "follow",
+    "start": "e1",
+    "start_heading": "e2",
+    "lead": {
+     "mode": "route",
+     "to": "e3",
+     "via": [
+      "e2"
+     ],
+     "speed": 165.0,
+     "accel": 30.0,
+     "agl": 8.0
+    },
+    "cues": [
+     [
+      0.0,
+      "say",
+      "st_cp_ceiling"
+     ],
+     [
+      "+0.5",
+      "say",
+      "st_al_01_hotaru"
+     ],
+     [
+      "+0.1",
+      "say",
+      "st_al_ku_order"
+     ],
+     [
+      "+1.0",
+      "say",
+      "st_al_cp_where"
+     ]
+    ],
+    "until": {
+     "arrive": 350.0
+    },
+    "next": "hunt"
+   },
+   {
+    "id": "hunt",
+    "objective": "KILL THE LASER-CLASS",
+    "key": "IGNORE THE SCREEN - LASER-CLASS ONLY",
+    "waypoint": "lasers:lasers",
+    "pilot": "fight",
+    "start": "e3",
+    "start_heading": "lz_group",
+    "awake": [
+     "lasers",
+     "screen"
+    ],
+    "lead": {
+     "mode": "ring",
+     "to": "lz_group",
+     "speed": 75.0,
+     "standoff": 280.0
+    },
+    "cues": [
+     [
+      0.0,
+      "wake",
+      "screen"
+     ],
+     [
+      0.0,
+      "charge_scale",
+      1.6
+     ],
+     [
+      0.0,
+      "urgent",
+      "st_al_ku_hunt"
+     ],
+     [
+      8.0,
+      "say",
+      "st_al_02_eye"
+     ],
+     [
+      20.0,
+      "say",
+      "st_al_c5_screen"
+     ],
+     [
+      30.0,
+      "say",
+      "st_al_c6_screen"
+     ],
+     [
+      42.0,
+      "say",
+      "st_al_03_first"
+     ],
+     [
+      55.0,
+      "say",
+      "st_al_01_keep"
+     ],
+     [
+      75.0,
+      "say",
+      "st_al_ku_half"
+     ],
+     [
+      110.0,
+      "say",
+      "st_al_ku_nag"
+     ]
+    ],
+    "until": {
+     "lasers_dead": "lasers",
+     "t": 300.0
+    },
+    "next": "open"
+   },
+   {
+    "id": "open",
+    "objective": "THE SKY IS OPEN",
+    "key": "",
+    "waypoint": "lead",
+    "pilot": "follow",
+    "start": "lz_group",
+    "start_heading": "h1",
+    "lead": {
+     "mode": "route",
+     "to": "h2",
+     "via": [
+      "h1"
+     ],
+     "speed": 110.0,
+     "agl": 30.0
+    },
+    "cues": [
+     [
+      0.0,
+      "mark",
+      "A"
+     ],
+     [
+      0.0,
+      "advisory",
+      0.0
+     ],
+     [
+      0.0,
+      "music_out",
+      5.0,
+      false
+     ],
+     [
+      0.5,
+      "say",
+      "st_al_cp_clear"
+     ],
+     [
+      "+0.3",
+      "say",
+      "st_al_ku_clear"
+     ],
+     [
+      "+2.2",
+      "say",
+      "st_al_cp_gone"
+     ],
+     [
+      "+1.8",
+      "say",
+      "st_al_01_gone"
+     ],
+     [
+      "+2.4",
+      "say",
+      "st_al_hq_order"
+     ],
+     [
+      "+1.4",
+      "say",
+      "st_al_ku_hq"
+     ],
+     [
+      "+2.0",
+      "say",
+      "st_al_ku_turn"
+     ],
+     [
+      "+1.0",
+      "say",
+      "st_al_c6_turn"
+     ],
+     [
+      "+0.5",
+      "say",
+      "st_al_ku_noone"
+     ]
+    ],
+    "until": {
+     "cues": 0.5,
+     "arrive": 250.0
+    },
+    "next": "home1"
+   },
+   {
+    "id": "home1",
+    "objective": "FALL BACK TO THE MINAMIDA LINE",
+    "key": "FOLLOW KURENAI",
+    "waypoint": "lead",
+    "pilot": "follow",
+    "start": "h2",
+    "start_heading": "h3",
+    "lead": {
+     "mode": "route",
+     "to": "h6",
+     "via": [
+      "h3",
+      "h4",
+      "h5"
+     ],
+     "speed": 150.0,
+     "accel": 24.0,
+     "agl": 14.0
+    },
+    "cues": [
+     [
+      0.0,
+      "music",
+      "res://audio/lounge_music/NDIV-lobby3.mp3",
+      0.0,
+      0.0,
+      193.0,
+      -8.0,
+      6.0
+     ],
+     [
+      10.0,
+      "say",
+      "st_al_01_tsuki"
+     ],
+     [
+      "+0.6",
+      "say",
+      "st_al_02_right"
+     ]
+    ],
+    "until": {
+     "arrive": 350.0
+    },
+    "next": "home2"
+   },
+   {
+    "id": "home2",
+    "objective": "FALL BACK TO THE MINAMIDA LINE",
+    "key": "FOLLOW KURENAI",
+    "waypoint": "lead",
+    "pilot": "follow",
+    "start": "h6",
+    "start_heading": "h7",
+    "lead": {
+     "mode": "route",
+     "to": "line",
+     "via": [
+      "h7",
+      "h8",
+      "h9"
+     ],
+     "speed": 130.0,
+     "accel": 24.0,
+     "agl": 14.0
+    },
+    "cues": [
+     [
+      6.0,
+      "say",
+      "st_al_cp_static"
+     ],
+     [
+      "+0.5",
+      "say",
+      "st_al_01_static"
+     ],
+     [
+      "+0.3",
+      "say",
+      "st_al_hq_no"
+     ],
+     [
+      "+1.8",
+      "say",
+      "st_al_ku_no"
+     ],
+     [
+      "+4.0",
+      "say",
+      "st_al_c8_prayer"
+     ],
+     [
+      "+6.0",
+      "say",
+      "st_al_cp_line"
+     ],
+     [
+      "+1.6",
+      "say",
+      "st_al_ku_count"
+     ]
+    ],
+    "until": {
+     "arrive": 380.0
+    },
+    "next": "end"
+   },
+   {
+    "id": "end",
+    "objective": "",
+    "key": "",
+    "waypoint": "lead",
+    "pilot": "follow",
+    "start": "h9",
+    "start_heading": "line",
+    "lead": {
+     "mode": "route",
+     "to": "line",
+     "speed": 60.0,
+     "agl": 20.0
+    },
+    "cues": [
+     [
+      "+2.0",
+      "music_out",
+      8.0,
+      false
+     ],
+     [
+      "+3.0",
+      "end_marked",
+      6.0
+     ]
+    ]
+   }
+  ],
+  "plan_labels": {
+   "p1_app": "BETA GROUP",
+   "p2_app": "BETA GROUP",
+   "e3": "LASER-CLASS",
+   "line": "MINAMIDA LINE",
+   "h6": "MINAMIDA LINE",
+   "e2": "EAST RIDGE"
+  }
+ }
+}

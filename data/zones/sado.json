@@ -1,0 +1,980 @@
+{
+ "id": "sado",
+ "name": "SADO ISLAND",
+ "name_ja": "佐渡島",
+ "about": "Mano Bay, the double wall and the road across the plain to Ryotsu. Flight test.",
+ "_source": "Adapted from Mapzen Terrain Tiles on AWS. SRTM and GMTED2010 courtesy of USGS. ETOPO1 from NOAA. See docs/maps/sado.md.",
+ "_bake": "Use tools/gen_sado.py and tools/check_sado.gd for the island heightfield.",
+ "seed": 19980924,
+ "heights": "res://data/zones/sado_h.bin",
+ "map": "res://data/zones/sado_map.bin",
+ "beach_paint": "res://data/zones/sado_beach.bin",
+ "beach_obstacles": true,
+ "sea": {
+  "level": 0,
+  "colour_deep": [
+   0.055,
+   0.135,
+   0.19
+  ],
+  "colour_shallow": [
+   0.13,
+   0.32,
+   0.34
+  ],
+  "waves": 0.52
+ },
+ "horizon_sea": [
+  [
+   -180,
+   180
+  ]
+ ],
+ "chaff_allowed": true,
+ "road": [
+  0,
+  1,
+  0,
+  1,
+  0,
+  1000000
+ ],
+ "road_z": [
+  -16000,
+  -15900
+ ],
+ "road_style": "city",
+ "arterial_streets": true,
+ "terrain": {
+  "base": 15,
+  "roll": 8,
+  "rough": 2.2
+ },
+ "front_band": false,
+ "no_front": true,
+ "far_roads": true,
+ "traffic_draw_margin": 2400,
+ "traffic_spacing_m": 360,
+ "cover": {
+  "farm": 0.92,
+  "forest": 0.82,
+  "treeline": 910,
+  "hill_min": 1,
+  "farm_max": 130,
+  "trees": 0.55,
+  "tree_near": 90,
+  "tree_mid": 240,
+  "city_farm": [
+   120,
+   360
+  ]
+ },
+ "farms": 25,
+ "features": [
+  {
+   "type": "wall",
+   "name": "MANO OUTER",
+   "pts": [
+    [
+     -8300.0,
+     1425.0
+    ],
+    [
+     -7522.0,
+     1779.0
+    ],
+    [
+     -6928.0,
+     2271.0
+    ],
+    [
+     -6294.0,
+     2983.0
+    ],
+    [
+     -4914.0,
+     4823.0
+    ],
+    [
+     -4408.0,
+     5631.0
+    ],
+    [
+     -4102.0,
+     6339.0
+    ],
+    [
+     -3980.0,
+     7185.0
+    ]
+   ],
+   "sea": [
+    -9980.0,
+    7185.0
+   ],
+   "top": 66,
+   "hw": 30,
+   "face": 0,
+   "back": 0,
+   "env_hw": 0,
+   "env_run": 30,
+   "env_top": 10,
+   "hp": 2000,
+   "land_band": 740,
+   "ramps": [
+    [
+     0.18,
+     1
+    ],
+    [
+     0.4,
+     -1
+    ],
+    [
+     0.6,
+     1
+    ],
+    [
+     0.82,
+     -1
+    ]
+   ]
+  },
+  {
+   "type": "wall",
+   "name": "MANO INNER",
+   "pts": [
+    [
+     -7736.0,
+     1002.0
+    ],
+    [
+     -6958.0,
+     1356.0
+    ],
+    [
+     -6364.0,
+     1848.0
+    ],
+    [
+     -5730.0,
+     2560.0
+    ],
+    [
+     -4350.0,
+     4400.0
+    ],
+    [
+     -3844.0,
+     5208.0
+    ],
+    [
+     -3538.0,
+     5916.0
+    ],
+    [
+     -3416.0,
+     6762.0
+    ]
+   ],
+   "sea": [
+    -9980.0,
+    7185.0
+   ],
+   "top": 66,
+   "hw": 30,
+   "face": 0,
+   "back": 0,
+   "env_hw": 0,
+   "env_run": 30,
+   "env_top": 10,
+   "hp": 2000,
+   "land_band": 300,
+   "ramps": [
+    [
+     0.18,
+     1
+    ],
+    [
+     0.4,
+     -1
+    ],
+    [
+     0.6,
+     1
+    ],
+    [
+     0.82,
+     -1
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "Gun road",
+   "pts": [
+    [
+     -7164.0,
+     1623.0
+    ],
+    [
+     -6644.0,
+     2058.0
+    ],
+    [
+     -6014.0,
+     2773.0
+    ],
+    [
+     -4634.0,
+     4613.0
+    ],
+    [
+     -4124.0,
+     5418.0
+    ],
+    [
+     -3852.0,
+     6039.0
+    ]
+   ],
+   "w": 14,
+   "paved": true,
+   "smooth": true,
+   "class": "arterial"
+  },
+  {
+   "type": "city",
+   "id": "sado_mano",
+   "name": "MANO",
+   "c": [
+    -3900,
+    2625
+   ],
+   "r": 2500,
+   "outline": [
+    [
+     -6484.0,
+     1363.0
+    ],
+    [
+     -3412.0,
+     5459.0
+    ],
+    [
+     -1316.0,
+     3887.0
+    ],
+    [
+     -4388.0,
+     -209.0
+    ]
+   ],
+   "plan": "res://data/cities/sado_mano.json"
+  },
+  {
+   "type": "city",
+   "id": "sado_ryotsu",
+   "name": "RYOTSU",
+   "c": [
+    2500,
+    -4000
+   ],
+   "r": 750,
+   "outline": [
+    [
+     1690,
+     -5060
+    ],
+    [
+     3310,
+     -5060
+    ],
+    [
+     3310,
+     -2940
+    ],
+    [
+     1690,
+     -2940
+    ]
+   ],
+   "plan": "res://data/cities/sado_ryotsu.json"
+  },
+  {
+   "type": "road",
+   "name": "Kuninaka expressway",
+   "pts": [
+    [
+     -2900.0,
+     1875.0
+    ],
+    [
+     -2756.0,
+     1767.0
+    ],
+    [
+     -2612.0,
+     1659.0
+    ],
+    [
+     -1800,
+     1350
+    ],
+    [
+     -460,
+     1220
+    ],
+    [
+     710,
+     610
+    ],
+    [
+     1620,
+     110
+    ],
+    [
+     2250,
+     -370
+    ],
+    [
+     2630,
+     -1100
+    ],
+    [
+     2500,
+     -1830
+    ],
+    [
+     2500,
+     -2410
+    ],
+    [
+     2500,
+     -2700
+    ],
+    [
+     2500,
+     -3000
+    ]
+   ],
+   "w": 24,
+   "paved": true,
+   "smooth": true,
+   "class": "expressway"
+  },
+  {
+   "type": "road",
+   "name": "Kinpoku shelter road",
+   "pts": [
+    [
+     -3800.0,
+     675.0
+    ],
+    [
+     -3656.0,
+     567.0
+    ],
+    [
+     -3512.0,
+     459.0
+    ],
+    [
+     -2980,
+     200
+    ],
+    [
+     -2210,
+     -230
+    ],
+    [
+     -2200,
+     -510
+    ],
+    [
+     -2200,
+     -700
+    ],
+    [
+     -2200,
+     -890
+    ],
+    [
+     -2110,
+     -1050
+    ],
+    [
+     -1590,
+     -930
+    ],
+    [
+     -780,
+     -900
+    ],
+    [
+     -145,
+     -1290
+    ],
+    [
+     280,
+     -1950
+    ],
+    [
+     910,
+     -2210
+    ],
+    [
+     1540,
+     -2330
+    ],
+    [
+     2000,
+     -2510
+    ],
+    [
+     2000,
+     -2740
+    ],
+    [
+     2000,
+     -3000
+    ]
+   ],
+   "w": 14,
+   "paved": true,
+   "smooth": true,
+   "gate_w": 32,
+   "class": "arterial"
+  },
+  {
+   "type": "road",
+   "name": "Kamo shore road",
+   "pts": [
+    [
+     -2000.0,
+     3075.0
+    ],
+    [
+     -1856.0,
+     2967.0
+    ],
+    [
+     -1712.0,
+     2859.0
+    ],
+    [
+     -930,
+     2800
+    ],
+    [
+     550,
+     2570
+    ],
+    [
+     1880,
+     2020
+    ],
+    [
+     3010,
+     1450
+    ],
+    [
+     4210,
+     830
+    ],
+    [
+     5160,
+     70
+    ],
+    [
+     5590,
+     -1100
+    ],
+    [
+     5910,
+     -2320
+    ],
+    [
+     5640,
+     -3100
+    ],
+    [
+     5640,
+     -4010
+    ],
+    [
+     5540,
+     -4380
+    ],
+    [
+     5060,
+     -4500
+    ],
+    [
+     4500,
+     -4500
+    ]
+   ],
+   "w": 14,
+   "paved": true,
+   "smooth": true,
+   "gate_w": 32,
+   "class": "arterial"
+  },
+  {
+   "type": "road",
+   "name": "Quay approach",
+   "pts": [
+    [
+     3250,
+     -4500
+    ],
+    [
+     3500,
+     -4500
+    ],
+    [
+     3760,
+     -4500
+    ],
+    [
+     4500,
+     -4500
+    ]
+   ],
+   "w": 14,
+   "paved": true,
+   "smooth": true,
+   "gate_w": 32,
+   "class": "arterial"
+  },
+  {
+   "type": "road",
+   "name": "Orchard link",
+   "pts": [
+    [
+     -1590,
+     -930
+    ],
+    [
+     -1320,
+     -420
+    ],
+    [
+     -1180,
+     150
+    ],
+    [
+     -1380,
+     690
+    ],
+    [
+     -1800,
+     1350
+    ]
+   ],
+   "w": 14,
+   "paved": true,
+   "smooth": true,
+   "class": "arterial"
+  },
+  {
+   "type": "road",
+   "name": "East link",
+   "pts": [
+    [
+     710,
+     610
+    ],
+    [
+     540,
+     1390
+    ],
+    [
+     550,
+     2570
+    ]
+   ],
+   "w": 14,
+   "paved": true,
+   "smooth": true,
+   "class": "arterial"
+  },
+  {
+   "type": "road",
+   "name": "Last line",
+   "pts": [
+    [
+     2000,
+     -2510
+    ],
+    [
+     2500,
+     -2410
+    ],
+    [
+     2760,
+     -2070
+    ],
+    [
+     3230,
+     -1540
+    ],
+    [
+     3500,
+     -720
+    ],
+    [
+     3840,
+     115
+    ],
+    [
+     4210,
+     830
+    ]
+   ],
+   "w": 14,
+   "paved": true,
+   "smooth": true,
+   "class": "arterial"
+  },
+  {
+   "type": "town",
+   "id": "hatano",
+   "name": "HATANO",
+   "style": "city",
+   "c": [
+    -430,
+    -60
+   ],
+   "r": 310,
+   "houses": 95,
+   "dress": true,
+   "gardens": true,
+   "ring": false
+  },
+  {
+   "type": "town",
+   "id": "niibo",
+   "name": "NIIBO",
+   "style": "city",
+   "c": [
+    1530,
+    1280
+   ],
+   "r": 360,
+   "houses": 95,
+   "dress": true,
+   "gardens": true,
+   "ring": false
+  },
+  {
+   "type": "town",
+   "id": "sawane",
+   "name": "SAWANE",
+   "style": "city",
+   "c": [
+    -3640,
+    -230
+   ],
+   "r": 250,
+   "houses": 95,
+   "dress": true,
+   "gardens": true,
+   "ring": false
+  },
+  {
+   "type": "town",
+   "id": "kamo",
+   "name": "KAMO",
+   "style": "city",
+   "c": [
+    4920,
+    40
+   ],
+   "r": 260,
+   "houses": 95,
+   "dress": true,
+   "gardens": true,
+   "ring": false
+  },
+  {
+   "type": "town",
+   "id": "warehouses",
+   "name": "WEST FREIGHT",
+   "style": "works",
+   "c": [
+    1210,
+    -3490
+   ],
+   "r": 340,
+   "houses": 38,
+   "export": false
+  },
+  {
+   "type": "farp",
+   "id": "reserve",
+   "c": [
+    -35,
+    3350
+   ],
+   "r": 155,
+   "yaw": 0,
+   "start": true
+  },
+  {
+   "type": "road",
+   "name": "Reserve access",
+   "pts": [
+    [
+     550,
+     2570
+    ],
+    [
+     270,
+     2980
+    ],
+    [
+     60,
+     3250
+    ]
+   ],
+   "w": 14,
+   "paved": true,
+   "smooth": true,
+   "class": "arterial"
+  },
+  {
+   "type": "pad",
+   "id": "recovery",
+   "c": [
+    4030,
+    -4400
+   ],
+   "r": 68,
+   "level": 4,
+   "yaw": 0
+  },
+  {
+   "type": "sado_terminal",
+   "shelter": [
+    -2200,
+    -700
+   ],
+   "junction": [
+    2500,
+    -2410
+   ],
+   "quay": [
+    4600,
+    -4700
+   ],
+   "piers": [
+    3850,
+    4600,
+    5350
+   ]
+  }
+ ],
+ "waypoints": {
+  "front_1": {
+   "x": -6204.0,
+   "z": 3103.0,
+   "line": 1,
+   "yaw": 53.13,
+   "name": "OUTER WALL 1 / DECK",
+   "role": "front"
+  },
+  "front_2": {
+   "x": -5604.0,
+   "z": 3903.0,
+   "line": 1,
+   "yaw": 53.13,
+   "name": "OUTER WALL 2 / DECK",
+   "role": "front"
+  },
+  "front_3": {
+   "x": -5004.0,
+   "z": 4703.0,
+   "line": 1,
+   "yaw": 53.13,
+   "name": "OUTER WALL 3 / DECK",
+   "role": "front"
+  },
+  "front_4": {
+   "x": -5640.0,
+   "z": 2680.0,
+   "line": 2,
+   "yaw": 53.13,
+   "name": "INNER WALL 1 / DECK",
+   "role": "front"
+  },
+  "front_5": {
+   "x": -5040.0,
+   "z": 3480.0,
+   "line": 2,
+   "yaw": 53.13,
+   "name": "INNER WALL 2 / DECK",
+   "role": "front"
+  },
+  "front_6": {
+   "x": -4440.0,
+   "z": 4280.0,
+   "line": 2,
+   "yaw": 53.13,
+   "name": "INNER WALL 3 / DECK",
+   "role": "front"
+  },
+  "landing_1": {
+   "x": -6888.0,
+   "z": 2741.0,
+   "sea": [
+    -7624.0,
+    3293.0
+   ],
+   "yaw": -126.87,
+   "name": "MANO BEACH 1",
+   "role": "landing"
+  },
+  "landing_2": {
+   "x": -5868.0,
+   "z": 4101.0,
+   "sea": [
+    -6604.0,
+    4653.0
+   ],
+   "yaw": -126.87,
+   "name": "MANO BEACH 2",
+   "role": "landing"
+  },
+  "landing_3": {
+   "x": -4848.0,
+   "z": 5461.0,
+   "sea": [
+    -5584.0,
+    6013.0
+   ],
+   "yaw": -126.87,
+   "name": "MANO BEACH 3",
+   "role": "landing"
+  },
+  "fly_walls": {
+   "x": -6028.0,
+   "z": 4221.0,
+   "yaw": -53.13,
+   "alt": 160,
+   "name": "BAY OVERFLIGHT",
+   "role": "start"
+  },
+  "fly_city": {
+   "x": -4828.0,
+   "z": 3321.0,
+   "yaw": -53.13,
+   "alt": 42,
+   "name": "MANO AVENUES",
+   "role": "start"
+  },
+  "fly_retreat": {
+   "x": -2210,
+   "z": -230,
+   "yaw": -1,
+   "alt": 75,
+   "name": "SHELTER ROAD",
+   "role": "start"
+  },
+  "fly_port": {
+   "x": 2840,
+   "z": -4500,
+   "yaw": -87,
+   "alt": 100,
+   "name": "RYOTSU TOWN",
+   "role": "start"
+  },
+  "mano_centre": {
+   "x": -3900.0,
+   "z": 2625.0,
+   "name": "MANO CROSSROADS"
+  },
+  "mano_west": {
+   "x": -3800.0,
+   "z": 675.0,
+   "name": "SHELTER EXIT"
+  },
+  "mano_main": {
+   "x": -2900.0,
+   "z": 1875.0,
+   "name": "EXPRESSWAY EXIT"
+  },
+  "mano_east": {
+   "x": -2000.0,
+   "z": 3075.0,
+   "name": "KAMO EXIT"
+  },
+  "orchard": {
+   "x": -1590,
+   "z": -930,
+   "name": "ORCHARD TURN"
+  },
+  "east_link": {
+   "x": 710,
+   "z": 610,
+   "name": "EAST LINK"
+  },
+  "shore_turn": {
+   "x": 4210,
+   "z": 830,
+   "name": "LAKESHORE TURN"
+  },
+  "port_gate": {
+   "x": 2500,
+   "z": -3000,
+   "name": "RYOTSU SOUTH GATE"
+  },
+  "quay_road": {
+   "x": 3500,
+   "z": -4500,
+   "name": "FERRY APPROACH"
+  },
+  "reserve_pad": {
+   "x": -35,
+   "z": 3350,
+   "name": "RESERVE PAD"
+  },
+  "help_1": {
+   "x": -2200,
+   "z": -700,
+   "name": "KINPOKU SHELTER",
+   "role": "help"
+  },
+  "help_2": {
+   "x": 2500,
+   "z": -2410,
+   "name": "LAST LINE",
+   "role": "help"
+  },
+  "extract_1": {
+   "x": 3850,
+   "z": -4670,
+   "name": "RYOTSU 1",
+   "role": "extract"
+  },
+  "extract_2": {
+   "x": 4600,
+   "z": -4670,
+   "name": "RYOTSU 2",
+   "role": "extract"
+  },
+  "extract_3": {
+   "x": 5350,
+   "z": -4670,
+   "name": "RYOTSU 3",
+   "role": "extract"
+  },
+  "recovery": {
+   "x": 4030,
+   "z": -4400,
+   "name": "RECOVERY PAD",
+   "role": "extract"
+  }
+ }
+}

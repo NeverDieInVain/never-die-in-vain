@@ -1,0 +1,235 @@
+{
+ "id": "dev_allies_stress",
+ "name": "DEV: ALLIED GROUND FORCES (STRESS)",
+ "dev": true,
+ "about": "Perf test for scripts/allies.gd: 32 vehicles, ~70 crew and 36 dismounts against a 600-strong wave. -- --mission=dev/allies_stress --shots=DIR --quit=90 --prof Exercises the orders: fire_at, advance, retreat.",
+ "zone": "kitayama",
+ "weather": "clear",
+ "start": "kamiyama",
+ "solo": true,
+ "allies_spectator": true,
+ "formations": [
+  {
+   "x": 0.0,
+   "z": 2900.0,
+   "rx": 200.0,
+   "rz": 110.0,
+   "count": 600,
+   "drift": 0.0,
+   "column": [
+    585.0,
+    3500.0,
+    420.0
+   ],
+   "mix": {
+    "tank": 0.55,
+    "warrior": 0.3,
+    "grappler": 0.08,
+    "destroyer": 0.05
+   }
+  },
+  {
+   "wx": 500.0,
+   "z": -900.0,
+   "rx": 450.0,
+   "rz": 300.0,
+   "count": 700,
+   "lasers": 2,
+   "laser_spread": 60.0,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "warrior": 0.25,
+    "grappler": 0.1,
+    "destroyer": 0.05
+   }
+  }
+ ],
+ "allies": [
+  {
+   "name": "tanks",
+   "type": "mbt",
+   "count": 8,
+   "at": [
+    585.0,
+    3555.0
+   ],
+   "face": 0.0,
+   "spacing": 36.0,
+   "orders": "hold",
+   "route": [
+    [
+     606.0,
+     3900.0
+    ],
+    [
+     592.0,
+     3700.0
+    ]
+   ]
+  },
+  {
+   "name": "ifvs",
+   "type": "ifv",
+   "count": 6,
+   "at": [
+    585.0,
+    3625.0
+   ],
+   "face": 0.0,
+   "spacing": 45.0,
+   "orders": "hold",
+   "route": [
+    [
+     615.0,
+     4100.0
+    ],
+    [
+     600.0,
+     3800.0
+    ]
+   ]
+  },
+  {
+   "name": "guns",
+   "type": "howitzer",
+   "count": 6,
+   "at": [
+    370.0,
+    4620.0
+   ],
+   "face": 0.0,
+   "spacing": 24.0,
+   "orders": "hold",
+   "delay": 2.0
+  },
+  {
+   "name": "spgs",
+   "type": "spg",
+   "count": 4,
+   "at": [
+    440.0,
+    4420.0
+   ],
+   "face": 0.0,
+   "spacing": 30.0,
+   "orders": "hold",
+   "route": [
+    [
+     627.0,
+     4760.0
+    ],
+    [
+     623.0,
+     4460.0
+    ]
+   ]
+  },
+  {
+   "name": "rockets",
+   "type": "mlrs",
+   "count": 3,
+   "at": [
+    470.0,
+    4800.0
+   ],
+   "face": 0.0,
+   "spacing": 25.0,
+   "orders": "hold",
+   "delay": 10.0
+  },
+  {
+   "name": "scouts",
+   "type": "jeep",
+   "count": 2,
+   "at": [
+    620.0,
+    4350.0
+   ],
+   "spacing": 30.0,
+   "orders": "patrol",
+   "route": [
+    [
+     620.0,
+     4350.0
+    ],
+    [
+     596.0,
+     3760.0
+    ],
+    [
+     360.0,
+     3700.0
+    ],
+    [
+     350.0,
+     4350.0
+    ]
+   ]
+  },
+  {
+   "name": "supply",
+   "type": "truck",
+   "count": 3,
+   "at": [
+    520.0,
+    4880.0
+   ],
+   "face": 0.0,
+   "spacing": 16.0,
+   "orders": "hold",
+   "route": [
+    [
+     615.0,
+     5600.0
+    ],
+    [
+     626.0,
+     4960.0
+    ]
+   ]
+  }
+ ],
+ "allies_showcase": {
+  "player": [
+   500.0,
+   3600.0,
+   0.0
+  ],
+  "waves": [
+   {
+    "formation": 0,
+    "to": [
+     585.0,
+     3380.0
+    ],
+    "speed": 10.0,
+    "at": 10.0
+   }
+  ],
+  "orders": [
+   {
+    "at": 25.0,
+    "group": "spgs",
+    "order": "fire_at",
+    "target": "nakamura"
+   },
+   {
+    "at": 30.0,
+    "group": "tanks",
+    "order": "advance"
+   },
+   {
+    "at": 55.0,
+    "group": "scouts",
+    "order": "retreat",
+    "target": "base"
+   },
+   {
+    "at": 60.0,
+    "group": "ifvs",
+    "order": "retreat"
+   }
+  ]
+ }
+}

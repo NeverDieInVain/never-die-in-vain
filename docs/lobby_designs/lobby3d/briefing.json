@@ -1,0 +1,213 @@
+{
+ "room": "briefing",
+ "floor": [
+  [
+   300,
+   395,
+   950,
+   455
+  ]
+ ],
+ "props": [
+  {
+   "label": "PODIUM",
+   "kind": "use",
+   "rect": [
+    1040,
+    430,
+    110,
+    70
+   ],
+   "facing": "S",
+   "height": 110
+  },
+  {
+   "label": "flag",
+   "kind": "furn",
+   "rect": [
+    330,
+    405,
+    50,
+    40
+   ],
+   "facing": "S",
+   "height": 180
+  },
+  {
+   "label": "flag",
+   "kind": "furn",
+   "rect": [
+    1180,
+    405,
+    50,
+    40
+   ],
+   "facing": "S",
+   "height": 180
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    310,
+    780,
+    56,
+    56
+   ],
+   "facing": "S",
+   "height": 70
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    1184,
+    780,
+    56,
+    56
+   ],
+   "facing": "S",
+   "height": 70
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    540,
+    560
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  },
+  {
+   "at": [
+    685,
+    560
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  },
+  {
+   "at": [
+    850,
+    560
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  },
+  {
+   "at": [
+    995,
+    560
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  },
+  {
+   "at": [
+    545,
+    690
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  },
+  {
+   "at": [
+    685,
+    690
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  },
+  {
+   "at": [
+    850,
+    690
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  },
+  {
+   "at": [
+    990,
+    690
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": null
+  }
+ ],
+ "doors": [
+  {
+   "id": "lounge",
+   "label": "LOUNGE",
+   "leads": "Lounge",
+   "side": "S",
+   "c": 763.0,
+   "w": 110,
+   "line": 850,
+   "heavy": false,
+   "to": "lounge",
+   "to_door": "briefing"
+  }
+ ],
+ "uses": [
+  {
+   "label": "PODIUM",
+   "at": [
+    1095,
+    540
+   ],
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   765,
+   800
+  ]
+ ],
+ "stands": [],
+ "name": "THE BRIEFING ROOM",
+ "chair": "res://assets/lounge/brief_chair.png",
+ "lectern": [
+  1078,
+  314,
+  116,
+  144
+ ],
+ "face_h": 200,
+ "plan": "lobby3d",
+ "decor": [
+  {
+   "label": "projector screen",
+   "rect": [
+    470,
+    375,
+    540,
+    20
+   ],
+   "line": 395
+  }
+ ],
+ "zones": [
+  {
+   "rect": [
+    470,
+    500,
+    600,
+    260
+   ],
+   "label": "SEATING"
+  }
+ ],
+ "signs": [],
+ "lamps": []
+}

@@ -1,0 +1,57 @@
+{
+ "_doc": "The intro (scripts/intro.gd): class_intro. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "The classroom. Seven faces turn as you come in; four of them you haven't met."
+  },
+  {
+   "who": "yashiro",
+   "en": "Ah, our transfer. Sit anywhere there's a chair. Back left, next to Hayabusa, is the only one left, so that's anywhere.",
+   "ja": "ああ、転属の子ね。空いてる席にどうぞ。といっても、残ってるのは後ろの左、はやぶさの隣だけだけど。",
+   "vo": "in_class_intro_01"
+  },
+  {
+   "who": "yashiro",
+   "en": "I'm Lieutenant Yashiro. I teach tactics, I run intelligence, and I mark your passing-out exercise. Before we start, let's have the other flight say hello. Shirasagi?",
+   "ja": "屋代です。戦術を教えて、情報を担当して、あなたたちの卒業演習の採点もします。始める前に、もう一つの小隊から自己紹介を。白鷺さん？",
+   "vo": "in_class_intro_02"
+  },
+  {
+   "who": "shirasagi",
+   "en": "Shirasagi, from Kyoto. I lead the second flight. I've heard a great deal about Tsuiki's training. I'm sure you'll show us all how it's done.",
+   "ja": "京都から参りました、白鷺と申します。第二小隊の隊長を務めております。築城の訓練のお噂はかねがね。きっと私たちにお手本を見せてくださるのでしょうね。",
+   "vo": "in_class_intro_03"
+  },
+  {
+   "who": "hayabusa",
+   "en": "(whispering) She means 'good luck, loser.' That's how Kyoto people say it.",
+   "ja": "（小声で）『せいぜい頑張れば？』って意味だよ。京都の人はああ言うの。",
+   "say": "『せいぜい頑張れば？』って意味だよ。京都の人はああ言うの。",
+   "vo": "in_class_intro_04"
+  },
+  {
+   "who": "kogarashi",
+   "en": "Kogarashi! Muroran, Hokkaido! I'm the one who actually knows how the machines work, so if yours makes a funny noise, come and find me before you go to the crew. They'll just hit it.",
+   "ja": "こがらし！　北海道の室蘭！　機械のこと本当に分かってるのは私だけだから、機体が変な音出したら整備班より先に私のとこ来て。あいつら叩くだけだから。",
+   "vo": "in_class_intro_05"
+  },
+  {
+   "who": "ibuki",
+   "en": "I'm Ibuki. From a farm in Iwate. It's nice to meet you. If you get hungry at night, I always have rice crackers. Always.",
+   "ja": "いぶきです。岩手の農家から来ました。よろしくね。夜にお腹が空いたら言って。おせんべい、いつも持ってるから。いつも。",
+   "vo": "in_class_intro_06"
+  },
+  {
+   "who": "shigure",
+   "en": "Sh-Shigure. Sendai. Um. I'm... I came top in the written exams. That's all. Sorry. Hello.",
+   "ja": "し、時雨です。仙台です。えっと……筆記試験は、一番でした。それだけです。すみません。よろしくお願いします。",
+   "vo": "in_class_intro_07"
+  },
+  {
+   "who": "yashiro",
+   "en": "Thank you. Now. Revision. You all passed the theory, so this should be easy. I'll ask, you answer. Our new arrival first, since everyone else has had two weeks of me.",
+   "ja": "ありがとう。では、復習です。理論はみんな合格しているから、簡単なはず。私が聞いて、あなたたちが答える。まずは新しい子から。ほかのみんなは二週間、私に付き合ってきたからね。",
+   "vo": "in_class_intro_08"
+  }
+ ]
+}

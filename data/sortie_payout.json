@@ -1,0 +1,9 @@
+{
+ "_doc": "THE SORTIE PAYOUT (the Developer 2026-10-26; scripts/sortie_payout.gd, docs/laserjagd_v2.md): commissary credits (the COMMISSARY's currency: user://bedroom.json 'credits', the account's, kept across pilots like the other collectibles: the dead don't take them with them) paid on each player's own debrief, every co-op player their own. A BASE every sortie by the outcome (a little even on a failure), plus a bonus by the sortie's FINAL grade x the outcome's share. A mission pays only if it's listed in 'missions' ('bonus': false = the base only). Sized against the commissary's prices (posters 40-220, the plant 120, the fridge 300, the sofa 600): a B victory pays 45, so a typical 150-220 item (the median is 150) is 3-5 sorties and the sofa about thirteen.",
+ "base": {"victory": 30, "pyrrhic": 30, "withdrawn": 15, "total_loss": 10},
+ "grade_bonus": {"D": 0, "C": 10, "B": 15, "A": 35, "S": 60},
+ "outcome_k": {"victory": 1.0, "pyrrhic": 0.6, "withdrawn": 0.25, "total_loss": 0.25},
+ "_custom": "MISSION BUILDER missions (the Developer 2026-12-22: 'make credits rewarded scale with kills'): your own kills x per_kill, x win_x for a victory or a pyrrhic victory, nothing else. 225 kills and a win pay what a B victory does (45).",
+ "custom": {"per_kill": 0.1, "per_tsf": 2.0, "win_x": 2.0},
+ "missions": {"hunt_laser_horde": {"bonus": true}, "hive_landing_horde": {"bonus": true}, "seawall": {"bonus": true}, "line_cull": {"bonus": true}, "incursion": {"bonus": true}, "hunt_laser_v2": {"bonus": true}, "hunt_laser": {"bonus": false}}
+}

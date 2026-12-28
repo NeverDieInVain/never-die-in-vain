@@ -1,0 +1,183 @@
+{
+ "id": "ashfall",
+ "name": "ASHFALL",
+ "name_ja": "灰燼都市",
+ "about": "Thirty-two kilometres of ruined city. Broad avenues meet at a young Hive. The paired towers stand west of the shaft, the housing estates to the east. Regenerate the terrain and monument with tools/gen_ashfall.gd.",
+ "seed": 78191,
+ "heights": "res://data/zones/ashfall_h.bin",
+ "map": "res://data/zones/ashfall_map.bin",
+ "chaff_allowed": true,
+ "road": [
+  0,
+  1,
+  0,
+  1,
+  0,
+  1000000
+ ],
+ "road_z": [
+  0,
+  0
+ ],
+ "cover": {
+  "farm": 0,
+  "forest": 0,
+  "treeline": 5000,
+  "farm_max": 0,
+  "trees": 0,
+  "tree_near": 0,
+  "tree_mid": 0,
+  "farm_items": 0,
+  "ground_detail": 0,
+  "lone_trees": 0
+ },
+ "terrain": {
+  "base": 72
+ },
+ "farms": 0,
+ "no_front": true,
+ "ambient_ash": 0.88,
+ "front_band": false,
+ "army_dressing": false,
+ "landmarks_off": [
+  "dam"
+ ],
+ "barren": true,
+ "features": [
+  {
+   "type": "ashfall",
+   "pitch": 250
+  }
+ ],
+ "hive": {
+  "c": [
+   0,
+   0
+  ],
+  "phase": 3,
+  "plain": 72,
+  "ground_tone": 1,
+  "ground_slate": 1,
+  "city_pitch": 250,
+  "monument": {
+   "model": "res://assets/hive/ashfall.scn",
+   "shape": "res://data/zones/ashfall_spire_shape.json",
+   "h": 100,
+   "r": 61,
+   "yaw": 0,
+   "sink": 0
+  },
+  "crater": {
+   "floor_r": 86,
+   "floor_h": -12,
+   "rim_r": 235,
+   "apron_r": 385
+  },
+  "army_dressing": false,
+  "gate_model": "res://assets/hive/hive_gate.glb",
+  "gates": [
+   {
+    "id": "west",
+    "c": [
+     -187.5,
+     125
+    ],
+    "r": 35
+   },
+   {
+    "id": "east",
+    "c": [
+     187.5,
+     -125
+    ],
+    "r": 35
+   },
+   {
+    "id": "north",
+    "c": [
+     -125,
+     -187.5
+    ],
+    "r": 31
+   }
+  ],
+  "wrecks": {
+   "seed": 37,
+   "fields": [
+    {
+     "a": [
+      -40,
+      365
+     ],
+     "b": [
+      35,
+      1110
+     ],
+     "w": 40,
+     "clusters": 4,
+     "tsf": 8,
+     "tank": 23
+    },
+    {
+     "a": [
+      -720,
+      10
+     ],
+     "b": [
+      -300,
+      -40
+     ],
+     "w": 38,
+     "tsf": 4,
+     "tank": 9
+    },
+    {
+     "c": [
+      150,
+      152
+     ],
+     "r": 57,
+     "tsf": 6,
+     "tank": 12
+    },
+    {
+     "c": [
+      375,
+      -120
+     ],
+     "r": 72,
+     "tsf": 2,
+     "tank": 8
+    },
+    {
+     "c": [
+      -90,
+      -340
+     ],
+     "r": 61,
+     "tsf": 4,
+     "tank": 10
+    }
+   ]
+  }
+ },
+ "waypoints": {
+  "start_1": {
+   "x": 0,
+   "z": 1320,
+   "yaw": 0,
+   "role": "start"
+  },
+  "start_2": {
+   "x": -2650,
+   "z": 0,
+   "yaw": 270,
+   "role": "start"
+  },
+  "monument": {
+   "x": 0,
+   "z": 0,
+   "role": "landmark"
+  }
+ }
+}

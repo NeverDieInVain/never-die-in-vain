@@ -1,0 +1,19 @@
+{
+ "stage": "quality",
+ "id": "ace",
+ "name": "ACES",
+ "about": "Every one an ACE.",
+ "threat": 5,
+ "tsf_fight": {
+  "classes": [
+   "ACE",
+   "ACE",
+   "ACE",
+   "ACE",
+   "ACE",
+   "ACE",
+   "ACE",
+   "ACE"
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "stage": "kill", "id": "assault", "name": "KILL THE LASER-CLASS",
+ "about": "Stage 3, KILL: the plan ends on the nearest living Laser-class group (it marches; the waypoint goes with it, group by group); in at NOE at speed, then down onto the legs at the flight's post 330 m off it and every Laser-class killed. The director sends one wave from beyond them. The moment the last one dies the waypoint clears and the flight breaks out (kill_done).",
+ "entry": {"mode": "any"}, "exit": {"mode": "noe", "at": "role:exit.extract"},
+ "briefing": [{"line": "sj_b_kill", "title": "KILL THE LASER-CLASS", "chip": 4, "cam": ["role:nest.sector", 7000], "do": [{"t": "objective", "id": "kill", "at": "role:nest.sector", "r": 1400, "label": "{nest_label}"}]}],
+ "beats": [
+  {"id": "kill_in", "objective": "KILL THE LASER-CLASS", "key": "JUMP MODE IN - EVERY LASER-CLASS", "waypoint": "lasers:nest", "marker": "near", "marker_r": 120.0, "marker_label": "LASER-CLASS",
+   "pilot": "fight", "director": "kill", "merge": "kill",
+   "start": "role:nest.approach", "start_heading": "role:nest.c", "awake": ["nest"],
+   "lead": {"mode": "plan", "to": "role:nest.c", "speed": 130.0, "agl": 12.0, "end": "post", "standoff": 330.0},
+   "cues": [[0.0, "urgent", "st_lj_01_packs"], [0.0, "laser_tally", "nest"], [40.0, "say", "st_sj_02_where"]],
+   "until": {"lasers_dead": "nest"}, "next": "kill_done"},
+  {"id": "kill_done", "objective": "THE SKY IS OPEN - GET CLEAR", "key": "FOLLOW TAKA-1 - NOE", "waypoint": "role:exit.extract", "pilot": "follow",
+   "start": "role:nest.c", "start_heading": "role:exit.extract", "awake": ["nest"],
+   "lead": {"mode": "plan", "to": "role:exit.extract", "speed": 140.0, "agl": 30.0, "end": "through"},
+   "cues": [[0.0, "hunt_done"], [0.2, "reveal", "LASER-CLASS DESTROYED"], ["+0.3", "urgent", "st_sj_cp_lasers_down"], ["+0.3", "urgent", "st_sj_01_skyopen"], ["+0.4", "urgent", "st_sj_03_did"]],
+   "until": {"cues": 0.3, "t": 26.0}, "next": "@next"}
+ ]
+}

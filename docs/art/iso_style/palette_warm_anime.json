@@ -1,0 +1,42 @@
+{
+ "name": "warm_anime",
+ "source": "docs/media/iso_style_frames/b-90s-anime-warm.png",
+ "environment": [
+  "#000000",
+  "#101212",
+  "#1e211e",
+  "#2d2c25",
+  "#153f39",
+  "#3a372b",
+  "#5d331a",
+  "#474135",
+  "#564a32",
+  "#5b5242",
+  "#256c5f",
+  "#715833",
+  "#71614c",
+  "#896940",
+  "#816f5b",
+  "#8e7963",
+  "#a07b50",
+  "#9b8268",
+  "#ba803c",
+  "#b58d61",
+  "#62bda7",
+  "#d69848",
+  "#cba06f",
+  "#f5be74",
+  "#e9ddb8"
+ ],
+ "accents": {
+  "sun": "#f9b153",
+  "gold": "#7d7936",
+  "teal": "#237161",
+  "green": "#2e3620",
+  "navy": "#202d39",
+  "red": "#692526",
+  "light": "#fef8ce",
+  "wood": "#7b5631"
+ },
+ "note": "Rooms, props and tiles use ONLY these colours. Characters keep their own hair/livery colours (outside this palette)."
+}

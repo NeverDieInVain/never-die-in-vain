@@ -1,0 +1,947 @@
+{
+ "_doc": "SEARCH AND DESTROY's lines (docs/sortie_modules.md; written by tools/sortie/gen_snd_lines.py: edit that and re-run it). st_sd_*: the radio (st_ prefix: the story's priority and crisis rules). Speakers: CP, the flight (01 / 02 / 03, or their generated pilots' stand-ins), PO the police, AW an observation post, DE a supply depot, CV1 / CV2 / CV3 / CV4 civilians, DR the convoy (KD a child and MO his mother on the bus, over the driver's open mic), AO a cut-off tank platoon, FD the guns, FP the FARP. Record: STABILITY=0.3 node tools/voice/lines.mjs --prefix st_sd_.",
+ "lines": {
+  "st_sd_cp_scramble": {
+   "speaker": "CP",
+   "tags": "[alarmed] [shouting] [urgent] [fast]",
+   "ja": "スクランブル！防衛線が突破された！BETAの群れが後方に浸透している！直ちに発進せよ！",
+   "en": "Scramble! The line's been broken! BETA groups are loose behind it! Get airborne, now!",
+   "pace": 1.12,
+   "say": "スクランブル！ぼうえいせんが突破された！BETAのむれが後方にしんとうしている！直ちに発進せよ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_task": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [commanding] [fast]",
+   "ja": "全機へ！浸透した群れは内陸へ移動中、正確な位置は不明！報告が入り次第送る！町に着く前に見つけ出して、殲滅せよ！",
+   "en": "All units! The groups that got through are moving inland! We don't know exactly where! I'll pass every report as it comes! Find them and destroy them before they reach the towns!",
+   "pace": 1.12,
+   "say": "ぜんきへ！しんとうしたむれは内陸へ移動中、正確な位置は不明！報告が入り次第送る！町に着く前に見つけ出して、せんめつせよ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_rep_seismic": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [fast] [focused]",
+   "ja": "震動センサーに反応！中隊規模の群れが移動中！位置は粗い、範囲を送る！",
+   "en": "Seismic contact! Company strength, on the move! The fix is rough, I'm sending you the area!",
+   "pace": 1.12,
+   "say": "しんどうセンサーに反応！ちゅうたいきぼのむれが移動中！位置は粗い、範囲を送る！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_rep_update": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [fast] [focused]",
+   "ja": "震動の更新！範囲が絞れた！ただし奴らは動き続けている、急げ！",
+   "en": "Updated seismic fix! The area's tighter! But they're still moving, hurry!",
+   "pace": 1.12,
+   "say": "しんどうの更新！範囲が絞れた！ただし奴らは動き続けている、急げ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_rep_fire": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [grim] [fast]",
+   "ja": "村が燃えているとの報告！奴らはそこを通過した！近くにいるはずだ！",
+   "en": "A village is burning! They've been through there! They can't be far!",
+   "pace": 1.12,
+   "say": "むらが燃えているとの報告！奴らはそこを通過した！近くにいるはずだ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_found_town": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [commanding] [fast]",
+   "ja": "確認した！その群れは町へ向かっている！避難はまだ終わっていない、止めろ！",
+   "en": "Confirmed! That group's heading for a town! The evacuation isn't finished! Stop them!",
+   "pace": 1.12,
+   "say": "かくにんした！そのむれは町へ向かっている！避難はまだ終わっていない、止めろ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_found_road": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [commanding] [fast]",
+   "ja": "その群れは避難道路へ向かっている！避難民の列がいる！止めろ！",
+   "en": "That group's heading for the evacuation road! There are refugees on it! Stop them!",
+   "pace": 1.12,
+   "say": "そのむれは避難道路へ向かっている！避難民の列がいる！止めろ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_found_depot": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [commanding] [fast]",
+   "ja": "補給廠へ向かっている！あそこを失えば、前線への補給が絶たれる！",
+   "en": "They're heading for the supply depot! Lose that and the line starves!",
+   "pace": 1.12,
+   "say": "ほきゅうしょうへ向かっている！あそこを失えば、前線への補給が絶たれる！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_found_guns": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [commanding] [fast]",
+   "ja": "砲兵陣地へ向かっている！砲を失うわけにはいかない！",
+   "en": "They're heading for the guns! We can't lose the guns!",
+   "pace": 1.12,
+   "say": "ほうへいじんちへ向かっている！砲を失うわけにはいかない！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_found_farp": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [commanding] [fast]",
+   "ja": "前進補給点へ向かっている！あそこには整備兵しかいない！",
+   "en": "They're heading for the FARP! There's nobody there but ground crew!",
+   "pace": 1.12,
+   "say": "ぜんしんほきゅうてんへ向かっている！あそこには整備兵しかいない！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_found_post": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [commanding] [fast]",
+   "ja": "補給所へ向かっている！守備隊では持ちこたえられない！",
+   "en": "They're heading for the post! The garrison can't hold them!",
+   "pace": 1.12,
+   "say": "ほきゅうじょへ向かっている！しゅびたいでは持ちこたえられない！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_gdown": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [firm]",
+   "ja": "群れの殲滅を確認！だがまだ残っている、次だ！",
+   "en": "Group confirmed destroyed! But there are more out there! Next!",
+   "pace": 1.12,
+   "say": "むれのせんめつをかくにん！だがまだ残っている、次だ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_lasers": {
+   "speaker": "CP",
+   "tags": "[alarmed] [shouting] [urgent]",
+   "ja": "レーザー級だ！その群れにレーザー級がいる！高度を上げるな、天井に注意しろ！",
+   "en": "Laser-class! There are Laser-class with that group! Keep low! Watch your ceiling!",
+   "pace": 1.12,
+   "say": "レーザー級だ！そのむれにレーザー級がいる！高度を上げるな、てんじょうに注意しろ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_hit_town": {
+   "speaker": "CP",
+   "tags": "[shouting] [distraught] [urgent]",
+   "ja": "町に侵入された！住民がまだ残っているのに…！被害が出ている！",
+   "en": "They're in the town! There are still people there...! We have casualties!",
+   "pace": 1.12,
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_hit_road": {
+   "speaker": "CP",
+   "tags": "[shouting] [distraught] [urgent]",
+   "ja": "避難の列が襲われている！道路の上で…！",
+   "en": "The refugee column's being hit! Out on the road...!",
+   "pace": 1.12,
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_hit_depot": {
+   "speaker": "CP",
+   "tags": "[shouting] [distraught] [urgent]",
+   "ja": "補給廠が蹂躙されている！守備隊と連絡が取れない！",
+   "en": "The depot's being overrun! We've lost contact with the garrison!",
+   "pace": 1.12,
+   "say": "ほきゅうしょうがじゅうりんされている！しゅびたいと連絡が取れない！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_hit_guns": {
+   "speaker": "CP",
+   "tags": "[shouting] [distraught] [urgent]",
+   "ja": "砲兵陣地に侵入された！砲が…砲列が潰されていく！",
+   "en": "They're in the gun line! The guns... they're tearing the battery apart!",
+   "pace": 1.12,
+   "say": "ほうへいじんちに侵入された！砲が…ほうれつが潰されていく！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_hit_farp": {
+   "speaker": "CP",
+   "tags": "[shouting] [distraught] [urgent]",
+   "ja": "前進補給点が襲われている！整備兵たちが…！",
+   "en": "The FARP's being hit! The ground crews...!",
+   "pace": 1.12,
+   "say": "ぜんしんほきゅうてんが襲われている！整備兵たちが…！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_hit_post": {
+   "speaker": "CP",
+   "tags": "[shouting] [distraught] [urgent]",
+   "ja": "補給所が陥落した！守備隊は…全滅だ！",
+   "en": "The post has fallen! The garrison's... gone!",
+   "pace": 1.12,
+   "say": "ほきゅうじょがかんらくした！しゅびたいは…全滅だ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_split": {
+   "speaker": "CP",
+   "tags": "[shouting] [alarmed] [urgent] [fast]",
+   "ja": "待て！陸軍からの報告だ、殲滅した群れの一部が、到着前に分かれていた！まだ移動している！",
+   "en": "Wait! The army says part of a group you destroyed split off before you got there! It's still moving!",
+   "pace": 1.12,
+   "say": "まて！陸軍からの報告だ、せんめつしたむれの一部が、到着前に分かれていた！まだ移動している！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_leak": {
+   "speaker": "CP",
+   "tags": "[alarmed] [shouting] [urgent]",
+   "ja": "防衛線がまた破られた！新たな群れが二つ浸透！戻れ！",
+   "en": "The line's been broken again! Two more groups through! Get back in there!",
+   "pace": 1.12,
+   "say": "ぼうえいせんがまた破られた！新たなむれが二つしんとう！戻れ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_convoy": {
+   "speaker": "CP",
+   "tags": "[alarmed] [shouting] [urgent]",
+   "ja": "道路上に避難車列、そこへ群れが接近中！車列を守れ！道路から無事に出すんだ！",
+   "en": "There's an evacuation convoy on the road and a group closing on it! Protect it! Get it off that road alive!",
+   "pace": 1.12,
+   "say": "道路上に避難しゃれつ、そこへむれが接近中！しゃれつを守れ！道路から無事に出すんだ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_convoy_out": {
+   "speaker": "CP",
+   "tags": "[relieved] [firm]",
+   "ja": "車列は脱出した！よくやった！",
+   "en": "The convoy's clear! Good work!",
+   "pace": 1.12,
+   "say": "しゃれつは脱出した！よくやった！",
+   "salt": "2"
+  },
+  "st_sd_cp_convoy_lost": {
+   "speaker": "CP",
+   "tags": "[shaken] [grim] [quiet]",
+   "ja": "車列が…全滅した。…くそっ。",
+   "en": "The convoy's... gone. ...Damn it.",
+   "pace": 1.12,
+   "say": "しゃれつが…全滅した。…くそっ。",
+   "settings": {
+    "stability": 0.4
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_cutoff": {
+   "speaker": "CP",
+   "tags": "[alarmed] [shouting] [urgent]",
+   "ja": "陸軍部隊が孤立して支援を要請している！群れに包囲されつつある！急行せよ！",
+   "en": "An army unit's cut off and calling for support! A group's closing round them! Go!",
+   "pace": 1.12,
+   "say": "陸軍部隊がこりつして支援を要請している！むれに包囲されつつある！急行せよ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_cutoff_ok": {
+   "speaker": "CP",
+   "tags": "[relieved] [firm]",
+   "ja": "孤立部隊は離脱した！陸軍が礼を言っている！",
+   "en": "The unit's out! The army sends its thanks!",
+   "pace": 1.12,
+   "say": "こりつ部隊はりだつした！陸軍が礼を言っている！",
+   "salt": "2"
+  },
+  "st_sd_cp_cutoff_lost": {
+   "speaker": "CP",
+   "tags": "[shaken] [grim] [quiet]",
+   "ja": "孤立部隊との通信が途絶…全滅だ。",
+   "en": "We've lost contact with them... They're gone.",
+   "pace": 1.12,
+   "say": "こりつ部隊との通信がとぜつ…全滅だ。",
+   "settings": {
+    "stability": 0.4
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_clear": {
+   "speaker": "CP",
+   "tags": "[relieved] [firm] [proud]",
+   "ja": "全群の殲滅を確認！この地区の掃討は完了した！帰投せよ！",
+   "en": "All groups confirmed destroyed! The area's clear! RTB!",
+   "pace": 1.12,
+   "say": "ぜんぐんのせんめつをかくにん！この地区のそうとうは完了した！きとうせよ！",
+   "salt": "2"
+  },
+  "st_sd_cp_clear_cost": {
+   "speaker": "CP",
+   "tags": "[grim] [tired] [quiet]",
+   "ja": "全群の殲滅を確認。…だが、間に合わなかった場所もある。帰投せよ。",
+   "en": "All groups confirmed destroyed. ...But we didn't make it everywhere. RTB.",
+   "pace": 1.12,
+   "say": "ぜんぐんのせんめつをかくにん。…だが、間に合わなかった場所もある。きとうせよ。",
+   "settings": {
+    "stability": 0.4
+   }
+  },
+  "st_sd_cp_recall": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [firm] [pained]",
+   "ja": "全機、追跡中止！帰還命令だ！残りは陸軍に任せる！…これ以上は無理だ、戻れ！",
+   "en": "All units, break off! You're recalled! The army takes what's left! ...I can't give you any longer. Come home!",
+   "pace": 1.12,
+   "say": "ぜんき、追跡中止！きかんめいれいだ！残りは陸軍に任せる！…これ以上は無理だ、戻れ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_recall_clear": {
+   "speaker": "CP",
+   "tags": "[relieved] [firm] [proud]",
+   "ja": "全群の殲滅を確認！よくやった、全機、戻ってこい！",
+   "en": "All groups confirmed destroyed! Good work. All units, come home!",
+   "pace": 1.12,
+   "say": "ぜんぐんのせんめつをかくにん！よくやった、ぜんき、戻ってこい！",
+   "salt": "2"
+  },
+  "st_sd_cp_divert": {
+   "speaker": "CP",
+   "tags": "[alarmed] [shouting] [urgent] [fast]",
+   "ja": "緊急！後方の陣地が群れに襲われている！転進せよ、全速だ！",
+   "en": "Urgent! A group's hitting a position behind you! Divert, full speed!",
+   "pace": 1.12,
+   "say": "緊急！後方の陣地がむれに襲われている！てんしんせよ、全速だ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_cp_divert_ok": {
+   "speaker": "CP",
+   "tags": "[relieved] [firm] [proud]",
+   "ja": "群れの殲滅を確認！陣地は守られた！帰投せよ！",
+   "en": "Group destroyed! The position held! RTB!",
+   "pace": 1.12,
+   "say": "むれのせんめつをかくにん！陣地は守られた！きとうせよ！",
+   "salt": "2"
+  },
+  "st_sd_cp_abort": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [fast]",
+   "ja": "了解、撤退しろ！撤退だ！残った群れは陸軍に任せる！",
+   "en": "Copy, withdraw! Pull out! The groups still loose are the army's now!",
+   "pace": 1.12,
+   "say": "了解、撤退しろ！撤退だ！残ったむれは陸軍に任せる！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_aw_rep": {
+   "speaker": "AW",
+   "tags": "[urgent] [fast] [tense]",
+   "ja": "こちら観測所！BETAの群れを視認！中隊規模、水田を南へ移動中！範囲を送る！",
+   "en": "Observation post! We have eyes on a BETA group! Company strength, moving south through the paddies! Sending the area!",
+   "say": "こちらかんそくじょ！BETAのむれを視認！ちゅうたいきぼ、水田を南へ移動中！範囲を送る！"
+  },
+  "st_sd_aw_rep2": {
+   "speaker": "AW",
+   "tags": "[urgent] [fast] [tense]",
+   "ja": "観測所より更新！奴らは進路を変えた！まだ南へ向かっている！",
+   "en": "Observation post, update! They've changed course! Still heading south!",
+   "say": "かんそくじょより更新！奴らは進路を変えた！まだ南へ向かっている！"
+  },
+  "st_sd_po_rep": {
+   "speaker": "PO",
+   "tags": "[panicked] [shouting] [urgent]",
+   "ja": "こちら県警！畑にBETA！数十体、南へ向かっている！住民を避難させているが、止められない！",
+   "en": "Prefectural police! BETA in the fields! Dozens of them, heading south! We're getting people out, but we can't stop them!",
+   "say": "こちらけんけい！畑にBETA！数十体、南へ向かっている！住民を避難させているが、止められない！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_po_rep2": {
+   "speaker": "PO",
+   "tags": "[panicked] [shouting] [urgent]",
+   "ja": "県警です！奴らは農家を…通り抜けた、何も残っていない！まだ移動している！",
+   "en": "Police again! They went straight through the farms... there's nothing left! They're still moving!",
+   "say": "けんけいです！奴らは農家を…通り抜けた、何も残っていない！まだ移動している！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_cv1_rep": {
+   "speaker": "CV1",
+   "tags": "[panicked] [crying] [breathless]",
+   "ja": "誰か…誰か助けて！田んぼの向こうに、何かがいっぱい…家の方に来る！",
+   "en": "Someone... someone help! There's something in the rice fields, lots of them... they're coming toward the houses!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_cv2_rep": {
+   "speaker": "CV2",
+   "tags": "[frightened] [trembling] [pleading]",
+   "ja": "もしもし、誰か聞こえるか！化け物が田んぼに…家内が走れないんだ…頼む…",
+   "en": "Hello, can anyone hear me! Monsters in the paddies... my wife can't run... please..."
+  },
+  "st_sd_cv4_hit": {
+   "speaker": "CV4",
+   "tags": "[screaming] [terrified]",
+   "ja": "来た！通りに来た！お母さん！お母さんっ！",
+   "en": "They're here! They're in the street! Mum! Mum!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_dr_convoy": {
+   "speaker": "DR",
+   "tags": "[panicked] [shouting]",
+   "v4_tag": "[panicked]",
+   "v4_loud": true,
+   "ja": "車列だ！横の畑で何かが動いてる！これ以上速く走れない！助けてくれ！",
+   "en": "Convoy here! Something's moving in the fields beside us! We can't go any faster! Help us!",
+   "say": "しゃれつだ！横の畑で何かが動いてる！これ以上速く走れない！助けてくれ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_dr_hit": {
+   "speaker": "DR",
+   "tags": "[screaming] [terrified]",
+   "v4_tag": "[terrified]",
+   "v4_loud": true,
+   "ja": "取り付かれた！バスに…バスに取り付かれた！",
+   "en": "They're on us! They're on the buses!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_ao_cutoff": {
+   "speaker": "AO",
+   "tags": "[shouting over gunfire] [urgent]",
+   "ja": "こちら戦車小隊！孤立した！弾薬が少ない、周りは奴らだらけだ！戦術機の支援を求む！",
+   "en": "Tank platoon! We're cut off! Low on ammunition, they're all round us! Requesting TSF support!",
+   "say": "こちら戦車しょうたい！こりつした！弾薬が少ない、周りは奴らだらけだ！せんじゅつきの支援を求む！"
+  },
+  "st_sd_ao_ok": {
+   "speaker": "AO",
+   "salt": "b1",
+   "tags": "[relieved] [shouting]",
+   "ja": "抜けた！助かった！これより後退する！",
+   "en": "We're through! Thank you! Pulling back now!",
+   "say": "抜けた！助かった！これより後退する！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "to": "flight",
+   "body": "gen",
+   "_tsf": "(the Developer 2026-11-03, player-debug 10-33-41 #4: \"NEVER have them say 'TSF ...', they should use our proper military designation e.g. Taka Wing\"): addressed to the flight by its callsign (to: flight), no TSF"
+  },
+  "st_sd_fd_hit": {
+   "speaker": "FD",
+   "tags": "[screaming] [urgent]",
+   "ja": "射撃指揮所！陣地に侵入された！砲を破壊して後退！後退しろ！",
+   "en": "Fire direction! They're in the gun line! Spike the guns and fall back! Fall back!",
+   "say": "しゃげきしきしょ！陣地に侵入された！砲を破壊して後退！後退しろ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_fp_hit": {
+   "speaker": "FP",
+   "tags": "[screaming] [panicked]",
+   "ja": "前進補給点！奴らが来た！給油車を出せ！逃げろ！",
+   "en": "FARP! They're on us! Get the bowsers out! Run!",
+   "say": "ぜんしんほきゅうてん！奴らが来た！きゅうゆしゃを出せ！逃げろ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_de_hit": {
+   "speaker": "DE",
+   "tags": "[screaming] [panicked]",
+   "ja": "補給廠より！奴らが柵を越えた！持ちこたえられない…！",
+   "en": "Supply depot! They're over the fence! We can't hold...!",
+   "say": "ほきゅうしょうより！奴らが柵を越えた！持ちこたえられない…！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_01_launch": {
+   "speaker": "01",
+   "tags": "[shouting] [commanding] [urgent]",
+   "ja": "全機、私に続け！低く、速く！奴らより先に着くわよ！",
+   "en": "All units, on me! Low and fast! We get there before they do!",
+   "say": "ぜんき、私に続け！低く、速く！奴らより先に着くわよ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_01_copy": {
+   "speaker": "01",
+   "tags": "[shouting] [commanding] [urgent] [fierce]",
+   "ja": "了解！全機、目を凝らして、低く飛べ！見つけたら、潰す！",
+   "en": "Copy! All units, eyes open, stay low! We find them, we kill them!",
+   "say": "了解！ぜんき、目を凝らして、低く飛べ！見つけたら、潰す！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_01_found": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "発見！BETAの群れ！全機、私に続け、今叩く！",
+   "en": "Contact! BETA group! All units, on me, we hit them now!",
+   "say": "発見！BETAのむれ！ぜんき、私に続け、今叩く！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_02_found": {
+   "speaker": "02",
+   "tags": "[shouting] [urgent]",
+   "ja": "見つけた！群れです、移動中！",
+   "en": "Got them! A group, on the move!",
+   "say": "見つけた！むれです、移動中！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_03_found": {
+   "speaker": "03",
+   "tags": "[shouting] [excited] [urgent]",
+   "ja": "いた！あそこ！群れが丸ごと！",
+   "en": "There! Right there! A whole group of them!",
+   "say": "いた！あそこ！むれが丸ごと！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_01_gdown": {
+   "speaker": "01",
+   "tags": "[shouting] [focused]",
+   "ja": "その群れは終わり！次へ！",
+   "en": "That group's finished! Next one!",
+   "say": "そのむれは終わり！次へ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_03_gdown": {
+   "speaker": "03",
+   "tags": "[shouting] [panting]",
+   "ja": "やった！一つ潰した！",
+   "en": "Got them! That's one group!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_01_swept": {
+   "speaker": "01",
+   "tags": "[shouting] [frustrated] [urgent]",
+   "ja": "ここにはいない！報告が古い、もう移動してる！",
+   "en": "Nothing here! The report's old, they've moved on!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_02_swept": {
+   "speaker": "02",
+   "tags": "[tense] [quiet]",
+   "ja": "空っぽ…足跡だけ。もう行ってしまった。",
+   "en": "Empty... just tracks. They're gone.",
+   "settings": {
+    "stability": 0.4
+   }
+  },
+  "st_sd_03_hit": {
+   "speaker": "03",
+   "tags": "[screaming] [furious]",
+   "ja": "くそっ！間に合わなかった！くそぉっ！",
+   "en": "Damn it! We didn't make it! DAMN IT!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_02_hit": {
+   "speaker": "02",
+   "tags": "[shaken] [quiet]",
+   "ja": "もっと早く…もっと早く飛べていれば…",
+   "en": "If we'd been faster... if we'd only been faster...",
+   "settings": {
+    "stability": 0.4
+   },
+   "salt": "2"
+  },
+  "st_sd_01_lasers": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "レーザー級！全機、高度を下げろ！地面を這って行くわよ！",
+   "en": "Laser-class! All units, get down! Hug the ground!",
+   "say": "レーザー級！ぜんき、高度を下げろ！地面を這って行くわよ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_01_back": {
+   "speaker": "01",
+   "tags": "[commanding] [fierce]",
+   "ja": "なら戻る！全機、私に続け！",
+   "en": "Then we go back! All units, on me!",
+   "say": "なら戻る！ぜんき、私に続け！",
+   "salt": "2"
+  },
+  "st_sd_03_again": {
+   "speaker": "03",
+   "tags": "[shocked] [shouting]",
+   "ja": "また！？まだ来るの…！",
+   "en": "Again!? There's more of them...!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_01_convoy": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "車列へ！全機、急げ！",
+   "en": "To the convoy! All units, move!",
+   "say": "しゃれつへ！ぜんき、急げ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_01_cutoff": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "持ちこたえて、今行く！",
+   "en": "Hold on, we're coming!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_01_divert": {
+   "speaker": "01",
+   "tags": "[shouting] [commanding]",
+   "ja": "転進！全速、私に続け！",
+   "en": "Divert! Full speed, on me!",
+   "say": "てんしん！全速、私に続け！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "2"
+  },
+  "st_sd_01_clear": {
+   "speaker": "01",
+   "tags": "[tired] [relieved]",
+   "ja": "…それで全部ね。帰りましょう。",
+   "en": "...That's all of them. Let's go home.",
+   "settings": {
+    "stability": 0.4
+   }
+  },
+  "st_sd_03_burning": {
+   "speaker": "03",
+   "tags": "[quiet] [shaken]",
+   "ja": "煙…村が燃えてる。",
+   "en": "Smoke... that's a village burning.",
+   "say": "けむり…むらが燃えてる。",
+   "settings": {
+    "stability": 0.4
+   },
+   "salt": "2"
+  },
+  "st_sd_03_protest": {
+   "speaker": "03",
+   "tags": "[protesting] [distraught]",
+   "ja": "まだ残ってるのに！？町の人たちは…！",
+   "en": "There are still some out there!? What about the people in the towns...!"
+  },
+  "st_sd_cv1_rep2": {
+   "speaker": "CV1",
+   "tags": "[panicked] [crying] [breathless]",
+   "ja": "お願い、誰か！学校の裏の果樹園に…木が、木が倒れていくの！うちに子どもたちが残ってるの！",
+   "en": "Please, is anyone there?! The orchard behind the school... the trees are just falling over! My children are still at home!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_cv2_rep2": {
+   "speaker": "CV2",
+   "tags": "[frightened] [trembling] [pleading]",
+   "ja": "橋の上から見たんだ…何十匹も、神社の境内を通って…町の方へ…誰か来てくれるのか…？",
+   "en": "I saw them from the bridge... dozens of them, going through the shrine grounds... toward the town... Is anyone coming...?"
+  },
+  "st_sd_cv3_rep": {
+   "speaker": "CV3",
+   "tags": "[panicked] [shouting] [breathless]",
+   "ja": "こちら…農協の屋根の上だ！川沿いを下ってくる、ビニールハウスのすぐ横だ！みんな南へ逃げてる！",
+   "en": "This is... I'm on the roof of the co-op! They're coming down the river bank, right past the greenhouses! Everyone's running south!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_cv3_rep2": {
+   "speaker": "CV3",
+   "tags": "[shouting] [distraught] [breathless]",
+   "ja": "線路を越えた！踏切のところで車が潰されてる…まだ人が乗ってたんだ…！",
+   "en": "They've crossed the railway! There's a car crushed at the level crossing... there were still people in it...!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_cv4_rep": {
+   "speaker": "CV4",
+   "tags": "[terrified] [crying] [breathless]",
+   "ja": "もしもし？もしもし！？駅のところに怪物がいるの！お父さんがお店に隠れてろって…どうしたらいいの！？",
+   "en": "Hello? Hello?! There's monsters by the station! Dad said to hide in the shop... what do I do?! What do I do?!"
+  },
+  "st_sd_dr_see": {
+   "speaker": "DR",
+   "tags": "[shouting] [relieved] [urgent]",
+   "v4_tag": "[relieved]",
+   "v4_loud": false,
+   "ja": "戦術機だ！真上に戦術機がいる！…みんな座れ！何かにつかまってろ、止まらないぞ！",
+   "en": "TSFs! There are TSFs right over us! ...Everybody sit down! Hold on to something, we are NOT stopping!",
+   "say": "せんじゅつきだ！真上にせんじゅつきがいる！…みんな座れ！何かにつかまってろ、止まらないぞ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_kd_wow": {
+   "speaker": "KD",
+   "tags": "[excited] [awed] [breathless]",
+   "ja": "お母さん見て！戦術機！すぐそこ！…すっごい、かっこいい…！",
+   "en": "Mum, look! TSFs! Right there! Wow... they're SO cool...!",
+   "say": "お母さん見て！せんじゅつき！すぐそこ！…すっごい、かっこいい…！",
+   "salt": "7"
+  },
+  "st_sd_mo_window": {
+   "speaker": "MO",
+   "tags": "[frightened] [urgent] [trembling]",
+   "ja": "窓から離れなさい！座って…手を握って。あの人たちが守ってくれるから。",
+   "en": "Get away from the window! Sit down... hold my hand. They're here to protect us."
+  },
+  "st_sd_02_escort": {
+   "speaker": "02",
+   "tags": "[shouting] [urgent]",
+   "ja": "車列、真上にいる！止まらないで、走り続けて！",
+   "en": "Convoy, we're right above you! Don't stop, keep driving!",
+   "say": "しゃれつ、真上にいる！止まらないで、走り続けて！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_03_kids": {
+   "speaker": "03",
+   "tags": "[quiet] [shaken]",
+   "ja": "…後ろの窓から、子どもが手を振ってる。…絶対、守らなきゃ。",
+   "en": "...There's kids waving at us from the back window. ...We have to get them out.",
+   "settings": {
+    "stability": 0.4
+   }
+  },
+  "st_sd_dr_scare": {
+   "speaker": "DR",
+   "tags": "[panicked] [shouting]",
+   "v4_tag": "[tense]",
+   "v4_loud": false,
+   "v4_say": "道に何か…！…トラクターだ、乗り捨てられたトラクター！よけるぞ、つかまれ！",
+   "salt": "v4b",
+   "ja": "道に何か…！…トラクターだ、乗り捨てられたトラクター！避けるぞ、つかまれ！",
+   "en": "Something in the road—! ...A tractor, it's an abandoned tractor! Going round it, hold on!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_03_scare": {
+   "speaker": "03",
+   "tags": "[alarmed] [breathless] [shaky]",
+   "ja": "動いた、二時の林！…違う、何もいない。…心臓に悪い…",
+   "en": "Movement, two o'clock, the trees—! ...No. Nothing there. ...God, my heart..."
+  },
+  "st_sd_01_steady": {
+   "speaker": "01",
+   "tags": "[firm] [calm]",
+   "ja": "落ち着いて。バスから目を離すな。",
+   "en": "Steady. Keep your eyes on the buses."
+  },
+  "st_sd_cp_convoy_more": {
+   "speaker": "CP",
+   "tags": "[shouting] [alarmed] [urgent] [fast]",
+   "ja": "震動センサーに反応、車列の側面から接近中！小さい群れだが速い！迎撃しろ！",
+   "en": "Seismic contact, closing on the convoy from the flank! A smaller group, and it's fast! Intercept it!",
+   "pace": 1.12,
+   "say": "しんどうセンサーに反応、しゃれつの側面から接近中！小さいむれだが速い！迎撃しろ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "7"
+  },
+  "st_sd_dr_closing": {
+   "speaker": "DR",
+   "tags": "[screaming] [panicked]",
+   "v4_tag": "[panicked]",
+   "v4_loud": true,
+   "ja": "また来た！左の畑だ、見える！頼む、助けてくれ！",
+   "en": "They're back! In the field, on the left, I can see them! Please, help us!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_01_convoy2": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent] [fierce]",
+   "ja": "来たわよ！バスに近づけるな！",
+   "en": "Here they come! Keep them off the buses!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "st_sd_dr_safe": {
+   "speaker": "DR",
+   "tags": "[relieved] [tearful] [breathless]",
+   "v4_tag": "[relieved]",
+   "v4_loud": false,
+   "ja": "検問所が見えた！陸軍がいる…！…ありがとう。みんな、本当にありがとう。",
+   "en": "I can see the checkpoint! The army's there...! ...Thank you. All of you, thank you.",
+   "say": "けんもんじょが見えた！陸軍がいる…！…ありがとう。みんな、本当にありがとう。",
+   "salt": "22"
+  },
+  "st_sd_kd_bye": {
+   "speaker": "KD",
+   "tags": "[excited] [happy] [shouting]",
+   "ja": "ありがとう、戦術機ー！ばいばーい！…大きくなったら、ぼくも乗るんだ！",
+   "en": "Thank you, TSFs! Bye-bye! ...When I'm big, I'm gonna fly one too!",
+   "say": "ありがとう、せんじゅつきー！ばいばーい！…大きくなったら、ぼくも乗るんだ！",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  }
+ }
+}

@@ -1,0 +1,275 @@
+{
+ "_doc": "THE SEAWALL's role table (docs/missions/seawall_design.md; the sortie data/sorties/seawall/, tools/sortie/gen_seawall.py). A full table (not derived: the zone has no LASERJAGD front). World x east, z south, metres. The town is SHIOMI behind the wall; its people go out SOUTH by road (the expressway): convoys from the muster downtown to the exit 9 km south, past the rear FARP.",
+ "zone": "seawall",
+ "open": {"start": [620, -8150], "heading": [0, -8800], "name": "SHIOMI", "map": "THE SEAWALL"},
+ "chaff_allowed": true,
+ "start": {
+  "farp": {
+   "x": 8340.0,
+   "z": -13125.0,
+   "yaw": 270.0,
+   "ground": true,
+   "home": "farp",
+   "name": "THE LAUNCH TUBES"
+  },
+  "rear": {
+   "x": 3300.0,
+   "z": 8600.0,
+   "yaw": 0.0,
+   "ground": true,
+   "home": "rear",
+   "name": "THE REAR FARP"
+  },
+  "lift": {
+   "x": 7840.0,
+   "z": -13125.0,
+   "yaw": 270.0,
+   "ground": true,
+   "home": "lift",
+   "name": "THE LIFT PAD"
+  }
+ },
+ "rtb": {
+  "farp": [
+   [
+    0,
+    -4500
+   ],
+   [
+    1700,
+    -1500
+   ],
+   [
+    1600,
+    3000
+   ],
+   [
+    2600,
+    7000
+   ]
+  ]
+ },
+ "evac_by": "road",
+ "evac": {
+  "large": {
+   "name": "SHIOMI",
+   "name_ja": "潮見",
+   "c": [
+    0,
+    -7420
+   ],
+   "r": 1250,
+   "muster": [
+    800,
+    -7430
+   ],
+   "lot": [
+    880,
+    -7300
+   ],
+   "districts": [
+    [
+     -600,
+     -7900
+    ],
+    [
+     500,
+     -8000
+    ],
+    [
+     -700,
+     -7000
+    ],
+    [
+     600,
+     -6900
+    ]
+   ],
+   "routes": {
+    "main": [
+     [
+      880,
+      -7300
+     ],
+     [
+      1100,
+      -6300
+     ],
+     [
+      1500,
+      -4500
+     ],
+     [
+      1900,
+      -2000
+     ],
+     [
+      1400,
+      2000
+     ],
+     [
+      2300,
+      7000
+     ]
+    ],
+    "alt": [
+     [
+      880,
+      -7300
+     ],
+     [
+      1100,
+      -6300
+     ],
+     [
+      400,
+      -6000
+     ],
+     [
+      300,
+      -3000
+     ],
+     [
+      600,
+      0
+     ],
+     [
+      1400,
+      2000
+     ]
+    ]
+   },
+   "exit": [
+    1400,
+    2000
+   ],
+   "axes": {
+    "main": {
+     "from": [
+      0,
+      -14000
+     ],
+     "to": [
+      0,
+      -8900
+     ],
+     "name": "THE BEACH",
+     "name_ja": "浜",
+     "side": "N",
+     "fire": [
+      0,
+      -9700
+     ],
+     "near": [
+      0,
+      -9100
+     ],
+     "post": [
+      0,
+      -8800
+     ]
+    },
+    "flank": {
+     "from": [
+      -3000,
+      -13500
+     ],
+     "to": [
+      -2600,
+      -9300
+     ],
+     "name": "THE WEST BEACH",
+     "name_ja": "西浜",
+     "side": "N",
+     "fire": [
+      -2700,
+      -9900
+     ],
+     "near": [
+      -2650,
+      -9500
+     ],
+     "post": [
+      -2600,
+      -9100
+     ]
+    }
+   },
+   "hold": [
+    0,
+    -8800
+   ],
+   "arrive": [
+    0,
+    -8650
+   ],
+   "wall": [
+    0,
+    -8800
+   ],
+   "army": [
+    {
+     "at": [
+      -700,
+      -8450
+     ],
+     "face": 0
+    },
+    {
+     "at": [
+      700,
+      -8450
+     ],
+     "face": 0
+    }
+   ],
+   "high": [
+    2500,
+    -6000
+   ],
+   "trapped": [
+    -900,
+    -7800
+   ],
+   "breakdown": [
+    1900,
+    -2000
+   ],
+   "bridge": [
+    1500,
+    -4500
+   ],
+   "strike": [
+    [
+     1150,
+     -6300
+    ],
+    [
+     1500,
+     -4500
+    ]
+   ],
+   "lines": {},
+   "names": {
+    "hold_obj": "HOLD THE WALL",
+    "hold_label": "THE WALL",
+    "evac_watch": "KEEP THE EXPRESSWAY OPEN",
+    "evac_guard": "THE CONVOYS - DON'T LET THEM AT THE ROAD"
+   },
+   "via": {
+    "farp": [
+     [
+      6034,
+      -13125
+     ],
+     [
+      3000,
+      -11500
+     ]
+    ],
+    "pad": [],
+    "station": []
+   }
+  }
+ }
+}

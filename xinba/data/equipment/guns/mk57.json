@@ -1,0 +1,93 @@
+{
+  "name": "Mk.57 中队支援炮 / MK.57",
+  "about": "中队支援炮 · 变口径 / Modular support gun · F8",
+  "order": 36,
+  "issued": true,
+  "model": "res://xinba/assets/mods/ndiv_mk57/mk57.scn",
+  "heat": {
+    "barrel_z": [
+      -15.054,
+      -13.0065
+    ],
+    "bore_y": 1.353,
+    "bore_r": 0.247
+  },
+  "points": {
+    "muzzle": [
+      0.0,
+      1.353,
+      -15.054
+    ],
+    "port": [
+      0.423,
+      1.188,
+      -1.862
+    ],
+    "mag": [
+      0.58,
+      0.56,
+      -2.35
+    ],
+    "mag_size": [
+      0.21,
+      0.32,
+      0.36
+    ],
+    "grip": [
+      0.0,
+      0.82,
+      -0.2
+    ],
+    "rake": 0.24,
+    "wrist": 30.0,
+    "two_hand": true,
+    "two_support": [
+      -0.8,
+      0.1,
+      -4.18
+    ],
+    "two_palm": [
+      -0.74,
+      1.19,
+      -3.77
+    ],
+    "two_butt": [
+      0.94,
+      1.22,
+      3.04
+    ],
+    "reload_pitch": 14,
+    "reload_roll": -1.12
+  },
+  "stats": {
+    "rate": 2.0,
+    "dmg": 28.0,
+    "spread": 2.625e-05,
+    "mag": 90,
+    "speed": 1450,
+    "pen": 0.0,
+    "reload": 4.2,
+    "spares": 3,
+    "sway": 0.0,
+    "kick": 1.35,
+    "bloom_rounds": 4,
+    "bloom": 12.0,
+    "pellets": 1
+  },
+  "modes": [
+    "AUTO",
+    "SEMI"
+  ],
+  "scope": [
+    5,
+    10,
+    20,
+    30
+  ],
+  "sounds": {
+    "fire": "res://xinba/assets/mods/ndiv_mk57/mk57_mk46.wav"
+  },
+  "calibre": 57,
+  "picker": "two_handed",
+  "requires_tech": "xb_gun_mk57"
+}

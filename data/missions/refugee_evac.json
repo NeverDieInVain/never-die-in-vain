@@ -1,0 +1,35 @@
+{
+ "id": "refugee_evac",
+ "name": "REFUGEE EXTRACTION",
+ "board_art": "res://assets/board/refugee_evac.png",
+ "name_ja": "避難民救出作戦",
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "simulation": false,
+ "order": 4,
+ "category": "sortie",
+ "obsolete": true,
+ "_obsolete_doc": "Off the board (the Developer 2026-11-03: \"obsolete the old refugee mission\"): refugee_v2 is REFUGEE EXTRACTION now. Kept: refugee_v2 builds on this sortie (base), and --mission=refugee_evac still flies it.",
+ "_doc": "A MODULAR sortie (docs/sortie_modules.md): the template; \"sortie\": \"refugee\" names the type in data/sorties/refugee/ (written by tools/sortie/gen_refugee.py). A town is evacuating: the flight holds the BETA off it until the last of them are out.",
+ "sortie": "refugee",
+ "zone": "kitayama",
+ "zones": {
+  "kitayama": 1,
+  "coast": 1
+ },
+ "player_wing": "TAKA",
+ "radio_alias": {
+  "cp_down_four": [
+   "cp_down_four_{flight}",
+   "cp_down_four_taka"
+  ],
+  "signal_lost_04": [
+   "signal_lost_04_{flight}",
+   "signal_lost_04_taka"
+  ],
+  "grief_01a": [
+   "grief_01b"
+  ]
+ },
+ "description": "REFUGEE EXTRACTION: a town is evacuating and the BETA are coming. Taka Flight holds them off the streets and the road out while the buses and the army trucks (on the coast, at Minato, ship after ship from the quay) take the people away: every civilian counts, and the town's evacuation control will tell you which side is breaking. Every sortie is different: which town, which way they come, who's there to help, what goes wrong, and how it ends. Command briefs what it knows."
+}

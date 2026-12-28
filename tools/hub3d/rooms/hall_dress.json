@@ -1,0 +1,23 @@
+{
+ "about": "THE HALL OF HEROES dressed (the Developer: 'rearrange boring rooms', 'nice lived in spaces not just boxes'), kept solemn: personal tributes left by visitors (GPT's plan: docs/media/rooms3d/hall/rearrange/plan.md). The bench and its 3 seats, the wall-of-names use point and the walkway from the door (x 705..840) stay. tools/hub3d/dress.py.",
+ "models": "rooms/hall_dress_models.py",
+ "picture": "assets/lounge/hall_dressed.png",
+ "scale": 3.0,
+ "style_ref": [400, 395, 384, 130],
+ "new": [
+  {"name": "field_kit", "model": "field_kit", "at": [345, 572], "rot": 0, "set": "field_kit",
+   "prompt": "a fallen pilot's field kit, returned and never collected: a closed olive-drab canvas duffel bag with a webbing strap, the white flight helmet with a dark visor resting on top of it, a pair of black combat boots standing side by side in front of it, a small gold-framed photograph propped against the bag, and one short lit white candle with a small warm flame"},
+  {"name": "flag_tribute", "model": "flag_tribute", "at": [440, 594], "rot": 0, "set": "flag_tribute",
+   "prompt": "a folded navy-blue memorial flag in its neat triangle, standing on a low polished dark-wood stand, steel dog tags on a ball chain draped over the flag, a small bundle of sealed cream envelopes tied with red cord leaning against the stand, and two white lilies laid across the floor in front"},
+  {"name": "visitor_bench", "model": "visitor_bench", "at": [1110, 646], "rot": 180, "set": "visitor_bench",
+   "prompt": "a narrow two-seat dark wooden bench with a slatted back, facing the wall of names (we see its back), its wood worn smooth; a folded grey wool coat on one end of the seat and a wooden walking stick with a curved handle leaning on its arm"},
+  {"name": "memorial_cluster", "model": "memorial_cluster", "at": [1205, 568], "rot": 0, "set": "memorial_cluster",
+   "prompt": "tributes left by squadron comrades on a folded dark-red cloth on the floor: three mismatched small framed photographs propped up (blurry figures, no readable text), a pair of brown leather flight gloves, a small round brass squadron badge, and a burnt-out white candle stub"},
+  {"name": "child_offering", "model": "child_offering", "at": [320, 707], "rot": 0, "set": "child_offering",
+   "prompt": "a child's tribute on the floor: a tiny hand-built grey toy mech model, a creased crayon drawing on white paper (simple coloured shapes, no writing), and a single white flower in a reused green glass bottle"},
+  {"name": "farewell", "model": "farewell", "at": [470, 724], "rot": 0, "set": "farewell",
+   "prompt": "an unfinished farewell: a worn dark-red kneeling cushion on the floor, an open handwritten letter beside it (two pages, faint unreadable lines) with a capped black pen, and a small wilted bouquet of pale flowers in brown paper laid down with care"},
+  {"name": "vigil_tray", "model": "vigil_tray", "at": [1000, 740], "rot": 0, "set": "vigil_tray",
+   "prompt": "a low dented steel tray on the floor holding six short white votive candles at different burn heights, all lit with small warm flames and wax drips, a small red match tin beside it and a folded wax-stained cream cloth"}
+ ]
+}

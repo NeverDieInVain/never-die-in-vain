@@ -1,0 +1,15 @@
+{
+ "about": "The CLASSROOM: the props audit's redo (docs/hub3d_match_test.md 'New-standard props: offices, office, classroom, washroom'): the two mushy south planters replaced by new-standard ones in their places. No rearrangement. tools/hub3d/dress.py.",
+ "models": "rooms/classroom_dress_models.py",
+ "picture": "assets/lounge/hub_classroom_dressed.png",
+ "scale": 1.2,
+ "style_ref": [1180, 300, 110, 110],
+ "move": {},
+ "remove": ["plant_sw", "plant_se"],
+ "new": [
+  {"name": "plant_sw", "model": "planter", "at": [301, 822], "rot": 0, "set": "plant_sw", "params": {"phase": 10, "box_h": 0.28}, "solid_trim_n": 0.35,
+   "prompt": "a square dark-steel planter box (its front side, the lower part of the object, is dark blue-grey steel with brass corner trims and a small brass number plate in the middle), a lush green fern in dark soil with long arching fronds spilling over its rim, one browning frond; crisp pixel-art leaves with dark outlines like the plant by the lectern"},
+  {"name": "plant_se", "model": "planter", "at": [1236, 820], "rot": 0, "set": "plant_se", "params": {"phase": 30, "box_h": 0.28}, "solid_trim_n": 0.35,
+   "prompt": "a square dark-steel planter box (its front side, the lower part of the object, is dark blue-grey steel with brass corner trims and a small brass number plate in the middle), a lush green fern in dark soil with long arching fronds spilling over its rim, one browning frond; crisp pixel-art leaves with dark outlines like the plant by the lectern"}
+ ]
+}

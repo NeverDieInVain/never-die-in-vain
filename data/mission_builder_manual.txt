@@ -1,0 +1,150 @@
+NEVER DIE IN VAIN
+Mission Builder • Player manual • 0.7.9
+
+Open Developer Menu > Old Mission Builder > Mission Builder > Help or press F1. The same chapters are available here for offline reading. Controls below use the default bindings.
+
+## 01   Start a mission
+
+Choose Old Mission Builder from the Developer Menu (the project only). Pick a bundled battle, open a JSON or .ndiv mission, or choose My Missions for saved and installed plans. Choose Fly Mission to start in the cockpit of the named flight leader. Watch Battle starts with the AI flying every machine. Edit Selected Mission opens the plan in the Builder.
+
+For Ashfall, open Share and set Fly Mission opening to Orbital drop or Start in cockpit. The drop needs eight TSFs in the first playable flight and the game's orbital sequence. Press V to switch cameras or Enter to skip to touchdown. The mission clock starts on the ground. Watch Battle, AI trials and other flight sizes start on the ground.
+
+Fly Mission is available when a flight with Allow player takeover enabled is on the field at the start. The lead machine uses your hangar paint and equipment unless the author assigned weapons. The rest of the flight uses numbered machines. In each section of four, the first two AI pilots carry a shield and rifle, the third carries a sword and rifle and the fourth carries two rifles. Change an individual fit in Group setup.
+
+Read the briefing while the terrain loads. The diagram shows opening positions and initial routes. Reinforcements appear later. The battle clock waits until the loading screen clears.
+
+For a new battle open Mission Builder, then Templates. Pick a battlefield and a mission type. Create mission opens an editable draft. Choose Sandbox to start empty. A mission needs at least one group. Orders and objectives are optional.
+
+Open Help for three hands-on lessons. The instruction strip tells you what to do next. Next becomes available when the draft matches the step. Show me demonstrates an edit in your working mission. Use Ctrl+Z to undo it. Close a tool panel to return to the guide. End lesson removes guidance and leaves the mission open.
+
+Each lesson starts a fresh draft. Save a previous draft before starting. The game asks before discarding unsaved changes. Playtesting keeps your place. Save the finished plan if you want to keep it. Lesson progress is separate from mission files.
+
+## 02   Pick a starting point
+
+Sandbox starts with an empty map. Laserjagd gives you a flight hunting Laser-class targets. Defensive line protects a tank formation and deploys support after losses. Fighting retreat starts with a delay and ends with a withdrawal.
+
+Hive assault uses a surface approach. Convoy escort asks you to bring vehicles to a checkpoint. Search and rescue links a rendezvous to an evacuation. Survival has several timed assaults. To keep enemies coming for longer, see chapter 06.
+
+Change the title on the top bar. Seed sets the starting random sequence. Keep it fixed when comparing two revisions, then try another seed. Combat outcomes can vary. Select Fit to bring every group and route into view, or Zone to see the whole battlefield.
+
+The map is a top-down planning view. It shows only the battlefields installed with this build. It does not model underground floors.
+
+## 03   Place and organise units
+
+Pick F-4, F-15, A-10, Type 9X or Mixed BETA herd on the left, then click the map. Shift keeps the tool active for repeated placements. Choose Select or right-click to stop. Drag a group to move it. Drag the gold arrow to change its facing.
+
+Select the group in the list or on the map. The inspector on the right controls its ID, unit count, heading, arrival time and formation. Use lowercase letters, digits and underscores for IDs. Keep each ID unique and start it with a letter. Set Units to 1 for a single vehicle.
+
+Use the mouse wheel to zoom and middle-drag to pan. Hover to see coordinates and terrain height. Blue marks water and gold marks roads. Fit restores the view if you lose sight of a group.
+
+Ctrl-drag to select several groups. Ctrl+C copies, Ctrl+V pastes at the cursor and Ctrl+D duplicates. Check event targets after making copies. Delete removes a group and its attached objectives. Ctrl+Z undoes edits and Ctrl+Y redoes them.
+
+The mission budget includes groups waiting to deploy. Keep the combined counts within 16 TSFs, 128 army units and 10,000 BETA. Smaller battles are easier to read and run more smoothly.
+
+## 04   Formations, pilots and reserves
+
+Allied formations include line, column, wedge, diamond and echelon. Set spacing in metres. For BETA choose a front, cluster or column and set the width of the herd. The outline is an estimate. Leave room for the edges of a formation near a road or river.
+
+Use Formation above the map to inspect positions. Group setup lets you move individual allies to the right or behind the anchor. Negative offsets move left or forward. Reset this member clears its custom settings.
+
+F-4 and F-15 group members can have individual call signs, weapon sets, shoulder equipment, AI fire policies and skill levels. Enable Allow player takeover for each flight you want to fly. A-10s and tanks remain under AI control.
+
+For recurring resupply, select a TSF, open Group setup and enable Recurring supply rockets. Pick a drop zone on open ground clear of the formation. This setting covers every flight. The first two rockets launch after 300 seconds by default. Pairs keep coming at the interval you choose until the battle ends. Lasers can shoot them down.
+
+Wait for both pods to land. The cockpit marks them as SUPPLY. Land within 15 metres of one, then hold still for four seconds. Check your ammunition and propellant before you go. A pod carries a limited load, so look for the second one if you're still short.
+
+Arrival (s) counts from the start. Set it to 45 for timed support. For conditional support set arrival to 0, enable Reserve in Group setup and create a Deploy reserve event targeting that group. A reserve stays off the map until released. A group you must protect needs to be present at launch.
+
+## 05   Routes and orders
+
+Select an ally and choose Draw route or Withdraw. For a herd choose Draw advance. Click each destination or drag a path across the map. Right-click, Esc or Select finishes drawing. Drag numbered waypoints to revise the route. Order numbers include waits.
+
+The order list runs from top to bottom. Select an order to centre its waypoint. Use arrows to reorder or × to remove it. Wait pauses the group for the chosen number of seconds once that order starts. Hold keeps allies in place permanently and belongs last. A group also stops at the end of its route.
+
+Arrival and Wait have different clocks. To send a convoy at 30 seconds use an arrival delay if it should be absent until then. To let the player defend a stationary convoy for 30 seconds, deploy it at launch and put a Wait first.
+
+Check terrain in Review. Route on dry ground and Prefer roads try to preserve the selected group's destinations and waits. They sample heights and water. Check narrow crossings, buildings and bridge decks in a playtest. Move risky points to a known crossing.
+
+## 06   A 30-minute hold with endless BETA
+
+1. Start with Sandbox. Place tanks or a flyable TSF group with Arrival set to 0. Select Protect this group. Set Keep alive to the minimum survivors, then press 30 min or type 1800 under Duration (s).
+
+2. Place a mixed herd away from the defenders. Set its size to 60 for a small test. Draw advance toward the defence. Finish the route. In Group setup set Laser-class to 0 and enable Endless BETA waves. Start with a 60-second interval.
+
+3. Play the mission. If 18 of the 60 BETA are killed, the next refill sends 18 from the herd's starting point along its original orders. Survivors keep fighting. If all 60 survive, no extras appear. If all die, the next refill can replace the whole herd. With Progressive waves off, the live count stays within the original herd size.
+
+Refills start one interval after the group's actual arrival, including a reserve deployment. Intervals run from 5 to 86,400 seconds. Use two herds with staggered arrivals for alternating attacks. For a fixed herd with lasers from the start, leave Endless BETA waves off.
+
+To raise the difficulty, enable Progressive waves. Units is the opening count. Choose a starting mix and set Max alive for this herd. Add BETA and Every N waves control the increase. With 24 at launch, Add 12 and Every 2, waves 1 and 2 aim for 24 alive, waves 3 and 4 for 36, then 48. Each scheduled check counts, even when no slot opens. Use Add 0 for a fixed size with new classes later.
+
+Set Laser-class max to 2 and First laser wave to 4. Set Fort-class max to 1 and First Fort wave to 8. With 30-second refills they can join at 1:30 and 3:30 after deployment. Set a class max to 0 to leave it out. Lasers guard the start area. Forts follow the advance. Each takes one live slot. Forts get first choice, then lasers, then ordinary BETA. A full herd waits for a vacancy.
+
+Battlefield max alive is shared by all herds. Leave room for starting counts including reserves. Delayed forces and fixed refills keep their slots. Earlier groups get first choice when checks coincide. The game reserves up to 10,000 swarm slots in total. Count each progressive herd's maximum plus its Laser-class slots, and the initial size of other herds. See Rising Tide in MISSION_KIT/examples.
+
+The battlefield can hold far more than 200 BETA. Distant herds move as a swarm. Up close, individual BETA break away to fight. The game aims for about 200 active at once, with some exceptions for special attacks. Spectator mode shows the live total, the number still in formation and the active count. A crowded herd can miss a refill while its survivors are still moving together. Try staggered attacks from two or three directions.
+
+The timer wins when the protected group holds long enough. Dropping below the minimum first loses. Remove unrelated Win events if you want the timer alone to decide victory. Group destroyed and casualty events can fire before a refill and only fire once. For open-ended play omit objectives and terminal events.
+
+## 07   Objectives and event logic
+
+Select an allied group and use Protect this group to add a timed objective. Set the survival threshold and duration. All protection objectives must pass for automatic victory. Each one stops checking losses when its own timer passes. A Win event replaces automatic victory. A failed protection check still ends the battle.
+
+Open Events and choose Add event. When specifies the condition. Then specifies the action. Apply event commits the change. Check any warning at the bottom. Each event fires once. Events run in list order. After makes an event wait for an earlier event. A time delay counts from that earlier event, or from mission start if there is no dependency.
+
+Triggers cover elapsed time, group or player entry into an area, casualties, group destruction, Laser-class elimination, reaching the end of an order queue, player takeover and a completed protection timer. A player-only condition requires human intervention. An unattended trial cannot satisfy it.
+
+Actions can announce an objective, play a CP call, deploy a reserve, redirect or halt a group, or win or fail the mission. New objective displays an instruction. Add the actual success or failure rule separately. Use Pick area or Pick destination to select a point on the map. Move dependencies before the events that need them.
+
+## 08   Operation Evacuation
+
+The third lesson starts with Steel, its escorts, a BETA approach and a loss rule if Steel is destroyed. Inspect the convoy's waypoints. Add a final Wait of 24 seconds to represent loading. Last waypoint reached checks that the order queue has finished, including that wait.
+
+Create an event triggered by Last waypoint reached for steel. Choose New objective, give it text such as “Loading complete. Release the convoy.” and select the evacuate CP radio line. Apply the event.
+
+Create another event. In After select the new objective's ID. Choose Seconds elapsed with a delay of 1 and Win mission. Apply it. The first event now announces completion of loading and the second ends the battle a second later.
+
+For a harder variant add a deadline using Seconds elapsed from mission start and Fail mission. Leave enough time for travel and loading. For an ambush mark a second enemy group as a reserve, then use Group enters area with steel as the source and Deploy reserve as the action.
+
+Choose a CP line on an event to give it a subtitle and a matching recording where installed. Listen previews available audio. Calls use the normal radio portrait and comms log. A missing recording still allows the subtitle. For a mission-specific call, type a CP caption of up to 150 characters. It replaces the selected line and plays without audio. Clear the caption to use the original line again. The Share panel holds the mission briefing, up to 500 characters.
+
+## 09   Test and balance
+
+Fly or F5 launches the working draft, including unsaved changes. Watch or Shift+F5 starts in spectator mode. Academy exercises, AI trials and plans without an opening pilot start in spectator mode. Esc pauses a battle. Enter from pause or debrief returns to the builder after a test, keeping the plan, view and undo history. A mission launched from the main menu returns there.
+
+Review > Run AI trial runs the actual battle at accelerated speed for up to four simulated minutes. It returns a casualty report. Inspect the outcome before applying the suggestion. You can also change BETA strength by 20 percent or edit an individual group. Ctrl+Z undoes a change.
+
+A trial that reaches its time limit has not proved a long mission can be completed. Use Play for the full 30-minute hold or ask a desktop agent to simulate 1800 seconds. Check early pressure, the arrival of reserves, losses at the final checkpoint and every failure path. Repeat a few times before sharing.
+
+If victory never arrives, check the After links, event order, group IDs and any pilot-only condition. A convoy may still be waiting or blocked. If an event wins early, remember it overrides automatic protection victory.
+
+## 10   Spectate, command and fly
+
+Tab and Shift+Tab cycle eligible seats. You can also click a roster row. Hold T to take over. Release movement and fire inputs so the pilot can accept control. Backspace returns the same machine to its AI. Damage, reloads and ammunition stay with that machine.
+
+In spectator mode, right-drag to orbit and scroll to change distance. G cycles formations, V cycles members and C toggles the cinematic camera. F toggles free camera. Use WASD to move, Q and E for height and Shift for speed. H hides the overlay. Minus and plus change simulation speed. Taking control restores normal speed.
+
+Space opens the tactical map and pauses the action. Left-click a group, right-click a destination or use Shift+right-click to withdraw allies. H halts the selected group. Live orders replace its current queue for this battle. They do not rewrite the saved plan. Close the map with Space or Esc.
+
+In the cockpit the normal flight bindings apply. F1 shows controls, F3 changes views, Ctrl changes flight mode, the mouse buttons fire, T changes shoulder weapons and R reloads. Check your own key settings if you have rebound these controls.
+
+## 11   Save, import and share
+
+Save or Ctrl+S keeps a private plan in the game's missions folder. My Missions lists saved plans. Save as or Ctrl+Shift+S lets you choose a location. Open a JSON or .ndiv file or drop it onto the builder. Save a copy before revising someone else's work.
+
+Share > Export .ndiv creates a single editable mission package. Send the file to a friend. They can drop it onto the Old Mission Builder page or use Open Mission JSON. There is no installation step.
+
+Share > Export Mod ZIP sends just the working mission to Downloads. Use Show in Folder to find it. If Downloads is unavailable, look in the game's local mission_exports folder. The ZIP contains a manifest and mission data. It leaves your installed mods alone. Repeated exports keep old files.
+
+Recipients put the ZIP in mods beside NDIV.exe without unpacking it, enable it in Mods, restart and open Old Mission Builder > My Missions. Keep only one copy of an identical mod ID. Share > Save to Mod adds a mission to a new or existing local folder mod and enables it. Restart to mount changes.
+
+Maps, models and voices stay with the game. Share with players using a compatible version that supports the same maps and features. ZIP archives are read-only. Edit a mounted mission as a local draft.
+
+## 12   Optional AI tools and troubleshooting
+
+For the built-in planner, configure a provider under Settings > AI Chat. Open AI planner, describe a change and generate a proposal. The provider receives mission text, recent instructions, the current plan and map context. Requests may cost money. Review the changes before applying. Choose a different map in Templates first.
+
+For a desktop agent, give it the game folder and point it to MISSION_KIT/AGENTS.md. Ask it to work on a new draft, inspect terrain, validate, simulate and report before installing. The kit's FAQ covers commands, mission data and mod packaging. Ordinary editing, spectator play and local simulation need no API key.
+
+If Play is disabled, check the warning in the footer. Place a group, fix invalid IDs, reduce counts or repair missing event references. If My Missions is absent, save a private draft or enable a pack and restart. If takeover is unavailable, select a living F-4 or F-15 in a flight that allows takeover and wait for its arrival.
+
+For a worked example, choose OPEN MISSION JSON on the Old Mission Builder page and open data/ndiv_five_lanterns.json in the project, then Edit Selected Mission. Inspect the convoy's queue, loss triggers, reserve release, stage messages and final deadline. Give the copy a fresh title before you share it.

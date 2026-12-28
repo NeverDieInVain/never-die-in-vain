@@ -1,0 +1,14 @@
+[
+ {"name": "1_line_looking_north", "cam": [-3300, -4700], "alt": 22, "look": [-2600, -14000], "fov": 50,
+  "caption": "1. NOE at the Asagiri Line (Yuru-gawa bridges), looking north up the basin toward Sonohara and the BETA's approach",
+  "label": ["sonohara", "takase", "hino", {"text": "Atago-zuka knoll", "at": [600, -9600]}, {"text": "Kameyama knoll", "at": [-7800, -4900]}, {"text": "Tsukayama", "at": [-11300, -9300]}]},
+ {"name": "2_kameyama_looking_east", "cam": [-7800, -4900], "alt": 22, "look": [8000, 300], "fov": 50,
+  "caption": "2. From the top of Kameyama knoll (overwatch_1), looking east across the basin: Kawakita, Asagiri, the Higashiyama range and the Hozumi gorge",
+  "label": ["kawakita", "asagiri", "kawai", "asagiri_works", {"text": "Hozumi gorge", "at": [8000, 400]}, {"text": "Shiroyama knoll", "at": [4300, -5300]}, {"text": "Oka knoll", "at": [-5200, -1000]}]},
+ {"name": "3_interchange_to_ono_pass", "cam": [-1800, 6000], "alt": 25, "look": [11500, 15000], "fov": 50,
+  "caption": "3. From the expressway west of Asagiri, looking south-east over the Minamidai terrace to the Ono pass (the road out to Kyoto)",
+  "label": ["aoba", "toge", "kuze", {"text": "Ono pass", "at": [11000, 14300]}]},
+ {"name": "4_laser_view_from_north", "cam": [-4300, -15200], "alt": 45, "look": [-500, 1800], "fov": 42,
+  "caption": "4. A Laser-class's-eye view from the north edge (45 m up), looking south: what the knolls, the terraces and the towns hide",
+  "label": ["sonohara", "kawakita", "asagiri", "takase", {"text": "Atago-zuka", "at": [600, -9600]}, {"text": "Kameyama", "at": [-7800, -4900]}]}
+]

@@ -1,0 +1,17 @@
+{
+ "stage": "strength",
+ "id": "six",
+ "name": "SIX",
+ "about": "Six machines.",
+ "threat": 2,
+ "tsf_fight": {
+  "count": 6
+ },
+ "facts": [
+  {
+   "en": "STRENGTH: SIX TSF",
+   "ja": "戦力：戦術機六機",
+   "when": "brief"
+  }
+ ]
+}

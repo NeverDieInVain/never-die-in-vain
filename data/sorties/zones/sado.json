@@ -1,0 +1,25 @@
+{
+ "zone": "sado",
+ "chaff_allowed": true,
+ "names": {
+  "home_name": "KUNINAKA"
+ },
+ "start": {
+  "pad": {
+   "x": -35,
+   "z": 3350
+  }
+ },
+ "front": {
+  "c": [
+   -5604,
+   3903
+  ]
+ },
+ "exit": {
+  "extract": [
+   4030,
+   -4400
+  ]
+ }
+}

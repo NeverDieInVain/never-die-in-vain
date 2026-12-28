@@ -1,0 +1,7 @@
+{
+ "about": "THE SPITTER's tests (scripts/big_spitter.gd). Run: --debug-scenes-file=<this> --debug-scene=<id> --big=spitter,<m ahead> --biglog --quit=30",
+ "presets": [
+  {"id": "spitter_field", "category": "TESTS", "sub": "SPITTER", "name": "SPITTER: EMPTY FIELD", "about": "One spitter, no wing.", "player": {"state": "ground"}, "beta": [], "weapons": "free"},
+  {"id": "spitter_wing", "category": "TESTS", "sub": "SPITTER", "name": "SPITTER: THE WING", "about": "One spitter and two of the wing nearer it than you.", "player": {"state": "ground"}, "wing": [{"slot": 2, "at": [-40, 150], "park": true}, {"slot": 3, "at": [40, 150]}], "beta": [], "weapons": "free"}
+ ]
+}

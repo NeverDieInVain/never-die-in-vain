@@ -1,0 +1,26 @@
+{
+ "stage": "start", "id": "pad", "name": "BASE LAUNCH",
+ "about": "Stage 1, LAUNCH AND TRANSIT: off the forward airfield's pad, the long run on the deck to the line and over it. One plan from the pad to the far side of the line (scripts/flight_route.gd); no BETA come on our side of it (the director's quiet).",
+ "intro": "board", "service": {"kind": "pad"},
+ "entry": {"mode": "ground"}, "exit": {"mode": "noe", "at": "role:front.cross"},
+ "facts": [{"en": "START: THE AIRFIELD (LONG TRANSIT)", "ja": "出撃：飛行場（長距離進出）", "when": "brief"}],
+ "points": {"start": "role:start.pad", "start_heading": "role:front.c", "home": "role:start.pad"},
+ "briefing": [{"line": "sj_b_pad", "title": "LAUNCH AND TRANSIT - FROM THE AIRFIELD", "chip": 0, "cam": {"fit": ["role:start.pad", "role:front.c"], "pad": 900},
+  "do": [{"t": "route", "id": "deploy", "pts": ["role:start.pad", "role:rtb.pad.out", "role:front.c", "role:front.cross"], "flight": 4, "label": "NOE - LONG TRANSIT", "label_at": 2, "secs": 2.5, "keep": true}]}],
+ "beats": [
+  {"id": "start_pad", "objective": "STAND BY ON THE PAD", "key": "WAIT FOR TAKA-1", "waypoint": "role:front.c", "pilot": "wait",
+   "lead": {"mode": "hold", "to": "start"},
+   "cues": [[1.0, "say", "st_sj_cp_launch_pad"], [1.0, "say", "st_sj_01_launch"], [1.0, "say", "me_copy"], ["+0.3", "park", false]],
+   "until": {"cues": 0.4, "t": 40.0}, "next": "start_pad_go"},
+  {"id": "start_pad_go", "objective": "TRANSIT - TO THE LINE", "key": "FOLLOW TAKA-1 - NOE", "waypoint": "role:front.c", "pilot": "follow",
+   "start": "start", "start_heading": "start_heading",
+   "lead": {"mode": "plan", "to": "role:front.c", "via": ["role:rtb.pad.out"], "speed": 145.0, "agl": 14.0, "end": "through"},
+   "cues": [[0.0, "park", false], [12.0, "say", "st_sj_03_long"], ["+0.5", "say", "st_sj_02_fuel"], ["+1.5", "say", "st_sj_01_quiet"]],
+   "until": {"arrive": 450.0}, "next": "start_pad_line"},
+  {"id": "start_pad_line", "objective": "CROSS THE LINE", "key": "FOLLOW TAKA-1 - OVER THE TRENCHES", "waypoint": "role:front.cross", "pilot": "follow",
+   "start": "role:front.c", "start_heading": "role:front.cross",
+   "lead": {"mode": "plan", "to": "role:front.cross", "speed": 140.0, "agl": 16.0, "end": "through"},
+   "cues": [[0.3, "say", "st_sj_ln_quiet"], [0.3, "say", "st_sj_01_line"], ["+0.5", "say", "st_sj_ln_luck"], ["+1.0", "say", "st_sj_03_trench"]],
+   "until": {"arrive": 350.0}, "next": "@next"}
+ ]
+}

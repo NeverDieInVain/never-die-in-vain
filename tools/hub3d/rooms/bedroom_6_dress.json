@@ -1,0 +1,35 @@
+{
+ "models": "rooms/bedroom_dress_models.py",
+ "scale": 1.3,
+ "style_ref": [
+  470,
+  330,
+  384,
+  256
+ ],
+ "picture": "assets/lounge/hub_bedrooms/bedroom_06_dressed.png",
+ "about": "Bedroom 06 (model builder / mech obsessive). tools/hub3d/dress.py.",
+ "new": [
+  {
+   "name": "mech_desk",
+   "model": "mech_desk",
+   "on_prop": "desk",
+   "at": [
+    728,
+    446
+   ],
+   "over": true,
+   "prompt": "on the desk: a half-built grey mech model kit on a green cutting mat, plastic sprues, a craft knife, tweezers, little paint pots (red, blue, white, black) and decal sheets"
+  },
+  {
+   "name": "kit_boxes",
+   "model": "kit_boxes",
+   "at": [
+    612,
+    714
+   ],
+   "rot": 6,
+   "prompt": "a stack of mech model-kit boxes with bright box art on the floor, the top one open with grey sprues inside"
+  }
+ ]
+}

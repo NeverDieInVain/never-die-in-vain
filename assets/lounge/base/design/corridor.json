@@ -1,0 +1,219 @@
+{
+ "room": "corridor",
+ "name": "BASE CORRIDOR",
+ "plan": "base",
+ "face_h": 330,
+ "floor": [
+  [
+   1560,
+   0,
+   1800,
+   240
+  ]
+ ],
+ "props": [
+  {
+   "label": "bench",
+   "kind": "furn",
+   "rect": [
+    1960.0,
+    10.0,
+    160.0,
+    40.0
+   ],
+   "facing": "S",
+   "height": 24
+  },
+  {
+   "label": "NOTICE",
+   "kind": "furn",
+   "rect": [
+    2160.0,
+    0.0,
+    180.0,
+    24.0
+   ],
+   "facing": "S",
+   "height": 100
+  },
+  {
+   "label": "FOUNTAIN",
+   "kind": "furn",
+   "rect": [
+    2760.0,
+    10.0,
+    50.0,
+    40.0
+   ],
+   "facing": "S",
+   "height": 70
+  },
+  {
+   "label": "FIRE DOOR",
+   "kind": "furn",
+   "rect": [
+    2260.0,
+    0.0,
+    40.0,
+    240.0
+   ],
+   "facing": "S",
+   "height": 240,
+   "coll": null
+  },
+  {
+   "label": "FIRE DOOR",
+   "kind": "furn",
+   "rect": [
+    2960.0,
+    0.0,
+    40.0,
+    240.0
+   ],
+   "facing": "S",
+   "height": 240,
+   "coll": null
+  },
+  {
+   "label": "FIRE",
+   "kind": "furn",
+   "rect": [
+    1860.0,
+    200.0,
+    50.0,
+    40.0
+   ],
+   "facing": "N",
+   "height": 140
+  },
+  {
+   "label": "FIRE",
+   "kind": "furn",
+   "rect": [
+    3210.0,
+    200.0,
+    50.0,
+    40.0
+   ],
+   "facing": "N",
+   "height": 140
+  },
+  {
+   "label": "CABINETS",
+   "kind": "furn",
+   "rect": [
+    2520.0,
+    195.0,
+    160.0,
+    46.0
+   ],
+   "facing": "N",
+   "height": 180
+  }
+ ],
+ "decor": [],
+ "zones": [
+  {
+   "rect": [
+    1580,
+    20,
+    1760,
+    200
+   ],
+   "label": "CORRIDOR"
+  }
+ ],
+ "keep_clear": [],
+ "signs": [],
+ "doors": [
+  {
+   "id": "lounge",
+   "label": "LOBBY",
+   "leads": "Lobby",
+   "side": "W",
+   "c": 120,
+   "w": 200,
+   "line": 1560,
+   "h": 230,
+   "heavy": false,
+   "to": "lobby",
+   "to_door": "offices"
+  },
+  {
+   "id": "office",
+   "label": "C.O. OFFICE",
+   "leads": "C.O. Office",
+   "side": "N",
+   "c": 1820,
+   "w": 160,
+   "line": 0,
+   "h": 230,
+   "heavy": false,
+   "to": "office",
+   "to_door": "offices"
+  },
+  {
+   "id": "rec",
+   "label": "REC ROOM",
+   "leads": "Rec Room",
+   "side": "N",
+   "c": 2570,
+   "w": 200,
+   "line": 0,
+   "h": 230,
+   "heavy": false,
+   "to": "rec",
+   "to_door": "offices"
+  },
+  {
+   "id": "classroom",
+   "label": "CLASSROOM",
+   "leads": "Classroom",
+   "side": "S",
+   "c": 2800,
+   "w": 180,
+   "line": 240,
+   "h": 230,
+   "heavy": false,
+   "to": "classroom",
+   "to_door": "offices"
+  },
+  {
+   "id": "main_base",
+   "label": "MAIN BASE",
+   "leads": "Main Base",
+   "side": "E",
+   "c": 120,
+   "w": 200,
+   "line": 3360,
+   "h": 240,
+   "heavy": false,
+   "to": "outside",
+   "to_door": ""
+  }
+ ],
+ "seats": [],
+ "stands": [],
+ "uses": [],
+ "spawns": [
+  [
+   1660,
+   120
+  ]
+ ],
+ "plants": [],
+ "lamps": [],
+ "floor_marks": [],
+ "routes": {
+  "kurenai": [
+   [
+    1820,
+    120
+   ],
+   [
+    1600,
+    120
+   ]
+  ]
+ }
+}

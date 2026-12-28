@@ -1,0 +1,24 @@
+{
+ "id": "open_takane",
+ "name": "TAKANE",
+ "description": "Start in the open country south of Kamioka's ruins. No BETA, no objectives.",
+ "category": "sortie",
+ "operation_only": true,
+ "open_map": true,
+ "order": 99,
+ "simulation": false,
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "sortie": "open_map",
+ "zone": "takane",
+ "zone_defences": false,
+ "front_lines": [],
+ "player_wing": "TAKA",
+ "params": [
+  [
+   "SECTOR",
+   "Kamioka and Nishihara"
+  ]
+ ],
+ "board_art": "res://assets/board/open_takane.png"
+}

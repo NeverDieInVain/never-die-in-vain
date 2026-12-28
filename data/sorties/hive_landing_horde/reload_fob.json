@@ -1,0 +1,145 @@
+{
+ "stage": "reload",
+ "id": "fob",
+ "name": "REARM (OPTIONAL)",
+ "about": "The FOB's reloading frames are pointed out: not mandatory but advisable. The flight's AI rearms there; the window lasts till the Heavy Laser-class come up.",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": [
+   300,
+   7840
+  ]
+ },
+ "facts": [
+  {
+   "en": "REARM AT THE FOB'S FRAMES IF YOU CAN (ADVISED)",
+   "ja": "可能ならFOBの補給フレームで再装備せよ（推奨）",
+   "when": "brief"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hh_reload",
+   "lulls": {
+    "after": 6.0,
+    "soon": 6.0,
+    "calm": 350.0,
+    "roll": 900.0,
+    "say": [
+     {
+      "ids": [
+       "st_hl_bt_c_02",
+       "st_hl_bt_c_03"
+      ]
+     },
+     {
+      "ids": [
+       "st_hl_bt_e_02",
+       "st_hl_bt_e_03"
+      ]
+     }
+    ]
+   },
+   "director": "hh_trickle",
+   "objective": "REARM AT THE FOB (OPTIONAL)",
+   "key": "THE FRAMES ON THE STRAND - USE A BAY",
+   "waypoint": [
+    300,
+    7840
+   ],
+   "marker": "near",
+   "marker_r": 150.0,
+   "marker_label": "THE FOB",
+   "pilot": "follow",
+   "start": [
+    0,
+    5650
+   ],
+   "start_heading": [
+    300,
+    7840
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     300,
+     7660
+    ],
+    "speed": 120.0,
+    "agl": 12.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "music_out",
+     10.0
+    ],
+    [
+     0.3,
+     "say",
+     "st_hh_cp_reload"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hh_01_reload"
+    ],
+    [
+     12.0,
+     "frame_all"
+    ]
+   ],
+   "until": {
+    "flight_rearmed": true,
+    "fob_lost": "hh_reload_done",
+    "t": 120.0
+   },
+   "next": "hh_reload_done"
+  },
+  {
+   "id": "hh_reload_done",
+   "director": "hh_trickle",
+   "objective": "FORM ON TAKA-1",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": [
+    300,
+    7840
+   ],
+   "pilot": "follow",
+   "start": [
+    300,
+    7840
+   ],
+   "start_heading": [
+    0,
+    5650
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     300,
+     7660
+    ],
+    "speed": 120.0,
+    "agl": 12.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "frame_all",
+     false
+    ]
+   ],
+   "until": {
+    "cues": 0.5,
+    "t": 5.0
+   },
+   "next": "@next"
+  }
+ ]
+}

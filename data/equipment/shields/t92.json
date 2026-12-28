@@ -1,0 +1,10 @@
+{
+	"name": "TYPE-92",
+	"about": "Reactive-plate shield: a blow that would break the block fires a plate instead",
+	"order": 0,
+	"model": "res://assets/tsf/k89/k89_shield_tex.glb",
+	"albedo": "res://assets/tsf/k89/k89_shield_albedo.png",
+	"style": "plates",
+	"plates": 7,
+	"drag": 0.04
+}

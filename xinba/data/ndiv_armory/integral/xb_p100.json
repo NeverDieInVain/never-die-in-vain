@@ -1,0 +1,43 @@
+{
+  "name": "120 mm Auto Cannon",
+  "about": "Project100 integral arm cannon",
+  "model": "res://xinba/mod_assets/ndiv_armory/xb120.tscn",
+  "issued": false,
+  "points": {
+    "muzzle": [
+      0,
+      0,
+      -5.91
+    ],
+    "port": [
+      0.15,
+      0,
+      0
+    ],
+    "mag": [
+      0,
+      -0.45,
+      0
+    ],
+    "grip": [
+      0,
+      0,
+      0
+    ]
+  },
+  "stats": {
+    "rate": 1,
+    "mag": 60,
+    "spares": 1,
+    "dmg": 50,
+    "spread": 0.001875,
+    "reload": 6,
+    "pen": 1,
+    "speed": 1100,
+    "bloom": 1,
+    "bloom_rounds": 1,
+    "kick": 1,
+    "sway": 0,
+    "pellets": 1
+  }
+}

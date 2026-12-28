@@ -1,0 +1,96 @@
+{
+ "_doc": "Trailer v4 battle cry, round 2 (the Developer 2026-10-18: Japanese only, 'Ningen anadotte ikenai', the 'ai' of ikenai a long defiant scream that breaks at the peak). node tools/trailer/record.mjs tools/trailer/battlecry_v2.json <dir> --takes 4. Clean (no radio chain).",
+ "voices": {},
+ "lines": [
+  {
+   "id": "cry2_tachibana",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "tags": "[rising intensity] [defiant] [heroic battle cry] [screaming at the top of her lungs]",
+   "ja": "人間、侮って…いけないッ！",
+   "say": "にんげん、あなどって…いけなァァァァいッ！"
+  },
+  {
+   "id": "cry2_hayabusa-laura",
+   "voice": "Laura",
+   "chain": "clean",
+   "lang": "ja",
+   "tags": "[rising intensity] [defiant] [heroic battle cry] [screaming at the top of her lungs]",
+   "ja": "人間、侮って…いけないッ！",
+   "say": "にんげん、あなどって…いけなァァァァいッ！"
+  },
+  {
+   "id": "cry2_tsukikage-jessica",
+   "voice": "Jessica",
+   "chain": "clean",
+   "lang": "ja",
+   "tags": "[rising intensity] [defiant] [heroic battle cry] [screaming at the top of her lungs]",
+   "ja": "人間、侮って…いけないッ！",
+   "say": "にんげん、あなどって…いけなァァァァいッ！"
+  },
+  {
+   "id": "cry2_cp-lily",
+   "voice": "Lily",
+   "chain": "clean",
+   "lang": "ja",
+   "tags": "[rising intensity] [defiant] [heroic battle cry] [screaming at the top of her lungs]",
+   "ja": "人間、侮って…いけないッ！",
+   "say": "にんげん、あなどって…いけなァァァァいッ！"
+  },
+  {
+   "id": "cry2_kurenai-matilda",
+   "voice": "Matilda",
+   "chain": "clean",
+   "lang": "ja",
+   "tags": "[rising intensity] [defiant] [heroic battle cry] [screaming at the top of her lungs]",
+   "ja": "人間、侮って…いけないッ！",
+   "say": "にんげん、あなどって…いけなァァァァいッ！"
+  },
+  {
+   "id": "cry2_alice",
+   "voice": "Alice",
+   "chain": "clean",
+   "lang": "ja",
+   "tags": "[rising intensity] [defiant] [heroic battle cry] [screaming at the top of her lungs]",
+   "ja": "人間、侮って…いけないッ！",
+   "say": "にんげん、あなどって…いけなァァァァいッ！"
+  },
+  {
+   "id": "cry2_sarah",
+   "voice": "Sarah",
+   "chain": "clean",
+   "lang": "ja",
+   "tags": "[rising intensity] [defiant] [heroic battle cry] [screaming at the top of her lungs]",
+   "ja": "人間、侮って…いけないッ！",
+   "say": "にんげん、あなどって…いけなァァァァいッ！"
+  },
+  {
+   "id": "cry2_kurea",
+   "voice": "Morishita (Kurea)",
+   "chain": "clean",
+   "lang": "ja",
+   "tags": "[rising intensity] [defiant] [heroic battle cry] [screaming at the top of her lungs]",
+   "ja": "人間、侮って…いけないッ！",
+   "say": "にんげん、あなどって…いけなァァァァいッ！"
+  },
+  {
+   "id": "cry2_kagari-bella",
+   "voice": "Bella",
+   "chain": "clean",
+   "lang": "ja",
+   "tags": "[rising intensity] [defiant] [heroic battle cry] [screaming at the top of her lungs]",
+   "ja": "人間、侮って…いけないッ！",
+   "say": "にんげん、あなどって…いけなァァァァいッ！"
+  },
+  {
+   "id": "cry2_kano",
+   "voice": "Pilot (Kano)",
+   "chain": "clean",
+   "lang": "ja",
+   "tags": "[rising intensity] [defiant] [heroic battle cry] [screaming at the top of her lungs]",
+   "ja": "人間、侮って…いけないッ！",
+   "say": "にんげん、あなどって…いけなァァァァいッ！"
+  }
+ ]
+}

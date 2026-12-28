@@ -1,0 +1,48 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_alarm. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "kurenai",
+   "en": "Quiet, and listen, because I'll only say this once. The BETA have come over the mountains, where nobody thought they could, and the line is in trouble.",
+   "ja": "静かに聞け、一度しか言わない。BETAが山を越えてきた。誰も来られないと思っていた場所だ。前線が危ない。",
+   "vo": "i2_alarm_01",
+   "v4_tag": "[grim]",
+   "tags": "[grim] [firm] [serious]"
+  },
+  {
+   "who": "kogarashi",
+   "en": "Captain... this is the simulator, isn't it? It's another exercise?",
+   "ja": "大尉……これ、シミュレーターですよね？ また演習なんですよね？",
+   "vo": "i2_alarm_02",
+   "say": "たいい……これ、しみゅれーたーですよね？ また演習なんですよね？",
+   "tags": "[frightened] [quiet] [voice shaking]"
+  },
+  {
+   "who": "kurenai",
+   "en": "No.",
+   "ja": "違う。",
+   "vo": "i2_alarm_03",
+   "v4_tag": "[firm]",
+   "tags": "[grim] [firm] [serious]"
+  },
+  {
+   "stage": "Nobody laughs. Hayabusa doesn't even look at her."
+  },
+  {
+   "who": "kurenai",
+   "en": "As of this minute, you're pilots. There's no ceremony, and I'm sorry about that. You've earned it anyway.",
+   "ja": "たった今から、お前たちは衛士だ。式はない。すまないと思っている。だが、お前たちはそれだけのものを勝ち取った。",
+   "vo": "i2_alarm_04",
+   "v4_tag": "[serious]",
+   "tags": "[grim] [firm] [serious]"
+  },
+  {
+   "who": "kurenai",
+   "en": "Take a seat. You'll hear this the same way every other pilot has, and you'll hear it once.",
+   "ja": "座れ。他の衛士と同じ説明を、一度だけする。",
+   "vo": "i2_alarm_05",
+   "v4_tag": "[firm]",
+   "tags": "[grim] [firm] [serious]"
+  }
+ ]
+}

@@ -1,0 +1,2977 @@
+{
+ "id": "prologue_01",
+ "name": "PROLOGUE I: FIRST STEPS",
+ "board_art": "res://assets/board/prologue_01.png",
+ "name_ja": "序章一「はじめの一歩」",
+ "difficulty": "E",
+ "difficulty_name": "TUTORIAL - BASICS",
+ "simulation": false,
+ "tutorial": true,
+ "order": 0,
+ "category": "story",
+ "zone": "kitayama",
+ "start": "pad",
+ "embark": true,
+ "weather": "clear",
+ "player_wing": "HOTARU",
+ "lounge_cast": {
+  "cast": "hotaru",
+  "lobby": "first_time_only",
+  "progress": "story_01",
+  "banter": "p_",
+  "_doc": "scripts/lounge_cast.gd: Hotaru Flight in the lounge while this is selected (its own 'p_' banter: their first day in the real machines). In the lobby only while FIREFLIES (progress) has never been attempted on this base, the briefing room after."
+ },
+ "briefer": {
+  "name": "1LT. TACHIBANA",
+  "portrait": "s1"
+ },
+ "description": "Hotaru Flight's first session in the real machines, flown as Cadet Yuma Kirishima, Hotaru-4. 1st Lt. Tachibana takes her seven rookies through the basics on the Kitayama airfield: look and walk, the steady walk and the skim, the controls card, jumps and jump mode, climbing and landing, the terrain assist, the dash and the pivot burn, a short NOE loop, then the range north of the runway: the safeties, the Type 87 machine guns and their two modes (the 36 mm and the 120 mm), a magazine change, the positions in passing and the cadets' kit, a word on melee and the zoom, on plywood BETA that Fujimura painted. About six to eight minutes. Nobody dies today.",
+ "steps": [
+  "LEGS",
+  "JUMP MODE",
+  "NOE",
+  "RANGE"
+ ],
+ "slides": [
+  {
+   "step": -1,
+   "title": "HOTARU FLIGHT - FIRST STEPS",
+   "show": "overview",
+   "lines": [
+    "pb1",
+    "pb2"
+   ]
+  },
+  {
+   "step": 3,
+   "title": "THE RANGE",
+   "show": "params",
+   "lines": [
+    "pb3"
+   ]
+  }
+ ],
+ "_briefing_doc": "The tactical briefing display (scripts/briefing.gd): one step per line the briefer says.",
+ "briefing": [
+  {
+   "line": "pb1",
+   "title": "HOTARU FLIGHT - FIRST STEPS",
+   "cam": [
+    "pad",
+    2400
+   ],
+   "do": [
+    {
+     "t": "mark",
+     "at": "base",
+     "kind": "base",
+     "label": "KITAYAMA FORWARD AIRFIELD",
+     "keep": true
+    },
+    {
+     "t": "ally",
+     "at": "pad",
+     "label": "HOTARU FLIGHT  x8",
+     "ly": -18,
+     "delay": 0.8
+    }
+   ]
+  },
+  {
+   "line": "pb2",
+   "title": "LEGS, JETS, NOE",
+   "chip": 0,
+   "params": [
+    "FLIGHT",
+    "PROGRAMME"
+   ],
+   "cam": {
+    "fit": [
+     "pad",
+     "story:noe_mark",
+     "story:range"
+    ],
+    "pad": 900
+   },
+   "do": [
+    {
+     "t": "route",
+     "pts": [
+      "pad",
+      "story:w_mark",
+      "story:r_mark",
+      "story:range"
+     ],
+     "label": "LEGS / JUMP MODE",
+     "label_at": 2,
+     "secs": 2.5
+    },
+    {
+     "t": "route",
+     "pts": [
+      "story:range",
+      "story:noe_mark",
+      "story:range"
+     ],
+     "col": "cyan",
+     "dashed": true,
+     "label": "NOE LOOP",
+     "label_at": 1,
+     "secs": 2.5,
+     "delay": 1.2
+    },
+    {
+     "t": "mark",
+     "at": "story:noe_mark",
+     "kind": "cp",
+     "label": "TURN POINT",
+     "delay": 2.0
+    }
+   ]
+  },
+  {
+   "line": "pb3",
+   "title": "THE RANGE",
+   "chip": 3,
+   "params": [
+    "RANGE",
+    "WEAPONS",
+    "LOADOUTS"
+   ],
+   "cam": [
+    "story:range",
+    1800
+   ],
+   "do": [
+    {
+     "t": "mark",
+     "at": "story:range",
+     "kind": "lz",
+     "label": "FIRING LINE"
+    },
+    {
+     "t": "note",
+     "at": "story:range",
+     "text": "PLYWOOD BETA\n115 / 150 / 600 m",
+     "dx": 60,
+     "dy": -30,
+     "col": "amber",
+     "delay": 1.0
+    }
+   ]
+  }
+ ],
+ "params": [
+  [
+   "FLIGHT",
+   "Hotaru Flight: 1st Lt. Tachibana (Hotaru-1) and seven cadets. You are Hotaru-4"
+  ],
+  [
+   "PROGRAMME",
+   "Look, walk, Caps Lock walk, Shift skim, F1 card, jump, jump mode, climb, land, X assist, Alt dash, pivot burn, NOE"
+  ],
+  [
+   "RANGE",
+   "North of the runway: plywood Tank- and Soldier-class cut-outs, a cluster for the 120 mm"
+  ],
+  [
+   "LOADOUTS",
+   "The whole flight: two AC Type 87 machine guns. The positions (Gun Sweeper, Heavy Sweeper, Storm Vanguard) come later"
+  ],
+  [
+   "WEAPONS",
+   "AC Type 87 machine guns in the hands (36 mm / 120 mm slug). Practice rounds on the range only. Safeties on everywhere else"
+  ]
+ ],
+ "formations": [],
+ "story": {
+  "_doc": "A story-sequencer mission (scripts/story.gd) with the tutorial's extras (scripts/tutorial.gd) and the prologue's (scripts/prologue.gd): one drill a beat, each with the key banner (keys) and the lenient drill (one nudge at 'after', then at 'move_on' the flight moves on without it, nobody punished). Lines: data/radio_lines_prologue.json (p1_*). The range: plywood BETA (scripts/wood_targets.gd) swung up by the crew, live practice rounds.",
+  "title": "HOTARU FLIGHT  -  FIRST STEPS",
+  "flight_name": "HOTARU",
+  "debrief_title": "FIRST SESSION COMPLETE",
+  "debrief_sub": "HOTARU FLIGHT  初搭乗訓練終了",
+  "player_label": "04",
+  "persona": "kirishima",
+  "player_loadout": "trainee",
+  "flight_blade": "last_resort",
+  "_loadout_doc": "data/loadouts.json (the Developer 2026-11-06): the first two missions keep it simple: the whole flight, the Lieutenant and the player too, on TRAINEE (two Type 87s, nothing on the pylons). The mixed fits start in FIREFLIES.",
+  "_persona_doc": "Flown as FIREFLIES' premade Hotaru-4, Cadet Yuma Kirishima (data/personas.json; Pilots.persona): his first day in the real machine. The created pilot's record is untouched.",
+  "start": "pad",
+  "start_heading": "runway_n",
+  "player_spot": [
+   0.0,
+   0.0
+  ],
+  "second_leader": 5,
+  "queue_expire": 45.0,
+  "markers": {
+   "_doc": "Waypoint markers (story.gd _marker): places' kinds and labels.",
+   "places": {
+    "w_mark": {
+     "kind": "spot",
+     "r": 22.0,
+     "label": "MARKER"
+    },
+    "r_mark": {
+     "kind": "spot",
+     "r": 30.0,
+     "label": "MARKER"
+    },
+    "range": {
+     "kind": "spot",
+     "r": 40.0,
+     "label": "FIRING LINE"
+    },
+    "noe_mark": {
+     "kind": "near",
+     "r": 180.0,
+     "label": "TURN POINT"
+    }
+   }
+  },
+  "follow": {
+   "_doc": "LENIENT (story.gd _follow_easy, because of 'far'): the flight flies its own schedule and the player finds their own way. More than r m from Hotaru-1 (or, on the climb, twice the height short of her; or out of HAF with the flight in it) for `after` s: ONE reminder (the say step, a pool: the first not yet said this run), at most every `every` s, reset only after `forgive` s back within back_r. No escalation, no override, for an ordinary lag. The slave override (inputs locked, HUD SLAVE CONTROL - HOTARU 01, her dig (ride) and the rookies' (tease)) only for a player who's REALLY gone: more than far.r (3.5 km) from her for far.after s, or more than far.wander_r (1.8 km) for far.wander_after (60) s, neither clock running while they fly back towards her (at least far.heading m/s of ground speed towards her); or past far.cap_r (10 km) whatever they do. One last warning (far.warn) far.warn_lead s before it. Handed back within back_r for `hold` s (release). Drills (walk, hop, land...): 'slave': false: one gentle nudge at `after` s, and at move_on s the flight moves on without it (move_say), nobody punished.",
+   "who": "S1",
+   "r": 1200.0,
+   "back_r": 400.0,
+   "after": 12.0,
+   "every": 30.0,
+   "forgive": 60.0,
+   "say": [
+    [
+     "tu2_s1_drift",
+     "tu2_s1_form_a"
+    ]
+   ],
+   "slave": {
+    "say": [
+     "st_s1_slave",
+     "tu2_s1_slave_b",
+     "tu2_s1_slave_c"
+    ],
+    "ride": [
+     "tu2_s1_ride_a",
+     "tu2_s1_ride_b",
+     "tu2_s1_ride_c"
+    ],
+    "tease": [
+     "tu2_s3_tease",
+     "tu2_s7_tease",
+     "tu2_s2_tease",
+     "tu2_s6_tease",
+     "tu2_s5_tease"
+    ],
+    "tease_n": 1,
+    "release": [
+     "st_s1_slave_off",
+     "tu2_s1_off_b",
+     "tu2_s1_off_c"
+    ],
+    "label": "HOTARU 01",
+    "min": 6.0,
+    "max": 45.0,
+    "hold": 1.5,
+    "drill_max": 90.0
+   },
+   "far": {
+    "r": 3500.0,
+    "after": 10.0,
+    "wander_r": 1800.0,
+    "wander_after": 60.0,
+    "heading": 35.0,
+    "cap_r": 10000.0,
+    "warn_lead": 8.0,
+    "warn": [
+     "st_s1_slave_warn",
+     "tu2_s1_warn_b",
+     "tu2_s1_warn_c"
+    ]
+   }
+  },
+  "points": {
+   "w_mark": [
+    1995.0,
+    11620.0
+   ],
+   "r_mark": [
+    1950.0,
+    11400.0
+   ],
+   "range": [
+    1860.0,
+    11140.0
+   ],
+   "range_n": [
+    1860.0,
+    10100.0
+   ],
+   "noe_mark": [
+    2400.0,
+    9750.0
+   ]
+  },
+  "range_size": 3.0,
+  "_range_doc": "range_size: the range's plywood boards this many times their kind's size (WoodTargets.size_k): big, readable from the cockpit (the Developer).",
+  "mimic": true,
+  "_mimic_doc": "mimic: the rest of Hotaru Flight do each drill alongside the player (scripts/drill_mimic.gd: staggered, imperfect, their own boards on the range; nobody goes NOE before the player does). Lines about something happening wait for it to happen: cue times \"when:<cond>+s\" (Prologue.when: the player's state, e.g. \"noe\", or a pilot's drill event, e.g. \"S7.thud\").",
+  "groups": {},
+  "cp_casualty_reports": false,
+  "liveries": {
+   "_doc": "Paint (scripts/livery.gd). Tachibana's machine: a veteran instructor's charcoal two-tone, the flight's firefly emblem, lead chevrons, a kill tally and the ace stripe. The rookies: the unit's plain trainee grey with their numbers.",
+   "instructor": {
+    "main": "#3b4238",
+    "trim": "#16191a",
+    "accent": "#c6e23c",
+    "pattern": "split",
+    "decals": {
+     "l_shoulder": "firefly",
+     "r_shoulder": "number",
+     "chest": "lead",
+     "l_leg": "tally",
+     "back": "firefly",
+     "jump": "ace"
+    }
+   },
+   "trainee": {
+    "main": "#b9bdb2",
+    "trim": "#2e3530",
+    "accent": "#a8c440",
+    "pattern": "solid",
+    "decals": {
+     "l_shoulder": "insignia",
+     "r_shoulder": "number"
+    }
+   }
+  },
+  "flight": [
+   {
+    "slot": 1,
+    "cs": "S1",
+    "label": "01",
+    "name": "TACHIBANA",
+    "park": [
+     -105.0,
+     0.0
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flank": [
+     0.0,
+     0.0,
+     -30.0
+    ],
+    "livery": "instructor",
+    "loadout": "trainee",
+    "skill": {
+     "react": 0.6,
+     "aim_turn": 1.3,
+     "wobble": 0.6,
+     "fire_cone": 3.0,
+     "steer": 1.2,
+     "damp": 1.2,
+     "drift": 0.5,
+     "fight_accel": 1.2
+    }
+   },
+   {
+    "slot": 2,
+    "cs": "S2",
+    "label": "02",
+    "name": "MORISHITA",
+    "park": [
+     -70.0,
+     0.0
+    ],
+    "offset": [
+     -70.0,
+     0.0,
+     70.0
+    ],
+    "flank": [
+     -80.0,
+     0.0,
+     -10.0
+    ],
+    "livery": "trainee",
+    "loadout": "trainee",
+    "skill": {
+     "react": 1.6,
+     "aim_turn": 0.8,
+     "wobble": 1.8,
+     "spread": 0.012,
+     "lead_err": 0.012,
+     "fire_cone": 6.0,
+     "poor_pick": 0.1,
+     "steer": 0.8,
+     "damp": 0.8,
+     "drift": 2.0,
+     "fight_accel": 0.8,
+     "order_lag": 0.6,
+     "hesitate": 0.03,
+     "freeze": 0.1
+    }
+   },
+   {
+    "slot": 3,
+    "cs": "S3",
+    "label": "03",
+    "name": "OGATA",
+    "park": [
+     -35.0,
+     0.0
+    ],
+    "offset": [
+     70.0,
+     0.0,
+     70.0
+    ],
+    "flank": [
+     80.0,
+     0.0,
+     -25.0
+    ],
+    "livery": "trainee",
+    "loadout": "trainee",
+    "skill": {
+     "react": 0.8,
+     "aim_turn": 1.2,
+     "wobble": 3.0,
+     "spread": 0.03,
+     "lead_err": 0.03,
+     "fire_cone": 12.0,
+     "poor_pick": 0.25,
+     "steer": 1.3,
+     "damp": 0.5,
+     "drift": 2.5,
+     "fight_accel": 1.2,
+     "order_lag": 1.5,
+     "hesitate": 0.0,
+     "freeze": 0.0
+    }
+   },
+   {
+    "slot": 5,
+    "cs": "S5",
+    "label": "05",
+    "name": "KUROSAWA",
+    "park": [
+     35.0,
+     0.0
+    ],
+    "offset": [
+     140.0,
+     0.0,
+     140.0
+    ],
+    "flank": [
+     60.0,
+     0.0,
+     70.0
+    ],
+    "livery": "trainee",
+    "loadout": "trainee",
+    "skill": {
+     "react": 3.0,
+     "aim_turn": 0.6,
+     "wobble": 1.2,
+     "spread": 0.006,
+     "lead_err": 0.008,
+     "fire_cone": 4.0,
+     "poor_pick": 0.05,
+     "steer": 0.9,
+     "damp": 1.0,
+     "drift": 1.5,
+     "fight_accel": 0.9,
+     "order_lag": 1.2,
+     "hesitate": 0.08,
+     "freeze": 0.1
+    }
+   },
+   {
+    "slot": 6,
+    "cs": "S6",
+    "label": "06",
+    "name": "IWASAKI",
+    "park": [
+     70.0,
+     0.0
+    ],
+    "offset": [
+     -210.0,
+     0.0,
+     210.0
+    ],
+    "flank": [
+     -60.0,
+     0.0,
+     70.0
+    ],
+    "livery": "trainee",
+    "loadout": "trainee",
+    "skill": {
+     "react": 2.5,
+     "aim_turn": 0.7,
+     "wobble": 3.5,
+     "spread": 0.035,
+     "lead_err": 0.03,
+     "fire_cone": 10.0,
+     "poor_pick": 0.3,
+     "steer": 0.7,
+     "damp": 0.6,
+     "drift": 3.0,
+     "fight_accel": 0.7,
+     "order_lag": 1.0,
+     "hesitate": 0.15,
+     "freeze": 0.5
+    }
+   },
+   {
+    "slot": 7,
+    "cs": "S7",
+    "label": "07",
+    "name": "FUJIMURA",
+    "park": [
+     105.0,
+     0.0
+    ],
+    "offset": [
+     210.0,
+     0.0,
+     210.0
+    ],
+    "flank": [
+     0.0,
+     0.0,
+     110.0
+    ],
+    "livery": "trainee",
+    "loadout": "trainee",
+    "skill": {
+     "react": 2.0,
+     "aim_turn": 0.7,
+     "wobble": 2.5,
+     "spread": 0.025,
+     "lead_err": 0.025,
+     "fire_cone": 8.0,
+     "poor_pick": 0.2,
+     "steer": 0.5,
+     "damp": 0.45,
+     "drift": 4.0,
+     "fight_accel": 0.5,
+     "order_lag": 1.5,
+     "hesitate": 0.08,
+     "freeze": 0.2
+    }
+   },
+   {
+    "slot": 8,
+    "cs": "S8",
+    "label": "08",
+    "name": "ASAKURA",
+    "park": [
+     140.0,
+     0.0
+    ],
+    "offset": [
+     -140.0,
+     0.0,
+     140.0
+    ],
+    "flank": [
+     30.0,
+     0.0,
+     45.0
+    ],
+    "livery": "trainee",
+    "loadout": "trainee"
+   }
+  ],
+  "alias": {
+   "signal_lost_04": [],
+   "cp_down_four": [],
+   "down_four_a": [],
+   "down_four_b": [],
+   "jumplost_four": [],
+   "sd_four": [],
+   "eject_four": [],
+   "ammo_low": [],
+   "chaff": [],
+   "exposure": [],
+   "warning": [],
+   "in_sight": [],
+   "descend_now": [],
+   "hit_S1": [],
+   "hit_S2": [],
+   "hit_S3": [],
+   "hit_S5": [],
+   "hit_S6": [],
+   "hit_S7": [],
+   "hit_S8": []
+  },
+  "beats": [
+   {
+    "id": "mount",
+    "objective": "BOARD YOUR TSF",
+    "key": "SPACE / I  skip",
+    "waypoint": "w_mark",
+    "pilot": "wait",
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [0.0, "safeties", "safe", "quiet"],
+     [
+      0.4,
+      "say",
+      "p1_s1_hello"
+     ],
+     [
+      0.4,
+      "say",
+      "p1_s3_sim"
+     ],
+     [
+      0.4,
+      "say",
+      "p1_s8_fell"
+     ],
+     [
+      0.4,
+      "say",
+      "p1_s3_twice"
+     ],
+     [
+      0.4,
+      "say",
+      "p1_s1_four"
+     ],
+     [
+      0.4,
+      "say",
+      "p1_me_ready"
+     ]
+    ],
+    "until": {
+     "boarded": 0.3
+    },
+    "next": "look"
+   },
+   {
+    "id": "look",
+    "objective": "LOOK AROUND",
+    "key": "MOUSE: LOOK AND TURN",
+    "note": "Swing the hull about: left, right, up and down",
+    "waypoint": "w_mark",
+    "pilot": "look",
+    "start": "pad",
+    "start_heading": "runway_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.3,
+      "say",
+      "p1_s1_look"
+     ],
+     [
+      0.3,
+      "say",
+      "p1_s6_look"
+     ],
+     [
+      0.3,
+      "say",
+      "p1_s5_look"
+     ]
+    ],
+    "until": {
+     "look": {
+      "yaw": 140.0,
+      "pitch": 10.0
+     }
+    },
+    "next": "walk",
+    "drill": {
+     "after": 15.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_look"
+     ],
+     "slave": false,
+     "move_on": 40.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "any": "MOUSE: LOOK AROUND\nleft / right turns the machine     up / down: the aim",
+     "done": "GOOD"
+    }
+   },
+   {
+    "id": "walk",
+    "objective": "WALK TO THE MARKER",
+    "key": "W: WALK     A / D: SIDESTEP",
+    "waypoint": "w_mark",
+    "pilot": "walk",
+    "start": "pad",
+    "start_heading": "runway_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.3,
+      "say",
+      "p1_s1_walk"
+     ],
+     [
+      "when:S7.back+1.0",
+      "say",
+      "p1_s7_walk"
+     ],
+     [
+      3.0,
+      "say",
+      "p1_s2_walk"
+     ]
+    ],
+    "until": {
+     "near": 22.0
+    },
+    "next": "slow",
+    "drill": {
+     "after": 22.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_walk"
+     ],
+     "slave": false,
+     "move_on": 55.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "walk": "W: WALK TO THE MARKER     A / D: SIDESTEP",
+     "jump": "HOLD C: DOWN ONTO THE LEGS",
+     "noe": "CTRL: OUT OF NOE - THIS ONE'S ON THE LEGS"
+    }
+   },
+   {
+    "id": "slow",
+    "objective": "STEADY WALK",
+    "key": "CAPS LOCK: WALK / RUN",
+    "waypoint": "r_mark",
+    "pilot": "slow",
+    "start": "w_mark",
+    "start_heading": "range_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.3,
+      "say",
+      "p1_s1_slow"
+     ],
+     [
+      0.3,
+      "say",
+      "p1_s3_slow"
+     ],
+     [
+      0.3,
+      "say",
+      "p1_s1_slow2"
+     ]
+    ],
+    "until": {
+     "slow": 15.0
+    },
+    "next": "run",
+    "drill": {
+     "after": 18.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_slow"
+     ],
+     "slave": false,
+     "move_on": 45.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "walk": "CAPS LOCK: STEADY WALK\nthen W: walk on, past the ground crew",
+     "jump": "HOLD C: DOWN ONTO THE LEGS",
+     "noe": "CTRL: OUT OF NOE"
+    }
+   },
+   {
+    "id": "run",
+    "objective": "SKIM ON THE UNITS",
+    "key": "CAPS LOCK: BACK TO THE RUN     SHIFT: SKIM",
+    "waypoint": "r_mark",
+    "pilot": "run",
+    "start": "w_mark",
+    "start_heading": "range_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.3,
+      "say",
+      "p1_s1_run"
+     ],
+     [
+      "when:S8.skim+0.6",
+      "say",
+      "p1_s8_run"
+     ],
+     [
+      2.0,
+      "say",
+      "p1_s1_run2"
+     ]
+    ],
+    "until": {
+     "ran": 1.2
+    },
+    "next": "card",
+    "drill": {
+     "after": 16.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_run"
+     ],
+     "slave": false,
+     "move_on": 45.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "walk": "CAPS LOCK: BACK TO THE RUN\nHOLD SHIFT + W: SKIM ALONG THE GROUND",
+     "jump": "HOLD C: DOWN ONTO THE LEGS",
+     "noe": "CTRL: OUT OF NOE"
+    }
+   },
+   {
+    "id": "card",
+    "objective": "THE CONTROLS CARD",
+    "key": "F1: CONTROLS CARD",
+    "waypoint": "r_mark",
+    "pilot": "card",
+    "start": "r_mark",
+    "start_heading": "range_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.3,
+      "say",
+      "p1_s1_card"
+     ],
+     [
+      0.3,
+      "say",
+      "p1_s6_card"
+     ],
+     [
+      0.3,
+      "say",
+      "p1_s5_card"
+     ]
+    ],
+    "until": {
+     "card": 1.5
+    },
+    "next": "hop",
+    "drill": {
+     "after": 16.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_card"
+     ],
+     "slave": false,
+     "move_on": 40.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "any": "F1: THE CONTROLS CARD\nhave a look, then F1 again to put it away"
+    }
+   },
+   {
+    "id": "hop",
+    "objective": "JUMP ON THE LEGS",
+    "key": "SPACE: JUMP",
+    "waypoint": "r_mark",
+    "pilot": "hop",
+    "start": "r_mark",
+    "start_heading": "range_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.3,
+      "say",
+      "p1_s1_hop"
+     ],
+     [
+      "when:S7.hop.done+0.3",
+      "say",
+      "p1_s7_hop"
+     ]
+    ],
+    "until": {
+     "hopped": true
+    },
+    "next": "jumpmode",
+    "drill": {
+     "after": 15.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_hop"
+     ],
+     "slave": false,
+     "move_on": 40.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "walk": "SPACE: JUMP (once)\non the legs alone",
+     "jump": "HOLD C: DOWN ONTO THE LEGS"
+    }
+   },
+   {
+    "id": "jumpmode",
+    "objective": "JUMP MODE - LIGHT THE UNITS",
+    "key": "SPACE, SPACE: JUMP MODE     or X",
+    "note": "Hold jump mode in the air for 3 seconds",
+    "waypoint": "r_mark",
+    "pilot": "hover",
+    "start": "r_mark",
+    "start_heading": "range_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.3,
+      "say",
+      "p1_s1_jm"
+     ],
+     [
+      "when:S3.lit+0.2",
+      "say",
+      "p1_s3_jm"
+     ],
+     [
+      "when:S3.lit+1.6",
+      "say",
+      "p1_s8_smoke"
+     ],
+     [
+      3.0,
+      "say",
+      "p1_s3_smoke"
+     ]
+    ],
+    "until": {
+     "hover": 3.0
+    },
+    "next": "climb",
+    "drill": {
+     "after": 18.0,
+     "every": 30.0,
+     "say": [
+      "tu2_s1_nudge_hop"
+     ],
+     "slave": false,
+     "move_on": 45.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "walk": "SPACE, SPACE: JUMP MODE\n(again at the top of the jump)     or   X: JUMP MODE + TERRAIN ASSIST",
+     "jump": "JUMP MODE - HOLD IT THERE\nSPACE: up     C: down     W A S D: move",
+     "noe": "CTRL: OUT OF NOE - THIS ONE'S JUMP MODE"
+    }
+   },
+   {
+    "id": "climb",
+    "objective": "CLIMB TO 50 m",
+    "key": "HOLD SPACE: CLIMB",
+    "waypoint": "r_mark",
+    "pilot": "climb",
+    "start": "r_mark",
+    "start_heading": "range_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.3,
+      "say",
+      "p1_s1_climb"
+     ],
+     [
+      0.3,
+      "say",
+      "p1_s6_climb"
+     ],
+     [
+      0.3,
+      "say",
+      "p1_s1_climb2"
+     ]
+    ],
+    "until": {
+     "climbed": 45.0
+    },
+    "next": "land",
+    "drill": {
+     "after": 18.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_climb"
+     ],
+     "slave": false,
+     "move_on": 45.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "walk": "SPACE, SPACE: JUMP MODE, then HOLD SPACE: CLIMB",
+     "jump": "HOLD SPACE: CLIMB TO 50 m",
+     "noe": "CTRL: OUT OF NOE - JUMP MODE, THEN SPACE"
+    }
+   },
+   {
+    "id": "land",
+    "objective": "LAND",
+    "key": "HOLD C: DOWN ONTO THE LEGS",
+    "waypoint": "r_mark",
+    "pilot": "descend",
+    "start": "r_mark",
+    "start_heading": "range_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.3,
+      "say",
+      "p1_s1_land"
+     ],
+     [
+      "when:S7.thud+0.6",
+      "say",
+      "p1_s7_land"
+     ],
+     [
+      4.0,
+      "say",
+      "p1_s2_land"
+     ]
+    ],
+    "until": {
+     "down": 1.0
+    },
+    "next": "assist",
+    "drill": {
+     "after": 18.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_land"
+     ],
+     "slave": false,
+     "move_on": 45.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "jump": "HOLD C: DOWN ONTO THE LEGS\ntake it in the knees",
+     "walk": "LANDED - STAND BY",
+     "noe": "CTRL: OUT OF NOE, then HOLD C"
+    }
+   },
+   {
+    "id": "assist",
+    "objective": "TERRAIN ASSIST - TO THE RANGE",
+    "key": "X: TERRAIN ASSIST",
+    "waypoint": "range",
+    "pilot": "assist",
+    "start": "r_mark",
+    "start_heading": "range_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.3,
+      "say",
+      "p1_s1_assist"
+     ],
+     [
+      "when:S8.assist.moving+1.0",
+      "say",
+      "p1_s8_assist"
+     ],
+     [
+      3.0,
+      "say",
+      "p1_s5_assist"
+     ]
+    ],
+    "until": {
+     "assisted": 120.0
+    },
+    "next": "dodge",
+    "drill": {
+     "after": 18.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_assist"
+     ],
+     "slave": false,
+     "move_on": 50.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "walk": "X: JUMP MODE + TERRAIN ASSIST",
+     "jump": "W A S D: FLY IT LOW TO THE MARKER\n(X: the assist on, if it's off)",
+     "noe": "CTRL: OUT OF NOE, then X"
+    }
+   },
+   {
+    "id": "dodge",
+    "objective": "EVADE - THE DASH",
+    "key": "ALT + A / D: HARD DASH",
+    "waypoint": "range",
+    "pilot": "dodge",
+    "start": "range",
+    "start_heading": "range_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.3,
+      "say",
+      "p1_s1_dodge"
+     ],
+     [
+      "when:S3.dash2+0.3",
+      "say",
+      "p1_s3_dodge"
+     ],
+     [
+      2.0,
+      "say",
+      "p1_s1_dodge2"
+     ]
+    ],
+    "until": {
+     "dodged": true
+    },
+    "next": "pivot",
+    "drill": {
+     "after": 16.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_dodge"
+     ],
+     "slave": false,
+     "move_on": 40.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "any": "ALT + A or D: HARD DASH SIDEWAYS\n(a skim of ~150 m, then a hard plant)"
+    }
+   },
+   {
+    "id": "pivot",
+    "objective": "THE PIVOT BURN",
+    "key": "Q + D  or  A + E: HALF TURN",
+    "waypoint": "range",
+    "pilot": "pivot",
+    "start": "range",
+    "start_heading": "range_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.3,
+      "say",
+      "p1_s1_pivot"
+     ],
+     [
+      "when:S7.pivot.done+0.3",
+      "say",
+      "p1_s7_pivot"
+     ],
+     [
+      2.0,
+      "say",
+      "p1_s2_pivot"
+     ]
+    ],
+    "until": {
+     "pivoted": 1
+    },
+    "next": "noe",
+    "drill": {
+     "after": 18.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_pivot"
+     ],
+     "slave": false,
+     "move_on": 45.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "any": "Q + D  (or A + E) TOGETHER: THE PIVOT BURN\na half turn on the spot"
+    }
+   },
+   {
+    "id": "noe",
+    "objective": "NOE - OUT TO THE MARKER",
+    "key": "CTRL: NOE FLIGHT",
+    "waypoint": "noe_mark",
+    "pilot": "fly",
+    "start": "range",
+    "start_heading": "noe_mark",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.3,
+      "say",
+      "p1_s1_noe"
+     ],
+     [
+      "when:noe&S6.noe.up+1.0",
+      "say",
+      "p1_s6_noe"
+     ],
+     [
+      4.0,
+      "say",
+      "p1_s1_noe2"
+     ]
+    ],
+    "until": {
+     "near": 180.0
+    },
+    "next": "noe_back",
+    "drill": {
+     "after": 35.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_noe"
+     ],
+     "slave": false,
+     "move_on": 70.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "walk": "CTRL: NOE FLIGHT",
+     "jump": "CTRL: NOE FLIGHT",
+     "noe": "W: THROTTLE     MOUSE: STEER     SPACE / C: HEIGHT\nlow: out to the marker in the north"
+    }
+   },
+   {
+    "id": "noe_back",
+    "objective": "NOE - BACK TO THE RANGE",
+    "key": "W / SHIFT: KEEP IT LOW",
+    "waypoint": "range",
+    "pilot": "fly",
+    "start": "noe_mark",
+    "start_heading": "range",
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      "when:noe&near:noe_mark:600+0.2",
+      "say",
+      "p1_s1_back"
+     ],
+     [
+      "when:noe+2.0",
+      "say",
+      "p1_s8_race"
+     ],
+     [
+      2.0,
+      "say",
+      "p1_s1_race"
+     ]
+    ],
+    "until": {
+     "near": 300.0
+    },
+    "next": "rangeland",
+    "drill": {
+     "after": 30.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_noe"
+     ],
+     "slave": false,
+     "move_on": 60.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "walk": "CTRL: NOE FLIGHT - BACK TO THE RANGE",
+     "jump": "CTRL: NOE FLIGHT - BACK TO THE RANGE",
+     "noe": "BACK TO THE RANGE: LOW AND FAST\nS: slow down as you get there"
+    }
+   },
+   {
+    "id": "rangeland",
+    "objective": "LAND ON THE FIRING LINE",
+    "key": "S: BRAKE     HOLD C: DOWN ONTO THE LEGS",
+    "waypoint": "range",
+    "pilot": "land",
+    "start": "noe_mark",
+    "start_heading": "range",
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.3,
+      "say",
+      "p1_s1_rangeland"
+     ]
+    ],
+    "until": {
+     "landed": 40.0
+    },
+    "next": "safety",
+    "drill": {
+     "after": 30.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_rangeland"
+     ],
+     "slave": false,
+     "move_on": 60.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ],
+     "done": {
+      "landed": 40.0
+     }
+    },
+    "keys": {
+     "noe": "S: BRAKE - SLOW RIGHT DOWN OVER THE MARKER\n(slow enough, it drops into JUMP MODE)",
+     "jump": "HOLD C: DOWN ONTO THE LEGS\nW A S D: over the marker",
+     "walk": "W: WALK ONTO THE MARKER",
+     "done": "ON THE LINE - STAND BY"
+    }
+   },
+   {
+    "id": "safety",
+    "objective": "ARM THE WEAPONS",
+    "key": "1: ARM THE HAND GUNS",
+    "waypoint": "range",
+    "pilot": "arm",
+    "start": "range",
+    "start_heading": "range_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.0,
+      "safe",
+      true
+     ],
+     [
+      0.3,
+      "say",
+      "p1_s1_safety"
+     ],
+     [
+      0.3,
+      "say",
+      "p1_s6_safety"
+     ],
+     [
+      0.3,
+      "say",
+      "p1_s1_safety2"
+     ]
+    ],
+    "until": {
+     "arms_armed": true
+    },
+    "next": "fire",
+    "drill": {
+     "after": 18.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_safety"
+     ],
+     "slave": false,
+     "move_on": 40.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "safe": "1: ARM THE HAND GUNS (TYPE 87)\n(the HUD says SAFE / ARMED)",
+     "armed": "ARMED - STAND BY"
+    }
+   },
+   {
+    "id": "fire",
+    "keys_hide": 5.0,
+    "objective": "SHOOT THE TARGETS",
+    "key": "LEFT / RIGHT CLICK: FIRE",
+    "waypoint": "range",
+    "pilot": "shoot",
+    "start": "range",
+    "start_heading": "range_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.0,
+      "range",
+      "rifle",
+      "range",
+      "range_n",
+      115.0,
+      30.0,
+      [
+       "warrior",
+       "tank",
+       "warrior",
+       "tank",
+       "warrior",
+       "tank"
+      ]
+     ],
+     [
+      0.3,
+      "say",
+      "p1_s1_fire"
+     ],
+     [
+      0.3,
+      "say",
+      "p1_s3_fire"
+     ],
+     [
+      "when:S3.miss+0.3",
+      "say",
+      "p1_s8_fire"
+     ],
+     [
+      5.0,
+      "say",
+      "p1_s5_paint"
+     ],
+     [
+      5.0,
+      "say",
+      "p1_s7_me"
+     ]
+    ],
+    "until": {
+     "tagged": [
+      "rifle",
+      5
+     ]
+    },
+    "next": "reload",
+    "drill": {
+     "after": 25.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_fire"
+     ],
+     "slave": false,
+     "move_on": 70.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "any": "LEFT / RIGHT CLICK: FIRE THE TYPE 87s\nput the reticle on the plywood     (4: the fire selector, AUTO / SEMI / BURST)"
+    },
+    "range": "rifle"
+   },
+   {
+    "id": "reload",
+    "objective": "CHANGE MAGAZINES",
+    "key": "R: RELOAD",
+    "waypoint": "range",
+    "pilot": "reload",
+    "start": "range",
+    "start_heading": "range_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.3,
+      "say",
+      "p1_s1_reload"
+     ],
+     [
+      "when:S7.reload+1.2",
+      "say",
+      "p1_s7_reload"
+     ]
+    ],
+    "until": {
+     "reloaded": true
+    },
+    "next": "alt",
+    "drill": {
+     "after": 28.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_reload"
+     ],
+     "slave": false,
+     "move_on": 55.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "any": "R: CHANGE MAGAZINES"
+    }
+   },
+   {
+    "id": "alt",
+    "keys_hide": 5.0,
+    "objective": "THE 120 mm - INTO THE CLUSTER",
+    "key": "G: 36 mm / 120 mm",
+    "waypoint": "range",
+    "pilot": "he",
+    "start": "range",
+    "start_heading": "range_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.0,
+      "range",
+      "he",
+      "range",
+      "range_n",
+      150.0,
+      7.0,
+      [
+       "tank",
+       "warrior",
+       "tank",
+       "warrior"
+      ]
+     ],
+     [
+      0.3,
+      "say",
+      "p1_s1_modes"
+     ],
+     [
+      "when:he+0.6",
+      "say",
+      "p1_s3_he"
+     ],
+     [
+      "+0.3",
+      "say",
+      "p1_s1_he2"
+     ]
+    ],
+    "until": {
+     "he": [
+      "he",
+      2
+     ]
+    },
+    "next": "kit",
+    "drill": {
+     "after": 22.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_he"
+     ],
+     "slave": false,
+     "move_on": 55.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "g36": "G: THE TYPE 87's OTHER MODE - THE 120 mm SLUG\nsix rounds a gun, no reload in the field",
+     "g120": "LEFT / RIGHT CLICK: THE 120 mm INTO THE CLUSTER\n(G again: back to the 36 mm)"
+    },
+    "range": "he",
+    "_doc": "The Type 87's two modes (the Developer 2026-10-20: 'the machine gun with 2 firing modes'): G swaps the hand guns from the 36 mm to the 120 mm HE under it (Weapons.ALT_120: six rounds, a burst with splash, no reload but a resupply) and back. The cluster at 150 m: one shell takes two boards."
+   },
+   {
+    "id": "kit",
+    "objective": "THE KIT - LISTEN UP",
+    "key": "STAND BY",
+    "waypoint": "range",
+    "pilot": "wait",
+    "start": "range",
+    "start_heading": "range_n",
+    "ground": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.4,
+      "say",
+      "p1_s1_kit1"
+     ],
+     [
+      0.4,
+      "say",
+      "p1_s3_sword"
+     ],
+     [
+      0.4,
+      "say",
+      "p1_s8_sword"
+     ],
+     [
+      0.4,
+      "say",
+      "p1_s1_kit2"
+     ],
+     [
+      0.4,
+      "say",
+      "p1_s1_melee1"
+     ],
+     [
+      0.4,
+      "say",
+      "p1_s1_melee2"
+     ],
+     [
+      0.4,
+      "say",
+      "p1_s6_melee"
+     ],
+     [
+      0.4,
+      "say",
+      "p1_s3_copy"
+     ]
+    ],
+    "until": {
+     "cues": 0.8
+    },
+    "next": "zoom",
+    "keys": {
+     "any": "THE POSITIONS (later): GUN SWEEPER, HEAVY SWEEPER, STORM VANGUARD\nYOURS: TYPE 87 x2\nMELEE (the knife, 5): NOT FOR CADETS"
+    },
+    "_doc": "The kit talk (the Developer 2026-10-20): the three positions in passing (data/loadouts.json), then the cadet's own fit, the one they're flying; then melee: the knife (and the Vanguards' sword), deferred: against BETA it's suicide for cadets and rookies."
+   },
+   {
+    "id": "zoom",
+    "keys_hide": 5.0,
+    "objective": "ZOOM - THE FAR TARGET",
+    "key": "Z: ZOOM",
+    "waypoint": "range",
+    "pilot": "zoom",
+    "start": "range",
+    "start_heading": "range_n",
+    "ground": true,
+    "listen": true,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      0.0,
+      "range",
+      "far",
+      "range",
+      "range_n",
+      600.0,
+      1.0,
+      [
+       "warrior"
+      ]
+     ],
+     [
+      0.3,
+      "say",
+      "p1_s1_zoom"
+     ]
+    ],
+    "until": {
+     "tagged": [
+      "far",
+      1
+     ]
+    },
+    "next": "stand_down",
+    "drill": {
+     "after": 25.0,
+     "every": 30.0,
+     "say": [
+      "p1_s1_n_zoom"
+     ],
+     "slave": false,
+     "move_on": 60.0,
+     "move_say": [
+      "tu2_s1_moveon",
+      "tu2_s1_moveon_b"
+     ]
+    },
+    "keys": {
+     "zoom": "Z: OPTICAL ZOOM ON / OFF\nfind the Soldier-class 600 m out",
+     "zoomed": "LEFT / RIGHT CLICK: SHOOT THE FAR TARGET\n(mouse wheel: closer)"
+    },
+    "range": "far"
+   },
+   {
+    "id": "stand_down",
+    "objective": "STAND DOWN",
+    "key": "",
+    "waypoint": "range",
+    "pilot": "wait",
+    "show_km": false,
+    "lead": {
+     "mode": "hold",
+     "to": "pad"
+    },
+    "cues": [
+     [
+      "when:ever:S5.farhit+0.3",
+      "say",
+      "p1_s5_zoom"
+     ],
+     [
+      "+0.3",
+      "say",
+      "p1_s3_zoom"
+     ],
+     [
+      "+0.3",
+      "say",
+      "p1_s5_no"
+     ],
+     [
+      "+0.6",
+      "say",
+      "p1_s1_end"
+     ],
+     [
+      "+0.3",
+      "say",
+      "p1_s3_end"
+     ],
+     [
+      "+0.3",
+      "say",
+      "p1_me_end"
+     ],
+     [
+      "+0.3",
+      "say",
+      "p1_s8_end"
+     ],
+     [
+      "+0.3",
+      "say",
+      "p1_s2_end"
+     ],
+     [
+      "+0.3",
+      "say",
+      "p1_s1_out"
+     ],
+     [
+      "+1.5",
+      "end",
+      "complete",
+      4.0
+     ]
+    ]
+   }
+  ],
+  "hangar": {
+   "_doc": "The base (scripts/hangar_base.gd): Hangar Four behind the pad, its doors open; 'start': 'apron': the flight already out and lined up on its apron spots (no boarding, no walk-out), the player's own embark on the pad. 'base': the rear base's props and soldiers; its vehicles are the mission's 'allies'.",
+   "at": [
+    1950.0,
+    11920.0
+   ],
+   "face": 0.0,
+   "column": [
+    "S1",
+    "S2",
+    "S3",
+    "ME",
+    "S5",
+    "S6",
+    "S7"
+   ],
+   "boarding": {
+    "S1": -1.0,
+    "S2": 0.8,
+    "S5": 2.0,
+    "S3": 3.4,
+    "S7": 4.6,
+    "S6": 6.0
+   },
+   "walk_in": {
+    "S7": 4.0,
+    "S6": 9.0
+   },
+   "apron": "pad",
+   "apron_heading": "runway_n",
+   "base": {
+    "seed": 7,
+    "props": [
+     {
+      "type": "command",
+      "at": [
+       2065.0,
+       11885.0
+      ],
+      "face": 270.0,
+      "h": 16.0
+     },
+     {
+      "type": "ammo",
+      "at": [
+       1785.0,
+       12075.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "autocannon",
+      "at": [
+       2250.0,
+       10960.0
+      ],
+      "face": 0.0,
+      "elev": 25.0
+     },
+     {
+      "type": "autocannon",
+      "at": [
+       1500.0,
+       10960.0
+      ],
+      "face": 0.0,
+      "elev": 15.0
+     },
+     {
+      "type": "autocannon",
+      "at": [
+       2250.0,
+       13040.0
+      ],
+      "face": 180.0,
+      "elev": 20.0
+     },
+     {
+      "type": "searchlight",
+      "at": [
+       2295.0,
+       10905.0
+      ],
+      "face": 45.0
+     },
+     {
+      "type": "searchlight",
+      "at": [
+       1455.0,
+       10905.0
+      ],
+      "face": 315.0
+     },
+     {
+      "type": "searchlight",
+      "at": [
+       1455.0,
+       13095.0
+      ],
+      "face": 225.0
+     },
+     {
+      "type": "searchlight",
+      "at": [
+       2295.0,
+       13095.0
+      ],
+      "face": 135.0
+     },
+     {
+      "type": "searchlight",
+      "at": [
+       1868.0,
+       11895.0
+      ],
+      "face": 0.0,
+      "h": 10.0
+     },
+     {
+      "type": "searchlight",
+      "at": [
+       2032.0,
+       11895.0
+      ],
+      "face": 0.0,
+      "h": 10.0
+     },
+     {
+      "type": "gate",
+      "at": [
+       1950.0,
+       13110.0
+      ],
+      "face": 180.0
+     },
+     {
+      "type": "wall",
+      "at": [
+       1962.0,
+       13106.0
+      ],
+      "to": [
+       2030.0,
+       13106.0
+      ]
+     },
+     {
+      "type": "wall",
+      "at": [
+       1938.0,
+       13106.0
+      ],
+      "to": [
+       1870.0,
+       13106.0
+      ]
+     },
+     {
+      "type": "sign",
+      "at": [
+       1936.0,
+       13096.0
+      ],
+      "face": 180.0,
+      "col": "#c8302a"
+     },
+     {
+      "type": "road",
+      "w": 9.0,
+      "pts": [
+       [
+        1950.0,
+        13140.0
+       ],
+       [
+        1950.0,
+        12550.0
+       ],
+       [
+        1950.0,
+        12300.0
+       ],
+       [
+        1950.0,
+        12220.0
+       ],
+       [
+        1950.0,
+        12090.0
+       ]
+      ]
+     },
+     {
+      "type": "road",
+      "w": 8.0,
+      "pts": [
+       [
+        1820.0,
+        12090.0
+       ],
+       [
+        2070.0,
+        12090.0
+       ],
+       [
+        2070.0,
+        12220.0
+       ],
+       [
+        1820.0,
+        12220.0
+       ],
+       [
+        1820.0,
+        12090.0
+       ]
+      ]
+     },
+     {
+      "type": "road",
+      "w": 8.0,
+      "pts": [
+       [
+        1750.0,
+        12300.0
+       ],
+       [
+        2090.0,
+        12300.0
+       ],
+       [
+        2090.0,
+        12550.0
+       ],
+       [
+        1750.0,
+        12550.0
+       ],
+       [
+        1750.0,
+        12300.0
+       ]
+      ]
+     },
+     {
+      "type": "road",
+      "w": 8.0,
+      "pts": [
+       [
+        1820.0,
+        12090.0
+       ],
+       [
+        1560.0,
+        12090.0
+       ],
+       [
+        1560.0,
+        12220.0
+       ]
+      ]
+     },
+     {
+      "type": "road",
+      "w": 8.0,
+      "pts": [
+       [
+        2070.0,
+        12090.0
+       ],
+       [
+        2070.0,
+        11940.0
+       ]
+      ]
+     },
+     {
+      "type": "road",
+      "w": 7.0,
+      "pts": [
+       [
+        2270.0,
+        11000.0
+       ],
+       [
+        2270.0,
+        13000.0
+       ],
+       [
+        1480.0,
+        13000.0
+       ],
+       [
+        1480.0,
+        11000.0
+       ],
+       [
+        2270.0,
+        11000.0
+       ]
+      ]
+     },
+     {
+      "type": "sign",
+      "at": [
+       1942.0,
+       12104.0
+      ],
+      "face": 180.0,
+      "col": "#e8e6dc",
+      "n": "4"
+     },
+     {
+      "type": "sign",
+      "at": [
+       1810.0,
+       12102.0
+      ],
+      "face": 90.0,
+      "col": "#2a5ca8"
+     },
+     {
+      "type": "sign",
+      "at": [
+       2058.0,
+       11952.0
+      ],
+      "face": 180.0,
+      "col": "#e0b020"
+     },
+     {
+      "type": "barracks",
+      "at": [
+       1540.0,
+       11980.0
+      ],
+      "face": 90.0,
+      "len": 40.0,
+      "wid": 12.0,
+      "floors": 2
+     },
+     {
+      "type": "barracks",
+      "at": [
+       1540.0,
+       12040.0
+      ],
+      "face": 90.0,
+      "len": 40.0,
+      "wid": 12.0,
+      "floors": 2
+     },
+     {
+      "type": "barracks",
+      "at": [
+       1540.0,
+       12100.0
+      ],
+      "face": 90.0,
+      "len": 40.0,
+      "wid": 12.0,
+      "floors": 3
+     },
+     {
+      "type": "mess",
+      "at": [
+       1610.0,
+       12190.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "water_tower",
+      "at": [
+       1500.0,
+       12200.0
+      ],
+      "h": 20.0
+     },
+     {
+      "type": "mast",
+      "at": [
+       1590.0,
+       12140.0
+      ],
+      "h": 24.0
+     },
+     {
+      "type": "tent",
+      "at": [
+       1778.0,
+       12162.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "tent",
+      "at": [
+       1790.0,
+       12162.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "tent",
+      "at": [
+       1802.0,
+       12162.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "shed",
+      "at": [
+       1690.0,
+       12000.0
+      ],
+      "face": 90.0,
+      "len": 26.0,
+      "h": 13.0
+     },
+     {
+      "type": "shed",
+      "at": [
+       1690.0,
+       12045.0
+      ],
+      "face": 90.0,
+      "len": 26.0,
+      "h": 13.0
+     },
+     {
+      "type": "container",
+      "at": [
+       1690.0,
+       12110.0
+      ],
+      "face": 90.0,
+      "n": 3
+     },
+     {
+      "type": "container",
+      "at": [
+       1660.0,
+       12112.0
+      ],
+      "face": 90.0,
+      "n": 2
+     },
+     {
+      "type": "container",
+      "at": [
+       2090.0,
+       12110.0
+      ],
+      "face": 0.0,
+      "n": 4
+     },
+     {
+      "type": "generator",
+      "at": [
+       2000.0,
+       12015.0
+      ],
+      "face": 270.0
+     },
+     {
+      "type": "generator",
+      "at": [
+       1898.0,
+       11970.0
+      ],
+      "face": 90.0
+     },
+     {
+      "type": "bowser",
+      "at": [
+       2020.0,
+       12045.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "bowser",
+      "at": [
+       1800.0,
+       12600.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "bowser",
+      "at": [
+       1815.0,
+       12600.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "cart",
+      "at": [
+       1910.0,
+       11898.0
+      ],
+      "face": 20.0
+     },
+     {
+      "type": "cart",
+      "at": [
+       2038.0,
+       11902.0
+      ],
+      "face": 300.0
+     },
+     {
+      "type": "fuel_tank",
+      "at": [
+       1830.0,
+       12670.0
+      ],
+      "r": 6.0,
+      "h": 10.0
+     },
+     {
+      "type": "fuel_tank",
+      "at": [
+       1860.0,
+       12670.0
+      ],
+      "r": 6.0,
+      "h": 10.0
+     },
+     {
+      "type": "wall",
+      "at": [
+       1815.0,
+       12650.0
+      ],
+      "to": [
+       1875.0,
+       12650.0
+      ]
+     },
+     {
+      "type": "radar",
+      "at": [
+       2230.0,
+       11200.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "radar",
+      "at": [
+       2040.0,
+       11300.0
+      ],
+      "face": 300.0
+     },
+     {
+      "type": "mast",
+      "at": [
+       2050.0,
+       11340.0
+      ],
+      "h": 22.0
+     },
+     {
+      "type": "mast",
+      "at": [
+       2110.0,
+       11335.0
+      ],
+      "h": 18.0
+     },
+     {
+      "type": "crates",
+      "at": [
+       1912.0,
+       11908.0
+      ],
+      "face": 10.0
+     },
+     {
+      "type": "crates",
+      "at": [
+       1988.0,
+       11908.0
+      ],
+      "face": 80.0
+     },
+     {
+      "type": "crates",
+      "at": [
+       2018.0,
+       11955.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "crates",
+      "at": [
+       2078.0,
+       12045.0
+      ],
+      "face": 30.0
+     },
+     {
+      "type": "crates",
+      "at": [
+       2053.0,
+       11868.0
+      ],
+      "face": 0.0
+     },
+     {
+      "type": "crates",
+      "at": [
+       1805.0,
+       12060.0
+      ],
+      "face": 60.0
+     },
+     {
+      "type": "bags",
+      "at": [
+       2020.0,
+       11940.0
+      ],
+      "to": [
+       2020.0,
+       11972.0
+      ],
+      "h": 1.2
+     },
+     {
+      "type": "bags",
+      "at": [
+       1855.0,
+       11830.0
+      ],
+      "to": [
+       1855.0,
+       11870.0
+      ],
+      "h": 1.4
+     },
+     {
+      "type": "wall",
+      "at": [
+       2084.0,
+       11940.0
+      ],
+      "to": [
+       2084.0,
+       12060.0
+      ]
+     }
+    ],
+    "soldiers": [
+     {
+      "at": [
+       1885.0,
+       11875.0
+      ],
+      "n": 5,
+      "r": 4.0,
+      "pose": "pass",
+      "face": 90.0
+     },
+     {
+      "at": [
+       2025.0,
+       11880.0
+      ],
+      "n": 5,
+      "r": 4.0,
+      "pose": "pass",
+      "face": 270.0
+     },
+     {
+      "at": [
+       2062.0,
+       11892.0
+      ],
+      "n": 6,
+      "r": 7.0,
+      "pose": "mix"
+     },
+     {
+      "at": [
+       2050.0,
+       11990.0
+      ],
+      "n": 6,
+      "r": 14.0,
+      "pose": "mix"
+     },
+     {
+      "at": [
+       2035.0,
+       11950.0
+      ],
+      "n": 2,
+      "r": 3.0,
+      "pose": "walk",
+      "face": 180.0,
+      "run": 70.0
+     },
+     {
+      "at": [
+       1860.0,
+       11990.0
+      ],
+      "n": 4,
+      "r": 10.0,
+      "pose": "mix"
+     },
+     {
+      "at": [
+       1950.0,
+       13100.0
+      ],
+      "n": 4,
+      "r": 5.0,
+      "pose": "idle",
+      "face": 180.0
+     },
+     {
+      "at": [
+       1785.0,
+       12075.0
+      ],
+      "n": 3,
+      "r": 4.0,
+      "pose": "load"
+     },
+     {
+      "at": [
+       2250.0,
+       10964.0
+      ],
+      "n": 3,
+      "r": 3.0,
+      "pose": "idle",
+      "face": 0.0
+     },
+     {
+      "at": [
+       1500.0,
+       10964.0
+      ],
+      "n": 3,
+      "r": 3.0,
+      "pose": "idle",
+      "face": 0.0
+     },
+     {
+      "at": [
+       2250.0,
+       13036.0
+      ],
+      "n": 3,
+      "r": 3.0,
+      "pose": "idle",
+      "face": 180.0
+     },
+     {
+      "at": [
+       1790.0,
+       12178.0
+      ],
+      "n": 5,
+      "r": 8.0,
+      "pose": "mix"
+     },
+     {
+      "at": [
+       1460.0,
+       11200.0
+      ],
+      "n": 2,
+      "r": 3.0,
+      "pose": "walk",
+      "face": 180.0,
+      "run": 300.0
+     },
+     {
+      "at": [
+       2290.0,
+       11700.0
+      ],
+      "n": 2,
+      "r": 3.0,
+      "pose": "walk",
+      "face": 180.0,
+      "run": 400.0
+     },
+     {
+      "at": [
+       1850.0,
+       13090.0
+      ],
+      "n": 2,
+      "r": 3.0,
+      "pose": "walk",
+      "face": 90.0,
+      "run": 300.0
+     },
+     {
+      "at": [
+       2090.0,
+       11835.0
+      ],
+      "n": 4,
+      "r": 6.0,
+      "pose": "idle",
+      "face": 270.0
+     },
+     {
+      "at": [
+       1575.0,
+       12040.0
+      ],
+      "n": 5,
+      "r": 10.0,
+      "pose": "mix"
+     },
+     {
+      "at": [
+       1610.0,
+       12172.0
+      ],
+      "n": 6,
+      "r": 9.0,
+      "pose": "idle",
+      "face": 0.0
+     },
+     {
+      "at": [
+       1560.0,
+       12140.0
+      ],
+      "n": 2,
+      "r": 3.0,
+      "pose": "walk",
+      "face": 0.0,
+      "run": 120.0
+     },
+     {
+      "at": [
+       1705.0,
+       12020.0
+      ],
+      "n": 4,
+      "r": 8.0,
+      "pose": "load"
+     }
+    ]
+   },
+   "hardstands": {
+    "S1": [
+     1890.0,
+     11700.0
+    ],
+    "S2": [
+     1925.0,
+     11728.0
+    ],
+    "S3": [
+     1960.0,
+     11700.0
+    ],
+    "ME": [
+     1995.0,
+     11728.0
+    ],
+    "S5": [
+     2030.0,
+     11700.0
+    ],
+    "S6": [
+     2065.0,
+     11728.0
+    ],
+    "S7": [
+     2100.0,
+     11700.0
+    ]
+   },
+   "start": "apron"
+  }
+ },
+ "allies": [
+  {
+   "type": "truck",
+   "name": "motor pool trucks",
+   "at": [
+    2050.0,
+    12000.0
+   ],
+   "count": 4,
+   "formation": "line",
+   "spacing": 9.0,
+   "face": 0.0,
+   "orders": "hold"
+  },
+  {
+   "type": "jeep",
+   "name": "motor pool jeeps",
+   "at": [
+    2050.0,
+    12030.0
+   ],
+   "count": 3,
+   "formation": "line",
+   "spacing": 7.0,
+   "face": 0.0,
+   "orders": "hold"
+  },
+  {
+   "type": "mbt",
+   "name": "parked tanks",
+   "at": [
+    1860.0,
+    11965.0
+   ],
+   "count": 2,
+   "formation": "line",
+   "spacing": 13.0,
+   "face": 0.0,
+   "orders": "hold"
+  },
+  {
+   "type": "ifv",
+   "name": "parked ifv",
+   "at": [
+    1860.0,
+    12005.0
+   ],
+   "count": 1,
+   "face": 0.0,
+   "orders": "hold"
+  },
+  {
+   "type": "truck",
+   "name": "supply run",
+   "at": [
+    1820.0,
+    12090.0
+   ],
+   "count": 2,
+   "orders": "patrol",
+   "speed": 7.0,
+   "spacing": 25.0,
+   "route": [
+    [
+     1820.0,
+     12090.0
+    ],
+    [
+     2070.0,
+     12090.0
+    ],
+    [
+     2070.0,
+     12220.0
+    ],
+    [
+     1820.0,
+     12220.0
+    ]
+   ]
+  },
+  {
+   "type": "jeep",
+   "name": "duty jeep",
+   "at": [
+    2070.0,
+    12220.0
+   ],
+   "count": 1,
+   "orders": "patrol",
+   "speed": 9.0,
+   "route": [
+    [
+     2070.0,
+     12220.0
+    ],
+    [
+     1820.0,
+     12220.0
+    ],
+    [
+     1820.0,
+     12090.0
+    ],
+    [
+     2070.0,
+     12090.0
+    ]
+   ]
+  },
+  {
+   "type": "ifv",
+   "name": "ifv drill",
+   "at": [
+    2090.0,
+    12300.0
+   ],
+   "count": 1,
+   "orders": "patrol",
+   "speed": 6.0,
+   "route": [
+    [
+     2090.0,
+     12300.0
+    ],
+    [
+     2090.0,
+     12550.0
+    ],
+    [
+     1750.0,
+     12550.0
+    ],
+    [
+     1750.0,
+     12300.0
+    ]
+   ]
+  },
+  {
+   "type": "jeep",
+   "name": "perimeter patrol",
+   "at": [
+    2270.0,
+    11000.0
+   ],
+   "count": 1,
+   "orders": "patrol",
+   "speed": 10.0,
+   "route": [
+    [
+     2270.0,
+     11000.0
+    ],
+    [
+     2270.0,
+     13000.0
+    ],
+    [
+     1480.0,
+     13000.0
+    ],
+    [
+     1480.0,
+     11000.0
+    ]
+   ]
+  }
+ ]
+}

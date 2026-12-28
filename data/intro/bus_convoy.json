@@ -1,0 +1,17 @@
+{
+ "_doc": "The intro (scripts/intro.gd): bus_convoy. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "The bus pulls onto the verge. A convoy rumbles past the other way: long low-loaders, each carrying a shape under green tarpaulin, eighteen metres of it, one arm hanging over the side."
+  },
+  {
+   "who": "driver",
+   "en": "Look at that. Type-89s, fresh from the depot. That's what you'll be flying, if they ever let you near one.",
+   "ja": "見ろよ。新品の八九式だ、補給廠から出てきたばかりだ。お前らが乗るのはあれだぞ。乗せてもらえればの話だがな。",
+   "vo": "in_bus_convoy_01"
+  },
+  {
+   "stage": "One of the tarpaulins has worked loose at the head. For a second, a dark visor looks straight back at you."
+  }
+ ]
+}

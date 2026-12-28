@@ -1,0 +1,23 @@
+{
+ "id": "hunt_laser",
+ "name": "OPERATION: LASERJAGD",
+ "board_art": "res://assets/board/hunt_laser.png",
+ "name_ja": "レーザーヤークト（レーザー級掃討）作戦",
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "simulation": false,
+ "order": 3,
+ "obsolete": true,
+ "_obsolete_doc": "Off the board (the Developer 2026-10-30: \"obsolete the other laserjagd, so the only mission is the Laserjagd new, called Laserjagd\"): hunt_laser_v2 is OPERATION: LASERJAGD now. Kept: laserjagd_v2 builds on this sortie (base), and --mission=hunt_laser still flies it.",
+ "category": "sortie",
+ "_doc": "A MODULAR sortie (docs/sortie_modules.md): this file is the template; \"sortie\": \"laserjagd\" names the type in data/sorties/laserjagd/, whose stages and variants are rolled when the sortie is primed and compiled (scripts/sortie_gen.gd) into a story mission run in sortie mode (scripts/story.gd + scripts/story_sortie.gd). Keys here override the type's own \"mission\" block. The old fixed LASERJAGD (three flights, the operation.gd version) was replaced by it on 2026-10-09; scripts/operation.gd still runs op_three_nests.",
+ "sortie": "laserjagd",
+ "zone": "kitayama",
+ "zones": {"kitayama": 3, "coast": 2},
+ "_zones_doc": "The map is rolled too (SortieGen.roll): Kitayama's hand-tuned role table (data/sorties/zones/kitayama.json) or the HAMANOURA COAST's own role points (derived: SortieGen.derive_roles). The coast allows AL rounds; Kitayama's farmland doesn't.",
+ "player_wing": "TAKA",
+ "weapons": "hold",
+ "_weapons_doc": "Taka-1 holds the flight's fire on the run in (scripts/weapons_order.gd); she calls weapons free when the first BETA are within 900 m of her or the nest is within 2.5 km.",
+ "radio_alias": {"cp_down_four": ["cp_down_four_{flight}", "cp_down_four"], "signal_lost_04": ["signal_lost_04_{flight}", "signal_lost_04"], "grief_01a": ["grief_01b"]},
+ "description": "LASERJAGD: a Laser-class hunt. Taka Flight goes over the line into BETA country, finds the Laser-class (if the satellite can: they are a mobile wave, not a fixed site), kills every one of them, and gets out. Every sortie is different: where you start, the state of the line, the route and the waves on it, what the satellite sees, the guns, the way out, and what CP asks of you after. Command briefs what it knows. The rest you find out on the way."
+}

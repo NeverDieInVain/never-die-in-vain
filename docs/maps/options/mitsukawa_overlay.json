@@ -1,0 +1,46 @@
+{
+ "title": "OPTION B: MITSUKAWA PLAIN (three rivers)",
+ "subtitle": "Flat developed plain, Nishiyama range west with two passes, three rivers meet at Mihara. Baked by tools/zone_builder.gd (docs/maps/options/mitsukawa.json).",
+ "lines": [
+  {"style": "defence", "label": "NISHI-GAWA / EXPRESSWAY LINE", "label_at": [-6500, -3200], "pts": [[-13000, -7600], [-8000, -5600], [-3500, -3900], [1500, -3000], [5000, -4000], [8600, -1900], [12500, -900], [16000, -500]]},
+  {"style": "noe", "label": "NOE A (range foot)", "label_color": "#1b6f66", "label_at": [-8800, -11000], "pts": [[-10200, -5500], [-10500, -9000], [-9800, -13000], [-10500, -16000]]},
+  {"style": "noe", "label": "NOE B (Kita-gawa bed)", "label_color": "#1b6f66", "label_at": [4300, -9000], "pts": [[2000, -3200], [1700, -6000], [2000, -9500], [1300, -16000]]}
+ ],
+ "arrows": [
+  {"from": [1500, -15900], "to": [1800, -12600], "label": "BETA out of the Kitayama valley", "label_at": [5800, -15300], "lw": 5},
+  {"from": [-15800, -8400], "to": [-12800, -8000], "label": "BETA (west pass)", "label_at": [-13000, -9400], "lw": 3},
+  {"from": [13800, 300], "to": [15800, 300], "label": "KYOTO (expressway)", "label_at": [13600, 1100], "color": "#1d3557", "lw": 3},
+  {"from": [13800, 9900], "to": [15800, 10300], "label": "KYOTO (river plain)", "label_at": [13300, 11000], "color": "#1d3557", "lw": 3}
+ ],
+ "artillery": [[-10200, 0], [-9700, 9500], [6500, 9500], [12500, 13500]],
+ "lasers": [[-3200, -6200], [2500, -12000], [10500, -8000]],
+ "sorties": [
+  {"n": "1", "at": [4600, -1900]}, {"n": "2", "at": [8600, -1500]}, {"n": "3", "at": [-12500, -8000]},
+  {"n": "4", "at": [-5500, 8600]}, {"n": "5", "at": [10650, 11500]}, {"n": "6", "at": [2000, -6500]}, {"n": "7", "at": [13500, 7600]}
+ ],
+ "labels": [
+  {"text": "NISHIYAMA RANGE", "at": [-13700, 0], "size": 10, "color": "#1f3a1a"},
+  {"text": "Okawa", "at": [8000, 5200], "size": 8, "color": "#1f4f88"}
+ ],
+ "notes": [
+  "SORTIE AREAS",
+  " 1 Mihara confluence: street fight",
+  " 2 the interchange works",
+  " 3 the west pass: BETA flank",
+  " 4 Kamigori: evacuation",
+  " 5 the airfield (south-east)",
+  " 6 the Kita-gawa bridges",
+  " 7 the Okawa crossings",
+  "",
+  "FOR: the most developed, the most",
+  " frightening Laser-class map; big",
+  " lowland battles.",
+  "AGAINST: only 3 knolls; the plain is",
+  " one sightline: NOE is binary (river",
+  " bed or nothing); the range is a",
+  " wall along one edge (dead ground);",
+  " repeats the 'one long axis' feel.",
+  "",
+  "Grid: world km (x east, z south)."
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "room": "rec",
+ "name": "REC ROOM",
+ "plan": "base",
+ "face_h": 340,
+ "floor": [
+  [
+   2180,
+   -760,
+   900,
+   700
+  ]
+ ],
+ "props": [
+  {
+   "label": "TV",
+   "kind": "tv",
+   "rect": [
+    2180.0,
+    -560.0,
+    50.0,
+    220.0
+   ],
+   "facing": "E",
+   "height": 70
+  },
+  {
+   "label": "coffee table",
+   "kind": "furn",
+   "rect": [
+    2320.0,
+    -510.0,
+    60.0,
+    120.0
+   ],
+   "facing": "S",
+   "height": 26
+  },
+  {
+   "label": "sofa",
+   "kind": "furn",
+   "rect": [
+    2430.0,
+    -555.0,
+    80.0,
+    210.0
+   ],
+   "facing": "W",
+   "height": 40
+  },
+  {
+   "label": "sofa",
+   "kind": "furn",
+   "rect": [
+    2560.0,
+    -555.0,
+    80.0,
+    210.0
+   ],
+   "facing": "W",
+   "height": 40
+  },
+  {
+   "label": "card table",
+   "kind": "furn",
+   "rect": [
+    2820.0,
+    -640.0,
+    110.0,
+    110.0
+   ],
+   "facing": "S",
+   "height": 40
+  },
+  {
+   "label": "card table",
+   "kind": "furn",
+   "rect": [
+    2820.0,
+    -340.0,
+    110.0,
+    110.0
+   ],
+   "facing": "S",
+   "height": 40
+  },
+  {
+   "label": "bookcase",
+   "kind": "furn",
+   "rect": [
+    2280.0,
+    -760.0,
+    180.0,
+    50.0
+   ],
+   "facing": "S",
+   "height": 190
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    2200.0,
+    -130.0,
+    50.0,
+    50.0
+   ],
+   "facing": "S",
+   "height": 70
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    3010.0,
+    -740.0,
+    50.0,
+    50.0
+   ],
+   "facing": "S",
+   "height": 70
+  }
+ ],
+ "decor": [],
+ "zones": [],
+ "keep_clear": [],
+ "signs": [],
+ "doors": [
+  {
+   "id": "offices",
+   "label": "CORRIDOR",
+   "leads": "Corridor",
+   "side": "S",
+   "c": 2570,
+   "w": 200,
+   "line": -60,
+   "h": 230,
+   "heavy": false,
+   "to": "corridor",
+   "to_door": "rec"
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    2470,
+    -520
+   ],
+   "face": 1.570796,
+   "group": "sofa"
+  },
+  {
+   "at": [
+    2470,
+    -450
+   ],
+   "face": 1.570796,
+   "group": "sofa"
+  },
+  {
+   "at": [
+    2470,
+    -380
+   ],
+   "face": 1.570796,
+   "group": "sofa"
+  },
+  {
+   "at": [
+    2600,
+    -520
+   ],
+   "face": 1.570796,
+   "group": "sofa"
+  },
+  {
+   "at": [
+    2600,
+    -450
+   ],
+   "face": 1.570796,
+   "group": "sofa"
+  },
+  {
+   "at": [
+    2600,
+    -380
+   ],
+   "face": 1.570796,
+   "group": "sofa"
+  },
+  {
+   "at": [
+    2875,
+    -665
+   ],
+   "face": 3.141593,
+   "group": "cards"
+  },
+  {
+   "at": [
+    2875,
+    -505
+   ],
+   "face": 0.0,
+   "group": "cards"
+  },
+  {
+   "at": [
+    2795,
+    -585
+   ],
+   "face": -1.570796,
+   "group": "cards"
+  },
+  {
+   "at": [
+    2955,
+    -585
+   ],
+   "face": 1.570796,
+   "group": "cards"
+  },
+  {
+   "at": [
+    2875,
+    -365
+   ],
+   "face": 3.141593,
+   "group": "cards"
+  },
+  {
+   "at": [
+    2875,
+    -205
+   ],
+   "face": 0.0,
+   "group": "cards"
+  },
+  {
+   "at": [
+    2795,
+    -285
+   ],
+   "face": -1.570796,
+   "group": "cards"
+  },
+  {
+   "at": [
+    2955,
+    -285
+   ],
+   "face": 1.570796,
+   "group": "cards"
+  }
+ ],
+ "stands": [],
+ "uses": [],
+ "spawns": [
+  [
+   2570,
+   -140
+  ]
+ ],
+ "plants": [],
+ "lamps": [],
+ "floor_marks": []
+}

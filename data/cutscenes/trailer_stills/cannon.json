@@ -1,0 +1,134 @@
+{
+ "title": "TRAILER STILL cannon",
+ "about": "the 120 mm firing",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "ace",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": {
+    "main": "#5e8f3c",
+    "trim": "#27301f",
+    "accent": "#e8c43a",
+    "pattern": "solid",
+    "decals": {
+     "chest": "frog",
+     "l_shoulder": "number"
+    }
+   },
+   "number": 4,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "sword": "one"
+  },
+  {
+   "id": "hl1",
+   "kind": "heavy_laser",
+   "mid": 14,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -260
+     ],
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -260
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 2.5,
+   "do": "fire",
+   "actor": "ace",
+   "target": {
+    "actor": "hl1",
+    "offset": [
+     0,
+     16,
+     0
+    ]
+   },
+   "dur": 0.1,
+   "rate": 10,
+   "spread": 1,
+   "arms": "left",
+   "speed": 1100,
+   "len": 40,
+   "flash": 4.0,
+   "col": "#ffe0a0"
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    -12,
+    12,
+    -14
+   ],
+   "look": [
+    0,
+    12,
+    0
+   ],
+   "fov": 46,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    -12,
+    12,
+    -14
+   ],
+   "look": [
+    0,
+    12,
+    0
+   ],
+   "fov": 46,
+   "roll": 0
+  }
+ ]
+}

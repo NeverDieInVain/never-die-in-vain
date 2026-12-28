@@ -1,0 +1,1597 @@
+{
+ "_doc": "LASERJAGD: HORDE (the Developer 2026-11-18, from the horde playtests: \"instead of the odd packs of very densly clustered beta, I want to try one huge wave, within our budget, that is moving towards the line. Spread out ... It will still have clusters of laserclass within the general horde at large, but the spreading out will help the laser class target since they get bodyblocked by their pals so much\"; \"beta kept at a high level (within budget) with new droves moving in constantly, so the pressure is on to kill the beta before you deplete resources\"). Built on LASERJAGD (NEW) (base laserjagd_v2: its stages, packs, story, briefing, bombers), which is built on LASERJAGD: everything it doesn't set here is theirs. THE HORDE: horde_n slices side by side (role nest.h0.., SortieGen HORDE_W 760 m apart, every other one 260 m back), each 230 BETA over ~760 x 660 m with 3-5 Laser-class (~24 in all), the whole wave marching on the line (LASERJAGD's march). THE DROVES: the director's stream from behind (director).",
+ "id": "laserjagd_horde",
+ "base": "laserjagd_v2",
+ "_allies_extra_doc": "The line's extra strength on top of LASERJAGD's (the Developer 2026-11-20: \"add two A10's holding the line\"; \"a few more tanks too spread out a little, so they have the option to cross fire on charging destroyers flanks\"): two A-10 TSAs 100 m apart just behind the trench left of centre (\"put em just behind the trench line maybe 100 metres apart\"; leash 0: they hold there, never walk up), and a pair of tanks out on each flank ~1.3 km from the centre, angled 25 deg in, so a Destroyer charging the centre shows them its side. Offsets are in each group's face frame (the flanks' work out to 1300 m either side, 350 m behind the trench).",
+ "allies_extra": [
+  {
+   "name": "line_a10",
+   "type": "a10",
+   "count": 2,
+   "at": "role:front.c",
+   "offset": [
+    -450.0,
+    -300.0
+   ],
+   "face": 0.0,
+   "spacing": 100.0,
+   "leash": 0.0,
+   "orders": "hold"
+  },
+  {
+   "name": "flank_tanks_e",
+   "type": "mbt",
+   "count": 2,
+   "at": "role:front.c",
+   "offset": [
+    1178.0,
+    549.0
+   ],
+   "face": 25.0,
+   "spacing": 70.0,
+   "orders": "hold"
+  },
+  {
+   "name": "flank_tanks_w",
+   "type": "mbt",
+   "count": 2,
+   "at": "role:front.c",
+   "offset": [
+    -1178.0,
+    549.0
+   ],
+   "face": -25.0,
+   "spacing": 70.0,
+   "orders": "hold"
+  }
+ ],
+ "horde_n": 8,
+ "nest_formations": [
+  {
+   "group": "nest",
+   "nest_slot": 0,
+   "at": "role:nest.h0",
+   "rx": 1140.0,
+   "rz": 990.0,
+   "count": 155,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.74,
+    "grappler": 0.16,
+    "destroyer": 0.05,
+    "warrior": 0.05
+   },
+   "lasers": 0
+  },
+  {
+   "group": "nest",
+   "nest_slot": 1,
+   "at": "role:nest.h1",
+   "rx": 1140.0,
+   "rz": 990.0,
+   "count": 155,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.68,
+    "grappler": 0.22,
+    "destroyer": 0.05,
+    "warrior": 0.05
+   },
+   "lasers": 1,
+   "laser_spread": 800.0
+  },
+  {
+   "group": "nest",
+   "nest_slot": 2,
+   "at": "role:nest.h2",
+   "rx": 1140.0,
+   "rz": 990.0,
+   "count": 155,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.72,
+    "grappler": 0.18,
+    "destroyer": 0.06,
+    "warrior": 0.04
+   },
+   "lasers": 0
+  },
+  {
+   "group": "nest",
+   "nest_slot": 3,
+   "at": "role:nest.h3",
+   "rx": 1140.0,
+   "rz": 990.0,
+   "count": 155,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.7,
+    "grappler": 0.21,
+    "destroyer": 0.04,
+    "warrior": 0.05
+   },
+   "lasers": 1,
+   "laser_spread": 800.0
+  },
+  {
+   "group": "nest",
+   "nest_slot": 4,
+   "at": "role:nest.h4",
+   "rx": 1140.0,
+   "rz": 990.0,
+   "count": 155,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.75,
+    "grappler": 0.17,
+    "destroyer": 0.04,
+    "warrior": 0.04
+   },
+   "lasers": 0
+  },
+  {
+   "group": "nest",
+   "nest_slot": 5,
+   "at": "role:nest.h5",
+   "rx": 1140.0,
+   "rz": 990.0,
+   "count": 155,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.67,
+    "grappler": 0.21,
+    "destroyer": 0.07,
+    "warrior": 0.05
+   },
+   "lasers": 1,
+   "laser_spread": 800.0
+  },
+  {
+   "group": "nest",
+   "nest_slot": 6,
+   "at": "role:nest.h6",
+   "rx": 1140.0,
+   "rz": 990.0,
+   "count": 155,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.72,
+    "grappler": 0.19,
+    "destroyer": 0.05,
+    "warrior": 0.04
+   },
+   "lasers": 0
+  },
+  {
+   "group": "nest",
+   "nest_slot": 7,
+   "at": "role:nest.h7",
+   "rx": 1140.0,
+   "rz": 990.0,
+   "count": 155,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.69,
+    "grappler": 0.2,
+    "destroyer": 0.06,
+    "warrior": 0.05
+   },
+   "lasers": 1,
+   "laser_spread": 800.0
+  },
+  {
+   "group": "nest",
+   "nest_slot": 0,
+   "at": "role:nest.c0",
+   "rx": 150.0,
+   "rz": 130.0,
+   "count": 25,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "grappler": 0.3,
+    "destroyer": 0.0,
+    "warrior": 0.1
+   },
+   "lasers": 6,
+   "lasers_roll": [
+    5,
+    7
+   ],
+   "laser_spread": 90.0
+  },
+  {
+   "group": "nest",
+   "nest_slot": 1,
+   "at": "role:nest.c1",
+   "rx": 150.0,
+   "rz": 130.0,
+   "count": 25,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "grappler": 0.3,
+    "destroyer": 0.0,
+    "warrior": 0.1
+   },
+   "lasers": 6,
+   "lasers_roll": [
+    5,
+    7
+   ],
+   "laser_spread": 90.0
+  },
+  {
+   "group": "nest",
+   "nest_slot": 2,
+   "at": "role:nest.c2",
+   "rx": 150.0,
+   "rz": 130.0,
+   "count": 25,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "grappler": 0.3,
+    "destroyer": 0.0,
+    "warrior": 0.1
+   },
+   "lasers": 6,
+   "lasers_roll": [
+    5,
+    7
+   ],
+   "laser_spread": 90.0
+  },
+  {
+   "group": "nest",
+   "nest_slot": 3,
+   "at": "role:nest.c3",
+   "rx": 150.0,
+   "rz": 130.0,
+   "count": 25,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "grappler": 0.3,
+    "destroyer": 0.0,
+    "warrior": 0.1
+   },
+   "lasers": 6,
+   "lasers_roll": [
+    5,
+    7
+   ],
+   "laser_spread": 90.0
+  },
+  {
+   "group": "nest",
+   "nest_slot": 4,
+   "at": "role:nest.c0",
+   "rx": 150.0,
+   "rz": 130.0,
+   "count": 30,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "grappler": 0.3,
+    "destroyer": 0.0,
+    "warrior": 0.1
+   },
+   "lasers": 3,
+   "lasers_roll": [
+    2,
+    3
+   ],
+   "laser_spread": 70.0,
+   "asleep": true,
+   "lurk": true,
+   "late": 120.0
+  },
+  {
+   "group": "nest",
+   "nest_slot": 5,
+   "at": "role:nest.c2",
+   "rx": 150.0,
+   "rz": 130.0,
+   "count": 30,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "grappler": 0.3,
+    "destroyer": 0.0,
+    "warrior": 0.1
+   },
+   "lasers": 3,
+   "lasers_roll": [
+    2,
+    3
+   ],
+   "laser_spread": 70.0,
+   "asleep": true,
+   "lurk": true,
+   "late": 210.0
+  },
+  {
+   "group": "nest",
+   "nest_slot": 6,
+   "at": "role:nest.c1",
+   "rx": 150.0,
+   "rz": 130.0,
+   "count": 30,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "grappler": 0.3,
+    "destroyer": 0.0,
+    "warrior": 0.1
+   },
+   "lasers": 3,
+   "lasers_roll": [
+    2,
+    3
+   ],
+   "laser_spread": 70.0,
+   "asleep": true,
+   "lurk": true,
+   "late": 300.0
+  }
+ ],
+ "nest_groups": {
+  "8": {
+   "names": {
+    "nest_label": "THE HORDE: LASER-CLASS CLUSTERS IN ONE HUGE WALL",
+    "nest_count": "one wave"
+   },
+   "facts": [
+    {
+     "stage": "kill",
+     "en": "TARGET: 4 LASER-CLASS CLUSTERS IN THE MIDDLE OF ONE HUGE WALL, LONE ONES SCATTERED THROUGH IT; IT KEEPS BEING TOPPED UP",
+     "ja": "目標：巨大な壁の中ほどにいるレーザー級の集団4つと、全体に散らばる単独の個体。後続が絶えず補充される",
+     "when": "brief"
+    }
+   ]
+  }
+ },
+ "director": {
+  "_doc": "LASERJAGD: HORDE's director (scripts/wave_director.gd): no push or kill waves and no reinforcement trickle (the horde is the push); THE DROVES instead (the stream, from 'behind': formed up 2.4-3 km behind the horde anywhere across its front, rolling on the line at 7 m/s into the back of it), one every 12-18 s while the map's awake BETA are under max_total. No Laser-class in them (the Developer 2026-11-18: 'i dont think so for now'). The hold, the flankers and the bombers' follow-on as LASERJAGD's.",
+  "escort_d_free": true,
+  "packs": {
+   "_doc": "THE FLANKERS (WaveDirector goal flank, the Developer 2026-10-29): now and then (chance a sortie) a pack of ten Destroyer-class alone swings round to a TSF's flank and charges it. An occasional set piece (MISSION_RULES 3.1).",
+   "types": {
+    "flank": {
+     "pool": 1,
+     "count": 10,
+     "destroyers": 10,
+     "rx": 60.0,
+     "rz": 40.0,
+     "speed": 45.0,
+     "goal": "flank",
+     "call": "st_sj_cp_kp_charge",
+     "call_r": 2200.0,
+     "chance": 0.4,
+     "set_piece": true
+    }
+   },
+   "pace": {
+    "kill": {
+     "first": 35.0,
+     "every": 999.0,
+     "most": 1,
+     "order": [
+      "flank"
+     ]
+    }
+   }
+  },
+  "pool": 6,
+  "count": 180,
+  "destroyers": 2,
+  "rx": 200.0,
+  "rz": 110.0,
+  "mix": {
+   "tank": 0.74,
+   "grappler": 0.25,
+   "warrior": 0.01
+  },
+  "follow_on": {
+   "_doc": "THE FOLLOW-ON (the Developer 2026-10-29: \"the logic of laserjagd is allowing bombing of huge waves, otherwise we might as well just finish the rest off\"; WaveDirector.follow_on): when the bombers are called the next wave comes up the valley under the carpet, advancing slowly on the line: the director's spare waves first, then these, up to `total` BETA in all.",
+   "pool": 4,
+   "count": 300,
+   "destroyers": 3,
+   "rx": 260.0,
+   "rz": 140.0,
+   "total": 1200
+  },
+  "cap": 5,
+  "speed": 15.0,
+  "park": "role:nest.deep",
+  "pace": {
+   "push": {
+    "first": 6.0,
+    "every": 999.0,
+    "waves": 0,
+    "max_alive": 800,
+    "toward": "line",
+    "stream": {
+     "every": [
+      8.0,
+      8.0
+     ],
+     "from": "behind",
+     "spread": 2000.0,
+     "speed": 7.0,
+     "max_total": 1450,
+     "sea_ok": true,
+     "arrive": [
+      2200.0,
+      2800.0
+     ],
+     "top_up": {
+      "min": 100,
+      "max_n": 6
+     }
+    }
+   },
+   "kill": {
+    "first": 30.0,
+    "every": 999.0,
+    "waves": 0,
+    "max_alive": 800,
+    "toward": "line",
+    "stream": {
+     "every": [
+      8.0,
+      8.0
+     ],
+     "from": "behind",
+     "spread": 2000.0,
+     "speed": 7.0,
+     "max_total": 1450,
+     "sea_ok": true,
+     "arrive": [
+      2200.0,
+      2800.0
+     ],
+     "top_up": {
+      "min": 100,
+      "max_n": 6
+     }
+    }
+   },
+   "hold": {
+    "_doc": "the Developer 2026-10-29 (\"the line is supposed to be under constant gradual pressure from waves advancing yet theres no beta there\"): the pace starts on the fall-back (exit_hold_back), the waves form up 2.0-2.4 km out (still 1.9 km clear of every pilot) and charge at 26 m/s to 600 m off the line, then on at the director's speed; every 25 s; a wave whose mass stands break_s s within break_r of the hold post with over break_k of it alive breaks through for the convoy (the hidden ambush gone)",
+    "first": 1.0,
+    "every": 25.0,
+    "waves": 9,
+    "max_alive": 850,
+    "toward": "hold",
+    "arrive": [
+     2000.0,
+     2400.0
+    ],
+    "charge": 26.0,
+    "charge_to": 600.0,
+    "break_r": 300.0,
+    "break_s": 20.0,
+    "break_k": 0.4,
+    "quiet_every": 3,
+    "quiet": 10.0,
+    "calls": {
+     "2": "st_sj_ln_more",
+     "4": "st_sj_03_more"
+    },
+    "stream": {
+     "every": [
+      8.0,
+      8.0
+     ],
+     "from": "behind",
+     "spread": 2000.0,
+     "speed": 7.0,
+     "max_total": 1450,
+     "sea_ok": true,
+     "arrive": [
+      2200.0,
+      2800.0
+     ],
+     "top_up": {
+      "min": 100,
+      "max_n": 6
+     }
+    },
+    "max_total": 1450
+   }
+  },
+  "stream": {
+   "count": 100,
+   "destroyers": 3,
+   "rx": 380.0,
+   "rz": 240.0,
+   "pool": 16,
+   "mix": {
+    "tank": 0.76,
+    "grappler": 0.19,
+    "warrior": 0.05
+   },
+   "mixes": [
+    {
+     "tank": 0.76,
+     "grappler": 0.19,
+     "warrior": 0.05
+    },
+    {
+     "tank": 0.7,
+     "grappler": 0.25,
+     "warrior": 0.05
+    },
+    {
+     "tank": 0.8,
+     "grappler": 0.16,
+     "warrior": 0.04
+    },
+    {
+     "tank": 0.72,
+     "grappler": 0.23,
+     "warrior": 0.05
+    }
+   ]
+  }
+ },
+ "grades": {
+  "order": [
+   "D",
+   "C",
+   "B",
+   "A",
+   "S"
+  ],
+  "default": "B",
+  "D": {
+   "allowed": false,
+   "why": "Laserjagd is never easy",
+   "desc": "Not offered: a Laser-class hunt is never easy."
+  },
+  "C": {
+   "allowed": true,
+   "tier": "hard",
+   "desc": "Full support: the guns, mostly the short run from the FARP. One huge wall of BETA filling the valley, four Laser-class clusters in the middle of it and lone ones scattered through it, topped up as you kill. SHIDEN flight takes the far end.",
+   "weights": {
+    "start": {
+     "farp": 3,
+     "pad": 1
+    },
+    "push": {
+     "contested": 1
+    },
+    "arty": {
+     "guns": 1
+    },
+    "kill": {
+     "assault": 1
+    },
+    "exit": {
+     "bomb": 1
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "nest_groups": {
+    "8": 1
+   },
+   "nest": {
+    "count": 0.9
+   },
+   "laser": {
+    "recharge": 18.0,
+    "charge": 3.0
+   },
+   "march": {
+    "speed": 5.0,
+    "surge_speed": 6.0
+   },
+   "nest_support": {
+    "arty": [
+     "guns"
+    ],
+    "secs": 90.0,
+    "r": 120.0,
+    "back": 140.0,
+    "danger": 260.0
+   },
+   "hold_timer": {
+    "exit_hold": 120
+   },
+   "beta": {
+    "count": 0.85,
+    "speed": 1.0,
+    "assault": 1.0
+   },
+   "director": {
+    "pool": 5,
+    "count": 194,
+    "destroyers": 2,
+    "shields": {
+     "g": 3,
+     "d": 0
+    },
+    "pace": {
+     "push": {
+      "stream": {
+       "every": [
+        8.0,
+        8.0
+       ],
+       "from": "behind",
+       "spread": 2000.0,
+       "speed": 7.0,
+       "max_total": 1300,
+       "sea_ok": true,
+       "arrive": [
+        2200.0,
+        2800.0
+       ],
+       "top_up": {
+        "min": 100,
+        "max_n": 6
+       }
+      }
+     },
+     "kill": {
+      "stream": {
+       "every": [
+        8.0,
+        8.0
+       ],
+       "from": "behind",
+       "spread": 2000.0,
+       "speed": 7.0,
+       "max_total": 1300,
+       "sea_ok": true,
+       "arrive": [
+        2200.0,
+        2800.0
+       ],
+       "top_up": {
+        "min": 100,
+        "max_n": 6
+       }
+      }
+     },
+     "hold": {
+      "stream": {
+       "every": [
+        8.0,
+        8.0
+       ],
+       "from": "behind",
+       "spread": 2000.0,
+       "speed": 7.0,
+       "max_total": 1300,
+       "sea_ok": true,
+       "arrive": [
+        2200.0,
+        2800.0
+       ],
+       "top_up": {
+        "min": 100,
+        "max_n": 6
+       }
+      },
+      "max_total": 1300
+     }
+    }
+   }
+  },
+  "B": {
+   "allowed": true,
+   "tier": "harder",
+   "desc": "The pad or the FARP, the guns. One huge wall of BETA filling the valley, four Laser-class clusters in the middle and lone ones scattered through it, topped up as you kill. SHIDEN flight takes the far end. Hold the line 2:00 if the bombers are late.",
+   "weights": {
+    "start": {
+     "pad": 1,
+     "farp": 1
+    },
+    "push": {
+     "contested": 1
+    },
+    "arty": {
+     "guns": 1
+    },
+    "kill": {
+     "assault": 1
+    },
+    "exit": {
+     "bomb": 1
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "nest_groups": {
+    "8": 1
+   },
+   "nest": {
+    "count": 1.0
+   },
+   "laser": {
+    "recharge": 15.0,
+    "charge": 2.75
+   },
+   "march": {
+    "speed": 5.5,
+    "surge_speed": 7.0
+   },
+   "nest_support": {
+    "arty": [
+     "guns"
+    ],
+    "secs": 45.0,
+    "r": 140.0,
+    "back": 140.0,
+    "danger": 260.0
+   },
+   "hold_timer": {
+    "exit_hold": 120
+   },
+   "beta": {
+    "count": 1.0,
+    "speed": 1.0,
+    "assault": 1.0
+   },
+   "director": {
+    "pool": 6,
+    "count": 219,
+    "destroyers": 3,
+    "shields": {
+     "g": 3,
+     "d": 0
+    },
+    "pace": {
+     "push": {
+      "stream": {
+       "every": [
+        8.0,
+        8.0
+       ],
+       "from": "behind",
+       "spread": 2000.0,
+       "speed": 7.0,
+       "max_total": 1450,
+       "sea_ok": true,
+       "arrive": [
+        2200.0,
+        2800.0
+       ],
+       "top_up": {
+        "min": 100,
+        "max_n": 6
+       }
+      }
+     },
+     "kill": {
+      "stream": {
+       "every": [
+        8.0,
+        8.0
+       ],
+       "from": "behind",
+       "spread": 2000.0,
+       "speed": 7.0,
+       "max_total": 1450,
+       "sea_ok": true,
+       "arrive": [
+        2200.0,
+        2800.0
+       ],
+       "top_up": {
+        "min": 100,
+        "max_n": 6
+       }
+      }
+     },
+     "hold": {
+      "stream": {
+       "every": [
+        8.0,
+        8.0
+       ],
+       "from": "behind",
+       "spread": 2000.0,
+       "speed": 7.0,
+       "max_total": 1450,
+       "sea_ok": true,
+       "arrive": [
+        2200.0,
+        2800.0
+       ],
+       "top_up": {
+        "min": 100,
+        "max_n": 6
+       }
+      },
+      "max_total": 1450
+     }
+    }
+   }
+  },
+  "A": {
+   "allowed": true,
+   "tier": "brutal",
+   "desc": "Dangerous: the long run in, the guns, a bigger wall, four Laser-class clusters and lone ones through it, a Destroyer-class charge at the line. Expect to hold for the bombers, and one surprise.",
+   "weights": {
+    "start": {
+     "pad": 2,
+     "farp": 1
+    },
+    "push": {
+     "contested": 1
+    },
+    "arty": {
+     "guns": 1
+    },
+    "kill": {
+     "assault": 1
+    },
+    "exit": {
+     "bomb": 1
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "nest_groups": {
+    "8": 1
+   },
+   "nest": {
+    "count": 1.05
+   },
+   "laser": {
+    "recharge": 12.0,
+    "charge": 2.5
+   },
+   "march": {
+    "speed": 6.0,
+    "surge_speed": 8.0
+   },
+   "nest_support": {
+    "arty": [
+     "guns"
+    ],
+    "secs": 30.0,
+    "r": 150.0,
+    "back": 140.0,
+    "danger": 260.0
+   },
+   "hold_timer": {
+    "exit_hold": 135
+   },
+   "beta": {
+    "count": 1.0,
+    "speed": 1.0,
+    "assault": 1.0
+   },
+   "director": {
+    "pool": 7,
+    "count": 244,
+    "destroyers": 4,
+    "shields": {
+     "g": 4,
+     "d": 0
+    },
+    "setpiece": {
+     "pace": "hold",
+     "after": 50.0,
+     "toward": "hold",
+     "line": "st_cw_cp_charge",
+     "ln": "st_cw_ln_charge",
+     "count": 40,
+     "destroyers": 10,
+     "rx": 160.0,
+     "rz": 90.0,
+     "mix": {
+      "grappler": 0.5,
+      "tank": 0.5
+     }
+    },
+    "pace": {
+     "push": {
+      "stream": {
+       "every": [
+        8.0,
+        8.0
+       ],
+       "from": "behind",
+       "spread": 2000.0,
+       "speed": 7.0,
+       "max_total": 1500,
+       "sea_ok": true,
+       "arrive": [
+        2200.0,
+        2800.0
+       ],
+       "top_up": {
+        "min": 100,
+        "max_n": 6
+       }
+      }
+     },
+     "kill": {
+      "stream": {
+       "every": [
+        8.0,
+        8.0
+       ],
+       "from": "behind",
+       "spread": 2000.0,
+       "speed": 7.0,
+       "max_total": 1500,
+       "sea_ok": true,
+       "arrive": [
+        2200.0,
+        2800.0
+       ],
+       "top_up": {
+        "min": 100,
+        "max_n": 6
+       }
+      }
+     },
+     "hold": {
+      "stream": {
+       "every": [
+        8.0,
+        8.0
+       ],
+       "from": "behind",
+       "spread": 2000.0,
+       "speed": 7.0,
+       "max_total": 1500,
+       "sea_ok": true,
+       "arrive": [
+        2200.0,
+        2800.0
+       ],
+       "top_up": {
+        "min": 100,
+        "max_n": 6
+       }
+      },
+      "max_total": 1500
+     }
+    }
+   }
+  },
+  "S": {
+   "allowed": true,
+   "tier": "brutal",
+   "desc": "Aces only: the long run in, the fast-recharging Laser-class, the biggest wall, four clusters and lone ones through it, the charge at the line. One surprise.",
+   "weights": {
+    "start": {
+     "pad": 1
+    },
+    "push": {
+     "contested": 1
+    },
+    "arty": {
+     "guns": 1
+    },
+    "kill": {
+     "assault": 1
+    },
+    "exit": {
+     "bomb": 1
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "nest_groups": {
+    "8": 1
+   },
+   "nest": {
+    "count": 1.08
+   },
+   "laser": {
+    "recharge": 10.0,
+    "charge": 2.2
+   },
+   "march": {
+    "speed": 6.5,
+    "surge_speed": 9.0,
+    "surge_r": 1600.0
+   },
+   "hold_timer": {
+    "exit_hold": 150
+   },
+   "beta": {
+    "count": 1.1,
+    "speed": 1.08,
+    "assault": 1.15
+   },
+   "director": {
+    "pool": 7,
+    "count": 269,
+    "destroyers": 5,
+    "pace": {
+     "hold": {
+      "waves": 7,
+      "every": 29.0,
+      "stream": {
+       "every": [
+        8.0,
+        8.0
+       ],
+       "from": "behind",
+       "spread": 2000.0,
+       "speed": 7.0,
+       "max_total": 1550,
+       "sea_ok": true,
+       "arrive": [
+        2200.0,
+        2800.0
+       ],
+       "top_up": {
+        "min": 100,
+        "max_n": 6
+       }
+      },
+      "max_total": 1550
+     },
+     "push": {
+      "stream": {
+       "every": [
+        8.0,
+        8.0
+       ],
+       "from": "behind",
+       "spread": 2000.0,
+       "speed": 7.0,
+       "max_total": 1550,
+       "sea_ok": true,
+       "arrive": [
+        2200.0,
+        2800.0
+       ],
+       "top_up": {
+        "min": 100,
+        "max_n": 6
+       }
+      }
+     },
+     "kill": {
+      "stream": {
+       "every": [
+        8.0,
+        8.0
+       ],
+       "from": "behind",
+       "spread": 2000.0,
+       "speed": 7.0,
+       "max_total": 1550,
+       "sea_ok": true,
+       "arrive": [
+        2200.0,
+        2800.0
+       ],
+       "top_up": {
+        "min": 100,
+        "max_n": 6
+       }
+      }
+     }
+    },
+    "shields": {
+     "g": 4,
+     "d": 0
+    },
+    "setpiece": {
+     "pace": "hold",
+     "after": 45.0,
+     "toward": "hold",
+     "line": "st_cw_cp_charge",
+     "ln": "st_cw_ln_charge",
+     "count": 50,
+     "destroyers": 14,
+     "rx": 180.0,
+     "rz": 90.0,
+     "mix": {
+      "grappler": 0.5,
+      "tank": 0.5
+     }
+    }
+   }
+  }
+ },
+ "_mix_doc": "THE MIX (the Developer 2026-11-18: 'try A but drop soldiers to like 4 or 5, they are useless, then have the drove vary that with slices that are slightly different'): about 71 / 19 / 5 / 5 Tank / Grappler / Destroyer / Soldier-class, each slice its own a little off it (nest_formations' mix; the grades set only the count, never the mix), the droves cycling four mixes round it (director.stream.mixes), 4 Destroyer-class each.",
+ "horde_w": 2280.0,
+ "horde_stagger": 780.0,
+ "kd_packs": {
+  "strike_max": 0,
+  "_doc": "HORDE (the Developer 2026-11-18: \"I dont want them flying in NOE constantly, they should go to jump mode, and try and blaze away a bit, thin the numbers down to give themselves breathing room\"): every group by the grind (strike_max 0), the wing in jump mode pushing through the wall under the ceiling. A human SL can still order the strike."
+ },
+ "_horde3_doc": "THE HORDE v3 (the Developer 2026-11-18: \"it doesnt need to be lots of smaller packs, just a huge dispersed wall that you are trying to navigate through, fighting in the horde scene seems to work well enough, nearby beta break off and try and bash you.. so something like that, with laser class in the middle instead of in the back, in a few clusters\"; \"clusters but with the odd scattered guy for pressure so its not just easy flying around safe\"; \"with the reinforcement system the horde scene used\"): THE WALL: 8 slices of 155 (no Laser-class groups of their own), the zone's \"horde\" table widened so they overlap: one dispersed wall over the valley floor / the coastal plain, rolling on the line; its BETA break off at what's in reach. THE CLUSTERS: 4 of 5-7 Laser-class (25 escorts each) in the middle of its depth (the zone's \"horde_clusters\"). THE LONE ONES: one in every other slice, anywhere in it. The hunt goes target by target: each cluster and each lone one. THE TOP-UP: the director's stream, every 8 s, 100 or more short of max_total, one wave of the shortfall (100-strong formations, as many as make it up), formed up 2.2-2.8 km behind the clusters' middle, rolling on the line (the horde scenes' waves). SHIDEN takes the two farthest targets.",
+ "_late_doc": "THE LATE LASER-CLASS (the Developer 2026-11-18: \"adding more laser class in reinforcement waves might be needed mission was still very short when all said and done, 4 minutes of fighitng\"): three more groups of 2-3 Laser-class (30 escorts), out of play till 2:00, 3:30 and 5:00 into the kill (sooner once the rest are dead), then formed up behind the wall like a drove, rolling on the line (WaveDirector._late_tick). The kill isn't over till they're dead too (LaserNet.nest_state counts them).",
+ "_brief_doc": "LASERJAGD: HORDE's own briefing, Kurenai's (the Developer 2026-12-01: 'a better and more natural, flowing mission briefing script', 'update it to reflect the horde format', 'the artillery is to provide some degree of cover, its not that precise', 'kurenai, she will do the briefing for this mission'). Steps: the opener, the threat estimate (SortieGen inserts it), the satellite passes, then each stage's own (pack_briefing over LASERJAGD (NEW)'s packs), then resupply and the close. The bombers are only ever briefed on time (exit bomb: the Developer 2026-12-01, a delay known before launch is a contrivance).",
+ "mission": {
+  "briefer": {
+   "name": "CAPT. KURENAI",
+   "portrait": "kurenai"
+  },
+  "params": [
+   [
+    "FLIGHT",
+    "Taka Flight: four TSF, NOE all the way in"
+   ],
+   [
+    "PROPELLANT",
+    "One tank. Bingo is called on the flight's lowest tank"
+   ],
+   [
+    "RESUPPLY",
+    "One supply salvo on call (radio): about 40 s, not every canister gets down"
+   ],
+   [
+    "CHAFF",
+    "1 load per pilot (Y)"
+   ]
+  ]
+ },
+ "params_over": {
+  "BETA": "One dispersed wall across the whole front, fed from behind the whole time; Laser-class in clusters in the middle of its depth and scattered through it, more arriving later",
+  "ARTILLERY": "Corps guns (8 x 155 mm) and rockets (3 MLRS): AL rounds, then high explosive, over the wave. Most are shot down; the heavy-metal cloud lifts the ceiling a little for a while. Cover, not a window"
+ },
+ "intel": {
+  "_doc": "LASERJAGD (NEW)'s threat estimate (levels, odds of understating) in Kurenai's words.",
+  "levels": {
+   "C": "light",
+   "B": "moderate",
+   "A": "heavy",
+   "S": "very_heavy"
+  },
+  "order": [
+   "light",
+   "moderate",
+   "heavy",
+   "very_heavy"
+  ],
+  "understate": 0.2,
+  "steps": {
+   "light": {
+    "line": "lh_b_intel_light",
+    "en": "INTEL: A LIGHT WAVE EXPECTED",
+    "ja": "情報：小規模な群れを予想",
+    "note": "INTEL ESTIMATE: LIGHT"
+   },
+   "moderate": {
+    "line": "lh_b_intel_moderate",
+    "en": "INTEL: A MODERATE WAVE EXPECTED",
+    "ja": "情報：中規模な群れを予想",
+    "note": "INTEL ESTIMATE: MODERATE"
+   },
+   "heavy": {
+    "line": "lh_b_intel_heavy",
+    "en": "INTEL: A HEAVY WAVE EXPECTED",
+    "ja": "情報：大規模な群れを予想",
+    "note": "INTEL ESTIMATE: HEAVY"
+   },
+   "very_heavy": {
+    "line": "lh_b_intel_very_heavy",
+    "en": "INTEL: A VERY HEAVY WAVE EXPECTED",
+    "ja": "情報：極めて大規模な群れを予想",
+    "note": "INTEL ESTIMATE: VERY HEAVY"
+   }
+  }
+ },
+ "briefing_open": [
+  {
+   "line": "lh_b_open",
+   "title": "OPERATION: LASERJAGD",
+   "cam": {
+    "fit": [
+     "role:start.this",
+     "role:nest.sector"
+    ],
+    "pad": 1500
+   },
+   "params": [
+    "FLIGHT"
+   ],
+   "do": [
+    {
+     "t": "mark",
+     "at": "role:start.this",
+     "kind": "base",
+     "label": "TAKA FLIGHT",
+     "keep": true
+    },
+    {
+     "t": "horde",
+     "id": "wall",
+     "to": "role:front.c",
+     "move": 0.06,
+     "label": "BETA WAVE",
+     "delay": 0.8,
+     "secs": 2.5,
+     "keep": true
+    },
+    {
+     "t": "advance",
+     "id": "march",
+     "from": "role:nest.sector",
+     "to": "role:front.c",
+     "label": "ADVANCING ON {front_name}",
+     "delay": 2.5,
+     "secs": 2.0
+    }
+   ]
+  },
+  {
+   "line": "lh_b_sat",
+   "title": "ENEMY DISPOSITION",
+   "cam": {
+    "fit": [
+     "role:nest.sector"
+    ],
+    "pad": 3200
+   },
+   "params": [
+    "BETA"
+   ],
+   "do": [
+    {
+     "t": "clear",
+     "ids": [
+      "march"
+     ]
+    },
+    {
+     "t": "sat",
+     "id": "sat",
+     "to": "role:front.c",
+     "frames": 3,
+     "every": 2.6,
+     "delay": 0.3,
+     "secs": 0.8
+    },
+    {
+     "t": "est",
+     "id": "est",
+     "label": "LASER-CLASS (EST.)",
+     "delay": 6.5,
+     "secs": 2.5,
+     "keep": true
+    }
+   ]
+  }
+ ],
+ "pack_briefing": {
+  "start_pad": [
+   {
+    "line": "lh_b_pad",
+    "title": "LAUNCH AND TRANSIT - FROM THE AIRFIELD",
+    "chip": 0,
+    "cam": {
+     "fit": [
+      "role:start.pad",
+      "role:front.c"
+     ],
+     "pad": 900
+    },
+    "do": [
+     {
+      "t": "clear",
+      "ids": [
+       "sat",
+       "est"
+      ]
+     },
+     {
+      "t": "route",
+      "id": "deploy",
+      "pts": [
+       "role:start.pad",
+       "role:rtb.pad.out",
+       "role:front.c",
+       "role:front.cross"
+      ],
+      "flight": 4,
+      "label": "NOE - 13 KM",
+      "label_at": 2,
+      "secs": 2.5,
+      "keep": true
+     }
+    ]
+   }
+  ],
+  "start_farp": [
+   {
+    "line": "lh_b_farp",
+    "title": "LAUNCH AND TRANSIT - {farp_name}",
+    "chip": 0,
+    "cam": {
+     "fit": [
+      "role:start.farp",
+      "role:front.c"
+     ],
+     "pad": 900
+    },
+    "do": [
+     {
+      "t": "clear",
+      "ids": [
+       "sat",
+       "est"
+      ]
+     },
+     {
+      "t": "mark",
+      "at": "role:start.farp",
+      "kind": "cp",
+      "label": "FARP",
+      "keep": true
+     },
+     {
+      "t": "route",
+      "id": "deploy",
+      "pts": [
+       "role:start.farp",
+       "role:front.c",
+       "role:front.cross"
+      ],
+      "flight": 4,
+      "label": "NOE  ~3 KM",
+      "label_at": 1,
+      "secs": 1.5,
+      "keep": true
+     }
+    ]
+   }
+  ],
+  "push_contested": [
+   {
+    "line": "lh_b_line",
+    "title": "CROSSING THE LINE",
+    "chip": 1,
+    "cam": {
+     "fit": [
+      "ally:flank_tanks_w",
+      "ally:flank_tanks_e",
+      "role:front.cross"
+     ],
+     "pad": 1800
+    },
+    "do": [
+     {
+      "t": "ally",
+      "id": "a_tw",
+      "at": "ally:flank_tanks_w",
+      "kind": "armour",
+      "label": "ARMOUR",
+      "delay": 0.4,
+      "keep": true
+     },
+     {
+      "t": "ally",
+      "id": "a_te",
+      "at": "ally:flank_tanks_e",
+      "kind": "armour",
+      "label": "ARMOUR",
+      "delay": 0.7,
+      "keep": true
+     },
+     {
+      "t": "ally",
+      "id": "a_10",
+      "at": "ally:line_a10",
+      "kind": "flight",
+      "label": "A-10 x2",
+      "delay": 1.0,
+      "keep": true
+     },
+     {
+      "t": "route",
+      "id": "push",
+      "pts": [
+       "role:front.cross",
+       "role:nest.approach"
+      ],
+      "flight": 4,
+      "label": "NOE < 40 m",
+      "label_at": 1,
+      "delay": 2.2,
+      "secs": 2.5,
+      "keep": true
+     }
+    ]
+   }
+  ],
+  "arty_guns": [
+   {
+    "line": "lh_b_guns",
+    "title": "FIRE SUPPORT: CORPS ARTILLERY",
+    "params": [
+     "ARTILLERY"
+    ],
+    "cam": {
+     "fit": [
+      "role:battery.guns",
+      "role:nest.sector"
+     ],
+     "pad": 900
+    },
+    "do": [
+     {
+      "t": "mark",
+      "at": "role:battery.guns",
+      "kind": "x",
+      "label": "155 MM x8",
+      "keep": true
+     },
+     {
+      "t": "mark",
+      "at": "role:battery.rockets",
+      "kind": "x",
+      "label": "MLRS x3",
+      "keep": true
+     },
+     {
+      "t": "route",
+      "id": "shells",
+      "pts": [
+       "role:battery.guns",
+       "role:nest.sector"
+      ],
+      "col": "amber",
+      "dashed": true,
+      "label": "AL ROUNDS, THEN HE",
+      "label_at": 1,
+      "secs": 2.0
+     },
+     {
+      "t": "area",
+      "id": "al",
+      "at": "role:nest.sector",
+      "r": 2200,
+      "label": "HEAVY-METAL CLOUD: CEILING UP A LITTLE, NOT FOR LONG",
+      "col": "cyan",
+      "delay": 2.5,
+      "secs": 1.5
+     }
+    ]
+   }
+  ],
+  "kill_assault": [
+   {
+    "line": "lh_b_hunt",
+    "title": "THE HUNT",
+    "chip": 4,
+    "cam": [
+     "role:nest.sector",
+     7000
+    ],
+    "do": [
+     {
+      "t": "clear",
+      "ids": [
+       "shells",
+       "al"
+      ]
+     },
+     {
+      "t": "advance",
+      "id": "droves",
+      "from": {
+       "p": "role:nest.sector",
+       "dz": -3200
+      },
+      "to": "role:nest.sector",
+      "label": "MORE COMING IN BEHIND",
+      "delay": 0.6,
+      "secs": 2.0
+     },
+     {
+      "t": "est",
+      "id": "est2",
+      "label": "LASER-CLASS (EST.)",
+      "delay": 1.2,
+      "secs": 1.5
+     },
+     {
+      "t": "objective",
+      "id": "kill",
+      "at": "role:nest.sector",
+      "r": 1400,
+      "label": "EVERY LASER-CLASS, LATECOMERS INCLUDED",
+      "delay": 2.0
+     }
+    ]
+   }
+  ],
+  "exit_bomb": [
+   {
+    "line": "lh_b_bomb",
+    "title": "GET CLEAR - THE BOMBING RUN",
+    "chip": 5,
+    "cam": {
+     "fit": [
+      "role:nest.sector",
+      "role:exit.safe_line"
+     ],
+     "pad": 1500
+    },
+    "do": [
+     {
+      "t": "clear",
+      "ids": [
+       "droves",
+       "est2"
+      ]
+     },
+     {
+      "t": "route",
+      "id": "out",
+      "pts": [
+       "role:nest.sector",
+       "role:exit.extract",
+       "role:front.c"
+      ],
+      "col": "cyan",
+      "dashed": true,
+      "flight": 4,
+      "label": "SOUTH OF THE EXTRACTION POINT",
+      "secs": 2.0
+     },
+     {
+      "t": "mark",
+      "at": "role:exit.extract",
+      "kind": "rally",
+      "label": "EXTRACTION POINT"
+     },
+     {
+      "t": "bombers",
+      "from": "role:battery.guns",
+      "to": "role:nest.sector",
+      "delay": 1.5
+     }
+    ]
+   }
+  ]
+ },
+ "briefing_close": [
+  {
+   "line": "lh_b_resupply",
+   "title": "RESUPPLY",
+   "params": [
+    "RESUPPLY",
+    "PROPELLANT",
+    "CHAFF"
+   ],
+   "do": [
+    {
+     "t": "note",
+     "id": "n_rs",
+     "at": "role:nest.approach",
+     "text": "SUPPLY SALVO: ON CALL x1\n~40 S, SOME LOST",
+     "dx": 60,
+     "dy": -40,
+     "col": "amber",
+     "delay": 0.8
+    }
+   ]
+  },
+  {
+   "line": "lh_b_close",
+   "title": "GOOD HUNTING",
+   "secs": 4.0,
+   "do": [
+    {
+     "t": "clear",
+     "ids": [
+      "n_rs"
+     ]
+    }
+   ]
+  }
+ ]
+}

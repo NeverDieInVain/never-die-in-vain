@@ -1,0 +1,96 @@
+{
+ "_doc": "BEACHHEAD trailer script, round 2 (the Developer 2026-11-07: 'ditch the dialogue and script and redo, scenes should be of fighting and action interspersed with reactions from the pilots, then a moment of interlude where kagari, hayabusa, tsuki give emotional lines to ace, then back to the present, everyones too pressed, casualties and death screams over the radio, several heavy laser class guarded by several fort class, wrecking everything far and near, Kurenai remarks they cant attack that and live.. Ace tells her captain.. what did I tell you the first time we met.. you can count on me, then goes in as the music swells'). Round 1 is kept in script_round1.json. t = seconds into 'Fighting for Those we Love' (the swell at 2:09 = 129). English first, then the GPT human-speech pass, then Japanese; Ace in English (Ace (Designed)). 'radio' lines are the game's existing recordings (audio/radio), no face. Callsigns: Taka Flight. The Developer 2026-11-07: Ace speaks Japanese too, on plain radio like the others (no reverb). Round 2b (the Developer 2026-11-07): the TSA pilots' lines dropped (their machines in the background only); Ace speaks Japanese too; more urgent acting ('Kurenai sounds like shes on an office meeting bored out of her mind').",
+ "lines": [
+  {
+   "id": "r2_hayabusa_1",
+   "t": 9.0,
+   "who": "hayabusa",
+   "face": "combat",
+   "en": "More are coming over the dunes! Keep firing—don't let them through!",
+   "ja": "砂丘を越えて、まだ来る！ 撃ち続けろ、ここを通すな！",
+   "say": "さきゅうをこえて、まだくる！ うちつづけろ、ここをとおすな！",
+   "tags": "[shouting] [frantic]",
+   "take": 11
+  },
+  {
+   "id": "r2_kagari_fb",
+   "t": 66.0,
+   "who": "kagari",
+   "face": "flashback",
+   "style": "flashback",
+   "en": "Ace... if this is how it ends, I'm glad you were the one flying beside me.",
+   "ja": "エース……もしこれで終わるなら、最後にあなたが隣を飛んでくれて、よかった。",
+   "say": "エース……もしこれでおわるなら、さいごにあなたがとなりをとんでくれて、よかった。",
+   "tags": "[softly] [emotional] [voice breaking]",
+   "take": 13
+  },
+  {
+   "id": "r2_hayabusa_fb",
+   "t": 75.0,
+   "who": "hayabusa",
+   "face": "flashback",
+   "style": "flashback",
+   "en": "Hey, frog... promise me you'll keep flying when this is over. Somebody has to.",
+   "ja": "なあ、カエル……これが終わっても、飛び続けるって約束しろよ。誰かが飛ばなきゃ。",
+   "say": "なあ、カエル……これがおわっても、とびつづけるってやくそくしろよ。だれかがとばなきゃ。",
+   "tags": "[softly] [emotional] [sincere]",
+   "take": 12
+  },
+  {
+   "id": "r2_tsukikage_fb",
+   "t": 84.0,
+   "who": "tsukikage",
+   "face": "flashback",
+   "style": "flashback",
+   "en": "I never told you this. When you're on my wing, I'm not afraid.",
+   "ja": "言ってなかった。あなたが僚機なら、私は怖くない。",
+   "say": "いってなかった。あなたがりょうきなら、わたしはこわくない。",
+   "tags": "[quietly] [emotional] [voice breaking]",
+   "take": 11
+  },
+  {
+   "id": "r4_kurenai_1",
+   "t": 107.2,
+   "who": "kurenai",
+   "face": "combat",
+   "en": "Th-the Heavy Laser-class... behind the Fort-class wall! W-we can't get near! If we attack... no one comes back alive!",
+   "ja": "じゅ、重レーザー級が、フォート級の壁の向こうに！ ち、近づけない！ 攻めたら、誰も、生きて帰れないっ！",
+   "say": "じゅ、じゅうレーザーきゅうが、フォートきゅうの、かべのむこうに！ ち、ちかづけない！ せめたら、だれも、いきてかえれないっ！",
+   "tags": "[screaming, terrified] / [voice cracking] / [sobbing, shouting] (inline)",
+   "take": "seed 33",
+   "voice": "KT Kurenai Panic"
+  },
+  {
+   "id": "r2_ace_1",
+   "t": 120.7,
+   "who": "ace",
+   "face": "combat",
+   "en": "Captain. What did I tell you, the first time we met?",
+   "tags": "[strained] [intense] [fierce]",
+   "ja": "大尉。初めて会った時、俺が何て言ったか、覚えてるか？",
+   "say": "たいい。はじめてあったとき、おれがなんていったか、おぼえてるか？",
+   "take": 11
+  },
+  {
+   "id": "r2_ace_2",
+   "t": 128.1,
+   "who": "ace",
+   "face": "calm",
+   "en": "You can count on me.",
+   "tags": "[fierce] [determined] [shouting]",
+   "ja": "俺に任せとけ。",
+   "say": "おれに まかせとけ！",
+   "take": 12
+  },
+  {
+   "id": "r4_ace_cry",
+   "t": 168.0,
+   "who": "ace",
+   "face": "combat",
+   "en": "RAAAAGH! OUT OF MY WAAAY!",
+   "say": "うおおおおおおっ！ どけえええええっ！",
+   "tags": "[battle cry] [screaming] [furious]",
+   "take": 12
+  }
+ ]
+}

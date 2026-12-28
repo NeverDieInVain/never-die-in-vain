@@ -1,0 +1,122 @@
+{
+ "title": "TRAILER STILL fire_hayabusa",
+ "about": "low front quarter, Hayabusa firing both rifles",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "hayabusa",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "KAGEROU SLATE",
+   "number": 3,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 10,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 220,
+   "area": [
+    260,
+    90
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -240
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -234
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 1.2,
+   "do": "fire",
+   "actor": "hayabusa",
+   "target": [
+    -20,
+    0,
+    -230
+   ],
+   "dur": 1.6,
+   "rate": 16,
+   "spread": 25
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    13,
+    5,
+    -15
+   ],
+   "look": [
+    0,
+    11,
+    0
+   ],
+   "fov": 46,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    13,
+    5,
+    -15
+   ],
+   "look": [
+    0,
+    11,
+    0
+   ],
+   "fov": 46,
+   "roll": 0
+  }
+ ]
+}

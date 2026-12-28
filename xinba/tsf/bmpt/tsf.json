@@ -1,0 +1,70 @@
+{
+  "id": "bmpt",
+  "name": "BMPT TERMINATOR 2",
+  "base": "f4",
+  "model": "res://xinba/tsf/bmpt/bmpt.glb",
+  "rig": {
+    "hip_height": 5.8,
+    "torso": [
+      0,
+      0.55,
+      -0.1
+    ],
+    "head": [
+      0,
+      2.0,
+      0.2
+    ],
+    "arm": [
+      2.34,
+      0.95,
+      -0.2
+    ],
+    "elbow": [
+      0,
+      -1.4,
+      0
+    ],
+    "grip": [
+      0,
+      -2.0,
+      0
+    ],
+    "leg": [
+      1.55,
+      0,
+      0
+    ],
+    "thigh_l": 2.5,
+    "shin_l": 2.6,
+    "ankle_h": 0.7,
+    "unit": [
+      2.45,
+      -2.2,
+      5.72
+    ],
+    "unit_arm": [
+      0.58,
+      -1.0,
+      1.1
+    ],
+    "unit_nozzle": [
+      0,
+      -1.0,
+      2.35
+    ],
+    "jian_shift": [
+      0,
+      0,
+      0
+    ],
+    "sword_shift": [
+      0,
+      0,
+      0
+    ]
+  },
+  "cockpit": "hide",
+  "requires_tech": "xb_tsf_bmpt",
+  "pauldron_mounts": []
+}

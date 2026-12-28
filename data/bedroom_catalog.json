@@ -1,0 +1,56 @@
+{
+ "_doc": "Seats / lie: places to sit or lie in the item's own space (x, z; h = the surface's height, m; face = the chibi's yaw there; measured off the models, 2026-10-24). A pilot's bedroom: every placeable item (furniture, decor, posters), what it costs at the COMMISSARY and what the room starts with. Shared by tools/blender/bedroom.py (the default render and the item exports) and scripts/bedroom.gd (edit mode, the shop). Coordinates: the room's floor is x, z in -3..3 (Godot: x east, z south), the door on the south wall. 'size' = the footprint (x, z) at yaw 0, the item facing south; 'h' = its height (m). Posters hang in the north wall's slots.",
+ "furniture": {
+  "bed":       {"name": "Issue bunk",           "model": "bedroom-bed",       "fit": ["y", 2.0],  "size": [1.1, 2.0],  "h": 0.95, "price": 0,   "default": true,
+               "seats": [{"x": 0.42, "z": 0.0, "h": 0.47, "face": -1.5708, "name": "on the bed"}, {"x": -0.42, "z": 0.0, "h": 0.47, "face": 1.5708, "name": "on the bed"},
+                         {"x": 0.0, "z": 0.83, "h": 0.58, "face": 3.1416, "name": "on the end of the bed"}],
+               "lie": {"x": 0.0, "z": -0.17, "h": 0.47, "face": 3.1416}},
+  "desk":      {"name": "Desk and CRT",         "model": "bedroom-desk",      "fit": ["x", 1.25], "size": [1.25, 1.4], "h": 1.2,  "price": 0,   "default": true, "use": "computer",
+               "seats": [{"x": -0.17, "z": 0.39, "h": 0.44, "face": -0.856, "name": "at the desk", "desk": true}]},
+  "wardrobe":  {"name": "Steel wardrobe",       "model": "bedroom-wardrobe",  "fit": ["z", 1.8],  "size": [1.15, 0.58],"h": 1.8, "price": 0,   "default": true, "use": "wardrobe"},
+  "shelf":     {"name": "Open shelves",         "model": "bedroom-shelf",     "fit": ["x", 1.0],  "size": [1.0, 0.4],  "h": 1.2,  "price": 0,   "default": true},
+  "cardbox":   {"name": "BETA-BASH card box",   "model": "bedroom-cardbox",   "fit": ["x", 0.6],  "size": [0.6, 0.55], "h": 0.75, "price": 0,   "default": true, "use": "cards"},
+  "plant":     {"name": "Potted fern",          "model": "testroom-plant",    "fit": ["z", 1.0],  "size": [0.6, 0.6],  "h": 1.0,  "price": 120},
+  "table":     {"name": "Low table",            "model": "testroom-table",    "fit": ["x", 1.0],  "size": [1.0, 0.6],  "h": 0.5,  "price": 180},
+  "sofa":      {"name": "Officer's sofa",       "model": "testroom-sofa",     "fit": ["x", 1.8],  "size": [1.8, 0.85], "h": 0.75, "price": 600,
+               "seats": [{"x": -0.5, "z": -0.03, "h": 0.36, "face": 3.1416, "name": "on the sofa", "legs_out": true}, {"x": 0.0, "z": -0.03, "h": 0.36, "face": 3.1416, "name": "on the sofa", "legs_out": true},
+                         {"x": 0.5, "z": -0.03, "h": 0.36, "face": 3.1416, "name": "on the sofa", "legs_out": true}]},
+  "shelf2":    {"name": "Second shelf unit",    "model": "bedroom-shelf",     "fit": ["x", 1.0],  "size": [1.0, 0.4],  "h": 1.2,  "price": 250},
+  "croaka_fridge": {"name": "Croaka-Cola mini fridge", "model": "croaka-fridge", "fit": ["z", 0.85], "size": [0.55, 0.5], "h": 0.85, "price": 300, "note": "Keeps a dozen cold. Hop to it!"},
+  "croaka_crate":  {"name": "Croaka-Cola six-pack",    "model": "croaka-crate",  "fit": ["x", 0.5],  "size": [0.5, 0.35], "h": 0.3,  "price": 60,  "note": "Six cans of the green stuff."},
+  "radio":         {"name": "Shortwave radio",         "model": "bedroom-radio", "fit": ["x", 0.5],  "size": [0.5, 0.3],  "h": 0.45, "price": 200, "use": "radio", "note": "Picks up the international late show. May Day keeps you company: Beta Late Than Never, all night."}
+ },
+ "rugs": {
+  "rug":       {"name": "Olive issue rug",      "image": "rug",               "size": [2.2, 1.45], "price": 0, "default": true}
+ },
+ "posters": {
+  "squadron":  {"name": "Squadron crest",       "image": "poster_4", "price": 0, "default": true},
+  "recruit":   {"name": "Recruitment poster",   "image": "poster_1", "price": 60},
+  "threat":    {"name": "Threat ID chart",      "image": "poster_2", "price": 60},
+  "safety":    {"name": "Hangar safety",        "image": "poster_3", "price": 40},
+  "frogsquad": {"name": "FROG SQUAD",           "image": "poster_frogsquad", "price": 150},
+  "tsf":       {"name": "TSF at sunset",        "image": "poster_tsf", "price": 120},
+  "vanta":     {"name": "VANTA live",           "image": "poster_vanta", "price": 90},
+  "croaka":    {"name": "Croaka-Cola: Hop to it!", "image": "poster_croaka", "price": 80, "note": "Ace Ribbit for Croaka-Cola."},
+  "pinup_kurenai":   {"name": "FRONTLINE: Summer Issue", "image": "poster_pinup_kurenai", "price": 200, "cockpit": "kurenai", "note": "Captain Kurenai on the cover. Also hangs in your TSF's cockpit."},
+  "pinup_tachibana": {"name": "FRONTLINE: Firefly Issue", "image": "poster_pinup_tachibana", "price": 220, "cockpit": "tachibana", "note": "1st Lt. Tachibana, before Hotaru Flight. Also hangs in your TSF's cockpit."},
+  "pinup_yashiro":   {"name": "FRONTLINE: Autumn Issue", "image": "poster_pinup_yashiro", "price": 220, "cockpit": "yashiro", "note": "1st Lt. Yashiro on the cover. Also hangs in your TSF's cockpit."},
+  "pinup_yashiro_seaside": {"name": "FRONTLINE: Seaside Issue", "image": "poster_pinup_yashiro_seaside", "price": 240, "cockpit": "yashiro_seaside", "note": "1st Lt. Yashiro at the beach. Also hangs in your TSF's cockpit."}
+ },
+ "poster_slots": [[-2.1, 1.65, 1.0], [-1.25, 1.75, 1.0], [-0.35, 1.9, 1.0], [1.95, 2.42, 0.8]],
+ "equipment": {
+  "weev": {"name": "W.E.E.V.  -  Wartime Emergency Egress Vehicle", "price": 1800, "note": "Electric scooter for every pilot's escape pod. Deploy after landing. Ten minutes of riding per sortie."}
+ },
+ "start_credits": 1250,
+ "default_layout": {
+  "furniture": [
+   {"item": "bed",      "x": -2.4,  "z": -1.65, "yaw": 0},
+   {"item": "desk",     "x": 0.7,   "z": -2.2,  "yaw": 0},
+   {"item": "wardrobe", "x": 1.95,  "z": -2.68, "yaw": 0},
+   {"item": "shelf",    "x": -0.55, "z": -2.78, "yaw": 0},
+   {"item": "cardbox",  "x": -2.45, "z": 0.75,  "yaw": 0}
+  ],
+  "rugs": [{"item": "rug", "x": -0.1, "z": -0.2}],
+  "posters": ["squadron", "", "", ""]
+ }
+}

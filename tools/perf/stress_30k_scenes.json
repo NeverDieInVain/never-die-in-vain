@@ -1,0 +1,10906 @@
+{
+ "presets": [
+  {
+   "id": "stress30k_2000",
+   "category": "FPS / PERFORMANCE",
+   "sub": "STRESS & SPIKES",
+   "name": "STRESS: 2000 BETA, THE DUSTBOWL, ALONE",
+   "about": "tools/perf/gen_stress_30k.py",
+   "zone": "dustbowl",
+   "start": {
+    "x": 0,
+    "z": 6000,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "noe",
+    "speed": 80,
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -6839,
+      9986
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 147
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -6703,
+      10116
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 147
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -6744,
+      9717
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 147
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -6676,
+      9766
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.2,
+     "walk_dir": 147
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -4906,
+      9866
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.7,
+     "walk_dir": 177
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -5081,
+      9945
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.7,
+     "walk_dir": 177
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -4984,
+      9740
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.7,
+     "walk_dir": 177
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -5042,
+      9740
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.7,
+     "walk_dir": 177
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -3565,
+      10156
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 149
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -3479,
+      10175
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 149
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -3337,
+      10201
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 149
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -3321,
+      10097
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.7,
+     "walk_dir": 149
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -1822,
+      10120
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.6,
+     "walk_dir": 172
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -1975,
+      10225
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.6,
+     "walk_dir": 172
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -2169,
+      10225
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.6,
+     "walk_dir": 172
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -1881,
+      10135
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.6,
+     "walk_dir": 172
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      117,
+      10153
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      299,
+      10313
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      130,
+      10351
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      262,
+      10399
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      1840,
+      10220
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 192
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      1677,
+      10519
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 192
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      1780,
+      10335
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 192
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      2008,
+      10469
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 192
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      3260,
+      10248
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      3448,
+      10310
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      3471,
+      10079
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      3645,
+      10240
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      4723,
+      10174
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 208
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      4836,
+      10147
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 208
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      4932,
+      10069
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 208
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      4872,
+      10175
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.8,
+     "walk_dir": 208
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      6491,
+      9806
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 212
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      6277,
+      9725
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 212
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      6358,
+      10007
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 212
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      6414,
+      9762
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.1,
+     "walk_dir": 212
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -6640,
+      8553
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 149
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -6601,
+      8532
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 149
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -6635,
+      8485
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 149
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -6591,
+      8462
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.5,
+     "walk_dir": 149
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -4891,
+      8347
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 175
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -4857,
+      8476
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 175
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -4592,
+      8531
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 175
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -4661,
+      8424
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.7,
+     "walk_dir": 175
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -3017,
+      8437
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 203
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -3332,
+      8283
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 203
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -3150,
+      8425
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 203
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -3096,
+      8527
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 203
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -1748,
+      8202
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -1469,
+      8375
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -1490,
+      8489
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -1611,
+      8448
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -20,
+      8135
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 200
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      102,
+      8014
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 200
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -15,
+      8300
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 200
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -106,
+      8027
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.0,
+     "walk_dir": 200
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      1917,
+      8077
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      1749,
+      8113
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      1729,
+      8150
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      1942,
+      8111
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      3537,
+      8064
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 211
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      3499,
+      7991
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 211
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      3532,
+      8105
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 211
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      3535,
+      8142
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.3,
+     "walk_dir": 211
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      4793,
+      8376
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      4743,
+      8160
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      4955,
+      8271
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      4997,
+      8180
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      6496,
+      7790
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 204
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      6462,
+      8156
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 204
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      6426,
+      7946
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 204
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      6448,
+      7981
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.8,
+     "walk_dir": 204
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -6629,
+      6752
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 161
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -6667,
+      6646
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 161
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -6434,
+      6653
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 161
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -6673,
+      6441
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.9,
+     "walk_dir": 161
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -4681,
+      6280
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 157
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -4908,
+      6410
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 157
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -4879,
+      6266
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 157
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -4851,
+      6177
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.6,
+     "walk_dir": 157
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -3191,
+      6682
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.4,
+     "walk_dir": 202
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -2961,
+      6661
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.4,
+     "walk_dir": 202
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -3160,
+      6546
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.4,
+     "walk_dir": 202
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -3087,
+      6502
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.4,
+     "walk_dir": 202
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -1353,
+      6766
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.2,
+     "walk_dir": 180
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -1645,
+      6705
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.2,
+     "walk_dir": 180
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -1346,
+      6770
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.2,
+     "walk_dir": 180
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -1408,
+      6821
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.2,
+     "walk_dir": 180
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -65,
+      6059
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.3,
+     "walk_dir": 146
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      25,
+      6009
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.3,
+     "walk_dir": 146
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -82,
+      6306
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.3,
+     "walk_dir": 146
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -40,
+      6013
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.3,
+     "walk_dir": 146
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      1416,
+      6400
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 187
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      1766,
+      6615
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 187
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      1491,
+      6276
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 187
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      1706,
+      6453
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.6,
+     "walk_dir": 187
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      3449,
+      6176
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      3584,
+      6318
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      3231,
+      6399
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      3330,
+      6462
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      5253,
+      6774
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 156
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      5043,
+      6759
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 156
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      5275,
+      6540
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 156
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      4964,
+      6583
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.3,
+     "walk_dir": 156
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      6235,
+      6479
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 182
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      6248,
+      6614
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 182
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      6198,
+      6466
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 182
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      6168,
+      6320
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.0,
+     "walk_dir": 182
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -6479,
+      4390
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 192
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -6501,
+      4529
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 192
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -6563,
+      4479
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 192
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -6527,
+      4596
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.5,
+     "walk_dir": 192
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -5286,
+      4779
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 160
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -5189,
+      4927
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 160
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -5104,
+      4633
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 160
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -5262,
+      4677
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.6,
+     "walk_dir": 160
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -2955,
+      4179
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 213
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -3218,
+      4358
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 213
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -2896,
+      4213
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 213
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -3084,
+      4364
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 213
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -1518,
+      4415
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.3,
+     "walk_dir": 180
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -1442,
+      4319
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.3,
+     "walk_dir": 180
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -1515,
+      4255
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.3,
+     "walk_dir": 180
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -1670,
+      4564
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.3,
+     "walk_dir": 180
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      269,
+      4694
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 194
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      414,
+      4873
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 194
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      285,
+      4853
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 194
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      209,
+      4820
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.9,
+     "walk_dir": 194
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      2079,
+      4581
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 174
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      2067,
+      4617
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 174
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      1832,
+      4676
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 174
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      2113,
+      4666
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 174
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      3546,
+      4798
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 158
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      3656,
+      4607
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 158
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      3434,
+      4760
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 158
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      3451,
+      4755
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.0,
+     "walk_dir": 158
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      5072,
+      4829
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 187
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      5105,
+      4663
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 187
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      5098,
+      4777
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 187
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      5011,
+      4545
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.5,
+     "walk_dir": 187
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      6956,
+      4421
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      6911,
+      4643
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      6938,
+      4476
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      6795,
+      4408
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -6914,
+      2611
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.1,
+     "walk_dir": 199
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -7068,
+      2587
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.1,
+     "walk_dir": 199
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -7101,
+      2489
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.1,
+     "walk_dir": 199
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -7045,
+      2653
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.1,
+     "walk_dir": 199
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -4961,
+      2741
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 169
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -5119,
+      2787
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 169
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -5152,
+      2621
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 169
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -5100,
+      2696
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.1,
+     "walk_dir": 169
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -3269,
+      2898
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 173
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -3516,
+      3141
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 173
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -3369,
+      3001
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 173
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -3521,
+      2995
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 173
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -1365,
+      2802
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 209
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -1372,
+      2887
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 209
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -1626,
+      2956
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 209
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -1365,
+      3050
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.7,
+     "walk_dir": 209
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      420,
+      2566
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      516,
+      2533
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      341,
+      2387
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      226,
+      2577
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      1587,
+      2776
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 177
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      1568,
+      2521
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 177
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      1482,
+      2600
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 177
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      1600,
+      2748
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.3,
+     "walk_dir": 177
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      2975,
+      2477
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 6.0,
+     "walk_dir": 159
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      3059,
+      2762
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 6.0,
+     "walk_dir": 159
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      3304,
+      2636
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 6.0,
+     "walk_dir": 159
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      3160,
+      2683
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 6.0,
+     "walk_dir": 159
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      4667,
+      2491
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 166
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      4610,
+      2715
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 166
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      4679,
+      2583
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 166
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      4714,
+      2538
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.1,
+     "walk_dir": 166
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      6692,
+      2968
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 177
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      6791,
+      2952
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 177
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      6866,
+      3054
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 177
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      6687,
+      3183
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.6,
+     "walk_dir": 177
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -6857,
+      1012
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 210
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -6756,
+      862
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 210
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -6894,
+      1140
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 210
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -6982,
+      886
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.5,
+     "walk_dir": 210
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -4938,
+      1243
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 201
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -4583,
+      1272
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 201
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -4628,
+      1289
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 201
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -4673,
+      1241
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.0,
+     "walk_dir": 201
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -3418,
+      852
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 180
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -3243,
+      1008
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 180
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -3178,
+      1088
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 180
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -3422,
+      1111
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.5,
+     "walk_dir": 180
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -1360,
+      1174
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 164
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -1495,
+      1180
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 164
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -1276,
+      1278
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 164
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -1506,
+      1210
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.7,
+     "walk_dir": 164
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      159,
+      836
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 196
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      42,
+      696
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 196
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      216,
+      947
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 196
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      223,
+      680
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.9,
+     "walk_dir": 196
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      1839,
+      1241
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 153
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      1587,
+      1353
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 153
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      1747,
+      1455
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 153
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      1797,
+      1110
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.0,
+     "walk_dir": 153
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      3087,
+      1103
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 158
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      3039,
+      1290
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 158
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      3075,
+      984
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 158
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      3116,
+      1325
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.9,
+     "walk_dir": 158
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      4661,
+      679
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 154
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      4693,
+      700
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 154
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      4641,
+      672
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 154
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      4823,
+      516
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.5,
+     "walk_dir": 154
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      6528,
+      1008
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 156
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      6540,
+      968
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 156
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      6242,
+      1086
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 156
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      6471,
+      1274
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.6,
+     "walk_dir": 156
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -6870,
+      -857
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 156
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -6736,
+      -707
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 156
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -6747,
+      -684
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 156
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -6800,
+      -843
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.2,
+     "walk_dir": 156
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -5425,
+      -534
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.4,
+     "walk_dir": 184
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -5331,
+      -587
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.4,
+     "walk_dir": 184
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -5490,
+      -602
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.4,
+     "walk_dir": 184
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -5407,
+      -290
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.4,
+     "walk_dir": 184
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -3531,
+      -899
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 199
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -3480,
+      -565
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 199
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -3407,
+      -783
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 199
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -3589,
+      -715
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 199
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -1938,
+      -765
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 212
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -2128,
+      -496
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 212
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -1818,
+      -527
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 212
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -2147,
+      -727
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 212
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      282,
+      -578
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 160
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      545,
+      -666
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 160
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      274,
+      -570
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 160
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      163,
+      -835
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.3,
+     "walk_dir": 160
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      1398,
+      -1302
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 203
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      1262,
+      -1282
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 203
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      1218,
+      -982
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 203
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      1476,
+      -1047
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.7,
+     "walk_dir": 203
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      3457,
+      -955
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.2,
+     "walk_dir": 185
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      3390,
+      -1046
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.2,
+     "walk_dir": 185
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      3177,
+      -1128
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.2,
+     "walk_dir": 185
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      3470,
+      -1124
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.2,
+     "walk_dir": 185
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      5342,
+      -577
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 195
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      5090,
+      -690
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 195
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      5284,
+      -775
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 195
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      5159,
+      -593
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.1,
+     "walk_dir": 195
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      6468,
+      -1175
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 158
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      6650,
+      -869
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 158
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      6672,
+      -938
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 158
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      6346,
+      -953
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.5,
+     "walk_dir": 158
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -7015,
+      -2165
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 156
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -6630,
+      -2429
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 156
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -6888,
+      -2420
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 156
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -6666,
+      -2387
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.0,
+     "walk_dir": 156
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -5300,
+      -2729
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 177
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -5224,
+      -3104
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 177
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -5134,
+      -3092
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 177
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -5113,
+      -2964
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.8,
+     "walk_dir": 177
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -3737,
+      -2481
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.7,
+     "walk_dir": 165
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -3653,
+      -2305
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.7,
+     "walk_dir": 165
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -3613,
+      -2450
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.7,
+     "walk_dir": 165
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -3557,
+      -2399
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.7,
+     "walk_dir": 165
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -1278,
+      -2307
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 6.0,
+     "walk_dir": 186
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -1282,
+      -2180
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 6.0,
+     "walk_dir": 186
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      -1618,
+      -2391
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 6.0,
+     "walk_dir": 186
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      -1264,
+      -2429
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 6.0,
+     "walk_dir": 186
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      -17,
+      -2853
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 195
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      25,
+      -2733
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 195
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      21,
+      -2894
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 195
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      36,
+      -2939
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.9,
+     "walk_dir": 195
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      1504,
+      -2524
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 190
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      1400,
+      -2804
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 190
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      1330,
+      -2532
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 190
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      1567,
+      -2522
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.8,
+     "walk_dir": 190
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      2878,
+      -2562
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.6,
+     "walk_dir": 203
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      3167,
+      -2683
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.6,
+     "walk_dir": 203
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      3152,
+      -2687
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.6,
+     "walk_dir": 203
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      3201,
+      -2436
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.6,
+     "walk_dir": 203
+    },
+    {
+     "kind": "warrior",
+     "count": 5,
+     "at": [
+      5302,
+      -2443
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 152
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      5419,
+      -2336
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 152
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      5239,
+      -2241
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 152
+    },
+    {
+     "kind": "tank",
+     "count": 15,
+     "at": [
+      5380,
+      -2285
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.9,
+     "walk_dir": 152
+    },
+    {
+     "kind": "warrior",
+     "count": 17,
+     "at": [
+      7081,
+      -2819
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 213
+    },
+    {
+     "kind": "grappler",
+     "count": 17,
+     "at": [
+      6809,
+      -2938
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 213
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      6909,
+      -3134
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 213
+    },
+    {
+     "kind": "tank",
+     "count": 46,
+     "at": [
+      6837,
+      -2836
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.0,
+     "walk_dir": 213
+    }
+   ],
+   "radio_script": false,
+   "view": "chase",
+   "bench": {
+    "seed": 1337,
+    "warm": 5.0,
+    "duration": 60.0,
+    "auto": {
+     "world": true,
+     "speed": 80,
+     "alt": 30,
+     "fire": true,
+     "path": [
+      [
+       0,
+       6000
+      ],
+      [
+       -1500,
+       4500
+      ],
+      [
+       -3200,
+       3000
+      ],
+      [
+       -3200,
+       500
+      ],
+      [
+       -1500,
+       -1500
+      ],
+      [
+       1000,
+       -2000
+      ],
+      [
+       2200,
+       0
+      ],
+      [
+       2200,
+       3000
+      ],
+      [
+       3500,
+       5500
+      ],
+      [
+       1000,
+       7600
+      ],
+      [
+       0,
+       6000
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "stress30k_30000",
+   "category": "FPS / PERFORMANCE",
+   "sub": "STRESS & SPIKES",
+   "name": "STRESS: 30000 BETA, THE DUSTBOWL, ALONE",
+   "about": "tools/perf/gen_stress_30k.py",
+   "zone": "dustbowl",
+   "start": {
+    "x": 0,
+    "z": 6000,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "noe",
+    "speed": 80,
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -6839,
+      9986
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 147
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -6703,
+      10116
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 147
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -6744,
+      9717
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 147
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -6676,
+      9766
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.2,
+     "walk_dir": 147
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -4906,
+      9866
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.7,
+     "walk_dir": 177
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -5081,
+      9945
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.7,
+     "walk_dir": 177
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -4984,
+      9740
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.7,
+     "walk_dir": 177
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -5042,
+      9740
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.7,
+     "walk_dir": 177
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -3565,
+      10156
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 149
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -3479,
+      10175
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 149
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -3337,
+      10201
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 149
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3321,
+      10097
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.7,
+     "walk_dir": 149
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1822,
+      10120
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.6,
+     "walk_dir": 172
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -1975,
+      10225
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.6,
+     "walk_dir": 172
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -2169,
+      10225
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.6,
+     "walk_dir": 172
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -1881,
+      10135
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.6,
+     "walk_dir": 172
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      117,
+      10153
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      299,
+      10313
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      130,
+      10351
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      262,
+      10399
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      1840,
+      10220
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 192
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      1677,
+      10519
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 192
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1780,
+      10335
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 192
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      2008,
+      10469
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 192
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      3260,
+      10248
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3448,
+      10310
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3471,
+      10079
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3645,
+      10240
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      4723,
+      10174
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 208
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      4836,
+      10147
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 208
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      4932,
+      10069
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 208
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      4872,
+      10175
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.8,
+     "walk_dir": 208
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      6491,
+      9806
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 212
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      6277,
+      9725
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 212
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      6358,
+      10007
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 212
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      6414,
+      9762
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.1,
+     "walk_dir": 212
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -6640,
+      8553
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 149
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -6601,
+      8532
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 149
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -6635,
+      8485
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 149
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -6591,
+      8462
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.5,
+     "walk_dir": 149
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -4891,
+      8347
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 175
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -4857,
+      8476
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 175
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -4592,
+      8531
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 175
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -4661,
+      8424
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.7,
+     "walk_dir": 175
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -3017,
+      8437
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 203
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -3332,
+      8283
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 203
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -3150,
+      8425
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 203
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3096,
+      8527
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 203
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1748,
+      8202
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -1469,
+      8375
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -1490,
+      8489
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -1611,
+      8448
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 170
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -20,
+      8135
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 200
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      102,
+      8014
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 200
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -15,
+      8300
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 200
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -106,
+      8027
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.0,
+     "walk_dir": 200
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      1917,
+      8077
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      1749,
+      8113
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1729,
+      8150
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      1942,
+      8111
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      3537,
+      8064
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 211
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3499,
+      7991
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 211
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3532,
+      8105
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 211
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3535,
+      8142
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.3,
+     "walk_dir": 211
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      4793,
+      8376
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      4743,
+      8160
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      4955,
+      8271
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      4997,
+      8180
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      6496,
+      7790
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 204
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      6462,
+      8156
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 204
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      6426,
+      7946
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 204
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      6448,
+      7981
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.8,
+     "walk_dir": 204
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -6629,
+      6752
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 161
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -6667,
+      6646
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 161
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -6434,
+      6653
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 161
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -6673,
+      6441
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.9,
+     "walk_dir": 161
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -4681,
+      6280
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 157
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -4908,
+      6410
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 157
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -4879,
+      6266
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 157
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -4851,
+      6177
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.6,
+     "walk_dir": 157
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -3191,
+      6682
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.4,
+     "walk_dir": 202
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -2961,
+      6661
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.4,
+     "walk_dir": 202
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -3160,
+      6546
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.4,
+     "walk_dir": 202
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3087,
+      6502
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.4,
+     "walk_dir": 202
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1353,
+      6766
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.2,
+     "walk_dir": 180
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -1645,
+      6705
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.2,
+     "walk_dir": 180
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -1346,
+      6770
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.2,
+     "walk_dir": 180
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -1408,
+      6821
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.2,
+     "walk_dir": 180
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -65,
+      6059
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.3,
+     "walk_dir": 146
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      25,
+      6009
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.3,
+     "walk_dir": 146
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -82,
+      6306
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.3,
+     "walk_dir": 146
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -40,
+      6013
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.3,
+     "walk_dir": 146
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      1416,
+      6400
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 187
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      1766,
+      6615
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 187
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1491,
+      6276
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 187
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      1706,
+      6453
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.6,
+     "walk_dir": 187
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      3449,
+      6176
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3584,
+      6318
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3231,
+      6399
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3330,
+      6462
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.8,
+     "walk_dir": 158
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      5253,
+      6774
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 156
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      5043,
+      6759
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 156
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      5275,
+      6540
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 156
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      4964,
+      6583
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.3,
+     "walk_dir": 156
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      6235,
+      6479
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 182
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      6248,
+      6614
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 182
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      6198,
+      6466
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 182
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      6168,
+      6320
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.0,
+     "walk_dir": 182
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -6479,
+      4390
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 192
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -6501,
+      4529
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 192
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -6563,
+      4479
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 192
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -6527,
+      4596
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.5,
+     "walk_dir": 192
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -5286,
+      4779
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 160
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -5189,
+      4927
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 160
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -5104,
+      4633
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 160
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -5262,
+      4677
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.6,
+     "walk_dir": 160
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -2955,
+      4179
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 213
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -3218,
+      4358
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 213
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -2896,
+      4213
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 213
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3084,
+      4364
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 213
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1518,
+      4415
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.3,
+     "walk_dir": 180
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -1442,
+      4319
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.3,
+     "walk_dir": 180
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -1515,
+      4255
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.3,
+     "walk_dir": 180
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -1670,
+      4564
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.3,
+     "walk_dir": 180
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      269,
+      4694
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 194
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      414,
+      4873
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 194
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      285,
+      4853
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 194
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      209,
+      4820
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.9,
+     "walk_dir": 194
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      2079,
+      4581
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 174
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      2067,
+      4617
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 174
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1832,
+      4676
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 174
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      2113,
+      4666
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 174
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      3546,
+      4798
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 158
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3656,
+      4607
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 158
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3434,
+      4760
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 158
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3451,
+      4755
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.0,
+     "walk_dir": 158
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      5072,
+      4829
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 187
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      5105,
+      4663
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 187
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      5098,
+      4777
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 187
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      5011,
+      4545
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.5,
+     "walk_dir": 187
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      6956,
+      4421
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      6911,
+      4643
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      6938,
+      4476
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      6795,
+      4408
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.3,
+     "walk_dir": 169
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -6914,
+      2611
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.1,
+     "walk_dir": 199
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -7068,
+      2587
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.1,
+     "walk_dir": 199
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -7101,
+      2489
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.1,
+     "walk_dir": 199
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -7045,
+      2653
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.1,
+     "walk_dir": 199
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -4961,
+      2741
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 169
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -5119,
+      2787
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 169
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -5152,
+      2621
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 169
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -5100,
+      2696
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.1,
+     "walk_dir": 169
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -3269,
+      2898
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 173
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -3516,
+      3141
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 173
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -3369,
+      3001
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 173
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3521,
+      2995
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 173
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1365,
+      2802
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 209
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -1372,
+      2887
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 209
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -1626,
+      2956
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 209
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -1365,
+      3050
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.7,
+     "walk_dir": 209
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      420,
+      2566
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      516,
+      2533
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      341,
+      2387
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      226,
+      2577
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.2,
+     "walk_dir": 148
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      1587,
+      2776
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 177
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      1568,
+      2521
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 177
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1482,
+      2600
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 177
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      1600,
+      2748
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.3,
+     "walk_dir": 177
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      2975,
+      2477
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 6.0,
+     "walk_dir": 159
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3059,
+      2762
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 6.0,
+     "walk_dir": 159
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3304,
+      2636
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 6.0,
+     "walk_dir": 159
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3160,
+      2683
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 6.0,
+     "walk_dir": 159
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      4667,
+      2491
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 166
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      4610,
+      2715
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 166
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      4679,
+      2583
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 166
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      4714,
+      2538
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.1,
+     "walk_dir": 166
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      6692,
+      2968
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 177
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      6791,
+      2952
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 177
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      6866,
+      3054
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 177
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      6687,
+      3183
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.6,
+     "walk_dir": 177
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -6857,
+      1012
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 210
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -6756,
+      862
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 210
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -6894,
+      1140
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 210
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -6982,
+      886
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.5,
+     "walk_dir": 210
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -4938,
+      1243
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 201
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -4583,
+      1272
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 201
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -4628,
+      1289
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 201
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -4673,
+      1241
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.0,
+     "walk_dir": 201
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -3418,
+      852
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 180
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -3243,
+      1008
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 180
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -3178,
+      1088
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 180
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3422,
+      1111
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.5,
+     "walk_dir": 180
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1360,
+      1174
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 164
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -1495,
+      1180
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 164
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -1276,
+      1278
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 164
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -1506,
+      1210
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.7,
+     "walk_dir": 164
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      159,
+      836
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 196
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      42,
+      696
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 196
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      216,
+      947
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.9,
+     "walk_dir": 196
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      223,
+      680
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.9,
+     "walk_dir": 196
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      1839,
+      1241
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 153
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      1587,
+      1353
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 153
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1747,
+      1455
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 153
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      1797,
+      1110
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.0,
+     "walk_dir": 153
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      3087,
+      1103
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 158
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3039,
+      1290
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 158
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3075,
+      984
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 158
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3116,
+      1325
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.9,
+     "walk_dir": 158
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      4661,
+      679
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 154
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      4693,
+      700
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 154
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      4641,
+      672
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.5,
+     "walk_dir": 154
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      4823,
+      516
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.5,
+     "walk_dir": 154
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      6528,
+      1008
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 156
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      6540,
+      968
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 156
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      6242,
+      1086
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.6,
+     "walk_dir": 156
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      6471,
+      1274
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.6,
+     "walk_dir": 156
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -6870,
+      -857
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 156
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -6736,
+      -707
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 156
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -6747,
+      -684
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.2,
+     "walk_dir": 156
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -6800,
+      -843
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.2,
+     "walk_dir": 156
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -5425,
+      -534
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.4,
+     "walk_dir": 184
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -5331,
+      -587
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.4,
+     "walk_dir": 184
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -5490,
+      -602
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.4,
+     "walk_dir": 184
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -5407,
+      -290
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.4,
+     "walk_dir": 184
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -3531,
+      -899
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 199
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -3480,
+      -565
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 199
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -3407,
+      -783
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 199
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3589,
+      -715
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 199
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1938,
+      -765
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 212
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -2128,
+      -496
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 212
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -1818,
+      -527
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.8,
+     "walk_dir": 212
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -2147,
+      -727
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.8,
+     "walk_dir": 212
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      282,
+      -578
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 160
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      545,
+      -666
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 160
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      274,
+      -570
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.3,
+     "walk_dir": 160
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      163,
+      -835
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.3,
+     "walk_dir": 160
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      1398,
+      -1302
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 203
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      1262,
+      -1282
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 203
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1218,
+      -982
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.7,
+     "walk_dir": 203
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      1476,
+      -1047
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.7,
+     "walk_dir": 203
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      3457,
+      -955
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.2,
+     "walk_dir": 185
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3390,
+      -1046
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.2,
+     "walk_dir": 185
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3177,
+      -1128
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.2,
+     "walk_dir": 185
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3470,
+      -1124
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.2,
+     "walk_dir": 185
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      5342,
+      -577
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 195
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      5090,
+      -690
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 195
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      5284,
+      -775
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.1,
+     "walk_dir": 195
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      5159,
+      -593
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.1,
+     "walk_dir": 195
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      6468,
+      -1175
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 158
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      6650,
+      -869
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 158
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      6672,
+      -938
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.5,
+     "walk_dir": 158
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      6346,
+      -953
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.5,
+     "walk_dir": 158
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -7015,
+      -2165
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 156
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -6630,
+      -2429
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 156
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -6888,
+      -2420
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.0,
+     "walk_dir": 156
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -6666,
+      -2387
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.0,
+     "walk_dir": 156
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -5300,
+      -2729
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 177
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -5224,
+      -3104
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 177
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -5134,
+      -3092
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 177
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -5113,
+      -2964
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.8,
+     "walk_dir": 177
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -3737,
+      -2481
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.7,
+     "walk_dir": 165
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -3653,
+      -2305
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.7,
+     "walk_dir": 165
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -3613,
+      -2450
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.7,
+     "walk_dir": 165
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3557,
+      -2399
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.7,
+     "walk_dir": 165
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1278,
+      -2307
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 6.0,
+     "walk_dir": 186
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -1282,
+      -2180
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 6.0,
+     "walk_dir": 186
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -1618,
+      -2391
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 6.0,
+     "walk_dir": 186
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -1264,
+      -2429
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 6.0,
+     "walk_dir": 186
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -17,
+      -2853
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 195
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      25,
+      -2733
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 195
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      21,
+      -2894
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 195
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      36,
+      -2939
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.9,
+     "walk_dir": 195
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      1504,
+      -2524
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 190
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      1400,
+      -2804
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 190
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1330,
+      -2532
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 5.8,
+     "walk_dir": 190
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      1567,
+      -2522
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 5.8,
+     "walk_dir": 190
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      2878,
+      -2562
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.6,
+     "walk_dir": 203
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3167,
+      -2683
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.6,
+     "walk_dir": 203
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3152,
+      -2687
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.6,
+     "walk_dir": 203
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3201,
+      -2436
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.6,
+     "walk_dir": 203
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      5302,
+      -2443
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 152
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      5419,
+      -2336
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 152
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      5239,
+      -2241
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.9,
+     "walk_dir": 152
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      5380,
+      -2285
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.9,
+     "walk_dir": 152
+    },
+    {
+     "kind": "warrior",
+     "count": 93,
+     "at": [
+      7081,
+      -2819
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 213
+    },
+    {
+     "kind": "grappler",
+     "count": 97,
+     "at": [
+      6809,
+      -2938
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 213
+    },
+    {
+     "kind": "destroyer",
+     "count": 19,
+     "at": [
+      6909,
+      -3134
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0,
+     "walk": 4.0,
+     "walk_dir": 213
+    },
+    {
+     "kind": "tank",
+     "count": 255,
+     "at": [
+      6837,
+      -2836
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0,
+     "walk": 4.0,
+     "walk_dir": 213
+    }
+   ],
+   "radio_script": false,
+   "view": "chase",
+   "bench": {
+    "seed": 1337,
+    "warm": 5.0,
+    "duration": 60.0,
+    "auto": {
+     "world": true,
+     "speed": 80,
+     "alt": 30,
+     "fire": true,
+     "path": [
+      [
+       0,
+       6000
+      ],
+      [
+       -1500,
+       4500
+      ],
+      [
+       -3200,
+       3000
+      ],
+      [
+       -3200,
+       500
+      ],
+      [
+       -1500,
+       -1500
+      ],
+      [
+       1000,
+       -2000
+      ],
+      [
+       2200,
+       0
+      ],
+      [
+       2200,
+       3000
+      ],
+      [
+       3500,
+       5500
+      ],
+      [
+       1000,
+       7600
+      ],
+      [
+       0,
+       6000
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "stress30k_30000_still",
+   "category": "FPS / PERFORMANCE",
+   "sub": "STRESS & SPIKES",
+   "name": "STRESS: 30000 BETA, THE DUSTBOWL, ALONE",
+   "about": "tools/perf/gen_stress_30k.py",
+   "zone": "dustbowl",
+   "start": {
+    "x": 0,
+    "z": 6000,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "noe",
+    "speed": 80,
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -6839,
+      9986
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -6703,
+      10116
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -6744,
+      9717
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -6676,
+      9766
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -4906,
+      9866
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -5081,
+      9945
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -4984,
+      9740
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -5042,
+      9740
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -3565,
+      10156
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -3479,
+      10175
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -3337,
+      10201
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3321,
+      10097
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1822,
+      10120
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -1975,
+      10225
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -2169,
+      10225
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -1881,
+      10135
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      117,
+      10153
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      299,
+      10313
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      130,
+      10351
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      262,
+      10399
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      1840,
+      10220
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      1677,
+      10519
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1780,
+      10335
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      2008,
+      10469
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      3260,
+      10248
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3448,
+      10310
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3471,
+      10079
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3645,
+      10240
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      4723,
+      10174
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      4836,
+      10147
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      4932,
+      10069
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      4872,
+      10175
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      6491,
+      9806
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      6277,
+      9725
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      6358,
+      10007
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      6414,
+      9762
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -6640,
+      8553
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -6601,
+      8532
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -6635,
+      8485
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -6591,
+      8462
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -4891,
+      8347
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -4857,
+      8476
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -4592,
+      8531
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -4661,
+      8424
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -3017,
+      8437
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -3332,
+      8283
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -3150,
+      8425
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3096,
+      8527
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1748,
+      8202
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -1469,
+      8375
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -1490,
+      8489
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -1611,
+      8448
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -20,
+      8135
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      102,
+      8014
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -15,
+      8300
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -106,
+      8027
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      1917,
+      8077
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      1749,
+      8113
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1729,
+      8150
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      1942,
+      8111
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      3537,
+      8064
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3499,
+      7991
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3532,
+      8105
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3535,
+      8142
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      4793,
+      8376
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      4743,
+      8160
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      4955,
+      8271
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      4997,
+      8180
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      6496,
+      7790
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      6462,
+      8156
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      6426,
+      7946
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      6448,
+      7981
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -6629,
+      6752
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -6667,
+      6646
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -6434,
+      6653
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -6673,
+      6441
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -4681,
+      6280
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -4908,
+      6410
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -4879,
+      6266
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -4851,
+      6177
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -3191,
+      6682
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -2961,
+      6661
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -3160,
+      6546
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3087,
+      6502
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1353,
+      6766
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -1645,
+      6705
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -1346,
+      6770
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -1408,
+      6821
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -65,
+      6059
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      25,
+      6009
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -82,
+      6306
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -40,
+      6013
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      1416,
+      6400
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      1766,
+      6615
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1491,
+      6276
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      1706,
+      6453
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      3449,
+      6176
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3584,
+      6318
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3231,
+      6399
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3330,
+      6462
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      5253,
+      6774
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      5043,
+      6759
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      5275,
+      6540
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      4964,
+      6583
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      6235,
+      6479
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      6248,
+      6614
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      6198,
+      6466
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      6168,
+      6320
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -6479,
+      4390
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -6501,
+      4529
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -6563,
+      4479
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -6527,
+      4596
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -5286,
+      4779
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -5189,
+      4927
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -5104,
+      4633
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -5262,
+      4677
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -2955,
+      4179
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -3218,
+      4358
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -2896,
+      4213
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3084,
+      4364
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1518,
+      4415
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -1442,
+      4319
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -1515,
+      4255
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -1670,
+      4564
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      269,
+      4694
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      414,
+      4873
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      285,
+      4853
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      209,
+      4820
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      2079,
+      4581
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      2067,
+      4617
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1832,
+      4676
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      2113,
+      4666
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      3546,
+      4798
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3656,
+      4607
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3434,
+      4760
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3451,
+      4755
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      5072,
+      4829
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      5105,
+      4663
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      5098,
+      4777
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      5011,
+      4545
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      6956,
+      4421
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      6911,
+      4643
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      6938,
+      4476
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      6795,
+      4408
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -6914,
+      2611
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -7068,
+      2587
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -7101,
+      2489
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -7045,
+      2653
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -4961,
+      2741
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -5119,
+      2787
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -5152,
+      2621
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -5100,
+      2696
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -3269,
+      2898
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -3516,
+      3141
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -3369,
+      3001
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3521,
+      2995
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1365,
+      2802
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -1372,
+      2887
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -1626,
+      2956
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -1365,
+      3050
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      420,
+      2566
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      516,
+      2533
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      341,
+      2387
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      226,
+      2577
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      1587,
+      2776
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      1568,
+      2521
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1482,
+      2600
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      1600,
+      2748
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      2975,
+      2477
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3059,
+      2762
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3304,
+      2636
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3160,
+      2683
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      4667,
+      2491
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      4610,
+      2715
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      4679,
+      2583
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      4714,
+      2538
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      6692,
+      2968
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      6791,
+      2952
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      6866,
+      3054
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      6687,
+      3183
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -6857,
+      1012
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -6756,
+      862
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -6894,
+      1140
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -6982,
+      886
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -4938,
+      1243
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -4583,
+      1272
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -4628,
+      1289
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -4673,
+      1241
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -3418,
+      852
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -3243,
+      1008
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -3178,
+      1088
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3422,
+      1111
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1360,
+      1174
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -1495,
+      1180
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -1276,
+      1278
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -1506,
+      1210
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      159,
+      836
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      42,
+      696
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      216,
+      947
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      223,
+      680
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      1839,
+      1241
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      1587,
+      1353
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1747,
+      1455
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      1797,
+      1110
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      3087,
+      1103
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3039,
+      1290
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3075,
+      984
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3116,
+      1325
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      4661,
+      679
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      4693,
+      700
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      4641,
+      672
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      4823,
+      516
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      6528,
+      1008
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      6540,
+      968
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      6242,
+      1086
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      6471,
+      1274
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -6870,
+      -857
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -6736,
+      -707
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -6747,
+      -684
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -6800,
+      -843
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -5425,
+      -534
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -5331,
+      -587
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -5490,
+      -602
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -5407,
+      -290
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -3531,
+      -899
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -3480,
+      -565
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -3407,
+      -783
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3589,
+      -715
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1938,
+      -765
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -2128,
+      -496
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -1818,
+      -527
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -2147,
+      -727
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      282,
+      -578
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      545,
+      -666
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      274,
+      -570
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      163,
+      -835
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      1398,
+      -1302
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      1262,
+      -1282
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1218,
+      -982
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      1476,
+      -1047
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      3457,
+      -955
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3390,
+      -1046
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3177,
+      -1128
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3470,
+      -1124
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      5342,
+      -577
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      5090,
+      -690
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      5284,
+      -775
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      5159,
+      -593
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      6468,
+      -1175
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      6650,
+      -869
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      6672,
+      -938
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      6346,
+      -953
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -7015,
+      -2165
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -6630,
+      -2429
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -6888,
+      -2420
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -6666,
+      -2387
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -5300,
+      -2729
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -5224,
+      -3104
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -5134,
+      -3092
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -5113,
+      -2964
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -3737,
+      -2481
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -3653,
+      -2305
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -3613,
+      -2450
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -3557,
+      -2399
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -1278,
+      -2307
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      -1282,
+      -2180
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      -1618,
+      -2391
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      -1264,
+      -2429
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      -17,
+      -2853
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      25,
+      -2733
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      21,
+      -2894
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      36,
+      -2939
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      1504,
+      -2524
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      1400,
+      -2804
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      1330,
+      -2532
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      1567,
+      -2522
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      2878,
+      -2562
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      3167,
+      -2683
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      3152,
+      -2687
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      3201,
+      -2436
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 83,
+     "at": [
+      5302,
+      -2443
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 87,
+     "at": [
+      5419,
+      -2336
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 17,
+     "at": [
+      5239,
+      -2241
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 229,
+     "at": [
+      5380,
+      -2285
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    },
+    {
+     "kind": "warrior",
+     "count": 93,
+     "at": [
+      7081,
+      -2819
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 97,
+     "at": [
+      6809,
+      -2938
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "destroyer",
+     "count": 19,
+     "at": [
+      6909,
+      -3134
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 255,
+     "at": [
+      6837,
+      -2836
+     ],
+     "spread": 650,
+     "active": false,
+     "dust": 1.0
+    }
+   ],
+   "radio_script": false,
+   "view": "chase",
+   "bench": {
+    "seed": 1337,
+    "warm": 5.0,
+    "duration": 60.0,
+    "auto": {
+     "world": true,
+     "speed": 80,
+     "alt": 30,
+     "fire": true,
+     "path": [
+      [
+       0,
+       6000
+      ],
+      [
+       -1500,
+       4500
+      ],
+      [
+       -3200,
+       3000
+      ],
+      [
+       -3200,
+       500
+      ],
+      [
+       -1500,
+       -1500
+      ],
+      [
+       1000,
+       -2000
+      ],
+      [
+       2200,
+       0
+      ],
+      [
+       2200,
+       3000
+      ],
+      [
+       3500,
+       5500
+      ],
+      [
+       1000,
+       7600
+      ],
+      [
+       0,
+       6000
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

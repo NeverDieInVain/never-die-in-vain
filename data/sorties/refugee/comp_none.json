@@ -1,0 +1,61 @@
+{
+ "stage": "comp",
+ "id": "none",
+ "name": "NO COMPLICATION",
+ "about": "Nothing extra goes wrong (as if that helps).",
+ "threat": 0,
+ "weight": {
+  "D": 3,
+  "C": 2,
+  "B": 1,
+  "A": 1,
+  "S": 0
+ },
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:town.hold"
+ },
+ "beats": [
+  {
+   "id": "comp_none",
+   "objective": "{hold_obj}",
+   "key": "RELOAD WHILE YOU CAN",
+   "waypoint": "evac_hot",
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "{hold_label}",
+   "pilot": "fight",
+   "start": "role:town.hold",
+   "start_heading": "role:town.axes.main.near",
+   "lead": {
+    "mode": "hold",
+    "to": "role:town.hold",
+    "give": {
+     "to": "role:town.c",
+     "standoff": 260.0
+    }
+   },
+   "cues": [
+    [
+     2.0,
+     "evac_calm",
+     "st_rf_03_lull",
+     1200.0
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_01_reload"
+    ]
+   ],
+   "until": {
+    "evac_released": 0.78,
+    "t": 70.0
+   },
+   "next": "@next"
+  }
+ ]
+}

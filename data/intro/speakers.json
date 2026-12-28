@@ -1,0 +1,75 @@
+{
+ "_doc": "The intro's speakers (StoryDialogue.common): name plate, portrait (assets/portraits/<id>.png), accent. {sib}/{sibname}: the player's sibling.",
+ "speakers": {
+  "kurenai": {
+   "name": "CAPT. KURENAI",
+   "portrait": "kurenai",
+   "accent": "#d06a8a"
+  },
+  "yashiro": {
+   "name": "1ST LT. YASHIRO",
+   "portrait": "yashiro",
+   "accent": "#e0b070"
+  },
+  "kagari": {
+   "name": "KAGARI",
+   "portrait": "01",
+   "accent": "#e05a5a"
+  },
+  "tsukikage": {
+   "name": "TSUKIKAGE",
+   "portrait": "02",
+   "accent": "#a8b8e8"
+  },
+  "hayabusa": {
+   "name": "HAYABUSA",
+   "portrait": "03",
+   "accent": "#f0a040"
+  },
+  "shirasagi": {
+   "name": "SHIRASAGI",
+   "portrait": "shirasagi",
+   "accent": "#c8c8f0"
+  },
+  "kogarashi": {
+   "name": "KOGARASHI",
+   "portrait": "kogarashi",
+   "accent": "#e07040"
+  },
+  "ibuki": {
+   "name": "IBUKI",
+   "portrait": "ibuki",
+   "accent": "#c09060"
+  },
+  "shigure": {
+   "name": "SHIGURE",
+   "portrait": "shigure",
+   "accent": "#b0a0e0"
+  },
+  "mum": {
+   "name": "MUM",
+   "portrait": "mum",
+   "accent": "#e8c890"
+  },
+  "dad": {
+   "name": "DAD",
+   "portrait": "dad",
+   "accent": "#8fb4e8"
+  },
+  "sib": {
+   "name": "{sibname}",
+   "portrait": "{sib}",
+   "accent": "#ffb0c0"
+  },
+  "driver": {
+   "name": "CORPORAL",
+   "portrait": "driver",
+   "accent": "#b8c070"
+  },
+  "radio": {
+   "name": "RADIO",
+   "portrait": "",
+   "accent": "#9a9a9a"
+  }
+ }
+}

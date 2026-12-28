@@ -1,0 +1,156 @@
+{
+ "stage": "start",
+ "id": "carrier",
+ "name": "OFF THE CARRIER",
+ "about": "The deck launch (the elevator up, the pad, lift-off: story carrier_start), the wing forming over the bow, the run in on the water under the battleships' shells and the apron's Laser-class (the low ceiling: their sight lines reach the water), to the strand.",
+ "entry": {
+  "mode": "noe"
+ },
+ "exit": {
+  "mode": "noe",
+  "at": [
+   0,
+   6500
+  ]
+ },
+ "facts": [
+  {
+   "en": "START: OFF THE CARRIER",
+   "ja": "出撃：空母より発艦",
+   "when": "brief"
+  }
+ ],
+ "points": {
+  "start": [
+   0,
+   11700
+  ],
+  "start_heading": [
+   0,
+   8100
+  ],
+  "home": [
+   0,
+   12600
+  ]
+ },
+ "beats": [
+  {
+   "id": "start_carrier",
+   "director": "drift",
+   "objective": "OFF THE CARRIER - FORM ON TAKA-1",
+   "key": "FOLLOW TAKA-1 - STAY ON THE WATER",
+   "plan_label": "THE STRAND",
+   "waypoint": [
+    0,
+    8100
+   ],
+   "pilot": "follow",
+   "start": "start",
+   "start_heading": "start_heading",
+   "lead": {
+    "mode": "plan",
+    "to": [
+     0,
+     6500
+    ],
+    "speed": 140.0,
+    "agl": 10.0,
+    "end": "through",
+    "via": [
+     [
+      0,
+      8100
+     ]
+    ]
+   },
+   "cues": [
+    [
+     0.0,
+     "unlurk",
+     "apron"
+    ],
+    [
+     0.0,
+     "unlurk",
+     "lz"
+    ],
+    [
+     0.0,
+     "fleet_fire",
+     true
+    ],
+    [
+     0.0,
+     "front_life",
+     true
+    ],
+    [
+     0.0,
+     "ally_spawn",
+     "a6"
+    ],
+    [
+     0.0,
+     "ally_spawn",
+     "a6_far"
+    ],
+    [
+     0.0,
+     "ally_spawn",
+     "a10"
+    ],
+    [
+     0.0,
+     "ally_order",
+     "a10",
+     "go",
+     [
+      -650,
+      7700
+     ]
+    ],
+    [
+     0.0,
+     "fleet_forts",
+     [
+      600,
+      4800
+     ],
+     5200.0,
+     0.35
+    ],
+    [
+     0.0,
+     "ally_order",
+     "a6_gate",
+     "go",
+     [
+      2220,
+      3050
+     ]
+    ],
+    [
+     0.0,
+     "music",
+     "res://audio/music/burn_the_horizon_1.mp3",
+     0.0,
+     0.0,
+     232.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     "army_net",
+     "beach"
+    ]
+   ],
+   "until": {
+    "arrive": 900.0,
+    "t": 150.0
+   },
+   "next": "@next"
+  }
+ ]
+}

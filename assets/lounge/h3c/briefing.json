@@ -1,0 +1,269 @@
+{
+ "room": "briefing",
+ "name": "THE BRIEFING ROOM",
+ "plan": "BRIEFING",
+ "image": [
+  220,
+  55,
+  1110,
+  905
+ ],
+ "floor": [
+  [
+   300,
+   395,
+   950,
+   455
+  ]
+ ],
+ "art_floor": [
+  [
+   300,
+   395,
+   950,
+   455
+  ]
+ ],
+ "face_h": 300,
+ "walk_poly": [],
+ "south_rim": 850,
+ "props": [
+  {
+   "label": "PODIUM",
+   "kind": "furn",
+   "rect": [
+    1069,
+    314,
+    137,
+    152
+   ],
+   "coll": [
+    1075,
+    320,
+    125,
+    140
+   ]
+  },
+  {
+   "label": "pillar",
+   "kind": "furn",
+   "rect": [
+    264,
+    694,
+    92,
+    162
+   ],
+   "coll": [
+    270,
+    700,
+    80,
+    150
+   ]
+  },
+  {
+   "label": "pillar",
+   "kind": "furn",
+   "rect": [
+    1184,
+    694,
+    92,
+    162
+   ],
+   "coll": [
+    1190,
+    700,
+    80,
+    150
+   ]
+  }
+ ],
+ "decor": [
+  {
+   "label": "projector screen",
+   "rect": [
+    470,
+    98,
+    600,
+    240
+   ]
+  },
+  {
+   "label": "flag",
+   "rect": [
+    360,
+    250,
+    70,
+    150
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    540,
+    560
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": [
+    540.0,
+    520.0
+   ]
+  },
+  {
+   "at": [
+    685,
+    560
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": [
+    685.0,
+    520.0
+   ]
+  },
+  {
+   "at": [
+    850,
+    560
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": [
+    850.0,
+    520.0
+   ]
+  },
+  {
+   "at": [
+    995,
+    560
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": [
+    995.0,
+    520.0
+   ]
+  },
+  {
+   "at": [
+    545,
+    690
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": [
+    545.0,
+    650.0
+   ]
+  },
+  {
+   "at": [
+    685,
+    690
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": [
+    685.0,
+    650.0
+   ]
+  },
+  {
+   "at": [
+    850,
+    690
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": [
+    850.0,
+    650.0
+   ]
+  },
+  {
+   "at": [
+    990,
+    690
+   ],
+   "face": 0.0,
+   "group": "brief",
+   "approach": [
+    990.0,
+    650.0
+   ]
+  }
+ ],
+ "stands": [],
+ "uses": [],
+ "doors": [
+  {
+   "id": "lounge",
+   "label": "LOBBY",
+   "leads": "the lobby",
+   "side": "S",
+   "c": 765,
+   "w": 110,
+   "line": 850,
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    710.0,
+    846,
+    110,
+    22
+   ],
+   "gate": [
+    720,
+    845,
+    90,
+    105
+   ],
+   "trigger": [
+    685.0,
+    780,
+    160,
+    70
+   ],
+   "heavy": false,
+   "to": "lounge",
+   "to_door": "briefing"
+  }
+ ],
+ "signs": [],
+ "zones": [],
+ "floor_marks": [],
+ "plants": [
+  [
+   330,
+   820
+  ],
+  [
+   1220,
+   820
+  ]
+ ],
+ "lamps": [
+  [
+   330,
+   395
+  ],
+  [
+   1220,
+   395
+  ]
+ ],
+ "spawns": [
+  [
+   765,
+   800
+  ]
+ ],
+ "keep_clear": [],
+ "tv_at": null,
+ "plan_issues": []
+}

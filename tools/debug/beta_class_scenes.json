@@ -1,0 +1,109 @@
+{
+ "_doc": "NEW BETA CLASSES: the example mod's two among the game's own (tools/beta_class_test.gd).",
+ "presets": [
+  {
+   "id": "beta_class",
+   "category": "FPS / PERFORMANCE",
+   "name": "beta_class",
+   "about": "tools: NEW BETA CLASSES (beta_class_test)",
+   "zone": "dustbowl_flat",
+   "start": {
+    "x": 0,
+    "z": 6000,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 300,
+     "at": [
+      0,
+      260
+     ],
+     "spread": 60,
+     "active": true,
+     "classes": {
+      "example_runner": 0.5
+     }
+    },
+    {
+     "kind": "grappler",
+     "count": 24,
+     "at": [
+      40,
+      220
+     ],
+     "spread": 50,
+     "active": true,
+     "classes": {
+      "example_bulwark": 0.5
+     }
+    },
+    {
+     "kind": "warrior",
+     "count": 60,
+     "at": [
+      -60,
+      240
+     ],
+     "spread": 40,
+     "active": true
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      900
+     ],
+     "spread": 60,
+     "active": true
+    },
+    {
+     "kind": "laser",
+     "count": 4,
+     "at": [
+      0,
+      2500
+     ],
+     "spread": 60,
+     "active": true
+    },
+    {
+     "kind": "tank",
+     "count": 40,
+     "at": [
+      1800,
+      2500
+     ],
+     "spread": 60,
+     "active": false,
+     "classes": {
+      "example_runner": 0.5
+     }
+    },
+    {
+     "kind": "grappler",
+     "count": 20,
+     "at": [
+      -1800,
+      2500
+     ],
+     "spread": 60,
+     "active": false,
+     "classes": {
+      "example_bulwark": 0.5
+     }
+    }
+   ],
+   "radio_script": false
+  }
+ ]
+}

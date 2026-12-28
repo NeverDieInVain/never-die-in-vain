@@ -1,0 +1,195 @@
+{
+ "_doc": "THE OTHER FLIGHT (scripts/other_wing.gd, docs/sortie_modules.md): CP's word to the player's flight about the second flight hunting the same Laser-class wave (st_ow_ prefix: the story's priority and crisis rules, Radio.tier), one take per callsign it can fly under (data/sorties/laserjagd/other_wing.json \"callsigns\": SHIDEN, OBORO). Calls to the flight (\"Taka, this is CP. Shiden's lost a machine.\"). CP's calls TO the other flight reuse the after-action's name-free bodies (st_sj_aa_cp_report / call1) behind CP's own callsign clip for it. The other flight's pilots speak the generated pilot pool's categories (data/pilot_pool.json) in their own voices. Record: node tools/voice/callsigns.mjs bodies --prefix st_ow_.",
+ "lines": {
+  "st_ow_cp_across_shiden": {
+   "speaker": "CP",
+   "tags": "[calm] [crisp]",
+   "ja": "シデン小隊が側面で防衛線を越えた。独自にレーザー級を狩る。",
+   "en": "Shiden Flight is across the line on your flank, and they'll hunt the Laser-class on their own.",
+   "say": "シデンしょうたいが側面でぼうえいせんを越えた。どくじにレーザーきゅうを狩る。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_ow_cp_contact_shiden": {
+   "speaker": "CP",
+   "tags": "[urgent] [shouting] [tense]",
+   "ja": "シデンが接敵！進路上で激しい抵抗！",
+   "en": "Shiden's in contact! Heavy resistance on their route!",
+   "say": "シデンがせってき！しんろじょうで、はげしいていこう！",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "salt": "3",
+   "intensity": "urgent"
+  },
+  "st_ow_cp_found_shiden": {
+   "speaker": "CP",
+   "tags": "[urgent] [excited] [crisp]",
+   "ja": "シデンがレーザー級を発見！位置をデータリンクに送った！行け！",
+   "en": "Shiden has eyes on the Laser-class! Their position's on your datalink! Go!",
+   "say": "シデンがレーザーきゅうをはっけん！位置をデータリンクに送った！行け！",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_ow_cp_loss_shiden": {
+   "speaker": "CP",
+   "tags": "[grim] [strained] [tense]",
+   "ja": "シデン、一機やられた。",
+   "en": "Shiden's lost a machine.",
+   "say": "シデン、いっき、やられた。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "salt": "2"
+  },
+  "st_ow_cp_pinned_shiden": {
+   "speaker": "CP",
+   "tags": "[grim] [urgent]",
+   "ja": "シデンは釘付けだ。突破できず、離脱する。奴らの分の群れも、お前たちが潰せ。",
+   "en": "Shiden's pinned down and can't get through, so they're breaking off. Their groups are yours now.",
+   "say": "シデンはくぎづけだ。とっぱできず、りだつする。奴らの分のむれも、お前たちが潰せ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_ow_cp_broken_shiden": {
+   "speaker": "CP",
+   "tags": "[grim] [urgent]",
+   "ja": "シデンの損害が大きすぎる。撤退する。奴らの分の群れも、お前たちが潰せ。",
+   "en": "Shiden's taken too many losses and they're pulling out, so their groups are yours now.",
+   "say": "シデンのそんがいが大きすぎる。てったいする。奴らの分のむれも、お前たちが潰せ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "salt": "2"
+  },
+  "st_ow_cp_gone_shiden": {
+   "speaker": "CP",
+   "tags": "[grim] [strained]",
+   "ja": "…シデンとの交信が途絶えた。全機だ。残った群れは、すべてお前たちが潰せ。",
+   "en": "...We've lost contact with Shiden. All of them. Every group left is yours.",
+   "say": "…シデンとのこうしんがとだえた。ぜんきだ。残ったむれは、すべてお前たちが潰せ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "salt": "2"
+  },
+  "st_ow_cp_gone_late_shiden": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…シデンを失った。四機ともだ。…飛び続けろ。",
+   "en": "...We've lost Shiden. All four of them. ...Keep flying.",
+   "say": "…シデンを失った。よんきともだ。…飛び続けろ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_ow_cp_out_shiden": {
+   "speaker": "CP",
+   "tags": "[calm] [relieved]",
+   "ja": "シデンが防衛線の内側に戻った。",
+   "en": "Shiden's back across the line.",
+   "say": "シデンがぼうえいせんの内側に戻った。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_ow_cp_across_oboro": {
+   "speaker": "CP",
+   "tags": "[calm] [crisp]",
+   "ja": "オボロ小隊が側面で防衛線を越えた。独自にレーザー級を狩る。",
+   "en": "Oboro Flight is across the line on your flank, and they'll hunt the Laser-class on their own.",
+   "say": "オボロしょうたいが側面でぼうえいせんを越えた。どくじにレーザーきゅうを狩る。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_ow_cp_contact_oboro": {
+   "speaker": "CP",
+   "tags": "[urgent] [shouting] [tense]",
+   "ja": "オボロが接敵！進路上で激しい抵抗！",
+   "en": "Oboro's in contact! Heavy resistance on their route!",
+   "say": "オボロがせってき！しんろじょうで、はげしいていこう！",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "salt": "3",
+   "intensity": "urgent"
+  },
+  "st_ow_cp_found_oboro": {
+   "speaker": "CP",
+   "tags": "[urgent] [excited] [crisp]",
+   "ja": "オボロがレーザー級を発見！位置をデータリンクに送った！行け！",
+   "en": "Oboro has eyes on the Laser-class! Their position's on your datalink! Go!",
+   "say": "オボロがレーザーきゅうをはっけん！位置をデータリンクに送った！行け！",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "salt": "2"
+  },
+  "st_ow_cp_loss_oboro": {
+   "speaker": "CP",
+   "tags": "[grim] [strained] [tense]",
+   "ja": "オボロ、一機やられた。",
+   "en": "Oboro's lost a machine.",
+   "say": "オボロ、いっき、やられた。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "salt": "2"
+  },
+  "st_ow_cp_pinned_oboro": {
+   "speaker": "CP",
+   "tags": "[grim] [urgent]",
+   "ja": "オボロは釘付けだ。突破できず、離脱する。奴らの分の群れも、お前たちが潰せ。",
+   "en": "Oboro's pinned down and can't get through, so they're breaking off. Their groups are yours now.",
+   "say": "オボロはくぎづけだ。とっぱできず、りだつする。奴らの分のむれも、お前たちが潰せ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "salt": "2"
+  },
+  "st_ow_cp_broken_oboro": {
+   "speaker": "CP",
+   "tags": "[grim] [urgent]",
+   "ja": "オボロの損害が大きすぎる。撤退する。奴らの分の群れも、お前たちが潰せ。",
+   "en": "Oboro's taken too many losses and they're pulling out, so their groups are yours now.",
+   "say": "オボロのそんがいが大きすぎる。てったいする。奴らの分のむれも、お前たちが潰せ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_ow_cp_gone_oboro": {
+   "speaker": "CP",
+   "tags": "[grim] [strained]",
+   "ja": "…オボロとの交信が途絶えた。全機だ。残った群れは、すべてお前たちが潰せ。",
+   "en": "...We've lost contact with Oboro. All of them. Every group left is yours.",
+   "say": "…オボロとのこうしんがとだえた。ぜんきだ。残ったむれは、すべてお前たちが潰せ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_ow_cp_gone_late_oboro": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…オボロを失った。四機ともだ。…飛び続けろ。",
+   "en": "...We've lost Oboro. All four of them. ...Keep flying.",
+   "say": "…オボロを失った。よんきともだ。…飛び続けろ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_ow_cp_out_oboro": {
+   "speaker": "CP",
+   "tags": "[calm] [relieved]",
+   "ja": "オボロが防衛線の内側に戻った。",
+   "en": "Oboro's back across the line.",
+   "say": "オボロがぼうえいせんの内側に戻った。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  }
+ }
+}

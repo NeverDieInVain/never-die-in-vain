@@ -1,0 +1,289 @@
+{
+ "stage": "exit",
+ "id": "hold",
+ "name": "FALL BACK AND HOLD THE LINE",
+ "about": "No bombers today. Back to the line you crossed and hold a position on it with the army until relieved: the herds that screened the Laser-class come on behind you. The supply check runs throughout: dry, and the SL pulls the flight out (pointless with no ammo).",
+ "threat": 3,
+ "weight": {
+  "all": 0
+ },
+ "excludes": [
+  "extra:help"
+ ],
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:front.hold"
+ },
+ "facts": [
+  {
+   "en": "EXIT: HOLD THE LINE",
+   "ja": "離脱：防衛線で持久",
+   "when": "brief"
+  }
+ ],
+ "formations": [
+  {
+   "group": "hold_wave",
+   "at": "role:front.assault_far",
+   "rx": 420.0,
+   "rz": 160.0,
+   "count": 420,
+   "asleep": true,
+   "drift": 0.0,
+   "assault": true,
+   "assault_speed": 16.0,
+   "mix": {
+    "tank": 0.55,
+    "warrior": 0.28,
+    "grappler": 0.1,
+    "destroyer": 0.07
+   }
+  },
+  {
+   "group": "hold_wave2",
+   "at": "role:front.assault",
+   "rx": 380.0,
+   "rz": 150.0,
+   "count": 320,
+   "asleep": true,
+   "drift": 0.0,
+   "assault": true,
+   "assault_speed": 18.0,
+   "mix": {
+    "tank": 0.5,
+    "warrior": 0.3,
+    "grappler": 0.12,
+    "destroyer": 0.08
+   }
+  }
+ ],
+ "briefing": [
+  {
+   "line": "sj_b_hold",
+   "title": "EXIT - HOLD THE LINE",
+   "chip": 5,
+   "cam": {
+    "fit": [
+     "role:nest.sector",
+     "role:front.hold"
+    ],
+    "pad": 1200
+   },
+   "do": [
+    {
+     "t": "route",
+     "id": "out",
+     "pts": [
+      "role:nest.sector",
+      "role:front.hold"
+     ],
+     "col": "cyan",
+     "dashed": true,
+     "flight": 4,
+     "label": "BACK TO THE LINE",
+     "secs": 2.0
+    },
+    {
+     "t": "mark",
+     "at": "role:front.hold",
+     "kind": "rally",
+     "label": "HOLD HERE TILL RELIEVED"
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "exit_hold",
+   "objective": "FALL BACK TO THE LINE",
+   "key": "FOLLOW TAKA-1 - NOE",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "role:nest.c",
+   "start_heading": "role:front.hold",
+   "lead": {
+    "mode": "route",
+    "to": "role:front.hold",
+    "via": [
+     "role:exit.extract"
+    ],
+    "speed": 140.0,
+    "agl": 12.0
+   },
+   "cues": [
+    [
+     0.3,
+     "urgent",
+     "st_sj_cp_holdline"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_01_back"
+    ]
+   ],
+   "until": {
+    "arrive": 350.0
+   },
+   "next": "exit_hold_fight"
+  },
+  {
+   "id": "exit_hold_fight",
+   "objective": "HOLD THE LINE TILL RELIEVED",
+   "key": "JUMP MODE - ON THE LINE",
+   "waypoint": "role:front.hold",
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "HOLD",
+   "pilot": "fight",
+   "start": "role:front.hold",
+   "start_heading": "role:front.hold_watch",
+   "lead": {
+    "mode": "hold",
+    "to": "role:front.hold"
+   },
+   "cues": [
+    [
+     0.0,
+     "wake",
+     "hold_wave"
+    ],
+    [
+     0.0,
+     "advance",
+     "hold_wave",
+     "role:front.hold",
+     0.0,
+     1000.0,
+     1100.0
+    ],
+    [
+     0.0,
+     "supply_watch",
+     true
+    ],
+    [
+     0.0,
+     "relief",
+     "role:front.hold",
+     "role:front.approach"
+    ],
+    [
+     1.0,
+     "urgent",
+     "st_sj_ln_here"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_01_hold"
+    ],
+    [
+     55.0,
+     "wake",
+     "hold_wave2"
+    ],
+    [
+     55.0,
+     "advance",
+     "hold_wave2",
+     "role:front.hold",
+     0.0,
+     1300.0,
+     1400.0
+    ],
+    [
+     56.0,
+     "urgent",
+     "st_sj_ln_more"
+    ]
+   ],
+   "until": {
+    "relief": "exit_hold_relieved",
+    "recalled": "exit_hold_recall"
+   },
+   "next": "exit_hold_relieved"
+  },
+  {
+   "id": "exit_hold_relieved",
+   "objective": "RELIEVED",
+   "key": "",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "role:front.hold",
+   "start_heading": "role:front.c",
+   "lead": {
+    "mode": "hold",
+    "to": "role:front.hold"
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "mark_end",
+     "B"
+    ],
+    [
+     0.5,
+     "say",
+     "st_sj_ln_relieved"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_sj_01_ok"
+    ]
+   ],
+   "until": {
+    "cues": 0.8,
+    "t": 20.0
+   },
+   "next": "@next"
+  },
+  {
+   "id": "exit_hold_recall",
+   "objective": "RECALLED - OUT OF THE FIGHT",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "role:front.hold",
+   "start_heading": "role:front.c",
+   "lead": {
+    "mode": "route",
+    "to": "role:front.c",
+    "speed": 60.0,
+    "agl": 14.0
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "mark_end",
+     "R"
+    ],
+    [
+     0.5,
+     "say",
+     "st_sj_ln_dry"
+    ]
+   ],
+   "until": {
+    "cues": 0.8,
+    "t": 20.0
+   },
+   "next": "@next"
+  }
+ ],
+ "_retired": "Retired from the rotation 2026-10-19 (the Developer: every ending pays off with the bombing run): weight 0 at every grade; kept, flyable by a forced roll."
+}

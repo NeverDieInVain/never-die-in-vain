@@ -1,0 +1,1257 @@
+{
+ "fixed": [
+  {
+   "room": "hub",
+   "n": 1,
+   "name": "nw_alcove_floor",
+   "box": [
+    252,
+    188,
+    70,
+    104
+   ],
+   "kind": "smear (a blurred, hard-edged floor block in the painting)",
+   "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+   "before": "docs/media/hub3d/seams/seam_01_nw_alcove_floor.png",
+   "after": "docs/media/hub3d/seams/seam_01_nw_alcove_floor.png",
+   "crop": "docs\\media\\hub3d\\seams\\seam_01_nw_alcove_floor.png"
+  },
+  {
+   "room": "hub",
+   "n": 2,
+   "name": "quarters_nook_wall",
+   "box": [
+    98,
+    352,
+    170,
+    110
+   ],
+   "kind": "streaks and a hard-edged lighter panel (an old row-filled repaint)",
+   "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+   "before": "docs/media/hub3d/seams/seam_02_quarters_nook_wall.png",
+   "after": "docs/media/hub3d/seams/seam_02_quarters_nook_wall.png",
+   "crop": "docs\\media\\hub3d\\seams\\seam_02_quarters_nook_wall.png"
+  },
+  {
+   "room": "hub",
+   "n": 3,
+   "name": "ne_nook_wall_and_floor",
+   "box": [
+    1178,
+    58,
+    167,
+    280
+   ],
+   "kind": "a flat featureless wall band and a lighter floor block cutting the yellow lane (an old repaint of the nook)",
+   "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+   "before": "docs/media/hub3d/seams/seam_03_ne_nook_wall_and_floor.png",
+   "after": "docs/media/hub3d/seams/seam_03_ne_nook_wall_and_floor.png",
+   "crop": "docs\\media\\hub3d\\seams\\seam_03_ne_nook_wall_and_floor.png"
+  },
+  {
+   "room": "hub",
+   "n": 4,
+   "name": "west_wall_by_tv",
+   "box": [
+    52,
+    560,
+    56,
+    230
+   ],
+   "kind": "a horizontal paste edge on the west wall's top and face at y 746 and a plain repainted band above it",
+   "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+   "before": "docs/media/hub3d/seams/seam_04_west_wall_by_tv.png",
+   "after": "docs/media/hub3d/seams/seam_04_west_wall_by_tv.png",
+   "crop": "docs\\media\\hub3d\\seams\\seam_04_west_wall_by_tv.png"
+  },
+  {
+   "room": "hub",
+   "n": 5,
+   "name": "sofa_corner_step",
+   "box": [
+    182,
+    520,
+    326,
+    50
+   ],
+   "kind": "a brightness step and a doubled grid line at the sofa corner repaint's top edge (y 545)",
+   "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+   "before": "docs/media/hub3d/seams/seam_05_sofa_corner_step.png",
+   "after": "docs/media/hub3d/seams/seam_05_sofa_corner_step.png",
+   "crop": "docs\\media\\hub3d\\seams\\seam_05_sofa_corner_step.png"
+  },
+  {
+   "room": "hub",
+   "n": 6,
+   "name": "mess_mat_top",
+   "box": [
+    578,
+    355,
+    379,
+    235
+   ],
+   "kind": "ghost blocks and stripes in the mess mat (the old, bigger table's chairs and shadows half painted out)",
+   "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+   "before": "docs/media/hub3d/seams/seam_06_mess_mat_top.png",
+   "after": "docs/media/hub3d/seams/seam_06_mess_mat_top.png",
+   "crop": "docs\\media\\hub3d\\seams\\seam_06_mess_mat_top.png"
+  },
+  {
+   "room": "hub",
+   "n": 7,
+   "name": "mess_mat_bottom",
+   "box": [
+    578,
+    590,
+    379,
+    110
+   ],
+   "kind": "ghost blocks in the mess mat and chair-leg ghosts on its south border",
+   "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+   "before": "docs/media/hub3d/seams/seam_07_mess_mat_bottom.png",
+   "after": "docs/media/hub3d/seams/seam_07_mess_mat_bottom.png",
+   "crop": "docs\\media\\hub3d\\seams\\seam_07_mess_mat_bottom.png"
+  },
+  {
+   "room": "hub",
+   "n": 8,
+   "name": "hall_apron",
+   "box": [
+    302,
+    928,
+    186,
+    44
+   ],
+   "kind": "smear (the apron where the HALL OF HEROES sign used to be: no tile grid)",
+   "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+   "before": "docs/media/hub3d/seams/seam_08_hall_apron.png",
+   "after": "docs/media/hub3d/seams/seam_08_hall_apron.png",
+   "crop": "docs\\media\\hub3d\\seams\\seam_08_hall_apron.png"
+  },
+  {
+   "room": "hub",
+   "n": 9,
+   "name": "east_wall_patch_by_jukebox",
+   "box": [
+    1410,
+    700,
+    42,
+    92
+   ],
+   "kind": "a lighter, soft-edged rectangle on the east wall's base and the floor beside it (an old paint-out where the first jukebox sprite stood)",
+   "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+   "before": "docs/media/hub3d/seams/seam_09_east_wall_patch_by_jukebox.png",
+   "after": "docs/media/hub3d/seams/seam_09_east_wall_patch_by_jukebox.png",
+   "crop": "docs\\media\\hub3d\\seams\\seam_09_east_wall_patch_by_jukebox.png"
+  },
+  {
+   "room": "hub",
+   "n": 10,
+   "name": "west_walkway",
+   "box": [
+    108,
+    526,
+    74,
+    274
+   ],
+   "kind": "brightness steps: the walkway between the west wall and the sofa corner's mat is a lighter repainted strip, hard-edged at its top (y 545) and along x 175, with a lane fragment ending in it",
+   "fix": "GPT repaint of the masked area (registered, drift-checked outside it), Poisson-blended in",
+   "before": "docs/media/hub3d/seams/seam_10_west_walkway.png",
+   "after": "docs/media/hub3d/seams/seam_10_west_walkway.png",
+   "crop": "docs\\media\\hub3d\\seams\\seam_10_west_walkway.png"
+  },
+  {
+   "room": "briefing",
+   "n": 1,
+   "name": "centre_floor_ghosts",
+   "box": [
+    440,
+    390,
+    650,
+    450
+   ],
+   "kind": "ghost edges / patch edges: leftovers of the removed chair rows (ghost rectangles, blotches, broken dark and yellow line fragments), ragged lane lines",
+   "fix": "GPT clean-up of the centre floor at 2x (centre_floor, drift 5.7), the emblem kept exactly; the lane brackets crisp on the same path",
+   "before": "docs/media/rooms3d/briefing/seams/seam_01_centre_floor_ghosts.png (left half)",
+   "after": "docs/media/rooms3d/briefing/seams/seam_01_centre_floor_ghosts.png (right half)",
+   "crop": "docs\\media\\rooms3d\\briefing\\seams\\seam_01_centre_floor_ghosts.png"
+  },
+  {
+   "room": "classroom",
+   "n": 1,
+   "name": "se-planter-ring",
+   "box": [
+    1163,
+    700,
+    95,
+    155
+   ],
+   "kind": "prop-to-shell edge (a lighter notch over the fern's top and a hard step where the new planter's shadow ring met the floor)",
+   "fix": "GPT repaint of the floor and soft shadow round the planter (registered, drift-checked, membrane-blended to the floor round it)",
+   "before": "docs/media/rooms3d/classroom/seams/seam_01_se-planter-ring.png#left",
+   "after": "docs/media/rooms3d/classroom/seams/seam_01_se-planter-ring.png#right",
+   "crop": "docs\\media\\rooms3d\\classroom\\seams\\seam_01_se-planter-ring.png"
+  },
+  {
+   "room": "classroom",
+   "n": 2,
+   "name": "sw-planter-ring",
+   "box": [
+    283,
+    698,
+    88,
+    157
+   ],
+   "kind": "prop-to-shell edge (a hard step where the new planter's shadow ring met the floor)",
+   "fix": "GPT repaint of the floor and soft shadow round the planter (registered, drift-checked, membrane-blended)",
+   "before": "docs/media/rooms3d/classroom/seams/seam_02_sw-planter-ring.png#left",
+   "after": "docs/media/rooms3d/classroom/seams/seam_02_sw-planter-ring.png#right",
+   "crop": "docs\\media\\rooms3d\\classroom\\seams\\seam_02_sw-planter-ring.png"
+  },
+  {
+   "room": "classroom",
+   "n": 3,
+   "name": "north-wall-foot-blobs-w",
+   "box": [
+    481,
+    394,
+    59,
+    13
+   ],
+   "kind": "earlier edit's patch (a53724af floor fix): dark blotches at the north wall's foot where an orange light spill was painted out",
+   "fix": "each row from the plain wall foot and floor beside it (exact pixels)",
+   "before": "docs/media/rooms3d/classroom/seams/seam_03_north-wall-foot-blobs-w.png#left",
+   "after": "docs/media/rooms3d/classroom/seams/seam_03_north-wall-foot-blobs-w.png#right",
+   "crop": "docs\\media\\rooms3d\\classroom\\seams\\seam_03_north-wall-foot-blobs-w.png"
+  },
+  {
+   "room": "classroom",
+   "n": 4,
+   "name": "north-wall-foot-blob-e",
+   "box": [
+    1000,
+    394,
+    30,
+    13
+   ],
+   "kind": "earlier edit's patch (a53724af floor fix): a dark blotch at the north wall's foot",
+   "fix": "each row from the plain wall foot and floor beside it (exact pixels)",
+   "before": "docs/media/rooms3d/classroom/seams/seam_04_north-wall-foot-blob-e.png#left",
+   "after": "docs/media/rooms3d/classroom/seams/seam_04_north-wall-foot-blob-e.png#right",
+   "crop": "docs\\media\\rooms3d\\classroom\\seams\\seam_04_north-wall-foot-blob-e.png"
+  },
+  {
+   "room": "classroom",
+   "n": 5,
+   "name": "north-wall-foot-seams",
+   "box": [
+    484,
+    395,
+    46,
+    12
+   ],
+   "kind": "(part of seams 3 and 4: the floor's grid lines up to the wall)",
+   "fix": "the grid lines continued straight up from just below (exact pixels)",
+   "before": "docs/media/rooms3d/classroom/seams/seam_05_north-wall-foot-seams.png#left",
+   "after": "docs/media/rooms3d/classroom/seams/seam_05_north-wall-foot-seams.png#right",
+   "crop": "docs\\media\\rooms3d\\classroom\\seams\\seam_05_north-wall-foot-seams.png"
+  },
+  {
+   "room": "hangar",
+   "n": 1,
+   "name": "west_partition_strip",
+   "box": [
+    190,
+    720,
+    140,
+    220
+   ],
+   "kind": "paint-out join / flat patch: the old partition's strip left as a flat blurred panel with straight-down lane lines that jog against the slanting lanes north of it",
+   "fix": "GPT repaint of the painting (picture_gpt.py w_strip + w_strip_foot, registered, drift 3.5 / 5.0), Poisson-matched at the edge; the lanes run on at their slant",
+   "before": "docs/media/rooms3d/hangar/seams/seam_01_west_partition_strip.png (left half)",
+   "after": "docs/media/rooms3d/hangar/seams/seam_01_west_partition_strip.png (right half)",
+   "crop": "docs\\media\\rooms3d\\hangar\\seams\\seam_01_west_partition_strip.png"
+  },
+  {
+   "room": "hangar",
+   "n": 2,
+   "name": "east_partition_strip",
+   "box": [
+    1225,
+    700,
+    140,
+    240
+   ],
+   "kind": "paint-out join / flat patch with a dark side panel and a vertical dark stripe",
+   "fix": "GPT repaint (e_strip + e_strip_edge, drift 3.2 / 3.9), Poisson-matched",
+   "before": "docs/media/rooms3d/hangar/seams/seam_02_east_partition_strip.png (left half)",
+   "after": "docs/media/rooms3d/hangar/seams/seam_02_east_partition_strip.png (right half)",
+   "crop": "docs\\media\\rooms3d\\hangar\\seams\\seam_02_east_partition_strip.png"
+  },
+  {
+   "room": "hangar",
+   "n": 3,
+   "name": "bay_floor_patch",
+   "box": [
+    596,
+    290,
+    344,
+    270
+   ],
+   "kind": "brightness step: a blocky, staircase-edged lighter patch in the TSF bay floor",
+   "fix": "GPT clean-up of the bay floor (bay_floor, drift 8.9), emblem, stars and centre line kept exactly",
+   "before": "docs/media/rooms3d/hangar/seams/seam_03_bay_floor_patch.png (left half)",
+   "after": "docs/media/rooms3d/hangar/seams/seam_03_bay_floor_patch.png (right half)",
+   "crop": "docs\\media\\rooms3d\\hangar\\seams\\seam_03_bay_floor_patch.png"
+  },
+  {
+   "room": "hangar",
+   "n": 4,
+   "name": "west_crate_row_halo",
+   "box": [
+    264,
+    790,
+    384,
+    170
+   ],
+   "kind": "ghost edges / halo: a translucent dark band and ghost crate tops above the row, a hard rectangle of shadow round it",
+   "fix": "GPT clean-up (w_row, drift 5.2; the first two takes brightened the floor and were rejected)",
+   "before": "docs/media/rooms3d/hangar/seams/seam_04_west_crate_row_halo.png (left half)",
+   "after": "docs/media/rooms3d/hangar/seams/seam_04_west_crate_row_halo.png (right half)",
+   "crop": "docs\\media\\rooms3d\\hangar\\seams\\seam_04_west_crate_row_halo.png"
+  },
+  {
+   "room": "hangar",
+   "n": 5,
+   "name": "workbench_halo",
+   "box": [
+    884,
+    790,
+    384,
+    170
+   ],
+   "kind": "ghost edges / halo: a translucent frame round the workbench and its cases, a hard-edged shadow rectangle",
+   "fix": "GPT clean-up (e_row, drift 9.2)",
+   "before": "docs/media/rooms3d/hangar/seams/seam_05_workbench_halo.png (left half)",
+   "after": "docs/media/rooms3d/hangar/seams/seam_05_workbench_halo.png (right half)",
+   "crop": "docs\\media\\rooms3d\\hangar\\seams\\seam_05_workbench_halo.png"
+  },
+  {
+   "room": "hangar",
+   "n": 6,
+   "name": "faded_cases_w",
+   "box": [
+    370,
+    670,
+    140,
+    90
+   ],
+   "kind": "ghost prop: a case group drawn half-transparent (the floor shows through)",
+   "fix": "GPT repaint as solid cases (w_mid, drift 3.0)",
+   "before": "docs/media/rooms3d/hangar/seams/seam_06_faded_cases_w.png (left half)",
+   "after": "docs/media/rooms3d/hangar/seams/seam_06_faded_cases_w.png (right half)",
+   "crop": "docs\\media\\rooms3d\\hangar\\seams\\seam_06_faded_cases_w.png"
+  },
+  {
+   "room": "hangar",
+   "n": 7,
+   "name": "faded_cases_e",
+   "box": [
+    1020,
+    670,
+    120,
+    90
+   ],
+   "kind": "ghost prop: a case group drawn half-transparent",
+   "fix": "GPT repaint as solid cases (e_mid, drift 4.5)",
+   "before": "docs/media/rooms3d/hangar/seams/seam_07_faded_cases_e.png (left half)",
+   "after": "docs/media/rooms3d/hangar/seams/seam_07_faded_cases_e.png (right half)",
+   "crop": "docs\\media\\rooms3d\\hangar\\seams\\seam_07_faded_cases_e.png"
+  },
+  {
+   "room": "hangar",
+   "n": 8,
+   "name": "faded_crates_sw",
+   "box": [
+    150,
+    930,
+    140,
+    94
+   ],
+   "kind": "ghost prop: the foreground crates at the bottom edge drawn faded",
+   "fix": "GPT repaint as solid crates (ghost_sw, drift 3.9)",
+   "before": "docs/media/rooms3d/hangar/seams/seam_08_faded_crates_sw.png (left half)",
+   "after": "docs/media/rooms3d/hangar/seams/seam_08_faded_crates_sw.png (right half)",
+   "crop": "docs\\media\\rooms3d\\hangar\\seams\\seam_08_faded_crates_sw.png"
+  },
+  {
+   "room": "hangar",
+   "n": 9,
+   "name": "faded_crates_se",
+   "box": [
+    1245,
+    930,
+    140,
+    94
+   ],
+   "kind": "ghost prop: the foreground crates at the bottom edge drawn faded",
+   "fix": "GPT repaint as solid crates (ghost_se, drift 3.5)",
+   "before": "docs/media/rooms3d/hangar/seams/seam_09_faded_crates_se.png (left half)",
+   "after": "docs/media/rooms3d/hangar/seams/seam_09_faded_crates_se.png (right half)",
+   "crop": "docs\\media\\rooms3d\\hangar\\seams\\seam_09_faded_crates_se.png"
+  },
+  {
+   "room": "office",
+   "n": 1,
+   "name": "bookcase-shadow-step",
+   "box": [
+    290,
+    390,
+    90,
+    440
+   ],
+   "kind": "brightness step (the old bookcase's shadow taken out beside the cabinets' kept one)",
+   "fix": "the painting's own floor (with its shadow) back round the new bookcase",
+   "before": "docs/media/rooms3d/office/seams/seam_01_bookcase-shadow-step.png#left",
+   "after": "docs/media/rooms3d/office/seams/seam_01_bookcase-shadow-step.png#right",
+   "crop": "docs\\media\\rooms3d\\office\\seams\\seam_01_bookcase-shadow-step.png"
+  },
+  {
+   "room": "office",
+   "n": 4,
+   "name": "south-wall-cap-patch",
+   "box": [
+    136,
+    812,
+    200,
+    98
+   ],
+   "kind": "paint-out join (lighter and darker blocks on the south wall's cap and face where the old bookcase's hole was)",
+   "fix": "the painting's own clean wall cap and face (exact)",
+   "before": "docs/media/rooms3d/office/seams/seam_04_south-wall-cap-patch.png#left",
+   "after": "docs/media/rooms3d/office/seams/seam_04_south-wall-cap-patch.png#right",
+   "crop": "docs\\media\\rooms3d\\office\\seams\\seam_04_south-wall-cap-patch.png"
+  },
+  {
+   "room": "office",
+   "n": 6,
+   "name": "west-wall-step-at-cabinets",
+   "box": [
+    150,
+    352,
+    64,
+    80
+   ],
+   "kind": "paint-out join (the wall face and its cap jog sideways and change shade at the row where the old bookcase's top was)",
+   "fix": "GPT repaint (registered, drift-checked) of a band across the join, so the wall above runs into the wall below",
+   "before": "docs/media/rooms3d/office/seams/seam_06_west-wall-step-at-cabinets.png#left",
+   "after": "docs/media/rooms3d/office/seams/seam_06_west-wall-step-at-cabinets.png#right",
+   "crop": "docs\\media\\rooms3d\\office\\seams\\seam_06_west-wall-step-at-cabinets.png"
+  },
+  {
+   "room": "offices",
+   "n": 1,
+   "name": "lounge-door-lane-jog",
+   "box": [
+    495,
+    540,
+    50,
+    252
+   ],
+   "kind": "GPT patch edge (the LOUNGE side-door repaint, b497087d): the yellow lane jogs 4 px at the patch's top edge (y 556), a pale ghost of the old lane beside it, the tile seams beside it broken",
+   "fix": "the lane strip from the painting before the side-door repaint (a53724af: the lane straight there), exact pixels; GPT straightened the leaning lane and smeared blue in both takes: rejected",
+   "before": "docs/media/rooms3d/offices/seams/seam_01_lounge-door-lane-jog.png#left",
+   "after": "docs/media/rooms3d/offices/seams/seam_01_lounge-door-lane-jog.png#right",
+   "crop": "docs\\media\\rooms3d\\offices\\seams\\seam_01_lounge-door-lane-jog.png"
+  },
+  {
+   "room": "offices",
+   "n": 2,
+   "name": "lounge-sign-remnant",
+   "box": [
+    514,
+    552,
+    40,
+    50
+   ],
+   "kind": "(part of seam 1: the old LOUNGE plate and the lane jog just above and right of the new sign)",
+   "fix": "GPT repaint (registered, drift-checked, membrane-blended) of the small patch, the lane straight through it",
+   "before": "docs/media/rooms3d/offices/seams/seam_02_lounge-sign-remnant.png#left",
+   "after": "docs/media/rooms3d/offices/seams/seam_02_lounge-sign-remnant.png#right",
+   "crop": "docs\\media\\rooms3d\\offices\\seams\\seam_02_lounge-sign-remnant.png"
+  },
+  {
+   "room": "offices",
+   "n": 3,
+   "name": "lounge-door-foot-streaks",
+   "box": [
+    426,
+    784,
+    40,
+    30
+   ],
+   "kind": "GPT patch edge (the LOUNGE side door repaint stops above the wall's plinth: the old wall face shows through as streaks under the door panel)",
+   "fix": "the door panel continued down to the plinth along the wall's lean from its own painted rows (exact pixels)",
+   "before": "docs/media/rooms3d/offices/seams/seam_03_lounge-door-foot-streaks.png#left",
+   "after": "docs/media/rooms3d/offices/seams/seam_03_lounge-door-foot-streaks.png#right",
+   "crop": "docs\\media\\rooms3d\\offices\\seams\\seam_03_lounge-door-foot-streaks.png"
+  },
+  {
+   "room": "quarters",
+   "n": 0,
+   "name": "west door",
+   "box": [
+    16,
+    600,
+    166,
+    240
+   ],
+   "kind": "painting seam",
+   "fix": "GPT repaint of the patch, registered, drift 3.2",
+   "image": "seam_00_west_door.png",
+   "crop": "docs\\media\\rooms3d\\quarters\\seams\\seam_00_west_door.png"
+  },
+  {
+   "room": "quarters",
+   "n": 1,
+   "name": "east door",
+   "box": [
+    1424,
+    600,
+    106,
+    226
+   ],
+   "kind": "painting seam",
+   "fix": "GPT repaint of the patch, registered, drift 3.1",
+   "image": "seam_01_east_door.png",
+   "crop": "docs\\media\\rooms3d\\quarters\\seams\\seam_01_east_door.png"
+  },
+  {
+   "room": "quarters",
+   "n": 2,
+   "name": "west lane",
+   "box": [
+    76,
+    522,
+    96,
+    46
+   ],
+   "kind": "painting seam",
+   "fix": "GPT repaint of the patch, registered, drift 3.3",
+   "image": "seam_02_west_lane.png",
+   "crop": "docs\\media\\rooms3d\\quarters\\seams\\seam_02_west_lane.png"
+  },
+  {
+   "room": "quarters",
+   "n": 3,
+   "name": "east lane",
+   "box": [
+    1376,
+    545,
+    94,
+    23
+   ],
+   "kind": "painting seam",
+   "fix": "GPT repaint of the patch, registered, drift 4.8",
+   "image": "seam_03_east_lane.png",
+   "crop": "docs\\media\\rooms3d\\quarters\\seams\\seam_03_east_lane.png"
+  }
+ ],
+ "checked_not_seams": [
+  {
+   "room": "hub",
+   "n": 101,
+   "name": "pool_table_ring",
+   "box": [
+    1080,
+    560,
+    250,
+    180
+   ],
+   "kind": "not a seam",
+   "fix": "the pasted paint's ring meets the floor without a step; the tile grid runs straight through it (2x and contrast-stretched checked)",
+   "before": "docs/media/hub3d/seams/not_01_pool_table_ring.png",
+   "after": "docs/media/hub3d/seams/not_01_pool_table_ring.png",
+   "folder": "docs\\media\\hub3d\\seams"
+  },
+  {
+   "room": "hub",
+   "n": 102,
+   "name": "tv_floor_ring",
+   "box": [
+    120,
+    600,
+    60,
+    160
+   ],
+   "kind": "not a seam",
+   "fix": "the TV's own ring on the floor: no step against the floor round it (the wall beside it is seam 4)",
+   "before": "docs/media/hub3d/seams/not_02_tv_floor_ring.png",
+   "after": "docs/media/hub3d/seams/not_02_tv_floor_ring.png",
+   "folder": "docs\\media\\hub3d\\seams"
+  },
+  {
+   "room": "hub",
+   "n": 103,
+   "name": "floor_insignia",
+   "box": [
+    680,
+    240,
+    180,
+    100
+   ],
+   "kind": "not a seam",
+   "fix": "a faded insignia painted on the floor on purpose (a decal), not a repaint edge",
+   "before": "docs/media/hub3d/seams/not_03_floor_insignia.png",
+   "after": "docs/media/hub3d/seams/not_03_floor_insignia.png",
+   "folder": "docs\\media\\hub3d\\seams"
+  },
+  {
+   "room": "hub",
+   "n": 104,
+   "name": "posters_rosters_clock",
+   "box": [
+    130,
+    250,
+    520,
+    220
+   ],
+   "kind": "not a seam",
+   "fix": "the wall hangings' own outlines; the walls behind them continue cleanly",
+   "before": "docs/media/hub3d/seams/not_04_posters_rosters_clock.png",
+   "after": "docs/media/hub3d/seams/not_04_posters_rosters_clock.png",
+   "folder": "docs\\media\\hub3d\\seams"
+  },
+  {
+   "room": "hub",
+   "n": 105,
+   "name": "sofa_mat_borders",
+   "box": [
+    140,
+    545,
+    370,
+    255
+   ],
+   "kind": "not a seam",
+   "fix": "the yellow-bordered mat and its west lane line are painted features; only the top edge of that repaint steps (seam 5)",
+   "before": "docs/media/hub3d/seams/not_05_sofa_mat_borders.png",
+   "after": "docs/media/hub3d/seams/not_05_sofa_mat_borders.png",
+   "folder": "docs\\media\\hub3d\\seams"
+  },
+  {
+   "room": "hub",
+   "n": 106,
+   "name": "quarters_side_door_wall",
+   "box": [
+    40,
+    470,
+    60,
+    240
+   ],
+   "kind": "not a seam",
+   "fix": "the west wall's side door and lamp as redesigned: one continuous painting, no step",
+   "before": "docs/media/hub3d/seams/not_06_quarters_side_door_wall.png",
+   "after": "docs/media/hub3d/seams/not_06_quarters_side_door_wall.png",
+   "folder": "docs\\media\\hub3d\\seams"
+  },
+  {
+   "room": "hub",
+   "n": 107,
+   "name": "offices_east_wall",
+   "box": [
+    1420,
+    520,
+    60,
+    200
+   ],
+   "kind": "not a seam",
+   "fix": "the OFFICES door column as redesigned: continuous",
+   "before": "docs/media/hub3d/seams/not_07_offices_east_wall.png",
+   "after": "docs/media/hub3d/seams/not_07_offices_east_wall.png",
+   "folder": "docs\\media\\hub3d\\seams"
+  },
+  {
+   "room": "hub",
+   "n": 108,
+   "name": "ne_corridor_bench_nook",
+   "box": [
+    1290,
+    340,
+    125,
+    160
+   ],
+   "kind": "not a seam",
+   "fix": "fixed last round (the bench's decal); the painting there is the original",
+   "before": "docs/media/hub3d/seams/not_08_ne_corridor_bench_nook.png",
+   "after": "docs/media/hub3d/seams/not_08_ne_corridor_bench_nook.png",
+   "folder": "docs\\media\\hub3d\\seams"
+  },
+  {
+   "room": "hub",
+   "n": 109,
+   "name": "hangar_stairs_south_wall",
+   "box": [
+    540,
+    720,
+    960,
+    300
+   ],
+   "kind": "not a seam",
+   "fix": "the original painting, untouched by any repaint",
+   "before": "docs/media/hub3d/seams/not_09_hangar_stairs_south_wall.png",
+   "after": "docs/media/hub3d/seams/not_09_hangar_stairs_south_wall.png",
+   "folder": "docs\\media\\hub3d\\seams"
+  },
+  {
+   "room": "hub",
+   "n": 110,
+   "name": "mess_mat_border_corners",
+   "box": [
+    566,
+    340,
+    406,
+    372
+   ],
+   "kind": "not a seam",
+   "fix": "the yellow border itself runs clean; only the mat inside it is redone (seams 6 and 7)",
+   "before": "docs/media/hub3d/seams/not_10_mess_mat_border_corners.png",
+   "after": "docs/media/hub3d/seams/not_10_mess_mat_border_corners.png",
+   "folder": "docs\\media\\hub3d\\seams"
+  },
+  {
+   "room": "briefing",
+   "n": 2,
+   "name": "outer_lanes",
+   "box": [
+    320,
+    420,
+    40,
+    400
+   ],
+   "kind": "not a seam",
+   "fix": "the outer yellow lane lines either side are painted evenly enough; the 1:1 render matches",
+   "before": "docs/media/rooms3d/briefing/seams/seam_02_outer_lanes.png (left half)",
+   "after": "docs/media/rooms3d/briefing/seams/seam_02_outer_lanes.png (right half)",
+   "folder": "docs\\media\\rooms3d\\briefing\\seams"
+  },
+  {
+   "room": "briefing",
+   "n": 3,
+   "name": "podium_mic",
+   "box": [
+    1110,
+    290,
+    60,
+    40
+   ],
+   "kind": "not a seam",
+   "fix": "4 px over 4 levels at the podium's mic: a GPU texel tie, not a picture seam",
+   "before": "docs/media/rooms3d/briefing/seams/seam_03_podium_mic.png (left half)",
+   "after": "docs/media/rooms3d/briefing/seams/seam_03_podium_mic.png (right half)",
+   "folder": "docs\\media\\rooms3d\\briefing\\seams"
+  },
+  {
+   "room": "classroom",
+   "n": 6,
+   "name": "desk-floor",
+   "box": [
+    280,
+    380,
+    990,
+    490
+   ],
+   "kind": "not a seam",
+   "fix": "checked: last round's retouched floor round the desks, chairs, computers and stools: grid exact, no ghosts",
+   "before": "docs/media/rooms3d/classroom/seams/seam_06_desk-floor.png#left",
+   "after": "docs/media/rooms3d/classroom/seams/seam_06_desk-floor.png#right",
+   "folder": "docs\\media\\rooms3d\\classroom\\seams"
+  },
+  {
+   "room": "classroom",
+   "n": 7,
+   "name": "ne-poster-clock",
+   "box": [
+    1070,
+    50,
+    200,
+    250
+   ],
+   "kind": "not a seam",
+   "fix": "checked: last round's wall-panel rebuild round the poster and clock: continuous",
+   "before": "docs/media/rooms3d/classroom/seams/seam_07_ne-poster-clock.png#left",
+   "after": "docs/media/rooms3d/classroom/seams/seam_07_ne-poster-clock.png#right",
+   "folder": "docs\\media\\rooms3d\\classroom\\seams"
+  },
+  {
+   "room": "classroom",
+   "n": 8,
+   "name": "door-bay",
+   "box": [
+    600,
+    800,
+    320,
+    224
+   ],
+   "kind": "not a seam",
+   "fix": "checked: the south wall, the door bay and the lamp: continuous",
+   "before": "docs/media/rooms3d/classroom/seams/seam_08_door-bay.png#left",
+   "after": "docs/media/rooms3d/classroom/seams/seam_08_door-bay.png#right",
+   "folder": "docs\\media\\rooms3d\\classroom\\seams"
+  },
+  {
+   "room": "classroom",
+   "n": 9,
+   "name": "flag-and-crest",
+   "box": [
+    270,
+    60,
+    210,
+    370
+   ],
+   "kind": "not a seam",
+   "fix": "checked: the flag and crest against the north wall and floor: no halo",
+   "before": "docs/media/rooms3d/classroom/seams/seam_09_flag-and-crest.png#left",
+   "after": "docs/media/rooms3d/classroom/seams/seam_09_flag-and-crest.png#right",
+   "folder": "docs\\media\\rooms3d\\classroom\\seams"
+  },
+  {
+   "room": "hall",
+   "n": 1,
+   "name": "east_alcove_floor_edge",
+   "box": [
+    1240,
+    530,
+    80,
+    240
+   ],
+   "kind": "not a seam",
+   "fix": "the alcove's floor border (a painted step line), the same on the west side (x 247)",
+   "before": "docs/media/rooms3d/hall/seams/seam_01_east_alcove_floor_edge.png (left half)",
+   "after": "docs/media/rooms3d/hall/seams/seam_01_east_alcove_floor_edge.png (right half)",
+   "folder": "docs\\media\\rooms3d\\hall\\seams"
+  },
+  {
+   "room": "hall",
+   "n": 2,
+   "name": "floor_tile_variation",
+   "box": [
+    200,
+    530,
+    1140,
+    240
+   ],
+   "kind": "not a seam",
+   "fix": "the hall's worn dark floor tiles vary in tone by design; the grid lines are continuous",
+   "before": "docs/media/rooms3d/hall/seams/seam_02_floor_tile_variation.png (left half)",
+   "after": "docs/media/rooms3d/hall/seams/seam_02_floor_tile_variation.png (right half)",
+   "folder": "docs\\media\\rooms3d\\hall\\seams"
+  },
+  {
+   "room": "hall",
+   "n": 3,
+   "name": "south_wall_corners",
+   "box": [
+    330,
+    760,
+    90,
+    140
+   ],
+   "kind": "not a seam",
+   "fix": "the stepped corner pieces of the south wall's cap are drawn so; the 3D matches them (100 % within 4)",
+   "before": "docs/media/rooms3d/hall/seams/seam_03_south_wall_corners.png (left half)",
+   "after": "docs/media/rooms3d/hall/seams/seam_03_south_wall_corners.png (right half)",
+   "folder": "docs\\media\\rooms3d\\hall\\seams"
+  },
+  {
+   "room": "hall",
+   "n": 4,
+   "name": "candle_reflections",
+   "box": [
+    495,
+    546,
+    560,
+    66
+   ],
+   "kind": "not a seam",
+   "fix": "fixed earlier this round as glow decals (docs/media/rooms3d/hall/fixes/)",
+   "before": "docs/media/rooms3d/hall/seams/seam_04_candle_reflections.png (left half)",
+   "after": "docs/media/rooms3d/hall/seams/seam_04_candle_reflections.png (right half)",
+   "folder": "docs\\media\\rooms3d\\hall\\seams"
+  },
+  {
+   "room": "hangar",
+   "n": 10,
+   "name": "gantry_service_lanes",
+   "box": [
+    398,
+    330,
+    70,
+    270
+   ],
+   "kind": "not a seam",
+   "fix": "the dark service lanes beside the gantries are painted so (restored in the shell this round)",
+   "before": "docs/media/rooms3d/hangar/seams/seam_10_gantry_service_lanes.png (left half)",
+   "after": "docs/media/rooms3d/hangar/seams/seam_10_gantry_service_lanes.png (right half)",
+   "folder": "docs\\media\\rooms3d\\hangar\\seams"
+  },
+  {
+   "room": "hangar",
+   "n": 11,
+   "name": "a12_floor_letters",
+   "box": [
+    1150,
+    640,
+    130,
+    120
+   ],
+   "kind": "not a seam",
+   "fix": "a stencil marking, consistent with the room",
+   "before": "docs/media/rooms3d/hangar/seams/seam_11_a12_floor_letters.png (left half)",
+   "after": "docs/media/rooms3d/hangar/seams/seam_11_a12_floor_letters.png (right half)",
+   "folder": "docs\\media\\rooms3d\\hangar\\seams"
+  },
+  {
+   "room": "office",
+   "n": 7,
+   "name": "desk-floor",
+   "box": [
+    380,
+    240,
+    740,
+    420
+   ],
+   "kind": "not a seam",
+   "fix": "checked: last round's retouched floor under/round the desk, the chair and the rug: grid continuous, no light rectangle",
+   "before": "docs/media/rooms3d/office/seams/seam_07_desk-floor.png#left",
+   "after": "docs/media/rooms3d/office/seams/seam_07_desk-floor.png#right",
+   "folder": "docs\\media\\rooms3d\\office\\seams"
+  },
+  {
+   "room": "office",
+   "n": 8,
+   "name": "east-side",
+   "box": [
+    960,
+    140,
+    430,
+    700
+   ],
+   "kind": "not a seam",
+   "fix": "checked: console, plant, sofa, coffee table rings: no halos or steps",
+   "before": "docs/media/rooms3d/office/seams/seam_08_east-side.png#left",
+   "after": "docs/media/rooms3d/office/seams/seam_08_east-side.png#right",
+   "folder": "docs\\media\\rooms3d\\office\\seams"
+  },
+  {
+   "room": "office",
+   "n": 9,
+   "name": "north-strip",
+   "box": [
+    290,
+    170,
+    950,
+    160
+   ],
+   "kind": "not a seam",
+   "fix": "checked: flags, plants, her chair against the north wall: continuous",
+   "before": "docs/media/rooms3d/office/seams/seam_09_north-strip.png#left",
+   "after": "docs/media/rooms3d/office/seams/seam_09_north-strip.png#right",
+   "folder": "docs\\media\\rooms3d\\office\\seams"
+  },
+  {
+   "room": "office",
+   "n": 10,
+   "name": "west-wall-lamp-stretch",
+   "box": [
+    130,
+    640,
+    90,
+    180
+   ],
+   "kind": "not a seam",
+   "fix": "checked: the wall face by the lamp: the painting's own streaky panel, left as painted (two exact and two GPT repaints all read worse: rejected)",
+   "before": "docs/media/rooms3d/office/seams/seam_10_west-wall-lamp-stretch.png#left",
+   "after": "docs/media/rooms3d/office/seams/seam_10_west-wall-lamp-stretch.png#right",
+   "folder": "docs\\media\\rooms3d\\office\\seams"
+  },
+  {
+   "room": "offices",
+   "n": 4,
+   "name": "stores-door-and-plaques",
+   "box": [
+    670,
+    200,
+    220,
+    70
+   ],
+   "kind": "not a seam",
+   "fix": "checked: the a53724af wall-decoration edit (STORES hazard poster, crest plaque): the props cover their patches, the wall round them continuous",
+   "before": "docs/media/rooms3d/offices/seams/seam_04_stores-door-and-plaques.png#left",
+   "after": "docs/media/rooms3d/offices/seams/seam_04_stores-door-and-plaques.png#right",
+   "folder": "docs\\media\\rooms3d\\offices\\seams"
+  },
+  {
+   "room": "offices",
+   "n": 5,
+   "name": "east-wall-foot",
+   "box": [
+    1010,
+    540,
+    50,
+    70
+   ],
+   "kind": "not a seam",
+   "fix": "checked: the a53724af east wall foot edit: the floor tiles meet the wall cleanly",
+   "before": "docs/media/rooms3d/offices/seams/seam_05_east-wall-foot.png#left",
+   "after": "docs/media/rooms3d/offices/seams/seam_05_east-wall-foot.png#right",
+   "folder": "docs\\media\\rooms3d\\offices\\seams"
+  },
+  {
+   "room": "offices",
+   "n": 6,
+   "name": "bench-plant-cooler-board",
+   "box": [
+    600,
+    690,
+    440,
+    160
+   ],
+   "kind": "not a seam",
+   "fix": "checked: the south props' outlines and shadows against the shell: no halo, ring or cut shadow",
+   "before": "docs/media/rooms3d/offices/seams/seam_06_bench-plant-cooler-board.png#left",
+   "after": "docs/media/rooms3d/offices/seams/seam_06_bench-plant-cooler-board.png#right",
+   "folder": "docs\\media\\rooms3d\\offices\\seams"
+  },
+  {
+   "room": "offices",
+   "n": 7,
+   "name": "north-wall-door-sills",
+   "box": [
+    480,
+    330,
+    580,
+    70
+   ],
+   "kind": "not a seam",
+   "fix": "checked: the three door sills and the wall foot: continuous",
+   "before": "docs/media/rooms3d/offices/seams/seam_07_north-wall-door-sills.png#left",
+   "after": "docs/media/rooms3d/offices/seams/seam_07_north-wall-door-sills.png#right",
+   "folder": "docs\\media\\rooms3d\\offices\\seams"
+  },
+  {
+   "room": "quarters",
+   "n": 4,
+   "name": "north rug floor",
+   "box": [
+    860,
+    365,
+    200,
+    165
+   ],
+   "kind": "edit halo (minor)",
+   "fix": "floor round the north rug restored to the original painting's pixels (the rug itself kept)",
+   "image": null,
+   "folder": "docs\\media\\rooms3d\\quarters\\seams"
+  },
+  {
+   "room": "bedroom_1",
+   "n": 0,
+   "name": "whole room",
+   "box": [
+    430,
+    120,
+    680,
+    830
+   ],
+   "kind": "not a seam",
+   "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+   "image": null,
+   "folder": "docs\\media\\rooms3d\\quarters\\seams"
+  },
+  {
+   "room": "bedroom_2",
+   "n": 0,
+   "name": "whole room",
+   "box": [
+    430,
+    120,
+    680,
+    830
+   ],
+   "kind": "not a seam",
+   "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+   "image": null,
+   "folder": "docs\\media\\rooms3d\\quarters\\seams"
+  },
+  {
+   "room": "bedroom_3",
+   "n": 0,
+   "name": "whole room",
+   "box": [
+    430,
+    120,
+    680,
+    830
+   ],
+   "kind": "not a seam",
+   "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+   "image": null,
+   "folder": "docs\\media\\rooms3d\\quarters\\seams"
+  },
+  {
+   "room": "bedroom_4",
+   "n": 0,
+   "name": "whole room",
+   "box": [
+    430,
+    120,
+    680,
+    830
+   ],
+   "kind": "not a seam",
+   "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+   "image": null,
+   "folder": "docs\\media\\rooms3d\\quarters\\seams"
+  },
+  {
+   "room": "bedroom_5",
+   "n": 0,
+   "name": "whole room",
+   "box": [
+    430,
+    120,
+    680,
+    830
+   ],
+   "kind": "not a seam",
+   "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+   "image": null,
+   "folder": "docs\\media\\rooms3d\\quarters\\seams"
+  },
+  {
+   "room": "bedroom_6",
+   "n": 0,
+   "name": "whole room",
+   "box": [
+    430,
+    120,
+    680,
+    830
+   ],
+   "kind": "not a seam",
+   "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+   "image": null,
+   "folder": "docs\\media\\rooms3d\\quarters\\seams"
+  },
+  {
+   "room": "bedroom_7",
+   "n": 0,
+   "name": "whole room",
+   "box": [
+    430,
+    120,
+    680,
+    830
+   ],
+   "kind": "not a seam",
+   "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+   "image": null,
+   "folder": "docs\\media\\rooms3d\\quarters\\seams"
+  },
+  {
+   "room": "bedroom_8",
+   "n": 0,
+   "name": "whole room",
+   "box": [
+    430,
+    120,
+    680,
+    830
+   ],
+   "kind": "not a seam",
+   "fix": "checked at 2x with all props in place (live = painting within 4 levels, 99.997-99.999%): no visible seams; the only off pixels are single-pixel texel ties along a wall edge (row 268), invisible",
+   "image": null,
+   "folder": "docs\\media\\rooms3d\\quarters\\seams"
+  },
+  {
+   "room": "showers",
+   "n": 1,
+   "name": "clock-pillar",
+   "box": [
+    740,
+    160,
+    60,
+    70
+   ],
+   "kind": "not a seam",
+   "fix": "checked: the a53724af clock edit on the middle pillar: covered by the clock prop, the pillar's tiles continuous below it",
+   "before": "docs/media/rooms3d/showers/seams/seam_01_clock-pillar.png#left",
+   "after": "docs/media/rooms3d/showers/seams/seam_01_clock-pillar.png#right",
+   "folder": "docs\\media\\rooms3d\\showers\\seams"
+  },
+  {
+   "room": "showers",
+   "n": 2,
+   "name": "west-wall-plant",
+   "box": [
+    100,
+    500,
+    160,
+    290
+   ],
+   "kind": "not a seam",
+   "fix": "checked: last round's west wall face behind the plant: continuous along the wall's lean",
+   "before": "docs/media/rooms3d/showers/seams/seam_02_west-wall-plant.png#left",
+   "after": "docs/media/rooms3d/showers/seams/seam_02_west-wall-plant.png#right",
+   "folder": "docs\\media\\rooms3d\\showers\\seams"
+  },
+  {
+   "room": "showers",
+   "n": 3,
+   "name": "bench-mid",
+   "box": [
+    630,
+    500,
+    270,
+    140
+   ],
+   "kind": "not a seam",
+   "fix": "checked: the bench's shadow and outline: the painting's own soft shadow, no ring",
+   "before": "docs/media/rooms3d/showers/seams/seam_03_bench-mid.png#left",
+   "after": "docs/media/rooms3d/showers/seams/seam_03_bench-mid.png#right",
+   "folder": "docs\\media\\rooms3d\\showers\\seams"
+  },
+  {
+   "room": "showers",
+   "n": 4,
+   "name": "se-exit-plant",
+   "box": [
+    1170,
+    680,
+    150,
+    150
+   ],
+   "kind": "not a seam",
+   "fix": "checked: the SE plant against the exit corridor floor and wall: no halo",
+   "before": "docs/media/rooms3d/showers/seams/seam_04_se-exit-plant.png#left",
+   "after": "docs/media/rooms3d/showers/seams/seam_04_se-exit-plant.png#right",
+   "folder": "docs\\media\\rooms3d\\showers\\seams"
+  },
+  {
+   "room": "showers",
+   "n": 5,
+   "name": "showers-stalls-basins",
+   "box": [
+    320,
+    40,
+    1000,
+    300
+   ],
+   "kind": "not a seam",
+   "fix": "checked: showers, curtains, stall doors and the basin counter against the shell: continuous",
+   "before": "docs/media/rooms3d/showers/seams/seam_05_showers-stalls-basins.png#left",
+   "after": "docs/media/rooms3d/showers/seams/seam_05_showers-stalls-basins.png#right",
+   "folder": "docs\\media\\rooms3d\\showers\\seams"
+  }
+ ]
+}

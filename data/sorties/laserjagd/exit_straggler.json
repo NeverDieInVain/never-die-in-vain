@@ -1,0 +1,351 @@
+{
+ "stage": "exit",
+ "id": "straggler",
+ "name": "STRIKE PACKAGE SHOT DOWN - HUNT THE SHOOTER",
+ "about": "Briefed as the bombing run. A group of four Laser-class the hunt never knew of (at another site, role:nest.straggler: a lurking formation, nothing at all until it fires: Swarm.unlurk) shoots the strike package down as it comes in. CP: the new package won't come in while it lives: the flight turns round and goes back in, low, under its sight (it shapes the ceiling now), and kills it (a small screen round it). The last of them dead, the second package is cleared in (80 s): withdraw past the extraction point before the carpet walks up the valley behind you. Late is under it.",
+ "threat": 4,
+ "weight": {
+  "hard": 0,
+  "harder": 1,
+  "brutal": 3
+ },
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:front.hold"
+ },
+ "facts": [
+  {
+   "en": "EXIT: BOMBING RUN",
+   "ja": "離脱：爆撃",
+   "when": "brief"
+  },
+  {
+   "en": "STRIKE PACKAGE SHOT DOWN - A LASER-CLASS GROUP MISSED",
+   "ja": "攻撃隊撃墜：未確認のレーザー級群",
+   "when": "beat:exit_st_order"
+  },
+  {
+   "en": "THE SHOOTER DOWN - SECOND PACKAGE INBOUND",
+   "ja": "射手撃破：第二攻撃隊進入",
+   "when": "beat:exit_st_clear"
+  }
+ ],
+ "formations": [
+  {
+   "group": "straggler",
+   "at": "role:nest.straggler",
+   "rx": 130.0,
+   "rz": 110.0,
+   "count": 110,
+   "lasers": 4,
+   "laser_spread": 40.0,
+   "asleep": true,
+   "lurk": true,
+   "unreported": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "warrior": 0.3,
+    "grappler": 0.1
+   }
+  }
+ ],
+ "briefing": [
+  {
+   "line": "sj_b_bomb",
+   "title": "EXIT - THE BOMBING RUN",
+   "chip": 5,
+   "cam": {
+    "fit": [
+     "role:nest.sector",
+     "role:exit.safe_line"
+    ],
+    "pad": 1500
+   },
+   "do": [
+    {
+     "t": "route",
+     "id": "out",
+     "pts": [
+      "role:nest.sector",
+      "role:exit.extract"
+     ],
+     "col": "cyan",
+     "dashed": true,
+     "flight": 4,
+     "label": "SOUTH OF THE SAFE LINE",
+     "secs": 2.0
+    },
+    {
+     "t": "mark",
+     "at": "role:exit.extract",
+     "kind": "rally",
+     "label": "SAFE LINE"
+    },
+    {
+     "t": "bombers",
+     "from": "role:battery.guns",
+     "to": "role:nest.sector",
+     "delay": 1.5
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "exit_st",
+   "objective": "WITHDRAW TO {front_name}",
+   "key": "BOMBERS INBOUND - FOLLOW TAKA-1",
+   "waypoint": "role:front.hold",
+   "marker": "near",
+   "marker_r": 500.0,
+   "marker_label": "HOLD: {front_name}",
+   "pilot": "follow",
+   "start": "role:exit.safe_line",
+   "start_heading": "role:front.c",
+   "lead": {
+    "mode": "route",
+    "to": "role:front.hold",
+    "via": [
+     "role:exit.safe_line",
+     "role:exit.extract"
+    ],
+    "speed": 110.0,
+    "agl": 30.0
+   },
+   "cues": [
+    [
+     0.0,
+     "bombers_lost",
+     "nest",
+     48.0,
+     "straggler",
+     75.0
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_sj_cp_bombers"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_01_out"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_sj_bl_checkin"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_cp_cleared"
+    ]
+   ],
+   "until": {
+    "package_lost": 2.5,
+    "t": 110.0
+   },
+   "next": "exit_st_order",
+   "_start_doc": "(a skip / debug start: on the safe line, withdrawing; in flight the flight comes out of kill_done's break-out. It started at the nest's middle, among its herds: the wing was overrun in 13 s and the lead stuck there, 2026-10-19)"
+  },
+  {
+   "id": "exit_st_order",
+   "objective": "HUNT THE SHOOTER - {straggler_name}",
+   "key": "FOLLOW TAKA-1 - BACK IN, LOW",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "role:exit.extract",
+   "start_heading": "role:nest.straggler",
+   "awake": [
+    "straggler"
+   ],
+   "lead": {
+    "mode": "route",
+    "to": "role:nest.straggler_away",
+    "speed": 140.0,
+    "agl": 9.0
+   },
+   "cues": [
+    [
+     0.3,
+     "urgent",
+     "st_sj_cp_pkg_down"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_03_falling"
+    ],
+    [
+     "+0.4",
+     "urgent",
+     "st_sj_cp_straggler"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_01_straggler"
+    ],
+    [
+     "+0.2",
+     "unlurk",
+     "straggler"
+    ]
+   ],
+   "until": {
+    "arrive": 400.0,
+    "all_cues": true
+   },
+   "next": "exit_st_kill"
+  },
+  {
+   "id": "exit_st_kill",
+   "objective": "KILL THE SHOOTER",
+   "key": "JUMP MODE IN - THE LASER-CLASS",
+   "waypoint": "lasers:straggler",
+   "marker": "near",
+   "marker_r": 120.0,
+   "marker_label": "LASER-CLASS",
+   "pilot": "fight",
+   "start": "role:nest.straggler_away",
+   "start_heading": "role:nest.straggler",
+   "awake": [
+    "straggler"
+   ],
+   "lead": {
+    "mode": "ring",
+    "to": "role:nest.straggler",
+    "speed": 32.0,
+    "standoff": 300.0
+   },
+   "cues": [
+    [
+     0.0,
+     "unlurk",
+     "straggler"
+    ],
+    [
+     0.0,
+     "say",
+     "st_sj_01_weapons"
+    ],
+    [
+     0.0,
+     "laser_tally",
+     "straggler"
+    ]
+   ],
+   "until": {
+    "lasers_dead": "straggler"
+   },
+   "next": "exit_st_clear"
+  },
+  {
+   "id": "exit_st_clear",
+   "objective": "WITHDRAW TO {front_name} - BOMBERS INBOUND",
+   "key": "BOMBERS INBOUND - FOLLOW TAKA-1, LOW AND FAST",
+   "waypoint": "role:front.hold",
+   "marker": "near",
+   "marker_r": 500.0,
+   "marker_label": "HOLD: {front_name}",
+   "pilot": "follow",
+   "start": "role:nest.straggler",
+   "start_heading": "role:exit.extract",
+   "lead": {
+    "mode": "route",
+    "to": "role:front.hold",
+    "via": [
+     "role:exit.extract"
+    ],
+    "speed": 130.0,
+    "agl": 30.0
+   },
+   "cues": [
+    [
+     0.0,
+     "bombers",
+     "nest",
+     80.0
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_sj_cp_straggler_down"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_sj_bl_checkin"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_cp_cleared"
+    ]
+   ],
+   "until": {
+    "bombs_done": true,
+    "t": 220.0
+   },
+   "next": "exit_st_after"
+  },
+  {
+   "id": "exit_st_after",
+   "objective": "HOLD AT {front_name}",
+   "key": "THE VALLEY IS GONE - HOLD ON TAKA-1",
+   "waypoint": "role:front.hold",
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "HOLD: {front_name}",
+   "pilot": "follow",
+   "start": "role:front.hold",
+   "start_heading": "role:front.c",
+   "lead": {
+    "mode": "hold",
+    "to": "role:front.hold"
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "mark_end",
+     "B"
+    ],
+    [
+     1.0,
+     "say",
+     "st_sj_cp_payoff"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_sj_01_payoff"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_sj_02_bled"
+    ],
+    [
+     "+0.5",
+     "say",
+     "st_sj_03_gone"
+    ]
+   ],
+   "until": {
+    "cues": 1.0,
+    "t": 40.0
+   },
+   "next": "@next"
+  }
+ ]
+}

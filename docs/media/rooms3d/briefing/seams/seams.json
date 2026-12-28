@@ -1,0 +1,47 @@
+[
+ {
+  "room": "briefing",
+  "n": 1,
+  "name": "centre_floor_ghosts",
+  "box": [
+   440,
+   390,
+   650,
+   450
+  ],
+  "kind": "ghost edges / patch edges: leftovers of the removed chair rows (ghost rectangles, blotches, broken dark and yellow line fragments), ragged lane lines",
+  "fix": "GPT clean-up of the centre floor at 2x (centre_floor, drift 5.7), the emblem kept exactly; the lane brackets crisp on the same path",
+  "before": "docs/media/rooms3d/briefing/seams/seam_01_centre_floor_ghosts.png (left half)",
+  "after": "docs/media/rooms3d/briefing/seams/seam_01_centre_floor_ghosts.png (right half)"
+ },
+ {
+  "room": "briefing",
+  "n": 2,
+  "name": "outer_lanes",
+  "box": [
+   320,
+   420,
+   40,
+   400
+  ],
+  "kind": "not a seam",
+  "fix": "the outer yellow lane lines either side are painted evenly enough; the 1:1 render matches",
+  "before": "docs/media/rooms3d/briefing/seams/seam_02_outer_lanes.png (left half)",
+  "after": "docs/media/rooms3d/briefing/seams/seam_02_outer_lanes.png (right half)"
+ },
+ {
+  "room": "briefing",
+  "n": 3,
+  "name": "podium_mic",
+  "box": [
+   1110,
+   290,
+   60,
+   40
+  ],
+  "kind": "not a seam",
+  "fix": "4 px over 4 levels at the podium's mic: a GPU texel tie, not a picture seam",
+  "before": "docs/media/rooms3d/briefing/seams/seam_03_podium_mic.png (left half)",
+  "after": "docs/media/rooms3d/briefing/seams/seam_03_podium_mic.png (right half)"
+ }
+]

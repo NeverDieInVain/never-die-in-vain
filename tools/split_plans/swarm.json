@@ -1,0 +1,146 @@
+{
+ "resolve": "anchor",
+ "layers": [
+  {
+   "suffix": "state",
+   "doc": "every member variable, constant, enum, signal and inner class",
+   "take": [
+    "vars",
+    "consts",
+    "enums",
+    "signals",
+    "classes"
+   ]
+  },
+  {
+   "suffix": "chunks",
+   "doc": "MultiMesh chunks, the 32 m grid, placing/hiding, chunk LOD, crowd LOD and zoom; pure Destroyer gait/hash statics",
+   "ranges": [
+    [
+     11151,
+     11957
+    ],
+    [
+     4030,
+     4214
+    ]
+   ]
+  },
+  {
+   "suffix": "damage",
+   "doc": "hits, weak points, Destroyer armour zones, death, corpses, tumble/bury/sink, shake-off and release",
+   "ranges": [
+    [
+     7448,
+     8570
+    ]
+   ]
+  },
+  {
+   "suffix": "core",
+   "doc": "the BETA themselves: activation, the attention budget, behaviour (herd, Destroyer charge, Tank leap/cling, Grappler claws and swing), separation and slots, animation, trace, shields, mass fire, hand grabs",
+   "rest": true,
+   "names": [
+    "_act_scan",
+    "_dact_scan",
+    "_dcharge_watch",
+    "_d_anchor_list",
+    "_shield_pass",
+    "_shield_release",
+    "_shield_let_go",
+    "_shield_audit",
+    "wake_nest",
+    "sleep_blob"
+   ]
+  },
+  {
+   "suffix": "api",
+   "doc": "queries other systems call (near, nearest, destroyer_*, lasers_alive) and the story API (story_bring, move_formation, revive, prey)",
+   "ranges": [
+    [
+     10602,
+     11150
+    ]
+   ]
+  },
+  {
+   "suffix": "net",
+   "doc": "snapshots, client prediction and puppets, blob sync, remote hits",
+   "ranges": [
+    [
+     8571,
+     9669
+    ]
+   ]
+  },
+  {
+   "suffix": "debug",
+   "doc": "parity checks, herd/vat test tools, logs, profiling, latch/leap/claw tests, thread verify",
+   "ranges": [
+    [
+     473,
+     570
+    ],
+    [
+     1082,
+     1353
+    ],
+    [
+     1490,
+     1515
+    ],
+    [
+     1640,
+     1776
+    ],
+    [
+     2058,
+     2125
+    ],
+    [
+     2838,
+     2886
+    ],
+    [
+     3350,
+     3506
+    ],
+    [
+     3820,
+     4029
+    ],
+    [
+     6196,
+     6286
+    ],
+    [
+     6826,
+     6913
+    ],
+    [
+     10852,
+     10900
+    ],
+    [
+     12202,
+     12220
+    ]
+   ]
+  }
+ ],
+ "leaf": {
+  "names": [
+   "_ready",
+   "update",
+   "_process",
+   "_exit_tree",
+   "_behave",
+   "_separate",
+   "_activate_destroyers",
+   "_activate_forget",
+   "_role_aim",
+   "mass_strike",
+   "_apply_traits"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+	"id": "example_settings",
+	"name": "Example: Settings",
+	"version": "1.0",
+	"author": "NDIV",
+	"description": "Two switches of its own on SETTINGS > MOD SETTINGS.",
+	"game_version": "0.8",
+	"settings": [
+		{"id": "hard_rounds", "name": "HARDER AMWS-21 ROUNDS", "hint": "The AMWS-21 does more damage a round.", "default": true},
+		{"id": "cheap_hats", "name": "CHEAP BOONIE HAT", "hint": "The boonie hat costs 5 at the COMMISSARY."}
+	]
+}

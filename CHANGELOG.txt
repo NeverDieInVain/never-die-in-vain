@@ -1,0 +1,1733 @@
+NEVER DIE IN VAIN: CHANGELOG
+
+0.8.0
+-----
+New
+- Xinba's mod is built in: 45 more TSFs, 13 guns, missile racks, tactical orders and a
+  research tree (F8 in the hangar). It's on by default. While it's on, the F-15J, Type-94,
+  A-10 and AMWS-21 have to be researched too. To turn it off, use SETTINGS > MOD SETTINGS >
+  XINBA'S TECH TREE, then restart. In multiplayer everyone needs the same setting. His
+  lighting costs some FPS: XINBA'S LIGHTING on the same page turns it off by itself, at once.
+  If you already play his mod, take it out of your mods folder first, and delete
+  override.cfg beside NDIV.exe: it starts the old version. Your research and money carry
+  over. RENDERER goes back to its default, so set it again.
+
+Updates
+- Updates are small now. If you have 0.7.13, download the update zip and unzip it over
+  your game folder. New players download the full game as before.
+- The main menu says when a new version is out. SETTINGS > GAMEPLAY > CHECK FOR UPDATES turns
+  this off.
+
+Performance
+- Long, heavy missions run better on slow PCs. 0.7.12 fixed waves that never arrived in
+  THE SEAWALL, and the bigger fights cost weak CPUs a lot of FPS. In solo, a PC that falls
+  behind now updates the BETA and allied AI half as often for the rest of the mission. PCs
+  that keep up see no change.
+- THE SEAWALL sends about as many waves as it did in 0.7.10, down from about a third more in
+  0.7.12 and 0.7.13. The BETA who used to stand idle under the wall are still gone.
+- Allied TSFs take less CPU time, most of all in big flights.
+
+Swords and BETA
+- A sword held at the ready kills Tank-class that leap onto that side of you. With two swords
+  both sides are covered. The front and back are open, and so is a side while its sword swings.
+- A two-handed cut always kills a Grappler-class, however tough it is. To a Destroyer-class's
+  front, it staggers it and stops its charge.
+- Special sword moves strain the TSF less with two swords, and more in NOE.
+- The knife takes Tank-class off your TSF more slowly: one every 1.3 s, as a sword in one hand
+  does. It was about two a second.
+- Pressing NOE and the sword cut together no longer brings back the old sword attacks. A cut
+  pressed as you leave NOE now comes out once your TSF is upright.
+- Fort-class: the stinger reaches 120 m (was 105 m). The tentacle slap comes about twice as
+  often and does much less damage, but still throws you. The tentacle goes through its own
+  body and legs far less.
+- Dragged over by Tank-class and then shot clear, your TSF gets back up once nothing is near it,
+  as your wingmates' do. With both legs gone it still can't.
+
+Allied TSFs
+- They read the ground better. With a ridge, a building or smoke in the way they jump up for a
+  look or step to where they can shoot, they climb steep slopes on their jump units, and they
+  don't pick a cliff or deep water to fight from.
+- They share out Tank- and Warrior-class instead of all shooting the same one, and the second
+  pair of your flight keeps fighting while it moves to a new flank.
+- Sword pilots use the same sword moves you do: linked cuts, the finisher, the 360 slash when
+  they're surrounded. They let the BETA come to them, and jump clear when a crowd closes in.
+- Pilots with guns and a sword keep shooting, and cut down what reaches them. ROOKIEs only
+  fight with the sword on foot once they're out of rounds, and back out of a crowd a little
+  late.
+- PILOTs and better keep out of the way of Destroyer-class, on the ground and in the air, and
+  don't drop onto their backs. Allied TSFs can brace for a single charge, on the shield or with
+  both hands on the sword, then cut it from the side: the better the pilot, the more often.
+- Skilled sword pilots dash out from under a Grappler-class's slam or leap. The better the
+  pilot, the more often they cut it off as it leaps on them.
+- PILOTs and better stay above a thick crowd of Tank-class instead of sinking into it. PILOTs
+  drop out of a Laser-class's sight in the middle of an air dash, unless a Destroyer-class is
+  close, and VETERANs and ACEs keep under its line when they dodge.
+- VETERANs and ACEs keep their nerve longer and come back to the fight after pulling out.
+  They look before they dash, and climb out of reach to shake off Tank-class.
+- An enemy TSF shot down no longer counts as a loss of your flight in what your pilots say.
+
+Hive tunnels and BLACK MARROW
+- BETA attack in the tunnels as they do on the surface. Grappler-class swipe, slam, dash, pounce
+  and shield themselves with their claws: shake a pounce off, or put your shield in its way.
+  Hovering just over a crowd is no longer safe. Run into a Tank-class and you crush it, or it
+  grabs on.
+- A Destroyer-class hits with its body, as hard as it's going, instead of killing anyone within
+  24 m. They can now charge through BLACK MARROW's nursery and the last long tunnel to the core.
+- Tank-class run at 80 km/h, as on the surface (they were at 30).
+- BLACK MARROW: a Fort-class waits in two of the biggest halls.
+- Packs no longer appear in plain sight or always from behind. Flying high no longer stops them
+  coming, and standing at a shut sealer is no longer a safe spot.
+- BETA stuck by a wall find their way again, don't bite through rock, and fall when they're shot
+  in mid-leap. There's no surge warning on the rim with no surge behind it.
+- The pylon guns' AUTO, swords, shield bashes, stomps, 120 mm slugs and the self-destruct all
+  work on the BETA there.
+- Allied TSFs dodge or brace for a charging Destroyer-class, and use their swords and shields as
+  they do on the surface. They find the way through the tunnels to help a mate, carry a pod or
+  pull out, where they used to fly at the rock. One that gets stuck comes back.
+- The radar shows the BETA on your level. The third-person, spectator and free cameras stay in
+  the tunnel. An arrow points back to the marker, and its distance counts the way down.
+- BLACK MARROW: running low on fuel no longer ends the mission, and calling a withdrawal takes
+  you to the debrief.
+- BLACK MARROW: Tank-class on your hull let go when the Superior dies.
+- Ejected pods and wreckage land on the tunnel's floor, and a sealer breaking open is heard at
+  its true distance.
+- Co-op: if the host dies, their wingmen follow the nearest player still flying. A BETA you
+  thought you'd killed no longer bites on unseen, an ejected guest is hunted as an ejected host
+  is, and turret kills go to whoever got them.
+
+Co-op
+- BETA herds move smoothly for guests. They used to jump forward twice a second, and lurch a
+  little each time an update arrived from the host.
+- Guests get more regular updates on BETA 250 to 800 m away, and BETA stall less on a jittery
+  connection.
+- Guests can call supplies near Laser-class, as the host can. If a supply call is refused,
+  they're told why.
+- Another player's second sword no longer goes missing from their hand.
+- Rearming frames stand where they should for guests in HIVE BEACH: HORDE.
+
+MISSION BUILDER
+- TSF FLIGHTs and ENEMY TSFs have a LOADOUT: one of the hangar's, or a copy of your own TSF's
+  weapons.
+- ARMOUR and SKILL set how tough and how good they are. ESSENTIAL ones can be hurt and knocked
+  down, but are never lost.
+- TSF FLIGHTs have a CALLSIGN you can pick.
+- Leaving a name half typed no longer makes rows go missing from the panel.
+
+Mods
+- Mods and shared missions made for 0.7 still load.
+- SETTINGS has a new MOD SETTINGS page: the switches for Xinba's mod and his lighting, and the
+  settings of any other mod you have on.
+- Modders: a mod can have on/off settings of its own on that page. See settings_example in
+  the modding kit.
+- Starting NDIV.exe with --no-mods now turns every mod off for that run, as the README says. It did
+  nothing before.
+- The MODS and CUSTOM PILOTS pages are much bigger, with the list and the buttons side by side.
+- MODS lists what's wrong with each mod you have on: files the game can't read, patches it
+  skipped, and values it left out or changed, with the reason.
+- Modders: MOD_CHANGES.txt in the modding kit lists what changed in the game's files with
+  each version, so you can see if your mod is affected.
+- Allied TSFs carrying a mod's missile rack or missile gun now use it. Better pilots pick
+  better targets and waste fewer.
+- Mods' big BETA: allied TSFs get out of artillery shells, gas and spit, dodge the tail, and
+  fight each one from where it's weakest. How well depends on the pilot's class.
+
+Translations
+- The MISSION BUILDER's timeline and map, the hangar's PERFORMANCE chart, settings, the shop
+  and more show in your language.
+- BETA names that are also ordinary words (TANK, SOLDIER, DESTROYER) can be translated
+  separately. Translators: use the new template.
+- Translators: SETTINGS > GAMEPLAY > TRANSLATION CHECK shows how much of the game your file
+  translates, and lists every line with a mistake and why.
+
+Sound, screen and crashes
+- SETTINGS > AUDIO > BASE PA VOLUME turns down just the announcements around the base.
+  Six of them were louder than the rest, and now match.
+- Fewer freezes when a pilot talks on the radio, and less stutter in the sound, on PCs with
+  a sound device set above 48 kHz.
+- A crowd of BETA at THE SEAWALL, or galloping close by, no longer keeps the screen
+  shaking.
+- The game no longer switches your RENDERER after a crash that had nothing to do with it.
+- Crash reports say why the graphics card dropped out on DIRECTX 12, to help track down the
+  Intel Arc crashes.
+
+0.7.13
+------
+Fixes
+- Fixed a crash within seconds of a mission starting when PILOT COMMS is on.
+- Shields, sword guards and parries stop a Destroyer-class's charge in BLACK MARROW and
+  the other Hive tunnels.
+- Fort-class can no longer hit you through THE SEAWALL.
+- THE SEAWALL: people waiting for the buses no longer die with no BETA in sight.
+- VR: the HUD, menus and aim dots show in the LORE cockpit again.
+- Co-op: BETA near the pilot you're spectating no longer jump about or go missing.
+- Rooms: your room follows you when you change pilot, and everyone gets a room when you
+  host.
+
+0.7.12
+------
+New
+- Put your saved liveries on your wingmates: TSF HANGAR > PAINT > WINGMATES, one pilot at a
+  time or the whole wing. They wear them in sorties, not in story missions. Decals and
+  painted parts only show on the TSF they were made on. In co-op the host picks.
+- Co-op: you can spectate a friend who has ejected or is on foot.
+- New option, off by default: SETTINGS > AESTHETICS > PILOT COMMS. Pilots talking on the
+  radio move and speak in a small window (CAMERA), or a bigger one where there's room
+  (VN LARGE).
+- 104 new portraits for the base's recruits, and new ones for Kurenai, Yashiro, Zero Wing
+  and the story's pilots. Pilots already on your roster get the closest new face, so their
+  hair or eyes may change. Names, ranks and records stay, and so does your own pilot.
+- Pilots' portraits in the base's chat show what they're wearing: hardsuit or casual.
+- Recruits' 3D models match their portraits: same hair, eyes and skin.
+- Mods: the old faces still work in a mod that uses them (MODDING.md, Portrait ids).
+- MOUSE SENSITIVITY, at the top of SETTINGS > CONTROLS: 10% to 400%. It covers aiming,
+  turning, freelook, walking about on foot and the free camera.
+- Players can join a custom co-op mission that's already started, if the host allows it
+  in HOST SETTINGS. It's off by default. The server list says CAN JOIN, and you land near
+  the flight. For now it's the empty maps, ASHFALL, SADO ISLAND, LASERJAGD: HORDE and
+  HIVE BEACH: HORDE, without a BIG BETA.
+- Free camera for lost pilots in co-op: F6 while you spectate, and F6 again to go back to
+  the cockpit. WASD moves it, the mouse looks, the wheel zooms and a click follows a TSF.
+  The host can turn it off in HOST SETTINGS. There's none in PvP.
+- WATCH a custom mission with your wing. Once it's primed, pick WATCH on the mission
+  board: your TSF flies itself and you get the free camera. F6 takes the controls or hands
+  them back. Your TSF can still be lost, and watching earns nothing. Co-op only.
+- MISSION BUILDER: FARP, on the map's ADD list. Stand still in its bay to refuel, repair,
+  rearm or change your loadout. Lost pilots don't come back at it. BETA attack its
+  ammunition and can destroy it, and you can make losing it lose the mission. Up to 4 a
+  mission.
+- MISSION BUILDER: SUPPLY CONTAINER, on the map's ADD list: a container of rifles or
+  melee gear, or a fuel tank, there from the start. It can fill up again a set time after
+  it's used, from 30 seconds to 30 minutes, as often as you like. Up to 8 a mission.
+- MISSION BUILDER: ENEMY TSFs, on the map's ADD list. Pick how many and how good they
+  are. They hold a place, patrol, fly a route or come for you, from the start or on an
+  event. Shooting them down pays 2 commissary credits each. Up to 12 a mission.
+- MISSION BUILDER: CONVOY, on the ADD list: trucks or tanks that drive a route you draw.
+  Choose how many have to get there, and whether losing them loses the mission.
+- MISSION BUILDER: ON THE HUD. An event can show the pilots what it's waiting for, a
+  countdown or a count, under words of your own: HOLD OUT 4:12, TRUCKS THROUGH 2 / 4.
+- MISSION BUILDER: OBJECTIVES, a tab of its own. Give the pilots several at once, such as
+  holding a FARP while a convoy gets out, each with its own marker, needed or optional.
+  Win when they're all done, or carry on when one fails.
+- MISSION BUILDER: killing a Fort-class or a Heavy Laser-class can be an objective. Put an
+  objective's MARKER on one, and it follows a Fort-class as it walks. A UNIT IS LOST in
+  EVENTS can wait for either too.
+- MISSION BUILDER: CHANCE and PICK ONE OF. An event can happen some of the time, or be
+  one of several that only one is picked from, so a mission isn't the same twice.
+- MISSION BUILDER: YOUR BRIEFING and YOUR NAME, on the MISSION tab. The pilots read your
+  briefing on the mission board and in the briefing room before they fly.
+- Mods can add new BETA classes beside the game's own: based on one of them, with their
+  own colour, size, toughness, speed and armour. The MISSION BUILDER can put them in your
+  herds and waves. The modding kit has an example.
+- DANCE, on the radio wheel: 6, then -, then pick one of four. Your TSF dances until you
+  move, shoot or get knocked down, and your wing sees it. Use F3 to watch from outside.
+- Radio wheel on a controller: hold A to open it, point with the right stick (or step
+  with the D-pad), A to pick, B to go back. You can also give it a button of its own.
+- Custom TSFs take decals and paint like the game's own, in the hangar's DECALS and
+  ADVANCED tabs. Your own pictures work too, and players with the same mod see them. One
+  with its own textures keeps them until you paint over them. Livery patterns show on
+  custom TSFs too: they used to come out one flat colour.
+- MISSION BUILDER: BETA can fall from the sky. COMES IN sets how high a herd or a
+  Laser-class group of yours falls from, at the start or on an event. MOVE A HERD, in
+  EVENTS, puts one somewhere else on the map, on the ground or from the air. You can
+  shoot them on the way down, and lock missiles on them.
+- MISSION BUILDER: BETA GENERATOR, on the map's ADD list: a hole that always has a herd
+  round it. As you kill them, more climb out one at a time. Choose how many it keeps, how
+  fast they come, which classes, and whether it runs out or waits for an event. Up to 8 a
+  mission.
+- CHANGE PICTURE, by a character's portrait when you talk to them: use any picture of your
+  own for their face. Only you see it. ORIGINAL puts theirs back.
+- NDIV-VR.exe, next to NDIV.exe, starts the game in VR. Connect your headset first. VR is
+  still a prototype. On an AMD card it warns you first: some crash in VR.
+- VR: the main menu, the base, briefings and loading screens are in the headset too, on a
+  big screen in front of you. Put it on when the game starts and you can fly a sortie
+  and come back without the monitor. Point to click, walk with the left stick, and a strip under the screen says what
+  each button does. Text boxes bring up a keyboard you point at.
+- VR: swords in your own hands. Reach over your shoulder and squeeze the grip to draw the
+  one on that side, one in each hand if you carry two. Swing it to cut. It has to be a
+  real swing. Reach back over your shoulder and let go to put it away.
+- Your TSF has a flashlight: 8 turns it on and off. FLASHLIGHT IN LOW LIGHT, on the
+  hangar's OS tab, makes it come on by itself in the dark. Only you see your own light.
+- MEDIUM graphics preset, between RETRO and SHARP: RETRO's detail with a smoother, sharper
+  picture.
+- BLACK MARROW: a descent inside a Hive, for 1 to 8 pilots. Drop from orbit onto the rim of
+  the crater, go in through one of the cuts, fight your way down and kill the Superior at
+  the bottom. Fully voiced, with its own briefing. The MISSION BUILDER can use its map too,
+  starting on the surface or in the tunnels.
+  It's a test: an early prototype that isn't meant to be played yet. It's unfinished and
+  will change.
+
+Improved
+- The FPS counter is off by default for new players. F11 in the base, or SETTINGS >
+  GRAPHICS, turns it on.
+- Crash reports tell a freeze in the graphics driver from one in the game, and say which
+  part of the base a freeze happened in.
+- SERVO STRAIN now depends on what each sword move does. Q+E in NOE costs the most. Q+D
+  and A+E cost more in the air and less on the ground, and the 360 slash on foot costs
+  half of what it did.
+- With CAUSALITY GLITCH on, the uniform display in your room no longer reads as if the
+  base knew you died. It says you insist you did, how many wingmates insist they saw it,
+  and that the flight surgeon calls it a false memory: GIDS.
+- THE SEAWALL: wingmen with nothing to shoot at move along the wall to where the BETA are
+  landing. At least one from each flight stays behind.
+- Destroyer-class can't charge up steep slopes any more. A hill slows them down, and past
+  about 32 degrees they can't charge up at all: they walk up or go round.
+- Two-handed sword: the normal combo is 25% faster, with the same damage and stun.
+- AUTO-CONFIGURE GRAPHICS is reworked around your crash reports. It's gentler on
+  integrated graphics and on cards with little memory, and doesn't suggest settings
+  that have crashed PCs like yours.
+- It leaves room for the biggest missions where your PC has it, and shows a frame rate
+  estimate for them. It also sets more of the graphics options than before.
+- Clearer instructions before the test. The results say what's holding your PC back,
+  what you can do about it, and keep the technical part behind SHOW DETAILS.
+- USE SAFE SETTINGS, on PCs with integrated graphics or after a crashed test: light
+  settings without a test flight.
+- It tells you if the game is running on your processor's graphics chip while Windows
+  lists a separate graphics card.
+- Crash reports say which test flight it was and how much video memory was in use.
+- The A-10 is much faster: 600 km/h in NOE, the same as an F-4 without its boost. Shift
+  gives it a modest boost in jump mode, up to 250 km/h, and it still can't dash. It no
+  longer has a height limit of its own, so it can get over THE SEAWALL's wall.
+- Supply pods refuel up to 75% of a tank, up from half. Ones that land hard hold less.
+- MISSION BUILDER: up to 128 Laser-class in a mission and 32 in a group, up from 32 and
+  16. More than 32 cost frame rate on every pilot's PC, most on a weak one, and the
+  builder tells you when you pass that.
+- Missions with a lot of Laser-class run faster.
+- Missions load faster, most of all the first time after an update.
+- Every map but THE SEAWALL uses about 140 MB less memory.
+- Every mission draws fewer hidden models, which helps weaker graphics cards.
+- TSFs no longer sink into each other. Slam into each other hard and you both stagger
+  for a moment. It does no damage.
+- Crash reports say whether the game was run as administrator, and whether it could
+  write to its own folder.
+- VR starts in the LORE cockpit with the LORE HUD, at real size. It keeps its own choice
+  of cockpit and HUD, apart from the monitor's.
+- VR controls are reworked. The controllers do flying, shooting, reload and NOE.
+  Everything else is a key you press on the consoles, with its name over your finger, or
+  a click of a stick for the things you need in a hurry. Eject is two handles you pull up.
+- VR: the game menu, the settings, the debrief and the outside cameras are in the headset.
+- VR: the view no longer shakes or rolls with your TSF. You feel hits in the controllers.
+  VR TURNING, in SETTINGS > GAMEPLAY, turns you in steps if smooth turning makes you ill.
+- When your mods don't match a host's, the game shows theirs next to yours and what to do
+  about each one. If you already have all of theirs, MATCH THEIR MODS turns yours on and
+  off for you and restarts the game.
+- Modders: big BETA to build on. THESE ARE PROTOTYPES, not finished enemies, and none is
+  in the game's own missions. A tunneler that comes up out of the ground and lets BETA
+  out, a spitter with a long whip, an artillery BETA that leaves gas or smoke, a
+  Fort-class with nine lasers (model by depibon), and the Alpha Tank-class. Copy one and
+  change its numbers in one small file. See MODDING.md, "Big BETA".
+- MISSION BUILDER: your own radio lines, on the new RADIO tab and an event's OWN RADIO
+  LINE. Type what's said, pick who says it, and add your own WAV or MP3 if you have one.
+  Civilians, police, infantry, tank crews, a TSF pilot and other radio officers are ready
+  to use, or make speakers of your own. You can also replace CP with your own for a
+  mission. The sounds are saved in the mission's file, and your wing gets them too.
+- MISSION BUILDER: TIME OF DAY, on RULES. Fly your mission at DAWN, DAY, DUSK or NIGHT,
+  on any map and in any weather. DUSK used to be under WEATHER. Missions that already
+  use it look the same.
+- MISSION BUILDER: SCALE TO PLAYERS, on RULES. Say how many players your mission is built
+  for: fewer get smaller herds and waves, more get bigger ones. MINIMUM PLAYERS, on a unit
+  or a wave set, keeps it out unless enough of you launched. TEST can fly it as 1 to 8.
+- MISSION BUILDER: BIG BETA, on the map's ADD list, puts those prototypes and any your
+  mods add on the map. Up to 12 a mission.
+- MISSION BUILDER: a Fort-class you put down is awake from the start, and one that arrives
+  later is awake when it gets there. They used to sleep until a pilot came within 1.2 km.
+  WAKES can still be set to that. Missions you already have play the same.
+- Custom missions: COMMAND POSTs and FARPs show on the radar and the tactical map. One
+  that's destroyed comes off them.
+- MISSION BUILDER: TEST tells you when a TSF FLIGHT on HOLD has no enemy coming near it.
+  HELP says how Laser-class, Heavy Laser-class, Fort-class and your own wing behave.
+- PRESET, in the graphics settings, is a list you click to choose from.
+- On integrated graphics, a message on the main menu the first time points you to
+  AUTO-CONFIGURE GRAPHICS. If your PC has a better graphics card the game isn't using, it
+  names the card and says how to switch to it.
+- Modders: change how the Laser-class and Heavy Laser-class pick targets, charge and fire,
+  in data/beta_kinds.json. The Fort-class with lasers has more to change too.
+- Modders: choose which shells, rockets, supply containers and homing missiles the
+  Laser-class shoot down, and how often.
+- Artillery barrages over a lot of Laser-class run faster.
+- Buildings and THE SEAWALL's concrete block the Laser-class. Get behind one and they
+  lose you, unless it comes down.
+- In a Hive's tunnels, rock now blocks the Laser-class. Before, Laser-class that couldn't
+  see you could still limit your height down there.
+- Modders: Laser-class can be placed in a Hive's tunnels. They fire at any TSF they have a
+  clear line to.
+- Your wing talks about the place when you're inside a Hive, each voice in its own words.
+
+Fixed
+- MISSION BUILDER: with Endless BETA waves on, the last wave's bodies no longer vanish all
+  at once in front of you when the next one comes. The same goes for dead Laser-class and
+  Fort-class in Progressive waves.
+- Spectating from a cockpit: muzzle flashes no longer fill the middle of the view. They show
+  at the guns, the same size as from your own seat.
+- A wingman carrying your pod flies straight home with it. Before, they kept turning back
+  towards the fight and could end up flying backwards.
+- Ejecting just as the BETA are about to get through the hatch no longer leaves you looking
+  out of a working cockpit: the screens fail as they should.
+- DirectX 12: fixed one cause of crashes on some graphics cards.
+- AI wingmen who drop out of a Laser-class's sight on the warning call are no longer
+  burned on the ground.
+- Co-op: after dying on foot, spectating shows your friend, not your own body.
+- Co-op: BETA that woke up and stood still could be invisible to guests, and Laser-class
+  among them had no red box.
+- THE SEAWALL: BETA no longer turn up on the mountain by the launch hangar.
+- Your quarters: in EDIT MODE, click anywhere on a piece to pick it up. Only its lower
+  part used to work. Delete in there no longer opens the bug report window.
+- F11 turns the FPS counter off and on in the base, and the counter no longer covers the
+  keys along the top.
+- The debrief shows the XP you earned when you're promoted too.
+- With a sword out, SWORD EXT CAMERA showed two blades and two slash trails, and first
+  person showed two trails. There's one of each now.
+- First person: the pilot's arms had a gap at the shoulder and spikes at the elbow.
+- First person: the pilot's arm went through the stick on its way to NOE, TERRAIN ASSIST
+  and other switches. The hand now goes over it.
+- Freelook let you turn your head round into your own seat. It now stops at 90 degrees
+  each side.
+- With MY MUSIC on, one of the game's own tracks played for a few seconds as a mission
+  loaded, before yours came on.
+- Q+E with a sword on the ground swung over the heads of Tank-class. The blade now dips
+  to hit them.
+- Holding Space while cutting the jump units (C C), or on a quick takeoff right after
+  it, no longer leaves the TSF falling out of the sky when Space is let go. It holds
+  its height in jump mode.
+- Co-op: players who join a game get the DESTROYER CHARGE warning too. Only the host did.
+- Wingmen no longer get stuck against buildings and left behind when it's time to
+  retreat from a city, THE SEAWALL's most of all.
+- BETA go round a Hive's spire instead of walking through it, and hiding behind it doesn't
+  stop them coming for you. They can't hit or grab you through it either.
+- THE SEAWALL: NO END: going home once everyone has been evacuated counts as a win. It used
+  to be a failure, even with all 15,000 out.
+- Wingmen holding a position on THE SEAWALL's wall now come when you call for a support
+  carry. CP used to say there was nobody to spare.
+- FIREFLIES: well-timed chaff can no longer stop a story event and leave the rest of the
+  mission not making sense.
+- A TSF standing on a slope no longer twitches a leg several times a second. It showed most
+  on POTATO, in a mission's opening scene.
+- Translations: award names, what they were for and "Awarded:" are translated on the award
+  card. A long word for SAFE no longer covers the ammo count. Counts can use a language's
+  own plural forms, and the hangar paint brush's FACE is its own text. Translation files
+  made for 0.7.11 still work.
+- The Hive's spire is solid. TSFs, shots, missiles and lasers no longer pass through it, so
+  you can take cover behind it, and your wing flies round it.
+- Settings: clicking the left arrow beside a setting goes back one. A left click used to
+  go forward whichever arrow you clicked.
+- THE SEAWALL: your shots no longer pass through the wall when you fire from above and
+  behind it or down off the walkway. Pylon auto-aim, aim assist and your wingmen no
+  longer pick BETA hidden behind it. You can still fire through a breach.
+- THE SEAWALL: the BETA keep coming again. In 0.7.11, beaten waves gathered far out at sea
+  and held up the next ones, so few reached the beach. The wall's scripted breach also
+  waits for BETA to be at the wall, for 90 seconds at most.
+- A TSF's arms no longer snap out of place for a frame now and then while reloading,
+  landing hard, grabbing or punching.
+- Fort-class: its stinger no longer follows you out of its reach. Get clear of it after a
+  fly-by and STRIKE IMMINENT goes away and the strike misses. Inside its reach it's as
+  deadly as before.
+- Spectating: F3 and F4 now show the pilot you're watching from outside. They used to show
+  your own wreck.
+- ORBITAL DROP plays for everyone in a wing, up to 8 players. It used to play solo only, and
+  with a wing you started on the ground. The host's ENTER skips it for everyone.
+- Mod missiles lock onto any BETA you can see inside their lock range, not only the ones
+  already coming for you. Heavy Laser-class and Fort-class can be locked too.
+- INTERCEPT with your wing: anyone who wasn't the host saw the enemy TSFs frozen where
+  they first appeared, and couldn't hit them where they really were.
+- INTERCEPT: the tactical map shows enemy TSFs in red. They were blue, like your wing.
+- MISSION BUILDER: on the empty maps, ASHFALL and SADO ISLAND, a BETA herd that an event
+  brings in goes for your flight. It used to walk to the middle of the map.
+- MISSION BUILDER: a COMMAND POST put down on top of a building isn't stuck inside it any
+  more. The building is cleared away. Same for a FARP.
+- MISSION BUILDER: a herd that can't form up because you're too close waits until there's
+  room. It used to never come, and nothing told you why.
+- You have to land to rearm, refuel, refit or take gear. Hovering in jump mode used to
+  count.
+- Flying solo, if a wingmate carries your pod back to base, the sortie ends and you get
+  the debrief. It used to leave you sitting there.
+- Trees no longer stand in the middle of paved roads and town streets.
+- Friendly A-10s knocked down in the air fall to the ground. They used to hang there.
+- Support walkers that get back up after being knocked down fight on. They could stand
+  there and never move or fire again.
+- Leaving a sortie from the pause menu once your pod is safe at base no longer counts as
+  killed in action.
+- Friends who once visited your base no longer lock you out of a room, the commissary and
+  the wardrobe. If every room is taken, you get one from somebody who isn't there, and so
+  do your guests.
+- The second flight's callsigns (SHIDEN-1) no longer overlap the pilots' names, on the
+  HUD and in the debrief.
+- With a different gun in each hand, each keeps its own fire mode. 4 steps through every
+  mode either gun has, and the HUD shows both when they differ. They used to be stuck
+  with only the modes they share.
+- The hangar's equipment list no longer slides down to the last item by itself the first
+  time you open it.
+- With LEAD set to YOU, your AI wingman in 04 keeps its own place behind you. It used to
+  fly right on top of you.
+- Your pistol and its ammo count go away while you board your TSF.
+- New pilots: the VOICE list only shows voices for the body you picked. Dog and Frog can
+  use any. RANDOM no longer saves a different voice from the one shown.
+- Awards show the right sortie number. Failed sorties used to push it ahead of your real
+  total. Awards you already have keep their old number.
+- The orbital drop has its music.
+- Guests could be attacked by BETA they couldn't see, when BETA the host had already
+  killed came back in a new wave.
+- A mission another player sends you now gets the same checks as one you open yourself,
+  and can't load files from outside the game.
+- Graphics presets switch the way you'd expect. One you only pass on the way to another is
+  never loaded, the list stops at its ends, and from CUSTOM you start at the preset nearest
+  your settings. Shift+F6 goes back one in a mission.
+- Wingmen in the Hive missions no longer call out movement in the trees, where there are
+  none. Each voice has new lines for the Hive's gate and for noises in the dark.
+- A sword in your left hand with the right one empty didn't show in the cockpit until you
+  pressed MMB twice.
+- Your TSF no longer spins its sword while you're climbing in or on foot.
+
+0.7.11
+------
+New
+- The mission board has a CUSTOM MISSIONS tab: the ones you've made or downloaded, the
+  ones your mods bring, and the examples, each with its own page saying what it is.
+  SORTIES always flies the game's own missions.
+- ASHFALL and SADO ISLAND can be flown with your wing: custom missions made on them, or
+  the empty maps, under OPEN MAPS on that tab.
+- Custom missions pay now. Your own kills earn commissary credits, one for every 10 and
+  double that if you win. A win drops cards and cosmetics too, like any sortie. Still no
+  medals or XP, and nobody's pilot is lost.
+- OPEN MISSIONS FOLDER, on CUSTOM MISSIONS and on the board's tab: put missions you've
+  downloaded there.
+- ALERTS VOLUME in SETTINGS > AUDIO. Your TSF's warnings (the laser alarm,
+  Destroyer-class charges, missile locks, system beeps) have their own slider, so you
+  can turn the guns down and still hear them. It starts where your EFFECTS VOLUME is.
+- MISSION BUILDER: it's one screen now. The map is always up, every kind of unit has its
+  own symbol, and a timeline under the map shows your events and waves. Drag an event
+  along it to change its time, or click an empty spot for a new one. TEST lists what
+  still needs fixing, and clicking a line takes you to it.
+- MISSION BUILDER: REDO, DUPLICATE, and COPY AS TEXT / PASTE TEXT, to send a mission in
+  a message or have an AI write one. It all works with a keyboard or a controller too.
+- MISSION BUILDER: WATCH is a proper test run. M opens a live map: click it to fly the
+  camera there, see which events have fired and what the rest are waiting for, stop the
+  fight on any of them, or run it at x2 or x4. F6 puts you in a TSF whenever you like.
+  When it ends you're back in the builder, with what fired and when.
+- AI assistants writing missions get every mistake at once with a value to try, a
+  picture of the map, and test-operation.cmd, which flies a mission and reports what
+  happened (MISSION_KIT in the game folder).
+- New pictures for the missions on the mission board, made from the game itself: staged
+  fights on each map, printed like an old military poster.
+- Mods can change a mission's picture on the mission board: name a picture of your own
+  under "board_art" in a patch file. It doesn't stop you joining unmodded games.
+- MISSION BUILDER: empty maps. Every map can be picked with no BETA and no objectives,
+  so everything on it is yours: KITAYAMA VALLEY, HAMANOURA COAST, ASAGIRI BASIN,
+  KUNIHARA, THE SAKAIGAWA LINE, THE SEAWALL, THE DUSTBOWL, TAKANE and THE HIVE (COAST),
+  as well as ASHFALL and SADO ISLAND. They can be flown as they are too, under OPEN MAPS
+  on the mission board.
+- MISSION BUILDER: START POINT, on the map's ADD list. Your flight starts where you put
+  it, on the ground or by orbital drop. It works on every map.
+- MISSION BUILDER: BETA can destroy a COMMAND POST now. Set IF LOST to YOU LOSE, and the
+  mission is lost with it. You're told when it's under attack, and a lost post repairs
+  nobody. It works without RESPAWNS too.
+- MISSION BUILDER: POD DROP POINT, on the map's ADD list. AI pilots take an ejected
+  pilot's pod to the nearest one that has no BETA by it. Up to 8 a mission.
+- MISSION BUILDER: CP can send the flight to a waypoint by name, "Head to waypoint
+  Bravo-3". Pick any NATO letter and a number from 1 to 5 under EVENTS > CP SAYS.
+- MISSION BUILDER: NEW OBJECTIVE can move the objective marker as well as change its
+  words. MARK A PLACE, a new event, puts a named marker and a ring on every pilot's HUD
+  and map. Either one stays until you set another or CLEAR THE MARK, and an AI flight
+  lead flies to it with the wing.
+- Drop what's in a hand: hold H, then hold that hand's mouse button for a moment. It
+  works for a rifle, a shield, or a sword you carry in the hand. A quick click still
+  holsters. With a controller, DROP LEFT HAND and DROP RIGHT HAND are in the quick menu.
+- Pick up dropped weapons. Stand by one with a hand empty, hold H and hold that hand's
+  mouse button: it has the rounds it was dropped with. You can pick up a wingmate's too,
+  so you can drop a rifle for someone who's out. With a controller it's in the quick menu.
+- AI wingmen who've lost a rifle or a shield take a rifle from a supply container.
+- Supply containers have a drag and drop panel. Stand still at an open one and press 7,
+  then drag a weapon to a hand or a pylon, from one to another, or off the panel to drop
+  it. A slot that can't take it says why. 7, Esc or moving closes it. The fight goes on
+  while it's open, and your guns won't fire.
+- Supply containers with rifles: you can take the Type 87s, for a hand or a pylon. Each
+  rack has six, and each comes with a full magazine.
+- A PERFORMANCE chart in the hangar, on the LOADOUT tab. It compares the TSF you've picked
+  with a standard one: speed, acceleration, handling, armour, evasion and endurance. It
+  uses the game's real figures and works with modded TSFs. The F-4, F-15 and Shiranui
+  share the same stats for now, so they look alike. The A-10 doesn't.
+- The TSF's operating system (O) takes orders for your pylon guns. PYLON LR FIREMODE
+  BURST fires them in bursts, on the triggers or on PINTLE AUTO. SEMI and AUTO work too,
+  and FOLLOW copies your hand guns' fire selector.
+- PINTLE AUTO can be told what to shoot. PYLON LR RANGE 300 holds fire on anything
+  further out, and PYLON LR TARGET TANKS leaves everything else alone. Each pylon can
+  have its own orders. Type HELP PYLON for the list.
+- The operating system understands plain wording, in any order: "set the left pylon to
+  burst" works. If it can't follow you it says which word, and suggests a command.
+- An OS tab in the hangar: how your pylons are set when a sortie starts, and presets with
+  a name. RUN and the name puts one on in the middle of a fight.
+- The operating system runs the rest of your TSF too. ZOOM 10 sets what the zoom key opens
+  at, HANDS FIREMODE BURST your hand guns, WARN AMMO 30 and WARN FUEL 40 when you're
+  warned, HUD BRIGHTNESS 80 the HUD, and LIGHTS OFF your lamps underground. HELP MACHINE
+  lists them, and the hangar's OS tab has a page for them.
+- Your pylon guns can start a sortie already out, or out with PINTLE AUTO on: START PYLONS
+  OUT or START PYLONS AUTO, or the hangar's OS tab.
+- PINTLE AUTO can be told what to shoot first. PYLON LR PRIORITY LASERS GRAPPLERS takes
+  those before anything else. MISSILES PRIORITY does the same for a mod's missiles.
+- PINTLE AUTO can fire the 120 mm: PYLON LR 120MM ON, off by default. It goes back to the
+  36 mm once the 120 mm is empty.
+- You can name your operating system, in the hangar's OS tab or by typing NAME RAIJIN. It
+  greets you with the name.
+- Modded TSFs with four pylon guns can set each one: PYLON 3 FIREMODE BURST.
+- Ejected, with BETA at your pod: H draws your sidearm, hold RMB to aim at the hatch and
+  LMB fires. It won't stop them.
+- POD: TURN THE SIDEARM ON YOURSELF in SETTINGS > GAMEPLAY, off by default. With it on,
+  once BETA are breaking into your pod you can hold C, then press LMB. Nothing is shown,
+  and it counts as the death that was coming. Letting go of C stops it.
+- Flight leads can give the AI orders. On the radio wheel press 6, then 0, then 0 for
+  FLIGHT ORDERS: FOLLOW ME, DEFEND THAT POINT (where you're aiming), STAY IN FORMATION,
+  SPLIT IN TWO (two pairs, near enough to help each other), or NO ORDER to let them
+  think for themselves again. The order you've given shows on your HUD. They still go
+  for supplies and help downed pilots on their own. You lead when HOST SETTINGS > LEAD
+  is on you.
+- SUPPORT CARRY: once you've called a withdrawal, with joker fuel or critical damage
+  (a lost jump unit, for one), call CP again: 6, 9, then 9. One or two AI wingmen take
+  your TSF between them and haul it home. Two are faster than one, and it's slower still
+  with your tanks dry. They don't fire while they carry you, and they drop you if one of
+  them is hit too hard or swarmed. I lets go. If there's no way through, they set you down
+  where you are. It works for everyone in co-op.
+- The radio wheel has WITHDRAWAL, BATTLE DAMAGE under CP: 6, 9, then 5.
+- TSF BUILDER: PLUME ROLL, PLUME WIDTH and PLUME THICKNESS, under NOZZLE PLUME. Line a flat
+  thruster flame up with your model's nozzle, or make it round, wide or thin. In a TSF's
+  file they're "roll", "width" and "thickness". See MODDING.md, "nozzle".
+- Pick the TSF each AI pilot flies: the button at the end of their row in the mission
+  board's WING. A ROOKIE only gets the Gekishin (F-4J), a PILOT can have the Kagerou
+  (F-15J), and a VETERAN or an ACE the Shiranui too. It's only the look: they fly and
+  fight as before. In multiplayer the host picks.
+- Multiplayer: if you lose the connection to the host, the game puts you back in by
+  itself. The main menu shows what it's waiting for, and you can cancel. You can't
+  rejoin a sortie that's still going: it waits until the host is back in the lobby.
+  Hosts see who lost connection in the lobby's hosting status.
+
+Improved
+- LORE cockpit: the operating system is only the screen now. Your pilot doesn't look down
+  for a keyboard that isn't there.
+- LORE cockpit: both sticks have four thumb buttons, and your pilot's thumb presses them
+  without letting go. On the left: zoom, reload and the two weapon safeties. On the right:
+  PINTLE AUTO, pylon guns out, the fire selector and the 120 mm.
+- Your pilot talks on the radio hands-free. The radio wheel and WEAPONS HOLD no longer
+  take a hand off the controls.
+- Supply containers: a full hand doesn't stop you taking a weapon, it drops what it holds.
+  The container's name and its map marker tell you if it's a melee or a rifle rack.
+- SADO ISLAND: Mano and Ryotsu look like real towns now. There are tiled houses and shops
+  down narrow lanes, hotels, a shrine with a red gate, and a ferry port. The wide avenues
+  have proper markings, crossings and signals. Gates, signs and shop fronts come down
+  with their building.
+- SADO ISLAND - ORBITAL DROP, a new example under CUSTOM MISSIONS: an empty island and a
+  drop from orbit, ready to build on.
+- ASHFALL and SADO ISLAND: your AI wing flies with you. It used to stay at the start.
+- MISSION BUILDER: the test run's pilot goes where your events need it, to each herd in
+  turn or into the area an event is watching. The report says when it ran out of rounds.
+- MISSION BUILDER: "A UNIT IS LOST" can watch a BETA herd you placed, and TEST tells you
+  when a mission on an open map has nowhere to rearm.
+- AI assistants writing missions get a guide to what players usually ask for, with parts
+  they can copy, and town names on the map picture (MISSION_KIT in the game folder).
+- MISSION BUILDER: TEST warns you when one of SADO ISLAND's sea walls stands between a
+  BETA SPAWN or herd and the place you send it to. They can be stuck there for minutes.
+- The mission kit for AI assistants lists each map's cities and sea walls, and has a new
+  example: hold a town, fall back, and a fresh wave comes at you from the flank.
+- Smoother play: the flight path marker costs almost nothing to draw now, and the
+  game spends less time checking which rifle you carry.
+- BEACHHEAD: the uneven frames while the flight clears the last BETA are about
+  half as long.
+- No more hitch when your flight starts chatting in a quiet moment, and smaller ones when
+  an AI TSF first takes a sword in both hands or a Heavy Laser-class picks its target.
+
+Fixed
+- PINTLE AUTO could fire the 120 mm without being told to, after you took a rifle for a
+  pylon from a supply container with the 120 mm selected. It stays on the 36 mm now, and
+  the weapon panels show the right barrel.
+- A mission that couldn't load left you on the loading screen for good. You're taken back
+  to the main menu now, which says what went wrong.
+- The high chase camera (F4) tilts up as you aim up. The reticle used to leave the top of
+  the screen past about 14 degrees, so targets on high ground were hard to hit.
+- In third person, shots past 900 m go where the reticle is without the zoom. From the high
+  camera they could land 30 to 60 m wide at long range.
+- An AI pilot carrying your pod set you down at the foot of THE SEAWALL as soon as it was
+  over it. It takes you well behind the wall now, away from the BETA.
+- On every map, carried pods are never set down beside a BETA formation. If the BETA reach
+  the place your rescuer is heading for, they take you somewhere safer.
+- SADO ISLAND: a carried pod no longer counts as saved the moment it's picked up.
+- A wingman who panicked could hang in the air without shooting for minutes, until every
+  Laser-class was dead. They keep shooting now, and pull themselves together within 20
+  seconds, sooner once they're clear of the BETA.
+- AMD cards: if AMD's Vulkan driver crashes the game, it goes back to DIRECTX 12 from the
+  next start, even if you picked VULKAN. Pick VULKAN again and it stays.
+- A crash to desktop several players reported, in the base and in missions. The game now
+  carries on and writes what went wrong in its log.
+- The flight recorder's replays show a TSF sliding when it slid. It was drawn walking very
+  fast instead.
+- THE SEAWALL: Tank-class climb the wall properly. They skated sideways along it as
+  they went up, some frozen in a leap or with their legs still. In multiplayer, guests
+  saw every climber frozen like that, some of them inside the concrete.
+- Below about 12 FPS, the cockpit's sticks and view could shake out of control.
+- A custom mission with the wrong kind of value in its file is refused, with the reason.
+  Some opened and then broke in the air.
+- Custom missions: YOU WIN and YOU LOSE end the mission on ASHFALL and SADO ISLAND. They
+  did nothing there. On THE SEAWALL, a custom win could be scored as a loss.
+- Custom missions: SUPPLY DROP works on ASHFALL and SADO ISLAND, and so do BETA herds
+  that wait for an event.
+- THE SEAWALL: every Laser-class out of the water aims at TSFs and sets off the laser
+  warning. Before the Fort-class dropped theirs, they only shot at shells, so the ones
+  in a custom mission often never fired at you.
+- THE SEAWALL: a custom mission's own waves come without a BETA SPAWN point too. With
+  your flight at the wall, none of them ever did.
+- MISSION BUILDER: a BETA SPAWN in the sea works on every map. The wave forms up in the
+  water and wades ashore. It used to send nothing at all, and nothing told you why.
+- FIRST STEPS and Kurenai's tutorials: you can't get stuck any more by firing off all
+  your rounds or grenades, or reloading, before you're told to. The range gives you more.
+- Command Post and the fleet's CP call your flight by the FLIGHT CALLSIGN you picked in
+  more of their lines. They used to say Taka whatever you flew as, most of all in
+  HIVE BEACH: HORDE.
+- "Taka-4 is down" and "signal lost" use your flight's name in HIVE BEACH, THE SEAWALL
+  and REFUGEE EXTRACTION too.
+- A wingman could float over a resupply bay instead of landing in it, leave with nothing,
+  and go straight back, over and over. They stay on their feet until they're loaded.
+- THE SEAWALL: beaten BETA formations no longer come back to life on the beach and stand
+  there. They come back far out, where they first formed up, and attack from there.
+- Joining a public game through the relay keeps asking for up to 28 seconds. It gave up
+  after one try if the host was busy loading.
+- Respawning in a custom mission could leave the cockpit with no view outside, most often
+  after a Soldier-class got into it or with the sensor feed switched off (N). Spectating
+  could be dark after a Soldier-class too.
+- Custom missions with RESPAWNS no longer end seconds after you come back because the rest
+  of your flight was dead. A pilot waiting for a new TSF isn't counted as lost.
+- CP's "signal lost" message about you no longer stays on the HUD after you've respawned.
+- COLLISION WARNING works on the ground too. Boosting along it at a building or THE
+  SEAWALL gave no warning; it only worked in the air.
+- Multiplayer security. Another player's game can no longer make yours open a file or
+  contact another computer through their pilot's look, damage the host's saved base with
+  made-up deaths or room claims, stay connected without showing on the roster, or fake
+  self-destructs and flight orders. Worth updating for if you play with people you don't
+  know.
+
+Changed
+- The A-10 has NOE flight, on the same key as every TSF. It's a slow one: 250 km/h flat
+  out and low to the ground, with no boost. Command Post no longer orders you back, or
+  locks your machine, for falling behind in one.
+- Pilot promotions go by XP. Every mission you complete and come home from gives some,
+  from 1 for the easiest to 10 for the hardest: PILOT at 6, VETERAN at 30, ACE at 100.
+  Hard missions get you there faster, but easy ones count too. Missions you've already
+  flown count, and nobody loses their class. The debrief shows what you earned, and the
+  dress uniform in your quarters shows how far you are.
+- SHIDEN is off the FLIGHT CALLSIGN list. It's the other flight's name, and the radio
+  calls them by it.
+
+0.7.10
+------
+New
+- BETA-BASH rewards now show the creature you won, its moves and rarity stars.
+  See all 42 redesigned cards in the binder in your quarters.
+- MY MUSIC: put songs in user-dropbox/menu, base or combat to give the title screen,
+  the base and sorties their own music. Loose songs still play anywhere.
+- The W.E.E.V. scooter has a style meter: tricks and drifts raise your score
+  multiplier, tricks landed near BETA score double, and your best score is shown.
+- The debrief lists the other flight's pilots (kills, damage taken, fate). SETTINGS >
+  GAMEPLAY > OTHER FLIGHT can show each of their pilots on the HUD roster.
+- TSF-NET has an AWARDS page: every award, the ones you've earned lit with the date
+  and the mission.
+- In the hangar, Ctrl + middle mouse pans the camera and R puts it back.
+- Custom pilot names can be up to 24 characters. Long names shrink to fit the HUD
+  roster, the radio and the debrief.
+- VR keeps to the headset's refresh rate. The monitor's VSYNC and FPS CAP no
+  longer hold frames back in VR, and the game updates once per headset frame
+  (every other frame at 120 Hz or more). Set 72 Hz in Steam Link or Quest Link
+  if your PC struggles.
+- Kagari, Tsukikage and Hayabusa's portraits can go on any pilot: set a pilot's
+  "portrait" to kagari, tsukikage or hayabusa.
+- FLIGHT PATH MARKER: a small winged circle on the HUD shows where your TSF is
+  actually going, apart from where it points and aims. A crossed circle means
+  you're flying backwards. Turn it off in SETTINGS > GAMEPLAY.
+- AIR DRAG (TRIAL) in SETTINGS > GAMEPLAY, off by default. In NOE each TSF's
+  shape and loadout set its drag: the F-4, a shield, pylon guns or a gun in
+  each hand top out slower, the Shiranui faster. A sideways slide you aren't
+  pushing dies sooner, so skids and turn-rounds are shorter. A / D and the
+  dodges keep their reach.
+- Modders: each TSF's drag is in data/tsf_stats/<id>.json (a custom TSF can
+  set it in its tsf.json), and guns and shields take a "drag" value. See
+  MODDING.md, "TSF stats".
+- Modders: the BETA classes' numbers (toughness, speed, size, turning, attacks,
+  armour) are in data/beta_kinds.json, changeable by a mod or a patch file. See
+  MODDING.md, "BETA classes".
+- Each hand can carry its own one-handed gun, picked on its hand card in the hangar.
+  Each fires, reloads and shows on the HUD as its own gun. Old saves load with the
+  same gun in both hands.
+- Mission packs can bring their own music, radio lines and sound effects (PLAY MUSIC
+  from the pack, OWN RADIO LINE, PLAY SOUND). A mission sent without its pack shows
+  the radio captions and plays silent. See MODDING.md, "Mission packs".
+- Special sword moves build SERVO STRAIN: lunges, the 360 slash, vaults, flurries,
+  spins, plunges and NOE's pivot cut, the bigger the move the more. Basic LMB / RMB
+  cuts, the parry and the block are free. The bar drains slowly. The move that fills
+  it wears the joints it used for the rest of the sortie, and ACTUATOR OVERLOAD -
+  SAFETY LOCKOUT locks the special moves until the bar is back down to 75%.
+  Modders: data/servo_strain.json sets each move's cost and the drain. See
+  MODDING.md, "Servo strain".
+- MISSION BUILDER > RULES has ACTIVE BETA: up to 2,000 BETA can fight one by one at
+  once (the game's own is 320). Raise it with caution: every active BETA costs CPU. In
+  multiplayer the host's PC does all of that work, so the host needs a good rig.
+- MISSION BUILDER: every BETA class has its own control (Laser-class and Heavy
+  Laser-class switch separately, a Tank-class share), and you can place Laser-class
+  groups, Heavy Laser-class and Fort-class yourself.
+- THE SEAWALL's custom missions can hold until Shiomi is empty: EVACUATION: UNTIL ALL
+  ARE OUT.
+- New example THE SEAWALL: NO END. HOLD OUT now shows its 15:00.
+- Custom missions can bring their own BETA waves, on any map: the MAP page's new WAVES
+  tab makes wave sets with their own size, mix, timing, spawn points and target (your
+  flight or a point). They run alongside the mission's own waves, and events switch each
+  on or off (SWITCH WAVES), the mission's own waves too. ASHFALL and SADO ISLAND get
+  waves too. The tab also shows when each of the mission's own waves runs, by its
+  objectives. See MISSION_KIT/OPERATIONS.md, "Your own waves".
+- MISSION BUILDER: the MAP page's ADD has a RESPAWN POINT: with RESPAWNS on, a lost
+  pilot's fresh TSF comes out at the nearest respawn point or command post. Your own
+  Laser-class groups, Heavy Laser-class and Fort-class can come again (REPEATS: a fresh
+  one at its spot a set time after it's killed, once no pilot is near), and a Heavy
+  Laser-class or Fort-class can arrive later (ARRIVES: at a time, or on an event). In
+  multiplayer too. See MISSION_KIT/OPERATIONS.md, the kinds table.
+- The MAP page on ASHFALL and SADO ISLAND (no waves of their own): a BETA SPAWN says so
+  and has a MAKE A WAVE SET FOR IT button. A file with a spawn point and no wave set is
+  refused with the same advice, not 'no wave director'.
+- Custom missions can start with an ORBITAL DROP, on every map (RULES > START): your
+  flight comes down from orbit near the front, in place of its pad, hangar or carrier.
+  ENTER skips it. Solo and co-op; with a wing, everyone starts on the ground there.
+- Mods can carry patch files: only the keys they change, laid over the game's data in
+  load order, so several mods can change one file. See MODDING.md, "Patch files", and
+  the kit's patch example.
+- Hosts can set WING SIZE 8 (experimental): up to eight players fly one flight. The AI
+  fill 01-04 only, and the missions are still tuned for four.
+- Hosts can lead the flight themselves, flying 01 (HOST SETTINGS > LEAD); the AI
+  wingmen then follow you instead of the mission's route. With players in 05-08, the
+  second flight in formation flies under its own callsign, HAYATE.
+- MODS > CUSTOM PILOTS covers your own pilot too: a picture of your own, which other
+  players see (SETTINGS > GAMEPLAY > OTHER PLAYERS' PICTURES hides theirs), and a
+  custom body, which they see only if they have the same file.
+- Pilots carry a sidearm on foot: 5 draws it, LMB fires, R reloads. The issued 9 mm
+  only stuns a Soldier-class; the .357, .44 and .50 sold in the COMMISSARY (EQUIPMENT
+  > SIDEARMS) can kill one. Nothing a pistol fires hurts a Tank-class.
+- Mods can add research trees: their own points, earned on sorties and spent on
+  TSF-NET's new RESEARCH page to open guns, shields and machines. Without such a mod
+  nothing changes. The modding kit has an example.
+- Mods work together better. A mod can list the mods it needs in mod.json
+  ("requires"): they load before it, ticking it in MODS ticks them too, and MODS says
+  which one is missing if it won't load. Multiplayer matches the game data the mods
+  make, not the order they're ticked in, and a mod that only adds research trees no
+  longer stops you joining. See MODDING.md, "What a mod is".
+- Modders: a TSF can carry a second pair of pylon arms (none of the game's own
+  machines do). Its data file says where they hang, how far they turn and how good
+  their aim is, and the hangar gets EXTRA LEFT / RIGHT PYLON rows for their guns.
+  The - key switches them between AUTO, each arm firing at its own targets all
+  round, and FORWARD, out with the pylons and fired on the triggers. How well
+  PINTLE AUTO aims can now be set per machine in data/pylon_fcs.json. See
+  MODDING.md, "Extra pylon arms and pylon FCS".
+- Modders: BETA armour. Any class can take a flat amount off every hit
+  (data/beta_kinds.json "soak", with "soak_floor" for the share that always gets
+  through), and the Tank-, Soldier-, Laser- and Grappler-class can have armoured
+  parts: front, flank, back and legs, each with its own share for light and heavy
+  rounds. The game's own numbers change nothing. See MODDING.md, "BETA classes".
+- Single player: hire up to three MERC ACES for a sortie on the mission board. They
+  fly your AI wing's slots and never go down, but the sortie pays less: one halves it,
+  two leave a quarter, three leave nothing. They're gone after the sortie.
+- Custom TSFs can hide the base machine's cockpit block (tsf.json "cockpit": "hide",
+  or HIDE BASE COCKPIT in the TSF BUILDER) or move it with the BASE COCKPIT BLOCK
+  sliders.
+- Mods can replace the game's textures and sounds with plain .png, .jpg, .webp, .wav,
+  .ogg or .mp3 files, no Godot needed. Godot-exported files now work in folder mods
+  too.
+- Custom and roster pilots can carry their own AI skill values and a fighting range
+  (close, mid or long), and missions and operations can set a squad style. MODDING.md
+  lists every pilot skill and blade value, and Kagari, Tsukikage and Hayabusa as
+  portrait ids.
+- Custom missions have a RESPAWNS setting (OFF, 3, 5, 10 or UNLIMITED each): a lost
+  pilot comes back in a fresh TSF flown by a reserve pilot, at a FORWARD COMMAND POST
+  you place on the map or the flight's start. A command post also refits your machine
+  and opens the LOADOUT.
+- PvP in custom missions: RULES > MODE sets TEAMS or FREE FOR ALL, with a KILL GOAL of
+  5, 10 or 20 (or none, ending with the mission). The BETA fight everyone, AI wingmen
+  stay home, pilots respawn, and it's off the record. Tab shows the scoreboard; rivals
+  show red on the radar.
+- Modders: TSF stats now hold armour per part and 27 movement multipliers per machine
+  in data/tsf_stats/<id>.json (patch files work). Without a mod every machine is as
+  before. See MODDING.md, "TSF stats".
+- The hangar's LOADOUT shows each machine's armour and movement against the standard,
+  with a mod's changes in amber. Custom TSFs can set their own armour and movement in
+  their tsf.json, and the TSF BUILDER keeps them.
+- Modders: guns can fire explosive shells, beams or homing missiles, and a TSF can
+  carry shoulder missile racks (Mouse 5 or ` fires a salvo; the missiles leave the
+  rack as they fire, and a RELOADING FRAME refills them; the smoke is one light
+  trail, a thin line on low PARTICLES). The modding kit's example has a TYPE 87 HE
+  and a missile rack. In PvP these shells, beams and missiles hit rival TSFs too.
+  See MODDING.md.
+- Modders: a gun can go on the back pylons ("pylon" in its file), picked on the
+  hangar's PYLON rows. It fires its own rounds, shells, beams or missiles with its own
+  magazines and sounds, on PINTLE AUTO too. See MODDING.md.
+- COLLISION WARNING (a player's suggestion): when your course will hit a
+  Grappler-class, Destroyer-class, Fort-class, THE SEAWALL, a building or the ground
+  within about 2 s, the flight path marker turns red with COLLISION. When it's off
+  the screen, an arrow points to it and a tone sounds. SETTINGS > GAMEPLAY, on by
+  default.
+- SETTINGS > CAMERA > CHASE CAMERA ROLL: FOLLOW TSF rolls the third-person
+  camera with your TSF, so inverted NOE flight stays the right way up on screen.
+- The radar's range can be cycled with the = key (12 / 6 / 3 / 1.5 km), and a new
+  SETTINGS > GAMEPLAY > RADAR setting can turn the scope to follow your heading.
+- MISSION BUILDER > MAP: a BETA herd of yours takes ORDERS: ATTACK, HOLD, or ADVANCE
+  along a ROUTE you click on the map. It can GROW up to a cap and REPEAT from its point.
+- MISSION BUILDER > MAP: new TSF FLIGHT, 2 to 4 friendly AI TSFs that hold a point,
+  patrol a route, escort your flight or attack a herd of yours; each has its own line on
+  the roster.
+- Custom missions: TAKEOVER (co-op): when your TSF is lost, take over a machine of one
+  of your TSF FLIGHTs (TAB picks, hold T).
+- The mission board says "OFF THE RECORD: no awards, nobody dies." under CUSTOM MISSION
+  when one is picked for the wing.
+- INTERCEPT, CULLING OPERATION, DEEP STRIKE and INCURSION: CP, the rogue flight's
+  leader, the crew chief and the firebase radio operator now speak their lines in
+  Japanese.
+- The flight's radio lines in HORDE, INCURSION, DOGFIGHT ARENA and THE LINE are now
+  spoken in Japanese by the pilot flying in that slot, in their own voice. Before,
+  they were silent or a generic bark.
+- Modders: equipment files take an optional "picker" key to choose their tab in the
+  hangar's equipment window.
+- Modders: a hat in data/wardrobe.json can carry its own "fit" (scale, sy, up, fwd,
+  pitch), so a new hat is a plain patch and two hat mods no longer clash over
+  hat_fits.json.
+- Modders: docs/MOD_REFERENCE.md lists every moddable data file and key (type,
+  default, range, patchable, multiplayer key), with a machine-readable copy
+  (mod_reference.json) in the modding kit.
+- The modding kit has the full modders' guide, MODDING.txt (the MODDING.md these notes
+  point to).
+- Mod missile launchers: hold to lock on (up to the salvo), let go to fire a missile
+  at each lock; PvP rivals get a MISSILE LOCK warning. Every number is in the rack or
+  gun file's "lock" block, and patch files work on it.
+- Custom TSFs: each jump unit's flame can be moved, turned and resized (TSF BUILDER >
+  NOZZLE PLUME, or a "nozzle" block in tsf.json), so tilted jump units get matching
+  exhaust.
+- SETTINGS > AUDIO > COCKPIT VOICE: your TSF's computer can speak American English,
+  Russian, German or Chinese. A custom TSF can bring its own (tsf.json
+  "cockpit_voice").
+
+Changed
+- Kagari, Tsukikage and Hayabusa can be recruited into the sorties again: the mission
+  board's RECRUITMENT tab lists them under THE CAPTAIN'S WINGMATES. Each takes a vacancy,
+  flies only her own slot, speaks in her own recorded voice and can be lost; BACK TO THE
+  BASE sends her home.
+- DEEP STRIKE: the flight lead's opening call warns about the Laser-class; it no longer
+  says the BETA are asleep.
+- The laser ceiling's "get down" radio calls, the ones at you and the wingmates' own
+  laser warnings alike, stop after three a sortie, at least 30 s apart. The HUD's laser
+  warning and the beeps are unchanged.
+- The MISSION BUILDER's first page is now numbered steps: 1 MISSION, 2 RULES, 3 MAP, 4
+  SAVE, 5 FLY. MISSION picks the mission and its map on one page.
+- CUSTOM MISSIONS has an EDIT button: it opens the mission in the MISSION BUILDER. The
+  list has YOURS and EXAMPLES, and long names show in full.
+- MISSION BUILDER: RULES has headings and shows the rules you changed in amber. A rule
+  that can't change now says why right under it. RULES and MAP rows have a > as well as
+  a <.
+- MISSION BUILDER: SAVE writes over your own file. SAVE AS... still makes a copy.
+- MISSION BUILDER: THE SEAWALL starts as the game flies it, not as a 15-minute HOLD OUT.
+  The MAP page's ADD shows every name in full.
+- What the builder makes is now called a custom mission everywhere (it was also a game
+  operation). On the mission board, pick one under CUSTOM MISSION (it was ORDERS).
+- Hangar: the hands, pylons, pylon arms and racks pick from a window with tabs, search
+  and favourites, by mouse, keys or controller.
+- TSF BUILDER: the sliders move the machine as you drag them, PLUMES ON keeps the jump
+  units lit in every view, and ESC asks before leaving unsaved changes.
+- The army's radio portraits wear 1998 kit: a modern helmet, body armour and combat
+  gloves, not WW2 gear.
+- The self-destruct has a bigger blast: a fireball, a small mushroom cloud, a dust ring
+  and a longer, deeper boom. It also takes any Fort-class or Heavy Laser-class in its
+  reach with it, and the kill counts as yours.
+- Deaths to a Fort-class say how it killed you instead of OVERRUN.
+- Multiplayer: 0.7.10 can't join 0.7.9 games, or the other way round.
+- Mods can't change the game's server addresses: a mod carrying master_server.json or
+  servers.json is refused, and patches to them are skipped.
+- The safety check that keeps code out of mods now checks a mod again whenever anything
+  in its file has changed.
+- The mission builders warn when herds sit close enough to wake together past the AI
+  cap, and the builder's GENERATE tells the AI to spread them out.
+- 5 with a gun in the sword's hand puts that gun on the hip and draws the sword; 5
+  again sheathes it and the gun comes back. The other hand keeps its gun.
+- The ground sword combo cuts low when you aim down.
+- JUMP SLASH ASSIST: in jump mode, sword swings dip to reach Tank, Soldier and
+  Laser-class close in front of you. Aim up to keep the cut high, or switch it off in
+  SETTINGS > GAMEPLAY > AIMING.
+- The A-10 flies as a proper TSA: its 30 mm rotaries are its pylon guns, with PINTLE
+  AUTO aiming the front and rear guns on their own, its hands carry hangar weapons,
+  and it can't dash, spin, vault, HAF or fly NOE; it starts each sortie in its low
+  hover. It's in the hangar's MACHINE list, has no shield mount (a rifle goes in that
+  hand), and the LORE HUD shows its [T] PINTLES badge.
+- AI VETERANs and ACEs react, aim and dodge faster; ROOKIEs are a little steadier.
+- AI TSFs now take tree damage like the player, and fly over, round or slowly through
+  woods (under their laser ceiling) instead of skimming through them unharmed.
+- The main menu now suggests POTATO or LOW on PCs with 8 GB of memory or less.
+- Crash reports now say which loading step or game part a freeze stopped in, and
+  whether the graphics card had fallen behind.
+- Being dragged out of a breached cockpit no longer always ends in a cry for your
+  mother: three new pleas, in every player voice.
+
+Fixed
+- MISSION BUILDER: a mission you hadn't saved is still there after you fly it.
+- Custom missions: an event that sounds the alarm no longer crashes the game a few
+  seconds into the sortie.
+- Supply containers: the panel now says why a shield (7) or a Type-79 (8) can't be
+  taken, and co-op guests can take them (a guest's press was ignored before).
+- Zooming with the mouse wheel in the TSF hangar (paint and loadout) no longer
+  changes the base's view when you leave it.
+- COCKPIT VIEW CLASSIC: looking up no longer cuts the hand guns off or hides the arms.
+- A debug scene or sortie started without a pilot uses your last pilot's guns, shield
+  and paint, not two default Type 87s.
+- A language file line whose %s / %d gaps don't match the English no longer breaks
+  that text: the line shows in English instead.
+- Opening the bug report window online during the start-up no longer leaves your TSF
+  unable to move.
+- The "mods differ" refusal no longer cuts a name off: it lists the first four, then
+  "+N more".
+- Heavy Laser-class no longer fire through THE SEAWALL, hill crests, rocks or
+  buildings, and a missed beam stops at what blocked it.
+- Unzoomed, your guns now meet a Heavy Laser-class or a Fort-class under the crosshair
+  past 900 m, instead of flying wide of it.
+- HIVE BEACH: flying into the Hive's rock no longer kills outright below about
+  250 km/h. Slower hits damage the machine instead.
+- A wingman's wreck going up beside you no longer kills you outright. It does heavy
+  damage instead. The S-11 self-destruct is unchanged.
+- Touching the ground upside down in NOE does damage by speed instead of killing you
+  at once. Only a fast crash is fatal.
+- Shot-down A-10s no longer leave their wrecks floating in the air.
+- THE SEAWALL: wingmen no longer leave the wall for the streets before a breach, or
+  keep hovering off the beach facing the wall.
+- AI wingmen no longer stand still waiting on a resupply bay that can't serve them.
+- The other flight's radio calls your flight's current lead, not a Taka-1 who's gone.
+- Ejected with your whole flight down, CP now calls off the sortie. ABANDON is no
+  longer the only way out.
+- COMBAT SURVIVAL now ends after the ejection lesson, even if your pilot's walk runs
+  out before the captain finishes.
+- Multiplayer: another pilot's hard dash or latch brace could make their machine look
+  broken, downed or locked out for the rest of the sortie. Their dashes and braces
+  now show and sound as they should.
+- Multiplayer: SHOTS FIRED in the debrief is right for every player, not just the host.
+- Multiplayer: joining a host whose mods differ no longer uses up your tries through the
+  relay, and JOIN says when you've run out of tries and how long to wait.
+- Spectating can watch every living pilot, and shows each pilot's own guns, pylons and
+  shield.
+- Typing in chat or the OS console no longer sets off the radio wheel, the tactical
+  map, F-keys or the base's E, G, R and X keys. This was how a Chinese input method
+  could drive the unit.
+- A new pilot no longer inherits the last pilot's chat with Kurenai.
+- The briefing's bottom-left panel and the subtitles are sharp at HUD SIZE 100%.
+- The PINTLE AUTO camera no longer covers the weapon panels in the LORE and RING SIGHT
+  HUDs.
+- The boarding sequence's SKIP hint no longer sits over the weapon panel.
+- CUSTOM MISSIONS no longer shows CHOOSE ANOTHER beside BACK.
+- Footsteps no longer end with a pop.
+- Trees drew wrong or not at all on the OpenGL renderer.
+- Long horde missions could run out of room for shader data.
+- Talking to a pilot walking over at the base could throw an error.
+- Menu: long pages and the main menu no longer run under the tagline at the bottom of
+  the screen.
+- Mission builder: a placed BETA herd wakes and attacks when a TSF comes within 1.2
+  km. Before, it never woke unless an event woke it.
+- A melted shield lies flat on the ground instead of tilting up so it looks like it's
+  floating.
+- THE SEAWALL: a carried pod set down in front of the wall no longer counts as saved;
+  it has to be behind the wall, at home or with the ride home.
+- HIVE BEACH: the AI wing sets your pod down on the carrier's deck instead of in the
+  sea. Pods are never set down on water.
+- Pods waiting for a pickup within 3 km are marked on the HUD with their distance, and
+  holding I with a pod no longer says CANNOT DISEMBARK.
+- Opening the pause menu online during a sortie's start-up no longer leaves you unable
+  to move.
+- The mod-mismatch message lists a few whole gear names and "+N more" instead of
+  cutting a name in half.
+- A DEL bug report no longer logs an engine error of its own.
+- Mods that only change your own screens, like the Short Callsign example, no longer
+  stop you joining a host who doesn't have them.
+- Long gun names on the HUD's weapon rows end in "..." instead of hiding the ammo
+  count.
+- Hangar: after the COCKPIT tab the right-hand cards no longer run off the screen, and
+  long names and descriptions end in "..." instead of running past their card.
+- Spectating no longer hides under the radio box, and while a reserve TSF is on its
+  way the screen doesn't offer to enlist a new pilot.
+- The big jump's landing flare: breaking it off low in the dive (Space, X or Alt + a
+  direction) no longer drops you into the ground, and it now lands safely on uphill
+  slopes.
+- Grappler-class with both claws shot off no longer attack, and a claw shot off
+  mid-swing no longer lands its blow.
+- Translations: the BETA size chart's Destroyer, Tank and Laser bars now use the
+  class names (DESTROYER-CLASS, TANK-CLASS, LASER-CLASS), so the naval escort can be
+  translated as a ship; the Heavy Laser-class fleet objective and hint, the
+  Destroyer-class charge warning's direction (new texts AHEAD RIGHT, AHEAD LEFT,
+  BEHIND RIGHT, BEHIND LEFT) and the KIA banner are now translated.
+- The controls card and the printable controls sheet now show the PAULDRON RACKS
+  salvo key (` and mouse button 5).
+- A mod that only changes your clothing or the props in your hands (wardrobe.json,
+  prop_holds.json) no longer stops you joining an unmodded host.
+- The crash reporter's log writing no longer runs on the game's main thread, so a
+  slow disk or antivirus scan can't cause a stutter.
+- Coming back to the base no longer fills the log with 'Parameter "material" is null'
+  errors, and base pilots who start the day in their hardsuit are no longer built
+  twice.
+- A mod's missile rack or missile gun no longer stutters the game on its first shot
+  of a mission.
+- The laser ceiling headroom on the exposure box and the altitude tape now shows the
+  same figure, rounded down, and the box says how far below the ceiling you are.
+- Modders: a mod missile rack's "drag" now counts in the air drag; a melee block
+  without "space" no longer breaks the blade AI; the TSF BUILDER keeps
+  requires_tech, pauldron_mounts and other hand-added keys when you save; a patch on
+  a city plan now rebuilds that city's streets instead of reusing the old cache.
+- FORMATION LOCK no longer climbs you over the laser ceiling to hop trees (or to
+  follow a lead flying higher): it holds you under your own ceiling, and lets go
+  ("FORMATION RELEASED - COLLISION WARNING") when it can't clear the way.
+- The lounge TV no longer reloads a mission map for every programme, which used a lot
+  of memory on low-RAM PCs.
+- Leaving a debrief or a mission quickly no longer logs "Lambda capture was freed"
+  errors.
+- The mission board's BRIEFED line now shows only on the mission (and operation) it
+  was briefed for, not on every row after a sortie.
+
+
+0.7.9
+-----
+New
+- Buy seven jackets and four new hats at the room computer under COMMISSARY >
+  CLOTHING. Try them on in WARDROBE before you buy. Frog and dog pilots can
+  wear the jackets, hats and glasses too.
+- Fixed the patch of scalp showing through the top of the Pixie haircut.
+- CUSTOM MISSIONS on the main menu: fly GAME OPERATIONS, the game's own
+  missions on their maps with your changes. Switch off THE SEAWALL's scripted breach and hold the
+  wall for a set time while Shiomi evacuates, make the BETA waves endless, or
+  leave out the Laser-class and Fort-class. It flies as the real mission, with
+  its wave director, line, allies and voiced radio. Two examples included:
+  THE SEAWALL: HOLD OUT and THE LINE: TWENTY MINUTES. Make your own in
+  DEVELOPER MENU > MISSION BUILDER.
+- Fly an operation with your wing: pick it under ORDERS on the mission board,
+  then prime the sortie as usual. Everyone flies the same orders, units and
+  events. It's off the record: nobody's pilot is lost or credited.
+- MISSION BUILDER has HELP (or F1): how to make, fly and share an operation.
+- EVENTS can do several things at once (ADD AN ACTION), repeat (REPEAT, TIMES),
+  and on THE SEAWALL fire on civilians saved or lost.
+- GAME OPERATIONS: set HOLD to NO END and the fight goes on until your flight
+  withdraws or falls. An AI assistant can write an operation for you from
+  MISSION_KIT/OPERATIONS.md.
+- GAME OPERATIONS: place your own tanks, BETA herds, defences and BETA spawn
+  points on the mission's map, and add events: reinforcements released on a
+  signal, orders, and your own win and lose conditions. All of it runs on the
+  mission's own wave director, allies and radio.
+- MISSION BUILDER > EDIT MAP: do it on the tactical map. Pick a unit to move
+  it or change its orders, or add tanks, IFVs, artillery, defences, BETA herds
+  and BETA spawn points where you click. Your own units can arrive later on,
+  and with DRIVES IN a reserve column comes up from 1 to 5 km behind instead of
+  appearing on its spot. Times count from the start of the fight, not from the
+  hangar, and in EVENTS an AT A TIME trigger can count FROM any stage, such as
+  HOLD THE WALL.
+- MISSION BUILDER > EDIT MAP > EVENTS: build events from plain choices. When a
+  time passes, kills add up, a unit takes losses or BETA reach a point you pick
+  on the map: bring on reserves, give orders, wake a herd, call in a supply drop,
+  barrage or bombers, have CP speak, set a new objective, or win or lose.
+- EDIT MAP: unit names on the map no longer run over the next unit's symbol.
+- MISSION BUILDER > EDIT MAP: add A-10 Thunderbolts. They stand far apart
+  along a line, as THE SEAWALL's do on the wall, and can fly in from behind.
+- EVENTS: BRING ON A RESERVE can also bring in the mission's own reserves
+  sooner, such as THE SEAWALL's three A-10s. CP's call for them comes with them.
+- EVENTS: PLAY MUSIC starts one of the game's tracks on any trigger, and MUSIC
+  FADES OUT brings the mission's own music back. A STAGE STARTS fires as a
+  stage begins, such as HOLD THE WALL.
+- WATCH OPERATION: watch an operation play out with a free camera while your
+  TSF flies itself. TAB follows each TSF of your flight in turn. F6 takes the
+  controls: on a wingmate, you take its place in the fight and its pilot takes
+  yours. F6 again goes back to watching.
+- CHANGE ORDERS: set the waves' SIZE, SPREAD and GAPS, and their share of
+  Grappler-, Warrior- and Destroyer-class. STANDARD keeps the mission's own.
+- EDIT MAP: a BETA HERD can be 300 to 2000 strong, with its own share of
+  Grappler-, Warrior- and Destroyer-class and a SPREAD from TIGHT to SCATTERED.
+- GAME OPERATIONS: 43 new CP radio calls for your events, made for any map:
+  orders, intel ("no Laser-class anywhere in the area"), support on the way,
+  countdowns, warnings and endings. Pick them in EVENTS under CP SAYS.
+- MISSION_KIT beside the game is now for GAME OPERATIONS. An AI assistant can
+  write an operation and check it with check-operation.cmd before you open it.
+  The kit lists each map's towns and places, so "if the BETA reach Shiomi, I
+  lose" lands where you mean it.
+- Two new maps: SADO ISLAND and the ruined city of ASHFALL. Build on them in
+  DEVELOPER MENU > MISSION BUILDER (they start empty: your flight, and nothing
+  else until you place it), or fly them in PLAYTESTING > MAPS.
+- THE SEAWALL: Grappler-class and the street BETA now stay back until the wall
+  is breached, as intended. Before, they could join the early waves.
+- Five new callsigns for the Discord mods: BOBO, RAT, NEMO, KACO and EXCALIBUR.
+  Wingmates call them out on the radio, and Kurenai says them when she welcomes you.
+- Pick up an ejected pod yourself, as your wingmates do. Get low and slow beside a pod
+  with its pilot still in it and hold I: one hand puts its rifle on the hip and takes the
+  pod. Fly it back to where you started, or to friendly ground units, to set it down and
+  save the pilot. Hold I again to put it down anywhere else: the pilot waits there for
+  another pickup. The rifle goes back in your hand.
+- TSF BUILDER: under MATERIALS, MODEL'S OWN shows your TSF in its own materials and
+  textures instead of the livery. What it borrows from its base machine (the hands, the
+  back pylons) still wears the livery.
+- VIEW IN MULTIPLAYER (SETTINGS > GAMEPLAY): a host can have everyone fly from the
+  cockpit only (FIRST PERSON ONLY) or from the outside views only (THIRD PERSON ONLY).
+  JOIN A WING shows each game's rule.
+- AI chat: every chat with a character is saved as a text file on your PC (SETTINGS >
+  AI CHAT > OPEN CHAT LOGS FOLDER), and the characters look back through your earlier
+  chats with them. SAVE CHAT LOGS turns both off.
+- Hangar DECALS tab: MY DECAL SETS saves a TSF's decals under a name, to put back on
+  that TSF later over any paint job.
+- Dance in the base: press G to dance, and G again for the next of four Mixamo dances.
+  Walk off to stop. Other players in the base see you dance too.
+- Sprint in the base: hold Shift to sprint (Mixamo's Sprint animation on your pilot), at 16.6 km/h
+  where the old Shift run was 9.7 km/h.
+- Pilot creator: PREVIEW beside the VOICE choice plays that voice, a different line each press: a
+  callsign check-in, a bit of banter and a shout.
+- W.E.E.V., the Wartime Emergency Egress Vehicle: buy it for 1,800 credits at your room's computer
+  (TSF-NET > COMMISSARY > EQUIPMENT) and every escape pod carries an electric scooter. Once the pod
+  lands, press I to ride: boost, jump over Soldier- and Tank-class, flips and drifts, ten minutes of
+  battery a sortie. Other players see you ride.
+- BWS WORLD NEWS on channel 5 of the base TV: the British World Service's news from
+  London, in English, with its own newsreader and five stories from around the world.
+
+Changed
+- On integrated graphics the game now starts on the LOW preset. If you were on SHARP,
+  you're moved to LOW once; SETTINGS > GRAPHICS sets it back, and AUTO-CONFIGURE finds
+  what your PC runs well.
+- For translators: the translation template comes as its own small download beside
+  each release (ndiv_<version>.pot, about 2 MB), the same file as in
+  mods/MODDING_KIT/ndiv.pot.
+- Mods: a two-handed gun's "two_butt" can now move its hold past the old half-metre
+  limit, as far as the arms still fit. A gun held low and close only gains a little.
+- TEITO NEWS on the base TV has a new newsreader's voice.
+- Every line of Kirishima's, your pilot in the FIREFLIES prologue, is re-recorded in
+  the same voice, with a more natural delivery and no drawn-out screams.
+- Base quarters: one room for all your pilots. Whichever pilot you fly, the room is theirs,
+  furniture and all. A save where two of your pilots each had a room keeps the one you're
+  flying.
+- JOIN WING marks a host CODE MOD when their game runs scripts that aren't part of the
+  game (added through an override.cfg next to NDIV.exe). A host is told when a pilot joins
+  with one, and crash and bug reports say so too.
+- MODS warns when two ticked mods change the same file (FILE CLASH) and says which one
+  is used: the one lower in the list.
+- Multiplayer: every mod that changes the game's data (missions, gear, units, lines) now has
+  to match the host's, not just gun and shield mods. Models, textures, sounds and pilots
+  still don't.
+
+Fixed
+- Multiplayer: joining through the relay could fail with hosts whose internet provider
+  sends their game out from more than one address. The relay now lets all of them in.
+- The radio wheel's RAGE no longer sometimes stays silent with one of the newer
+  player voices.
+- THE SEAWALL: BETA no longer stand or walk inside the wall. Waves held at the wall keep
+  clear of it, and every wave that reaches a breach closes into a column and goes through
+  the gap.
+- THE SEAWALL: when a formation's front line breaks off to fight at the wall, the rest
+  of it no longer creeps closer, and a Destroyer-class rejoining it is no longer put back
+  inside the wall and let through to the land side.
+- On slower PCs, loading a mission soon after leaving one on a city map could hang for
+  a long time while the game finished work for the old map that it then threw away.
+- Kurenai's simulator (the tutorials): changing a graphics setting during a run (the pause
+  menu's GRAPHICS, or F6) no longer crashes the game on the LOW and POTATO presets, and
+  the simulator's sky no longer turns into the real one.
+- Multiplayer: a guest whose first frame after a mission's load is very slow (the first
+  mission on a new RENDERER can take a minute) no longer drops to the main menu.
+- Base hangar: the hazard stripe across the front of the TSF bay lines up with its sides
+  (it sat half a metre off, open at one corner).
+- Base: "E  Sit down" no longer shows through a wall (in the quarters corridor, by the
+  bedrooms' beds), and E no longer sits you in a chair in another room. A short prompt
+  after a long one now sits over what it's for, not off to the side.
+- The guns now meet on a Heavy Laser-class under the crosshair, so its eye can be hit
+  with the 36 mm up close. Before, the rounds crossed behind it and passed beside the eye.
+- Changing HUD STYLE (Insert) or another HUD option during a mission no longer resets the
+  display behind the scenes, the likely cause of the game closing when you did that.
+- Zoom (Z): the Laser-class boxes and the other HUD marks over the zoom's picture sit on
+  what they mark in it, not off to the side at high magnification.
+- After a crash on DIRECTX 12, the main menu no longer says the game will switch to
+  VULKAN when the switch couldn't be saved (the game's folder can't be written), or when
+  VULKAN was already picked and the graphics card fell back to DIRECTX 12.
+- The game now switches itself from DIRECTX 12 to VULKAN only when DIRECTX 12 crashed,
+  froze or lost the graphics card, not when it was closed from Task Manager or the PC lost
+  power. If VULKAN then fails the same way, it goes back to DIRECTX 12 once and stays
+  there, also for players 0.7.8 already switched. A RENDERER you picked in SETTINGS is
+  never changed.
+- When the game switches renderer, the main menu's crash banner has a RESTART NOW button
+  that restarts it on the new renderer straight away. It stays after NO THANKS.
+- Restarting from the MODS page now keeps the renderer you started the game with
+  from a shortcut (--rendering-method / --rendering-driver). Before, the game came
+  back on its usual renderer.
+- Crash reports list your graphics settings, which renderer the game was asked to start
+  on and why, whether Windows restarted the graphics driver, and what the game was doing
+  before a flood of graphics errors. A freeze's
+  report also says where the game was stuck (in its own code, or waiting on the graphics
+  card) and what you did on the pause menu just before.
+- If the game crashed again while starting up after a crash, the first crash's report is
+  now offered with the second one at the next start. Before, it was never offered.
+- Hangar: switching between a mod TSF and the machine it's built on (or two mod TSFs on
+  the same machine) in the same paint no longer leaves the other one's parts on its
+  skeleton. The same went for the TSF BUILDER's preview after a slider change.
+- Base: after a sortie that earns a commendation, the wingmates who came home are no
+  longer in the base twice (one on the ready room's bench in casual clothes, the other
+  about the base in a hardsuit).
+- Flights: Kagari, Tsukikage and Hayabusa no longer hold places in Flight 1 or Flight 2
+  that nobody could fill (they don't fly sorties). Older saves sort themselves out on
+  load: your own pilots move back into Flight 1, and the wing has those places free for
+  recruits.
+- Pressing Q + A or E + D (or Q / E alone) again and again in jump mode no longer speeds
+  you up without end. Each jink still adds its full push, but repeated jinks stop adding
+  at about 620 km/h sideways. The same goes for NOE's barrel-roll kick (Q Q) and NOE's
+  Alt + A / D dash.
+- Spamming Ctrl no longer speeds you up without end: the shove going into NOE stops
+  adding once you're at NOE's cruise speed (600 km/h).
+- Both legs in the red: the machine no longer seems to float, with both feet off the ground
+  (Caps Lock walk) or one foot held high for seconds (without it). It crawls on short steps,
+  one foot always planted.
+- A sword on each pylon: H + click with a sword in each hand now puts both away before the
+  rifles come back (the left one stayed stuck in its hand), and switching back to the
+  Type 87 Support no longer leaves a TSF hand floating in the cockpit view.
+- THE SEAWALL, multiplayer: a pilot who finishes loading after the flight has launched is
+  no longer stuck on the catapult. Step onto your plates and you're shot out a moment
+  later.
+- One leg in the red: the machine no longer floats about a metre off the ground as it
+  limps. The good foot plants and the dead leg drags its toe along the ground, the same
+  with or without Caps Lock (the run animation no longer swings the dead leg).
+- The hive's beach map (HIVE BEACH, the prologues): flying or walking over and around the
+  tunnel mouth in the hill no longer hits invisible walls, drags your TSF down into the
+  hill, or crashes it on a step that isn't there.
+- Co-op: with the host shot down, the last pilot still flying can call WITHDRAWAL on the
+  radio wheel, and CP answers it (before, CP never did).
+- Rounds at a Laser-class screened by another Laser-class no longer vanish: they hit the one
+  in front. A Laser-class standing beside or behind its neighbour no longer screens it, and
+  PINTLE AUTO fires on such a pair again.
+- Quarters: another pilot's door no longer offers to clear their room out as if they had
+  fallen. A FREE room can be claimed at its door as well as at its desk.
+- TSF BUILDER: a part mirrored in Blender (scaled -1) no longer shows its inside, and a
+  closed part whose faces point inwards is turned the right way out. The page names the
+  parts it turned. The modding kit's check script lists parts facing the wrong way.
+
+Sword combat
+- Ground and jump attacks now use the same sweeping combos. Regular cuts are
+  10% faster. In LORE with TSF Body, arm armour also fades during airborne cuts.
+- Q+E uses the same 360 slash on the ground and in jump mode. You can press the sword
+  button just before or just after Q+E.
+- Holster your gun to take the sword in both hands. With a free hand, press MMB
+  to switch grips. A one-handed sword cuts diagonally with its own button.
+- With two swords, tap LMB to alternate blades. The fifth press swings both
+  blades out and back. A two-handed sword chains a cross cut, rising return,
+  shoulder cut and overhead smash.
+- Press RMB to interrupt a cut and parry. Hold it to guard. A two-handed sword
+  gives 360 ms of perfect protection against melee hits, then blocks 80% of
+  damage. Dual swords give 135 ms to parry for a free counter-slash, then
+  block 65% of damage.
+- Sword guards sit lower to meet a Grappler's attack. Grapplers stay visible
+  when a parry, knockdown or killing blow interrupts a swing.
+
+0.7.8
+-----
+New
+- Pilots: have up to four of your own, for offline sorties and multiplayer. PILOTS on the
+  main menu picks who flies. If one dies, you still have the others.
+- Each pilot has one callsign, the same offline and online. Pick any from the list or type
+  your own.
+- The campaign now has its own character and save, with CONTINUE and NEW GAME. SINGLE
+  PLAYER on the main menu is now CAMPAIGN and SORTIES.
+- Your current pilot becomes the first of the four. Your old save files are backed up in
+  the save folder.
+- Hangar: new ADVANCED tab. Paint your TSF part by part in any colour, and save your own
+  palettes.
+- Hangar: save your liveries by name and swap between them (PAINT tab, up to 12).
+- Crash reports now include Windows' own record of the crash, your graphics driver and
+  memory.
+- LORE cockpit: the view and HUD break up for a moment when you're hit. SETTINGS >
+  AESTHETICS > HIT INTERFERENCE turns it off.
+- CAMERA SHAKE is now under SETTINGS > AESTHETICS too, and OFF stops the last small bumps
+  in the cockpit.
+- The main menu now tells you if you're running the game from inside its .zip, or if your
+  graphics card stopped responding last time.
+- AI chat: pilots now answer in the language you play in.
+- Translations: radio subtitles and many other texts that stayed in English can now be
+  translated.
+- Mods: higher limits for gun damage, magazine size, pellets, reload time, sway, kick
+  and bloom.
+- Modding kit: the guide now says to leave "Generate LODs" on when importing a new model,
+  so it's drawn simpler at a distance, like the game's own.
+- New jump unit pose: TSFs moving low and fast skate along the ground in a long lunge.
+  It's off by default: SETTINGS > AESTHETICS > GROUND SKATE POSE.
+- DEATH SEQUENCES, under SETTINGS > AESTHETICS. Set it to OFF and your own death fades to
+  static, then the mission info.
+- You're now white on the radar and tactical map, so you don't blend in with friendly
+  units.
+- SQUADMATE MARKERS, under SETTINGS > GAMEPLAY. BOLD makes your flight's markers bigger
+  and green, with the distance, at any range.
+- TREE DESTRUCTION RANGE (CPU), under SETTINGS > GRAPHICS. 300 M lets you shoot down
+  trees further away, but costs more CPU in big fights. SHARP and NATIVE use 300 M, the
+  other presets 160 M. AUTO-CONFIGURE GRAPHICS picks one for your PC.
+- LORE COCKPIT SEAT, under SETTINGS > AESTHETICS. HIDDEN removes the seat, consoles and
+  your pilot's body from the LORE cockpit, leaving the world and your TSF's arms and guns.
+- After a crash on DIRECTX 12, the game switches itself to VULKAN from the next start. It
+  doesn't on AMD cards, or if you chose DIRECTX 12 yourself.
+- Mods: a gun can set the calibre the LORE HUD shows for it ("calibre": 57 shows 57mm).
+- Graphics cards that can't run DIRECTX 12 or VULKAN: the game falls back to OpenGL on
+  them, where the world can look broken or black. The main menu now says so and what card
+  the game needs, and GRAPHICS no longer asks you to restart.
+- If an AMD graphics card stopped responding on DIRECTX 12, the main menu suggests trying
+  VULKAN.
+
+Combat
+- Q+E with a sword: the 360 slash now works in slides and keeps your speed. You pass
+  through Grapplers while it turns, but their attacks still hurt.
+- Q+D with a sword: you're only safe for the first part of the vault, and each vault heats
+  the jump units. Five in a row overheat them.
+- Laser-class are now marked from up to 2.5 km if you have a clear line to them, and ahead
+  of other BETA. This works on every graphics preset, POTATO included.
+- Trees are easier to shoot down: rounds through the leaves now do full damage to them.
+- Hitting a tree or pole with your shield raised in front of you does no damage, and
+  slows you down less.
+- Sword vault (Q+D or A+E): a reworked cut for a two-handed sword, one sword, or a sword
+  in each hand. The hand you press leads.
+- New sword attacks on the ground, in place of the old ones. One sword: diagonal cuts with
+  that hand's button. Two swords: LMB cuts with the left, RMB with the right, four in turn,
+  then a fifth swings both blades out and back. Two-handed: a cross cut, a rising return,
+  an over-shoulder cut and an overhead smash. Hold RMB to guard. With a two-handed sword,
+  RMB also breaks off the attack.
+- LORE cockpit: during those attacks your TSF's arm armour goes see-through, so you can
+  see the blade. The hands and the sword stay solid.
+- Two-handed sword hits stun BETA for longer than one sword or two.
+- Brace against a charging Destroyer-class: on foot, hold your guard with a two-handed
+  sword or two swords, or raise your shield, and its charge is held back while you hold.
+- Type-65 knife: a new model, held point up. Each hand chains a slash, a return cut and
+  a stab. With it drawn, a Tank-class on your hull is scraped off by itself. Its reach is
+  a little shorter.
+- Type-65 knife: soft lock and the lock dash now work with it. Hold its button to keep
+  the stroke wound up, and let go to strike.
+
+Multiplayer
+- JOIN WING now shows each host's CAUSALITY GLITCH setting, and says MODS DIFFER if your
+  gun and shield mods don't match theirs.
+- The fourth pilot to join a game no longer gets stuck on "Connecting...".
+- When a sortie's countdown starts, its leader is told who isn't seated in the briefing
+  room and will stay at the base, and they're told to sit down and press R to go too.
+
+Fixed
+- The battle no longer carries on behind the debrief. On SEAWALL and BEACHHEAD the fleet
+  kept firing after the mission had ended.
+- The first load of THE SEAWALL is faster. Part of the city's ground was being built
+  wrongly.
+- Co-op: Spectate now starts after every death. Being lasered, breached or crushed could
+  leave you on a black screen until the mission ended.
+- Text in the menus and the briefing is sharp at every window size, and long briefing
+  subtitles no longer run off the screen.
+- One gun and one sword: the idle blade twirl no longer starts while you're firing, so
+  your crosshair stays put.
+- LORE HUD: the AIRSPEED and ALT tapes and the pitch ladder are hidden while zoomed in.
+- THE SEAWALL: wingmen climb back up onto the wall instead of hovering in front of it.
+- Mods: "two_butt" now moves a modded two-handed gun.
+- Custom pilots: with RENDER THREAD on SINGLE, the game no longer freezes if a portrait
+  is shown while characters are still loading.
+- Hall of Heroes: turning the wall shows the next wall's names and WALL number. On some
+  PCs it kept showing the one before.
+- Quarters: making a new pilot no longer leaves the old pilot's room locked for good. A
+  room left like that can be cleared out at its door (E), and another pilot's door now
+  says whose it is.
+- Flying high over a Fort-class no longer crashes you into it.
+- THE SEAWALL: BETA pouring through a breach no longer walk through the standing wall on
+  either side of it. A wave goes through the gap as a column.
+- PINTLE AUTO: from the cockpit, the pylon guns' rounds and tracers now leave the barrels
+  you see.
+- TSF MODEL V3: fixed an error as a mission loaded, where games on V3 were crashing.
+- Tactical map: the ground's relief can no longer come out blank for a whole mission.
+- Rain on the cockpit screens stays on the glass as you look around, and the drops are a
+  little smaller.
+- Third person: the laser warning no longer covers your reticle while someone is talking
+  on the radio. It sits beside the radio box.
+- Third person: your own TSF no longer gets in the way of the zoom's picture.
+- While zoomed in, the RELOADING FRAME panel moves above the zoom's picture instead of
+  covering it.
+- With English subtitles, a few mission board and briefing room lines ("You can't fly
+  alone", "Only the sortie leader can cancel") showed in Japanese.
+- AUTO-CONFIGURE GRAPHICS: on integrated graphics (most laptops) its test flies lighter
+  settings, so it no longer pushes them into a crash. If the game crashes or freezes
+  during the test, the next test stays lighter instead of repeating it.
+- Leaving a sortie (RETURN TO LOBBY, ABANDON SORTIE, or the end of a sortie) now shows the
+  loading screen while the base loads, instead of the game looking frozen on the pause
+  menu for a few seconds.
+- Crash reports say what sent you back to the base from a sortie (RETURN TO LOBBY,
+  ABANDON SORTIE, QUIT TO DESKTOP), to help track down a freeze there.
+
+0.7.7
+-----
+New
+- Modding kit: a list of every gun sound and which weapon plays it, and a clearer guide to
+  changing them.
+- Your dress uniform now shows your pilot's photo, and whether they've ever died. If the
+  Causality Glitch brought them back, the photo doesn't come out right.
+- QUICK SETUP on the welcome message: pick your window, cockpit, HUD and HUD size, with
+  pictures of each cockpit and HUD.
+- Clothing is now bought at the commissary, with its own CLOTHING tab in the computer.
+- The computer's documents have been rewritten, with new pictures.
+
+Combat
+- Pylon guns now match the hand guns: 2,000-round magazines, same fire rate and damage.
+- AI pilots' pylon guns now stow to reload, like yours.
+- Q+D or A+E with the sword button in NOE now cuts, and you keep your speed.
+- More target brackets: nearby BETA of every class in amber, friendly army units in green
+  and civilians in white. Lower graphics presets show fewer.
+- Warnings like BETA ON HULL are smaller and sit under the gun readouts.
+- Laser-class no longer fire at your wingmen through other BETA. They hold fire when their
+  line is blocked, as they already do with you.
+- Hitting trees and poles does much less damage to your TSF.
+- Shield: ramming a Destroyer-class with the shield up no longer throws you at low speed.
+  The throw starts at 280 km/h and grows the faster you hit.
+
+Multiplayer
+- Changes to public server list for increased security.
+- Public games in JOIN WING now show an estimated ping.
+
+Fixed
+- R reloads your gun when the other hand holds a sword, and the HUD shows its magazines.
+- Zoomed in with Z, your rounds now go where the crosshair points at every zoom level.
+  Modded guns with their own zoom levels now use them, and the main reticle is hidden
+  while you're zoomed in.
+- The AMWS-21, AMWS-21 Support and modded two-handed guns are held properly: no more
+  tangled arms.
+- Escape closes the TSF console instead of ending the playtest.
+- Tank-class can't grab your pod while it's in the air.
+- Dashing just before or after blocking a Destroyer-class charge with the shield no longer
+  leaves you stuck in place with your jets firing.
+- Dead BETA no longer slide along the ground when you've joined someone's game.
+- Other pilots' 36 mm now sounds the same as yours.
+- Scorch marks and blood no longer float across trenches.
+- HOST SETTINGS now keeps your changes. Pressing CLOSE used to throw them away.
+- Removed the pop-up for Fort-class kills.
+
+0.7.6
+-----
+New
+- Your own TSF: MODS > TSF BUILDER brings in a model you rigged in Blender. See the
+  modding kit.
+- Decals: a new DECALS tab in the hangar. Up to 16 on each TSF, placed anywhere, moved,
+  turned and resized. Use your own PNG or JPG images.
+- Other players see your images. SETTINGS > GAMEPLAY > OTHER PLAYERS' DECALS hides
+  theirs; they're hidden in public games unless you turn them on.
+- Decal images are checked before they load, so a rigged PNG can't freeze your game.
+- Causality glitch: choose who comes back. YOU ONLY, WINGMATES ONLY or EVERYONE.
+- Gun mods can set a lot more: pellets, round speed, reload time, sounds, scope and so
+  on. There's an example shotgun.
+- SETTINGS > AESTHETICS > S RETRO POSE: a toggle for whether retro thrust comes out of
+  the intakes or not.
+- Your own music: put MP3, OGG or WAV files in the user-dropbox folder next to the
+  game, then press , until it says MY MUSIC. Press . for the next song. Only you hear
+  it.
+- The F-15 Kagerou is back. Pick it in the hangar.
+- A new pilot keeps your last one's paint, decals and loadout.
+- The game can be translated: put a translation (a .po file) in the user-dropbox
+  folder and pick it in SETTINGS > GAMEPLAY > LANGUAGE. The voices stay as they are.
+  The file to translate is mods/MODDING_KIT/ndiv.pot.
+
+Combat
+- 36 mm magazines hold 2,000 rounds, with one spare on each hip.
+- The 120 mm has a proper explosion, new sounds and a very small blast.
+- Supply pods refuel you as well as rearm you. Your wingmen use them too.
+- Two-handed guns: left click fires the gun and both pylon guns, right click only scopes.
+- Better wall latch poses for the F-15 and the Shiranui.
+- New sword moves on foot when your other hand holds a gun: they no longer throw your
+  aim off.
+- Flyby cuts: clipping a Fort-class's leg on your sword side is only a scrape.
+- Q+D or A+E with the sword button now vaults you over the target with two cuts, on
+  foot or in jump mode. With two swords, LMB starts with the left one and RMB with the
+  right.
+- Z now turns the zoom on and off at 5x. While zoomed in, the mouse wheel changes the
+  zoom; otherwise it's the throttle as before.
+
+Fixed
+- The second sword didn't show in third person if you drew it after the first.
+- The Support gun fired when you swung a sword in the other hand.
+- Resupply miscounted the pylon guns' spare magazines.
+- Wing slots you leave empty stay empty after a sortie.
+- Changing your TSF in SETTINGS while in a lobby now shows for everyone.
+- AUTO-CONFIGURE GRAPHICS judges mid-range graphics cards better: it no longer picks
+  POTATO on a PC that can run LOW.
+- Fixed stutters on slower graphics cards when trees and buildings come down.
+- Fixed stutters on slower graphics cards in the first seconds of a mission.
+- Landing at speed: the legs skid instead of running on the spot.
+- THE SEAWALL: wingmen low on fuel no longer fly back to the hangar and hover over the
+  water.
+- AI wingmen no longer fall apart when you split from them. They stay and fight with the
+  flight.
+- If you die, your wing has a fairer chance of getting home, and their last stand counts
+  for kills.
+- Only completed sorties count towards your sortie total and rank, for you and your
+  wingmen. Failed sorties no longer promote anyone.
+- LASERJAGD: the bombing run can't hurt you or your wingmen once you're behind the
+  extraction point.
+- The weapon SAFE markers now sit by the weapon rows in the LORE HUD and RING SIGHT.
+- The LORE HUD's TIMER now runs during the mission.
+- The game uses less video memory, which should help graphics cards with 4 GB.
+- CLOTHING STUDIO: SCAN CLIPS and SAVE HOLD no longer crash the game.
+
+Multiplayer
+- Friends can often join a public game without the host opening any ports. The server
+  list shows LISTED for a game it can't reach directly: press JOIN anyway.
+- If there's no direct way to the host, JOIN goes through a relay by itself.
+- Joining and hosting over IPv6, for players who have it.
+- The lounge tells a host whether anyone outside has reached their PC.
+- NDIV_VPN_guide.pdf: how to play over a VPN when nothing else works.
+- Playing online: everyone needs 0.7.6.
+
+0.7.5
+-----
+New options
+- Causality glitch: permadeath can be turned off. SETTINGS > GAMEPLAY > CAUSALITY
+  GLITCH. Anyone who dies in a mission, you or a wingmate, is back alive at the base
+  afterwards, and nobody there can quite explain it. In multiplayer the host's
+  setting counts.
+- Fly alone: on the MISSION BOARD, leave every WING slot empty. In PLAYTESTING,
+  PILOT AND WING > WING PILOTS: NONE.
+- Radio silence: SETTINGS > AUDIO. Silence your own flight's AI pilots, or CP and
+  everyone else, or both. Not in story missions or the simulator.
+- Aim assist: SETTINGS > GAMEPLAY > AIM ASSIST (off, slight, moderate, generous).
+- The outside camera that showed while a sword was out is now off unless you turn it
+  on: SETTINGS > GAMEPLAY > SWORD EXT CAMERA, or type EXT CAMERA ON at the TSF's
+  console.
+- The DEVELOPER MENU is back on the main menu: the pose lab, clothing studio,
+  cockpit poser and debug scenes.
+
+Combat and controls
+- The Type 87 Support hits harder, and every 36 mm round goes through a Tank-class.
+- New 360 slash: Q+E with the cut button on foot. Hold Q+E to keep turning.
+- The chambered blade soft-locks onto a target, and the Alt dash goes at it. The
+  attack at the end of that dash goes by itself at the blade's reach. SETTINGS >
+  GAMEPLAY > AIMING: SWORD SOFT LOCK and LOCK DASH CUT (auto or manual).
+- Sheathing the sword no longer leaves the outside camera up and the hand off the gun.
+- Fixed: a spin on foot with a sword out could turn the cockpit view black for the
+  rest of the sortie.
+- Trees do a little less damage to your legs when you clip them.
+- Third person: the laser warning box is smaller and sits up under the compass.
+- Shield: dash-boosting into a charging Destroyer-class with the shield up now
+  flings you and knocks you down for a moment.
+- Lose an arm while holding the two-handed support gun and it drops to a one-handed
+  stance.
+- NOE: the A / D tap side kick is gone. Double-tap S still gives the retro kick.
+- Chase camera: F5 has a third stop, directly behind.
+- TSF BODY view: the camera keeps to the head under a hard burn.
+- Key hints follow your keyboard layout (AZERTY and others).
+- ESC in a PLAYTESTING mission asks before it leaves to the menu.
+- THE SEAWALL: BETA heading into the city no longer ignore you when you're right next
+  to them.
+- The LORE cockpit has its cockpit deaths and breaches.
+
+Multiplayer
+- Fort-class leg bars show the right health for guests.
+- Carrier launch: guests ride up with their own flight and see the same escorts as
+  the host.
+- Tac map and radar: only real players read HUMAN.
+- A guest can lead a sortie: the briefing no longer hangs with everyone ready.
+- Briefing: Space typed in the chat no longer skips a slide.
+- Chat: the controls no longer stay dead after typing through the launch, and you
+  can type when dead.
+- The base's NPCs walk smoothly on a guest's screen.
+- Server list: a public game on your own network reads LOCAL, not OFFLINE, and a
+  public row no longer shows the host's address.
+- HOST SETTINGS: the public list comes first; DuckDNS is optional.
+- Playing online: everyone in the wing needs 0.7.5. You can't join a host on another
+  version.
+
+Graphics and performance
+- GRAPHICS page reorganised: every GPU and CPU performance option is always shown.
+  MOTION BLUR, SPEED SMEAR and SPEED FX moved there from HUD & CAMERA.
+- New CPU options: EFFECTS & ANIMATION and TSF ANIMATION RANGE.
+- AUTO-CONFIGURE GRAPHICS checks its own pick with a second flight, sets CONTACT
+  SHADING and SKY QUALITY too, and no longer gives a fast screen on a modest
+  graphics card the POTATO picture.
+- Crowds and distant TSFs cost less.
+- The title screen is no longer cut off on ultrawide monitors.
+- LORE HUD restyled; it fits 4:3 screens, and its damage display is the machine's own
+  model.
+- Retinal view opens and closes from a line of light.
+
+The world
+- Rebuilt soldiers, vehicle crews, civilians, army vehicles and cars.
+- New fuel truck, ammunition truck and G-05 repair gantry.
+- New ships, harbour craft, supply pods and SEAWALL shelter.
+- KUNIHARA (DEVELOPER MENU > DEBUG SCENES, a preview): offices, brick and glass
+  towers, and they come apart.
+- PLAYTESTING and debug scenes use the LORE cockpit unless you've picked a COCKPIT
+  LAYOUT yourself.
+- STREET TREES: DETAILED is the default; LIGHT to go back.
+- Evacuation buses are drawn where they really are.
+
+Other
+- Crash reports say whether the game froze.
+- FAQ: aim assist, turning permadeath off, flying alone, radio silence, and the
+  itch.io app as a way round the Windows warning.
+
+0.7.4
+-----
+Fixed, many of them from your bug reports:
+- HIVE BEACH: HORDE: refuelling at the beach could give you little or no propellant.
+  There are two fuel trucks now, and your wing leaves some for you.
+- HIVE BEACH: HORDE: the last push could get stuck on "BOOST TO THE DRIFT MOUTH".
+- HIVE BEACH: HORDE: the drift mouth is clearly marked now, and there are BETA there
+  to fight when you arrive.
+- HIVE BEACH: HORDE: no more laser warnings inside the cavern.
+- Holding the click after a sword cut no longer shakes the view and repeats the sound.
+- Dead Fort-class no longer block the air above their bodies.
+- PROLOGUE III: the last BETA of the first fight come to you now.
+- BETA near you wake up when they should, and no longer vanish when they go back to
+  their herd.
+- Distant herds no longer flicker with bright spots.
+- Third person fills the screen again when HUD SIZE is above 100%.
+- Long lists in the hangar and in MODS > CUSTOM PILOTS stay on screen and scroll.
+- The F-4's chest decal sits on the armour.
+- Pilots in the rec room no longer answer themselves.
+
+Changed:
+- The LORE HUD works in the cockpit too, and fits any window size.
+- SETTINGS: the HUD and cockpit options are on GAMEPLAY now, and HUD & CAMERA is
+  called CAMERA.
+- The orbital divers drop in without a stutter.
+- Playing online: everyone in the wing needs 0.7.4. You can't join a host on another
+  version.
+
+0.7.3
+-----
+- Custom pilots: swap a pilot on your base for your own character. MODS > CUSTOM
+  PILOTS, add a .vrm or .glb, and click their face to choose a picture. Add a
+  background to tell the AI chat who they are and how they talk.
+- AI chat also works with Ollama, Ollama Cloud and other OpenAI-style services:
+  SETTINGS > AI CHAT.
+- New TSF: the Type-94 Shiranui, modelled by EXcaliburK117. Pick it in the hangar
+  under LOADOUT > MACHINE.
+- HIVE BEACH: HORDE: the Fort-class objective that could get stuck is gone. You push
+  up to the tunnel instead, and if the fight goes badly, four UN orbital divers drop
+  in to help.
+- 4K screens: the HUD, menus and base text now grow with your screen and stay sharp.
+  New HUD SIZE setting in SETTINGS > HUD & CAMERA.
+- SETTINGS > RESET TO DEFAULTS puts every setting back to how it started. Your
+  pilots, mods and saved servers stay.
+- The game now runs on DirectX 12 by default. This should stop the crash some AMD
+  cards had while a mission loads. You can switch back to Vulkan in SETTINGS >
+  GRAPHICS > RENDERER.
+- Arrows at the side of the HUD point to your waypoint, the nearest reported
+  Laser-class, and the nearest supplies when you're running low.
+- THE SEAWALL: Colonel Kuze now gives the right number of civilians.
+- Hall of Heroes: clicking a plate always brings up the right pilot, "find a name"
+  works again, and the braziers burn properly.
+- Fixed a rare crash while a mission loads.
+- Fixed a crash as you close the game after picking a sortie.
+- Fixed a few memory bugs.
+- Playing online: everyone in the wing needs 0.7.3. You can't join a host on another
+  version.
+
+0.7.2
+-----
+- Public server list: tick "List this game publicly" in HOST SETTINGS and anyone can
+  find your game in JOIN WING.
+- Two new volume sliders in SETTINGS > AUDIO: voices and effects.
+- The title and intro music now follow your music settings.
+- Colonel Kuze briefs the CULLING OPERATION in his own voice again.
+- Dying to a laser no longer leaves the burn on your screen until you're back at base.
+- Commissary: poster notes no longer get cut off.
+- Playing online: everyone in the wing needs 0.7.2. You can't join a host on another
+  version.
+
+0.7.1
+-----
+- Fixed a bug in the game engine that could crash the game while a mission loads.
+- Fixed a second engine bug that could crash the game as you close it.
+- Crash reports now say which part of the loading the game had got to.
+- Base jukebox: NO MUSIC, at the top of the list. You only hear the base itself, and
+  it stays off after a mission until somebody picks a record or the radio.
+- Playing online: everyone in the wing needs 0.7.1. You can't join a host on another
+  version.
+
+0.7.0
+-----
+- First public release.

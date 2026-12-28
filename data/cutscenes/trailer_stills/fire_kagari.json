@@ -1,0 +1,122 @@
+{
+ "title": "TRAILER STILL fire_kagari",
+ "about": "close on Kagari's machine firing, the rifles at the lens",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "kagari",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "KAGEROU SLATE",
+   "number": 1,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 200,
+   "area": [
+    260,
+    90
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -260
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -254
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 1.2,
+   "do": "fire",
+   "actor": "kagari",
+   "target": [
+    0,
+    10,
+    -250
+   ],
+   "dur": 1.6,
+   "rate": 14,
+   "spread": 20
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    -14,
+    7,
+    -16
+   ],
+   "look": [
+    0,
+    11,
+    0
+   ],
+   "fov": 44,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    -14,
+    7,
+    -16
+   ],
+   "look": [
+    0,
+    11,
+    0
+   ],
+   "fov": 44,
+   "roll": 0
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "_doc": "Baked by tools/gen_zone.gd from asagiri.json (zone builder): the places its features export. Terrain.set_zone merges these under the JSON's own waypoints.",
+ "waypoints": {
+  "overwatch_higashi": {
+   "auto": true,
+   "role": "overwatch",
+   "x": 7400.0,
+   "yaw": 270.0,
+   "z": -4872.5
+  },
+  "overwatch_hozumi": {
+   "auto": true,
+   "role": "overwatch",
+   "x": 8200.0,
+   "yaw": 300.0,
+   "z": 2627.5
+  },
+  "resupply_farp": {
+   "auto": true,
+   "kind": "farp",
+   "r": 110.0,
+   "role": "resupply",
+   "x": -7600.0,
+   "z": 1600.0
+  },
+  "resupply_higashi": {
+   "auto": true,
+   "kind": "post",
+   "r": 55.0,
+   "role": "resupply",
+   "x": 7400.0,
+   "z": -4900.0
+  },
+  "resupply_hozumi": {
+   "auto": true,
+   "kind": "post",
+   "r": 55.0,
+   "role": "resupply",
+   "x": 8200.0,
+   "z": 2600.0
+  },
+  "start_farp": {
+   "auto": true,
+   "ground": true,
+   "role": "start",
+   "x": -7600.0,
+   "yaw": 0.0,
+   "z": 1600.0
+  },
+  "town_aoba": {
+   "auto": true,
+   "name": "AOBA",
+   "r": 240.0,
+   "role": "town",
+   "style": "village",
+   "x": 800.0,
+   "z": 9300.0
+  },
+  "town_asagiri": {
+   "auto": true,
+   "name": "ASAGIRI",
+   "r": 820.0,
+   "role": "town",
+   "style": "city",
+   "x": -450.0,
+   "z": 1800.0
+  },
+  "town_asagiri_works": {
+   "auto": true,
+   "name": "ASAGIRI WORKS",
+   "r": 450.0,
+   "role": "town",
+   "style": "works",
+   "x": 1500.0,
+   "z": 3000.0
+  },
+  "town_hino": {
+   "auto": true,
+   "name": "HINO",
+   "r": 230.0,
+   "role": "town",
+   "style": "village",
+   "x": 3200.0,
+   "z": -12600.0
+  },
+  "town_kawai": {
+   "auto": true,
+   "name": "KAWAI",
+   "r": 240.0,
+   "role": "town",
+   "style": "village",
+   "x": 2400.0,
+   "z": -3700.0
+  },
+  "town_kawakita": {
+   "auto": true,
+   "name": "ASAGIRI KAWAKITA",
+   "r": 420.0,
+   "role": "town",
+   "style": "city",
+   "x": -2300.0,
+   "z": -1500.0
+  },
+  "town_kuze": {
+   "auto": true,
+   "name": "KUZE",
+   "r": 210.0,
+   "role": "town",
+   "style": "village",
+   "x": 5200.0,
+   "z": 4200.0
+  },
+  "town_mizuho": {
+   "auto": true,
+   "name": "MIZUHO",
+   "r": 230.0,
+   "role": "town",
+   "style": "village",
+   "x": -9600.0,
+   "z": 3600.0
+  },
+  "town_mori": {
+   "auto": true,
+   "name": "MORI",
+   "r": 220.0,
+   "role": "town",
+   "style": "village",
+   "x": 5600.0,
+   "z": -8200.0
+  },
+  "town_nagao": {
+   "auto": true,
+   "name": "NAGAO",
+   "r": 260.0,
+   "role": "town",
+   "style": "village",
+   "x": -11800.0,
+   "z": -1600.0
+  },
+  "town_nishidai": {
+   "auto": true,
+   "name": "NISHIDAI",
+   "r": 360.0,
+   "role": "town",
+   "style": "village",
+   "x": -2700.0,
+   "z": 3600.0
+  },
+  "town_sakura": {
+   "auto": true,
+   "name": "SAKURAGI",
+   "r": 220.0,
+   "role": "town",
+   "style": "village",
+   "x": -13000.0,
+   "z": -11800.0
+  },
+  "town_sonohara": {
+   "auto": true,
+   "name": "SONOHARA",
+   "r": 470.0,
+   "role": "town",
+   "style": "city",
+   "x": -2000.0,
+   "z": -11700.0
+  },
+  "town_takase": {
+   "auto": true,
+   "name": "TAKASE",
+   "r": 240.0,
+   "role": "town",
+   "style": "village",
+   "x": -8400.0,
+   "z": -7600.0
+  },
+  "town_toge": {
+   "auto": true,
+   "name": "TOGE",
+   "r": 190.0,
+   "role": "town",
+   "style": "village",
+   "x": 6900.0,
+   "z": 10900.0
+  }
+ }
+}

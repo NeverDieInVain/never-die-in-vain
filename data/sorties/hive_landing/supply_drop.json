@@ -1,0 +1,493 @@
+{
+ "stage": "supply",
+ "id": "drop",
+ "name": "THE RESTOCK",
+ "about": "The fleet fires supply canisters onto the bluff top behind the line (scripts/resupply.gd: the Laser-class on the apron can burn them; the BETA are drawn to a landed one). Open one, the wing too, then the push.",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": [
+   0,
+   6150
+  ]
+ },
+ "facts": [
+  {
+   "en": "RESTOCK: THE FLEET'S SUPPLY CANISTERS",
+   "ja": "補給：艦隊の補給コンテナ",
+   "when": "brief"
+  }
+ ],
+ "beats": [
+  {
+   "id": "supply_check",
+   "director": "drift",
+   "objective": "THE ARMY HAS THE LINE",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": [
+    0,
+    5650
+   ],
+   "pilot": "follow",
+   "start": [
+    0,
+    5650
+   ],
+   "start_heading": [
+    0,
+    6150
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     0,
+     5650
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "until": {
+    "supply": {
+     "low": "fob_call",
+     "ok": "supply_skip",
+     "ammo": 0.75,
+     "prop": 45.0
+    },
+    "t": 3.0
+   },
+   "next": "supply_skip"
+  },
+  {
+   "id": "fob_call",
+   "lulls": {
+    "after": 6.0,
+    "soon": 6.0,
+    "calm": 350.0,
+    "roll": 900.0,
+    "say": [
+     {
+      "ids": [
+       "st_hl_bt_a_02",
+       "st_hl_bt_a_03"
+      ]
+     },
+     {
+      "ids": [
+       "st_hl_bt_b_02",
+       "st_hl_bt_b_01"
+      ]
+     },
+     {
+      "ids": [
+       "st_hl_bt_g_03",
+       "st_hl_bt_g_02",
+       "st_hl_bt_g_03b"
+      ]
+     }
+    ]
+   },
+   "director": "drift",
+   "objective": "RESTOCK AT THE FOB - BACK TO THE STRAND",
+   "key": "FOLLOW TAKA-1 - STAND IN A FRAME BAY",
+   "waypoint": [
+    300,
+    7840
+   ],
+   "marker": "near",
+   "marker_r": 150.0,
+   "marker_label": "THE FOB",
+   "pilot": "follow",
+   "start": [
+    0,
+    5650
+   ],
+   "start_heading": [
+    300,
+    7840
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     300,
+     7660
+    ],
+    "speed": 120.0,
+    "agl": 12.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "music_out",
+     10.0
+    ],
+    [
+     0.3,
+     "say",
+     "st_hl_cp_fob"
+    ],
+    [
+     0.6,
+     "say",
+     "st_hl_01_fob"
+    ],
+    [
+     18.0,
+     "frame_all"
+    ]
+   ],
+   "until": {
+    "flight_rearmed": true,
+    "fob_lost": "supply_call",
+    "t": 240.0
+   },
+   "next": "supply_done"
+  },
+  {
+   "id": "supply_skip",
+   "director": "drift",
+   "objective": "STILL STOCKED - ON TO THE PUSH",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": [
+    0,
+    5650
+   ],
+   "pilot": "follow",
+   "start": [
+    0,
+    5650
+   ],
+   "start_heading": [
+    1600,
+    3700
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     0,
+     5650
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     "+0.4",
+     "say",
+     "st_hl_01_push"
+    ]
+   ],
+   "until": {
+    "cues": 0.5,
+    "t": 12.0
+   },
+   "next": "@next"
+  },
+  {
+   "id": "supply_call",
+   "lulls": {
+    "after": 6.0,
+    "soon": 6.0,
+    "calm": 350.0,
+    "roll": 900.0,
+    "say": [
+     {
+      "ids": [
+       "st_hl_bt_b_02",
+       "st_hl_bt_b_01"
+      ]
+     },
+     {
+      "ids": [
+       "st_hl_bt_a_02",
+       "st_hl_bt_a_03"
+      ]
+     },
+     {
+      "ids": [
+       "st_hl_bt_g_03",
+       "st_hl_bt_g_02",
+       "st_hl_bt_g_03b"
+      ]
+     }
+    ]
+   },
+   "director": "drift",
+   "objective": "RESTOCK - CANISTERS INBOUND (ABOUT 90 S)",
+   "key": "THEY COME DOWN ON CHUTES - STAND AT ONE TO OPEN IT",
+   "waypoint": [
+    0,
+    6150
+   ],
+   "marker": "near",
+   "marker_r": 500.0,
+   "marker_label": "CANISTERS",
+   "pilot": "fight",
+   "start": [
+    0,
+    5650
+   ],
+   "start_heading": [
+    0,
+    6150
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     0,
+     6150
+    ],
+    "speed": 90.0,
+    "agl": 12.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "frame_all",
+     false
+    ],
+    [
+     0.0,
+     "music_out",
+     10.0
+    ],
+    [
+     0.3,
+     "say",
+     "st_hl_cp_fob_lost"
+    ],
+    [
+     0.5,
+     "supply_drop",
+     [
+      0,
+      6150
+     ],
+     3
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hl_01_supply"
+    ],
+    [
+     18.0,
+     "al_rounds",
+     [
+      1600,
+      3700
+     ],
+     450.0,
+     3,
+     0.0
+    ],
+    [
+     18.0,
+     "al_rounds",
+     [
+      -2300,
+      3300
+     ],
+     400.0,
+     2,
+     0.0
+    ]
+   ],
+   "until": {
+    "drop_secured": 1,
+    "drop_lost": "supply_redrop",
+    "t": 110.0
+   },
+   "next": "supply_done"
+  },
+  {
+   "id": "supply_redrop",
+   "director": "drift",
+   "objective": "RESTOCK - THE FLEET'S FIRING AGAIN",
+   "key": "THEY COME DOWN ON CHUTES - STAND AT ONE TO OPEN IT",
+   "waypoint": [
+    0,
+    6150
+   ],
+   "marker": "near",
+   "marker_r": 500.0,
+   "marker_label": "CANISTERS",
+   "pilot": "fight",
+   "start": [
+    0,
+    6150
+   ],
+   "start_heading": [
+    1600,
+    3700
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     0,
+     6150
+    ],
+    "speed": 90.0,
+    "agl": 12.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.3,
+     "say",
+     "st_hl_cp_redrop"
+    ],
+    [
+     0.5,
+     "supply_drop",
+     [
+      0,
+      6150
+     ],
+     3
+    ],
+    [
+     0.0,
+     "al_rounds",
+     [
+      1600,
+      3700
+     ],
+     450.0,
+     4,
+     0.0
+    ],
+    [
+     16.0,
+     "al_rounds",
+     [
+      1600,
+      3700
+     ],
+     450.0,
+     3,
+     0.0
+    ],
+    [
+     16.0,
+     "al_rounds",
+     [
+      -2300,
+      3300
+     ],
+     400.0,
+     2,
+     0.0
+    ]
+   ],
+   "until": {
+    "drop_secured": 1,
+    "drop_lost": "supply_failed",
+    "t": 110.0
+   },
+   "next": "supply_done"
+  },
+  {
+   "id": "supply_failed",
+   "director": "drift",
+   "objective": "NO RESTOCK - GO WITH WHAT YOU HAVE",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": [
+    0,
+    5650
+   ],
+   "pilot": "follow",
+   "start": [
+    0,
+    6150
+   ],
+   "start_heading": [
+    1600,
+    3700
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     0,
+     5650
+    ],
+    "speed": 90.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.3,
+     "say",
+     "st_hl_cp_drop_failed"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hl_01_drop_failed"
+    ]
+   ],
+   "until": {
+    "cues": 0.5,
+    "t": 15.0
+   },
+   "next": "@next"
+  },
+  {
+   "id": "supply_done",
+   "director": "drift",
+   "objective": "RESTOCKED - FORM ON TAKA-1",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": [
+    0,
+    5650
+   ],
+   "pilot": "follow",
+   "start": [
+    0,
+    6150
+   ],
+   "start_heading": [
+    1600,
+    3700
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     0,
+     5650
+    ],
+    "speed": 90.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "frame_all",
+     false
+    ],
+    [
+     0.5,
+     "say",
+     "st_hl_01_push"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hl_03_push"
+    ]
+   ],
+   "until": {
+    "cues": 0.5,
+    "t": 15.0
+   },
+   "next": "@next"
+  }
+ ]
+}

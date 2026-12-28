@@ -1,0 +1,342 @@
+{
+ "_doc": "Trailer v12 drop scream auditions (built by scream_v12_build.py; docs/trailer_plan_v12.md).",
+ "voices": {},
+ "lines": [
+  {
+   "id": "scream12_ku_a",
+   "who": "Capt. Kurenai",
+   "voice": "Matilda",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of her lungs] [battle cry] [furious] [throat-tearing] [maximum exertion]",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_ku_b",
+   "who": "Capt. Kurenai",
+   "voice": "Matilda",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[roaring] [raw, desperate war cry] [shouting with everything her has] [voice cracking]",
+   "say": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!",
+   "ja": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_cp_a",
+   "who": "CP (the control officer)",
+   "voice": "Lily",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of her lungs] [battle cry] [furious] [throat-tearing] [maximum exertion]",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_cp_b",
+   "who": "CP (the control officer)",
+   "voice": "Lily",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[roaring] [raw, desperate war cry] [shouting with everything her has] [voice cracking]",
+   "say": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!",
+   "ja": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_bl_a",
+   "who": "the strike lead",
+   "voice": "Army (Oba)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of his lungs] [battle cry] [furious] [throat-tearing] [maximum exertion]",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_bl_b",
+   "who": "the strike lead",
+   "voice": "Army (Oba)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[roaring] [raw, desperate war cry] [shouting with everything his has] [voice cracking]",
+   "say": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!",
+   "ja": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_hq_a",
+   "who": "Col. Kuze",
+   "voice": "Kuze (Masafumi)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of his lungs] [battle cry] [furious] [throat-tearing] [maximum exertion]",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_hq_b",
+   "who": "Col. Kuze",
+   "voice": "Kuze (Masafumi)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[roaring] [raw, desperate war cry] [shouting with everything his has] [voice cracking]",
+   "say": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!",
+   "ja": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_z1_a",
+   "who": "Kagari (Zero-1)",
+   "voice": "Bella",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of her lungs] [battle cry] [furious] [throat-tearing] [maximum exertion]",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_z1_b",
+   "who": "Kagari (Zero-1)",
+   "voice": "Bella",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[roaring] [raw, desperate war cry] [shouting with everything her has] [voice cracking]",
+   "say": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!",
+   "ja": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_z2_a",
+   "who": "Tsukikage (Zero-2)",
+   "voice": "Jessica",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of her lungs] [battle cry] [furious] [throat-tearing] [maximum exertion]",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_z2_b",
+   "who": "Tsukikage (Zero-2)",
+   "voice": "Jessica",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[roaring] [raw, desperate war cry] [shouting with everything her has] [voice cracking]",
+   "say": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!",
+   "ja": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_z3_a",
+   "who": "Hayabusa (Zero-3)",
+   "voice": "Laura",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of her lungs] [battle cry] [furious] [throat-tearing] [maximum exertion]",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_z3_b",
+   "who": "Hayabusa (Zero-3)",
+   "voice": "Laura",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[roaring] [raw, desperate war cry] [shouting with everything her has] [voice cracking]",
+   "say": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!",
+   "ja": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_s1_a",
+   "who": "1st Lt. Tachibana (Hotaru-1)",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of her lungs] [battle cry] [furious] [throat-tearing] [maximum exertion]",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_s1_b",
+   "who": "1st Lt. Tachibana (Hotaru-1)",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[roaring] [raw, desperate war cry] [shouting with everything her has] [voice cracking]",
+   "say": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!",
+   "ja": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_h4_a",
+   "who": "2nd Lt. Kirishima (Hotaru-4)",
+   "voice": "Pilot (Daisuke)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of his lungs] [battle cry] [furious] [throat-tearing] [maximum exertion]",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_h4_b",
+   "who": "2nd Lt. Kirishima (Hotaru-4)",
+   "voice": "Pilot (Daisuke)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[roaring] [raw, desperate war cry] [shouting with everything his has] [voice cracking]",
+   "say": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!",
+   "ja": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_ln_a",
+   "who": "the Nakamura Line's officer",
+   "voice": "Army (Ryusei)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of his lungs] [battle cry] [furious] [throat-tearing] [maximum exertion]",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_ln_b",
+   "who": "the Nakamura Line's officer",
+   "voice": "Army (Ryusei)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[roaring] [raw, desperate war cry] [shouting with everything his has] [voice cracking]",
+   "say": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!",
+   "ja": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_pv_a",
+   "who": "the line infantry",
+   "voice": "Army (Goro)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of his lungs] [battle cry] [furious] [throat-tearing] [maximum exertion]",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_pv_b",
+   "who": "the line infantry",
+   "voice": "Army (Goro)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[roaring] [raw, desperate war cry] [shouting with everything his has] [voice cracking]",
+   "say": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!",
+   "ja": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_ace_a",
+   "who": "Ace (the frog ace)",
+   "voice": "Ace (Designed)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of his lungs] [battle cry] [furious] [throat-tearing] [maximum exertion]",
+   "say": "ALL UNITS, OPEN FIIIIIIIRE!!!",
+   "ja": "ALL UNITS, OPEN FIIIIIIIRE!!!"
+  },
+  {
+   "id": "scream12_ace_b",
+   "who": "Ace (the frog ace)",
+   "voice": "Ace (Designed)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[roaring] [raw, desperate war cry] [shouting with everything his has] [voice cracking]",
+   "say": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!",
+   "ja": "ALL UNITS!! OPEN FIIIIIIIIIIRE!!!"
+  }
+ ]
+}

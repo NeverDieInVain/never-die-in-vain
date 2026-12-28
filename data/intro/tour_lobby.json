@@ -1,0 +1,62 @@
+{
+ "_doc": "The intro (scripts/intro.gd): tour_lobby. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "who": "kagari",
+   "en": "This is the lobby. It's the mess hall as well, so you'll eat at these tables three times a day, and most evenings everybody ends up here anyway.",
+   "ja": "ここがロビー。食堂も兼ねてるから、一日三回ここで食べることになるわ。夜もだいたいみんなここに集まるの。",
+   "vo": "in_tour_lobby_01"
+  },
+  {
+   "who": "hayabusa",
+   "en": "And this is the most important machine on the base!",
+   "ja": "そしてこれが、基地でいちばん大事な機械！",
+   "vo": "in_tour_lobby_02"
+  },
+  {
+   "stage": "Hayabusa pats a battered, glowing vending machine: the PEEPMASTER."
+  },
+  {
+   "who": "hayabusa",
+   "en": "Two coins for a can of Croaka-Cola. Three if you want the cold row, and you do. Kick it on the left if it eats your money. Never on the right.",
+   "ja": "クローカ・コーラは二枚。冷たい段なら三枚、そっちにしなよ。お金飲まれたら左側を蹴る。右は絶対ダメ。",
+   "vo": "in_tour_lobby_03"
+  },
+  {
+   "who": "tsukikage",
+   "en": "She's been banned from kicking it. Twice.",
+   "ja": "この子、蹴るの禁止されてるの。二回も。",
+   "vo": "in_tour_lobby_04"
+  },
+  {
+   "who": "kagari",
+   "en": "The board's over there: duty rosters, sorties, the post. Your name will go up on it when you pass out. The north doors are the briefing room. The west doors go to the quarters.",
+   "ja": "あそこが掲示板。当番表、出撃、郵便。卒業したら、あなたの名前もあそこに貼られるわ。北の扉がブリーフィングルーム、西の扉が居住区。",
+   "vo": "in_tour_lobby_05"
+  },
+  {
+   "who": "kagari",
+   "en": "And on the board, that's the flight that passed out last month. Lieutenant Tachibana's lot, Hotaru Flight. They're flying their first patrols up the valley this week.",
+   "ja": "掲示板のそれは、先月卒業した小隊。立花中尉の教え子たち、蛍小隊よ。今週から谷の上流で初の哨戒に出てるの。",
+   "vo": "in_tour_lobby_06"
+  },
+  {
+   "who": "hayabusa",
+   "en": "Lucky. They get real missions and we get paint.",
+   "ja": "いいなあ。向こうは本物の任務で、こっちはペンキだもん。",
+   "vo": "in_tour_lobby_07"
+  },
+  {
+   "who": "tsukikage",
+   "en": "Be careful what you wish for.",
+   "ja": "願い事には気をつけなさい。",
+   "vo": "in_tour_lobby_08"
+  },
+  {
+   "who": "kagari",
+   "en": "Hangar next. This way.",
+   "ja": "次は格納庫。こっちよ。",
+   "vo": "in_tour_lobby_09"
+  }
+ ]
+}

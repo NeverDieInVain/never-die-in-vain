@@ -1,0 +1,80 @@
+{
+ "stage": "main",
+ "id": "arena",
+ "name": "THE ARENA",
+ "about": "The fight at once on TAKANE's basin floor, 7 km apart, ruined KAMIOKA between.",
+ "threat": 1,
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "intercept"
+ },
+ "points": {
+  "intercept": [
+   -3600,
+   -1600
+  ],
+  "approach": [
+   -3600,
+   5400
+  ]
+ },
+ "facts": [],
+ "tsf_fight": {
+  "at": [
+   -3600,
+   -1600
+  ],
+  "face": 3.14159,
+  "parked": false,
+  "agl": 30.0,
+  "flee": [
+   -1500,
+   -7600
+  ]
+ },
+ "briefing": [],
+ "beats": [
+  {
+   "id": "fight_arena",
+   "objective": "DOGFIGHT ARENA - SHOOT THEM DOWN",
+   "key": "TSF AGAINST TSF",
+   "waypoint": "lead",
+   "pilot": "fight",
+   "no_follow": true,
+   "start": "approach",
+   "start_heading": "intercept",
+   "merge": "fight",
+   "lead": {
+    "mode": "hold",
+    "to": "intercept",
+    "intercept": false
+   },
+   "cues": [
+    [
+     0.0,
+     "music",
+     "res://audio/music/siege_pulse.mp3",
+     0.0,
+     0.0,
+     0.0,
+     -3.0,
+     4.0
+    ],
+    [
+     0.5,
+     "tsf_engage"
+    ]
+   ],
+   "until": {
+    "tsf_breaking": "chase",
+    "tsf_gone": true,
+    "tsf_gone_to": "after_some",
+    "t": 1100.0
+   },
+   "next": "after_all"
+  }
+ ]
+}

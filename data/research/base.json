@@ -1,0 +1,8 @@
+{
+	"_doc": "THE GAME'S OWN RESEARCH TREE (list item 12, 0.7.10; scripts/research.gd, docs/MODDING.md 'Research trees'): empty, so every TSF and gun stays open and no RESEARCH page shows. Mods add trees as data/research/<file>.json; a file with \"tree\": \"base\" adds its nodes to this one. Example: mods_example/example_research.",
+	"tree": "base",
+	"name": "R&D",
+	"currencies": [],
+	"earn": {},
+	"nodes": []
+}

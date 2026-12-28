@@ -1,0 +1,6 @@
+{
+ "_doc": "RADIO debug scenes (scripts/radio.gd): barks forced onto the air. Loaded with data/debug_scenes.json (DebugScenes.MORE_FILES). --rlog: RADIOLOG lines.",
+ "presets": [
+  {"id": "radio_layer_burst", "category": "WINGMATES", "sub": "RADIO", "name": "RADIO: FOUR BARKS IN A ROW (LAYERED)", "about": "Four urgent wing barks 0.6 s apart (the Developer 2026-11-21: they used to cut each other off dead): each newcomer takes the air, the ones before carry on underneath, a layer quieter each time (Radio.LAYER_DB).", "player": {"state": "hover", "alt": 40, "invuln": true, "prey": false}, "wing": [{"slot": 1, "at": [-40, 40]}, {"slot": 2, "at": [40, 40]}, {"slot": 3, "at": [0, 90]}], "beta": [], "triggers": [{"t": 6.0, "do": "say", "id": "thanks_02"}, {"t": 6.6, "do": "say", "id": "bump_03_a"}, {"t": 7.2, "do": "say", "id": "soundoff3"}, {"t": 7.8, "do": "say", "id": "bump_02_b"}], "weapons": "hold", "music": false, "view": "chase"}
+ ]
+}

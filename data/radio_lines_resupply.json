@@ -1,0 +1,280 @@
+{
+ "_doc": "Resupply (scripts/resupply.gd, docs/sortie_modules.md RESUPPLY): the supply convoy and its reloading frame, the artillery-delivered supply drop. Written by tools/sortie/gen_resupply_lines.py (edit that, re-run it). Speakers: CP, FD (the guns), FP (the frame's crew chief), 01 (the SL), 02, 03. High-stress combat delivery throughout. Record: STABILITY=0 node tools/voice/lines.mjs --prefix st_rs_.",
+ "lines": {
+  "st_rs_cp_holdline": {
+   "_doc": "EXIT: HOLD THE LINE - RESUPPLY FORWARD's own fall-back order (the Developer 2026-10-19, reports #11/#13: 'we just got told we're going home... something about a reloading convoy?'): the plan in one call: hold the line till relief, the convoy rearms you there for it. (exit_hold keeps st_sj_cp_holdline.) Free-form ('all units'): the carrier cut lost its first sentence as a call.",
+   "speaker": "CP",
+   "tags": "[stern] [urgent]",
+   "ja": "全機、こちらCP。爆撃機は来ない。防衛線まで後退し、交代が来るまで守れ。補給輸送隊をそこへ送る。",
+   "en": "All units, this is CP. No bombers today. Fall back to the line and hold it till relief comes. A supply convoy is coming up to rearm you there.",
+   "say": "ぜんき、こちらシーピー。ばくげききは来ない。ぼうえいせんまで後退し、こうたいが来るまで守れ。ほきゅうゆそうたいを、そこへ送る。"
+  },
+  "st_rs_ln_relieved": {
+   "_doc": "EXIT: HOLD THE LINE - RESUPPLY FORWARD, relieved: why the flight goes home now (fresh units have the line; the rearm was for holding till they came).",
+   "speaker": "LN",
+   "tags": "[gruff] [out of breath] [urgent]",
+   "ja": "交代が着いた！新しい部隊が防衛線に入る、ここからは任せろ。お前たちの仕事は終わりだ、帰れ！",
+   "en": "Relief's here! Fresh units are taking the line, we've got it from here. Your job's done. Go home!",
+   "say": "こうたいが着いた！あたらしいぶたいが、ぼうえいせんに入る。ここからはまかせろ。おまえたちのしごとはおわりだ、かえれ！",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "to": "flight",
+   "body": "gen",
+   "_tsf": "(the Developer 2026-11-03, player-debug 10-33-41 #4: \"NEVER have them say 'TSF ...', they should use our proper military designation e.g. Taka Wing\"): addressed to the flight by its callsign (to: flight), no TSF"
+  },
+  "st_rs_cp_convoy": {
+   "speaker": "CP",
+   "tags": "[urgent] [crisp] [fast] [commanding]",
+   "ja": "補給輸送隊が出た！再装填架台を積んでいる、二分で着く！道を空けておけ！",
+   "en": "Supply convoy is rolling! Reloading frame aboard, two minutes out! Keep that road clear!",
+   "say": "ほきゅうゆそうたいが出た！さいそうてんかだいを積んでいる、にふんで着く！道を空けておけ！",
+   "pace": 1.12
+  },
+  "st_rs_cp_convoy_1min": {
+   "speaker": "CP",
+   "tags": "[urgent] [crisp] [fast]",
+   "ja": "輸送隊、あと一分！お前たちの後ろの道を上がってくる！",
+   "en": "Convoy one minute out! Coming up the road behind you!",
+   "say": "ゆそうたい、あといっぷん！お前たちの後ろの道を上がってくる！",
+   "pace": 1.12
+  },
+  "st_rs_cp_convoy_hit": {
+   "speaker": "CP",
+   "tags": "[alarmed] [shouting] [fast] [urgent]",
+   "ja": "輸送隊が道路上で襲われている！誰か戻れ、トラックを守れ！",
+   "en": "The convoy's under attack on the road! Somebody get back there, cover those trucks!",
+   "say": "ゆそうたいが道路上で襲われている！誰か戻れ、トラックを守れ！",
+   "pace": 1.15
+  },
+  "st_rs_cp_convoy_breach": {
+   "_doc": "A wave through the line going for the convoy or its frame (WaveDirector break-through -> Resupply.break_through; the Developer 2026-10-30, \"police up any incorrect radio barks\": convoy_hit's 'on the road' was wrong once the frame's up).",
+   "speaker": "CP",
+   "tags": "[alarmed] [shouting] [fast] [urgent]",
+   "ja": "BETAが防衛線を突破、輸送隊に向かっている！誰か戻れ、トラックを守れ！",
+   "en": "BETA have broken through the line, and they're heading for the convoy! Somebody get back there and cover those trucks!",
+   "say": "ベータが防衛線を突破、ゆそうたいに向かっている！誰か戻れ、トラックを守れ！",
+   "pace": 1.15
+  },
+  "st_rs_cp_truck_lost": {
+   "speaker": "CP",
+   "tags": "[tense] [urgent] [fast]",
+   "ja": "トラックを一台失った！補給は足りなくなるぞ！",
+   "en": "We've lost a truck! The load's going to be short!",
+   "say": "トラックを一台失った！ほきゅうは足りなくなるぞ！",
+   "pace": 1.12
+  },
+  "st_rs_cp_convoy_lost": {
+   "speaker": "CP",
+   "tags": "[grim] [urgent] [clipped]",
+   "ja": "輸送隊は全滅した。補給はない。手持ちの弾で戦え！",
+   "en": "The convoy's gone. There's no resupply. Fight with what you've got!",
+   "say": "ゆそうたいは全滅した。ほきゅうはない。手持ちの弾で戦え！",
+   "pace": 1.08
+  },
+  "st_rs_fp_frame_up": {
+   "speaker": "FP",
+   "tags": "[shouting over engines] [fast] [gruff]",
+   "ja": "架台、展開完了！一機ずつ入れ！中に立って動くな、あとはこっちでやる！",
+   "en": "Frame's up! One machine at a time! Walk in, stand still, we do the rest!",
+   "say": "かだい、展開完了！一機ずつ入れ！中に立って動くな、あとはこっちでやる！",
+   "pace": 1.15,
+   "max_gap": 0.12
+  },
+  "st_rs_fp_next": {
+   "speaker": "FP",
+   "tags": "[shouting over engines] [fast] [gruff]",
+   "ja": "よし、出ろ出ろ！次の機体、入れ！",
+   "en": "Done, clear the bay! Next machine, in!",
+   "pace": 1.18,
+   "max_gap": 0.1
+  },
+  "st_rs_fp_empty": {
+   "speaker": "FP",
+   "tags": "[shouting] [fast] [gruff] [frustrated]",
+   "ja": "もう何も残ってない！撤収するぞ！",
+   "en": "That's everything we had! We're packing up!",
+   "pace": 1.15,
+   "max_gap": 0.12
+  },
+  "st_rs_fp_hit": {
+   "speaker": "FP",
+   "tags": "[panicked] [shouting over gunfire] [fast]",
+   "ja": "撃たれてる！奴らがすぐそこだ、急いでくれ！",
+   "en": "We're taking fire! They're right on top of us, hurry it up!",
+   "say": "撃たれてる！やつらがすぐそこだ、急いでくれ！",
+   "pace": 1.2,
+   "max_gap": 0.1,
+   "bed": "gunfire"
+  },
+  "st_rs_cp_drop_warn": {
+   "speaker": "CP",
+   "tags": "[urgent] [crisp] [fast] [commanding]",
+   "ja": "補給弾が来るぞ！着弾まで一分半、落下傘で降りてくる。レーザー級を潰しておけ、焼かれるぞ！",
+   "en": "Supply rounds are coming! They'll be down in about a minute and a half, on chutes. Clear the Laser-class or they'll burn them!",
+   "say": "ほきゅうだんが来るぞ！着弾までいっぷんはん、らっかさんで降りてくる。レーザー級を潰しておけ、焼かれるぞ！",
+   "pace": 1.15,
+   "salt": "3",
+   "_doc": "Re-recorded 2026-10-25 (the Developer's LASERJAGD report #9): 'in forty seconds' was the guns' delay; a canister is down about a minute and a half after the call (35-40 s to fire, the shell's flight, 33 s under the chute)."
+  },
+  "st_rs_cp_drop_warn_clear": {
+   "_doc": "drop_warn with no Laser-class left up (the hold after the kill; the Developer 2026-10-30: no 'clear the Laser-class' when they're all dead).",
+   "speaker": "CP",
+   "tags": "[urgent] [crisp] [fast] [commanding]",
+   "ja": "補給弾が来るぞ！着弾まで一分半、落下傘で降りてくる。落下地点をよく見ておけ！",
+   "en": "Supply rounds are coming! They'll be down in about a minute and a half, on chutes. Watch where they land!",
+   "say": "ほきゅうだんが来るぞ！着弾までいっぷんはん、らっかさんで降りてくる。らっかちてんをよく見ておけ！",
+   "pace": 1.15
+  },
+  "st_rs_fd_drop_shot": {
+   "speaker": "FD",
+   "tags": "[shouting] [fast] [crisp]",
+   "ja": "射撃指揮所より、補給弾、発射！落下傘は高度三百で開く！",
+   "en": "Fire direction: supply rounds, shot, over! Chutes open at three hundred!",
+   "say": "射撃指揮所より、ほきゅうだん、発射！らっかさんは高度三百で開く！",
+   "pace": 1.12,
+   "max_gap": 0.12
+  },
+  "st_rs_cp_drop_lased": {
+   "speaker": "CP",
+   "tags": "[alarmed] [urgent] [shouting]",
+   "ja": "補給容器が照射されている！レーザー級を黙らせろ、弾を捨てているようなものだ！",
+   "en": "They're lasing the canisters! Shut those Laser-class up, we're throwing ammo away!",
+   "say": "ほきゅうようきがしょうしゃされている！レーザー級を黙らせろ、弾を捨てているようなものだ！",
+   "pace": 1.15
+  },
+  "st_rs_cp_drop_wide": {
+   "speaker": "CP",
+   "tags": "[tense] [urgent] [fast]",
+   "ja": "一つ大きく外れた！取りに行くしかないぞ！",
+   "en": "One came down wide! You'll have to go and get it!",
+   "pace": 1.12
+  },
+  "st_rs_cp_guns_holding": {
+   "speaker": "CP",
+   "tags": "[urgent] [commanding] [shouting] [fast]",
+   "ja": "砲兵は補給弾を待機させている！レーザー級がまだ生きている、叩き落とせ！",
+   "en": "Guns are holding the supply rounds! Laser-class still up! Take them down!",
+   "say": "ほうへいはほきゅうだんをたいきさせている！レーザー級がまだ生きている、叩き落とせ！",
+   "pace": 1.15
+  },
+  "st_rs_cp_wave_lasers": {
+   "_doc": "The hold wave's own two Laser-class come out with it (exit_rs_fight's unlurk; the Developer's LASERJAGD notes 2026-10-21 #9 / #10: they held the ceiling after THE SKY IS OPEN and nobody had said a word of them before 'Laser-class still up'). Hand-added: tools/sortie/gen_resupply_lines.py has it too, but that script is behind this file (re-running it drops hand-added lines).",
+   "speaker": "CP",
+   "tags": "[urgent] [shouting] [fast] [alarmed]",
+   "ja": "波の中に新手のレーザー級、二体だ！天井がまた下がった！奴らを落とせ！",
+   "en": "Fresh Laser-class in the wave, two of them! The ceiling's down again! Take them down!",
+   "say": "なみのなかに、あらてのレーザーきゅう、にたいだ！てんじょうがまたさがった！やつらをおとせ！",
+   "pace": 1.15
+  },
+  "st_rs_cp_req_none": {
+   "salt": "5103",
+   "_doc": "The emergency supply salvo called again (Resupply.request_drop, key 6; the Developer's LASERJAGD notes 2026-10-22 #19): one a sortie, and it's gone. Hand-added (gen_resupply_lines.py has it too, but that script is behind this file).",
+   "speaker": "CP",
+   "tags": "[urgent] [stern] [fast] [commanding]",
+   "ja": "駄目だ！補給弾はもう撃った。手持ちで戦え！",
+   "en": "Negative! You've had your supply rounds. Fight with what you've got!",
+   "say": "駄目だ！補給弾はもう撃った。手持ちで戦え！",
+   "pace": 1.15
+  },
+  "st_rs_cp_guns_reminder": {
+   "speaker": "CP",
+   "tags": "[urgent] [tense] [fast] [commanding]",
+   "ja": "砲兵はまだ待っている！あと一分だ、それを過ぎたらレーザー級がいても撃つぞ！",
+   "en": "Guns are still holding! One more minute, then they fire, Laser-class or not!",
+   "say": "ほうへいはまだ待っている！あといっぷんだ、それを過ぎたらレーザー級がいても撃つぞ！",
+   "pace": 1.15
+  },
+  "st_rs_cp_guns_free": {
+   "speaker": "CP",
+   "tags": "[shouting] [excited]",
+   "ja": "レーザー級、全部落ちた！砲兵、撃てぇ！容器が来るぞ！",
+   "en": "Laser-class down! Guns free! Canisters inbound!",
+   "say": "レーザー級、全部落ちた！ほうへい、うてぇ！ようきが来るぞ！",
+   "pace": 1.2,
+   "salt": "3"
+  },
+  "st_rs_cp_guns_timeout": {
+   "speaker": "CP",
+   "tags": "[grim] [urgent] [fast] [clipped]",
+   "ja": "時間切れだ！補給弾を撃ち込む、レーザー級がいてもだ！焼かれる前に拾え！",
+   "en": "Out of time! Supply rounds going in, Laser-class or not! Grab them before they burn!",
+   "say": "じかんぎれだ！ほきゅうだんを撃ち込む、レーザー級がいてもだ！焼かれる前に拾え！",
+   "pace": 1.15
+  },
+  "st_rs_cp_drop_none": {
+   "speaker": "CP",
+   "tags": "[grim] [bitter] [clipped]",
+   "ja": "全部焼かれた。砲兵が出せるのはここまでだ。",
+   "en": "Every canister burned. That's all the guns can spare.",
+   "say": "全部焼かれた。ほうへいが出せるのはここまでだ。",
+   "pace": 1.05
+  },
+  "st_rs_01_frame": {
+   "speaker": "01",
+   "tags": "[shouting] [commanding] [fast]",
+   "ja": "架台が立った！一機ずつ交代で入れ！残りは援護！",
+   "en": "Frame's up! Rotate through it, one at a time! The rest of you, cover them!",
+   "say": "かだいが立った！一機ずつ交代で入れ！残りは援護！"
+  },
+  "st_rs_01_escort": {
+   "speaker": "01",
+   "tags": "[shouting] [commanding] [urgent]",
+   "ja": "輸送隊がやられる！スリー、トラックの援護に回れ！",
+   "en": "They're hitting the convoy! Three, get back and cover the trucks!",
+   "say": "ゆそうたいがやられる！スリー、トラックの援護に回れ！"
+  },
+  "st_rs_01_team": {
+   "speaker": "01",
+   "tags": "[shouting] [commanding] [urgent]",
+   "ja": "レーザー級を叩いて！ここは私たちが持たせる！",
+   "en": "take those Laser-class, we'll hold here!",
+   "to": "pair",
+   "body": "gen",
+   "say": "レーザーきゅうを叩いて！ここは私たちが持たせる！"
+  },
+  "st_rs_01_drop": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent] [fast]",
+   "ja": "補給容器、着地！確保しろ！周りに気をつけて！",
+   "en": "Canister's down! Secure it! Watch your surroundings!",
+   "say": "ほきゅうようき、着地！確保しろ！周りに気をつけて！"
+  },
+  "st_rs_01_drop_beta": {
+   "speaker": "01",
+   "tags": "[alarmed] [shouting] [fast]",
+   "ja": "奴ら、補給容器に向かってる！先に取れ！",
+   "en": "They're going for the drop! Get there first!",
+   "say": "やつら、ほきゅうようきに向かってる！先に取れ！"
+  },
+  "st_rs_02_reloaded": {
+   "speaker": "02",
+   "tags": "[panting] [determined] [fast]",
+   "ja": "再装填完了！戦線に戻る！",
+   "en": "Reloaded! I'm back in!",
+   "say": "さいそうてん完了！戦線に戻る！"
+  },
+  "st_rs_03_reloaded": {
+   "speaker": "03",
+   "tags": "[panting] [excited] [shouting]",
+   "ja": "弾倉も推進剤も満タン！行ける！",
+   "en": "Full mags, full tanks! Let's go!",
+   "say": "だんそうもすいしんざいもまんたん！行ける！"
+  },
+  "st_rs_03_burned": {
+   "speaker": "03",
+   "tags": "[angry] [shouting] [frustrated]",
+   "ja": "容器が焼かれた！ちくしょう！",
+   "en": "They burned the canister! Damn it!",
+   "say": "ようきが焼かれた！ちくしょう！"
+  },
+  "st_rs_cp_req_ok": {
+   "speaker": "CP",
+   "tags": "[crisp]",
+   "v4_tag": "[firm]",
+   "ja": "了解、補給コンテナを君の位置へ送る。到着まで約二十秒。着地点を空けておけ。",
+   "en": "Copy. Supply canisters are on their way to your position, about twenty seconds out. Keep the landing spot clear.",
+   "say": "りょうかい、ほきゅうコンテナを君の位置へ送る。とうちゃくまでやくにじゅうびょう。ちゃくちてんを空けておけ。",
+   "_note": "text only until recorded (2026-11-21)"
+  }
+ }
+}

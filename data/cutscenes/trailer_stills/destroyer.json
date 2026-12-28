@@ -1,0 +1,105 @@
+{
+ "title": "TRAILER STILL destroyer",
+ "about": "a Destroyer-class charging at the lens",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "d1",
+   "kind": "destroyer",
+   "mid": 5,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 180,
+     "gait": "run"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 90,
+   "area": [
+    90,
+    30
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -40
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -34
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    -10,
+    4,
+    34
+   ],
+   "look": [
+    0,
+    5,
+    0
+   ],
+   "fov": 40,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    -10,
+    4,
+    34
+   ],
+   "look": [
+    0,
+    5,
+    0
+   ],
+   "fov": 40,
+   "roll": 0
+  }
+ ]
+}

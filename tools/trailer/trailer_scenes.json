@@ -1,0 +1,6066 @@
+{
+ "_doc": "Trailer debug scenes (tools/trailer): loaded only with -- --debug-scenes-file=res://tools/trailer/trailer_scenes.json --debug-scene=<id>, never on the menu. The flight with --no-zero --gen-wing --test-cast=APU:male,PEPE:male,KESTREL:female: 01 APU, 02 PEPE, 03 KESTREL, you (04) DOGE. v3 (tr3_*): never your own machine from outside; the wing is filmed with --trcam=<slot>:<mode> (main.gd _trailer_cam).",
+ "presets": [
+  {
+   "id": "tr_soldier_swarm",
+   "name": "TRAILER: SOLDIER-CLASS SWARM",
+   "about": "Standing on the highway (invulnerable, holding fire, not their prey): 02 downed ahead to the left with a Soldier-class crowd climbing over it and biting; 03 standing ahead to the right, another crowd reaching up at it and biting; a held group searching on the verge; more scuttling in.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -9,
+      30
+     ],
+     "park": true,
+     "scripted": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      13,
+      44
+     ],
+     "park": true,
+     "scripted": true,
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "warrior",
+     "count": 16,
+     "near": "wing:2",
+     "at": [
+      0,
+      14
+     ],
+     "spread": 10,
+     "prey": "wing:2"
+    },
+    {
+     "kind": "warrior",
+     "count": 14,
+     "near": "wing:3",
+     "at": [
+      0,
+      16
+     ],
+     "spread": 10,
+     "prey": "wing:3"
+    },
+    {
+     "kind": "warrior",
+     "count": 8,
+     "at": [
+      -22,
+      24
+     ],
+     "spread": 8,
+     "hold": true,
+     "face": "me"
+    },
+    {
+     "kind": "warrior",
+     "count": 30,
+     "at": [
+      10,
+      140
+     ],
+     "spread": 40,
+     "prey": "wing:3"
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.3,
+     "do": "down",
+     "who": "wing:2",
+     "no_panic": true
+    }
+   ],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "cockpit"
+  },
+  {
+   "id": "tr_pepe_eaten",
+   "name": "TRAILER: PEPE GOES DOWN",
+   "about": "02 (PEPE) downed 110 m ahead, swarmed, breached, dragged out and eaten; 01 and 03 parked by you hear it.",
+   "player": {
+    "state": "ground",
+    "prey": false,
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      10,
+      110
+     ],
+     "park": true,
+     "scripted": true
+    },
+    {
+     "slot": 1,
+     "at": [
+      -45,
+      -15
+     ],
+     "park": true,
+     "scripted": true,
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      45,
+      -20
+     ],
+     "park": true,
+     "scripted": true,
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 8,
+     "near": "wing:2",
+     "at": [
+      18,
+      40
+     ],
+     "spread": 20,
+     "prey": "wing:2"
+    },
+    {
+     "kind": "warrior",
+     "count": 14,
+     "near": "wing:2",
+     "at": [
+      -15,
+      30
+     ],
+     "spread": 18,
+     "prey": "wing:2"
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "down",
+     "who": "wing:2",
+     "no_panic": true
+    },
+    {
+     "t": 0.6,
+     "do": "breach",
+     "who": "wing:2",
+     "s": 9.0
+    },
+    {
+     "t": 2.0,
+     "do": "latch",
+     "who": "wing:2",
+     "n": 3
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr_clingers",
+   "name": "TRAILER: TANK-CLASS ON PEPE",
+   "about": "02 (PEPE) parked 70 m ahead takes 4 Tank-class (the clinger bracket, IFF OVERRIDE); 01 and 03 off to the sides.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      70
+     ],
+     "park": true,
+     "scripted": true,
+     "tough": true
+    },
+    {
+     "slot": 1,
+     "at": [
+      -120,
+      20
+     ],
+     "park": true,
+     "scripted": true,
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      110,
+      30
+     ],
+     "park": true,
+     "scripted": true,
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 6,
+     "near": "wing:2",
+     "at": [
+      0,
+      30
+     ],
+     "spread": 8,
+     "prey": null,
+     "hold": true
+    },
+    {
+     "kind": "tank",
+     "count": 20,
+     "at": [
+      0,
+      260
+     ],
+     "spread": 60,
+     "prey": null
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.6,
+     "do": "latch",
+     "who": "wing:2",
+     "n": 4
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr_brawl",
+   "name": "TRAILER: THE WING FIGHTS",
+   "about": "All four of you, close in, against a mixed herd charging (invulnerable).",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -40,
+      10
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      40,
+      15
+     ],
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      -10,
+      40
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 60,
+     "at": [
+      0,
+      260
+     ],
+     "spread": 100,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 40,
+     "at": [
+      0,
+      220
+     ],
+     "spread": 90,
+     "prey": null
+    },
+    {
+     "kind": "grappler",
+     "count": 5,
+     "at": [
+      0,
+      300
+     ],
+     "spread": 80,
+     "prey": null
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr_chaff",
+   "name": "TRAILER: CHAFF",
+   "about": "Hovering 22 m up at the edge of a herd with Laser-class buried in it; chaff out at once (invulnerable).",
+   "player": {
+    "state": "hover",
+    "alt": 22,
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -50,
+      -10
+     ],
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      50,
+      -10
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "laser",
+     "count": 4,
+     "at": [
+      0,
+      320
+     ],
+     "spread": 60,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 120,
+     "at": [
+      0,
+      260
+     ],
+     "spread": 140,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 40,
+     "at": [
+      0,
+      240
+     ],
+     "spread": 120,
+     "active": false
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "tr_crush",
+   "name": "TRAILER: DOGE'S END",
+   "about": "Knocked down by a Grappler-class, badly hurt; arm the self-destruct; the cockpit caves in first.",
+   "player": {
+    "state": "ground"
+   },
+   "beta": [
+    {
+     "kind": "grappler",
+     "count": 2,
+     "at": [
+      0,
+      110
+     ],
+     "spread": 12,
+     "prey": "me"
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.3,
+     "do": "down",
+     "who": "me"
+    },
+    {
+     "t": 0.4,
+     "do": "hurt",
+     "who": "me",
+     "part": "torso",
+     "amount": 110
+    },
+    {
+     "t": 5.6,
+     "do": "crush",
+     "by": "grappler",
+     "force": true
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr3_leap",
+   "name": "TRAILER v3: TANK-CLASS LEAP ON 02",
+   "about": "02 parked alone 90 m ahead; a held pack of Tank-class 40 m beyond it springs at it for real in three waves (the leap trigger: the arc, the slam, the latch) and stays on, chewing; nobody in reach to peel them off.",
+   "player": {
+    "state": "ground",
+    "prey": false,
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      90
+     ],
+     "park": true,
+     "scripted": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 10,
+     "near": "wing:2",
+     "at": [
+      0,
+      40
+     ],
+     "spread": 14,
+     "prey": "wing:2",
+     "hold": true
+    },
+    {
+     "kind": "tank",
+     "count": 60,
+     "near": "wing:2",
+     "at": [
+      0,
+      240
+     ],
+     "spread": 90,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 30,
+     "near": "wing:2",
+     "at": [
+      10,
+      200
+     ],
+     "spread": 80,
+     "prey": null
+    }
+   ],
+   "triggers": [
+    {
+     "t": 1.0,
+     "do": "leap",
+     "who": "wing:2",
+     "n": 3
+    },
+    {
+     "t": 2.4,
+     "do": "leap",
+     "who": "wing:2",
+     "n": 3
+    },
+    {
+     "t": 3.8,
+     "do": "leap",
+     "who": "wing:2",
+     "n": 2
+    }
+   ],
+   "log": 0.5,
+   "view": "cockpit"
+  },
+  {
+   "id": "tr3_eaten",
+   "name": "TRAILER v3: PEPE GOES DOWN ALONE",
+   "about": "02 (PEPE) downed 100 m ahead with nobody near enough to help: Tank-class spring onto the wreck, the Soldier-class at the hatch, breached and dragged out.",
+   "player": {
+    "state": "ground",
+    "prey": false,
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      8,
+      100
+     ],
+     "park": true,
+     "scripted": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 8,
+     "near": "wing:2",
+     "at": [
+      14,
+      30
+     ],
+     "spread": 12,
+     "prey": "wing:2"
+    },
+    {
+     "kind": "warrior",
+     "count": 16,
+     "near": "wing:2",
+     "at": [
+      -12,
+      26
+     ],
+     "spread": 16,
+     "prey": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 80,
+     "near": "wing:2",
+     "at": [
+      0,
+      260
+     ],
+     "spread": 120,
+     "prey": null
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.4,
+     "do": "down",
+     "who": "wing:2",
+     "no_panic": true
+    },
+    {
+     "t": 0.5,
+     "do": "breach",
+     "who": "wing:2",
+     "s": 8.0
+    },
+    {
+     "t": 1.2,
+     "do": "leap",
+     "who": "wing:2",
+     "n": 4
+    }
+   ],
+   "log": 1.0,
+   "view": "cockpit"
+  },
+  {
+   "id": "tr3_destroyer",
+   "name": "TRAILER v3: DESTROYER CHARGE AT 02",
+   "about": "02 stands its ground 60 m ahead; a Destroyer-class line charges it from 420 m.",
+   "player": {
+    "state": "ground",
+    "prey": false,
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      60
+     ],
+     "park": true,
+     "scripted": true,
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 5,
+     "near": "wing:2",
+     "at": [
+      -56,
+      420
+     ],
+     "spread": 60,
+     "layout": "line",
+     "step": [
+      28,
+      0
+     ],
+     "prey": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 80,
+     "near": "wing:2",
+     "at": [
+      0,
+      560
+     ],
+     "spread": 140,
+     "prey": null
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr3_hands",
+   "name": "TRAILER v3: HANDS ON THE CONTROLS",
+   "about": "In the seat, on the legs, the wing either side; the herd coming over the rise 300 m out.",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -45,
+      10
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      45,
+      15
+     ],
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      -10,
+      45
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 120,
+     "at": [
+      0,
+      330
+     ],
+     "spread": 140,
+     "prey": null,
+     "walk": 6
+    },
+    {
+     "kind": "warrior",
+     "count": 60,
+     "at": [
+      0,
+      300
+     ],
+     "spread": 120,
+     "prey": null,
+     "walk": 6
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      0,
+      360
+     ],
+     "spread": 90,
+     "prey": null,
+     "walk": 6
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr3_crush",
+   "name": "TRAILER v3: THE END, FROM THE SEAT",
+   "about": "Knocked down and badly hurt; a Destroyer-class charge comes straight at the cockpit and caves it in.",
+   "player": {
+    "state": "ground"
+   },
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 2,
+     "at": [
+      0,
+      240
+     ],
+     "spread": 20,
+     "prey": "me"
+    },
+    {
+     "kind": "tank",
+     "count": 10,
+     "at": [
+      20,
+      70
+     ],
+     "spread": 20,
+     "prey": "me"
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.3,
+     "do": "down",
+     "who": "me"
+    },
+    {
+     "t": 0.4,
+     "do": "hurt",
+     "who": "me",
+     "part": "torso",
+     "amount": 110
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr3_noe",
+   "name": "TRAILER v3: NOE OVER THE HERD",
+   "about": "The flight on the deck at NOE straight over a herd that fills the valley; the BETA left in their mass (they rear up at the wing as it passes).",
+   "player": {
+    "state": "noe",
+    "speed": 95,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -40,
+      30
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      40,
+      20
+     ],
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      60
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 400,
+     "at": [
+      0,
+      700
+     ],
+     "spread": 260,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 120,
+     "at": [
+      -60,
+      600
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 14,
+     "at": [
+      40,
+      820
+     ],
+     "spread": 180,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 10,
+     "at": [
+      0,
+      950
+     ],
+     "spread": 160,
+     "active": false
+    }
+   ],
+   "log": 1.0,
+   "view": "cockpit"
+  },
+  {
+   "id": "tr_laser_fire",
+   "name": "TRAILER: LASER-CLASS IRRADIATION",
+   "about": "Hovering high in front of a Laser-class group in a walking wave (invulnerable): they charge and fire; then most of the near group is killed where it stands.",
+   "player": {
+    "state": "hover",
+    "alt": 70,
+    "invuln": true
+   },
+   "beta": [
+    {
+     "kind": "laser",
+     "count": 5,
+     "at": [
+      0,
+      180
+     ],
+     "spread": 30,
+     "active": true
+    },
+    {
+     "kind": "laser",
+     "count": 6,
+     "at": [
+      -40,
+      240
+     ],
+     "spread": 40,
+     "active": false,
+     "walk": 4
+    },
+    {
+     "kind": "tank",
+     "count": 60,
+     "at": [
+      0,
+      260
+     ],
+     "spread": 120,
+     "active": false,
+     "walk": 4
+    },
+    {
+     "kind": "warrior",
+     "count": 20,
+     "at": [
+      0,
+      240
+     ],
+     "spread": 90,
+     "active": false,
+     "walk": 4
+    }
+   ],
+   "triggers": [
+    {
+     "t": 14,
+     "do": "kill",
+     "group": 0,
+     "share": 0.6
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "tr_stand",
+   "name": "TRAILER: THE WING STANDING",
+   "about": "02 and 01 parked on the road ahead, standing idle: model and stance checks (film with --trcam=2:front:30).",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      60
+     ],
+     "park": true,
+     "scripted": true,
+     "tough": true
+    },
+    {
+     "slot": 1,
+     "at": [
+      -30,
+      90
+     ],
+     "park": true,
+     "scripted": true,
+     "tough": true
+    }
+   ],
+   "beta": [],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr4_transit",
+   "name": "TRAILER v4: INTO POSITION",
+   "about": "The flight on the deck at NOE over held ground, no BETA yet: flying into position (film the wing with --trcam).",
+   "player": {
+    "state": "noe",
+    "speed": 95,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -40,
+      30
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      40,
+      20
+     ],
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      60
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "cockpit"
+  },
+  {
+   "id": "tr4_brawl",
+   "name": "TRAILER v4: THE WING FIGHTS",
+   "about": "The three AI wingmates on foot and on the jump units against a mixed herd with Grappler and Destroyer-class in it: rifles, 57 mm pylons, hops (you hold back, not their prey).",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -50,
+      20
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      30,
+      40
+     ],
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      -10,
+      70
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 70,
+     "at": [
+      0,
+      330
+     ],
+     "spread": 110,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 40,
+     "at": [
+      0,
+      290
+     ],
+     "spread": 90,
+     "prey": null
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      0,
+      300
+     ],
+     "spread": 70,
+     "prey": null
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      420
+     ],
+     "spread": 60,
+     "layout": "line",
+     "step": [
+      30,
+      0
+     ],
+     "prey": null
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr4_grapplers",
+   "name": "TRAILER v4: GRAPPLER-CLASS LUNGE AT 02",
+   "about": "02 stands its ground; a pack of Grappler-class lunges at it from 200 m, Tank-class behind (02 tough: it gets back up).",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      70
+     ],
+     "park": true,
+     "scripted": true,
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "grappler",
+     "count": 4,
+     "near": "wing:2",
+     "at": [
+      0,
+      160
+     ],
+     "spread": 30,
+     "prey": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 50,
+     "near": "wing:2",
+     "at": [
+      0,
+      320
+     ],
+     "spread": 100,
+     "prey": null
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr4_destroyers",
+   "name": "TRAILER v4: DESTROYER-CLASS LINE AT THE WING",
+   "about": "01 and 02 stand their ground; a Destroyer-class line charges them from 450 m: rifles and 57 mm on the crests (ricochets), then the hop over.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      20,
+      60
+     ],
+     "tough": true
+    },
+    {
+     "slot": 1,
+     "at": [
+      -30,
+      50
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 6,
+     "near": "wing:2",
+     "at": [
+      -70,
+      450
+     ],
+     "spread": 60,
+     "layout": "line",
+     "step": [
+      28,
+      0
+     ],
+     "prey": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 80,
+     "near": "wing:2",
+     "at": [
+      0,
+      600
+     ],
+     "spread": 140,
+     "prey": null
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_weave",
+   "name": "TRAILER v6: WEAVING NOE THROUGH THE HERD",
+   "about": "The drop: the flight flat out on the deck over a valley-filling herd, weaving left and right (the autopilot's strafe keys swapped every 1.15 s), weapons free.",
+   "canon_wing": true,
+   "player": {
+    "state": "noe",
+    "speed": 115,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -34,
+      26
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      30,
+      18
+     ],
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      52
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 150,
+     "at": [
+      40,
+      700
+     ],
+     "spread": 260,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 50,
+     "at": [
+      -50,
+      580
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      30,
+      800
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      900
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 150,
+     "at": [
+      -40,
+      1250
+     ],
+     "spread": 260,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 50,
+     "at": [
+      50,
+      1130
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -30,
+      1350
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      1450
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 150,
+     "at": [
+      40,
+      1800
+     ],
+     "spread": 260,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 50,
+     "at": [
+      -50,
+      1680
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      30,
+      1900
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      2000
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 150,
+     "at": [
+      -40,
+      2350
+     ],
+     "spread": 260,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 50,
+     "at": [
+      50,
+      2230
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -30,
+      2450
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      2550
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 150,
+     "at": [
+      40,
+      2900
+     ],
+     "spread": 260,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 50,
+     "at": [
+      -50,
+      2780
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      30,
+      3000
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      3100
+     ],
+     "spread": 150,
+     "active": false
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.9,
+     "do": "auto",
+     "set": {
+      "d": 1
+     },
+     "clear": [
+      "a"
+     ]
+    },
+    {
+     "t": 2.05,
+     "do": "auto",
+     "set": {
+      "a": 1
+     },
+     "clear": [
+      "d"
+     ]
+    },
+    {
+     "t": 3.2,
+     "do": "auto",
+     "set": {
+      "d": 1
+     },
+     "clear": [
+      "a"
+     ]
+    },
+    {
+     "t": 4.35,
+     "do": "auto",
+     "set": {
+      "a": 1
+     },
+     "clear": [
+      "d"
+     ]
+    },
+    {
+     "t": 5.5,
+     "do": "auto",
+     "set": {
+      "d": 1
+     },
+     "clear": [
+      "a"
+     ]
+    },
+    {
+     "t": 6.65,
+     "do": "auto",
+     "set": {
+      "a": 1
+     },
+     "clear": [
+      "d"
+     ]
+    },
+    {
+     "t": 7.8,
+     "do": "auto",
+     "set": {
+      "d": 1
+     },
+     "clear": [
+      "a"
+     ]
+    },
+    {
+     "t": 8.95,
+     "do": "auto",
+     "set": {
+      "a": 1
+     },
+     "clear": [
+      "d"
+     ]
+    },
+    {
+     "t": 10.1,
+     "do": "auto",
+     "set": {
+      "d": 1
+     },
+     "clear": [
+      "a"
+     ]
+    },
+    {
+     "t": 11.25,
+     "do": "auto",
+     "set": {
+      "a": 1
+     },
+     "clear": [
+      "d"
+     ]
+    },
+    {
+     "t": 12.4,
+     "do": "auto",
+     "set": {
+      "d": 1
+     },
+     "clear": [
+      "a"
+     ]
+    },
+    {
+     "t": 13.55,
+     "do": "auto",
+     "set": {
+      "a": 1
+     },
+     "clear": [
+      "d"
+     ]
+    },
+    {
+     "t": 14.7,
+     "do": "auto",
+     "set": {
+      "d": 1
+     },
+     "clear": [
+      "a"
+     ]
+    },
+    {
+     "t": 15.85,
+     "do": "auto",
+     "set": {
+      "a": 1
+     },
+     "clear": [
+      "d"
+     ]
+    },
+    {
+     "t": 17.0,
+     "do": "auto",
+     "set": {
+      "d": 1
+     },
+     "clear": [
+      "a"
+     ]
+    },
+    {
+     "t": 18.15,
+     "do": "auto",
+     "set": {
+      "a": 1
+     },
+     "clear": [
+      "d"
+     ]
+    },
+    {
+     "t": 19.3,
+     "do": "auto",
+     "set": {
+      "d": 1
+     },
+     "clear": [
+      "a"
+     ]
+    },
+    {
+     "t": 20.45,
+     "do": "auto",
+     "set": {
+      "a": 1
+     },
+     "clear": [
+      "d"
+     ]
+    },
+    {
+     "t": 21.6,
+     "do": "auto",
+     "set": {
+      "d": 1
+     },
+     "clear": [
+      "a"
+     ]
+    },
+    {
+     "t": 22.75,
+     "do": "auto",
+     "set": {
+      "a": 1
+     },
+     "clear": [
+      "d"
+     ]
+    },
+    {
+     "t": 23.9,
+     "do": "auto",
+     "set": {
+      "d": 1
+     },
+     "clear": [
+      "a"
+     ]
+    },
+    {
+     "t": 25.05,
+     "do": "auto",
+     "set": {
+      "a": 1
+     },
+     "clear": [
+      "d"
+     ]
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_weave_fp",
+   "name": "TRAILER v6: WEAVING NOE, FROM THE SEAT",
+   "about": "As tr6_weave without the autopilot weave (the keys come from --realkeys, so the hands move).",
+   "canon_wing": true,
+   "player": {
+    "state": "noe",
+    "speed": 115,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -34,
+      26
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      30,
+      18
+     ],
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      52
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 150,
+     "at": [
+      40,
+      700
+     ],
+     "spread": 260,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 50,
+     "at": [
+      -50,
+      580
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      30,
+      800
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      900
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 150,
+     "at": [
+      -40,
+      1250
+     ],
+     "spread": 260,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 50,
+     "at": [
+      50,
+      1130
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -30,
+      1350
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      1450
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 150,
+     "at": [
+      40,
+      1800
+     ],
+     "spread": 260,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 50,
+     "at": [
+      -50,
+      1680
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      30,
+      1900
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      2000
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 150,
+     "at": [
+      -40,
+      2350
+     ],
+     "spread": 260,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 50,
+     "at": [
+      50,
+      2230
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -30,
+      2450
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      2550
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 150,
+     "at": [
+      40,
+      2900
+     ],
+     "spread": 260,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 50,
+     "at": [
+      -50,
+      2780
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      30,
+      3000
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      3100
+     ],
+     "spread": 150,
+     "active": false
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_lone",
+   "name": "TRAILER v6: THE LONE ACE",
+   "about": "One TSF in the RED ACE scheme, a Type-79 drawn in each hand, standing its ground as a herd charges it from 650 m (you hidden far behind).",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      90
+     ],
+     "tough": true,
+     "park": true,
+     "livery": "RED ACE",
+     "hand_sword": "both",
+     "class": "ACE",
+     "ace": "kenjutsu"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 7,
+     "near": "wing:2",
+     "at": [
+      -90,
+      650
+     ],
+     "spread": 80,
+     "layout": "line",
+     "step": [
+      30,
+      0
+     ],
+     "prey": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 260,
+     "near": "wing:2",
+     "at": [
+      0,
+      720
+     ],
+     "spread": 220,
+     "prey": "wing:2"
+    },
+    {
+     "kind": "warrior",
+     "count": 120,
+     "near": "wing:2",
+     "at": [
+      0,
+      680
+     ],
+     "spread": 200,
+     "prey": "wing:2"
+    },
+    {
+     "kind": "grappler",
+     "count": 8,
+     "near": "wing:2",
+     "at": [
+      0,
+      760
+     ],
+     "spread": 160,
+     "prey": "wing:2"
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_ring",
+   "name": "TRAILER v6: BACK TO BACK",
+   "about": "Eight TSFs in a ring, back to back, firing outward (Kurenai's wing and a Royal Guard flight in purple), the herd coming in on every side; you hidden in the middle (--trcam=me:orbit).",
+   "canon_wing": true,
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "at": [
+      0.0,
+      17.0
+     ],
+     "tough": true,
+     "post": true,
+     "face": 0.0,
+     "slot": 1
+    },
+    {
+     "at": [
+      12.0,
+      12.0
+     ],
+     "tough": true,
+     "post": true,
+     "face": 45.0,
+     "slot": 2
+    },
+    {
+     "at": [
+      17.0,
+      0.0
+     ],
+     "tough": true,
+     "post": true,
+     "face": 90.0,
+     "slot": 3
+    }
+   ],
+   "allies": [
+    {
+     "at": [
+      12.0,
+      -12.0
+     ],
+     "tough": true,
+     "post": true,
+     "face": 135.0,
+     "livery": "ROYAL GUARD",
+     "callsign": "GUARD1"
+    },
+    {
+     "at": [
+      0.0,
+      -17.0
+     ],
+     "tough": true,
+     "post": true,
+     "face": 180.0,
+     "livery": "ROYAL GUARD",
+     "callsign": "GUARD2"
+    },
+    {
+     "at": [
+      -12.0,
+      -12.0
+     ],
+     "tough": true,
+     "post": true,
+     "face": 225.0,
+     "livery": "ROYAL GUARD",
+     "callsign": "GUARD3"
+    },
+    {
+     "at": [
+      -17.0,
+      -0.0
+     ],
+     "tough": true,
+     "post": true,
+     "face": 270.0,
+     "livery": "ROYAL GUARD",
+     "callsign": "GUARD4"
+    },
+    {
+     "at": [
+      -12.0,
+      12.0
+     ],
+     "tough": true,
+     "post": true,
+     "face": 315.0,
+     "livery": "ROYAL GUARD",
+     "callsign": "GUARD5"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 70,
+     "at": [
+      0,
+      270
+     ],
+     "spread": 120,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 40,
+     "at": [
+      0,
+      243
+     ],
+     "spread": 100,
+     "prey": null
+    },
+    {
+     "kind": "tank",
+     "count": 70,
+     "at": [
+      270,
+      0
+     ],
+     "spread": 120,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 40,
+     "at": [
+      243,
+      0
+     ],
+     "spread": 100,
+     "prey": null
+    },
+    {
+     "kind": "tank",
+     "count": 70,
+     "at": [
+      0,
+      -270
+     ],
+     "spread": 120,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 40,
+     "at": [
+      0,
+      -243
+     ],
+     "spread": 100,
+     "prey": null
+    },
+    {
+     "kind": "tank",
+     "count": 70,
+     "at": [
+      -270,
+      0
+     ],
+     "spread": 120,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 40,
+     "at": [
+      -243,
+      0
+     ],
+     "spread": 100,
+     "prey": null
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      0,
+      300
+     ],
+     "spread": 100,
+     "prey": null
+    },
+    {
+     "kind": "grappler",
+     "count": 4,
+     "at": [
+      0,
+      -300
+     ],
+     "spread": 100,
+     "prey": null
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_brawl_zero",
+   "name": "TRAILER v6: KURENAI'S WING FIGHTS",
+   "about": "tr4_brawl with the flight in its own scheme (trailer v6: squads in their own liveries).",
+   "canon_wing": true,
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -50,
+      20
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      30,
+      40
+     ],
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      -10,
+      70
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 70,
+     "at": [
+      0,
+      330
+     ],
+     "spread": 110,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 40,
+     "at": [
+      0,
+      290
+     ],
+     "spread": 90,
+     "prey": null
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      0,
+      300
+     ],
+     "spread": 70,
+     "prey": null
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      420
+     ],
+     "spread": 60,
+     "layout": "line",
+     "step": [
+      30,
+      0
+     ],
+     "prey": null
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_brawl_shiden",
+   "name": "TRAILER v6: SHIDEN FLIGHT FIGHTS",
+   "about": "tr4_brawl with the flight in its own scheme (trailer v6: squads in their own liveries).",
+   "canon_wing": true,
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -50,
+      20
+     ],
+     "tough": true,
+     "livery": "UN BLUE"
+    },
+    {
+     "slot": 2,
+     "at": [
+      30,
+      40
+     ],
+     "tough": true,
+     "livery": "UN BLUE"
+    },
+    {
+     "slot": 3,
+     "at": [
+      -10,
+      70
+     ],
+     "tough": true,
+     "livery": "UN BLUE"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 70,
+     "at": [
+      0,
+      330
+     ],
+     "spread": 110,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 40,
+     "at": [
+      0,
+      290
+     ],
+     "spread": 90,
+     "prey": null
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      0,
+      300
+     ],
+     "spread": 70,
+     "prey": null
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      420
+     ],
+     "spread": 60,
+     "layout": "line",
+     "step": [
+      30,
+      0
+     ],
+     "prey": null
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_brawl_guard",
+   "name": "TRAILER v6: THE ROYAL GUARD FIGHTS",
+   "about": "tr4_brawl with the flight in its own scheme (trailer v6: squads in their own liveries).",
+   "canon_wing": true,
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -50,
+      20
+     ],
+     "tough": true,
+     "livery": "ROYAL GUARD"
+    },
+    {
+     "slot": 2,
+     "at": [
+      30,
+      40
+     ],
+     "tough": true,
+     "livery": "ROYAL GUARD"
+    },
+    {
+     "slot": 3,
+     "at": [
+      -10,
+      70
+     ],
+     "tough": true,
+     "livery": "ROYAL GUARD"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 70,
+     "at": [
+      0,
+      330
+     ],
+     "spread": 110,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 40,
+     "at": [
+      0,
+      290
+     ],
+     "spread": 90,
+     "prey": null
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      0,
+      300
+     ],
+     "spread": 70,
+     "prey": null
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      420
+     ],
+     "spread": 60,
+     "layout": "line",
+     "step": [
+      30,
+      0
+     ],
+     "prey": null
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_transit_shiden",
+   "name": "TRAILER v6: SHIDEN FLIGHT INTO POSITION",
+   "about": "tr4_transit with the flight in its own scheme: NOE over held ground, no BETA.",
+   "canon_wing": true,
+   "player": {
+    "state": "noe",
+    "speed": 110,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -40,
+      30
+     ],
+     "tough": true,
+     "livery": "UN BLUE"
+    },
+    {
+     "slot": 2,
+     "at": [
+      40,
+      20
+     ],
+     "tough": true,
+     "livery": "UN BLUE"
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      60
+     ],
+     "tough": true,
+     "livery": "UN BLUE"
+    }
+   ],
+   "beta": [],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_transit_guard",
+   "name": "TRAILER v6: THE ROYAL GUARD INTO POSITION",
+   "about": "tr4_transit with the flight in its own scheme: NOE over held ground, no BETA.",
+   "canon_wing": true,
+   "player": {
+    "state": "noe",
+    "speed": 110,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -40,
+      30
+     ],
+     "tough": true,
+     "livery": "ROYAL GUARD"
+    },
+    {
+     "slot": 2,
+     "at": [
+      40,
+      20
+     ],
+     "tough": true,
+     "livery": "ROYAL GUARD"
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      60
+     ],
+     "tough": true,
+     "livery": "ROYAL GUARD"
+    }
+   ],
+   "beta": [],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_transit_zero",
+   "name": "TRAILER v6: KURENAI'S WING INTO POSITION",
+   "about": "tr4_transit with the flight in its own scheme: NOE over held ground, no BETA.",
+   "canon_wing": true,
+   "player": {
+    "state": "noe",
+    "speed": 110,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -40,
+      30
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      40,
+      20
+     ],
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      60
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_fort_fp",
+   "name": "TRAILER v6: UNDER THE FORT-CLASS",
+   "about": "NOE at 55 m/s straight at a Fort-class 330 m ahead and on under its belly (you invulnerable).",
+   "weather": "clear",
+   "player": {
+    "state": "noe",
+    "speed": 55,
+    "invuln": true,
+    "prey": false
+   },
+   "fort": {
+    "at": [
+     4,
+     330
+    ]
+   },
+   "beta": [],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_fort_wing",
+   "name": "TRAILER v6: THE WING PAST THE FORT-CLASS",
+   "about": "Kurenai's wing at NOE on your wing, straight at a Fort-class 600 m ahead and under it, the herd round its feet.",
+   "canon_wing": true,
+   "weather": "clear",
+   "player": {
+    "state": "noe",
+    "speed": 120,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -30,
+      26
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      26,
+      18
+     ],
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      48
+     ],
+     "tough": true
+    }
+   ],
+   "fort": {
+    "at": [
+     0,
+     600
+    ]
+   },
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 160,
+     "at": [
+      0,
+      700
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 60,
+     "at": [
+      0,
+      640
+     ],
+     "spread": 160,
+     "active": false
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_fort_sword",
+   "name": "TRAILER v6: A SWORD AT THE FORT-CLASS'S KNEES",
+   "about": "NOE at 70 m/s at a Fort-class 300 m ahead, the Type-79 on its pylon ([5] draws it out to the right): drive-by cuts at its knees.",
+   "weather": "clear",
+   "player": {
+    "state": "noe",
+    "speed": 70,
+    "invuln": true,
+    "prey": false,
+    "unarmed": true,
+    "pintles": "empty"
+   },
+   "fort": {
+    "at": [
+     -14,
+     300
+    ]
+   },
+   "beta": [],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_midfight",
+   "name": "TRAILER v6: LASERED MID-FIGHT",
+   "about": "In jump mode 22 m over a Grappler and Tank-class pack, guns on them and strafing; at 3.2 s a Laser-class beam is on your machine.",
+   "canon_wing": true,
+   "weather": "overcast",
+   "player": {
+    "state": "hover",
+    "alt": 22,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -60,
+      30
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      50,
+      20
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      0,
+      90
+     ],
+     "spread": 40,
+     "prey": null
+    },
+    {
+     "kind": "tank",
+     "count": 80,
+     "at": [
+      0,
+      140
+     ],
+     "spread": 90,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 40,
+     "at": [
+      0,
+      120
+     ],
+     "spread": 80,
+     "prey": null
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.2,
+     "do": "aim",
+     "group": 0
+    },
+    {
+     "t": 0.4,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 1.7,
+     "do": "auto",
+     "set": {
+      "a": 1
+     },
+     "clear": [
+      "d"
+     ]
+    },
+    {
+     "t": 3.2,
+     "do": "lasered"
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_fort_sword2",
+   "name": "TRAILER v6: A SWORD AT THE FORT-CLASS'S KNEES (RIGHT)",
+   "about": "NOE at 70 m/s at a Fort-class 300 m ahead, the Type-79 on its pylon ([5] draws it out to the right): drive-by cuts at its knees.",
+   "weather": "clear",
+   "player": {
+    "state": "noe",
+    "speed": 70,
+    "invuln": true,
+    "prey": false,
+    "unarmed": true,
+    "pintles": "empty"
+   },
+   "fort": {
+    "at": [
+     16,
+     300
+    ]
+   },
+   "beta": [],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_line",
+   "name": "TRAILER v6: HOLD THE LINE",
+   "about": "Six TSFs on a line 180 m wide, feet planted on their posts (Kurenai's wing and Shiden Flight), a herd with a Destroyer-class line charging it from 520 m; you hidden in the middle (--trcam=me:low).",
+   "canon_wing": true,
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "at": [
+      -90,
+      0
+     ],
+     "tough": true,
+     "post": true,
+     "face": 0,
+     "slot": 1
+    },
+    {
+     "at": [
+      -60,
+      6
+     ],
+     "tough": true,
+     "post": true,
+     "face": 0,
+     "slot": 2
+    },
+    {
+     "at": [
+      -30,
+      0
+     ],
+     "tough": true,
+     "post": true,
+     "face": 0,
+     "slot": 3
+    }
+   ],
+   "allies": [
+    {
+     "at": [
+      30,
+      6
+     ],
+     "tough": true,
+     "post": true,
+     "face": 0,
+     "livery": "UN BLUE",
+     "callsign": "SHIDEN1"
+    },
+    {
+     "at": [
+      60,
+      0
+     ],
+     "tough": true,
+     "post": true,
+     "face": 0,
+     "livery": "UN BLUE",
+     "callsign": "SHIDEN2"
+    },
+    {
+     "at": [
+      90,
+      6
+     ],
+     "tough": true,
+     "post": true,
+     "face": 0,
+     "livery": "UN BLUE",
+     "callsign": "SHIDEN3"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 6,
+     "at": [
+      0,
+      560
+     ],
+     "spread": 120,
+     "layout": "line",
+     "step": [
+      32,
+      0
+     ],
+     "prey": null
+    },
+    {
+     "kind": "tank",
+     "count": 160,
+     "at": [
+      0,
+      520
+     ],
+     "spread": 200,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 80,
+     "at": [
+      0,
+      480
+     ],
+     "spread": 160,
+     "prey": null
+    },
+    {
+     "kind": "grappler",
+     "count": 8,
+     "at": [
+      0,
+      600
+     ],
+     "spread": 140,
+     "prey": null
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_fort_knee_a",
+   "name": "TRAILER v6: A FLY-BY AT THE FORT-CLASS'S KNEES (20 M)",
+   "about": "Jump mode 28 m up (the knees' height), the Type-79 drawn out to the right ([5]), boosting forward past a Fort-class's legs 20 m to the right: a cut through a knee takes the leg off.",
+   "weather": "clear",
+   "player": {
+    "state": "hover",
+    "alt": 28,
+    "invuln": true,
+    "prey": false,
+    "unarmed": true,
+    "pintles": "empty"
+   },
+   "fort": {
+    "at": [
+     20,
+     230
+    ]
+   },
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "auto",
+     "set": {
+      "w": 1,
+      "boost": true,
+      "dodge": false
+     }
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr6_fort_knee_b",
+   "name": "TRAILER v6: A FLY-BY AT THE FORT-CLASS'S KNEES (27 M)",
+   "about": "Jump mode 28 m up (the knees' height), the Type-79 drawn out to the right ([5]), boosting forward past a Fort-class's legs 27 m to the right: a cut through a knee takes the leg off.",
+   "weather": "clear",
+   "player": {
+    "state": "hover",
+    "alt": 28,
+    "invuln": true,
+    "prey": false,
+    "unarmed": true,
+    "pintles": "empty"
+   },
+   "fort": {
+    "at": [
+     27,
+     230
+    ]
+   },
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "auto",
+     "set": {
+      "w": 1,
+      "boost": true,
+      "dodge": false
+     }
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr8_flip",
+   "name": "TRAILER v8: BURN-AND-TURNS OVER THE HERD",
+   "about": "NOE flat out over a valley-filling herd, the lead weaving; the wing burn round 180 one after another and fly on backwards firing into it, then spin (wflip / wspin).",
+   "canon_wing": true,
+   "player": {
+    "state": "noe",
+    "speed": 120,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -30,
+      22
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      26,
+      16
+     ],
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      44
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      40,
+      500
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      -50,
+      380
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      30,
+      600
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      700
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      -40,
+      1000
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      50,
+      880
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -30,
+      1100
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      1200
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      40,
+      1500
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      -50,
+      1380
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      30,
+      1600
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      1700
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      -40,
+      2000
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      50,
+      1880
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -30,
+      2100
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      2200
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      40,
+      2500
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      -50,
+      2380
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      30,
+      2600
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      2700
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      -40,
+      3000
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      50,
+      2880
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -30,
+      3100
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      3200
+     ],
+     "spread": 150,
+     "active": false
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.6,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 1.9,
+     "do": "auto",
+     "set": {
+      "d": -1
+     }
+    },
+    {
+     "t": 3.2,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 4.5,
+     "do": "auto",
+     "set": {
+      "d": -1
+     }
+    },
+    {
+     "t": 5.8,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 7.1,
+     "do": "auto",
+     "set": {
+      "d": -1
+     }
+    },
+    {
+     "t": 8.4,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 9.7,
+     "do": "auto",
+     "set": {
+      "d": -1
+     }
+    },
+    {
+     "t": 11.0,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 12.3,
+     "do": "auto",
+     "set": {
+      "d": -1
+     }
+    },
+    {
+     "t": 13.6,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 14.9,
+     "do": "auto",
+     "set": {
+      "d": -1
+     }
+    },
+    {
+     "t": 16.2,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 17.5,
+     "do": "auto",
+     "set": {
+      "d": -1
+     }
+    },
+    {
+     "t": 18.8,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 1.2,
+     "do": "wflip",
+     "who": "wing:2",
+     "s": 1.6
+    },
+    {
+     "t": 2.1,
+     "do": "wflip",
+     "who": "wing:1",
+     "s": 1.6
+    },
+    {
+     "t": 3.0,
+     "do": "wflip",
+     "who": "wing:3",
+     "s": 1.6
+    },
+    {
+     "t": 3.9,
+     "do": "wspin",
+     "who": "wing:2",
+     "dir": -1
+    },
+    {
+     "t": 4.4,
+     "do": "wspin",
+     "who": "wing:1",
+     "dir": 1
+    },
+    {
+     "t": 4.9,
+     "do": "wspin",
+     "who": "wing:3",
+     "dir": 1
+    },
+    {
+     "t": 5.4,
+     "do": "wflip",
+     "who": "wing:2",
+     "s": 1.6
+    },
+    {
+     "t": 6.3,
+     "do": "wflip",
+     "who": "wing:1",
+     "s": 1.6
+    },
+    {
+     "t": 7.2,
+     "do": "wflip",
+     "who": "wing:3",
+     "s": 1.6
+    },
+    {
+     "t": 8.1,
+     "do": "wspin",
+     "who": "wing:2",
+     "dir": -1
+    },
+    {
+     "t": 8.6,
+     "do": "wspin",
+     "who": "wing:1",
+     "dir": 1
+    },
+    {
+     "t": 9.1,
+     "do": "wspin",
+     "who": "wing:3",
+     "dir": 1
+    },
+    {
+     "t": 9.6,
+     "do": "wflip",
+     "who": "wing:2",
+     "s": 1.6
+    },
+    {
+     "t": 10.5,
+     "do": "wflip",
+     "who": "wing:1",
+     "s": 1.6
+    },
+    {
+     "t": 11.4,
+     "do": "wflip",
+     "who": "wing:3",
+     "s": 1.6
+    },
+    {
+     "t": 12.3,
+     "do": "wspin",
+     "who": "wing:2",
+     "dir": -1
+    },
+    {
+     "t": 12.8,
+     "do": "wspin",
+     "who": "wing:1",
+     "dir": 1
+    },
+    {
+     "t": 13.3,
+     "do": "wspin",
+     "who": "wing:3",
+     "dir": 1
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr8_flip_shiden",
+   "name": "TRAILER v8: SHIDEN FLIGHT BURN-AND-TURNS",
+   "about": "NOE flat out over a valley-filling herd, the lead weaving; the wing burn round 180 one after another and fly on backwards firing into it, then spin (wflip / wspin).",
+   "canon_wing": true,
+   "player": {
+    "state": "noe",
+    "speed": 120,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -30,
+      22
+     ],
+     "tough": true,
+     "livery": "UN BLUE"
+    },
+    {
+     "slot": 2,
+     "at": [
+      26,
+      16
+     ],
+     "tough": true,
+     "livery": "UN BLUE"
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      44
+     ],
+     "tough": true,
+     "livery": "UN BLUE"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      40,
+      500
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      -50,
+      380
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      30,
+      600
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      700
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      -40,
+      1000
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      50,
+      880
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -30,
+      1100
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      1200
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      40,
+      1500
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      -50,
+      1380
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      30,
+      1600
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      1700
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      -40,
+      2000
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      50,
+      1880
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -30,
+      2100
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      2200
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      40,
+      2500
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      -50,
+      2380
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      30,
+      2600
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      2700
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      -40,
+      3000
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      50,
+      2880
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -30,
+      3100
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      3200
+     ],
+     "spread": 150,
+     "active": false
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.6,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 1.9,
+     "do": "auto",
+     "set": {
+      "d": -1
+     }
+    },
+    {
+     "t": 3.2,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 4.5,
+     "do": "auto",
+     "set": {
+      "d": -1
+     }
+    },
+    {
+     "t": 5.8,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 7.1,
+     "do": "auto",
+     "set": {
+      "d": -1
+     }
+    },
+    {
+     "t": 8.4,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 9.7,
+     "do": "auto",
+     "set": {
+      "d": -1
+     }
+    },
+    {
+     "t": 11.0,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 12.3,
+     "do": "auto",
+     "set": {
+      "d": -1
+     }
+    },
+    {
+     "t": 13.6,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 14.9,
+     "do": "auto",
+     "set": {
+      "d": -1
+     }
+    },
+    {
+     "t": 16.2,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 17.5,
+     "do": "auto",
+     "set": {
+      "d": -1
+     }
+    },
+    {
+     "t": 18.8,
+     "do": "auto",
+     "set": {
+      "d": 1
+     }
+    },
+    {
+     "t": 1.2,
+     "do": "wflip",
+     "who": "wing:2",
+     "s": 1.6
+    },
+    {
+     "t": 2.1,
+     "do": "wflip",
+     "who": "wing:1",
+     "s": 1.6
+    },
+    {
+     "t": 3.0,
+     "do": "wflip",
+     "who": "wing:3",
+     "s": 1.6
+    },
+    {
+     "t": 3.9,
+     "do": "wspin",
+     "who": "wing:2",
+     "dir": -1
+    },
+    {
+     "t": 4.4,
+     "do": "wspin",
+     "who": "wing:1",
+     "dir": 1
+    },
+    {
+     "t": 4.9,
+     "do": "wspin",
+     "who": "wing:3",
+     "dir": 1
+    },
+    {
+     "t": 5.4,
+     "do": "wflip",
+     "who": "wing:2",
+     "s": 1.6
+    },
+    {
+     "t": 6.3,
+     "do": "wflip",
+     "who": "wing:1",
+     "s": 1.6
+    },
+    {
+     "t": 7.2,
+     "do": "wflip",
+     "who": "wing:3",
+     "s": 1.6
+    },
+    {
+     "t": 8.1,
+     "do": "wspin",
+     "who": "wing:2",
+     "dir": -1
+    },
+    {
+     "t": 8.6,
+     "do": "wspin",
+     "who": "wing:1",
+     "dir": 1
+    },
+    {
+     "t": 9.1,
+     "do": "wspin",
+     "who": "wing:3",
+     "dir": 1
+    },
+    {
+     "t": 9.6,
+     "do": "wflip",
+     "who": "wing:2",
+     "s": 1.6
+    },
+    {
+     "t": 10.5,
+     "do": "wflip",
+     "who": "wing:1",
+     "s": 1.6
+    },
+    {
+     "t": 11.4,
+     "do": "wflip",
+     "who": "wing:3",
+     "s": 1.6
+    },
+    {
+     "t": 12.3,
+     "do": "wspin",
+     "who": "wing:2",
+     "dir": -1
+    },
+    {
+     "t": 12.8,
+     "do": "wspin",
+     "who": "wing:1",
+     "dir": 1
+    },
+    {
+     "t": 13.3,
+     "do": "wspin",
+     "who": "wing:3",
+     "dir": 1
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr8_bnt_fp",
+   "name": "TRAILER v8: BURN-AND-TURNS FROM THE SEAT",
+   "about": "NOE flat out over the herd, your keys from --realkeys (Q+D, A+E, Q+E, Alt, the boost, the guns): the hands on them.",
+   "canon_wing": true,
+   "player": {
+    "state": "noe",
+    "speed": 120,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -30,
+      22
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      26,
+      16
+     ],
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      44
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      40,
+      500
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      -50,
+      380
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      30,
+      600
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      700
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      -40,
+      1000
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      50,
+      880
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -30,
+      1100
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      1200
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      40,
+      1500
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      -50,
+      1380
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      30,
+      1600
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      1700
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      -40,
+      2000
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      50,
+      1880
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -30,
+      2100
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      2200
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      40,
+      2500
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      -50,
+      2380
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      30,
+      2600
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      2700
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 130,
+     "at": [
+      -40,
+      3000
+     ],
+     "spread": 240,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 45,
+     "at": [
+      50,
+      2880
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "at": [
+      -30,
+      3100
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      3200
+     ],
+     "spread": 150,
+     "active": false
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr8_frenzy",
+   "name": "TRAILER v8: SWORD FRENZY (BERSERKER)",
+   "about": "An ACE with a Type-79 in each hand in the middle of a live mixed pack (Soldier, Tank, Grappler-class all on it): the MELEE AI cutting its way through (you far back, ignored).",
+   "canon_wing": true,
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      120
+     ],
+     "class": "ACE",
+     "ace": "berserker",
+     "hand_sword": "both",
+     "melee": true,
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "warrior",
+     "count": 45,
+     "near": "wing:2",
+     "at": [
+      0,
+      45
+     ],
+     "spread": 45,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 30,
+     "near": "wing:2",
+     "at": [
+      10,
+      70
+     ],
+     "spread": 50,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "grappler",
+     "count": 4,
+     "near": "wing:2",
+     "at": [
+      0,
+      90
+     ],
+     "spread": 40,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "warrior",
+     "count": 30,
+     "near": "wing:2",
+     "at": [
+      0,
+      -50
+     ],
+     "spread": 40,
+     "prey": "wing:2",
+     "face": "wing:2"
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr8_frenzy_red",
+   "name": "TRAILER v8: SWORD FRENZY (RED ACE)",
+   "about": "An ACE with a Type-79 in each hand in the middle of a live mixed pack (Soldier, Tank, Grappler-class all on it): the MELEE AI cutting its way through (you far back, ignored).",
+   "canon_wing": true,
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      120
+     ],
+     "class": "ACE",
+     "ace": "kenjutsu",
+     "hand_sword": "both",
+     "melee": true,
+     "tough": true,
+     "livery": "RED ACE"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "warrior",
+     "count": 45,
+     "near": "wing:2",
+     "at": [
+      0,
+      45
+     ],
+     "spread": 45,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 30,
+     "near": "wing:2",
+     "at": [
+      10,
+      70
+     ],
+     "spread": 50,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "grappler",
+     "count": 4,
+     "near": "wing:2",
+     "at": [
+      0,
+      90
+     ],
+     "spread": 40,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "warrior",
+     "count": 30,
+     "near": "wing:2",
+     "at": [
+      0,
+      -50
+     ],
+     "spread": 40,
+     "prey": "wing:2",
+     "face": "wing:2"
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr8_sword_fp",
+   "name": "TRAILER v8: SWORD FRENZY FROM THE SEAT",
+   "about": "A Type-79 in each hand, rings of Tank and Soldier-class round you and Grapplers beyond: cuts and the double spin from --realkeys.",
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "hand_sword": "both"
+   },
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 10,
+     "at": [
+      0,
+      0
+     ],
+     "layout": "ring",
+     "spread": 9,
+     "prey": null,
+     "hold": true
+    },
+    {
+     "kind": "warrior",
+     "count": 14,
+     "at": [
+      0,
+      0
+     ],
+     "layout": "ring",
+     "spread": 13,
+     "prey": null,
+     "hold": true
+    },
+    {
+     "kind": "grappler",
+     "count": 2,
+     "at": [
+      0,
+      18
+     ],
+     "spread": 6,
+     "prey": null,
+     "hold": true
+    },
+    {
+     "kind": "tank",
+     "count": 40,
+     "at": [
+      0,
+      70
+     ],
+     "spread": 50,
+     "prey": "me"
+    },
+    {
+     "kind": "warrior",
+     "count": 30,
+     "at": [
+      0,
+      -60
+     ],
+     "spread": 40,
+     "prey": "me"
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr8_ddodge",
+   "name": "TRAILER v8: DODGING A DESTROYER-CLASS CHARGE",
+   "about": "An ACE gunner in jump mode with a Destroyer-class line charging it from 300 m: it reads the charge and dashes out of it, guns on them.",
+   "canon_wing": true,
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      120
+     ],
+     "class": "ACE",
+     "ace": "gunner",
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      -40,
+      100
+     ],
+     "class": "ACE",
+     "ace": "gunner",
+     "tough": true,
+     "livery": "ROYAL GUARD"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 5,
+     "near": "wing:2",
+     "at": [
+      -60,
+      300
+     ],
+     "spread": 60,
+     "layout": "line",
+     "step": [
+      30,
+      0
+     ],
+     "prey": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 60,
+     "near": "wing:2",
+     "at": [
+      0,
+      360
+     ],
+     "spread": 120,
+     "prey": "wing:2"
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr8_ddodge_fp",
+   "name": "TRAILER v8: A DESTROYER-CLASS CHARGE, FROM THE SEAT",
+   "about": "On the legs with a Destroyer-class charging you from 220 m; Alt + a direction dashes out of it (--realkeys).",
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": true
+   },
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      0,
+      220
+     ],
+     "prey": "me"
+    },
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      30,
+      420
+     ],
+     "prey": "me"
+    },
+    {
+     "kind": "tank",
+     "count": 40,
+     "at": [
+      0,
+      380
+     ],
+     "spread": 100,
+     "prey": "me"
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr8_gunboost_fp",
+   "name": "TRAILER v8: GUNS ON THE BOOST, FROM THE SEAT",
+   "about": "Jump mode 16 m up, boosting across a live pack with both rifles firing down into it (--realkeys).",
+   "canon_wing": true,
+   "weather": "overcast",
+   "player": {
+    "state": "hover",
+    "alt": 16,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -50,
+      30
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      45,
+      20
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 90,
+     "at": [
+      0,
+      120
+     ],
+     "spread": 90,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 40,
+     "at": [
+      0,
+      90
+     ],
+     "spread": 70,
+     "prey": null
+    },
+    {
+     "kind": "grappler",
+     "count": 5,
+     "at": [
+      0,
+      110
+     ],
+     "spread": 50,
+     "prey": null
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.2,
+     "do": "aim",
+     "group": 0
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr8_acebrawl",
+   "name": "TRAILER v8: ACES IN THE BRAWL",
+   "about": "tr6_brawl with three ACE pilots (combat quick-dashes all the time, the rotation burns).",
+   "canon_wing": true,
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -50,
+      20
+     ],
+     "tough": true,
+     "class": "ACE",
+     "ace": "gunner"
+    },
+    {
+     "slot": 2,
+     "at": [
+      30,
+      40
+     ],
+     "tough": true,
+     "class": "ACE",
+     "ace": "duelist"
+    },
+    {
+     "slot": 3,
+     "at": [
+      -10,
+      70
+     ],
+     "tough": true,
+     "class": "ACE",
+     "ace": "steady"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 80,
+     "at": [
+      0,
+      300
+     ],
+     "spread": 110,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 50,
+     "at": [
+      0,
+      260
+     ],
+     "spread": 90,
+     "prey": null
+    },
+    {
+     "kind": "grappler",
+     "count": 8,
+     "at": [
+      0,
+      280
+     ],
+     "spread": 70,
+     "prey": null
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      420
+     ],
+     "spread": 60,
+     "layout": "line",
+     "step": [
+      30,
+      0
+     ],
+     "prey": null
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr8_acebrawl_guard",
+   "name": "TRAILER v8: ROYAL GUARD ACES IN THE BRAWL",
+   "about": "tr6_brawl with three ACE pilots (combat quick-dashes all the time, the rotation burns).",
+   "canon_wing": true,
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -50,
+      20
+     ],
+     "tough": true,
+     "class": "ACE",
+     "ace": "gunner",
+     "livery": "ROYAL GUARD"
+    },
+    {
+     "slot": 2,
+     "at": [
+      30,
+      40
+     ],
+     "tough": true,
+     "class": "ACE",
+     "ace": "duelist",
+     "livery": "ROYAL GUARD"
+    },
+    {
+     "slot": 3,
+     "at": [
+      -10,
+      70
+     ],
+     "tough": true,
+     "class": "ACE",
+     "ace": "steady",
+     "livery": "ROYAL GUARD"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 80,
+     "at": [
+      0,
+      300
+     ],
+     "spread": 110,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 50,
+     "at": [
+      0,
+      260
+     ],
+     "spread": 90,
+     "prey": null
+    },
+    {
+     "kind": "grappler",
+     "count": 8,
+     "at": [
+      0,
+      280
+     ],
+     "spread": 70,
+     "prey": null
+    },
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      420
+     ],
+     "spread": 60,
+     "layout": "line",
+     "step": [
+      30,
+      0
+     ],
+     "prey": null
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr9_kita_transit",
+   "name": "TRAILER v9: OVER KAMIYAMA TO THE MIDORI LINE",
+   "about": "The wing at NOE over real ground, no BETA: TRAILER v9: OVER KAMIYAMA TO THE MIDORI LINE",
+   "zone": "kitayama",
+   "start": {
+    "x": 640,
+    "z": 4700,
+    "yaw": 0
+   },
+   "canon_wing": true,
+   "weather": "clear",
+   "player": {
+    "state": "noe",
+    "speed": 110,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -40,
+      30
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      40,
+      20
+     ],
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      60
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "cockpit"
+  },
+  {
+   "id": "tr9_asa_transit",
+   "name": "TRAILER v9: OVER ASAGIRI'S TEMPLE AND TOWN",
+   "about": "The wing at NOE over real ground, no BETA: TRAILER v9: OVER ASAGIRI'S TEMPLE AND TOWN",
+   "zone": "asagiri",
+   "start": {
+    "x": -1050,
+    "z": 3150,
+    "yaw": 0
+   },
+   "canon_wing": true,
+   "weather": "clear",
+   "player": {
+    "state": "noe",
+    "speed": 110,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -40,
+      30
+     ],
+     "tough": true,
+     "livery": "ROYAL GUARD"
+    },
+    {
+     "slot": 2,
+     "at": [
+      40,
+      20
+     ],
+     "tough": true,
+     "livery": "ROYAL GUARD"
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      60
+     ],
+     "tough": true,
+     "livery": "ROYAL GUARD"
+    }
+   ],
+   "beta": [],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "cockpit"
+  },
+  {
+   "id": "tr9_asa_shiden",
+   "name": "TRAILER v9: SHIDEN FLIGHT OVER ASAGIRI",
+   "about": "The wing at NOE over real ground, no BETA: TRAILER v9: SHIDEN FLIGHT OVER ASAGIRI",
+   "zone": "asagiri",
+   "start": {
+    "x": -450,
+    "z": 4200,
+    "yaw": 0
+   },
+   "canon_wing": true,
+   "weather": "clear",
+   "player": {
+    "state": "noe",
+    "speed": 110,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -40,
+      30
+     ],
+     "tough": true,
+     "livery": "UN BLUE"
+    },
+    {
+     "slot": 2,
+     "at": [
+      40,
+      20
+     ],
+     "tough": true,
+     "livery": "UN BLUE"
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      60
+     ],
+     "tough": true,
+     "livery": "UN BLUE"
+    }
+   ],
+   "beta": [],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "cockpit"
+  },
+  {
+   "id": "tr9_guns4",
+   "name": "TRAILER v9: GUN SWEEPER, FOUR GUNS",
+   "about": "02 an ACE gunner in the GUN SWEEPER fit (the Type-87-P on both pylons): both rifles and both pylon guns into a charging pack.",
+   "zone": "kitayama",
+   "start": {
+    "x": 600,
+    "z": 2400,
+    "yaw": 0
+   },
+   "canon_wing": true,
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      120
+     ],
+     "class": "ACE",
+     "ace": "gunner",
+     "pylons": "t87",
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      -45,
+      100
+     ],
+     "class": "ACE",
+     "ace": "steady",
+     "pylons": "t87",
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 91,
+     "near": "wing:2",
+     "at": [
+      0,
+      260
+     ],
+     "spread": 110,
+     "prey": "wing:2"
+    },
+    {
+     "kind": "warrior",
+     "count": 52,
+     "near": "wing:2",
+     "at": [
+      -30,
+      220
+     ],
+     "spread": 90,
+     "prey": "wing:2"
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "near": "wing:2",
+     "at": [
+      20,
+      290
+     ],
+     "spread": 60,
+     "prey": "wing:2"
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr9_guns4_fp",
+   "name": "TRAILER v9: FOUR GUNS FROM THE SEAT",
+   "about": "The GUN SWEEPER fit from the seat: T deploys the pylon guns, both triggers held: four guns into the pack (--realkeys).",
+   "zone": "kitayama",
+   "start": {
+    "x": 600,
+    "z": 2400,
+    "yaw": 0
+   },
+   "canon_wing": true,
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "t87"
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -50,
+      20
+     ],
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      50,
+      10
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 90,
+     "at": [
+      0,
+      180
+     ],
+     "spread": 100,
+     "prey": null
+    },
+    {
+     "kind": "warrior",
+     "count": 50,
+     "at": [
+      0,
+      140
+     ],
+     "spread": 80,
+     "prey": null
+    },
+    {
+     "kind": "grappler",
+     "count": 4,
+     "at": [
+      0,
+      200
+     ],
+     "spread": 50,
+     "prey": null
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.2,
+     "do": "aim",
+     "group": 0
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr9_mixed",
+   "name": "TRAILER v9: SWORD AND RIFLE, STORM VANGUARD, HEAVY SWEEPER",
+   "about": "Three fits in one brawl: 02 a Type-79 in the right hand and the rifle in the left (duelist), 03 STORM VANGUARD (87-P + sword on the pylons, the shield), 01 HEAVY SWEEPER (both 57 mm) on the Grapplers and Destroyers.",
+   "zone": "kitayama",
+   "start": {
+    "x": 600,
+    "z": 2400,
+    "yaw": 0
+   },
+   "canon_wing": true,
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      130
+     ],
+     "class": "ACE",
+     "ace": "duelist",
+     "hand_sword": "right",
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      -50,
+      110
+     ],
+     "class": "ACE",
+     "ace": "steady",
+     "pylons": "t87sword",
+     "shield": true,
+     "shield_side": "left",
+     "tough": true
+    },
+    {
+     "slot": 1,
+     "at": [
+      55,
+      100
+     ],
+     "class": "ACE",
+     "ace": "gunner",
+     "pylons": "ac57",
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "warrior",
+     "count": 40,
+     "near": "wing:2",
+     "at": [
+      0,
+      50
+     ],
+     "spread": 45,
+     "prey": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 40,
+     "near": "wing:2",
+     "at": [
+      10,
+      80
+     ],
+     "spread": 60,
+     "prey": "wing:2"
+    },
+    {
+     "kind": "grappler",
+     "count": 6,
+     "near": "wing:1",
+     "at": [
+      0,
+      120
+     ],
+     "spread": 50,
+     "prey": "wing:1"
+    },
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "near": "wing:1",
+     "at": [
+      -30,
+      260
+     ],
+     "spread": 40,
+     "layout": "line",
+     "step": [
+      30,
+      0
+     ],
+     "prey": "wing:1"
+    },
+    {
+     "kind": "tank",
+     "count": 40,
+     "near": "wing:3",
+     "at": [
+      0,
+      90
+     ],
+     "spread": 60,
+     "prey": "wing:3"
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr9_heavy",
+   "name": "TRAILER v9: HEAVY SWEEPER, 57 MM ON THE BIG ONES",
+   "about": "02 and 03 in the HEAVY SWEEPER fit (57 mm on both pylons) against a Destroyer-class line and Grapplers: the pylon cannons out.",
+   "zone": "kitayama",
+   "start": {
+    "x": 600,
+    "z": 2400,
+    "yaw": 0
+   },
+   "canon_wing": true,
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      120
+     ],
+     "class": "ACE",
+     "ace": "gunner",
+     "pylons": "ac57",
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      -50,
+      110
+     ],
+     "class": "VETERAN",
+     "pylons": "ac57",
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 5,
+     "near": "wing:2",
+     "at": [
+      -60,
+      320
+     ],
+     "spread": 60,
+     "layout": "line",
+     "step": [
+      30,
+      0
+     ],
+     "prey": "wing:2"
+    },
+    {
+     "kind": "grappler",
+     "count": 8,
+     "near": "wing:2",
+     "at": [
+      0,
+      200
+     ],
+     "spread": 70,
+     "prey": "wing:2"
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr9_lased",
+   "name": "TRAILER v9: A FLIGHT LASED OUT OF THE AIR",
+   "about": "A flight at NOE over the valley towards a Laser-class group; on --wing-climb cues 01 and 02 pop up over the ceiling one after another and burn (03 behind them stays low: the camera rides it), the hulks falling nose down, trailing fire. Mortal (no tough / scripted).",
+   "zone": "kitayama",
+   "start": {
+    "x": 640,
+    "z": 4700,
+    "yaw": 0
+   },
+   "canon_wing": true,
+   "weather": "clear",
+   "player": {
+    "state": "noe",
+    "speed": 100,
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -50,
+      60
+     ]
+    },
+    {
+     "slot": 2,
+     "at": [
+      45,
+      50
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      -20
+     ]
+    }
+   ],
+   "beta": [
+    {
+     "kind": "laser",
+     "count": 10,
+     "at": [
+      0,
+      1900
+     ],
+     "spread": 60,
+     "bring": true,
+     "prey": null
+    },
+    {
+     "kind": "tank",
+     "count": 150,
+     "at": [
+      0,
+      2000
+     ],
+     "spread": 300,
+     "active": false
+    }
+   ],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "cockpit"
+  },
+  {
+   "id": "tr9_ddcrush",
+   "name": "TRAILER v9: A DOWNED TSF UNDER A DESTROYER-CLASS CHARGE",
+   "about": "02 knocked flat in the paddies (no_panic); a Destroyer-class line charges over it: CRUSHED. 03 firing beside it.",
+   "zone": "kitayama",
+   "start": {
+    "x": 600,
+    "z": 2400,
+    "yaw": 0
+   },
+   "canon_wing": true,
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      110
+     ],
+     "park": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      -60,
+      90
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "near": "wing:2",
+     "at": [
+      -45,
+      330
+     ],
+     "spread": 40,
+     "layout": "line",
+     "step": [
+      30,
+      0
+     ],
+     "prey": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 50,
+     "near": "wing:2",
+     "at": [
+      0,
+      420
+     ],
+     "spread": 120,
+     "prey": "wing:2"
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.6,
+     "do": "down",
+     "who": "wing:2",
+     "no_panic": true
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr9_grcrush",
+   "name": "TRAILER v9: A GRAPPLER-CLASS ON A DOWNED TSF",
+   "about": "02 down among Grappler and Tank-class (no_panic): the Grapplers slam it until the hull gives: CRUSHED.",
+   "zone": "kitayama",
+   "start": {
+    "x": 600,
+    "z": 2400,
+    "yaw": 0
+   },
+   "canon_wing": true,
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      110
+     ],
+     "park": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "grappler",
+     "count": 3,
+     "near": "wing:2",
+     "at": [
+      0,
+      45
+     ],
+     "spread": 15,
+     "prey": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 40,
+     "near": "wing:2",
+     "at": [
+      0,
+      70
+     ],
+     "spread": 50,
+     "prey": "wing:2"
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.4,
+     "do": "down",
+     "who": "wing:2",
+     "no_panic": true
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr9_eject",
+   "name": "TRAILER v9: EJECTION IN THE FIELD",
+   "about": "02 with a pack closing at 3 s: the forced self-destruct and eject (ejection v2: the back door, the pod's low arc), the machine going up behind it.",
+   "zone": "kitayama",
+   "start": {
+    "x": 600,
+    "z": 2400,
+    "yaw": 0
+   },
+   "canon_wing": true,
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      120
+     ],
+     "park": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 60,
+     "near": "wing:2",
+     "at": [
+      0,
+      190
+     ],
+     "spread": 70,
+     "prey": "wing:2"
+    },
+    {
+     "kind": "warrior",
+     "count": 30,
+     "near": "wing:2",
+     "at": [
+      0,
+      160
+     ],
+     "spread": 50,
+     "prey": "wing:2"
+    }
+   ],
+   "triggers": [
+    {
+     "t": 3.0,
+     "do": "eject",
+     "who": "wing:2"
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr9_minato_dd",
+   "name": "TRAILER v9: DESTROYER-CLASS IN MINATO'S STREETS",
+   "about": "Minato (the coast), facing inland from above the quay: 02 and 03 in the streets, a Destroyer-class pack and Tank-class charging down through the houses at them.",
+   "zone": "coast",
+   "start": {
+    "x": 5000,
+    "z": -3420,
+    "yaw": 180
+   },
+   "canon_wing": true,
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      10,
+      90
+     ],
+     "class": "ACE",
+     "ace": "gunner",
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      -45,
+      70
+     ],
+     "class": "VETERAN",
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 6,
+     "near": "wing:2",
+     "at": [
+      -75,
+      380
+     ],
+     "spread": 60,
+     "layout": "line",
+     "step": [
+      30,
+      0
+     ],
+     "prey": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 90,
+     "near": "wing:2",
+     "at": [
+      0,
+      470
+     ],
+     "spread": 140,
+     "prey": "wing:2"
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr9_fort_death",
+   "name": "TRAILER v9: IMPALED BY THE FORT-CLASS, FROM THE SEAT",
+   "about": "On the legs in the paddies, guns on a Fort-class walking in at 120 m; its stinger comes out, sways, locks and drives through the front screen (FortClass._impale -> CockpitDeath.impale). Mortal: no invuln.",
+   "zone": "kitayama",
+   "start": {
+    "x": 600,
+    "z": 2400,
+    "yaw": 0
+   },
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": true
+   },
+   "fort": {
+    "at": [
+     0,
+     120
+    ]
+   },
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 40,
+     "at": [
+      0,
+      220
+     ],
+     "spread": 90,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 20,
+     "at": [
+      -40,
+      200
+     ],
+     "spread": 70,
+     "active": false
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr9_fort_death_close",
+   "name": "TRAILER v9: IMPALED BY THE FORT-CLASS, CLOSE",
+   "about": "On the legs in the paddies, guns on a Fort-class walking in at 120 m; its stinger comes out, sways, locks and drives through the front screen (FortClass._impale -> CockpitDeath.impale). Mortal: no invuln.",
+   "zone": "kitayama",
+   "start": {
+    "x": 600,
+    "z": 2400,
+    "yaw": 0
+   },
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": true
+   },
+   "fort": {
+    "at": [
+     0,
+     80
+    ]
+   },
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 40,
+     "at": [
+      0,
+      220
+     ],
+     "spread": 90,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 20,
+     "at": [
+      -40,
+      200
+     ],
+     "spread": 70,
+     "active": false
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr9_fort_impale",
+   "name": "TRAILER v9: THE FORT-CLASS RUNS A WINGMAN THROUGH",
+   "about": "02 (mortal) on the legs firing at a Fort-class 110 m off: the stinger out, the lock, run through, lifted on the barb and flung aside.",
+   "zone": "kitayama",
+   "start": {
+    "x": 600,
+    "z": 2400,
+    "yaw": 0
+   },
+   "canon_wing": true,
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      60
+     ],
+     "park": true
+    }
+   ],
+   "fort": {
+    "at": [
+     0,
+     150
+    ]
+   },
+   "beta": [],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr10_climb",
+   "name": "TRAILER v10: STRAIGHT UP ON THE JUMP UNITS",
+   "about": "02 standing in the paddies; on --wing-climb=2@<s> it lifts straight up to 150 m on the jump units (no forward speed): the climb's leg posture.",
+   "zone": "kitayama",
+   "start": {
+    "x": 600,
+    "z": 2400,
+    "yaw": 0
+   },
+   "canon_wing": true,
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      70
+     ],
+     "tough": true
+    }
+   ],
+   "beta": [],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "cockpit"
+  },
+  {
+   "id": "tr10_trench",
+   "name": "TRAILER v10: THE NAKAMURA LINE'S TRENCHES, ENGAGED",
+   "about": "Modular LASERJAGD crossing the Nakamura Line while it's engaged (as lj_line_engaged): the fire trench, its infantry, the line's tanks and IFVs. Film with --chase --dcam=ground|noe|tsf.",
+   "story": {
+    "mission": "hunt_laser",
+    "roll": "zone:kitayama,start:farp,front:engaged,push:valley1,find:exact,arty:none,kill:assault,exit:bomb,extra:none,rtb:home",
+    "seed": 7,
+    "beat": "front_eng"
+   },
+   "view": "chase"
+  },
+  {
+   "id": "tr12_spin",
+   "name": "TRAILER v12: THE DUAL-SWORD SPIN",
+   "about": "An ACE with a Type-79 in each hand, a held Grappler-class 22 m off, eight held Tank-class round its feet and fours of live ones arriving in waves: the MELEE AI's low 360 spin (both blades) every time three or more are at its feet. You far back, ignored.",
+   "canon_wing": true,
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      120
+     ],
+     "class": "ACE",
+     "ace": "kenjutsu",
+     "hand_sword": "both",
+     "melee": true,
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 8,
+     "near": "wing:2",
+     "at": [
+      0,
+      0
+     ],
+     "layout": "ring",
+     "spread": 6,
+     "prey": null,
+     "hold": true
+    },
+    {
+     "kind": "grappler",
+     "count": 1,
+     "near": "wing:2",
+     "at": [
+      0,
+      22
+     ],
+     "prey": null,
+     "hold": true
+    },
+    {
+     "kind": "tank",
+     "count": 4,
+     "near": "wing:2",
+     "at": [
+      0,
+      90
+     ],
+     "spread": 8,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 4,
+     "near": "wing:2",
+     "at": [
+      -80,
+      150
+     ],
+     "spread": 8,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 4,
+     "near": "wing:2",
+     "at": [
+      90,
+      -170
+     ],
+     "spread": 8,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 4,
+     "near": "wing:2",
+     "at": [
+      -60,
+      -240
+     ],
+     "spread": 8,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 4,
+     "near": "wing:2",
+     "at": [
+      40,
+      300
+     ],
+     "spread": 8,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 4,
+     "near": "wing:2",
+     "at": [
+      -120,
+      360
+     ],
+     "spread": 8,
+     "prey": "wing:2",
+     "face": "wing:2"
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "tr13_spin",
+   "name": "TRAILER v13: YOUR DUAL-SWORD SPIN, A RING OF THEM",
+   "about": "You with a Type-79 in each hand in rings of held Tank and Soldier-class: Q+E spins round twice, both blades cutting (film from outside: --trcam=me:...).",
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "hand_sword": "both"
+   },
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 10,
+     "at": [
+      0,
+      0
+     ],
+     "layout": "ring",
+     "spread": 8,
+     "prey": null,
+     "hold": true
+    },
+    {
+     "kind": "tank",
+     "count": 12,
+     "at": [
+      0,
+      0
+     ],
+     "layout": "ring",
+     "spread": 11,
+     "prey": null,
+     "hold": true
+    },
+    {
+     "kind": "warrior",
+     "count": 14,
+     "at": [
+      0,
+      0
+     ],
+     "layout": "ring",
+     "spread": 14,
+     "prey": null,
+     "hold": true
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "tr13_dash",
+   "name": "TRAILER v13: THE HARD DASH INTO A CUT",
+   "about": "An ACE with a Type-79 in each hand, its foe a held Grappler-class 150 m off: the hard dash across the gap, the plant and skid, the cut as it arrives; more Grapplers out on other sides.",
+   "canon_wing": true,
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      120
+     ],
+     "class": "ACE",
+     "ace": "kenjutsu",
+     "hand_sword": "both",
+     "melee": true,
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "grappler",
+     "count": 1,
+     "near": "wing:2",
+     "at": [
+      0,
+      150
+     ],
+     "prey": null,
+     "hold": true
+    },
+    {
+     "kind": "grappler",
+     "count": 1,
+     "near": "wing:2",
+     "at": [
+      -140,
+      60
+     ],
+     "prey": null,
+     "hold": true
+    },
+    {
+     "kind": "grappler",
+     "count": 1,
+     "near": "wing:2",
+     "at": [
+      130,
+      -40
+     ],
+     "prey": null,
+     "hold": true
+    },
+    {
+     "kind": "grappler",
+     "count": 1,
+     "near": "wing:2",
+     "at": [
+      -60,
+      -150
+     ],
+     "prey": null,
+     "hold": true
+    }
+   ],
+   "view": "cockpit"
+  }
+ ]
+}

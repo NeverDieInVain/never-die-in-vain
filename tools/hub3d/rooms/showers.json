@@ -1,0 +1,205 @@
+{
+ "room": "showers",
+ "area": "showers",
+ "about": "The WASHROOM: four showers (curtain, steam), three stalls (lock, OCCUPIED), the basins, the locker bench and the middle bench; the QUARTERS side door. docs/hub3d_room_pipeline.md.",
+ "picture": "assets/lounge/washroom.png",
+ "original": "assets/lounge/orig/washroom_orig.png",
+ "layout_file": "assets/lounge/hub/showers.json",
+ "out": "assets/lounge/rooms3d/showers",
+ "layout_module": "rooms/showers_layout.py",
+ "target_sprites": false,
+ "shell_protect": [
+  [
+   1332,
+   655,
+   1420,
+   680
+  ]
+ ],
+ "walk": {
+  "extra_2d": [],
+  "footprint_depth": {"plant_w": 1.2, "plant_se": 1.2},
+  "landing": [],
+  "no_block": []
+ },
+ "cam_solve": {
+  "tile_m": 1.0,
+  "vp_guess": [
+   768,
+   -3600
+  ],
+  "guess": [
+   4817,
+   7.9,
+   117.0,
+   139.3
+  ],
+  "phase_guess": [
+   10.0,
+   -0.5
+  ],
+  "floor_box": [
+   130,
+   340,
+   1210,
+   765
+  ],
+  "row_range": [
+   -25,
+   25
+  ],
+  "mats": [],
+  "exclude": [
+   [
+    0,
+    0,
+    1536,
+    348
+   ],
+   [
+    0,
+    762,
+    1536,
+    1024
+   ],
+   [
+    0,
+    0,
+    400,
+    1024
+   ],
+   [
+    1150,
+    0,
+    1536,
+    1024
+   ],
+   [
+    640,
+    512,
+    885,
+    625
+   ],
+   [
+    745,
+    462,
+    795,
+    510
+   ]
+  ],
+  "seam_runs": [
+   [
+    [
+     350,
+     460
+    ],
+    [
+     494.0,
+     526.0,
+     560.0,
+     594.0,
+     627.5,
+     661.7,
+     695.1
+    ]
+   ],
+   [
+    [
+     350,
+     460
+    ],
+    [
+     828.4,
+     863.7,
+     898.5,
+     933.0,
+     967.6,
+     1002.5,
+     1036.9
+    ]
+   ],
+   [
+    [
+     630,
+     720
+    ],
+    [
+     444.3,
+     479.4,
+     514.0,
+     550.0,
+     587.0,
+     623.0,
+     658.3
+    ]
+   ]
+  ]
+ },
+ "repairs": [
+  [
+   "west wall lower",
+   20,
+   480,
+   256,
+   384,
+   [
+    100,
+    590,
+    215,
+    760
+   ],
+   "This is the room's west wall seen from above, leaning: a dark navy metal wall top (cap) on the left, then the wall's inner face of light grey-beige square tiles with a darker blue-grey lower part, running down to the floor. Continue the face exactly as it looks just above the smudge, following its lean: NO plant, NO pot, NO towels, NO hooks, NO lamp, nothing mounted on it. Then plain light floor tiles beside it and the thin blue-grey floor marking line at the bottom, unchanged."
+  ]
+ ],
+ "crops": [
+  [
+   "showers",
+   [
+    310,
+    60,
+    770,
+    330
+   ]
+  ],
+  [
+   "stalls",
+   [
+    800,
+    60,
+    1220,
+    330
+   ]
+  ],
+  [
+   "lockers",
+   [
+    100,
+    280,
+    420,
+    760
+   ]
+  ],
+  [
+   "bench",
+   [
+    600,
+    440,
+    920,
+    640
+   ]
+  ],
+  [
+   "basins + exit",
+   [
+    1150,
+    280,
+    1460,
+    880
+   ]
+  ]
+ ],
+ "camera_tool": "cam_solve",
+ "retouch": [
+  {"name": "west wall face behind the plant", "op": "lean", "rect": [118, 600, 222, 770], "lean": -0.15, "band": [576, 600], "beyond_h": true}
+ ]
+}

@@ -1,0 +1,76 @@
+{
+  "format": "ndiv.plan.1",
+  "title": "First Stand • 5 second systems check",
+  "map": "kitayama",
+  "seed": 42,
+  "start": {
+    "view": "spectator",
+    "takeover": [
+      "taka"
+    ]
+  },
+  "groups": {
+    "steel": {
+      "unit": "mbt",
+      "count": 4,
+      "at": "front.c",
+      "heading_deg": 0,
+      "formation": "line",
+      "spacing_m": 80,
+      "orders": [
+        {
+          "do": "hold"
+        }
+      ]
+    },
+    "taka": {
+      "unit": "f4",
+      "count": 4,
+      "at": "start.farp",
+      "heading_deg": 0,
+      "formation": "wedge",
+      "spacing_m": 65,
+      "orders": [
+        {
+          "do": "move",
+          "to": "front.cross"
+        },
+        {
+          "do": "hold"
+        }
+      ]
+    },
+    "north": {
+      "unit": "beta_mixed",
+      "count": 40,
+      "at": "front.assault_far",
+      "heading_deg": 180,
+      "formation": "front",
+      "width_m": 600,
+      "orders": [
+        {
+          "do": "advance",
+          "to": "front.c"
+        }
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "save_steel",
+      "type": "protect",
+      "group": "steel",
+      "min_alive": 1,
+      "seconds": 5
+    }
+  ],
+  "events": [
+    {
+      "id": "line",
+      "when": "time",
+      "value": 0,
+      "action": "stage",
+      "text": "Hold the line for five seconds."
+    }
+  ]
+}

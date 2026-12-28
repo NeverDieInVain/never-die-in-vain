@@ -1,0 +1,18 @@
+{
+ "_doc": "Only the empty map's start (data/sorties/open_map): the rest is derived from the zone's own role points.",
+ "zone": "hive_naval",
+ "open": {"start": [0, 6800], "heading": [0, 5650], "name": "THE BEACHHEAD", "map": "THE HIVE (COAST)"},
+ "extends_derived": true,
+ "open": {
+  "start": [
+   0,
+   6800
+  ],
+  "heading": [
+   0,
+   5650
+  ],
+  "name": "THE BEACHHEAD",
+  "map": "THE HIVE (COAST)"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "stage": "support",
+ "id": "none",
+ "name": "NOTHING",
+ "about": "Nothing. The army's gone, the guns are gone: four TSF and a town.",
+ "threat": 3,
+ "weight": {
+  "D": 0,
+  "C": 1,
+  "B": 2,
+  "A": 3,
+  "S": 4
+ },
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any"
+ },
+ "facts": [
+  {
+   "en": "SUPPORT: NONE",
+   "ja": "支援：なし",
+   "when": "brief"
+  }
+ ],
+ "allies": [],
+ "defences": {},
+ "merge": {
+  "hold": [
+   [
+    3.0,
+    "say",
+    "st_rf_cp_alone"
+   ]
+  ],
+  "hold2": []
+ },
+ "params": [
+  [
+   "SUPPORT",
+   "None. You're all they've got"
+  ]
+ ],
+ "briefing": [
+  {
+   "line": "rf_b_none",
+   "title": "SUPPORT - NOTHING",
+   "chip": 3,
+   "params": [
+    "SUPPORT"
+   ],
+   "cam": {
+    "fit": [
+     "role:town.c",
+     "role:town.army.0.at",
+     "role:town.army.1.at"
+    ],
+    "pad": 800
+   },
+   "do": []
+  }
+ ]
+}

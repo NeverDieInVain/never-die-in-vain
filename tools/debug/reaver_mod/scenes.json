@@ -1,0 +1,6 @@
+{
+ "about": "Tests of the Reaver as a mod's base (tools/debug/reaver_mod). --debug-scenes-file=<this> --debug-scene=<id> --mods-dir=<tools/debug> --mods=reaver_mod --big=reaver_light,60 --reaverlog.",
+ "presets": [
+  {"id": "reaver_mod_fight", "category": "BETA", "sub": "REAVER", "name": "A MOD'S REAVER (TEST)", "about": "You unkillable; --big= brings it in. It's shot dead from 30 s on.", "weather": "clear", "player": {"state": "ground", "sword": true, "invuln": true}, "wing": [], "beta": [], "triggers": [{"t": 30.0, "do": "reaver_hit", "dmg": 100.0}, {"t": 31.0, "do": "reaver_hit", "dmg": 100.0}, {"t": 32.0, "do": "reaver_hit", "dmg": 100.0}], "view": "chase"}
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "models": "rooms/bedroom_dress_models.py",
+ "scale": 1.3,
+ "style_ref": [
+  470,
+  330,
+  384,
+  256
+ ],
+ "picture": "assets/lounge/hub_bedrooms/bedroom_05_dressed.png",
+ "about": "Bedroom 05 (home away from home: a sentimental veteran). tools/hub3d/dress.py.",
+ "new": [
+  {
+   "name": "home_desk",
+   "model": "home_desk",
+   "on_prop": "desk",
+   "at": [
+    776,
+    446
+   ],
+   "over": true,
+   "prompt": "on the desk: two framed family photos, a tea mug, a bundle of letters tied with string, a child's crayon drawing, a small repaired blue ceramic keepsake"
+  },
+  {
+   "name": "knitted_throw",
+   "model": "knitted_throw",
+   "on": [
+    557,
+    600,
+    0.5
+   ],
+   "over": true,
+   "params": {
+    "side": "e"
+   },
+   "prompt": "a hand-knitted orange and cream blanket over the foot of the bed, hanging down its east side"
+  },
+  {
+   "name": "slippers",
+   "model": "slippers",
+   "at": [
+    652,
+    704
+   ],
+   "rot": 0,
+   "prompt": "a pair of worn brown slippers beside the bed"
+  },
+  {
+   "name": "pennant",
+   "model": "pennant",
+   "on_wall": [
+    994,
+    270
+   ],
+   "wall": true,
+   "over": true,
+   "prompt": "a faded red hometown pennant pinned to the wall"
+  }
+ ]
+}

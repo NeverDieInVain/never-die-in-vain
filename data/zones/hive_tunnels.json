@@ -1,0 +1,18 @@
+{
+ "id": "hive_tunnels",
+ "name": "THE HIVE: THE STAB",
+ "name_ja": "ハイヴ 内部",
+ "about": "PREVIEW (docs/maps/hive_tunnels.md): not in any mission or sortie. The tunnels under THE HIVE (data/zones/hive.json), their own map behind a loading screen (docs/maps/hive_plan.md 5.1, option A): in from gate g05's mouth, down through a chaotic network of drifts, junction chambers, processing halls and shafts, to the rim of the main shaft under the monument. Bare bored rock at the gate, more machined and alien the deeper in. World coordinates are the surface map's (the tunnels lie under the ground they belong to). The layout: data/zones/hive_tunnels_layout.json (tools/gen_hive_tunnels.py); the kit: assets/hive/hive_tunnel_kit.glb (tools/blender/hive_tunnel_kit.py); built and collided with by scripts/hive_tunnels.gd. The heightmap is a flat bed far below, unused (tools/gen_hive_tunnels_bins.gd).",
+ "heights": "res://data/zones/hive_tunnels_h.bin",
+ "map": "res://data/zones/hive_tunnels_map.bin",
+ "seed": 1617,
+ "chaff_allowed": false,
+ "road": [0.0, 1.0, 0.0, 1.0, 0.0, 1000000.0],
+ "road_z": [0.0, 0.0],
+ "terrain": {"base": -1200.0},
+ "cover": {"farm": 0.0, "forest": 0.0, "treeline": 5000.0, "farm_max": 0.0, "trees": 0.0, "tree_near": 0.0, "tree_mid": 0.0, "farm_items": 0.0, "ground_detail": 0.0, "lone_trees": 0.0},
+ "farms": 0,
+ "front_band": false,
+ "no_front": true,
+ "tunnels": {"layout": "res://data/zones/hive_tunnels_layout.json", "surface_zone": "hive", "gate": "g05"}
+}

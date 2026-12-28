@@ -1,0 +1,13 @@
+A sprite sheet of FLOOR DETAILS for a military base briefing room in a pixel-art video game, each seen straight down from above (top view, no perspective), on a plain flat pure magenta #FF00FF background, the items well apart (at least 40 px of magenta between any two), nothing touching the image edges, no shadows on the background.
+
+Draw these 8 items in two rows of four, each centred in its own quarter of the row:
+1. a square steel floor grate with a grid of slots
+2. a long rectangular steel floor grate (twice as long as wide)
+3. a round steel drain / access hatch cover with bolts
+4. a straight length of yellow-and-black hazard stripe floor tape (long and thin)
+5. a coiled bundle of black power cables lying on the floor
+6. a faint dark oil stain / scuff patch (soft-edged but in flat pixel tones, subtle)
+7. a square steel floor access panel with four corner bolts
+8. a few scuff marks and boot-sole marks (subtle, dark grey)
+
+Style: match the FIRST image's room (an isometric pixel-art briefing room: light grey concrete floor, dark steel walls): crisp pixel art, chunky clean pixels, thin dark outlines on the metal items, hard cel shading in 3-4 flat tones, no gradients, no blur, no text.

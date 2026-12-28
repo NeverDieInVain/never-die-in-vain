@@ -1,0 +1,32 @@
+{
+ "id": "seawall",
+ "name": "THE SEAWALL",
+ "board_art": "res://assets/board/seawall.png",
+ "name_ja": "防潮壁防衛",
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "simulation": false,
+ "order": 6,
+ "category": "sortie",
+ "_doc": "THE SEAWALL (docs/missions/seawall_design.md): hold the wall over Shiomi while its people go south; it always falls. Its grade is rolled and hidden. Written by tools/sortie/gen_seawall.py.",
+ "sortie": "seawall",
+ "zone": "seawall",
+ "zones": {
+  "seawall": 1
+ },
+ "player_wing": "TAKA",
+ "radio_alias": {
+  "cp_down_four": [
+   "cp_down_four_{flight}",
+   "cp_down_four_taka"
+  ],
+  "signal_lost_04": [
+   "signal_lost_04_{flight}",
+   "signal_lost_04_taka"
+  ],
+  "grief_01a": [
+   "grief_01b"
+  ]
+ },
+ "description": "The BETA are coming out of the sea at Shiomi's wall. Launch from the mountain, hold the wall as long as it stands, and buy the people on the expressway every minute you can. The wall will fall."
+}

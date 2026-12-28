@@ -1,0 +1,15 @@
+Edit the FIRST reference image (the bald male character sheet) as a strict paint-over: his silhouette and proportions must stay EXACTLY the same, pixel for pixel where possible. Only repaint the clothes, the hair and the face's age.
+
+LOCKED, do not change at all:
+- The head: exactly the same size, width and shape as the bald head in the reference, the same big chibi-like head, the same large ears, the same chin position and neck. The hair sits on top of this same skull, adding only a thin layer of hair; the head must NOT be made smaller, narrower or more realistic.
+- The shoulders: the same shoulder width, the same shoulder height and the same slope as the reference. The uniform tunic follows his own shoulder line; no padding, no broadened shoulders, no raised shoulder boards sticking out.
+- The arms and hands: the same arm length, the same angle out from the body, the same gap to the body, the hands ending at exactly the same height as in the reference, the same hand size.
+- The torso, waist, hips, legs, feet positions, overall height and stance: identical to the reference. The same three views (front, side facing left, back) in the same positions, same camera, same anime render look, same flat dark grey background.
+
+Change ONLY:
+- The face's age: make him Colonel Kuze from the SECOND reference image (his HQ portrait), a stern Japanese senior army officer in his late fifties, clearly OLDER: deep forehead lines, crow's feet, heavy creases from the nose to the mouth corners, slightly sunken cheeks, heavy greying eyebrows, narrow hard dark eyes with tired lower lids, a small old scar through his right eyebrow, a cold grave unsmiling expression. Same skin tone. Drawn on the reference's own face shape and size.
+- Hair: short iron-grey hair combed straight back, grey-white at the temples, short, solid and opaque, lying close to the skull.
+- Clothes: a high-ranking officer's service uniform in dark navy BLUE, closely fitted to his own body: a single-breasted tunic buttoned to the throat with a stand collar, gold buttons, gold collar insignia, flat shoulder boards with gold braid and gold stars lying flat on the shoulders, gold piping round the cuffs, medal ribbon bars on the left breast, a gold aiguillette cord from the right shoulder to the chest, a black leather belt with a plain gold buckle; matching navy trousers with a thin gold stripe down the outer seam, the same leg width as the reference's trousers; polished black low leather dress shoes, flat-soled, at the same foot positions as the reference boots. Bare hands, no gloves, no hat, no cape, no coat, no weapon.
+NO headset, no headphones, no microphone, no earpiece, nothing on the head except his hair.
+
+Invent nothing else. No text, labels, flags or extra figures.

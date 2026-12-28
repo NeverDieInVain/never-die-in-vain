@@ -1,0 +1,25 @@
+{
+ "format": "ndiv.variant.1", "title": "KITAYAMA: LAST TRUCKS OUT", "author": "NDIV", "base": "open_kitayama", "zone": "kitayama", "grade": "B", "seed": 1,
+ "briefing": "Six trucks are taking the last of the ammunition up the valley, from Kamiyama to the far side of Nakamura.\nFour of them have to get there. Stay with them.\nWe don't know what's waiting on the road.",
+ "_note": "An escort. A convoy drives a route (orders convoy, route) once an event sends it off (waits, ally_order drive), the flight's marker goes with it, and the win and the loss count its trucks (arrive, loss). What attacks it on the way is one of three things, picked anew each flight (one_of), and a second herd comes half the time (chance). The HUD counts the trucks through (show). See OPERATIONS.md.",
+ "changes": {
+  "place": {"add": {
+    "trucks": {"kind": "ally", "type": "truck", "at": [600, 3400], "count": 6, "orders": "convoy", "waits": true, "route": [[520, 1200], [100, -300], [-420, -1900]]},
+    "guard": {"kind": "ally", "type": "ifv", "at": [560, 3150], "count": 2, "orders": "convoy", "waits": true, "route": [[480, 1000], [60, -500], [-500, -2150]]},
+    "west_herd": {"kind": "herd", "at": [-1500, 300], "count": 300, "mix": "light", "reserve": true},
+    "east_herd": {"kind": "herd", "at": [2000, 500], "count": 300, "mix": "light", "reserve": true},
+    "raiders": {"kind": "enemy_tsf", "at": [-300, -4500], "count": 2, "class": "PILOT", "orders": "attack", "reserve": true},
+    "late_herd": {"kind": "herd", "at": [1500, -2600], "count": 300, "mix": "mixed", "reserve": true},
+    "box": {"kind": "supply", "at": [330, 700], "load": "rifles", "refill_s": 180}
+  }},
+  "events": [
+   {"id": "orders", "do": [["objective", "ESCORT THE TRUCKS"]]},
+   {"id": "off", "when": {"reached": "deploy", "t": 20}, "do": [["ally_order", "op_trucks", "drive"], ["ally_order", "op_guard", "drive"], ["mark", "ally:op_trucks", "CONVOY", 250], ["say", "cp_op_escort_armour"]]},
+   {"id": "from_west", "after": ["off"], "one_of": "AMBUSH", "when": {"t": 60}, "do": [["release", "op_west_herd"], ["say", "cp_op_wave_west"]]},
+   {"id": "from_east", "after": ["off"], "one_of": "AMBUSH", "when": {"t": 60}, "do": [["release", "op_east_herd"], ["say", "cp_op_wave_east"]]},
+   {"id": "from_the_air", "after": ["off"], "one_of": "AMBUSH", "when": {"t": 60}, "do": [["tsf_spawn", "op_raiders"], ["urgent", "st_ic_cp_weapons"]]},
+   {"id": "late", "after": ["off"], "chance": 50, "when": {"t": 190}, "do": [["release", "op_late_herd"], ["say", "cp_op_wave_north"]]},
+   {"id": "through", "show": "TRUCKS THROUGH", "when": {"arrive": {"of": "ally:op_trucks", "pct": 65}}, "do": [["say", "cp_op_success"], ["win"]]},
+   {"id": "trucks_lost", "when": {"loss": {"of": "ally:op_trucks", "pct": 50}}, "do": [["lose"]]}
+  ]
+ }}

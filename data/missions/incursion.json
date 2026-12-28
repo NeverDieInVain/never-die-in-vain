@@ -1,0 +1,33 @@
+{
+ "id": "incursion",
+ "name": "INCURSION: KUNIHARA",
+ "board_art": "res://assets/board/incursion.png",
+ "name_ja": "国原市街戦",
+ "difficulty": "C",
+ "difficulty_name": "MEDIUM",
+ "simulation": false,
+ "order": 3,
+ "unreleased": true,
+ "category": "sortie",
+ "_doc": "INCURSION: KUNIHARA (the Developer 2026-12-13): BETA that got past the front, in streams from two or three directions, fought in the city to a kill count; no Laser-class. Written by tools/sortie/gen_incursion.py.",
+ "sortie": "incursion",
+ "zone": "kunihara",
+ "zones": {
+  "kunihara": 1
+ },
+ "player_wing": "TAKA",
+ "radio_alias": {
+  "cp_down_four": [
+   "cp_down_four_{flight}",
+   "cp_down_four"
+  ],
+  "signal_lost_04": [
+   "signal_lost_04_{flight}",
+   "signal_lost_04"
+  ],
+  "grief_01a": [
+   "grief_01b"
+  ]
+ },
+ "description": "BETA have broken through the front and they're heading south down the valley. Meet them in Kunihara, an evacuated city with wide streets. They'll come in from two or three directions. No Laser-class got through, so it's a good one for a newer pilot."
+}

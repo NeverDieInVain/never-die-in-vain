@@ -1,0 +1,53 @@
+{
+ "pixels": 1572864,
+ "mean_abs": 0.0005402035183376736,
+ "exact_pct": 99.8678207397461,
+ "within4_pct": 99.99974568684897,
+ "max": 32,
+ "worst_blocks": [
+  {
+   "x": 1088,
+   "y": 256,
+   "mean_abs": 0.024,
+   "pct_over4": 0.1
+  },
+  {
+   "x": 384,
+   "y": 384,
+   "mean_abs": 0.012,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 1152,
+   "y": 448,
+   "mean_abs": 0.01,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 384,
+   "y": 64,
+   "mean_abs": 0.008,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 320,
+   "y": 640,
+   "mean_abs": 0.008,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 1024,
+   "y": 384,
+   "mean_abs": 0.008,
+   "pct_over4": 0.0
+  }
+ ],
+ "render": "briefing3d_room_1to1.png",
+ "against": "target",
+ "window": [
+  0,
+  0,
+  1536,
+  1024
+ ]
+}

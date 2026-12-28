@@ -1,0 +1,10 @@
+{
+ "items": [
+  {
+   "name": "portrait-apu-talk",
+   "size": "1024x1024",
+   "refs": ["docs/art/apu_ref.png", "docs/gpt/images/portrait-apu-20261007204009.png"],
+   "prompt": "Redraw the SECOND attached image EXACTLY: identical character, pose, raised hands, framing, size and position of the head, eyes (same white eyes, black pupils and sparkles, same heavy lids), suit, colours, line art, shading and the flat magenta #FF00FF background. The ONLY change: the mouth is open wider, mid-sentence, speaking on the radio: the same soft brown lips parted into a rounder open mouth showing a dark mouth interior (like the open mouth in the FIRST attached image, which is the character authority), still small and cute, centred where the mouth already is. Do not move or resize anything else."
+  }
+ ]
+}

@@ -1,0 +1,655 @@
+{
+ "_doc": "The AI wing's missiles (scripts/wing_missiles.gd): three F-4s with a mod's rack, a mod's rockets or a mod's missile gun, against a mixed herd (tools/debug/wing_msl.sh).",
+ "presets": [
+  {
+   "id": "wmsl_rack_r",
+   "category": "FPS / PERFORMANCE",
+   "name": "wmsl_rack_r",
+   "about": "tools: the AI wing's missiles (wing_msl.sh)",
+   "mute_lasers": true,
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -45,
+      120
+     ],
+     "class": "ROOKIE",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "msl_rack4"
+    },
+    {
+     "slot": 2,
+     "at": [
+      0,
+      120
+     ],
+     "class": "ROOKIE",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "msl_rack4"
+    },
+    {
+     "slot": 3,
+     "at": [
+      45,
+      120
+     ],
+     "class": "ROOKIE",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "msl_rack4"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 200,
+     "at": [
+      0,
+      560
+     ],
+     "spread": 170,
+     "near": "me"
+    },
+    {
+     "kind": "warrior",
+     "count": 70,
+     "at": [
+      60,
+      540
+     ],
+     "spread": 170,
+     "near": "me"
+    },
+    {
+     "kind": "grappler",
+     "count": 22,
+     "at": [
+      -40,
+      520
+     ],
+     "spread": 150,
+     "near": "me"
+    },
+    {
+     "kind": "destroyer",
+     "count": 12,
+     "at": [
+      20,
+      680
+     ],
+     "spread": 150,
+     "near": "me"
+    }
+   ],
+   "radio_script": false
+  },
+  {
+   "id": "wmsl_rack_p",
+   "category": "FPS / PERFORMANCE",
+   "name": "wmsl_rack_p",
+   "about": "tools: the AI wing's missiles (wing_msl.sh)",
+   "mute_lasers": true,
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -45,
+      120
+     ],
+     "class": "PILOT",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "msl_rack4"
+    },
+    {
+     "slot": 2,
+     "at": [
+      0,
+      120
+     ],
+     "class": "PILOT",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "msl_rack4"
+    },
+    {
+     "slot": 3,
+     "at": [
+      45,
+      120
+     ],
+     "class": "PILOT",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "msl_rack4"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 200,
+     "at": [
+      0,
+      560
+     ],
+     "spread": 170,
+     "near": "me"
+    },
+    {
+     "kind": "warrior",
+     "count": 70,
+     "at": [
+      60,
+      540
+     ],
+     "spread": 170,
+     "near": "me"
+    },
+    {
+     "kind": "grappler",
+     "count": 22,
+     "at": [
+      -40,
+      520
+     ],
+     "spread": 150,
+     "near": "me"
+    },
+    {
+     "kind": "destroyer",
+     "count": 12,
+     "at": [
+      20,
+      680
+     ],
+     "spread": 150,
+     "near": "me"
+    }
+   ],
+   "radio_script": false
+  },
+  {
+   "id": "wmsl_rack_v",
+   "category": "FPS / PERFORMANCE",
+   "name": "wmsl_rack_v",
+   "about": "tools: the AI wing's missiles (wing_msl.sh)",
+   "mute_lasers": true,
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -45,
+      120
+     ],
+     "class": "VETERAN",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "msl_rack4"
+    },
+    {
+     "slot": 2,
+     "at": [
+      0,
+      120
+     ],
+     "class": "VETERAN",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "msl_rack4"
+    },
+    {
+     "slot": 3,
+     "at": [
+      45,
+      120
+     ],
+     "class": "VETERAN",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "msl_rack4"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 200,
+     "at": [
+      0,
+      560
+     ],
+     "spread": 170,
+     "near": "me"
+    },
+    {
+     "kind": "warrior",
+     "count": 70,
+     "at": [
+      60,
+      540
+     ],
+     "spread": 170,
+     "near": "me"
+    },
+    {
+     "kind": "grappler",
+     "count": 22,
+     "at": [
+      -40,
+      520
+     ],
+     "spread": 150,
+     "near": "me"
+    },
+    {
+     "kind": "destroyer",
+     "count": 12,
+     "at": [
+      20,
+      680
+     ],
+     "spread": 150,
+     "near": "me"
+    }
+   ],
+   "radio_script": false
+  },
+  {
+   "id": "wmsl_rack_a",
+   "category": "FPS / PERFORMANCE",
+   "name": "wmsl_rack_a",
+   "about": "tools: the AI wing's missiles (wing_msl.sh)",
+   "mute_lasers": true,
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -45,
+      120
+     ],
+     "class": "ACE",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "msl_rack4"
+    },
+    {
+     "slot": 2,
+     "at": [
+      0,
+      120
+     ],
+     "class": "ACE",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "msl_rack4"
+    },
+    {
+     "slot": 3,
+     "at": [
+      45,
+      120
+     ],
+     "class": "ACE",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "msl_rack4"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 200,
+     "at": [
+      0,
+      560
+     ],
+     "spread": 170,
+     "near": "me"
+    },
+    {
+     "kind": "warrior",
+     "count": 70,
+     "at": [
+      60,
+      540
+     ],
+     "spread": 170,
+     "near": "me"
+    },
+    {
+     "kind": "grappler",
+     "count": 22,
+     "at": [
+      -40,
+      520
+     ],
+     "spread": 150,
+     "near": "me"
+    },
+    {
+     "kind": "destroyer",
+     "count": 12,
+     "at": [
+      20,
+      680
+     ],
+     "spread": 150,
+     "near": "me"
+    }
+   ],
+   "radio_script": false
+  },
+  {
+   "id": "wmsl_lasers_a",
+   "category": "FPS / PERFORMANCE",
+   "name": "wmsl_lasers_a",
+   "about": "tools: the AI wing's missiles (wing_msl.sh)",
+   "mute_lasers": false,
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -45,
+      120
+     ],
+     "class": "ACE",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "msl_rack4"
+    },
+    {
+     "slot": 2,
+     "at": [
+      0,
+      120
+     ],
+     "class": "ACE",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "msl_rack4"
+    },
+    {
+     "slot": 3,
+     "at": [
+      45,
+      120
+     ],
+     "class": "ACE",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "msl_rack4"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 200,
+     "at": [
+      0,
+      560
+     ],
+     "spread": 170,
+     "near": "me"
+    },
+    {
+     "kind": "warrior",
+     "count": 70,
+     "at": [
+      60,
+      540
+     ],
+     "spread": 170,
+     "near": "me"
+    },
+    {
+     "kind": "grappler",
+     "count": 22,
+     "at": [
+      -40,
+      520
+     ],
+     "spread": 150,
+     "near": "me"
+    },
+    {
+     "kind": "destroyer",
+     "count": 12,
+     "at": [
+      20,
+      680
+     ],
+     "spread": 150,
+     "near": "me"
+    },
+    {
+     "kind": "laser",
+     "count": 5,
+     "at": [
+      0,
+      1300
+     ],
+     "spread": 120,
+     "near": "me"
+    },
+    {
+     "kind": "laser",
+     "count": 4,
+     "at": [
+      900,
+      900
+     ],
+     "spread": 80,
+     "near": "me"
+    }
+   ],
+   "radio_script": false
+  },
+  {
+   "id": "wmsl_rocket_a",
+   "category": "FPS / PERFORMANCE",
+   "name": "wmsl_rocket_a",
+   "about": "tools: the AI wing's missiles (wing_msl.sh)",
+   "mute_lasers": true,
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -45,
+      120
+     ],
+     "class": "ACE",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "rkt_rack4"
+    },
+    {
+     "slot": 2,
+     "at": [
+      0,
+      120
+     ],
+     "class": "ACE",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "rkt_rack4"
+    },
+    {
+     "slot": 3,
+     "at": [
+      45,
+      120
+     ],
+     "class": "ACE",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rack": "rkt_rack4"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 200,
+     "at": [
+      0,
+      560
+     ],
+     "spread": 170,
+     "near": "me"
+    },
+    {
+     "kind": "warrior",
+     "count": 70,
+     "at": [
+      60,
+      540
+     ],
+     "spread": 170,
+     "near": "me"
+    },
+    {
+     "kind": "grappler",
+     "count": 22,
+     "at": [
+      -40,
+      520
+     ],
+     "spread": 150,
+     "near": "me"
+    },
+    {
+     "kind": "destroyer",
+     "count": 12,
+     "at": [
+      20,
+      680
+     ],
+     "spread": 150,
+     "near": "me"
+    }
+   ],
+   "radio_script": false
+  },
+  {
+   "id": "wmsl_gun_v",
+   "category": "FPS / PERFORMANCE",
+   "name": "wmsl_gun_v",
+   "about": "tools: the AI wing's missiles (wing_msl.sh)",
+   "mute_lasers": true,
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -45,
+      120
+     ],
+     "class": "VETERAN",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rifle": "msl_gun"
+    },
+    {
+     "slot": 2,
+     "at": [
+      0,
+      120
+     ],
+     "class": "VETERAN",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rifle": "msl_gun"
+    },
+    {
+     "slot": 3,
+     "at": [
+      45,
+      120
+     ],
+     "class": "VETERAN",
+     "pylons": "t87",
+     "tsf": "f4",
+     "rifle": "msl_gun"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 200,
+     "at": [
+      0,
+      560
+     ],
+     "spread": 170,
+     "near": "me"
+    },
+    {
+     "kind": "warrior",
+     "count": 70,
+     "at": [
+      60,
+      540
+     ],
+     "spread": 170,
+     "near": "me"
+    },
+    {
+     "kind": "grappler",
+     "count": 22,
+     "at": [
+      -40,
+      520
+     ],
+     "spread": 150,
+     "near": "me"
+    },
+    {
+     "kind": "destroyer",
+     "count": 12,
+     "at": [
+      20,
+      680
+     ],
+     "spread": 150,
+     "near": "me"
+    }
+   ],
+   "radio_script": false
+  }
+ ]
+}

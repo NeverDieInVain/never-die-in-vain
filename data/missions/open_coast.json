@@ -1,0 +1,24 @@
+{
+ "id": "open_coast",
+ "name": "HAMANOURA COAST",
+ "description": "Start at the FARP on the coastal plain, 6 km from the beach. No BETA, no objectives.",
+ "category": "sortie",
+ "operation_only": true,
+ "open_map": true,
+ "order": 99,
+ "simulation": false,
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "sortie": "open_map",
+ "zone": "coast",
+ "zone_defences": false,
+ "front_lines": [],
+ "player_wing": "TAKA",
+ "params": [
+  [
+   "SECTOR",
+   "The Kawaguchi delta to Minato bay"
+  ]
+ ],
+ "board_art": "res://assets/board/open_coast.png"
+}

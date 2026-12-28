@@ -1,0 +1,283 @@
+{
+ "room": "hangar",
+ "name": "TSF HANGAR",
+ "plan": "base",
+ "face_h": 2600,
+ "floor": [
+  [
+   -1440,
+   1060,
+   4400,
+   2800
+  ]
+ ],
+ "props": [
+  {
+   "label": "BAY",
+   "kind": "furn",
+   "rect": [
+    -1440.0,
+    1360.0,
+    1600.0,
+    1100.0
+   ],
+   "facing": "E",
+   "height": 2200,
+   "coll": null,
+   "bay": "W1"
+  },
+  {
+   "label": "BAY",
+   "kind": "furn",
+   "rect": [
+    1360.0,
+    1360.0,
+    1600.0,
+    1100.0
+   ],
+   "facing": "W",
+   "height": 2200,
+   "coll": null,
+   "bay": "E1"
+  },
+  {
+   "label": "BAY",
+   "kind": "furn",
+   "rect": [
+    -1440.0,
+    2610.0,
+    1600.0,
+    1100.0
+   ],
+   "facing": "E",
+   "height": 2200,
+   "coll": null,
+   "bay": "W2"
+  },
+  {
+   "label": "BAY",
+   "kind": "furn",
+   "rect": [
+    1360.0,
+    2610.0,
+    1600.0,
+    1100.0
+   ],
+   "facing": "W",
+   "height": 2200,
+   "coll": null,
+   "bay": "E2"
+  },
+  {
+   "label": "TSF",
+   "kind": "furn",
+   "rect": [
+    -940.0,
+    1510.0,
+    600.0,
+    800.0
+   ],
+   "facing": "E",
+   "height": 1800
+  },
+  {
+   "label": "TSF",
+   "kind": "furn",
+   "rect": [
+    1860.0,
+    2760.0,
+    600.0,
+    800.0
+   ],
+   "facing": "W",
+   "height": 1800
+  },
+  {
+   "label": "CRANE",
+   "kind": "furn",
+   "rect": [
+    -1440.0,
+    1060.0,
+    4400.0,
+    2800.0
+   ],
+   "facing": "S",
+   "height": 2350,
+   "coll": null
+  },
+  {
+   "label": "BOOTH",
+   "kind": "furn",
+   "rect": [
+    980.0,
+    1070.0,
+    360.0,
+    240.0
+   ],
+   "facing": "S",
+   "height": 260,
+   "coll": null
+  },
+  {
+   "label": "CAGE",
+   "kind": "furn",
+   "rect": [
+    220.0,
+    1070.0,
+    380.0,
+    200.0
+   ],
+   "facing": "S",
+   "height": 260
+  },
+  {
+   "label": "COMMS",
+   "kind": "furn",
+   "rect": [
+    170.0,
+    1390.0,
+    120.0,
+    60.0
+   ],
+   "facing": "E",
+   "height": 170
+  },
+  {
+   "label": "COMMS",
+   "kind": "furn",
+   "rect": [
+    1230.0,
+    2640.0,
+    120.0,
+    60.0
+   ],
+   "facing": "W",
+   "height": 170
+  },
+  {
+   "label": "CART",
+   "kind": "furn",
+   "rect": [
+    180.0,
+    2360.0,
+    160.0,
+    100.0
+   ],
+   "facing": "E",
+   "height": 90
+  },
+  {
+   "label": "CRATES",
+   "kind": "furn",
+   "rect": [
+    1180.0,
+    3460.0,
+    160.0,
+    160.0
+   ],
+   "facing": "S",
+   "height": 120
+  },
+  {
+   "label": "TRACTOR",
+   "kind": "furn",
+   "rect": [
+    210.0,
+    2510.0,
+    220.0,
+    130.0
+   ],
+   "facing": "E",
+   "height": 120
+  },
+  {
+   "label": "FIRE",
+   "kind": "furn",
+   "rect": [
+    170.0,
+    3760.0,
+    60.0,
+    60.0
+   ],
+   "facing": "S",
+   "height": 140
+  },
+  {
+   "label": "FIRE",
+   "kind": "furn",
+   "rect": [
+    1290.0,
+    3760.0,
+    60.0,
+    60.0
+   ],
+   "facing": "S",
+   "height": 140
+  }
+ ],
+ "decor": [],
+ "zones": [
+  {
+   "rect": [
+    260,
+    1360,
+    1000,
+    2400
+   ],
+   "label": "TAXI AISLE"
+  }
+ ],
+ "keep_clear": [],
+ "signs": [],
+ "doors": [
+  {
+   "id": "lobby",
+   "label": "LOBBY",
+   "leads": "Lobby",
+   "side": "N",
+   "c": 760,
+   "w": 240,
+   "line": 1060,
+   "h": 260,
+   "heavy": false,
+   "to": "lobby",
+   "to_door": "hangar"
+  },
+  {
+   "id": "blast_door",
+   "label": "BLAST DOOR",
+   "leads": "Blast Door",
+   "side": "S",
+   "c": 760,
+   "w": 1200,
+   "line": 3860,
+   "h": 2000,
+   "heavy": true,
+   "to": "outside",
+   "to_door": ""
+  }
+ ],
+ "seats": [],
+ "stands": [],
+ "uses": [
+  {
+   "at": [
+    810,
+    1360
+   ],
+   "label": "TSF TERMINAL",
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   760,
+   1210
+  ]
+ ],
+ "plants": [],
+ "lamps": [],
+ "floor_marks": [],
+ "wall_style": "hangar",
+ "camera_zoom": 0.6
+}

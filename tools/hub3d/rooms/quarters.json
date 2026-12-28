@@ -1,0 +1,385 @@
+{
+ "room": "quarters",
+ "area": "quarters",
+ "about": "The QUARTERS corridor (bedroom doors 01-08, the WARDROBE, the washroom and lounge side doors, the nook bench). docs/hub3d_room_pipeline.md.",
+ "picture": "assets/lounge/quarters.png",
+ "original": "assets/lounge/orig/quarters_orig.png",
+ "layout_file": "assets/lounge/hub/quarters.json",
+ "out": "assets/lounge/rooms3d/quarters",
+ "layout_module": "rooms/quarters_layout.py",
+ "target_sprites": true,
+ "shell_protect": [
+  [
+   22,
+   568,
+   120,
+   598
+  ],
+  [
+   1405,
+   568,
+   1500,
+   598
+  ]
+ ],
+ "walk": {
+  "extra_2d": [],
+  "landing": [],
+  "no_block": [
+   "jacket"
+  ],
+  "block_solids": [
+   "plinth"
+  ]
+ },
+ "cam_solve": {
+  "tile_m": 1.0,
+  "vp_guess": [
+   768,
+   -12000
+  ],
+  "guess": [
+   10100,
+   9.9,
+   258.0,
+   246.0
+  ],
+  "phase_guess": [
+   8.0,
+   16.0
+  ],
+  "floor_box": [
+   115,
+   378,
+   1425,
+   835
+  ],
+  "row_range": [
+   -25,
+   25
+  ],
+  "mats": [
+   [
+    955,
+    375,
+    1035,
+    425
+   ],
+   [
+    1255,
+    445,
+    1390,
+    530
+   ]
+  ],
+  "exclude": [
+   [
+    0,
+    0,
+    1536,
+    380
+   ],
+   [
+    0,
+    830,
+    1536,
+    1024
+   ],
+   [
+    0,
+    0,
+    125,
+    1024
+   ],
+   [
+    1420,
+    0,
+    1536,
+    1024
+   ],
+   [
+    525,
+    380,
+    595,
+    445
+   ],
+   [
+    730,
+    365,
+    780,
+    430
+   ],
+   [
+    1050,
+    365,
+    1095,
+    435
+   ],
+   [
+    1370,
+    365,
+    1430,
+    445
+   ],
+   [
+    95,
+    400,
+    140,
+    525
+   ],
+   [
+    1375,
+    440,
+    1430,
+    545
+   ],
+   [
+    190,
+    700,
+    1330,
+    840
+   ]
+  ],
+  "seam_runs": [
+   [
+    [
+     450,
+     650
+    ],
+    [
+     342.7,
+     384.4,
+     424.1,
+     464.5,
+     506.5,
+     548.6,
+     589.4
+    ]
+   ],
+   [
+    [
+     450,
+     650
+    ],
+    [
+     674.6,
+     713.9,
+     753.5,
+     791.7,
+     834.6,
+     874.6,
+     915.5
+    ]
+   ],
+   [
+    [
+     450,
+     650
+    ],
+    [
+     997.7,
+     1038.3,
+     1078.6,
+     1117.3,
+     1160.3,
+     1201.6,
+     1243.3
+    ]
+   ]
+  ]
+ },
+ "tilefill": [
+  {
+   "rect": [
+    100,
+    660,
+    1440,
+    827
+   ],
+   "mode": "vtile",
+   "rows": [
+    419.4,
+    462.4,
+    505.2,
+    550.6,
+    597.4,
+    644.6,
+    692.7,
+    739.1,
+    787.2
+   ],
+   "lanes": [
+    [
+     95,
+     799,
+     220,
+     815
+    ],
+    [
+     1300,
+     801,
+     1433,
+     817
+    ],
+    [
+     95,
+     380,
+     121,
+     815
+    ],
+    [
+     1406,
+     380,
+     1433,
+     817
+    ]
+   ]
+  },
+  {
+   "rect": [
+    100,
+    827,
+    1440,
+    910
+   ],
+   "mode": "row",
+   "src": [
+    1335,
+    1450
+   ]
+  }
+ ],
+ "crops": [
+  [
+   "doors 01-03",
+   [
+    120,
+    180,
+    560,
+    440
+   ]
+  ],
+  [
+   "doors 06-08",
+   [
+    900,
+    180,
+    1400,
+    440
+   ]
+  ],
+  [
+   "WARDROBE + bench",
+   [
+    60,
+    680,
+    420,
+    900
+   ]
+  ],
+  [
+   "lockers + board",
+   [
+    350,
+    680,
+    780,
+    900
+   ]
+  ],
+  [
+   "nook + lounge door",
+   [
+    1240,
+    400,
+    1536,
+    760
+   ]
+  ],
+  [
+   "washroom door",
+   [
+    0,
+    520,
+    260,
+    760
+   ]
+  ]
+ ],
+ "camera_tool": "cam_solve",
+ "picfix": [
+  [
+   "west door",
+   0,
+   540,
+   256,
+   384,
+   [
+    16,
+    600,
+    182,
+    840
+   ],
+   "This is the room's WEST wall seen from high above at a slant, drawn leaning exactly as in the rest of the picture (above and below the smudge): the dark navy wall top (cap) with its trim lines running in one straight diagonal, then the wall's inner face as a narrow slanted strip of dark metal panels. Directly below the WASHROOM sign, set into that slanted face, a recessed sliding DOOR: a dark steel door leaf split by a vertical seam, a thick frame round it, a small amber light above it and a short yellow-black threshold strip on the floor in front of it, all foreshortened along the wall's slant like the wall itself. The floor tiles and the yellow lane line beside the wall continue straight and unbroken through the patch. Clean straight edges everywhere: NO jagged steps, NO vertical streaks, NO smears, NO doubled lines."
+  ],
+  [
+   "east door",
+   1280,
+   540,
+   256,
+   384,
+   [
+    1424,
+    600,
+    1530,
+    826
+   ],
+   "This is the room's EAST wall seen from high above at a slant, drawn leaning exactly as in the rest of the picture (above and below the smudge): the dark navy wall top (cap) with its trim lines running in one straight diagonal, then the wall's inner face as a narrow slanted strip of dark metal panels. Directly below the LOUNGE sign, set into that slanted face, a recessed sliding DOOR: a dark steel door leaf split by a vertical seam, a thick frame round it, a small cyan light above it and a short yellow-black threshold strip on the floor in front of it, all foreshortened along the wall's slant like the wall itself. The floor tiles and the yellow lane line beside the wall continue straight and unbroken through the patch. Clean straight edges everywhere: NO jagged steps, NO vertical streaks, NO smears, NO doubled lines. Keep the ONE existing LOUNGE sign above the patch as it is: do NOT draw a second sign. The DARK PLACEHOLDER shape in the smudge marks exactly where the door goes: paint the door there (its top just under the sign), set INTO the slanted wall face; below it the wall face is plain panels down to the low south wall.",
+   [
+    [
+     1446,
+     606
+    ],
+    [
+     1478,
+     606
+    ],
+    [
+     1486,
+     700
+    ],
+    [
+     1452,
+     700
+    ]
+   ]
+  ],
+  [
+   "west lane",
+   0,
+   400,
+   256,
+   384,
+   [
+    76,
+    522,
+    172,
+    568
+   ],
+   "This is the floor beside the room's WEST wall, seen from high above: grey floor tiles with thin dark seams, and the yellow lane line running beside the wall in ONE straight unbroken stripe of constant width, lined up exactly with the stripe above and below the smudge (no step, no jog); next to it the wall's slanted inner face as clean dark metal panels with straight edges: NO vertical streaks, NO smears."
+  ],
+  [
+   "east lane",
+   1280,
+   400,
+   256,
+   384,
+   [
+    1376,
+    545,
+    1470,
+    568
+   ],
+   "This is the floor beside the room's EAST wall, seen from high above: grey floor tiles with thin dark seams, and the yellow lane line running beside the wall in ONE straight unbroken stripe of constant width, lined up exactly with the stripe above and below the smudge (no step, no jog); next to it the wall's slanted inner face as clean dark metal panels with straight edges: NO vertical streaks, NO smears."
+  ]
+ ]
+}

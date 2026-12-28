@@ -1,0 +1,15 @@
+Edit the FIRST image (a turnaround template) into a head turnaround sheet. Keep the template's canvas, flat grey background, five panels and panel order exactly; draw one head in each panel: FRONT, 3/4 FRONT, SIDE, 3/4 BACK, BACK. All the turned views face screen LEFT.
+
+THE HEAD: the SECOND image is our pilot (a young adult woman). Draw HER HEAD WITH NO HAIR AT ALL: a smooth, bald, rounded head, the whole scalp in the skin colours (this is a base layer: hairstyles will be laid over it later). Keep her head's size, shape and position in every panel exactly as in the SECOND image, the chin on the thin BLUE line, the same short neck, the same ears.
+
+THE FACE (most important): the SECOND image's SIDE panel (the third) is the authority for her face. Draw the SAME face in every view, consistent from angle to angle: the same eye (its shape, size, the heavy upper lid and lash line, the iris's size and position in the eye, the white highlight), the same slim brow, the same small pointed nose, the same small mouth (2 pixels of #a87460), the same jaw and chin. In the FRONT and 3/4 FRONT views her eyes must be the same eyes as in the side view, seen from the front: the same height on the face, the same size, the same lid line. No blush.
+
+STYLE: crisp pixel art exactly like the SECOND image, at the SAME pixel size: chunky clean pixels, a dark 1-pixel outline, 3-tone cel shading lit from the upper left, no gradients, no blur, no anti-aliasing, no dithering noise.
+
+COLOURS: use only these flat colours:
+- outline and lashes: #141019
+- skin: #ffecde (light), #f2cdb4 (base), #d6a88c (shade)
+- eyes: iris #2a5fd0 with #12285a dark top and #78a0f0 light bottom, eye white #f2eef4, one white #ffffff highlight
+- mouth: #a87460
+
+Do NOT draw: any hair, eyebrows of hair colour are fine only as the slim dark brow, headsets, headbands, ear pieces or any head gear, text, labels, the guide lines themselves, shadows on the background, shoulders or clothes.

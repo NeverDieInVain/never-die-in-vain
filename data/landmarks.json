@@ -1,0 +1,19 @@
+{
+  "_doc": "TERRAIN PHASE 3: the landmarks (scripts/landmarks.gd, docs/graphics_overhaul.md): power pylon lines with their cables, road and rail bridges, the railway (embankment, track, catenary, a station and level crossings), the expressway viaduct across the main valley, a dam with its reservoir, shrines with torii gates, a ruined town in front of the line, and the big rocks (outcrops, field boulders: scripts/landmark_rocks.gd; GROUND DETAIL keeps only the small ones). All placed by rules from the zone data (no hand-fixed coordinates), seeded from the zone's seed. 'enabled' false (or --landmarks=off) and the game is exactly as before: no nodes, no collision. The pylons, cables, bridges, viaduct, dam, torii, shrines and rocks are hard collision, so host and clients must agree: Net refuses a join whose setting differs. 'zones': which zones get them (the corridor has no zone map: never). 'features': turn single kinds off.",
+  "enabled": true,
+  "zones": ["kitayama", "coast", "asagiri", "kunihara"],
+  "features": {
+    "rail": true,
+    "bridges": true,
+    "viaduct": true,
+    "power": true,
+    "dam": true,
+    "shrines": true,
+    "ruins": true,
+    "rocks": true
+  },
+  "power_lines": 2,
+  "shrines_max": 6,
+  "dam_height": 26.0,
+  "dam_max_width": 2600.0
+}

@@ -1,0 +1,818 @@
+{
+	"_doc": "GAME OPERATIONS sheet for HIVE BEACH: HORDE on THE HIVE (COAST), at seed 1 and grade B (see OPERATIONS.md). Ids are for \"seed\": 1.",
+	"base": "hive_landing_horde",
+	"beats": [
+		"start_carrier",
+		"hh_beach",
+		"hh_secure",
+		"hh_deploy",
+		"hh_reload",
+		"hh_reload_done",
+		"hh_heavy_alarm",
+		"hh_trench",
+		"hh_heavy_kill",
+		"hh_heavy_done",
+		"hh_push_lasers",
+		"hh_push_lift",
+		"hh_push_gate",
+		"hh_gate_hold",
+		"hh_done",
+		"rtb_fleet",
+		"rtb_end",
+		"rtb_abort"
+	],
+	"changes": {
+		"active_cap": {
+			"max": 2000,
+			"min": 320
+		},
+		"endless": [
+			true,
+			false
+		],
+		"forts": [
+			true,
+			false
+		],
+		"insertion": [
+			"orbital"
+		],
+		"kill_goal": {
+			"max": 99,
+			"min": 1
+		},
+		"pvp": [
+			"teams",
+			"ffa"
+		],
+		"respawns": {
+			"max": 99,
+			"min": 1,
+			"unlimited": -1
+		},
+		"scale_players": {
+			"max": 8,
+			"min": 1
+		},
+		"squad_style": [
+			"close",
+			"mid",
+			"ranged"
+		],
+		"takeover": [
+			true,
+			false
+		],
+		"time_of_day": [
+			"dawn",
+			"day",
+			"dusk",
+			"night"
+		],
+		"wave_destroyer": {
+			"max": 0.6,
+			"min": 0.0
+		},
+		"wave_gap": {
+			"max": 2.0,
+			"min": 0.5
+		},
+		"wave_grappler": {
+			"max": 0.6,
+			"min": 0.0
+		},
+		"wave_size": {
+			"max": 2.0,
+			"min": 0.5
+		},
+		"wave_spread": {
+			"max": 3.0,
+			"min": 0.4
+		},
+		"wave_tank": {
+			"max": 1.0,
+			"min": 0.0
+		},
+		"wave_warrior": {
+			"max": 0.6,
+			"min": 0.0
+		},
+		"weather": [
+			"clear",
+			"overcast",
+			"rain",
+			"storm",
+			"dusk",
+			"dusk_rain",
+			"fog"
+		]
+	},
+	"fight_beat": "hh_beach",
+	"flight_start": [
+		0,
+		11700
+	],
+	"front": {
+		"beta_come_from": "north",
+		"home": [
+			0,
+			12600
+		],
+		"line": [
+			0,
+			5650
+		],
+		"safe_side": "south"
+	},
+	"grade": "B",
+	"groups": [
+		"apron",
+		"lz",
+		"hh_bluff",
+		"hh_strand",
+		"hh_plain",
+		"hh_edge",
+		"hh_cols",
+		"hh_cols2",
+		"beach_l",
+		"hh_trench",
+		"hl_guard",
+		"gate",
+		"far_w",
+		"far_e"
+	],
+	"pace_during": {
+		"drift": [
+			"OFF THE CARRIER - FORM ON TAKA-1"
+		],
+		"hh_beach": [
+			"THE PITCHED BATTLE - THIN THEM OUT"
+		],
+		"hh_heavy": [
+			"THE ARMY HAS THE LINE",
+			"THE WEST TRENCH - STAY IN IT",
+			"KILL BOTH HEAVY LASER-CLASS",
+			"BOTH DOWN - BACK TO THE ARMY"
+		],
+		"hh_push": [
+			"KILL THE APRON'S LASER-CLASS",
+			"BOOST TO THE DRIFT MOUTH",
+			"KILL THE BETA AT THE DRIFT MOUTH",
+			"HOLD THE DRIFT MOUTH"
+		],
+		"hh_trickle": [
+			"BEACH SECURE",
+			"COVER THE LANDING",
+			"REARM AT THE FOB (OPTIONAL)",
+			"FORM ON TAKA-1"
+		]
+	},
+	"paces": [
+		"drift",
+		"hh_beach",
+		"hh_trickle",
+		"hh_heavy",
+		"hh_push"
+	],
+	"places": [
+		{
+			"at": [
+				0,
+				14000
+			],
+			"kind": "waypoint",
+			"name": "start_1"
+		},
+		{
+			"at": [
+				-14700,
+				5600
+			],
+			"kind": "waypoint",
+			"name": "start_2"
+		},
+		{
+			"at": [
+				1500,
+				14500
+			],
+			"kind": "waypoint",
+			"name": "extract_1"
+		},
+		{
+			"at": [
+				-4000,
+				5300
+			],
+			"kind": "waypoint",
+			"name": "front_1"
+		},
+		{
+			"at": [
+				0,
+				5300
+			],
+			"kind": "waypoint",
+			"name": "front_2"
+		},
+		{
+			"at": [
+				4000,
+				5300
+			],
+			"kind": "waypoint",
+			"name": "front_3"
+		},
+		{
+			"at": [
+				0,
+				-1900
+			],
+			"kind": "waypoint",
+			"name": "laser_1"
+		},
+		{
+			"at": [
+				1650,
+				950
+			],
+			"kind": "waypoint",
+			"name": "laser_2"
+		},
+		{
+			"at": [
+				-1650,
+				950
+			],
+			"kind": "waypoint",
+			"name": "laser_3"
+		},
+		{
+			"at": [
+				3200,
+				3600
+			],
+			"kind": "waypoint",
+			"name": "laser_4"
+		},
+		{
+			"at": [
+				-3400,
+				3300
+			],
+			"kind": "waypoint",
+			"name": "laser_5"
+		},
+		{
+			"at": [
+				2600,
+				3900
+			],
+			"kind": "waypoint",
+			"name": "laser_6"
+		},
+		{
+			"at": [
+				0,
+				0
+			],
+			"kind": "waypoint",
+			"name": "monument"
+		},
+		{
+			"at": [
+				0,
+				12500
+			],
+			"kind": "waypoint",
+			"name": "fleet"
+		},
+		{
+			"at": [
+				0,
+				8000
+			],
+			"kind": "waypoint",
+			"name": "beach"
+		}
+	],
+	"seed": 1,
+	"units": [
+		{
+			"at": [
+				-1332,
+				6569
+			],
+			"count": 70,
+			"id": "herd:2",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				1332,
+				6569
+			],
+			"count": 70,
+			"id": "herd:3",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				0,
+				6458
+			],
+			"count": 70,
+			"id": "herd:4",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-492,
+				6418
+			],
+			"count": 21,
+			"id": "herd:5",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				787,
+				6621
+			],
+			"count": 27,
+			"id": "herd:6",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				1164,
+				6689
+			],
+			"count": 38,
+			"id": "herd:7",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-1450,
+				6727
+			],
+			"count": 34,
+			"id": "herd:8",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-1110,
+				7383
+			],
+			"count": 70,
+			"id": "herd:9",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				1406,
+				7383
+			],
+			"count": 70,
+			"id": "herd:10",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				630,
+				7208
+			],
+			"count": 24,
+			"id": "herd:11",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				779,
+				7561
+			],
+			"count": 20,
+			"id": "herd:12",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-1050,
+				7403
+			],
+			"count": 46,
+			"id": "herd:13",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-1702,
+				6014
+			],
+			"count": 40,
+			"id": "herd:14",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				0,
+				5903
+			],
+			"count": 40,
+			"id": "herd:15",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				1702,
+				6014
+			],
+			"count": 40,
+			"id": "herd:16",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-2185,
+				6004
+			],
+			"count": 21,
+			"id": "herd:17",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				1386,
+				5879
+			],
+			"count": 29,
+			"id": "herd:18",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-603,
+				6085
+			],
+			"count": 40,
+			"id": "herd:19",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-3600,
+				7350
+			],
+			"count": 62,
+			"id": "herd:20",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-4200,
+				6800
+			],
+			"count": 62,
+			"id": "herd:21",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-3800,
+				6200
+			],
+			"count": 62,
+			"id": "herd:22",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-4100,
+				5600
+			],
+			"count": 62,
+			"id": "herd:23",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				3600,
+				7350
+			],
+			"count": 62,
+			"id": "herd:24",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				4200,
+				6800
+			],
+			"count": 62,
+			"id": "herd:25",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				3800,
+				6200
+			],
+			"count": 62,
+			"id": "herd:26",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				4100,
+				5600
+			],
+			"count": 62,
+			"id": "herd:27",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-1900,
+				4900
+			],
+			"count": 75,
+			"id": "herd:28",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				150,
+				4900
+			],
+			"count": 75,
+			"id": "herd:29",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				2100,
+				4900
+			],
+			"count": 75,
+			"id": "herd:30",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-1000,
+				4300
+			],
+			"count": 90,
+			"id": "herd:31",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				1200,
+				4300
+			],
+			"count": 90,
+			"id": "herd:32",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-1652,
+				3540
+			],
+			"count": 30,
+			"id": "herd:39",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-1400,
+				3000
+			],
+			"count": 26,
+			"id": "herd:40",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-1148,
+				2460
+			],
+			"count": 30,
+			"id": "herd:41",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-952,
+				2040
+			],
+			"count": 24,
+			"id": "herd:42",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				1521,
+				2267
+			],
+			"count": 33,
+			"id": "herd:47",
+			"kind": "herd",
+			"locked": true,
+			"mix": "light"
+		},
+		{
+			"at": [
+				1261,
+				2134
+			],
+			"count": 34,
+			"id": "herd:48",
+			"kind": "herd",
+			"locked": true,
+			"mix": "light"
+		},
+		{
+			"at": [
+				1986,
+				2087
+			],
+			"count": 63,
+			"id": "herd:49",
+			"kind": "herd",
+			"locked": true,
+			"mix": "light"
+		},
+		{
+			"at": [
+				2126,
+				2434
+			],
+			"count": 56,
+			"id": "herd:50",
+			"kind": "herd",
+			"locked": true,
+			"mix": "light"
+		},
+		{
+			"at": [
+				1664,
+				2493
+			],
+			"count": 35,
+			"id": "herd:51",
+			"kind": "herd",
+			"locked": true,
+			"mix": "light"
+		},
+		{
+			"at": [
+				1874,
+				2324
+			],
+			"count": 79,
+			"id": "herd:52",
+			"kind": "herd",
+			"locked": true,
+			"mix": "light"
+		},
+		{
+			"at": [
+				-5200,
+				7100
+			],
+			"count": 80,
+			"id": "herd:53",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				5600,
+				7150
+			],
+			"count": 80,
+			"id": "herd:54",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		}
+	],
+	"voiced_lines": [
+		"st_hh_cp_horde",
+		"st_hh_01_beach",
+		"st_hh_02_columns",
+		"st_hh_03_columns",
+		"st_hh_cf_a10",
+		"st_hh_cp_surge",
+		"st_hh_01_secure",
+		"st_hh_cp_deploy",
+		"st_hh_02_tanks",
+		"st_hh_03_tanks",
+		"st_hh_cf_frames",
+		"st_hh_cp_reload",
+		"st_hh_01_reload",
+		"st_hh_cf_ship_hit",
+		"st_hh_cp_heavy",
+		"st_hh_cp_trench",
+		"st_hh_01_trench",
+		"st_hh_cf_al",
+		"st_hh_02_trench",
+		"st_hh_03_trench",
+		"st_hh_cf_sinking",
+		"st_hh_cp_guards",
+		"st_hh_cf_sinking2",
+		"st_hh_cp_hurry",
+		"st_hh_01_heavy_dead",
+		"st_hh_cp_push",
+		"st_hh_01_push",
+		"st_hl_cp_ceiling",
+		"st_hl_02_ceiling",
+		"st_hl_01_jump",
+		"st_hh_cf_forts",
+		"st_hh_cp_gate_hold",
+		"st_hh_01_gate",
+		"st_hl_02_gate_look",
+		"st_hl_03_gate_look",
+		"st_hh_cp_done",
+		"st_hh_01_done",
+		"st_hl_01_rtb",
+		"st_hl_02_rtb",
+		"st_hl_cp_abort"
+	],
+	"zone": "hive_naval"
+}

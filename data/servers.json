@@ -1,0 +1,4 @@
+{
+	"_comment": "Servers listed in the JOIN panel for everyone who plays this build. Fill in 'host' (a DuckDNS name such as name.duckdns.org, or an IP); an entry with an empty host is skipped. Never put a DuckDNS token here.",
+	"servers": []
+}

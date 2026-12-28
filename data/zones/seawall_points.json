@@ -1,0 +1,183 @@
+{
+ "_doc": "Baked by tools/gen_zone.gd from seawall.json (zone builder): the places its features export. Terrain.set_zone merges these under the JSON's own waypoints.",
+ "waypoints": {
+  "industry_ind_logistics": {
+   "auto": true,
+   "kind": "yard",
+   "name": "SHIOMI LOGISTICS YARD",
+   "r": 380.0,
+   "role": "industry",
+   "x": 2300.0,
+   "z": 700.0
+  },
+  "resupply_rear": {
+   "auto": true,
+   "kind": "farp",
+   "r": 110.0,
+   "role": "resupply",
+   "x": 3300.0,
+   "z": 8600.0
+  },
+  "town_kitano": {
+   "auto": true,
+   "name": "KITANO",
+   "r": 240.0,
+   "role": "town",
+   "style": "village",
+   "x": -4600.0,
+   "z": 8200.0
+  },
+  "town_minamino": {
+   "auto": true,
+   "name": "MINAMINO",
+   "r": 320.0,
+   "role": "town",
+   "style": "village",
+   "x": 500.0,
+   "z": 12000.0
+  },
+  "town_nakamura": {
+   "auto": true,
+   "name": "NAKAMURA",
+   "r": 360.0,
+   "role": "town",
+   "style": "village",
+   "x": -300.0,
+   "z": 2600.0
+  },
+  "town_shiomi": {
+   "auto": true,
+   "name": "SHIOMI",
+   "r": 1250.0,
+   "role": "town",
+   "style": "city",
+   "x": 78.8,
+   "z": -7980.2
+  },
+  "town_shiomi_south": {
+   "auto": true,
+   "name": "SHIOMI MINAMI",
+   "r": 380.0,
+   "role": "town",
+   "style": "city",
+   "x": 500.0,
+   "z": -4700.0
+  },
+  "town_shiomi_west": {
+   "auto": true,
+   "name": "SHIOMI NISHI",
+   "r": 420.0,
+   "role": "town",
+   "style": "city",
+   "x": -2600.0,
+   "z": -5300.0
+  },
+  "town_works": {
+   "auto": true,
+   "name": "THE WORKS",
+   "r": 560.0,
+   "role": "town",
+   "style": "works",
+   "x": 3000.0,
+   "z": -5100.0
+  },
+  "wall_0": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": -5463.5,
+   "z": -10630.1
+  },
+  "wall_1": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": -4712.9,
+   "z": -9985.2
+  },
+  "wall_10": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": 3972.4,
+   "z": -9599.3
+  },
+  "wall_11": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": 4852.9,
+   "z": -10069.5
+  },
+  "wall_12": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": 5573.5,
+   "z": -10751.0
+  },
+  "wall_2": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": -3823.1,
+   "z": -9533.0
+  },
+  "wall_3": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": -2882.2,
+   "z": -9196.6
+  },
+  "wall_4": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": -1907.6,
+   "z": -8975.3
+  },
+  "wall_5": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": -916.9,
+   "z": -8843.3
+  },
+  "wall_6": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": 81.7,
+   "z": -8802.7
+  },
+  "wall_7": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": 1079.5,
+   "z": -8859.7
+  },
+  "wall_8": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": 2068.7,
+   "z": -9002.8
+  },
+  "wall_9": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": 3037.5,
+   "z": -9247.3
+  },
+  "wall_c": {
+   "auto": true,
+   "role": "wall",
+   "top": 66.0,
+   "x": 0.0,
+   "z": -8800.0
+  }
+ }
+}

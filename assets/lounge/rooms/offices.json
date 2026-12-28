@@ -1,0 +1,321 @@
+{
+ "room": "offices",
+ "name": "THE OFFICES",
+ "plan": "rooms",
+ "floor": [
+  [
+   0.0,
+   0.0,
+   1100.0,
+   500.0
+  ]
+ ],
+ "props": [
+  {
+   "label": "prop",
+   "rect": [
+    40.0,
+    0.0,
+    60.0,
+    60.0
+   ],
+   "coll": [
+    40.0,
+    0.0,
+    60.0,
+    60.0
+   ]
+  },
+  {
+   "label": "prop",
+   "rect": [
+    570.0,
+    0.0,
+    60.0,
+    60.0
+   ],
+   "coll": [
+    570.0,
+    0.0,
+    60.0,
+    60.0
+   ]
+  },
+  {
+   "label": "prop",
+   "rect": [
+    1010.0,
+    0.0,
+    60.0,
+    60.0
+   ],
+   "coll": [
+    1010.0,
+    0.0,
+    60.0,
+    60.0
+   ]
+  },
+  {
+   "label": "prop",
+   "rect": [
+    985.0,
+    280.0,
+    50.0,
+    160.0
+   ],
+   "coll": [
+    985.0,
+    280.0,
+    50.0,
+    160.0
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    1010.0,
+    320.0
+   ],
+   "face": -1.5707963267948966,
+   "group": "seat",
+   "approach": null,
+   "h": 0.39
+  },
+  {
+   "at": [
+    1010.0,
+    390.0
+   ],
+   "face": -1.5707963267948966,
+   "group": "seat",
+   "approach": null,
+   "h": 0.39
+  }
+ ],
+ "stands": [],
+ "uses": [],
+ "doors": [
+  {
+   "id": "lounge",
+   "label": "LOBBY",
+   "side": "W",
+   "kind": "side",
+   "dir": [
+    -1,
+    0
+   ],
+   "face": null,
+   "gate": [
+    -90.0,
+    120.0,
+    120.0,
+    160.0
+   ],
+   "trigger": [
+    -130.0,
+    80.0,
+    200.0,
+    240.0
+   ],
+   "heavy": false,
+   "to": "lounge",
+   "to_door": "offices"
+  },
+  {
+   "id": "office",
+   "label": "C.O. OFFICE",
+   "side": "N",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": null,
+   "gate": [
+    340.0,
+    -90.0,
+    120.0,
+    120.0
+   ],
+   "trigger": [
+    300.0,
+    -130.0,
+    200.0,
+    200.0
+   ],
+   "heavy": false,
+   "to": "office",
+   "to_door": "offices"
+  },
+  {
+   "id": "classroom",
+   "label": "CLASSROOM",
+   "side": "N",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": null,
+   "gate": [
+    740.0,
+    -90.0,
+    120.0,
+    120.0
+   ],
+   "trigger": [
+    700.0,
+    -130.0,
+    200.0,
+    200.0
+   ],
+   "heavy": false,
+   "to": "classroom",
+   "to_door": "offices"
+  },
+  {
+   "id": "hall",
+   "label": "HALL OF HEROES",
+   "side": "S",
+   "kind": "front",
+   "dir": [
+    0,
+    1
+   ],
+   "face": null,
+   "gate": [
+    290.0,
+    470.0,
+    120.0,
+    120.0
+   ],
+   "trigger": [
+    250.0,
+    430.0,
+    200.0,
+    200.0
+   ],
+   "heavy": false,
+   "to": "hall",
+   "to_door": "offices"
+  },
+  {
+   "id": "base",
+   "label": "TO BASE",
+   "side": "S",
+   "kind": "front",
+   "dir": [
+    0,
+    1
+   ],
+   "face": null,
+   "gate": [
+    890.0,
+    470.0,
+    120.0,
+    120.0
+   ],
+   "trigger": [
+    850.0,
+    430.0,
+    200.0,
+    200.0
+   ],
+   "heavy": false,
+   "locked": true
+  }
+ ],
+ "spawns": [
+  [
+   150.0,
+   200.0
+  ],
+  [
+   150.0,
+   290.0
+  ]
+ ],
+ "points": {
+  "kurenai": [
+   [
+    400.0,
+    90.0
+   ],
+   [
+    400.0,
+    200.0
+   ],
+   [
+    30.0,
+    200.0
+   ]
+  ]
+ },
+ "image": [
+  -100.0,
+  -400.0,
+  1300.0,
+  1100.0
+ ],
+ "tex": "res://assets/lounge/base/blank.png",
+ "r3d": {
+  "glb": "res://assets/lounge/entry/entry.glb",
+  "W": 11.0,
+  "D": 5.0,
+  "H": 3.2,
+  "cam": 7.4,
+  "target": [
+   0,
+   1.25,
+   0.1
+  ],
+  "light": "day",
+  "sconces": [
+   [
+    -5.25,
+    2.2,
+    -1.8
+   ],
+   [
+    5.25,
+    2.2,
+    -1.8
+   ]
+  ],
+  "lights": [],
+  "leaves": {
+   "lounge": [
+    [
+     "door_W",
+     "z",
+     1.6
+    ]
+   ],
+   "office": [
+    [
+     "door_N_office",
+     "x",
+     1.15
+    ]
+   ],
+   "classroom": [
+    [
+     "door_N_classroom",
+     "x",
+     1.15
+    ]
+   ],
+   "hall": [
+    [
+     "door_S_hall",
+     "x",
+     1.12
+    ]
+   ]
+  },
+  "spots": [],
+  "sconce_e": 2.2
+ }
+}

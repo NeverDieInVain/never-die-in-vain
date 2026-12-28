@@ -1,0 +1,137 @@
+From 635e427b3aaeef7616c5d28d82cba43e0742ab49 Mon Sep 17 00:00:00 2001
+Date: Sat, 26 Dec 2026 11:11:12 +0000
+Subject: [PATCH] NDIV: <exe>_patch.pck beside <exe>.pck goes over it before
+ anything is read, if it was made for that pack
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ core/config/project_settings.cpp | 55 ++++++++++++++++++++++++++++++++
+ core/config/project_settings.h   |  3 ++
+ main/main.cpp                    |  8 ++++-
+ 3 files changed, 65 insertions(+), 1 deletion(-)
+
+diff --git a/core/config/project_settings.cpp b/core/config/project_settings.cpp
+index 0e078c3..78b1668 100644
+--- a/core/config/project_settings.cpp
++++ b/core/config/project_settings.cpp
+@@ -30,6 +30,7 @@
+ 
+ #include "project_settings.h"
+ 
++#include "core/crypto/crypto_core.h"
+ #include "core/input/input_map.h"
+ #include "core/io/compression.h"
+ #include "core/io/config_file.h"
+@@ -674,6 +675,55 @@ void ProjectSettings::_convert_to_last_version(int p_from_version) {
+  *    If a project file is found, load it or fail.
+  *    If nothing was found, error out.
+  */
++// NDIV: which pack this is, without reading it all: the MD5 of its length (8 bytes, little endian) and the first 64 bytes of
++// its directory, which start with the file count and the MD5 of the whole list of files (each with its own MD5).
++// tools/patch_pack.py works out the same thing when a patch is made.
++static String _get_pack_id(const String &p_pack) {
++	Ref<FileAccess> f = FileAccess::open(p_pack, FileAccess::READ);
++	if (f.is_null() || f->get_length() < 256) {
++		return String();
++	}
++	const uint64_t length = f->get_length();
++	f->seek(32); // The V3 / V4 header's directory offset.
++	const uint64_t dir_offset = f->get_64();
++	if (dir_offset > length - 64) { // Cut short.
++		return String();
++	}
++	f->seek(dir_offset);
++	uint8_t data[72];
++	for (int i = 0; i < 8; i++) {
++		data[i] = (length >> (8 * i)) & 0xFF;
++	}
++	if (f->get_buffer(data + 8, 64) != 64) {
++		return String();
++	}
++	uint8_t hash[16];
++	CryptoCore::md5(data, 72, hash);
++	return String::hex_encode_buffer(hash, 16);
++}
++
++// NDIV: an update is <exe>_patch.pck beside <exe>.pck: the files changed since that pack, put over it before anything is
++// read from it. The patch's last 40 bytes are "NDIVBASE" and the ID of the pack it was made for.
++bool ProjectSettings::_load_patch_pack(const String &p_base, const String &p_patch) {
++	String made_for;
++	{
++		Ref<FileAccess> f = FileAccess::open(p_patch, FileAccess::READ);
++		if (f.is_valid() && f->get_length() > 40) {
++			f->seek(f->get_length() - 40);
++			uint8_t end[40];
++			if (f->get_buffer(end, 40) == 40 && memcmp(end, "NDIVBASE", 8) == 0) {
++				made_for = String::ascii(Span((const char *)end + 8, 32));
++			}
++		}
++	}
++	if (made_for.is_empty() || made_for != _get_pack_id(p_base) || !_load_resource_pack(p_patch, true, 0, true)) {
++		patch_pack_mismatch = true;
++		return false;
++	}
++	print_line(vformat("PATCH PACK %s on %s", p_patch.get_file(), p_base.get_file()));
++	return true;
++}
++
+ Error ProjectSettings::_setup(const String &p_path, const String &p_main_pack, bool p_upwards, bool p_ignore_override) {
+ 	if (!OS::get_singleton()->get_resource_dir().is_empty()) {
+ 		// OS will call ProjectSettings->get_resource_path which will be empty if not overridden!
+@@ -735,6 +785,11 @@ Error ProjectSettings::_setup(const String &p_path, const String &p_main_pack, b
+ 			// Try to load data pack at the location of the executable.
+ 			// As mentioned above, we have two potential names to attempt.
+ 			found = _load_resource_pack(exec_dir.path_join(exec_basename + ".pck"), false, 0, true) || _load_resource_pack(exec_dir.path_join(exec_filename + ".pck"), false, 0, true);
++
++			const String patch_path = exec_dir.path_join(exec_basename + "_patch.pck");
++			if (found && FileAccess::exists(patch_path) && !_load_patch_pack(exec_dir.path_join(exec_basename + ".pck"), patch_path)) {
++				return ERR_FILE_UNRECOGNIZED;
++			}
+ 		}
+ 
+ 		if (!found) {
+diff --git a/core/config/project_settings.h b/core/config/project_settings.h
+index e197a8d..409c4d0 100644
+--- a/core/config/project_settings.h
++++ b/core/config/project_settings.h
+@@ -102,6 +102,8 @@ protected:
+ 	String resource_path;
+ 	HashMap<StringName, PropertyInfo> custom_prop_info;
+ 	bool using_datapack = false;
++	bool patch_pack_mismatch = false; // NDIV: <exe>_patch.pck is there, but wasn't made for this <exe>.pck.
++	bool _load_patch_pack(const String &p_base, const String &p_patch);
+ 	bool project_loaded = false;
+ 	List<String> input_presets;
+ 
+@@ -211,6 +213,7 @@ public:
+ 	Variant get_setting_with_override_and_custom_features(const StringName &p_name, const Vector<String> &p_features) const;
+ 
+ 	bool is_using_datapack() const;
++	bool is_patch_pack_mismatch() const { return patch_pack_mismatch; }
+ 	bool is_project_loaded() const;
+ 
+ 	bool has_custom_feature(const String &p_feature) const;
+diff --git a/main/main.cpp b/main/main.cpp
+index 2fc62fd..957eaf0 100644
+--- a/main/main.cpp
++++ b/main/main.cpp
+@@ -2127,9 +2127,15 @@ Error Main::setup(const char *execpath, int argc, char *argv[], bool p_second_ph
+ #else
+ 		error_msg += "If you've renamed the executable, the associated .pck file should also be renamed to match the executable's name (without the extension).\n";
+ #endif
++		if (globals->is_patch_pack_mismatch()) { // NDIV: see ProjectSettings::_load_patch_pack().
++			exec_basename = OS::get_singleton()->get_executable_path().get_file().get_basename();
++			error_msg = exec_basename + "_patch.pck doesn't belong to the " + exec_basename + ".pck beside it, or one of them didn't copy fully.\n\nUnzip the update over the game folder again. If this comes back, download the full game from its itch.io page.\n";
++		}
+ 		ERR_PRINT(error_msg);
+ 
+-		OS::get_singleton()->alert(error_msg);
++		if (display_driver != NULL_DISPLAY_DRIVER) { // NDIV: nobody is there to close the box in a headless run.
++			OS::get_singleton()->alert(error_msg);
++		}
+ 
+ 		goto error;
+ #endif
+-- 
+2.56.0.windows.1
+

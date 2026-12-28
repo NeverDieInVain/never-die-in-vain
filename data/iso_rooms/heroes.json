@@ -1,0 +1,731 @@
+{
+ "name": "heroes",
+ "size": [
+  8,
+  11
+ ],
+ "kit": "_cool",
+ "vary": 0.0,
+ "pieces": [
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    8.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    9.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    8.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    9.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    8.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    9.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    8.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    9.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    1,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    2,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    3,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    4,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    5,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    6,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    7,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    1
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    2
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    4
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    5
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    6
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    7
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    8
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    9
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    10
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    11
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "corner_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  }
+ ],
+ "props": [
+  {
+   "p": "hh_dais",
+   "at": [
+    4.0,
+    0.67
+   ],
+   "yaw": 0,
+   "use": "hall"
+  },
+  {
+   "p": "hh_altar",
+   "at": [
+    4.0,
+    0.47
+   ],
+   "yaw": 0,
+   "y": 0.24,
+   "use": "hall"
+  },
+  {
+   "p": "hh_wreath",
+   "at": [
+    0.7,
+    1.1
+   ],
+   "yaw": 0,
+   "y": 0.12
+  },
+  {
+   "p": "hh_brazier",
+   "at": [
+    0.7999999999999999,
+    2.1
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "hh_wreath",
+   "at": [
+    7.3,
+    1.1
+   ],
+   "yaw": 0,
+   "y": 0.12
+  },
+  {
+   "p": "hh_brazier",
+   "at": [
+    7.2,
+    2.1
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "hh_banner_red",
+   "at": [
+    0.7,
+    0.01
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "hh_banner_navy",
+   "at": [
+    7.3,
+    0.01
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "hh_rope",
+   "at": [
+    2.05,
+    1.85
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "hh_rope",
+   "at": [
+    5.95,
+    1.85
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "hh_bench",
+   "at": [
+    1.95,
+    3.7
+   ],
+   "yaw": 180,
+   "seat": true,
+   "use": "hall"
+  },
+  {
+   "p": "hh_bench",
+   "at": [
+    1.95,
+    5.2
+   ],
+   "yaw": 180,
+   "seat": true,
+   "use": "hall"
+  },
+  {
+   "p": "hh_bench",
+   "at": [
+    1.95,
+    6.7
+   ],
+   "yaw": 180,
+   "seat": true,
+   "use": "hall"
+  },
+  {
+   "p": "hh_bench",
+   "at": [
+    1.95,
+    8.2
+   ],
+   "yaw": 180,
+   "seat": true,
+   "use": "hall"
+  },
+  {
+   "p": "hh_bench",
+   "at": [
+    6.05,
+    3.7
+   ],
+   "yaw": 180,
+   "seat": true,
+   "use": "hall"
+  },
+  {
+   "p": "hh_bench",
+   "at": [
+    6.05,
+    5.2
+   ],
+   "yaw": 180,
+   "seat": true,
+   "use": "hall"
+  },
+  {
+   "p": "hh_bench",
+   "at": [
+    6.05,
+    6.7
+   ],
+   "yaw": 180,
+   "seat": true,
+   "use": "hall"
+  },
+  {
+   "p": "hh_bench",
+   "at": [
+    6.05,
+    8.2
+   ],
+   "yaw": 180,
+   "seat": true,
+   "use": "hall"
+  },
+  {
+   "p": "hh_pillar",
+   "at": [
+    0.01,
+    1.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "hh_pillar",
+   "at": [
+    0.01,
+    4.65
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "hh_pillar",
+   "at": [
+    0.01,
+    7.35
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "hh_pillar",
+   "at": [
+    0.01,
+    10.1
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "hh_case_a",
+   "at": [
+    0.45,
+    3.3
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "hh_case_b",
+   "at": [
+    0.45,
+    6.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "hh_case_c",
+   "at": [
+    0.45,
+    8.7
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "hh_lantern",
+   "at": [
+    2.6,
+    10.4
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "hh_lantern",
+   "at": [
+    5.4,
+    10.4
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "hh_lantern",
+   "at": [
+    7.55,
+    4.4
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "hh_lantern",
+   "at": [
+    7.55,
+    7.4
+   ],
+   "yaw": 0
+  }
+ ],
+ "decals": [
+  {
+   "tex": "hh_runner",
+   "on": "floor",
+   "at": [
+    4.0,
+    6.2
+   ]
+  },
+  {
+   "tex": "squad_photo",
+   "on": "west",
+   "at": [
+    3.3,
+    2.0
+   ]
+  },
+  {
+   "tex": "medals",
+   "on": "west",
+   "at": [
+    6.0,
+    2.0
+   ]
+  },
+  {
+   "tex": "certificate",
+   "on": "west",
+   "at": [
+    8.7,
+    2.0
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "at": [
+    3.0,
+    11
+   ],
+   "yaw": 0,
+   "centre": [
+    4.0,
+    11.0
+   ],
+   "locked": false,
+   "side": "s"
+  }
+ ],
+ "spawn": [
+  4.0,
+  9.6
+ ],
+ "names_wall": {
+  "x": 4.0,
+  "w": 5.2,
+  "y0": 1.12,
+  "y1": 2.74,
+  "style": "granite"
+ },
+ "floor_tex": "floor_granite",
+ "wall_tex": "wall_bulkhead",
+ "floor_m": 4.0,
+ "wall_m": [
+  2.0,
+  2.8
+ ],
+ "floor_rough": 0.3,
+ "sun": {
+  "color": [
+   1.0,
+   0.84,
+   0.64
+  ],
+  "energy": 0.5
+ },
+ "ambient": 0.42,
+ "ceiling_lights": [
+  [
+   4.0,
+   5.0
+  ],
+  [
+   4.0,
+   8.8
+  ]
+ ],
+ "spot_lights": [
+  [
+   4.0,
+   1.3
+  ],
+  [
+   0.8,
+   2.1
+  ],
+  [
+   7.2,
+   2.1
+  ],
+  [
+   0.9,
+   3.3
+  ],
+  [
+   0.9,
+   6.0
+  ],
+  [
+   0.9,
+   8.7
+  ]
+ ]
+}

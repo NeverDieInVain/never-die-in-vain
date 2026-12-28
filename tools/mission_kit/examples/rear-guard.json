@@ -1,0 +1,122 @@
+{
+  "format": "ndiv.plan.1",
+  "title": "Rear Guard at Nakamura",
+  "map": "kitayama",
+  "seed": 143,
+  "start": {
+    "view": "spectator",
+    "takeover": [
+      "kestrel"
+    ]
+  },
+  "groups": {
+    "kestrel": {
+      "unit": "f15",
+      "count": 2,
+      "at": "front.cross",
+      "heading_deg": 10,
+      "formation": "line",
+      "spacing_m": 64,
+      "orders": [
+        {
+          "do": "wait",
+          "seconds": 32
+        },
+        {
+          "do": "withdraw",
+          "via": [
+            "front.c"
+          ],
+          "to": "front.approach"
+        }
+      ]
+    },
+    "vanguard": {
+      "unit": "beta_mixed",
+      "count": 66,
+      "at": "front.assault",
+      "heading_deg": 170,
+      "formation": "cluster",
+      "width_m": 350,
+      "orders": [
+        {
+          "do": "advance",
+          "to": "front.cross"
+        }
+      ]
+    },
+    "support": {
+      "unit": "mbt",
+      "count": 3,
+      "at": "front.c",
+      "heading_deg": 350,
+      "formation": "line",
+      "spacing_m": 52,
+      "arrival_s": 18,
+      "orders": [
+        {
+          "do": "hold"
+        }
+      ]
+    },
+    "second_wave": {
+      "unit": "beta_mixed",
+      "count": 38,
+      "at": "front.assault",
+      "heading_deg": 180,
+      "arrival_s": 45,
+      "formation": "column",
+      "width_m": 100,
+      "orders": [
+        {
+          "do": "wait",
+          "seconds": 4
+        },
+        {
+          "do": "advance",
+          "via": [
+            "front.cross"
+          ],
+          "to": "front.c"
+        }
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "guard",
+      "type": "protect",
+      "group": "kestrel",
+      "min_alive": 1,
+      "seconds": 75
+    }
+  ],
+  "briefing": "Hold the crossing until the tanks arrive. Break contact and cover the southern approach. Keep at least one Kestrel TSF alive for 75 seconds.",
+  "events": [
+    {
+      "id": "hold",
+      "when": "time",
+      "value": 0,
+      "action": "stage",
+      "text": "Hold the crossing until the armour arrives.",
+      "to": "front.cross"
+    },
+    {
+      "id": "withdraw",
+      "when": "time",
+      "value": 32,
+      "action": "stage",
+      "text": "Fall back and cover the tanks.",
+      "to": "front.approach",
+      "cue": "withdraw"
+    },
+    {
+      "id": "wave",
+      "when": "time",
+      "value": 45,
+      "action": "stage",
+      "text": "Second wave inbound. Keep one Kestrel TSF alive.",
+      "to": "front.c"
+    }
+  ]
+}

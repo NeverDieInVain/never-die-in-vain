@@ -1,0 +1,44 @@
+{
+ "_doc": "The intro (scripts/intro.gd): chat_kagari. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "who": "shirasagi",
+   "en": "...a pincer from the east side of the village is obvious, Kagari. Obvious is not the same as wrong.",
+   "ja": "……村の東側からの挟撃が見え見えだと言うのですか、かがりさん。見え見えと間違いは、同じではありませんわ。",
+   "vo": "in_chat_kagari_01"
+  },
+  {
+   "who": "kagari",
+   "en": "And I'm saying obvious is what gets your number two painted while you're admiring your own plan.",
+   "ja": "見え見えだから、自分の作戦に見とれてる間に二番機が塗られるのよ。",
+   "vo": "in_chat_kagari_02"
+  },
+  {
+   "who": "shirasagi",
+   "en": "Ah. Our transfer. Kagari and I were just discussing how my flight is going to win tomorrow.",
+   "ja": "あら、転属の方。ちょうど、明日わたくしの小隊がどう勝つか、かがりさんとお話ししていたところですの。",
+   "vo": "in_chat_kagari_03"
+  },
+  {
+   "who": "kagari",
+   "en": "She's been discussing it for two weeks.",
+   "ja": "二週間ずっとその話よ。",
+   "vo": "in_chat_kagari_04"
+  },
+  {
+   "who": "shirasagi",
+   "en": "And I shall go on discussing it until it's true. Good night, both of you. Do get some sleep. I would hate to win against tired people.",
+   "ja": "そして本当になるまで話し続けますわ。おやすみなさい、お二人とも。よく眠ってくださいね。疲れた方々に勝っても、つまりませんもの。",
+   "vo": "in_chat_kagari_05"
+  },
+  {
+   "stage": "She goes. Kagari watches her leave and, despite herself, smiles."
+  },
+  {
+   "who": "kagari",
+   "en": "She's the best formation flyer in the class, and she knows it. Don't let her get in your head. Fly your own fight and stay near me.",
+   "ja": "クラスで一番の編隊飛行の腕。本人も分かってる。のまれないで。自分の戦いをして、私のそばにいて。",
+   "vo": "in_chat_kagari_06"
+  }
+ ]
+}

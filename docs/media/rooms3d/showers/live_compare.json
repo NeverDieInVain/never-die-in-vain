@@ -1,0 +1,32 @@
+{
+ "lounge_hub3d_0_showers": {
+  "exact_pct": 85.65201822916667,
+  "within4_pct": 94.71061197916667,
+  "within4_or_1px_tie_pct": 99.85850694444444,
+  "max": 226
+ },
+ "lounge_hub3d_1_stalls": {
+  "exact_pct": 74.89496527777779,
+  "within4_pct": 91.29427083333333,
+  "within4_or_1px_tie_pct": 99.89919704861111,
+  "max": 229
+ },
+ "lounge_hub3d_2_bench": {
+  "exact_pct": 79.1796875,
+  "within4_pct": 93.4435763888889,
+  "within4_or_1px_tie_pct": 99.38389756944444,
+  "max": 229
+ },
+ "lounge_hub3d_3_lockers": {
+  "exact_pct": 95.6611328125,
+  "within4_pct": 98.646484375,
+  "within4_or_1px_tie_pct": 99.9738498263889,
+  "max": 225
+ },
+ "lounge_hub3d_4_exit": {
+  "exact_pct": 96.01085069444444,
+  "within4_pct": 98.60264756944444,
+  "within4_or_1px_tie_pct": 99.97862413194444,
+  "max": 224
+ }
+}

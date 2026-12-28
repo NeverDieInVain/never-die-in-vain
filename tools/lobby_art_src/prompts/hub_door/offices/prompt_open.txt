@@ -1,0 +1,5 @@
+EDIT the FIRST image in place (1024x1536, a 4x nearest-neighbour enlargement of top-down pixel-art game art). Output the SAME image, every pixel identical, EXCEPT the sliding OFFICES door in the east wall (x about 780..900, y about 930..1460): show it OPEN, as the SECOND image shows an open side door (it is a west-wall door; this one is its mirror on the east wall).
+
+Open: the two leaves have slid apart along the wall into pockets at each end of the door, only short stubs showing; between them, for most of the door's length, a dark gap right through the wall band (near-black with a faint cool blue tint), following the wall's lean. The frame blocks, the threshold plate, the lane line, the OFFICES sign stay exactly as they are; the small lamp below the sign glows green.
+
+Change nothing else at all. Same palette, lighting and detail level, on the 4x4 grid.

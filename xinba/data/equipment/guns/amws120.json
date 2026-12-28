@@ -1,0 +1,74 @@
+{
+  "name": "AMWS-21/120 支援突击炮 / AMWS-21/120 Support",
+  "about": "单手或背挂 / Hand or pylon · 120 mm · 6 × 9",
+  "model": "res://xinba/assets/mods/ndiv_amws120/amws120.scn",
+  "points": {
+    "muzzle": [
+      0,
+      1.6592018518518517,
+      -9.80968395061728
+    ],
+    "grip": [
+      0,
+      0.82,
+      -0.2
+    ],
+    "mag": [
+      0,
+      0.16180246913580254,
+      1.2480345679012343
+    ],
+    "mag_size": [
+      0.5594679012345678,
+      1.7113135802469133,
+      0.9214765432098764
+    ],
+    "port": [
+      0.39491851851851845,
+      1.9389358024691354,
+      -0.03545061728395066
+    ],
+    "rake": 0.26,
+    "wrist": 30.0,
+    "reload_pitch": 18.0,
+    "reload_roll": -0.74
+  },
+  "heat": {
+    "bore_y": 1.6592018518518517,
+    "bore_r": 0.2007502469135802,
+    "barrel_z": [
+      -9.80968395061728,
+      -6.255417283950616
+    ]
+  },
+  "calibre": 120,
+  "order": 46,
+  "issued": true,
+  "stats": {
+    "rate": 0.8,
+    "dmg": 50,
+    "spread": 0.001875,
+    "mag": 10,
+    "speed": 1100,
+    "pen": 1.0,
+    "reload": 3.0,
+    "spares": 3,
+    "sway": 0.0,
+    "kick": 1.25,
+    "bloom_rounds": 1,
+    "bloom": 1.0,
+    "pellets": 1
+  },
+  "modes": [
+    "AUTO",
+    "SEMI"
+  ],
+  "picker": "one_handed",
+  "sounds": {
+    "fire": "slug120b"
+  },
+  "pylon": {
+    "ok": true
+  },
+  "requires_tech": "xb_gun_amws120"
+}

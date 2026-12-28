@@ -1,0 +1,953 @@
+{
+ "room": "lobby",
+ "floor": [
+  [
+   300,
+   190,
+   920,
+   610
+  ],
+  [
+   115,
+   500,
+   1310,
+   300
+  ],
+  [
+   1220,
+   190,
+   118,
+   128
+  ]
+ ],
+ "props": [
+  {
+   "label": "MESS TABLE",
+   "kind": "furn",
+   "rect": [
+    640,
+    385,
+    253,
+    255
+   ],
+   "height": 30,
+   "facing": "S",
+   "coll": [
+    646,
+    391,
+    241,
+    243
+   ]
+  },
+  {
+   "label": "BOARD",
+   "kind": "use",
+   "rect": [
+    395,
+    225,
+    118,
+    72
+   ],
+   "height": 80,
+   "facing": "S",
+   "coll": [
+    401,
+    231,
+    106,
+    60
+   ]
+  },
+  {
+   "label": "ARCHIVE",
+   "kind": "use",
+   "rect": [
+    945,
+    190,
+    200,
+    70
+   ],
+   "height": 90,
+   "facing": "S",
+   "coll": [
+    951,
+    196,
+    188,
+    58
+   ]
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    605.5,
+    190,
+    44,
+    30
+   ],
+   "height": 56,
+   "facing": "S",
+   "coll": [
+    607.5,
+    192,
+    40,
+    26
+   ]
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    885.5,
+    190,
+    44,
+    30
+   ],
+   "height": 56,
+   "facing": "S",
+   "coll": [
+    887.5,
+    192,
+    40,
+    26
+   ]
+  },
+  {
+   "label": "sofa",
+   "kind": "furn",
+   "rect": [
+    360,
+    505,
+    85,
+    170
+   ],
+   "height": 34,
+   "facing": "W",
+   "coll": [
+    366,
+    511,
+    73,
+    158
+   ]
+  },
+  {
+   "label": "coffee table",
+   "kind": "furn",
+   "rect": [
+    190,
+    550,
+    40,
+    100
+   ],
+   "height": 18,
+   "facing": "S",
+   "coll": [
+    196,
+    556,
+    28,
+    88
+   ]
+  },
+  {
+   "label": "armchair",
+   "kind": "furn",
+   "rect": [
+    260,
+    540,
+    66,
+    120
+   ],
+   "height": 34,
+   "facing": "W",
+   "coll": [
+    266,
+    546,
+    54,
+    108
+   ]
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    115,
+    756,
+    44,
+    44
+   ],
+   "height": 40,
+   "facing": "E",
+   "coll": [
+    121,
+    762,
+    32,
+    32
+   ]
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    1365.5,
+    756,
+    44,
+    44
+   ],
+   "height": 40,
+   "facing": "N",
+   "coll": [
+    1371.5,
+    762,
+    32,
+    32
+   ]
+  },
+  {
+   "label": "PEEPMASTER",
+   "kind": "use",
+   "rect": [
+    1234,
+    222,
+    96,
+    40
+   ],
+   "height": 90,
+   "facing": "S",
+   "coll": [
+    1240,
+    228,
+    84,
+    28
+   ]
+  },
+  {
+   "label": "JUKEBOX",
+   "kind": "use",
+   "rect": [
+    1379,
+    734,
+    46,
+    46
+   ],
+   "height": 80,
+   "facing": "W",
+   "coll": [
+    1385,
+    740,
+    34,
+    34
+   ]
+  },
+  {
+   "label": "WATCH",
+   "kind": "use",
+   "rect": [
+    300,
+    190,
+    54,
+    97
+   ],
+   "height": 70,
+   "facing": "S",
+   "coll": [
+    306,
+    196,
+    42,
+    85
+   ]
+  },
+  {
+   "label": "TV",
+   "kind": "tv",
+   "rect": [
+    115,
+    616,
+    41,
+    132
+   ],
+   "height": 60,
+   "facing": "E",
+   "coll": [
+    121,
+    622,
+    29,
+    120
+   ]
+  },
+  {
+   "label": "POOL",
+   "kind": "pool",
+   "rect": [
+    1108,
+    611,
+    177,
+    89
+   ],
+   "height": 30,
+   "facing": "S",
+   "coll": [
+    1114,
+    617,
+    165,
+    77
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    733,
+    436
+   ],
+   "face": 3.141593,
+   "group": "table",
+   "approach": [
+    733,
+    366
+   ]
+  },
+  {
+   "at": [
+    803,
+    436
+   ],
+   "face": 3.141593,
+   "group": "table",
+   "approach": [
+    803,
+    366
+   ]
+  },
+  {
+   "at": [
+    674,
+    498
+   ],
+   "face": -1.570796,
+   "group": "table",
+   "approach": [
+    628,
+    498
+   ]
+  },
+  {
+   "at": [
+    674,
+    562
+   ],
+   "face": -1.570796,
+   "group": "table",
+   "approach": [
+    628,
+    562
+   ]
+  },
+  {
+   "at": [
+    861,
+    498
+   ],
+   "face": 1.570796,
+   "group": "table",
+   "approach": [
+    907,
+    498
+   ]
+  },
+  {
+   "at": [
+    861,
+    562
+   ],
+   "face": 1.570796,
+   "group": "table",
+   "approach": [
+    907,
+    562
+   ]
+  },
+  {
+   "at": [
+    733,
+    612
+   ],
+   "face": 0,
+   "group": "table",
+   "approach": [
+    733,
+    658
+   ]
+  },
+  {
+   "at": [
+    803,
+    612
+   ],
+   "face": 0,
+   "group": "table",
+   "approach": [
+    803,
+    658
+   ]
+  },
+  {
+   "at": [
+    402,
+    540
+   ],
+   "face": 1.570796,
+   "group": "sofa",
+   "approach": [
+    350,
+    540
+   ]
+  },
+  {
+   "at": [
+    402,
+    590
+   ],
+   "face": 1.570796,
+   "group": "sofa",
+   "approach": [
+    350,
+    590
+   ]
+  },
+  {
+   "at": [
+    402,
+    640
+   ],
+   "face": 1.570796,
+   "group": "sofa",
+   "approach": [
+    350,
+    640
+   ]
+  },
+  {
+   "at": [
+    293,
+    570
+   ],
+   "face": 1.570796,
+   "group": "tv",
+   "approach": [
+    253,
+    570
+   ]
+  },
+  {
+   "at": [
+    293,
+    630
+   ],
+   "face": 1.570796,
+   "group": "tv",
+   "approach": [
+    253,
+    630
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "id": "briefing",
+   "label": "BRIEFING",
+   "leads": "Briefing",
+   "side": "N",
+   "c": 773,
+   "w": 114,
+   "line": 190,
+   "heavy": false,
+   "to": "briefing",
+   "to_door": "lounge",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    716,
+    106,
+    114,
+    84
+   ],
+   "gate": [
+    726,
+    115,
+    94,
+    100
+   ],
+   "trigger": [
+    691,
+    190,
+    164,
+    60
+   ]
+  },
+  {
+   "id": "quarters",
+   "label": "QUARTERS",
+   "leads": "Quarters",
+   "side": "W",
+   "c": 568,
+   "w": 88,
+   "line": 115,
+   "heavy": false,
+   "to": "quarters",
+   "to_door": "lounge",
+   "kind": "side",
+   "dir": [
+    -1,
+    0
+   ],
+   "face": [
+    85,
+    518,
+    30,
+    100
+   ],
+   "gate": [
+    70,
+    532,
+    75,
+    72
+   ],
+   "trigger": [
+    115,
+    499,
+    60,
+    138
+   ]
+  },
+  {
+   "id": "offices",
+   "label": "OFFICES / CLASSROOM",
+   "leads": "Offices / Classroom",
+   "side": "E",
+   "c": 632,
+   "w": 124,
+   "line": 1425,
+   "heavy": false,
+   "to": "office",
+   "to_door": "offices",
+   "kind": "side",
+   "dir": [
+    1,
+    0
+   ],
+   "face": [
+    1425,
+    564,
+    30,
+    136
+   ],
+   "gate": [
+    1395,
+    578,
+    75,
+    108
+   ],
+   "trigger": [
+    1365,
+    545,
+    60,
+    174
+   ]
+  },
+  {
+   "id": "hall",
+   "label": "HALL OF HEROES",
+   "leads": "Hall Of Heroes",
+   "side": "S",
+   "c": 393,
+   "w": 120,
+   "line": 800,
+   "heavy": false,
+   "to": "hall",
+   "to_door": "lounge",
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    333,
+    796,
+    120,
+    22
+   ],
+   "gate": [
+    343,
+    775,
+    100,
+    100
+   ],
+   "trigger": [
+    308,
+    730,
+    170,
+    70
+   ]
+  },
+  {
+   "id": "hangar",
+   "label": "HANGAR",
+   "leads": "Hangar",
+   "side": "S",
+   "c": 767.5,
+   "w": 195,
+   "line": 800,
+   "heavy": true,
+   "to": "hangar",
+   "to_door": "lounge",
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    670,
+    796,
+    195,
+    22
+   ],
+   "gate": [
+    680,
+    775,
+    175,
+    100
+   ],
+   "trigger": [
+    645,
+    730,
+    245,
+    70
+   ]
+  }
+ ],
+ "uses": [
+  {
+   "label": "BOARD",
+   "at": [
+    455,
+    320
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "WATCH",
+   "at": [
+    313,
+    309
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "ARCHIVE",
+   "at": [
+    1045,
+    292
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "PEEPMASTER",
+   "at": [
+    1282,
+    296
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "JUKEBOX",
+   "at": [
+    1357,
+    757
+   ],
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   770,
+   300
+  ],
+  [
+   700,
+   320
+  ],
+  [
+   840,
+   320
+  ],
+  [
+   500,
+   450
+  ],
+  [
+   1000,
+   450
+  ],
+  [
+   520,
+   700
+  ],
+  [
+   1000,
+   720
+  ],
+  [
+   770,
+   720
+  ]
+ ],
+ "stands": [
+  {
+   "at": [
+    1155.5,
+    592.5
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1237.5,
+    592.5
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1155.5,
+    718.5
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1237.5,
+    718.5
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1082.5,
+    655.5
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1310.5,
+    655.5
+   ],
+   "kind": "pool"
+  }
+ ],
+ "name": "THE HUB, SQUARED",
+ "points": {
+  "cards": [
+   760,
+   455
+  ],
+  "watch_feet": [
+   287,
+   283
+  ],
+  "ticker": [
+   455,
+   236
+  ]
+ },
+ "seat_groups": {
+  "cards": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "tv": [
+   11,
+   12
+  ]
+ },
+ "roster_seats": [
+  3,
+  8,
+  12,
+  9,
+  6
+ ],
+ "zero_seats": {
+  "tsukikage": 0,
+  "kagari": 1,
+  "hayabusa": 2
+ },
+ "pool_scale": 0.62,
+ "pool_rack": false,
+ "tv_at": [
+  138,
+  682
+ ],
+ "keep_clear": [
+  {
+   "rect": [
+    1034,
+    532.5,
+    325,
+    246
+   ],
+   "label": "POOL: CUE ROOM (kept clear, 84 px walkways round it)"
+  }
+ ],
+ "routes": {
+  "kurenai": [
+   [
+    1346,
+    545
+   ],
+   [
+    1060,
+    545
+   ],
+   [
+    990,
+    330
+   ],
+   [
+    772,
+    240
+   ]
+  ]
+ },
+ "face_h": 200,
+ "decor": [
+  {
+   "label": "insignia",
+   "rect": [
+    695,
+    250,
+    150,
+    92
+   ]
+  }
+ ],
+ "plan": "lobby3d",
+ "editor_underlay": "res://assets/lounge/hub.png",
+ "editor_note": "draft from tools/lobby_editor/square_hub.py: open in the editor and Save to derive door / seat geometry",
+ "zones": [
+  {
+   "rect": [
+    620,
+    365,
+    293,
+    295
+   ],
+   "label": "MESS TABLE"
+  },
+  {
+   "rect": [
+    150,
+    485,
+    320,
+    210
+   ],
+   "label": "TV CORNER"
+  },
+  {
+   "rect": [
+    1060,
+    570,
+    270,
+    170
+   ],
+   "label": "POOL"
+  }
+ ],
+ "signs": [],
+ "plants": [],
+ "lamps": [],
+ "floor_marks": [],
+ "editor_notes": [],
+ "editor_sketch": [],
+ "walk_poly": [
+  [
+   300,
+   190
+  ],
+  [
+   1338,
+   190
+  ],
+  [
+   1338,
+   318
+  ],
+  [
+   1220,
+   318
+  ],
+  [
+   1220,
+   500
+  ],
+  [
+   1425,
+   500
+  ],
+  [
+   1425,
+   800
+  ],
+  [
+   115,
+   800
+  ],
+  [
+   115,
+   500
+  ],
+  [
+   300,
+   500
+  ]
+ ],
+ "art_floor": [
+  [
+   300,
+   190,
+   920,
+   610
+  ],
+  [
+   115,
+   500,
+   1310,
+   300
+  ],
+  [
+   1220,
+   190,
+   118,
+   128
+  ]
+ ],
+ "image": [
+  35,
+  -50,
+  1470,
+  960
+ ],
+ "plan_issues": [],
+ "editor": {
+  "saved": "2026-10-20T21:01:58.625Z",
+  "from": "hub_square/lobby"
+ }
+}

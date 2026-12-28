@@ -1,0 +1,113 @@
+{
+ "room": "entrance",
+ "name": "MAIN ENTRANCE",
+ "plan": "base",
+ "face_h": 340,
+ "floor": [
+  [
+   1560,
+   650,
+   450,
+   350
+  ]
+ ],
+ "props": [
+  {
+   "label": "SECURITY DESK",
+   "kind": "use",
+   "rect": [
+    1810.0,
+    710.0,
+    180.0,
+    80.0
+   ],
+   "facing": "W",
+   "height": 70
+  },
+  {
+   "label": "RECRUIT",
+   "kind": "new",
+   "rect": [
+    1580.0,
+    660.0,
+    70.0,
+    40.0
+   ],
+   "facing": "S",
+   "height": 120
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    1950.0,
+    940.0,
+    50.0,
+    50.0
+   ],
+   "facing": "S",
+   "height": 70
+  }
+ ],
+ "decor": [],
+ "zones": [],
+ "keep_clear": [],
+ "signs": [],
+ "doors": [
+  {
+   "id": "lobby",
+   "label": "LOBBY",
+   "leads": "Lobby",
+   "side": "W",
+   "c": 825,
+   "w": 220,
+   "line": 1560,
+   "h": 240,
+   "heavy": false,
+   "to": "lobby",
+   "to_door": "entrance"
+  },
+  {
+   "id": "outside",
+   "label": "OUTSIDE",
+   "leads": "Outside",
+   "side": "S",
+   "c": 1785,
+   "w": 240,
+   "line": 1000,
+   "h": 250,
+   "heavy": false,
+   "to": "outside",
+   "to_door": ""
+  }
+ ],
+ "seats": [],
+ "stands": [],
+ "uses": [
+  {
+   "at": [
+    1760,
+    750
+   ],
+   "label": "SECURITY DESK",
+   "kind": "use"
+  },
+  {
+   "at": [
+    1615,
+    760
+   ],
+   "label": "RECRUIT",
+   "kind": "new"
+  }
+ ],
+ "spawns": [
+  [
+   1710,
+   900
+  ]
+ ],
+ "plants": [],
+ "lamps": [],
+ "floor_marks": []
+}

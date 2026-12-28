@@ -1,0 +1,11 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_class_good. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "yashiro",
+   "en": "All right, sit down. That much, and half asleep. I'm not sure whether to be impressed or to worry about the ones who stayed awake.",
+   "ja": "はい、座っていいですよ。半分寝ていて、それだけ答えられるなんて。感心するべきか、起きていた人たちを心配するべきか、迷いますね。",
+   "vo": "i2_class_good_01"
+  }
+ ]
+}

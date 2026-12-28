@@ -1,0 +1,130 @@
+{
+ "title": "TRAILER STILL jump_fire",
+ "about": "Tsukikage hanging in the air on her jets, firing down",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "tsukikage",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "KAGEROU SLATE",
+   "number": 2,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      26,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "jump",
+     "pitch": -12,
+     "roll": 8
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      26,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 220,
+   "area": [
+    260,
+    90
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -120
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -114
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 1.0,
+   "do": "boost",
+   "actor": "tsukikage",
+   "dur": 1.8
+  },
+  {
+   "t": 1.2,
+   "do": "fire",
+   "actor": "tsukikage",
+   "target": [
+    0,
+    0,
+    -110
+   ],
+   "dur": 1.6,
+   "rate": 14,
+   "spread": 25
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    18,
+    22,
+    24
+   ],
+   "look": [
+    0,
+    34,
+    0
+   ],
+   "fov": 46,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    18,
+    22,
+    24
+   ],
+   "look": [
+    0,
+    34,
+    0
+   ],
+   "fov": 46,
+   "roll": 0
+  }
+ ]
+}

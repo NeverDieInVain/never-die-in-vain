@@ -1,0 +1,888 @@
+{
+ "_doc": "LASERJAGD - ANIME (docs/laserjagd_anime.md): LASERJAGD (NEW)'s stages, packs and director (copied from data/sorties/laserjagd_v2), with: THE NEAR FIELD on (laser_near: on the legs or skimming inside skim_r of a living Laser-class, feet on the ground a target inside kill_r), one Laser-class cluster of 15-20 (laser_cluster, rolled from the seed), mostly Tank-class (Soldier-class about 1 % of every mix, the rest Tank-class; beta.mix_cap warrior 0.01 on every grade), a flat hidden grade roll (the flight's experience doesn't weight it: war is random), and the Heavy / Fort-class odds in data/sorties/strains.json. Still to come (the plan's order): the flight of 8, the Destroyer packs and hunter-killers, the satellite fix beat, the per-factor dice.",
+ "id": "laserjagd_anime",
+ "base": "laserjagd",
+ "stages": [
+  {
+   "id": "start",
+   "name": "LAUNCH AND TRANSIT",
+   "variants": [
+    "pad",
+    "farp"
+   ]
+  },
+  {
+   "id": "push",
+   "name": "PUSH",
+   "variants": [
+    "contested"
+   ]
+  },
+  {
+   "id": "arty",
+   "name": "ARTILLERY",
+   "variants": [
+    "guns"
+   ],
+   "_doc": "Always yes (the Developer 2026-10-25: \"always have artillery firing a mix of anti-laser rounds and high explosive\"): the fire mission (AL rounds, then HE) on the Laser-class area as the flight closes, the support on the herd being hunted, the line's guns in a hold. none is retired."
+  },
+  {
+   "id": "kill",
+   "name": "KILL",
+   "variants": [
+    "assault"
+   ]
+  },
+  {
+   "id": "exit",
+   "name": "GET CLEAR",
+   "variants": [
+    "bomb",
+    "hold",
+    "late"
+   ],
+   "_doc": "bomb: get clear, the bombers on time. hold: briefed: the bombers late, a short hold (2:00 / 2:15 / 2:30) with the relief and resupply. late: the A / S surprise: briefed as on time, then the bombers are late and it's the same hold."
+  },
+  {
+   "id": "rtb",
+   "name": "RTB",
+   "variants": [
+    "home"
+   ]
+  }
+ ],
+ "retired": {
+  "arty:none": "guns"
+ },
+ "_retired_doc": "Variants out of the rolls (SortieGen.unretire): a roll naming one flies its stand-in. (Its own, so LASERJAGD's FIND / ARTILLERY map isn't inherited.)",
+ "abort_stages": [
+  "start",
+  "push",
+  "arty",
+  "kill"
+ ],
+ "subrolls": {
+  "nest_site": "role:nest_sites"
+ },
+ "briefing_open": [
+  {
+   "line": "sj_b_open",
+   "title": "OPERATION: LASERJAGD",
+   "cam": {
+    "fit": [
+     "role:start.this",
+     "role:nest.sector"
+    ],
+    "pad": 1500
+   },
+   "params": [
+    "FLIGHT"
+   ],
+   "do": [
+    {
+     "t": "mark",
+     "at": "role:start.this",
+     "kind": "base",
+     "label": "TAKA FLIGHT",
+     "keep": true
+    },
+    {
+     "t": "area",
+     "id": "sector",
+     "at": "role:nest.sector",
+     "r": 2600,
+     "label": "LASER-CLASS WAVE (TRACKED)",
+     "col": "laser",
+     "delay": 1.0,
+     "keep": true
+    },
+    {
+     "t": "route",
+     "id": "march",
+     "pts": [
+      "role:nest.sector",
+      "role:front.c"
+     ],
+     "col": "laser",
+     "dashed": true,
+     "label": "ON THE MOVE: MARCHING ON {front_name}",
+     "label_at": 0,
+     "delay": 2.0,
+     "secs": 2.0
+    }
+   ]
+  },
+  {
+   "line": "sj_b_track",
+   "title": "SATELLITES: TRACKING THE AREA",
+   "cam": {
+    "fit": [
+     "role:front.c",
+     "role:nest.sector"
+    ],
+    "pad": 1500
+   },
+   "do": [
+    {
+     "t": "note",
+     "id": "n_sat",
+     "at": "role:nest.sector",
+     "text": "SATELLITES TRACKING THE WAVE\nTHE GUNS GO IN ON THE AREA\nA GROUP THAT FIRES IS MARKED",
+     "dx": 120,
+     "dy": -60,
+     "col": "cyan",
+     "delay": 0.8
+    }
+   ]
+  }
+ ],
+ "wave_line": {
+  "rank_at": [
+   "role:front.assault",
+   "role:front.assault_far",
+   "role:push.valley.1"
+  ],
+  "half_w": 2800.0,
+  "rz": 150.0,
+  "keep_clear": [
+   "role:front.c",
+   "role:front.hold",
+   "role:exit.extract_alt"
+  ],
+  "carpet_after": 0.0,
+  "valley_gap": 900.0,
+  "_doc": "No standing broad front (the waves are the director's): the carpet's ranks at these places, its rows up the valley, every director wave in its sweep (SortieGen._wave_line rank_at)."
+ },
+ "director": {
+  "_doc": "THE WAVE DIRECTOR (scripts/wave_director.gd): the pool (pool formations of count BETA, exactly `destroyers` Destroyer-class each, the rest the mix), the cap the audit holds every wave to, the roll speed, and per PACE (a beat's \"director\"): first (s), every (s), waves (most), max_alive (the director's BETA within 1.5 km of the target before the next waits), toward (line / hold / objective), from (ahead: formed up ahead of the flight; else beyond the target), quiet_every / quiet (a lull after every n waves), calls ({n: line}). The grade's \"director\" keys go over these.",
+  "pool": 6,
+  "count": 150,
+  "destroyers": 2,
+  "rx": 200.0,
+  "rz": 110.0,
+  "mix": {
+   "tank": 0.91,
+   "warrior": 0.01,
+   "grappler": 0.08
+  },
+  "cap": 5,
+  "speed": 15.0,
+  "park": "role:nest.deep",
+  "pace": {
+   "push": {
+    "first": 6.0,
+    "every": 35.0,
+    "waves": 2,
+    "max_alive": 800,
+    "toward": "line",
+    "from": "ahead",
+    "calls": {
+     "1": "st_sj_02_contact"
+    }
+   },
+   "kill": {
+    "first": 30.0,
+    "every": 70.0,
+    "waves": 1,
+    "max_alive": 800,
+    "toward": "objective",
+    "calls": {
+     "1": "st_sj_03_more"
+    }
+   },
+   "hold": {
+    "first": 1.0,
+    "every": 28.0,
+    "waves": 4,
+    "max_alive": 850,
+    "toward": "hold",
+    "quiet_every": 2,
+    "quiet": 12.0,
+    "calls": {
+     "2": "st_sj_ln_more",
+     "3": "st_sj_03_more"
+    }
+   }
+  },
+  "trickle": {
+   "_doc": "THE REINFORCEMENT TRICKLE (the Developer 2026-10-26: \"more BETA spawning in during a grind to replace those that are dying, so you can't just safely kill everything and then finally get to the Laser-class\"; scripts/wave_director.gd _trickle_tick, docs/laserjagd_v2.md \"THE KILL PRESSURE\"): while the objective's Laser-class live (the push and the kill), small pool formations (pool x count BETA, exactly `destroyers` Destroyer-class each, the rest the mix) are sent into the herd round the Laser-class group nearest the lead from deep behind it: one every `every` s, plus one for every `count` of the herd killed x refill[the kill's doctrine] (a grind that kills from stand-off sees the herd refill at about its kill rate). They form up `out` m behind the group from the flight, at least `clear` m from every pilot and out of every human's sight where the land allows (else over 3.4 km off), and run in at `speed` m/s; none while `max_near` of the director's and the herd's BETA are within `near_r` m of the group. The grade's keys go over these.",
+   "pool": 8,
+   "count": 60,
+   "destroyers": 0,
+   "rx": 90.0,
+   "rz": 55.0,
+   "mix": {
+    "tank": 0.91,
+    "warrior": 0.01,
+    "grappler": 0.08
+   },
+   "first": 5.0,
+   "every": 28.0,
+   "refill": {
+    "grind": 0.85,
+    "strike": 0.4,
+    "": 0.6
+   },
+   "speed": 26.0,
+   "clear": 2600.0,
+   "out": [
+    1700.0,
+    2400.0
+   ],
+   "max_near": 900,
+   "near_r": 1200.0
+  },
+  "packs": {
+   "_doc": "THE PACKS (WaveDirector._packs_tick, docs/laserjagd_anime.md; the Developer 2026-10-27): small formations with a goal. ram: a Destroyer-class pack at the nearest TSF. line: one running down at the line. hunt: a HUNTER-KILLER, Grappler- and Tank-class with 1-2 Destroyer-class, at the nearest TSF. Each forms up over the horizon like a wave; its call goes out once it's within call_r of the flight. Per pace: first (s in), every (s), most (packs), order (types, in turn). Destroyer-class a pack stay under the cap (5). Doubled 2026-10-27 (the Developer: 'double the amount of destroyers'): twice the packs a stage, twice as often; each pack still small (MISSION_RULES 3.1: many separate charges, never a wall).",
+   "types": {
+    "ram": {
+     "pool": 6,
+     "count": 3,
+     "destroyers": 3,
+     "rx": 40.0,
+     "rz": 30.0,
+     "speed": 22.0,
+     "goal": "ram",
+     "call": "st_sj_cp_kp_charge",
+     "call_r": 1800.0
+    },
+    "line": {
+     "pool": 4,
+     "count": 4,
+     "destroyers": 4,
+     "rx": 50.0,
+     "rz": 30.0,
+     "speed": 20.0,
+     "goal": "line"
+    },
+    "hunt": {
+     "pool": 6,
+     "count": 40,
+     "destroyers": 2,
+     "mix": {
+      "tank": 0.69,
+      "grappler": 0.3,
+      "warrior": 0.01
+     },
+     "rx": 70.0,
+     "rz": 45.0,
+     "speed": 18.0,
+     "goal": "hunt",
+     "call": "st_sj_02_contact",
+     "call_r": 3000.0
+    }
+   },
+   "pace": {
+    "push": {
+     "first": 15.0,
+     "every": 20.0,
+     "most": 6,
+     "order": [
+      "ram",
+      "hunt",
+      "line"
+     ]
+    },
+    "kill": {
+     "first": 15.0,
+     "every": 22.5,
+     "most": 4,
+     "order": [
+      "hunt",
+      "ram"
+     ]
+    },
+    "hold": {
+     "first": 12.0,
+     "every": 20.0,
+     "most": 4,
+     "order": [
+      "line",
+      "ram"
+     ]
+    }
+   }
+  },
+  "dust": 0.5
+ },
+ "grades": {
+  "order": [
+   "D",
+   "C",
+   "B",
+   "A",
+   "S"
+  ],
+  "default": "B",
+  "D": {
+   "allowed": false,
+   "why": "Laserjagd is never easy",
+   "desc": "Not offered: a Laser-class hunt is never easy."
+  },
+  "C": {
+   "allowed": true,
+   "tier": "hard",
+   "desc": "Full support: the guns (AL rounds and high explosive), the short run from the FARP most times, eight Laser-class, small waves and the bombers on time most times. Still a real fight.",
+   "desc_ja": "全面支援：砲兵（AL弾と榴弾）、多くは前進補給点からの短い進出、レーザー級8体、小規模な波、多くは爆撃隊も時間通り。それでも本物の戦闘。",
+   "weights": {
+    "start": {
+     "farp": 3,
+     "pad": 1
+    },
+    "push": {
+     "contested": 1
+    },
+    "arty": {
+     "guns": 1
+    },
+    "kill": {
+     "assault": 1
+    },
+    "exit": {
+     "bomb": 3,
+     "hold": 1
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "nest_groups": {
+    "2": 1
+   },
+   "nest": {
+    "mix": {
+     "tank": 0.93,
+     "warrior": 0.01,
+     "grappler": 0.05,
+     "destroyer": 0.01
+    },
+    "count": 0.9
+   },
+   "laser": {
+    "recharge": 18.0,
+    "charge": 3.0
+   },
+   "march": {
+    "speed": 5.0,
+    "surge_speed": 6.0
+   },
+   "nest_support": {
+    "arty": [
+     "guns"
+    ],
+    "secs": 90.0,
+    "r": 120.0,
+    "back": 140.0,
+    "danger": 260.0
+   },
+   "hold_timer": {
+    "exit_hold": 120
+   },
+   "beta": {
+    "count": 0.85,
+    "speed": 1.0,
+    "assault": 1.0,
+    "mix_cap": {
+     "warrior": 0.01
+    }
+   },
+   "director": {
+    "pool": 5,
+    "count": 324,
+    "destroyers": 4,
+    "shields": {
+     "g": 10,
+     "d": 0
+    },
+    "trickle": {
+     "every": 25.2,
+     "refill": {
+      "grind": 0.7,
+      "strike": 0.35,
+      "": 0.5
+     }
+    }
+   }
+  },
+  "B": {
+   "allowed": true,
+   "tier": "harder",
+   "desc": "The pad or the FARP, eight or twelve Laser-class, the guns, moderate waves; the bombers may be late, and then you hold the line for two minutes with backup coming.",
+   "desc_ja": "飛行場か前進補給点、レーザー級8〜12体、砲兵あり、中程度の波。爆撃隊が遅れれば、援軍を待ちながら二分間防衛線を守る。",
+   "weights": {
+    "start": {
+     "pad": 1,
+     "farp": 1
+    },
+    "push": {
+     "contested": 1
+    },
+    "arty": {
+     "guns": 1
+    },
+    "kill": {
+     "assault": 1
+    },
+    "exit": {
+     "bomb": 1,
+     "hold": 1
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "nest_groups": {
+    "2": 1
+   },
+   "nest": {
+    "mix": {
+     "tank": 0.925,
+     "warrior": 0.01,
+     "grappler": 0.053,
+     "destroyer": 0.009
+    },
+    "count": 1.05
+   },
+   "laser": {
+    "recharge": 15.0,
+    "charge": 2.75
+   },
+   "march": {
+    "speed": 5.5,
+    "surge_speed": 7.0
+   },
+   "nest_support": {
+    "arty": [
+     "guns"
+    ],
+    "secs": 45.0,
+    "r": 140.0,
+    "back": 140.0,
+    "danger": 260.0
+   },
+   "hold_timer": {
+    "exit_hold": 120
+   },
+   "beta": {
+    "count": 1.0,
+    "speed": 1.0,
+    "assault": 1.0,
+    "mix_cap": {
+     "warrior": 0.01
+    }
+   },
+   "director": {
+    "pool": 6,
+    "count": 392,
+    "destroyers": 5,
+    "shields": {
+     "g": 10,
+     "d": 0
+    },
+    "trickle": {
+     "every": 19.6,
+     "refill": {
+      "grind": 0.85,
+      "strike": 0.4,
+      "": 0.6
+     }
+    }
+   }
+  },
+  "A": {
+   "allowed": true,
+   "tier": "brutal",
+   "desc": "Dangerous: the long run most times, twelve Laser-class, the guns, big waves and one Destroyer-class charge at the line. Expect to hold for the bombers, and expect one surprise. Death likely.",
+   "desc_ja": "危険：多くは長距離進出、レーザー級12体、砲兵あり、大きな波、防衛線への突撃級の突撃が一度。爆撃隊を待つ持久を覚悟し、不測の事態が一つある。死亡の公算大。",
+   "weights": {
+    "start": {
+     "pad": 2,
+     "farp": 1
+    },
+    "push": {
+     "contested": 1
+    },
+    "arty": {
+     "guns": 1
+    },
+    "kill": {
+     "assault": 1
+    },
+    "exit": {
+     "bomb": 1,
+     "hold": 2,
+     "late": 1
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "nest_groups": {
+    "2": 1
+   },
+   "nest": {
+    "mix": {
+     "tank": 0.91,
+     "warrior": 0.01,
+     "grappler": 0.07,
+     "destroyer": 0.008
+    },
+    "count": 1.2
+   },
+   "laser": {
+    "recharge": 12.0,
+    "charge": 2.5
+   },
+   "march": {
+    "speed": 6.0,
+    "surge_speed": 8.0
+   },
+   "nest_support": {
+    "arty": [
+     "guns"
+    ],
+    "secs": 30.0,
+    "r": 150.0,
+    "back": 140.0,
+    "danger": 260.0
+   },
+   "hold_timer": {
+    "exit_hold": 135
+   },
+   "ambush": {
+    "chance": 0.3,
+    "when": "exit:hold"
+   },
+   "beta": {
+    "count": 1.0,
+    "speed": 1.0,
+    "assault": 1.0,
+    "mix_cap": {
+     "warrior": 0.01
+    }
+   },
+   "director": {
+    "pool": 7,
+    "count": 459,
+    "destroyers": 5,
+    "shields": {
+     "g": 12,
+     "d": 0
+    },
+    "trickle": {
+     "every": 15.4,
+     "destroyers": 1,
+     "refill": {
+      "grind": 1.0,
+      "strike": 0.5,
+      "": 0.7
+     }
+    },
+    "setpiece": {
+     "pace": "hold",
+     "after": 50.0,
+     "toward": "hold",
+     "line": "st_cw_cp_charge",
+     "ln": "st_cw_ln_charge",
+     "count": 40,
+     "destroyers": 10,
+     "rx": 160.0,
+     "rz": 90.0,
+     "mix": {
+      "grappler": 0.5,
+      "tank": 0.5
+     }
+    }
+   }
+  },
+  "S": {
+   "allowed": true,
+   "tier": "brutal",
+   "desc": "Aces only: the long run, twelve Laser-class that recharge fast, the biggest waves, a Destroyer-class charge at the line, and only a thin relief flight, late, to help you hold. One surprise.",
+   "desc_ja": "エース専用：長距離進出、再照射の速いレーザー級12体、最大の波、防衛線への突撃級の突撃、持久には遅れて来る少数の援軍のみ。不測の事態が一つ。",
+   "weights": {
+    "start": {
+     "pad": 1
+    },
+    "push": {
+     "contested": 1
+    },
+    "arty": {
+     "guns": 1
+    },
+    "kill": {
+     "assault": 1
+    },
+    "exit": {
+     "hold": 1,
+     "late": 1
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "nest_groups": {
+    "2": 1
+   },
+   "nest": {
+    "mix": {
+     "tank": 0.9,
+     "warrior": 0.01,
+     "grappler": 0.083,
+     "destroyer": 0.007
+    },
+    "count": 1.35
+   },
+   "laser": {
+    "recharge": 10.0,
+    "charge": 2.2
+   },
+   "march": {
+    "speed": 6.5,
+    "surge_speed": 9.0,
+    "surge_r": 1600.0
+   },
+   "hold_timer": {
+    "exit_hold": 150
+   },
+   "ambush": {
+    "chance": 0.4,
+    "when": "exit:hold"
+   },
+   "beta": {
+    "count": 1.1,
+    "speed": 1.08,
+    "assault": 1.15,
+    "mix_cap": {
+     "warrior": 0.01
+    }
+   },
+   "director": {
+    "pool": 8,
+    "count": 405,
+    "destroyers": 5,
+    "pace": {
+     "hold": {
+      "waves": 3,
+      "every": 32.0
+     }
+    },
+    "shields": {
+     "g": 12,
+     "d": 0
+    },
+    "trickle": {
+     "every": 12.6,
+     "destroyers": 1,
+     "refill": {
+      "grind": 1.15,
+      "strike": 0.6,
+      "": 0.8
+     }
+    },
+    "setpiece": {
+     "pace": "hold",
+     "after": 45.0,
+     "toward": "hold",
+     "line": "st_cw_cp_charge",
+     "ln": "st_cw_ln_charge",
+     "count": 50,
+     "destroyers": 14,
+     "rx": 180.0,
+     "rz": 90.0,
+     "mix": {
+      "grappler": 0.5,
+      "tank": 0.5
+     }
+    }
+   }
+  }
+ },
+ "tier_name": " - %s TIER",
+ "grade_roll": {
+  "_doc": "LASERJAGD - ANIME: the grade is a hidden dice roll, flat at every experience (the Developer 2026-10-27: 'war is random'); no guardrails. The debrief's final grade still adds the hardship (a Fort-class lifts it). THE ROLLED GRADE (the Developer 2026-10-26: \"if it's 4 rookies there is almost no chance of an S tier roll\"; scripts/sortie_grade.gd, docs/laserjagd_v2.md): the board offers no DIFFICULTY for this sortie; the leader's prime rolls it from the flight's experience. Each pilot in the sortie (the humans' own pilots, the AI wing) scores class_pts[class] + sorties_pts x min(sorties / sorties_full, 1) + kills_pts x min(kills / kills_full, 1); the flight's score is the average of its mean and its median over score_full (0 = four fresh rookies, 1 = four aces), so one ace among three rookies lifts it a bit, not to the top. The weights are interpolated between the 'curve' rows by that score, then the guardrails multiply them: 'streak' (this sortie's last flight was A / S: a downweight, not a ban), 'loss' (the base's last sortie lost someone), 'new' (a pilot in their first sorties: by the share of the flight that is new). Never D (not in the curve). --sortie-grade= still forces one.",
+  "class_pts": {
+   "ROOKIE": 0.0,
+   "PILOT": 1.0,
+   "VETERAN": 2.0,
+   "ACE": 3.0,
+   "KENSEI": 3.5
+  },
+  "sorties_pts": 0.5,
+  "sorties_full": 20,
+  "kills_pts": 0.25,
+  "kills_full": 600,
+  "score_full": 3.0,
+  "curve": [
+   [
+    0.0,
+    {
+     "C": 0.3,
+     "B": 0.35,
+     "A": 0.23,
+     "S": 0.12
+    }
+   ],
+   [
+    1.0,
+    {
+     "C": 0.3,
+     "B": 0.35,
+     "A": 0.23,
+     "S": 0.12
+    }
+   ]
+  ]
+ },
+ "intel": {
+  "_doc": "Kuze's threat estimate in the briefing (after the opener): the rolled grade's level most of the time, one level lower on 'understate' odds (intelligence is honest but not perfect; never higher than the truth). Each level's line (with its _v2) and its fact.",
+  "levels": {
+   "C": "light",
+   "B": "moderate",
+   "A": "heavy",
+   "S": "very_heavy"
+  },
+  "order": [
+   "light",
+   "moderate",
+   "heavy",
+   "very_heavy"
+  ],
+  "understate": 0.2,
+  "steps": {
+   "light": {
+    "line": "sj_b_intel_light",
+    "en": "INTEL: A LIGHT WAVE EXPECTED",
+    "ja": "情報：小規模な群れを予想",
+    "note": "INTEL ESTIMATE: LIGHT"
+   },
+   "moderate": {
+    "line": "sj_b_intel_moderate",
+    "en": "INTEL: A MODERATE WAVE EXPECTED",
+    "ja": "情報：中規模な群れを予想",
+    "note": "INTEL ESTIMATE: MODERATE"
+   },
+   "heavy": {
+    "line": "sj_b_intel_heavy",
+    "en": "INTEL: A HEAVY WAVE EXPECTED",
+    "ja": "情報：大規模な群れを予想",
+    "note": "INTEL ESTIMATE: HEAVY"
+   },
+   "very_heavy": {
+    "line": "sj_b_intel_very_heavy",
+    "en": "INTEL: A VERY HEAVY WAVE EXPECTED",
+    "ja": "情報：極めて大規模な群れを予想",
+    "note": "INTEL ESTIMATE: VERY HEAVY"
+   }
+  }
+ },
+ "hardship": {
+  "_doc": "THE FINAL GRADE (the Developer 2026-10-26: \"a B that got the late bombers and an ambush is graded A\"; scripts/sortie_grade.gd): the debrief grades the sortie by how hard it turned out. Each reason the roll had that actually happened in flight (its 'beat' reached, 'after' s into it) adds its points; every 'step' points (by the rolled grade) lifts the grade one letter, up to S. Conditions on the roll: 'pick' stage:variant, 'sub' (a true sub-roll), 'sub_eq' [name, value], 'strain' (heavy / fort, 'both' counts for each), 'setpiece' (the grade's director has the Destroyer-class charge), 'grades' (only at these). The rewards (data/sortie_payout.json) pay by the final grade.",
+  "step": {
+   "C": 2.0,
+   "B": 2.0,
+   "A": 3.0
+  },
+  "reasons": [
+   {
+    "id": "late",
+    "en": "BOMBERS LATE",
+    "pts": 1.0,
+    "pick": "exit:late",
+    "beat": "exit_late"
+   },
+   {
+    "id": "hold",
+    "en": "HELD THE LINE",
+    "pts": 1.0,
+    "pick": "exit:hold",
+    "beat": "exit_hold"
+   },
+   {
+    "id": "ambush",
+    "en": "CONVOY AMBUSHED",
+    "pts": 1.0,
+    "sub": "ambush",
+    "beat": "exit_hold"
+   },
+   {
+    "id": "charge",
+    "en": "DESTROYER-CLASS CHARGE",
+    "pts": 1.0,
+    "setpiece": true,
+    "beat": "exit_hold",
+    "after": 45.0
+   },
+   {
+    "id": "big",
+    "en": "THREE LASER-CLASS GROUPS",
+    "pts": 0.5,
+    "sub_eq": [
+     "nest_groups",
+     3
+    ],
+    "grades": [
+     "B"
+    ]
+   },
+   {
+    "id": "heavy",
+    "en": "HEAVY LASER-CLASS",
+    "pts": 1.0,
+    "strain": "heavy"
+   },
+   {
+    "id": "fort",
+    "en": "FORT-CLASS",
+    "pts": 1.0,
+    "strain": "fort"
+   }
+  ]
+ },
+ "laser_near": {
+  "skim_r": 1500.0,
+  "kill_r": 100.0,
+  "skim_feet": 3.0
+ },
+ "laser_cluster": [
+  9,
+  11
+ ],
+ "laser_cluster_herd": 0.3,
+ "sat_fix": {
+  "_doc": "THE SATELLITE FIX (StorySortie._sat_tick, docs/laserjagd_anime.md): s into the push (seeded in the range) the satellites fix the main cluster: it's on the HUD (reveal 'satellite'), CP says so, and the fire plan (AL then HE, timed off the flight's ETA) is armed from then.",
+  "at": [
+   18.0,
+   35.0
+  ],
+  "line": "st_aj_cp_satfix2"
+ },
+ "sea": {
+  "_doc": "THE SEA (WaveDirector._sea_tick, docs/laserjagd_anime.md; the Developer 2026-10-27): loose bands down the whole valley from 2.5 km past the Nakamura Line to 1.5 km past the Laser-class cluster, 1.3 km across, marching on the line; within env_r of the flight env_share of them swing round its flanks and rear (env_ring m out) at env_k their pace and close in. Recycled to the far end out of sight.",
+  "bands": 44,
+  "count": [
+   60,
+   160
+  ],
+  "rx": 110.0,
+  "rz": 70.0,
+  "speed": [
+   4.0,
+   7.0
+  ],
+  "mix": {
+   "tank": 0.85,
+   "grappler": 0.12,
+   "warrior": 0.01,
+   "destroyer": 0.02
+  },
+  "near": 2500.0,
+  "far": 1500.0,
+  "width": 2200.0,
+  "env_r": 1800.0,
+  "env_share": 0.4,
+  "env_ring": 450.0,
+  "env_k": 1.6,
+  "dust": 0.3
+ }
+}

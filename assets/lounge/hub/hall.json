@@ -1,0 +1,117 @@
+{
+ "room": "hall",
+ "variant": "hub",
+ "source": "scripts/lounge.gd @ bc723e4a (the original hub lobby)",
+ "tex": "res://assets/lounge/hall.png",
+ "image": [
+  0,
+  0,
+  1536,
+  1024
+ ],
+ "floor": [
+  [
+   200,
+   525,
+   1140,
+   250
+  ]
+ ],
+ "props": [
+  {
+   "label": "BENCH",
+   "rect": [
+    615,
+    565,
+    310,
+    70
+   ],
+   "coll": [
+    615,
+    565,
+    310,
+    70
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    700,
+    613
+   ],
+   "face": 0.0,
+   "group": "seat",
+   "approach": null
+  },
+  {
+   "at": [
+    770,
+    613
+   ],
+   "face": 0.0,
+   "group": "seat",
+   "approach": null
+  },
+  {
+   "at": [
+    840,
+    613
+   ],
+   "face": 0.0,
+   "group": "seat",
+   "approach": null
+  }
+ ],
+ "doors": [
+  {
+   "id": "lounge",
+   "label": "LOUNGE",
+   "kind": "front",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    690,
+    815,
+    165,
+    120
+   ],
+   "gate": [
+    705,
+    770,
+    135,
+    140
+   ],
+   "trigger": [
+    705,
+    770,
+    135,
+    140
+   ],
+   "to": "lounge",
+   "to_door": "hall"
+  }
+ ],
+ "uses": [
+  {
+   "label": "WALL OF NAMES",
+   "at": [
+    770,
+    540
+   ],
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   772,
+   700
+  ]
+ ],
+ "stands": [],
+ "plan_issues": [],
+ "name": "THE HALL OF HEROES",
+ "bare_patch": true
+}

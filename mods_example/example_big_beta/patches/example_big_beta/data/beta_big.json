@@ -1,0 +1,32 @@
+{
+	"big": {
+		"example_burrower": {
+			"from": "tunneler",
+			"name": "BURROWER",
+			"tint": "8a6f9c",
+			"hp": 2200,
+			"size": 0.7,
+			"batch": 10,
+			"batch_gap_s": 3,
+			"total": 80,
+			"alive_max": 60
+		},
+		"example_whipper": {
+			"from": "spitter",
+			"name": "WHIPPER",
+			"tint": "7fa35c",
+			"speed": 14,
+			"spit": 0,
+			"whip_range": 110,
+			"range_min": 40,
+			"range_max": 90
+		},
+		"example_fogger": {
+			"from": "artillery",
+			"name": "FOGGER",
+			"gas": 0,
+			"smoke": 1,
+			"shell_dmg": 10
+		}
+	}
+}

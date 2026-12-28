@@ -1,0 +1,34 @@
+{
+ "items": [
+  {
+   "name": "portrait5-hair-fbob",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the short layered bob of the third attached image: a straight heavy fringe down to the eyebrows, the sides falling straight to the jaw, smooth and neat. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-f-20261102173419.png",
+    "docs/art/pilots/set4/meshy_views/hair_bob_front.png"
+   ]
+  },
+  {
+   "name": "portrait5-hair-fponytail",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the high ponytail of the third attached image: the hair drawn back smoothly and tied high at the back of the crown, the tail visible behind the head, a side-swept fringe and short strands in front of the ears. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-f-20261102173419.png",
+    "docs/art/pilots/set4/meshy_views/hair_ponytail_front.png"
+   ]
+  },
+  {
+   "name": "portrait5-hair-mcrewcut",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the short military crew cut of the third attached image: about 2 cm on top brushed slightly up at the front, tapered very short at the sides and back. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-m-20261102173421.png",
+    "docs/art/pilots/set4/meshy_views/mhair_crewcut_front.png"
+   ]
+  }
+ ]
+}

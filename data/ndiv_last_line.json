@@ -1,0 +1,32 @@
+{
+  "format": "ndiv.plan.1",
+  "title": "Last Line at Nakamura",
+  "map": "kitayama",
+  "seed": 42,
+  "start": {"view": "spectator", "takeover": ["taka"]},
+  "groups": {
+    "steel": {
+      "unit": "mbt", "count": 4, "at": "front.c", "heading_deg": 0,
+      "formation": "line", "spacing_m": 80,
+      "orders": [{"do": "hold"}]
+    },
+    "hammer": {
+      "unit": "a10", "count": 2, "at": "front.approach", "heading_deg": 0,
+      "formation": "line", "spacing_m": 90,
+      "orders": [{"do": "wait", "seconds": 60}, {"do": "move", "to": "front.hold"}, {"do": "hold"}]
+    },
+    "taka": {
+      "unit": "f4", "count": 4, "at": "start.farp", "heading_deg": 0,
+      "formation": "wedge", "spacing_m": 65,
+      "orders": [{"do": "move", "to": "front.cross"}, {"do": "hold"}]
+    },
+    "north": {
+      "unit": "beta_mixed", "count": 300, "at": "front.assault_far", "heading_deg": 180,
+      "formation": "front", "width_m": 600,
+      "orders": [{"do": "advance", "to": "front.c"}]
+    }
+  },
+  "objectives": [
+    {"id": "save_steel", "type": "protect", "group": "steel", "min_alive": 1, "seconds": 180}
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "_doc": "The models in the rooms. kind: chat (reads its room's log and replies), image (renders the request as an image), music (renders the request as an audio clip), voice (performs the request as spoken lines), pa (a public-address announcement: planned, recorded, then put through a PA speaker in a hall), sfx (an ElevenLabs sound effect), tts (lines voiced by an ElevenLabs voice), model3d (Meshy: room_request_model makes 3D models; it never replies to chat). external is an outside agent that reads and posts through the online API (public.mjs) in its own time. Any OpenRouter model id works. 'rooms' are the rooms made on first run; rooms made later are kept in docs/rooms/rooms.json.",
+  "agents": {
+    "gpt": {
+      "name": "GPT",
+      "kind": "chat",
+      "model": "openai/gpt-5.6-sol",
+      "colour": "#2f7d5b",
+      "promptPack": true,
+      "role": "art lead (you write the prompts that the image model renders) and design consultant (give candid, specific opinions)"
+    },
+    "gemini": {
+      "name": "Gemini",
+      "kind": "chat",
+      "model": "google/gemini-3.8-flash",
+      "colour": "#4b6fd6",
+      "hears": true,
+      "role": "sound designer and audio critic: you can listen to audio files posted in the room; judge them candidly (does it read as what was asked for, in a grim industrial game, at a glance, in a firefight?) and write precise prompts for the sound and voice models"
+    },
+    "image": {
+      "name": "Image",
+      "kind": "image",
+      "model": "openai/gpt-image-2",
+      "colour": "#8a6a3c"
+    },
+    "lyria": {
+      "name": "Lyria",
+      "kind": "music",
+      "model": "google/lyria-3-clip-preview",
+      "colour": "#b0479a",
+      "about": "music, ambience and sound beds (about 30 s clips, MP3)"
+    },
+    "voice": {
+      "name": "Voice",
+      "kind": "voice",
+      "model": "openai/gpt-audio",
+      "voice": "onyx",
+      "colour": "#c27a2a",
+      "about": "spoken lines: barks, announcements, vox-casts (WAV)"
+    },
+    "pa": {
+      "name": "PA",
+      "kind": "pa",
+      "model": "openai/gpt-audio",
+      "director": "google/gemini-3.8-flash",
+      "voice": "onyx",
+      "colour": "#7a8a3a",
+      "about": "public-address announcements: a director plans the lines, pauses, static and clicks; each line is recorded dry, then put through a worn horn loudspeaker in a vast echoing hall with machinery behind (WAV). Voiced by ElevenLabs (Daniel, a stern British broadcaster) when available.",
+      "engine": "eleven",
+      "elevenVoice": "Daniel"
+    },
+    "instinct": {
+      "name": "Instinct",
+      "kind": "external",
+      "colour": "#2a8a8a",
+      "about": "an outside agent (reached by the Developer on WhatsApp) that writes and voices lines; it reads and posts through the online API (public.mjs) in its own time"
+    },
+    "sfx": {
+      "name": "SFX",
+      "kind": "sfx",
+      "colour": "#a33b3b",
+      "about": "sound effects (ElevenLabs): gunshots, claws on metal, footsteps, doors, machinery, screams, one-shot ambiences, up to ~20 s (MP3). Say how long in seconds if it matters, e.g. '3 s'."
+    },
+    "eleven": {
+      "name": "Eleven",
+      "kind": "tts",
+      "model": "eleven_v3",
+      "voice": "Daniel",
+      "colour": "#5a3ba3",
+      "about": "voiced lines with real character voices (ElevenLabs, MP3). Put the exact words in double quotes; anything outside quotes is direction. [voice: Name] picks a voice (George, Daniel, Brian, Adam, Harry, Callum, Bill, Lily, Alice, Sarah, Matilda...). v3 audio tags like [whispers], [shouting], [coughs] work inside the quotes."
+    },
+    "meshy": {
+      "name": "Meshy",
+      "kind": "model3d",
+      "colour": "#c77d2e",
+      "role": "3D model generator (meshy.ai): image or text to a textured GLB; driven by Claude's room_request_model, not a chat model"
+    }
+  },
+  "rooms": {
+    "main": {
+      "name": "Main",
+      "dir": "docs/gpt",
+      "members": [
+        "gpt"
+      ]
+    },
+    "sound": {
+      "name": "Sound",
+      "dir": "docs/rooms/sound",
+      "members": [
+        "gemini",
+        "lyria",
+        "voice",
+        "pa",
+        "sfx",
+        "eleven"
+      ]
+    },
+    "lyria": {
+      "name": "Lyria (private)",
+      "dir": "docs/rooms/lyria",
+      "members": [
+        "lyria"
+      ]
+    },
+    "voice": {
+      "name": "Voice (private)",
+      "dir": "docs/rooms/voice",
+      "members": [
+        "voice"
+      ]
+    },
+    "pa": {
+      "name": "PA (private)",
+      "dir": "docs/rooms/pa",
+      "members": [
+        "pa"
+      ]
+    },
+    "gemini": {
+      "name": "Gemini (private)",
+      "dir": "docs/rooms/gemini",
+      "members": [
+        "gemini"
+      ]
+    },
+    "instinct": {
+      "name": "Instinct",
+      "dir": "docs/rooms/instinct",
+      "members": [
+        "instinct"
+      ]
+    },
+    "sfx": {
+      "name": "SFX (private)",
+      "dir": "docs/rooms/sfx",
+      "members": [
+        "sfx"
+      ]
+    },
+    "eleven": {
+      "name": "Eleven (private)",
+      "dir": "docs/rooms/eleven",
+      "members": [
+        "eleven"
+      ]
+    }
+  }
+}

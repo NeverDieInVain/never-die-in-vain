@@ -1,0 +1,172 @@
+{
+ "resolve": "anchor",
+ "layers": [
+  {
+   "suffix": "state",
+   "doc": "every member variable, constant, enum, signal and inner class (Lead)",
+   "take": [
+    "vars",
+    "consts",
+    "enums",
+    "signals",
+    "classes"
+   ]
+  },
+  {
+   "suffix": "core",
+   "doc": "shared story helpers: places, radio queue, HUD, small lookups, and whatever the sections share",
+   "rest": true
+  },
+  {
+   "suffix": "music",
+   "doc": "story music: preload, start, per-beat",
+   "ranges": [
+    [
+     2358,
+     2445
+    ]
+   ]
+  },
+  {
+   "suffix": "route",
+   "doc": "flight plan, route chain, lead path, overshoot and the PLAN lead mode",
+   "ranges": [
+    [
+     7689,
+     7956
+    ],
+    [
+     8302,
+     8505
+    ]
+   ]
+  },
+  {
+   "suffix": "groups",
+   "doc": "BETA group advance, creep, surge and the march",
+   "ranges": [
+    [
+     5206,
+     5440
+    ],
+    [
+     5688,
+     5872
+    ]
+   ]
+  },
+  {
+   "suffix": "lead",
+   "doc": "moving the lead point and its pace",
+   "ranges": [
+    [
+     4545,
+     4752
+    ],
+    [
+     4915,
+     5205
+    ]
+   ]
+  },
+  {
+   "suffix": "follow",
+   "doc": "follow/slave, easy follow and drills",
+   "ranges": [
+    [
+     3623,
+     4070
+    ]
+   ]
+  },
+  {
+   "suffix": "rescue",
+   "doc": "reinforcements and rescues",
+   "ranges": [
+    [
+     6125,
+     6320
+    ]
+   ]
+  },
+  {
+   "suffix": "deaths",
+   "doc": "scripted deaths and kills: gallop, blind, blow, mop, shred, laser kills, jump wrecks, depot blast",
+   "ranges": [
+    [
+     5872,
+     6124
+    ],
+    [
+     6598,
+     7160
+    ],
+    [
+     3184,
+     3290
+    ],
+    [
+     3001,
+     3050
+    ]
+   ]
+  },
+  {
+   "suffix": "doctrine",
+   "doc": "the kill doctrine (kd_*)",
+   "ranges": [
+    [
+     7957,
+     8300
+    ]
+   ]
+  },
+  {
+   "suffix": "endings",
+   "doc": "protection, last stand, disabled, after death, epilogue and the end",
+   "ranges": [
+    [
+     2572,
+     2990
+    ]
+   ]
+  },
+  {
+   "suffix": "debug",
+   "doc": "debug presets and skips, audits and logs, test hooks and the --auto=story autopilot",
+   "ranges": [
+    [
+     8506,
+     8904
+    ],
+    [
+     8905,
+     9300
+    ],
+    [
+     1103,
+     1376
+    ],
+    [
+     4753,
+     4914
+    ],
+    [
+     7150,
+     7176
+    ]
+   ]
+  }
+ ],
+ "leaf": {
+  "names": [
+   "setup",
+   "update",
+   "_init",
+   "_cue",
+   "_enter",
+   "_next",
+   "_cue_due"
+  ]
+ }
+}

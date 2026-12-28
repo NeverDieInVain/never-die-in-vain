@@ -1,0 +1,907 @@
+{
+ "_doc": "REFUGEE EXTRACTION as a modular sortie (docs/sortie_modules.md; compiled by scripts/sortie_gen.gd, run by scripts/story.gd in sortie mode with scripts/story_sortie.gd's extras and scripts/evac.gd's evacuation). Written by tools/sortie/gen_refugee.py: edit that and re-run it. Places are role:town.<path>, the rolled town's (the zone role table's \"evac\" block).",
+ "id": "refugee",
+ "stages": [
+  {
+   "id": "start",
+   "name": "START",
+   "variants": [
+    "pad",
+    "farp",
+    "station"
+   ]
+  },
+  {
+   "id": "town",
+   "name": "TOWN",
+   "variants": [
+    "large",
+    "small",
+    "port"
+   ]
+  },
+  {
+   "id": "threat",
+   "name": "THREAT",
+   "variants": [
+    "one",
+    "two",
+    "sea"
+   ]
+  },
+  {
+   "id": "support",
+   "name": "SUPPORT",
+   "variants": [
+    "both",
+    "army",
+    "guns",
+    "none"
+   ]
+  },
+  {
+   "id": "comp",
+   "name": "COMPLICATION",
+   "variants": [
+    "none",
+    "breakdown",
+    "bridge",
+    "lasers",
+    "trapped",
+    "grapplers"
+   ]
+  },
+  {
+   "id": "exit",
+   "name": "EXIT",
+   "variants": [
+    "last",
+    "ships",
+    "fallback"
+   ]
+  },
+  {
+   "id": "rtb",
+   "name": "RTB",
+   "variants": [
+    "home"
+   ]
+  }
+ ],
+ "_grades_doc": "The DIFFICULTY grades (the board's D/C/B/A/S row; docs/sortie_modules.md): each allowed grade's tier word, threat band, per-stage weights (a variant missing from a stage's table: never at that grade), BETA knobs (count, speed, assault) and the evacuation's knobs (evac: civ_k the town's civilians, time_k the evacuation's length: longer is harder). D is offered here: the gentle one (a small town, one axis, help, little going wrong) - still a real fight.",
+ "grades": {
+  "order": [
+   "D",
+   "C",
+   "B",
+   "A",
+   "S"
+  ],
+  "default": "B",
+  "D": {
+   "allowed": true,
+   "tier": "hard",
+   "min_threat": 2,
+   "max_threat": 8,
+   "desc": "The gentle one: a small town, one axis, the army and the guns with you, little going wrong. Smaller herds. Still a fight.",
+   "desc_ja": "穏やかな任務：小さな町、一方向からの敵、陸軍と砲兵の支援、想定外は少なめ。群れも小さい。それでも戦闘だ。",
+   "weights": {
+    "start": {
+     "station": 3,
+     "farp": 2
+    },
+    "town": {
+     "small": 3,
+     "large": 1
+    },
+    "threat": {
+     "one": 1
+    },
+    "support": {
+     "both": 3,
+     "army": 2
+    },
+    "comp": {
+     "none": 3,
+     "breakdown": 1,
+     "trapped": 1
+    },
+    "exit": {
+     "last": 2,
+     "fallback": 2
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "beta": {
+    "count": 0.65,
+    "speed": 1.0,
+    "assault": 1.0,
+    "mix_cap": {
+     "destroyer": 0.015,
+     "grappler": 0.04
+    },
+    "groups": {
+     "charge": {
+      "count": 0.6,
+      "mix": {
+       "destroyer": 0.25,
+       "tank": 0.55,
+       "warrior": 0.2
+      }
+     },
+     "last_charge": {
+      "count": 0.6,
+      "mix": {
+       "destroyer": 0.25,
+       "tank": 0.55,
+       "warrior": 0.2
+      }
+     },
+     "rear": {
+      "lasers": 0
+     },
+     "last_ambush": {
+      "count": 0.6
+     },
+     "ev_dd": {
+      "count": 1.0,
+      "mix": {
+       "destroyer": 1.0
+      }
+     },
+     "ev_lz": {
+      "lasers": 3
+     }
+    }
+   },
+   "evac": {
+    "civ_k": 0.85,
+    "time_k": 0.9,
+    "bus_hp": 1.6,
+    "escort_ambush": 0.6,
+    "escort_stall": false,
+    "lull_every": 85.0,
+    "lull_s": 40.0,
+    "lull_first": 70.0,
+    "lull_board": 2.0,
+    "events": {
+     "n": [
+      1,
+      1
+     ],
+     "w": {
+      "relief": 4,
+      "destroyers": 1
+     }
+    }
+   }
+  },
+  "C": {
+   "allowed": true,
+   "tier": "hard",
+   "min_threat": 4,
+   "max_threat": 10,
+   "desc": "Support likely, one axis most of the time, a complication now and then.",
+   "desc_ja": "支援はおおむねあり。多くは一方向。時折、想定外の事態。",
+   "weights": {
+    "start": {
+     "farp": 3,
+     "station": 2,
+     "pad": 1
+    },
+    "town": {
+     "small": 2,
+     "large": 2,
+     "port": 1
+    },
+    "threat": {
+     "one": 3,
+     "two": 1
+    },
+    "support": {
+     "both": 2,
+     "army": 2,
+     "guns": 1
+    },
+    "comp": {
+     "none": 2,
+     "breakdown": 2,
+     "bridge": 1,
+     "trapped": 2
+    },
+    "exit": {
+     "last": 2,
+     "ships": 1,
+     "fallback": 2
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "beta": {
+    "count": 0.8,
+    "speed": 1.0,
+    "assault": 1.0,
+    "mix_cap": {
+     "destroyer": 0.02,
+     "grappler": 0.05
+    },
+    "groups": {
+     "charge": {
+      "count": 0.6,
+      "mix": {
+       "destroyer": 0.32,
+       "tank": 0.5,
+       "warrior": 0.18
+      }
+     },
+     "last_charge": {
+      "count": 0.6,
+      "mix": {
+       "destroyer": 0.32,
+       "tank": 0.5,
+       "warrior": 0.18
+      }
+     },
+     "rear": {
+      "lasers": 1
+     },
+     "last_ambush": {
+      "count": 0.8
+     },
+     "ev_dd": {
+      "count": 1.0,
+      "mix": {
+       "destroyer": 1.0
+      }
+     },
+     "ev_lz": {
+      "lasers": 3
+     }
+    }
+   },
+   "evac": {
+    "civ_k": 1.0,
+    "time_k": 1.0,
+    "bus_hp": 1.3,
+    "escort_ambush": 0.8,
+    "escort_stall": true,
+    "lull_every": 95.0,
+    "lull_s": 34.0,
+    "lull_first": 75.0,
+    "lull_board": 1.9,
+    "events": {
+     "n": [
+      1,
+      2
+     ],
+     "w": {
+      "relief": 3,
+      "destroyers": 2,
+      "lasers": 1
+     }
+    }
+   }
+  },
+  "B": {
+   "allowed": true,
+   "tier": "harder",
+   "min_threat": 7,
+   "max_threat": 13,
+   "desc": "Anything can come up: two axes or the sea, thin support, something going wrong.",
+   "desc_ja": "何が起きてもおかしくない：二方向や海からの上陸、手薄な支援、想定外の事態。",
+   "weights": {
+    "start": {
+     "pad": 2,
+     "farp": 2,
+     "station": 1
+    },
+    "town": {
+     "large": 2,
+     "small": 1,
+     "port": 2
+    },
+    "threat": {
+     "one": 2,
+     "two": 2,
+     "sea": 2
+    },
+    "support": {
+     "both": 1,
+     "army": 2,
+     "guns": 2,
+     "none": 1
+    },
+    "comp": {
+     "none": 1,
+     "breakdown": 2,
+     "bridge": 2,
+     "lasers": 1,
+     "trapped": 2,
+     "grapplers": 1
+    },
+    "exit": {
+     "last": 3,
+     "ships": 2,
+     "fallback": 2
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "beta": {
+    "count": 1.0,
+    "speed": 1.0,
+    "assault": 1.0,
+    "mix_cap": {
+     "destroyer": 0.03
+    },
+    "groups": {
+     "charge": {
+      "count": 0.8,
+      "mix": {
+       "destroyer": 0.45,
+       "tank": 0.4,
+       "warrior": 0.15
+      }
+     },
+     "last_charge": {
+      "count": 0.8,
+      "mix": {
+       "destroyer": 0.45,
+       "tank": 0.4,
+       "warrior": 0.15
+      }
+     },
+     "br_charge": {
+      "mix": {
+       "destroyer": 0.8,
+       "tank": 0.2
+      }
+     },
+     "ev_dd": {
+      "count": 1.0,
+      "mix": {
+       "destroyer": 1.0
+      }
+     },
+     "ev_lz": {
+      "lasers": 4
+     },
+     "q_street1": {
+      "count": 1.1
+     },
+     "q_street2": {
+      "count": 1.1
+     },
+     "q_quay1": {
+      "count": 1.1
+     },
+     "q_quay2": {
+      "count": 1.1
+     },
+     "q_bay": {
+      "count": 1.1
+     }
+    }
+   },
+   "evac": {
+    "civ_k": 1.0,
+    "time_k": 1.0,
+    "bus_hp": 1.0,
+    "escort_ambush": 1.0,
+    "escort_stall": true,
+    "lull_every": 110.0,
+    "lull_s": 28.0,
+    "lull_first": 80.0,
+    "lull_board": 1.8,
+    "relief": [
+     [
+      "mbt",
+      1
+     ],
+     [
+      "ifv",
+      2
+     ],
+     [
+      "jeep",
+      1
+     ]
+    ],
+    "events": {
+     "n": [
+      1,
+      2
+     ],
+     "w": {
+      "relief": 1,
+      "destroyers": 3,
+      "lasers": 2
+     }
+    }
+   }
+  },
+  "A": {
+   "allowed": true,
+   "tier": "brutal",
+   "min_threat": 10,
+   "max_threat": 16,
+   "desc": "The bad roll: the big towns, two axes or the sea, little or no help, Laser-class or Grappler-class in it. Bigger herds.",
+   "desc_ja": "悪い目：大きな町、二方向か海から、支援はほぼなし、レーザー級か要撃級。群れも大きい。",
+   "weights": {
+    "start": {
+     "pad": 3,
+     "farp": 1,
+     "station": 1
+    },
+    "town": {
+     "large": 2,
+     "port": 3,
+     "small": 1
+    },
+    "threat": {
+     "one": 1,
+     "two": 3,
+     "sea": 3
+    },
+    "support": {
+     "army": 1,
+     "guns": 2,
+     "none": 3
+    },
+    "comp": {
+     "breakdown": 2,
+     "bridge": 2,
+     "lasers": 3,
+     "trapped": 2,
+     "grapplers": 3
+    },
+    "exit": {
+     "last": 3,
+     "ships": 2,
+     "fallback": 1
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "beta": {
+    "count": 1.2,
+    "speed": 1.0,
+    "assault": 1.0,
+    "groups": {
+     "last_ambush": {
+      "count": 1.3
+     },
+     "ev_dd": {
+      "count": 1.0,
+      "mix": {
+       "destroyer": 1.0
+      }
+     },
+     "ev_lz": {
+      "lasers": 4
+     },
+     "q_street1": {
+      "count": 1.4
+     },
+     "q_street2": {
+      "count": 1.4
+     },
+     "q_quay1": {
+      "count": 1.4
+     },
+     "q_quay2": {
+      "count": 1.4
+     },
+     "q_bay": {
+      "count": 1.4
+     }
+    }
+   },
+   "evac": {
+    "civ_k": 1.1,
+    "time_k": 1.08,
+    "bus_hp": 0.9,
+    "escort_ambush": 1.3,
+    "escort_stall": true,
+    "lull_every": 130.0,
+    "lull_s": 18.0,
+    "lull_first": 90.0,
+    "lull_board": 1.5,
+    "release_k": 0.66,
+    "relief": [
+     [
+      "mbt",
+      1
+     ],
+     [
+      "ifv",
+      2
+     ],
+     [
+      "jeep",
+      1
+     ]
+    ],
+    "events": {
+     "n": [
+      2,
+      3
+     ],
+     "w": {
+      "relief": 0.5,
+      "destroyers": 4,
+      "lasers": 3
+     }
+    }
+   }
+  },
+  "S": {
+   "allowed": true,
+   "tier": "brutal",
+   "min_threat": 12,
+   "desc": "No help, the worst town, the worst way in, the worst thing going wrong, the biggest herds. A massacre waiting to happen.",
+   "desc_ja": "支援なし、最悪の町、最悪の侵攻路、最悪の想定外、最大の群れ。虐殺の一歩手前。",
+   "weights": {
+    "start": {
+     "pad": 3,
+     "station": 1
+    },
+    "town": {
+     "large": 2,
+     "port": 3
+    },
+    "threat": {
+     "two": 2,
+     "sea": 3
+    },
+    "support": {
+     "guns": 1,
+     "none": 4
+    },
+    "comp": {
+     "breakdown": 1,
+     "bridge": 1,
+     "lasers": 3,
+     "grapplers": 3
+    },
+    "exit": {
+     "last": 3,
+     "ships": 2
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "beta": {
+    "count": 1.45,
+    "speed": 1.05,
+    "assault": 1.0,
+    "groups": {
+     "last_ambush": {
+      "count": 1.6
+     },
+     "ev_dd": {
+      "count": 0.92,
+      "mix": {
+       "destroyer": 1.0
+      }
+     },
+     "ev_lz": {
+      "lasers": 5
+     },
+     "q_street1": {
+      "count": 1.5
+     },
+     "q_street2": {
+      "count": 1.5
+     },
+     "q_quay1": {
+      "count": 1.5
+     },
+     "q_quay2": {
+      "count": 1.5
+     },
+     "q_bay": {
+      "count": 1.5
+     }
+    }
+   },
+   "evac": {
+    "civ_k": 1.2,
+    "time_k": 1.15,
+    "bus_hp": 0.8,
+    "escort_ambush": 1.6,
+    "escort_stall": true,
+    "lull_every": 150.0,
+    "lull_s": 13.0,
+    "lull_first": 100.0,
+    "lull_board": 1.4,
+    "release_k": 0.72,
+    "early_go": false,
+    "events": {
+     "n": [
+      2,
+      3
+     ],
+     "w": {
+      "destroyers": 3,
+      "lasers": 3
+     }
+    }
+   }
+  }
+ },
+ "abort_stages": [
+  "start",
+  "town",
+  "threat",
+  "support",
+  "comp",
+  "exit"
+ ],
+ "_evac_names_doc": "The evacuation's words the packs take as {key}, by road; a town's own (the zone role table's evac.<kind>.names: Minato, by sea) over them (scripts/sortie_gen.gd).",
+ "evac_names": {
+  "evac_watch": "KILL WHAT COMES - WATCH THE CONVOYS",
+  "evac_guard": "THE ROAD - DON'T LET THEM AT THE CONVOYS",
+  "hold_obj": "HOLD {town_name}",
+  "hold2_obj": "HOLD {town_name} - THEY'RE COMING HARDER",
+  "hold_label": "HOLD",
+  "trapped_key": "KILL THE PACK AT THEM - THEY'LL RUN FOR THE BUSES"
+ },
+ "objective": {
+  "kind": "evac",
+  "min_saved": 0.6,
+  "_doc": "The sortie's objective for its mission status (scripts/mission_status.gd): the evacuation ran to its end with the flight on station (not withdrawn) and at least 60% of the town got out (Evac.objective_done)."
+ },
+ "generic_alias": {},
+ "evac": {
+  "bus_cap": 60,
+  "truck_cap": 40,
+  "fig_budget": 760,
+  "breakdown_s": 70.0,
+  "name": "{town_name}",
+  "name_ja": "{town_name_ja}",
+  "c": "role:town.c",
+  "r": "role:town.r",
+  "muster": "role:town.muster",
+  "lot": "role:town.lot",
+  "districts": "role:town.districts",
+  "routes": "role:town.routes",
+  "exit": "role:town.exit",
+  "axes": "role:town.axes",
+  "hold": "role:town.hold",
+  "breakdown": "role:town.breakdown",
+  "bridge": "role:town.bridge",
+  "trapped": "role:town.trapped"
+ },
+ "mission": {
+  "zone": "kitayama",
+  "weather": "overcast",
+  "player_wing": "TAKA",
+  "generated_wing": true,
+  "propellant_capacity": 100.0,
+  "steps": [
+   "DEPLOY",
+   "THE TOWN",
+   "HOLD",
+   "THE WAY OUT"
+  ],
+  "briefer": {
+   "name": "COL. KUZE",
+   "portrait": "hq"
+  },
+  "params": [
+   [
+    "FLIGHT",
+    "Taka Flight: four TSF"
+   ],
+   [
+    "PROPELLANT",
+    "One tank, no resupply. Bingo is called on the flight's lowest tank: recalled means leaving the town"
+   ],
+   [
+    "CHAFF",
+    "1 load per pilot (Y)"
+   ]
+  ],
+  "_formations_doc": "A rear guard far up the main axis: three Laser-class whose sight lines put a ceiling over the town (fly high over the streets and they'll see you); every stage's own BETA come from its pack.",
+  "formations": [
+   {
+    "group": "rear",
+    "at": "role:town.axes.main.from",
+    "rx": 180.0,
+    "rz": 140.0,
+    "count": 70,
+    "lasers": 3,
+    "laser_spread": 60.0,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.6,
+     "warrior": 0.4
+    }
+   }
+  ],
+  "allies": [],
+  "defences": {
+   "_doc": "The army's line behind the town (the convoys drive through it to safety): a two-row fire trench.",
+   "seed": 43,
+   "garrison": "full",
+   "lines": [
+    {
+     "line": "role:front.line",
+     "front": "role:front.front_dir",
+     "depth": 2,
+     "row_gap": 70,
+     "comm_every": 280,
+     "bunkers": 4,
+     "pillboxes": 2,
+     "ammo": 2,
+     "searchlights": 900,
+     "guns": [
+      {
+       "type": "hmg",
+       "count": 10
+      },
+      {
+       "type": "autocannon",
+       "count": 4
+      },
+      {
+       "type": "heavy",
+       "count": 2
+      },
+      {
+       "type": "mortar",
+       "count": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "story": {
+  "title": "TAKA FLIGHT",
+  "flight_name": "TAKA",
+  "debrief_title": "REFUGEE EXTRACTION",
+  "player_label": "04",
+  "sortie": true,
+  "player_spot": [
+   0.0,
+   0.0
+  ],
+  "beta_speed": 1.0,
+  "radio_tail": 0.35,
+  "queue_expire": 25.0,
+  "death_debrief": 9.0,
+  "death_cams": true,
+  "flight": [],
+  "flight_slots": {
+   "01": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "02": [
+    -80.0,
+    0.0,
+    70.0
+   ],
+   "03": [
+    80.0,
+    0.0,
+    70.0
+   ]
+  },
+  "flight_flanks": {
+   "01": [
+    0.0,
+    0.0,
+    -40.0
+   ],
+   "02": [
+    -90.0,
+    0.0,
+    10.0
+   ],
+   "03": [
+    90.0,
+    0.0,
+    10.0
+   ]
+  },
+  "laser_far": {
+   "from": 8000.0,
+   "min_elev_deg": 0.07,
+   "earth_k": 1.333
+  },
+  "follow": {
+   "who": "01",
+   "r": 900.0,
+   "back_r": 400.0,
+   "after": 8.0,
+   "every": 12.0,
+   "forgive": 60.0,
+   "say": [
+    "st_sj_01_form_a",
+    "st_sj_01_form_b",
+    "st_sj_01_form_c"
+   ],
+   "slave": {
+    "say": "st_sj_01_slave",
+    "release": "",
+    "label": "TAKA 01",
+    "min": 6.0,
+    "max": 40.0,
+    "hold": 1.5
+   }
+  },
+  "success_endings": [
+   "L",
+   "S",
+   "F"
+  ],
+  "_success_doc": "Story-side endings (the grade is MissionStatus's from Evac.objective_done and the losses): L the last convoy escorted (out or lost), S the ships sailed, F held then fell back. X: withdrawn before the evacuation was done (the town abandoned). Dying is dying."
+ },
+ "briefing_open": [
+  {
+   "line": "rf_b_open",
+   "title": "REFUGEE EXTRACTION - {town_name}",
+   "cam": {
+    "fit": [
+     "role:start.this",
+     "role:town.c"
+    ],
+    "pad": 1500
+   },
+   "params": [
+    "FLIGHT"
+   ],
+   "do": [
+    {
+     "t": "mark",
+     "at": "role:town.c",
+     "kind": "cp",
+     "label": "{town_name}",
+     "keep": true
+    },
+    {
+     "t": "area",
+     "id": "town",
+     "at": "role:town.c",
+     "r": 700,
+     "label": "EVACUATING",
+     "col": "cyan",
+     "delay": 0.8,
+     "keep": true
+    }
+   ]
+  }
+ ],
+ "briefing_close": [
+  {
+   "line": "rf_b_fuel",
+   "title": "PROPELLANT - AND WHAT BINGO MEANS",
+   "params": [
+    "PROPELLANT",
+    "CHAFF"
+   ]
+  },
+  {
+   "line": "rf_b_close",
+   "title": "GO",
+   "secs": 5.0
+  }
+ ],
+ "_weathers_doc": "The sky is rolled per sortie (SortieGen subs.weather, scripts/weather.gd presets; the Developer 2026-10-13: vary things up: moody sunsets, gloomy overcast and rain).",
+ "weathers": {
+  "clear": 3,
+  "overcast": 4,
+  "dusk": 2,
+  "rain": 2
+ }
+}

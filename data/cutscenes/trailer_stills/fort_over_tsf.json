@@ -1,0 +1,119 @@
+{
+ "title": "TRAILER STILL fort_over_tsf",
+ "about": "a Fort-class over Ibuki's machine, her firing up at it",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "f1",
+   "kind": "fort",
+   "mid": 32,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -30
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibuki",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "IMPERIAL WHITE",
+   "number": 7,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      20
+     ],
+     "face": "yaw",
+     "yaw": 180,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      20
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 1.2,
+   "do": "fire",
+   "actor": "ibuki",
+   "target": {
+    "actor": "f1",
+    "offset": [
+     0,
+     26,
+     0
+    ]
+   },
+   "dur": 1.6,
+   "rate": 14,
+   "spread": 4
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    12,
+    4,
+    50
+   ],
+   "look": [
+    0,
+    30,
+    -20
+   ],
+   "fov": 50,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    12,
+    4,
+    50
+   ],
+   "look": [
+    0,
+    30,
+    -20
+   ],
+   "fov": 50,
+   "roll": 0
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "name": "military_dusk",
+ "source": "docs/media/iso_style_frames/a-military-dusk.png",
+ "environment": [
+  "#000000",
+  "#0a0f19",
+  "#0f1722",
+  "#161b25",
+  "#072732",
+  "#1b212b",
+  "#212730",
+  "#09333e",
+  "#272b33",
+  "#0f3843",
+  "#2e2f34",
+  "#393232",
+  "#35373f",
+  "#404148",
+  "#4d4748",
+  "#2e5753",
+  "#544f50",
+  "#595557",
+  "#625956",
+  "#775a41",
+  "#6a605d",
+  "#6d6f5a",
+  "#79706b",
+  "#a19975"
+ ],
+ "accents": {
+  "lamp": "#e4a040",
+  "gold": "#aa7e3c",
+  "teal": "#4d8e94",
+  "green": "#2a3919",
+  "navy": "#252d3b",
+  "red": "#773536",
+  "light": "#fdeab2"
+ },
+ "note": "Rooms, props and tiles use ONLY these colours. Characters keep their own hair/livery colours (outside this palette)."
+}

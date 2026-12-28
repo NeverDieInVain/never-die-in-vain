@@ -1,0 +1,235 @@
+{
+ "room": "office",
+ "floor": [
+  [
+   240,
+   280,
+   1120,
+   520
+  ]
+ ],
+ "props": [
+  {
+   "label": "DESK",
+   "kind": "use",
+   "rect": [
+    580,
+    350,
+    330,
+    100
+   ],
+   "facing": "S",
+   "height": 95
+  },
+  {
+   "label": "her chair",
+   "kind": "furn",
+   "rect": [
+    720,
+    296,
+    50,
+    48
+   ],
+   "facing": "S",
+   "height": 60
+  },
+  {
+   "label": "chair",
+   "kind": "furn",
+   "rect": [
+    640,
+    470,
+    34,
+    34
+   ],
+   "facing": "N",
+   "height": 45
+  },
+  {
+   "label": "chair",
+   "kind": "furn",
+   "rect": [
+    830,
+    470,
+    34,
+    34
+   ],
+   "facing": "N",
+   "height": 45
+  },
+  {
+   "label": "flag",
+   "kind": "furn",
+   "rect": [
+    500,
+    290,
+    50,
+    40
+   ],
+   "facing": "S",
+   "height": 180
+  },
+  {
+   "label": "flag",
+   "kind": "furn",
+   "rect": [
+    960,
+    290,
+    50,
+    40
+   ],
+   "facing": "S",
+   "height": 180
+  },
+  {
+   "label": "bookcase",
+   "kind": "furn",
+   "rect": [
+    245,
+    300,
+    60,
+    200
+   ],
+   "facing": "E",
+   "height": 190
+  },
+  {
+   "label": "cabinets",
+   "kind": "furn",
+   "rect": [
+    245,
+    520,
+    60,
+    200
+   ],
+   "facing": "E",
+   "height": 110
+  },
+  {
+   "label": "map table",
+   "kind": "furn",
+   "rect": [
+    1240,
+    320,
+    110,
+    230
+   ],
+   "facing": "W",
+   "height": 45
+  },
+  {
+   "label": "coffee table",
+   "kind": "furn",
+   "rect": [
+    1050,
+    620,
+    60,
+    120
+   ],
+   "facing": "S",
+   "height": 25
+  },
+  {
+   "label": "sofa",
+   "kind": "furn",
+   "rect": [
+    1135,
+    600,
+    90,
+    170
+   ],
+   "facing": "W",
+   "height": 40
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    1296,
+    300,
+    50,
+    50
+   ],
+   "facing": "S",
+   "height": 60
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    1158,
+    670
+   ],
+   "face": 1.570796,
+   "group": "sofa",
+   "approach": null
+  },
+  {
+   "at": [
+    1158,
+    740
+   ],
+   "face": 1.570796,
+   "group": "sofa",
+   "approach": null
+  }
+ ],
+ "doors": [
+  {
+   "id": "offices",
+   "label": "OFFICES",
+   "leads": "Offices",
+   "side": "S",
+   "c": 736.0,
+   "w": 108,
+   "line": 800,
+   "heavy": false,
+   "to": "lounge",
+   "to_door": "offices"
+  }
+ ],
+ "uses": [
+  {
+   "label": "DESK",
+   "at": [
+    745,
+    480
+   ],
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   736,
+   760
+  ]
+ ],
+ "stands": [],
+ "name": "THE C.O.'S OFFICE",
+ "face_h": 200,
+ "plan": "lobby3d",
+ "decor": [
+  {
+   "label": "window strip",
+   "rect": [
+    560,
+    260,
+    360,
+    20
+   ],
+   "line": 280
+  },
+  {
+   "label": "rug",
+   "rect": [
+    560,
+    530,
+    380,
+    200
+   ]
+  }
+ ],
+ "zones": [],
+ "signs": [],
+ "lamps": []
+}

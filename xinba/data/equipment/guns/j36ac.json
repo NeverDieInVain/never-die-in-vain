@@ -1,0 +1,77 @@
+{
+  "model": "res://xinba/assets/mods/ndiv_j36ac/j36ac.scn",
+  "points": {
+    "muzzle": [
+      0.0,
+      1.45662,
+      -6.14464
+    ],
+    "mag": [
+      0.0,
+      -0.1631,
+      1.18425
+    ],
+    "grip": [
+      0,
+      0.82,
+      -0.2
+    ],
+    "port": [
+      0.36,
+      1.39,
+      0.46
+    ],
+    "mag_size": [
+      0.42,
+      1.12,
+      1.13
+    ],
+    "rake": 0.386,
+    "wrist": 30.0,
+    "reload_pitch": 18.0,
+    "reload_roll": -0.74,
+    "muzzle2": [
+      0.0,
+      0.65779,
+      -5.22265
+    ]
+  },
+  "heat": {
+    "barrel_z": [
+      -6.14464,
+      -4.9046
+    ],
+    "bore_y": 1.45662,
+    "bore_r": 0.155
+  },
+  "name": "歼-36 双管突击炮 / J-36 AC",
+  "calibre": 36,
+  "order": 34,
+  "issued": true,
+  "about": "中系 · 高速重弹  ·  3 级 / CN · Heavy penetrator  ·  Tier 3 · 36 / 120 mm · 1700",
+  "stats": {
+    "rate": 16.8,
+    "dmg": 2.28,
+    "spread": 0.004125,
+    "mag": 1700,
+    "speed": 1304,
+    "pen": 0,
+    "reload": 2.138312,
+    "spares": 1,
+    "sway": 0.035344,
+    "kick": 0.733388,
+    "bloom_rounds": 28,
+    "bloom": 6.66666667,
+    "pellets": 1
+  },
+  "modes": [
+    "AUTO",
+    "SEMI",
+    "BURST"
+  ],
+  "picker": "one_handed",
+  "pylon": {
+    "ok": true
+  },
+  "requires_tech": "xb_gun_j36ac"
+}

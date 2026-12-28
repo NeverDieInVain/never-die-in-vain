@@ -1,0 +1,96 @@
+wing_panic_flying.log:DEBUG SCENE wing_panic_flying: PANIC: A WINGMATE STILL FLYING (2 BETA groups, 2 wing, 6 triggers)
+wing_panic_flying.log:DEBUG SCENE: 24 warrior brought in (group 0)
+wing_panic_flying.log:DEBUG SCENE: 6 tank brought in (group 1)
+wing_panic_flying.log:DEBUG SCENE trigger 3.0 s: panic wing:2
+wing_panic_flying.log:PANICLOG 02 sd refused: not cornered (agl 0.0, thrust 1.00): retreat
+wing_panic_flying.log:RETREAT 02 (stress 0, 0 BETA within 60 m, latched 0, torso 150, arms 100/100)
+wing_panic_flying.log:DEBUG SCENE trigger 3.0 s: panic wing:3
+wing_panic_flying.log:PANICLOG 03 sdeject refused: not cornered (agl 0.0, thrust 1.00): retreat
+wing_panic_flying.log:RETREAT 03 (stress 0, 0 BETA within 60 m, latched 0, torso 150, arms 100/100)
+wing_panic_flying.log:DEBUG SCENE trigger 4.0 s: check wing:2
+wing_panic_flying.log:PANICTEST wing_panic_flying 02 PASS: panic 'retreat', phase mech, alive true, cause '', countdown -1.0, agl 24.6, cornered false, arms 100/100
+wing_panic_flying.log:DEBUG SCENE trigger 4.0 s: check wing:3
+wing_panic_flying.log:PANICTEST wing_panic_flying 03 PASS: panic 'retreat', phase mech, alive true, cause '', countdown -1.0, agl 24.1, cornered false, arms 100/100
+wing_panic_flying.log:DEBUG SCENE trigger 14.0 s: check wing:2
+wing_panic_flying.log:PANICTEST wing_panic_flying 02 PASS: panic 'retreat', phase mech, alive true, cause '', countdown -1.0, agl 23.6, cornered false, arms 100/100
+wing_panic_flying.log:DEBUG SCENE trigger 14.0 s: check wing:3
+wing_panic_flying.log:PANICTEST wing_panic_flying 03 PASS: panic 'retreat', phase mech, alive true, cause '', countdown -1.0, agl 23.6, cornered false, arms 100/100
+wing_arms_flying.log:DEBUG SCENE wing_arms_flying: PANIC: A WINGMATE LOSES BOTH ARMS IN FLIGHT (2 BETA groups, 1 wing, 8 triggers)
+wing_arms_flying.log:DEBUG SCENE: 20 warrior brought in (group 0)
+wing_arms_flying.log:DEBUG SCENE: 2 grappler brought in (group 1)
+wing_arms_flying.log:DEBUG SCENE trigger 2.0 s: break wing:2
+wing_arms_flying.log:PART DESTROYED 02 l_arm
+wing_arms_flying.log:DEBUG SCENE trigger 2.5 s: break wing:2
+wing_arms_flying.log:PART DESTROYED 02 r_arm
+wing_arms_flying.log:PANICLOG 02 lost its arms (r_arm): fights on with the shoulder cannons
+wing_arms_flying.log:DEBUG SCENE trigger 4.0 s: check wing:2
+wing_arms_flying.log:PANICTEST wing_arms_flying 02 PASS: panic '', phase mech, alive true, cause '', countdown -1.0, agl -0.0, cornered false, arms 0/0
+wing_arms_flying.log:DEBUG SCENE trigger 6.0 s: break wing:2
+wing_arms_flying.log:PART DESTROYED 02 l_pintle
+wing_arms_flying.log:PANICLOG 02 lost its arms (l_pintle): fights on with the shoulder cannons
+wing_arms_flying.log:DEBUG SCENE trigger 6.5 s: break wing:2
+wing_arms_flying.log:PART DESTROYED 02 r_pintle
+wing_arms_flying.log:PANICLOG 02 lost its arms (r_pintle): nothing to shoot with: retreat
+wing_arms_flying.log:RETREAT 02 (stress 179, 0 BETA within 60 m, latched 0, torso 150, arms 0/0)
+wing_arms_flying.log:DEBUG SCENE trigger 8.0 s: check wing:2
+wing_arms_flying.log:PANICTEST wing_arms_flying 02 PASS: panic 'retreat', phase mech, alive true, cause '', countdown -1.0, agl 24.1, cornered false, arms 0/0
+wing_arms_flying.log:DEBUG SCENE trigger 9.0 s: stress wing:2
+wing_arms_flying.log:DEBUG SCENE trigger 16.0 s: check wing:2
+wing_arms_flying.log:PANICTEST wing_arms_flying 02 PASS: panic 'retreat', phase mech, alive true, cause '', countdown -1.0, agl 23.6, cornered false, arms 0/0
+wing_hurt_flying.log:DEBUG SCENE wing_hurt_flying: PANIC: A WINGMATE BADLY HURT, STILL FLYING (1 BETA groups, 1 wing, 4 triggers)
+wing_hurt_flying.log:DEBUG SCENE: 30 warrior brought in (group 0)
+wing_hurt_flying.log:DEBUG SCENE trigger 1.0 s: hurt wing:2
+wing_hurt_flying.log:DEBUG SCENE trigger 1.5 s: break wing:2
+wing_hurt_flying.log:PART DESTROYED 02 l_jump
+wing_hurt_flying.log:PANICLOG 02 cracks, mobile (agl -0.0, thrust 0.41, crowd 0, torso 27%, arms 100/100): retreat, not a self-destruct
+wing_hurt_flying.log:RETREAT 02 (stress 113, 0 BETA within 60 m, latched 0, torso 40, arms 100/100)
+wing_hurt_flying.log:DEBUG SCENE trigger 2.0 s: stress wing:2
+wing_hurt_flying.log:DEBUG SCENE trigger 12.0 s: check wing:2
+wing_hurt_flying.log:PANICTEST wing_hurt_flying 02 PASS: panic 'retreat', phase mech, alive true, cause '', countdown -1.0, agl 23.5, cornered false, arms 100/100
+wing_downed_sd.log:DEBUG SCENE wing_downed_sd: PANIC: A DOWNED WINGMATE'S LAST RESORT (1 BETA groups, 1 wing, 5 triggers)
+wing_downed_sd.log:DEBUG SCENE: 8 tank brought in (group 0)
+wing_downed_sd.log:DEBUG SCENE trigger 0.5 s: down wing:2
+wing_downed_sd.log:DOWNED 02 (DEBUG)
+wing_downed_sd.log:DEBUG SCENE trigger 1.0 s: latch wing:2
+wing_downed_sd.log:DEBUG SCENE: 4 latched on
+wing_downed_sd.log:DEBUG SCENE trigger 2.0 s: panic wing:2
+wing_downed_sd.log:PANIC 02: sd (stress 69, 0 BETA within 60 m, latched 5, torso 140)
+wing_downed_sd.log:DEBUG SCENE trigger 3.0 s: check wing:2
+wing_downed_sd.log:PANICTEST wing_downed_sd 02 PASS: panic 'sd', phase mech, alive true, cause '', countdown 13.7, agl -0.0, cornered true, arms 100/100
+wing_downed_sd.log:FLIGHT RECORDER self-destruct: slot 2 at (632.0, 132.0, 8920.0) (16.7 s), radius 75, 8 Tank-class on the hull
+wing_downed_sd.log:FLIGHT RECORDER 02  TSUKIKAGE (slot 2) froze in 0.37 ms: SELF-DESTRUCT at 16.7 s, 165 frames (17.3 s), 0 BETA at the end, killer none, 1 wingmates near, 2 events, 2 radio lines: last words "Three... my locker's yours now. ...Self-destruct, a
+wing_downed_sd.log:DEBUG SCENE trigger 22.0 s: check wing:2
+wing_downed_sd.log:PANICTEST wing_downed_sd 02 PASS: panic 'sd', phase mech, alive false, cause 'SELF-DESTRUCT', countdown -1.0, agl -0.0, cornered true, arms 100/100
+sd_abort_wing.log:DEBUG SCENE sd_abort_wing: SELF-DESTRUCT: A WINGMATE SAVED (1 BETA groups, 1 wing, 3 triggers)
+sd_abort_wing.log:DEBUG SCENE: 8 tank brought in (group 0)
+sd_abort_wing.log:DEBUG SCENE trigger 1.0 s: pin wing:2
+sd_abort_wing.log:DEBUG SCENE trigger 2.0 s: panic wing:2
+sd_abort_wing.log:PANIC 02: sd (stress 58, 0 BETA within 60 m, latched 6, torso 145)
+sd_abort_wing.log:DEBUG SCENE trigger 4.5 s: shed wing:2
+sd_abort_wing.log:UNPINNED 02 (0 left on)
+sd_abort_wing.log:SD ABORT 02: clingers cleared, self-destruct stood down with 11.8 s left (torso 93%)
+sd_abort_wing_down.log:DEBUG SCENE sd_abort_wing_down: SELF-DESTRUCT: A DOWNED WINGMATE SAVED (1 BETA groups, 1 wing, 4 triggers)
+sd_abort_wing_down.log:DEBUG SCENE: 8 tank brought in (group 0)
+sd_abort_wing_down.log:DEBUG SCENE trigger 0.5 s: down wing:2
+sd_abort_wing_down.log:DOWNED 02 (DEBUG)
+sd_abort_wing_down.log:DEBUG SCENE trigger 1.0 s: latch wing:2
+sd_abort_wing_down.log:DEBUG SCENE: 4 latched on
+sd_abort_wing_down.log:DEBUG SCENE trigger 2.0 s: panic wing:2
+sd_abort_wing_down.log:PANIC 02: sd (stress 73, 0 BETA within 60 m, latched 6, torso 141)
+sd_abort_wing_down.log:DEBUG SCENE trigger 4.5 s: shed wing:2
+sd_abort_wing_down.log:UP AGAIN 02
+sd_abort_wing_down.log:SD ABORT 02: clingers cleared, self-destruct stood down with 11.8 s left (torso 89%)
+sd_abort_wing_crippled.log:DEBUG SCENE sd_abort_wing_crippled: SELF-DESTRUCT: TOO LATE FOR A WINGMATE (1 BETA groups, 1 wing, 5 triggers)
+sd_abort_wing_crippled.log:DEBUG SCENE: 8 tank brought in (group 0)
+sd_abort_wing_crippled.log:DEBUG SCENE trigger 0.3 s: break wing:2
+sd_abort_wing_crippled.log:PART DESTROYED 02 l_jump
+sd_abort_wing_crippled.log:DEBUG SCENE trigger 0.5 s: down wing:2
+sd_abort_wing_crippled.log:DOWNED 02 (DEBUG)
+sd_abort_wing_crippled.log:DEBUG SCENE trigger 1.0 s: latch wing:2
+sd_abort_wing_crippled.log:DEBUG SCENE: 4 latched on
+sd_abort_wing_crippled.log:DEBUG SCENE trigger 2.0 s: panic wing:2
+sd_abort_wing_crippled.log:PANIC 02: sd (stress 136, 0 BETA within 60 m, latched 5, torso 142)
+sd_abort_wing_crippled.log:DEBUG SCENE trigger 4.5 s: shed wing:2
+sd_abort_wing_crippled.log:SD ABORT 02: no (clear, but the machine's finished: torso 90%, legs 100%/100%, jump units lost)
+sd_abort_wing_crippled.log:FLIGHT RECORDER self-destruct: slot 2 at (632.0, 132.0, 8920.0) (16.7 s), radius 75, 1 Tank-class on the hull
+sd_abort_wing_crippled.log:FLIGHT RECORDER 02  TSUKIKAGE (slot 2) froze in 0.43 ms: SELF-DESTRUCT at 16.7 s, 165 frames (17.2 s), 0 BETA at the end, killer none, 1 wingmates near, 2 events, 3 radio lines: last words "Three... my locker's yours now. ...Self-des

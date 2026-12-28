@@ -1,0 +1,19 @@
+{
+ "_doc": "Where this type's flight lands when a GAME OPERATION starts with an ORBITAL DROP (scripts/custom_missions/variant.gd landing).",
+ "join_running": true,
+ "orbital": {
+  "zones": {
+   "hive_naval": {
+    "at": [
+     0,
+     6800
+    ],
+    "face": [
+     0,
+     5650
+    ],
+    "first": "hh_beach"
+   }
+  }
+ }
+}

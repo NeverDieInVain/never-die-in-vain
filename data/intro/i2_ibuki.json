@@ -1,0 +1,19 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_ibuki. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "ibuki",
+   "en": "Here we are, all the cadets are along this hall. Pick any room nobody's claimed. They're all exactly as small as each other.",
+   "ja": "着いたよ。訓練生の部屋はこの廊下に全部あるの。空いてる部屋ならどこでもいいよ。どこも同じくらい狭いから。",
+   "vo": "i2_ibuki_01",
+   "say": "着いたよ。くんれんせいの部屋はこの廊下に全部あるの。空いてる部屋ならどこでもいいよ。どこも同じくらい狭いから。"
+  },
+  {
+   "who": "ibuki",
+   "en": "Just sign in at the desk and it's yours. Sleep well, because Lieutenant Yashiro's first class is early, and she always notices.",
+   "ja": "机で手続きすれば、そこがあなたの部屋。ゆっくり寝てね。屋代中尉の授業は朝早いし、あの人、居眠りは絶対に見逃さないから。",
+   "vo": "i2_ibuki_02",
+   "say": "つくえで手続きすれば、そこがあなたの部屋。ゆっくり寝てね。やしろ中尉の授業は朝早いし、あの人、居眠りは絶対に見逃さないから。"
+  }
+ ]
+}

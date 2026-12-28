@@ -1,0 +1,230 @@
+{
+ "_doc": "Places by ROLE for the sorties on KUNIHARA (data/zones/kunihara.json). Written by tools/gen_kunihara.py (edit that and re-run it). The front is across the top of the basin, 11 km north of the city, and faces north; the BETA that got past it come down on KUNIHARA by the low ground between the hills (streams). Coordinates: world metres, x east, z south.",
+ "zone": "kunihara",
+ "open": {"start": [-1120, 8700], "heading": [-900, 3900], "name": "FARP TOGAWA", "map": "KUNIHARA"},
+ "chaff_allowed": true,
+ "names": {
+  "front_name": "THE KITAMATA LINE",
+  "front_name_ja": "北又防衛線",
+  "farp_name": "FARP TOGAWA",
+  "city_name": "KUNIHARA",
+  "city_name_ja": "国原"
+ },
+ "start": {
+  "pad": {
+   "x": -300.0,
+   "z": 14500.0,
+   "yaw": 0.0,
+   "ground": true,
+   "home": "pad",
+   "name": "THE SOUTH FORWARD PAD",
+   "name_ja": "南前進発着場"
+  },
+  "farp": {
+   "x": -1120.0,
+   "z": 8700.0,
+   "yaw": 0.0,
+   "ground": true,
+   "home": "farp",
+   "name": "FARP TOGAWA",
+   "name_ja": "十川前進補給点"
+  }
+ },
+ "front": {
+  "line": [
+   [
+    -4600,
+    -9900
+   ],
+   [
+    -2900,
+    -10300
+   ],
+   [
+    -900,
+    -10500
+   ],
+   [
+    1200,
+    -10400
+   ],
+   [
+    3200,
+    -10000
+   ]
+  ],
+  "front_dir": [
+   0,
+   -1
+  ],
+  "c": [
+   -900,
+   -10150
+  ],
+  "cross": [
+   -900,
+   -11000
+  ],
+  "approach": [
+   -900,
+   -9200
+  ],
+  "hold": [
+   -900,
+   -10100
+  ],
+  "hold_watch": [
+   -900,
+   -11400
+  ],
+  "assault": [
+   -900,
+   -12000
+  ],
+  "assault_far": [
+   -900,
+   -13200
+  ]
+ },
+ "city": {
+  "c": [
+   150.0,
+   1500.0
+  ],
+  "r": 1000.0,
+  "south": [
+   247.9,
+   2102.1
+  ],
+  "crossing": [
+   152.5,
+   1499.6
+  ],
+  "gate": [
+   -900,
+   3900
+  ],
+  "streams": {
+   "north": {
+    "name": "THE NORTH ROAD",
+    "name_ja": "北街道",
+    "at": [
+     -3,
+     517
+    ],
+    "from": [
+     -356,
+     -2462
+    ]
+   },
+   "east": {
+    "name": "THE HIGASHIDAI ROAD",
+    "name_ja": "東台街道",
+    "at": [
+     1239,
+     1328
+    ],
+    "from": [
+     3220,
+     -925
+    ]
+   },
+   "west": {
+    "name": "THE SAWANO ROAD",
+    "name_ja": "沢野街道",
+    "at": [
+     -1151,
+     1706
+    ],
+    "from": [
+     -3550,
+     3508
+    ]
+   }
+  }
+ },
+ "nest_sites": [
+  {
+   "id": "city",
+   "name": "KUNIHARA",
+   "c": [
+    150.0,
+    1500.0
+   ],
+   "groups": [
+    [
+     150.0,
+     1500.0
+    ],
+    [
+     150.0,
+     1500.0
+    ],
+    [
+     150.0,
+     1500.0
+    ]
+   ],
+   "search": [
+    150.0,
+    1500.0
+   ]
+  }
+ ],
+ "nest": {
+  "deep": [
+   -900,
+   -13800
+  ]
+ },
+ "search_sector": {
+  "c": [
+   150.0,
+   1500.0
+  ],
+  "r": 2200.0
+ },
+ "exit": {
+  "safe_line": [
+   -200,
+   4200
+  ],
+  "extract": [
+   -900,
+   5200
+  ]
+ },
+ "battery": {
+  "guns": [
+   900,
+   13300
+  ],
+  "rockets": [
+   -2300,
+   12200
+  ]
+ },
+ "rtb": {
+  "pad": [
+   [
+    -700,
+    4300
+   ],
+   [
+    -900,
+    7600
+   ],
+   [
+    -300,
+    11500
+   ]
+  ],
+  "farp": [
+   [
+    -800,
+    4300
+   ]
+  ]
+ },
+ "_rtb_doc": "The way home from the city, home itself not in it (rtb.<start>.out is it reversed: the way out)."
+}

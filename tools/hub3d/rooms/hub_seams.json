@@ -1,0 +1,456 @@
+{
+ "about": "The hub's seams (the Developer, 2026-10-18: 'fix the poor seams'): each with its box (picture px), kind and fix; rooms/hub_seams.py. Evidence: docs/media/hub3d/seams/.",
+ "original": "assets/lounge/orig/hub_orig.png",
+ "prompt": "This is a crop of a finished top-down pixel-art game room (a military mech-pilot base, 2D pixel art drawn in 4x4 pixel blocks, warm amber wall lamps, cool grey floor tiles). One area of it is smudged and unfinished. Repaint ONLY that smudged area as finished pixel art, seamlessly continuing everything round it: %s\n\nRules:\n- Everything that is already finished pixel art must stay IDENTICAL: do not redraw, recolour, re-frame or shift anything else. No new objects, no text, no border.\n- Continue the floor tile grid exactly: the same tile size, the grid lines straight and lined up with the tiles round the area, no doubled or jogging lines.\n- The same 4x4 pixel blocks, palette, outline weight and lighting as the surrounding art: crisp, no blur, no streaks, no brightness step at the edge of the area.\nThe SECOND image is the same crop before it was smudged (what was there, including the flaw to remove).",
+ "seams": [
+  {
+   "n": 1,
+   "name": "nw_alcove_floor",
+   "box": [
+    252,
+    188,
+    70,
+    104
+   ],
+   "kind": "smear (a blurred, hard-edged floor block in the painting)",
+   "fix": "gpt",
+   "window": [
+    160,
+    60,
+    256,
+    384
+   ],
+   "rects": [
+    [
+     252,
+     189,
+     322,
+     292
+    ]
+   ],
+   "cut": [
+    [
+     262,
+     170,
+     286,
+     196
+    ]
+   ],
+   "prompt": "the floor of the north-west lamp alcove: plain grey floor tiles on the room's grid, lit warm by the wall lamp above, continuing the floor to its left and right."
+  },
+  {
+   "n": 2,
+   "name": "quarters_nook_wall",
+   "box": [
+    98,
+    352,
+    170,
+    110
+   ],
+   "kind": "streaks and a hard-edged lighter panel (an old row-filled repaint)",
+   "fix": "gpt",
+   "window": [
+    40,
+    300,
+    384,
+    256
+   ],
+   "rects": [
+    [
+     98,
+     352,
+     268,
+     462
+    ]
+   ],
+   "cut": [
+    [
+     111,
+     420,
+     131,
+     452
+    ]
+   ],
+   "keep_props": [
+    "plant_quarters",
+    "bench_quarters",
+    "roster_quarters"
+   ],
+   "keep_grow": 2,
+   "prompt": "the back wall of the QUARTERS nook: one clean continuous grey wall panel with the same panel seams, rivets and light grime as the walls round it, softly lit warm by the wall lamp on its left, the glow fading evenly; no horizontal streaks or bands, no lighter rectangle. Keep the roster sheet, the lamp, the bench and the plant exactly as they are."
+  },
+  {
+   "n": 3,
+   "name": "ne_nook_wall_and_floor",
+   "box": [
+    1178,
+    58,
+    167,
+    280
+   ],
+   "kind": "a flat featureless wall band and a lighter floor block cutting the yellow lane (an old repaint of the nook)",
+   "fix": "gpt",
+   "window": [
+    1110,
+    40,
+    256,
+    384
+   ],
+   "rects": [
+    [
+     1226,
+     58,
+     1340,
+     118
+    ],
+    [
+     1205,
+     256,
+     1345,
+     338
+    ],
+    [
+     1178,
+     280,
+     1230,
+     336
+    ]
+   ],
+   "prompt": "the vending-machine nook: its back wall above the machine as the room's panelled grey wall (the same panel lines and grime as the north wall); its floor as the room's grey floor tiles on the same grid as the floor round it, and the yellow floor lane coming from the west turning neatly down the corner instead of stopping."
+  },
+  {
+   "n": 4,
+   "name": "west_wall_by_tv",
+   "box": [
+    52,
+    560,
+    56,
+    230
+   ],
+   "kind": "a horizontal paste edge on the west wall's top and face at y 746 and a plain repainted band above it",
+   "fix": "gpt",
+   "window": [
+    0,
+    500,
+    256,
+    384
+   ],
+   "rects": [
+    [
+     52,
+     560,
+     108,
+     790
+    ]
+   ],
+   "keep_props": [
+    "tv",
+    "plant_sw"
+   ],
+   "keep_grow": 1,
+   "prompt": "the leaning west wall's thick top and its face, one continuous wall top to bottom in the same texture as its lower part (no horizontal break). Keep the TV on its wall arm and the plant exactly as they are."
+  },
+  {
+   "n": 5,
+   "name": "sofa_corner_step",
+   "box": [
+    182,
+    520,
+    326,
+    50
+   ],
+   "kind": "a brightness step and a doubled grid line at the sofa corner repaint's top edge (y 545)",
+   "fix": "gpt",
+   "window": [
+    130,
+    420,
+    384,
+    256
+   ],
+   "rects": [
+    [
+     182,
+     526,
+     508,
+     568
+    ]
+   ],
+   "keep_props": [
+    "sofa"
+   ],
+   "keep_grow": 2,
+   "prompt": "the floor strip north of the sofa corner's mat: plain grey floor tiles, one straight tile grid continuing the floor above and below it, the same tone as the floor round it (no lighter band, no doubled grid line), the yellow lane lines unbroken. Keep the sofa and the mat's yellow border exactly as they are."
+  },
+  {
+   "n": 6,
+   "name": "mess_mat_top",
+   "box": [
+    578,
+    355,
+    379,
+    235
+   ],
+   "kind": "ghost blocks and stripes in the mess mat (the old, bigger table's chairs and shadows half painted out)",
+   "fix": "gpt",
+   "window": [
+    575,
+    335,
+    384,
+    256
+   ],
+   "rects": [
+    [
+     578,
+     355,
+     957,
+     590
+    ]
+   ],
+   "keep_props": [
+    "mess_table",
+    "mess_chair_n1",
+    "mess_chair_n2",
+    "mess_chair_s1",
+    "mess_chair_s2",
+    "mess_chair_w1",
+    "mess_chair_w2",
+    "mess_chair_e1",
+    "mess_chair_e2"
+   ],
+   "keep_grow": 12,
+   "prompt": "the dark grey floor mat round the mess table: clean, even mat tiles on one straight grid, the same tone all over, no darker blotches, half-tiles or vertical stripes. Keep the table, the chairs and their soft shadows exactly as they are."
+  },
+  {
+   "n": 7,
+   "name": "mess_mat_bottom",
+   "box": [
+    578,
+    590,
+    379,
+    110
+   ],
+   "kind": "ghost blocks in the mess mat and chair-leg ghosts on its south border",
+   "fix": "gpt",
+   "window": [
+    575,
+    460,
+    384,
+    256
+   ],
+   "rects": [
+    [
+     578,
+     560,
+     957,
+     702
+    ]
+   ],
+   "keep_props": [
+    "mess_table",
+    "mess_chair_n1",
+    "mess_chair_n2",
+    "mess_chair_s1",
+    "mess_chair_s2",
+    "mess_chair_w1",
+    "mess_chair_w2",
+    "mess_chair_e1",
+    "mess_chair_e2"
+   ],
+   "keep_grow": 12,
+   "prompt": "the dark grey floor mat round the mess table: clean, even mat tiles on one straight grid, the same tone all over, no darker blotches, half-tiles, stripes or leftover chair-leg marks along its yellow border. Keep the table, the chairs and their soft shadows exactly as they are."
+  },
+  {
+   "n": 8,
+   "name": "hall_apron",
+   "box": [
+    302,
+    928,
+    186,
+    44
+   ],
+   "kind": "smear (the apron where the HALL OF HEROES sign used to be: no tile grid)",
+   "fix": "gpt",
+   "window": [
+    200,
+    768,
+    384,
+    256
+   ],
+   "rects": [
+    [
+     302,
+     928,
+     488,
+     972
+    ]
+   ],
+   "prompt": "the stone apron in front of the HALL OF HEROES door: the same floor tiles with their grid lines as the apron round it, lit warm by the lamps beside the door, no smudge."
+  },
+  {
+   "n": 9,
+   "name": "east_wall_patch_by_jukebox",
+   "box": [
+    1410,
+    700,
+    42,
+    92
+   ],
+   "kind": "a lighter, soft-edged rectangle on the east wall's base and the floor beside it (an old paint-out where the first jukebox sprite stood)",
+   "fix": "gpt",
+   "window": [
+    1200,
+    560,
+    256,
+    384
+   ],
+   "rects": [
+    [
+     1410,
+     700,
+     1452,
+     792
+    ]
+   ],
+   "keep_props": [
+    "plant_se",
+    "plant_se_small"
+   ],
+   "keep_grow": 2,
+   "prompt": "the base of the east wall beside the jukebox: the same dark wall trim, pipes and panels as the wall just above and below it, continuous, no lighter patch; the floor at its foot plain. Keep the jukebox and the plants exactly as they are."
+  },
+  {
+   "n": 10,
+   "name": "west_walkway",
+   "box": [
+    108,
+    526,
+    74,
+    274
+   ],
+   "kind": "brightness steps: the walkway between the west wall and the sofa corner's mat is a lighter repainted strip, hard-edged at its top (y 545) and along x 175, with a lane fragment ending in it",
+   "fix": "gpt",
+   "window": [
+    60,
+    480,
+    256,
+    384
+   ],
+   "rects": [
+    [
+     108,
+     526,
+     182,
+     800
+    ]
+   ],
+   "keep_props": [
+    "tv",
+    "plant_sw"
+   ],
+   "keep_grow": 1,
+   "prompt": "the walkway floor between the west wall and the sofa corner's yellow-bordered mat: plain grey floor tiles, the same tone and the same straight tile grid as the floor north of it, no lighter strip and no hard edge; the yellow lane line along the top running straight on to the wall as it does, no other lane lines. Keep the TV on its wall arm, the plant and the mat's yellow border exactly as they are."
+  }
+ ],
+ "not_seams": [
+  {
+   "name": "pool_table_ring",
+   "box": [
+    1080,
+    560,
+    250,
+    180
+   ],
+   "why": "the pasted paint's ring meets the floor without a step; the tile grid runs straight through it (2x and contrast-stretched checked)"
+  },
+  {
+   "name": "tv_floor_ring",
+   "box": [
+    120,
+    600,
+    60,
+    160
+   ],
+   "why": "the TV's own ring on the floor: no step against the floor round it (the wall beside it is seam 4)"
+  },
+  {
+   "name": "floor_insignia",
+   "box": [
+    680,
+    240,
+    180,
+    100
+   ],
+   "why": "a faded insignia painted on the floor on purpose (a decal), not a repaint edge"
+  },
+  {
+   "name": "posters_rosters_clock",
+   "box": [
+    130,
+    250,
+    520,
+    220
+   ],
+   "why": "the wall hangings' own outlines; the walls behind them continue cleanly"
+  },
+  {
+   "name": "sofa_mat_borders",
+   "box": [
+    140,
+    545,
+    370,
+    255
+   ],
+   "why": "the yellow-bordered mat and its west lane line are painted features; only the top edge of that repaint steps (seam 5)"
+  },
+  {
+   "name": "quarters_side_door_wall",
+   "box": [
+    40,
+    470,
+    60,
+    240
+   ],
+   "why": "the west wall's side door and lamp as redesigned: one continuous painting, no step"
+  },
+  {
+   "name": "offices_east_wall",
+   "box": [
+    1420,
+    520,
+    60,
+    200
+   ],
+   "why": "the OFFICES door column as redesigned: continuous"
+  },
+  {
+   "name": "ne_corridor_bench_nook",
+   "box": [
+    1290,
+    340,
+    125,
+    160
+   ],
+   "why": "fixed last round (the bench's decal); the painting there is the original"
+  },
+  {
+   "name": "hangar_stairs_south_wall",
+   "box": [
+    540,
+    720,
+    960,
+    300
+   ],
+   "why": "the original painting, untouched by any repaint"
+  },
+  {
+   "name": "mess_mat_border_corners",
+   "box": [
+    566,
+    340,
+    406,
+    372
+   ],
+   "why": "the yellow border itself runs clean; only the mat inside it is redone (seams 6 and 7)"
+  }
+ ]
+}

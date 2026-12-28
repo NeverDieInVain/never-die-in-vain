@@ -1,0 +1,125 @@
+{
+ "resolve": "anchor",
+ "layers": [
+  {
+   "suffix": "state",
+   "doc": "every member variable, constant, enum, signal and inner class",
+   "take": [
+    "vars",
+    "consts",
+    "enums",
+    "signals",
+    "classes"
+   ]
+  },
+  {
+   "suffix": "prof",
+   "doc": "the --prof profiler (_prof, marks, reports), warm-up, prop-mode logs",
+   "ranges": [
+    [
+     8053,
+     8420
+    ]
+   ]
+  },
+  {
+   "suffix": "gfx",
+   "doc": "graphics wiring: _apply_quality, the environment",
+   "ranges": [
+    [
+     5016,
+     5185
+    ]
+   ]
+  },
+  {
+   "suffix": "combat",
+   "doc": "latch chase cam, prop collisions and strikes, AI LOD, wing strikes, detail smash; hit and damage resolution; downed logs, first-person sword, glance",
+   "ranges": [
+    [
+     1628,
+     2083
+    ],
+    [
+     3741,
+     4458
+    ],
+    [
+     5186,
+     5398
+    ]
+   ]
+  },
+  {
+   "suffix": "cameras",
+   "doc": "latch/pin handling, trailer, BETA and corpse cameras",
+   "ranges": [
+    [
+     3235,
+     3740
+    ]
+   ]
+  },
+  {
+   "suffix": "debrief",
+   "doc": "return to base, results rows and screen, court martial, ranks, rewards, grade, payout; world stop and objectives",
+   "ranges": [
+    [
+     2545,
+     3234
+    ]
+   ]
+  },
+  {
+   "suffix": "core",
+   "doc": "the rest of the sortie root: wingman creation, the demo mission, deaths and fx, heavy spawns, lobby return, input, views, livery, restore",
+   "rest": true
+  },
+  {
+   "suffix": "net",
+   "doc": "multiplayer plumbing: connecting Net's signals, echo, sending states and snapshots",
+   "ranges": [
+    [
+     2389,
+     2544
+    ]
+   ]
+  },
+  {
+   "suffix": "debug",
+   "doc": "test hooks, argument parsing, test cams, the test autopilots, screenshots and benches",
+   "ranges": [
+    [
+     5399,
+     5584
+    ],
+    [
+     5585,
+     5810
+    ],
+    [
+     5811,
+     5918
+    ],
+    [
+     5919,
+     8052
+    ],
+    [
+     8421,
+     8700
+    ]
+   ]
+  }
+ ],
+ "leaf": {
+  "names": [
+   "_ready",
+   "_physics_process",
+   "_process",
+   "_unhandled_input",
+   "_input",
+   "_exit_tree"
+  ]
+ }
+}

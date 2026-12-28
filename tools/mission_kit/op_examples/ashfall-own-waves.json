@@ -1,0 +1,29 @@
+{
+	"_note": "ASHFALL has no BETA waves of its own. Two wave sets of the operation's own: NORTH PUSH from the start, rolling on the flight; at 5:00 into the fight an event starts the HEAVY FLANK, three waves at the city's middle. At 15:00 NORTH PUSH stops. Supply containers land by the flight every 3:30. See OPERATIONS.md, \"Your own waves\".",
+	"format": "ndiv.variant.1",
+	"title": "ASHFALL: TWO FRONTS",
+	"base": "ashfall_city",
+	"zone": "ashfall",
+	"grade": "B",
+	"seed": "fresh",
+	"changes": {
+		"director": {
+			"sets": {
+				"north": {"label": "NORTH PUSH", "size": 300, "mix": "mixed", "first": 30, "every": 75, "max_alive": 600, "toward": "flight"},
+				"flank": {"label": "HEAVY FLANK", "start": false, "size": 400, "mix": "heavy", "lasers": 1, "first": 10, "every": 60, "waves": 3, "max_alive": 800, "toward": [0, 0], "speed": 12}
+			}
+		},
+		"place": {
+			"add": {
+				"north_gate": {"kind": "spawn", "at": [0, -6000], "pace": "north"},
+				"north_gate_2": {"kind": "spawn", "at": [-2500, -5500], "pace": "north"},
+				"east_rail": {"kind": "spawn", "at": [6500, 500], "pace": "flank"}
+			}
+		},
+		"events": [
+			{"id": "flank_on", "when": {"reached": "deploy", "t": 300}, "do": [["waves", "flank", "on"], ["objective", "HOLD THE CITY CENTRE"]]},
+			{"id": "north_off", "when": {"reached": "deploy", "t": 900}, "do": [["waves", "north", "off"]]},
+			{"id": "supplies", "when": {"reached": "deploy", "t": 210}, "every": 210, "do": [["supply_drop"], ["say", "cp_op_supply_inbound"]]}
+		]
+	}
+}

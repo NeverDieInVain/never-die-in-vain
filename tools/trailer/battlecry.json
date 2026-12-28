@@ -1,0 +1,26 @@
+{
+  "_doc": "Trailer v4: the battle cry right before the drop at 1:15 (the Developer 2026-10-18: 'DON'T UNDERESTIMATE HUMANS!' yelled as a heroic battle cry). Auditions: node tools/trailer/record.mjs tools/trailer/battlecry.json <dir> --takes 3. Clean (no radio chain): the cut puts it in the seat.",
+  "voices": {},
+  "lines": [
+    {"id": "cry_kurenai_en", "voice": "Matilda", "chain": "clean", "lang": "en", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "Don't underestimate... HUMANS!"},
+    {"id": "cry_kurenai_ja", "voice": "Matilda", "chain": "clean", "lang": "ja", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "人類を…なめるなァァァッ！", "say": "じんるいを…なめるなァァァッ！"},
+    {"id": "cry_tachibana_en", "voice": "Tachibana (Designed)", "chain": "clean", "lang": "en", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "Don't underestimate... HUMANS!"},
+    {"id": "cry_tachibana_ja", "voice": "Tachibana (Designed)", "chain": "clean", "lang": "ja", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "人類を…なめるなァァァッ！", "say": "じんるいを…なめるなァァァッ！"},
+    {"id": "cry_lily_en", "voice": "Lily", "chain": "clean", "lang": "en", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "Don't underestimate... HUMANS!"},
+    {"id": "cry_lily_ja", "voice": "Lily", "chain": "clean", "lang": "ja", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "人類を…なめるなァァァッ！", "say": "じんるいを…なめるなァァァッ！"},
+    {"id": "cry_alice_en", "voice": "Alice", "chain": "clean", "lang": "en", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "Don't underestimate... HUMANS!"},
+    {"id": "cry_alice_ja", "voice": "Alice", "chain": "clean", "lang": "ja", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "人類を…なめるなァァァッ！", "say": "じんるいを…なめるなァァァッ！"},
+    {"id": "cry_sarah_en", "voice": "Sarah", "chain": "clean", "lang": "en", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "Don't underestimate... HUMANS!"},
+    {"id": "cry_sarah_ja", "voice": "Sarah", "chain": "clean", "lang": "ja", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "人類を…なめるなァァァッ！", "say": "じんるいを…なめるなァァァッ！"},
+    {"id": "cry_kurea_en", "voice": "Morishita (Kurea)", "chain": "clean", "lang": "en", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "Don't underestimate... HUMANS!"},
+    {"id": "cry_kurea_ja", "voice": "Morishita (Kurea)", "chain": "clean", "lang": "ja", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "人類を…なめるなァァァッ！", "say": "じんるいを…なめるなァァァッ！"},
+    {"id": "cry_bella_en", "voice": "Bella", "chain": "clean", "lang": "en", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "Don't underestimate... HUMANS!"},
+    {"id": "cry_bella_ja", "voice": "Bella", "chain": "clean", "lang": "ja", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "人類を…なめるなァァァッ！", "say": "じんるいを…なめるなァァァッ！"},
+    {"id": "cry_jessica_en", "voice": "Jessica", "chain": "clean", "lang": "en", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "Don't underestimate... HUMANS!"},
+    {"id": "cry_jessica_ja", "voice": "Jessica", "chain": "clean", "lang": "ja", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "人類を…なめるなァァァッ！", "say": "じんるいを…なめるなァァァッ！"},
+    {"id": "cry_laura_en", "voice": "Laura", "chain": "clean", "lang": "en", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "Don't underestimate... HUMANS!"},
+    {"id": "cry_laura_ja", "voice": "Laura", "chain": "clean", "lang": "ja", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "人類を…なめるなァァァッ！", "say": "じんるいを…なめるなァァァッ！"},
+    {"id": "cry_kano_en", "voice": "Pilot (Kano)", "chain": "clean", "lang": "en", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "Don't underestimate... HUMANS!"},
+    {"id": "cry_kano_ja", "voice": "Pilot (Kano)", "chain": "clean", "lang": "ja", "tags": "[heroic battle cry] [defiant] [furious] [screaming]", "ja": "人類を…なめるなァァァッ！", "say": "じんるいを…なめるなァァァッ！"}
+  ]
+}

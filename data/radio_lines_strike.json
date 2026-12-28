@@ -1,0 +1,289 @@
+{
+ "_doc": "LASERJAGD: DEEP STRIKE's lines: st_sk_*, CP's and the flight's. The bombers' and the payoff's are LASERJAGD's (st_sj_*). Written by tools/sortie/gen_strike.py, now mothballed (archive/mothballed/2026-11-27/tools/sortie/): this file is the source, edit it by hand. CP's are recorded on eleven_v4 (v4_tag, v4_say, salt: node tools/voice/lines.mjs --force <id>; all but st_sk_cp_found_* on 2026-12-21). \"unvoiced\": written, not recorded yet (the flight's 01-03: the Developer decides those).",
+ "lines": {
+  "st_sk_cp_in": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "タカ・フライト、こちらCP。ここから先に味方はいない。低く、速く行け。遮蔽網の位置を地図に送る。",
+   "en": "Taka Flight, CP. There's nobody out there past this point. Go in low and fast. I'm putting the screen on your maps.",
+   "v4_tag": "[crisp]",
+   "salt": "2"
+  },
+  "st_sk_01_in": {
+   "speaker": "01",
+   "tags": "[focused] [steady]",
+   "ja": "タカ・ワン、了解。全機、地面すれすれで行くよ。光線級に姿を見せないで。",
+   "en": "Taka One, copy. Everyone stay right down on the deck. Don't let the Laser-class see us.",
+   "unvoiced": true
+  },
+  "st_sk_02_quiet": {
+   "speaker": "02",
+   "tags": "[tense] [hushed]",
+   "ja": "静かすぎる。誰もいない田舎って、こんなに気味が悪いんだな。",
+   "en": "It's too quiet. I never knew empty countryside could be this creepy.",
+   "unvoiced": true
+  },
+  "st_sk_03_quiet": {
+   "speaker": "03",
+   "tags": "[quiet] [strained]",
+   "ja": "あの町、上岡だろ。去年の夏、親戚がいたんだ。",
+   "en": "That town's Kamioka, isn't it? I had family there last summer.",
+   "unvoiced": true
+  },
+  "st_sk_01_quiet": {
+   "speaker": "01",
+   "tags": "[gentle] [firm]",
+   "ja": "今は見ないで。前だけ見て。",
+   "en": "Don't look at it now. Eyes forward.",
+   "unvoiced": true
+  },
+  "st_sk_cp_screen": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "遮蔽網のレーザー級を一群ずつ潰せ。一体でも残っていれば、爆撃隊は入ってこられない。",
+   "en": "Take the screen's Laser-class out one group at a time. While even one of them stands, the bombers can't come.",
+   "v4_tag": "[firm]"
+  },
+  "st_sk_cp_found_1": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "レーザー級の集団を確認。群れの中だ。低く入れ。",
+   "en": "Laser-class group confirmed. They're in that herd. Go in low.",
+   "v4_tag": ""
+  },
+  "st_sk_cp_found_2": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "次のレーザー級を捉えた。地図に送る。",
+   "en": "I've got the next Laser-class group. It's on your maps.",
+   "v4_tag": ""
+  },
+  "st_sk_cp_found_3": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "そこにもレーザー級だ。天井に気をつけろ。",
+   "en": "More Laser-class there. Mind your ceiling.",
+   "v4_tag": "[tense]"
+  },
+  "st_sk_cp_found_4": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "確認した。その群れの中にレーザー級がいる。地面から離れるな。",
+   "en": "Confirmed. There are Laser-class inside that herd. Stay on the deck.",
+   "v4_tag": ""
+  },
+  "st_sk_cp_found_5": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "レーザー級、確認。群れごと起きる前に片付けろ。",
+   "en": "Laser-class confirmed. Finish them before the whole herd wakes up.",
+   "v4_tag": "[tense]"
+  },
+  "st_sk_cp_found_6": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "見つけたな。そこのレーザー級も遮蔽網の一部だ。潰せ。",
+   "en": "You've found them. Those Laser-class are part of the screen too. Take them out.",
+   "v4_tag": ""
+  },
+  "st_sk_02_guns": {
+   "speaker": "02",
+   "tags": "[tense]",
+   "ja": "砲撃だ！前線の砲がまだ届いてる！",
+   "en": "Shells! The line's guns can still reach us out here!",
+   "unvoiced": true
+  },
+  "st_sk_03_rockets": {
+   "speaker": "03",
+   "tags": "[tense]",
+   "ja": "ロケットが頭の上を越えていく！北の大群に落ちてるぞ！",
+   "en": "Rockets going right over our heads! They're coming down on the horde up north!",
+   "unvoiced": true
+  },
+  "st_sk_cp_gdown": {
+   "speaker": "CP",
+   "tags": "[firm]",
+   "ja": "レーザー級の撃破を確認。次だ。",
+   "en": "Laser-class confirmed down. Next one.",
+   "v4_tag": "[crisp]"
+  },
+  "st_sk_cp_gdown_last": {
+   "speaker": "CP",
+   "tags": "[firm]",
+   "ja": "残りは一群だ。そいつを潰せば空が開く。",
+   "en": "One group left. Kill it and the sky's open.",
+   "v4_tag": "[firm]"
+  },
+  "st_sk_01_screen_done": {
+   "speaker": "01",
+   "tags": "[relieved] [breathless]",
+   "ja": "遮蔽網、片付いた！みんな、弾はどう？",
+   "en": "That's the screen down! Everyone, how's your ammo?",
+   "unvoiced": true
+  },
+  "st_sk_cp_drop_safe": {
+   "speaker": "CP",
+   "tags": "[firm]",
+   "ja": "補給ロケットを発射した。レーザー級の死角に落とす。燃料タンクも一緒だ。マーカーの位置に降りろ。",
+   "en": "The supply rockets are firing now. They're coming down where the Laser-class can't see them, and there's a fuel tank with them. Get down by the marker.",
+   "v4_tag": "[calm]"
+  },
+  "st_sk_01_drop": {
+   "speaker": "01",
+   "tags": "[focused]",
+   "ja": "了解、補給地点へ！コンテナの横に降りて、じっとしてれば開くからね！丸いのは燃料だよ！",
+   "en": "Copy, to the drop! Land next to a container and stand still, and it opens up! The round one's fuel!",
+   "unvoiced": true
+  },
+  "st_sk_01_form": {
+   "speaker": "01",
+   "tags": "[focused]",
+   "ja": "みんな、私のところに集まって！一緒に補給地点へ行くよ！",
+   "en": "Everyone, form up on me! We go to the drop together!",
+   "unvoiced": true
+  },
+  "st_sk_cp_divert": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent]",
+   "ja": "どこもレーザー級に見られている。前線のロケットで陽動をかける。砲撃が始まったら補給ロケットを撃ち込む。その隙に降りろ！",
+   "en": "Every spot's in sight of the Laser-class. The line's rockets will fire a diversion, and the supply rockets go in under it. Get down while they're busy!",
+   "v4_tag": "[tense]",
+   "salt": "3"
+  },
+  "st_sk_01_divert": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "陽動の間に降りるよ！ぐずぐずしないで、取ったらすぐ離れて！",
+   "en": "We go down under the diversion! Don't hang about. Grab what you need and get clear!",
+   "unvoiced": true
+  },
+  "st_sk_cp_drop_failed": {
+   "speaker": "CP",
+   "tags": "[strained] [firm]",
+   "ja": "補給コンテナは全部落とされた。すまない。手持ちでやってくれ。",
+   "en": "Every container's been shot down. I'm sorry. You'll have to go with what you have.",
+   "v4_tag": "[grim]"
+  },
+  "st_sk_01_drop_failed": {
+   "speaker": "01",
+   "tags": "[strained] [steady]",
+   "ja": "……了解。弾は節約して。一発ずつ、狙って撃つよ。",
+   "en": "...Copy. Save your ammo. One shot at a time, and make every one count.",
+   "unvoiced": true
+  },
+  "st_sk_01_lull": {
+   "speaker": "01",
+   "tags": "[tired] [warm]",
+   "ja": "少し息をつこう。ここなら見えない。",
+   "en": "Let's catch our breath. They can't see us here.",
+   "unvoiced": true
+  },
+  "st_sk_02_lull": {
+   "speaker": "02",
+   "tags": "[tired] [hopeful]",
+   "ja": "半分は終わったってことでいいんだよな？",
+   "en": "So we're halfway done, right?",
+   "unvoiced": true
+  },
+  "st_sk_03_lull": {
+   "speaker": "03",
+   "tags": "[dry] [tired]",
+   "ja": "残りの半分は、あの大群の中だけどな。",
+   "en": "The other half's inside that horde, though.",
+   "unvoiced": true
+  },
+  "st_sk_01_lull_b": {
+   "speaker": "01",
+   "tags": "[firm] [tired]",
+   "ja": "だから今のうちに休んで。中に入ったら、止まったら終わりだから。",
+   "en": "Which is why you rest now. Once we're in there, if you stop, you're done.",
+   "unvoiced": true
+  },
+  "st_sk_02_lull_b": {
+   "speaker": "02",
+   "tags": "[quiet] [wry]",
+   "ja": "わかってる。……生きて帰ったら、何か甘いもの食べたい。",
+   "en": "I know. ...If we get home, I want something sweet.",
+   "unvoiced": true
+  },
+  "st_sk_cp_horde": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent]",
+   "ja": "大群の中にレーザー級がいる。位置は偵察写真で割れている。縁から入ってレーザー級だけを潰し、すぐに抜けろ！",
+   "en": "There are Laser-class inside the horde, and the recon pictures show where. Go in at its edge, kill the Laser-class and nothing else, and get out!",
+   "v4_tag": "[tense]",
+   "v4_say": "大群の中にレーザー級がいる。位置は偵察写真で割れている。ふちから入ってレーザー級だけを潰し、すぐに抜けろ！",
+   "salt": "2"
+  },
+  "st_sk_01_horde": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "全機、聞いたね！止まらないで、レーザー級だけを狙って！行くよ！",
+   "en": "Everyone, you heard him! Don't stop moving, and go for the Laser-class only! Let's go!",
+   "unvoiced": true
+  },
+  "st_sk_cp_bombers": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent]",
+   "ja": "空が開いた！爆撃隊が進入する！大群から離れろ、南へ！",
+   "en": "The sky's open! The bombers are going in! Get clear of the horde, head south!",
+   "v4_tag": "[tense]"
+  },
+  "st_sk_cp_late": {
+   "speaker": "CP",
+   "tags": "[strained] [firm]",
+   "ja": "爆撃隊が遅れている。あと一分ほどだ。持ちこたえろ。大群には近づくな。",
+   "en": "The bombers are running late. About another minute. Hold on out there, and stay away from the horde.",
+   "v4_tag": "[serious]"
+  },
+  "st_sk_01_late": {
+   "speaker": "01",
+   "tags": "[strained] [focused]",
+   "ja": "一分……了解。みんな、動き続けて。推進剤はケチって。",
+   "en": "A minute... copy. Everyone keep moving, and go easy on the propellant.",
+   "unvoiced": true
+  },
+  "st_sk_02_late": {
+   "speaker": "02",
+   "tags": "[panicked] [shouting]",
+   "ja": "まだかよ……後ろから来てる！",
+   "en": "Come on... they're coming up behind us!",
+   "unvoiced": true
+  },
+  "st_sk_01_payoff": {
+   "speaker": "01",
+   "tags": "[quiet] [awed]",
+   "ja": "……見て。あれが北の平地だった。",
+   "en": "...Look at it. That was the north floor.",
+   "unvoiced": true
+  },
+  "st_sk_cp_out": {
+   "speaker": "CP",
+   "tags": "[relieved] [firm]",
+   "ja": "よくやった、タカ・フライト。南の丘を越えて戻れ。",
+   "en": "Good work, Taka Flight. Come home over the south hills.",
+   "v4_tag": "[relieved]"
+  },
+  "st_sk_cp_moved": {
+   "speaker": "CP",
+   "tags": "[tense] [firm]",
+   "ja": "帰路が塞がれた。回収地点を変更する。遠回りになるぞ。",
+   "en": "Your way back's been cut. I'm moving the pickup. It's the long way round.",
+   "v4_tag": "[tense]"
+  },
+  "st_sk_01_moved": {
+   "speaker": "01",
+   "tags": "[tired] [focused]",
+   "ja": "遠回りか……了解。推進剤、残りを確認して。",
+   "en": "The long way... copy. Check what you've got left in your tanks.",
+   "unvoiced": true
+  },
+  "st_sk_cp_abort": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent]",
+   "ja": "了解、撤退しろ。爆撃作戦は中止だ。生きて戻れ。",
+   "en": "Copy, withdraw. The strike's off. Just get home alive.",
+   "v4_tag": "[serious]"
+  }
+ }
+}

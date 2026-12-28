@@ -1,0 +1,204 @@
+{
+ "height": 18.0,
+ "centre": {
+  "pelvis": [
+   0.0,
+   12.3,
+   0.0
+  ],
+  "hip_beam": [
+   0.0,
+   11.3,
+   0.0
+  ],
+  "chest": [
+   0.0,
+   13.5,
+   -0.45
+  ],
+  "collar": [
+   0.0,
+   15.8,
+   -0.45
+  ],
+  "neck": [
+   0.0,
+   16.5,
+   -0.4
+  ],
+  "head_top": [
+   0.0,
+   18.0,
+   -0.6
+  ]
+ },
+ "side": {
+  "shoulder": [
+   2.25,
+   15.75,
+   0.75
+  ],
+  "pauldron_end": [
+   5.2,
+   17.0,
+   0.75
+  ],
+  "elbow": [
+   3.5,
+   12.75,
+   0.75
+  ],
+  "wrist": [
+   4.3,
+   10.25,
+   0.65
+  ],
+  "fist": [
+   4.35,
+   9.6,
+   0.3
+  ],
+  "hip": [
+   1.67,
+   11.3,
+   0.0
+  ],
+  "knee": [
+   2.05,
+   6.7,
+   0.1
+  ],
+  "ankle": [
+   3.4,
+   1.7,
+   0.7
+  ],
+  "ball": [
+   3.4,
+   0.6,
+   -1.0
+  ],
+  "toe": [
+   3.4,
+   0.0,
+   -2.5
+  ],
+  "heel": [
+   3.4,
+   0.0,
+   2.2
+  ],
+  "jump_mount": [
+   2.4,
+   11.8,
+   1.0
+  ],
+  "pylon_mount": [
+   1.0,
+   15.6,
+   1.4
+  ]
+ },
+ "bones": [
+  [
+   "spine",
+   "pelvis",
+   "chest"
+  ],
+  [
+   "chest",
+   "chest",
+   "neck"
+  ],
+  [
+   "head",
+   "neck",
+   "head_top"
+  ]
+ ],
+ "side_bones": [
+  [
+   "clavicle",
+   "collar",
+   "_shoulder"
+  ],
+  [
+   "pauldron",
+   "_shoulder",
+   "_pauldron_end"
+  ],
+  [
+   "upper_arm",
+   "_shoulder",
+   "_elbow"
+  ],
+  [
+   "forearm",
+   "_elbow",
+   "_wrist"
+  ],
+  [
+   "hand",
+   "_wrist",
+   "_fist"
+  ],
+  [
+   "hip_link",
+   "hip_beam",
+   "_hip"
+  ],
+  [
+   "thigh",
+   "_hip",
+   "_knee"
+  ],
+  [
+   "shin",
+   "_knee",
+   "_ankle"
+  ],
+  [
+   "foot",
+   "_ankle",
+   "_ball"
+  ],
+  [
+   "toes",
+   "_ball",
+   "_toe"
+  ],
+  [
+   "heel",
+   "_ankle",
+   "_heel"
+  ],
+  [
+   "jump_mount",
+   "pelvis",
+   "_jump_mount"
+  ],
+  [
+   "pylon_mount",
+   "collar",
+   "_pylon_mount"
+  ]
+ ],
+ "lengths": {
+  "spine": 1.282,
+  "chest": 3.0,
+  "head": 1.513,
+  "clavicle.R": 2.55,
+  "pauldron.R": 3.204,
+  "upper_arm.R": 3.25,
+  "forearm.R": 2.627,
+  "hand.R": 0.74,
+  "hip_link.R": 1.67,
+  "thigh.R": 4.617,
+  "shin.R": 5.214,
+  "foot.R": 2.025,
+  "toes.R": 1.616,
+  "heel.R": 2.267,
+  "jump_mount.R": 2.648,
+  "pylon_mount.R": 2.112
+ }
+}

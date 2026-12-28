@@ -1,0 +1,17 @@
+Edit the FIRST image (a turnaround template) into a head turnaround sheet. Keep the template's canvas, flat grey background, five panels and panel order exactly; draw one head in each panel: FRONT, 3/4 FRONT, SIDE, 3/4 BACK, BACK. All the turned views face screen LEFT.
+
+THE HEAD: the woman's head from the SECOND image (a pixel-art character sheet), drawn in exactly that sheet's pixel-art style: her face shape, her narrow, slightly serious anime eyes with heavy upper lash lines, her small nose and mouth, her messy short brown bob with the uneven fringe, the side locks down to the jaw, and the single curled ahoge strand on top. Her real proportions: a slim adult anime head (NOT a big round chibi head), the head narrower than the panel, with room around it.
+
+STYLE: crisp pixel art like the SECOND image: chunky clean pixels, a dark 1-pixel outline, 3-tone cel shading lit from the upper left, no gradients, no blur, no anti-aliasing, no dithering noise.
+
+COLOURS: use only these flat colours:
+- outline and lashes: #141019
+- skin: #ffecde (light), #f2cdb4 (base), #d6a88c (shade)
+- hair: #8a5a46 (shine), #644034 (base), #4a2e26 (shade), #2e1c18 (deepest)
+- eyes: iris #2a5fd0 with #12285a dark top and #78a0f0 light bottom, eye white #f2eef4, one white #ffffff highlight
+- mouth: #6e2a22
+(These are key colours the game recolours: draw the iris in these blues even though she has brown eyes.)
+
+LAYOUT (critical): each head is centred in its panel between the dashed guides; the top of the hair (not counting the ahoge) touches the top guide line; the chin sits on the thin BLUE line; a short bare neck goes straight down from under the chin and is cut off flat at the short RED line. Head and neck only: no shoulders, no collar, no clothes. Same head size and height in all five panels.
+
+Do NOT draw: headsets, headbands, ear pieces or any head gear, hair accessories, text, labels, the guide lines themselves, shadows on the background.

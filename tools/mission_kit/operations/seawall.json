@@ -1,0 +1,994 @@
+{
+	"_doc": "GAME OPERATIONS sheet for THE SEAWALL on THE SEAWALL, at seed 1 and grade B (see OPERATIONS.md). Ids are for \"seed\": 1.",
+	"base": "seawall",
+	"beats": [
+		"start_hangar",
+		"start_hangar_clear",
+		"start_farp_go",
+		"town_arrive",
+		"town_hold",
+		"town_surge",
+		"town_breach",
+		"exit_wall_last",
+		"exit_wall_go",
+		"rtb_home",
+		"rtb_end",
+		"rtb_abort",
+		"rtb_lost"
+	],
+	"changes": {
+		"active_cap": {
+			"max": 2000,
+			"min": 320
+		},
+		"breach": [
+			true,
+			false
+		],
+		"endless": [
+			true,
+			false
+		],
+		"evac_all": [
+			true,
+			false
+		],
+		"forts": [
+			true,
+			false
+		],
+		"heavy_lasers": [
+			true,
+			false
+		],
+		"hold_s": {
+			"max": 3600.0,
+			"min": 600.0,
+			"usual": 900.0
+		},
+		"insertion": [
+			"orbital"
+		],
+		"kill_goal": {
+			"max": 99,
+			"min": 1
+		},
+		"lasers": [
+			true,
+			false
+		],
+		"no_end": [
+			true,
+			false
+		],
+		"pvp": [
+			"teams",
+			"ffa"
+		],
+		"respawns": {
+			"max": 99,
+			"min": 1,
+			"unlimited": -1
+		},
+		"scale_players": {
+			"max": 8,
+			"min": 1
+		},
+		"squad_style": [
+			"close",
+			"mid",
+			"ranged"
+		],
+		"takeover": [
+			true,
+			false
+		],
+		"time_of_day": [
+			"dawn",
+			"day",
+			"dusk",
+			"night"
+		],
+		"wave_destroyer": {
+			"max": 0.6,
+			"min": 0.0
+		},
+		"wave_gap": {
+			"max": 2.0,
+			"min": 0.5
+		},
+		"wave_grappler": {
+			"max": 0.6,
+			"min": 0.0
+		},
+		"wave_size": {
+			"max": 2.0,
+			"min": 0.5
+		},
+		"wave_spread": {
+			"max": 3.0,
+			"min": 0.4
+		},
+		"wave_tank": {
+			"max": 1.0,
+			"min": 0.0
+		},
+		"wave_warrior": {
+			"max": 0.6,
+			"min": 0.0
+		},
+		"weather": [
+			"clear",
+			"overcast",
+			"rain",
+			"storm",
+			"dusk",
+			"dusk_rain",
+			"fog"
+		]
+	},
+	"fight_beat": "town_arrive",
+	"flight_start": [
+		7140,
+		-13125
+	],
+	"front": {
+		"beta_come_from": "north",
+		"home": [
+			3300,
+			8600
+		],
+		"line": [
+			0,
+			-8800
+		],
+		"safe_side": "south"
+	},
+	"grade": "B",
+	"groups": [
+		"lz"
+	],
+	"pace_during": {
+		"city": [
+			"THEY'RE THROUGH - INTO THE CITY"
+		],
+		"last": [
+			"THE CITY IS FALLING - ONE MORE MINUTE"
+		],
+		"lull": [],
+		"surge": [
+			"HOLD THE WALL"
+		],
+		"town": [
+			"STAND BY IN THE HANGAR",
+			"LAUNCH",
+			"TO THE WALL",
+			"ON TO THE WALL",
+			"HOLD THE WALL"
+		]
+	},
+	"paces": [
+		"town",
+		"lull",
+		"surge",
+		"city",
+		"last"
+	],
+	"places": [
+		{
+			"at": [
+				79,
+				-7980
+			],
+			"kind": "city",
+			"name": "SHIOMI",
+			"r": 1250
+		},
+		{
+			"at": [
+				-2600,
+				-5300
+			],
+			"kind": "town",
+			"name": "SHIOMI NISHI",
+			"r": 420
+		},
+		{
+			"at": [
+				500,
+				-4700
+			],
+			"kind": "town",
+			"name": "SHIOMI MINAMI",
+			"r": 380
+		},
+		{
+			"at": [
+				3000,
+				-5100
+			],
+			"kind": "town",
+			"name": "THE WORKS",
+			"r": 560
+		},
+		{
+			"at": [
+				-300,
+				2600
+			],
+			"kind": "town",
+			"name": "NAKAMURA",
+			"r": 360
+		},
+		{
+			"at": [
+				-4600,
+				8200
+			],
+			"kind": "town",
+			"name": "KITANO",
+			"r": 240
+		},
+		{
+			"at": [
+				500,
+				12000
+			],
+			"kind": "town",
+			"name": "MINAMINO",
+			"r": 320
+		},
+		{
+			"at": [
+				260,
+				-7150
+			],
+			"kind": "waypoint",
+			"name": "evac_watch"
+		},
+		{
+			"at": [
+				7860,
+				-13125
+			],
+			"kind": "waypoint",
+			"name": "lift_pad"
+		},
+		{
+			"at": [
+				0,
+				-3000
+			],
+			"kind": "waypoint",
+			"name": "start_1"
+		},
+		{
+			"at": [
+				0,
+				-8800
+			],
+			"kind": "waypoint",
+			"name": "wall_top"
+		},
+		{
+			"at": [
+				0,
+				-9400
+			],
+			"kind": "waypoint",
+			"name": "beach_c"
+		},
+		{
+			"at": [
+				8340,
+				-13125
+			],
+			"kind": "waypoint",
+			"name": "start_tubes"
+		}
+	],
+	"seed": 1,
+	"units": [
+		{
+			"at": [
+				-4800,
+				-10050
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_0",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "mbt"
+		},
+		{
+			"at": [
+				-4800,
+				-9850
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_0_ifv",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "ifv"
+		},
+		{
+			"at": [
+				-3600,
+				-9449
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_1",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "mbt"
+		},
+		{
+			"at": [
+				-3600,
+				-9265
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_1_ifv",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "ifv"
+		},
+		{
+			"at": [
+				-2400,
+				-9089
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_2",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "mbt"
+		},
+		{
+			"at": [
+				-2400,
+				-8901
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_2_ifv",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "ifv"
+		},
+		{
+			"at": [
+				-1200,
+				-8884
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_3",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "mbt"
+		},
+		{
+			"at": [
+				-1200,
+				-8696
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_3_ifv",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "ifv"
+		},
+		{
+			"at": [
+				0,
+				-8812
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_4",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "mbt"
+		},
+		{
+			"at": [
+				0,
+				-8630
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_4_ifv",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "ifv"
+		},
+		{
+			"at": [
+				1200,
+				-8884
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_5",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "mbt"
+		},
+		{
+			"at": [
+				1200,
+				-8696
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_5_ifv",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "ifv"
+		},
+		{
+			"at": [
+				2400,
+				-9089
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_6",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "mbt"
+		},
+		{
+			"at": [
+				2400,
+				-8901
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_6_ifv",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "ifv"
+		},
+		{
+			"at": [
+				3600,
+				-9449
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_7",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "mbt"
+		},
+		{
+			"at": [
+				3600,
+				-9265
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_7_ifv",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "ifv"
+		},
+		{
+			"at": [
+				4800,
+				-10050
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_8",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "mbt"
+		},
+		{
+			"at": [
+				4800,
+				-9850
+			],
+			"count": 1,
+			"face": 0,
+			"id": "ally:wall_8_ifv",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "ifv"
+		},
+		{
+			"at": [
+				1205,
+				-6290
+			],
+			"count": 2,
+			"face": 200,
+			"id": "ally:muster_jeeps",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "jeep"
+		},
+		{
+			"at": [
+				-5500,
+				-11200
+			],
+			"facing": 100,
+			"id": "defence:0",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "strongpoint"
+		},
+		{
+			"at": [
+				-5700,
+				-11400
+			],
+			"facing": 102,
+			"id": "defence:1",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "heavy"
+		},
+		{
+			"at": [
+				-5900,
+				-11200
+			],
+			"facing": 100,
+			"id": "defence:2",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "bunker"
+		},
+		{
+			"at": [
+				-5900,
+				-11600
+			],
+			"facing": 103,
+			"id": "defence:3",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "pillbox"
+		},
+		{
+			"at": [
+				-6100,
+				-11400
+			],
+			"facing": 101,
+			"id": "defence:4",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "autocannon"
+		},
+		{
+			"at": [
+				-6300,
+				-11200
+			],
+			"facing": 99,
+			"id": "defence:5",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "heavy_battery"
+		},
+		{
+			"at": [
+				-6000,
+				-11900
+			],
+			"facing": 106,
+			"id": "defence:6",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "bunker"
+		},
+		{
+			"at": [
+				-6200,
+				-11700
+			],
+			"facing": 104,
+			"id": "defence:7",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "pillbox"
+		},
+		{
+			"at": [
+				-6400,
+				-11500
+			],
+			"facing": 101,
+			"id": "defence:8",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "strongpoint"
+		},
+		{
+			"at": [
+				-6600,
+				-11200
+			],
+			"facing": 99,
+			"id": "defence:9",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "heavy"
+		},
+		{
+			"at": [
+				-6200,
+				-12100
+			],
+			"facing": 107,
+			"id": "defence:10",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "autocannon"
+		},
+		{
+			"at": [
+				-6400,
+				-11900
+			],
+			"facing": 105,
+			"id": "defence:11",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "bunker"
+		},
+		{
+			"at": [
+				-6600,
+				-11700
+			],
+			"facing": 103,
+			"id": "defence:12",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "pillbox"
+		},
+		{
+			"at": [
+				-6800,
+				-11400
+			],
+			"facing": 100,
+			"id": "defence:13",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "heavy"
+		},
+		{
+			"at": [
+				-8600,
+				-9300
+			],
+			"facing": 84,
+			"id": "defence:14",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "rockets"
+		},
+		{
+			"at": [
+				-8000,
+				-8700
+			],
+			"facing": 79,
+			"id": "defence:15",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "mortar_battery"
+		},
+		{
+			"at": [
+				5500,
+				-11200
+			],
+			"facing": 260,
+			"id": "defence:16",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "strongpoint"
+		},
+		{
+			"at": [
+				5700,
+				-11400
+			],
+			"facing": 258,
+			"id": "defence:17",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "heavy"
+		},
+		{
+			"at": [
+				5900,
+				-11200
+			],
+			"facing": 260,
+			"id": "defence:18",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "bunker"
+		},
+		{
+			"at": [
+				5900,
+				-11600
+			],
+			"facing": 257,
+			"id": "defence:19",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "pillbox"
+		},
+		{
+			"at": [
+				6100,
+				-11400
+			],
+			"facing": 259,
+			"id": "defence:20",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "autocannon"
+		},
+		{
+			"at": [
+				6300,
+				-11200
+			],
+			"facing": 261,
+			"id": "defence:21",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "heavy_battery"
+		},
+		{
+			"at": [
+				6000,
+				-11900
+			],
+			"facing": 254,
+			"id": "defence:22",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "bunker"
+		},
+		{
+			"at": [
+				6200,
+				-11700
+			],
+			"facing": 256,
+			"id": "defence:23",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "pillbox"
+		},
+		{
+			"at": [
+				6400,
+				-11500
+			],
+			"facing": 259,
+			"id": "defence:24",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "strongpoint"
+		},
+		{
+			"at": [
+				6600,
+				-11200
+			],
+			"facing": 261,
+			"id": "defence:25",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "heavy"
+		},
+		{
+			"at": [
+				6400,
+				-11900
+			],
+			"facing": 255,
+			"id": "defence:26",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "autocannon"
+		},
+		{
+			"at": [
+				6900,
+				-13400
+			],
+			"facing": 245,
+			"id": "defence:27",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "bunker"
+		},
+		{
+			"at": [
+				8600,
+				-9300
+			],
+			"facing": 276,
+			"id": "defence:28",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "rockets"
+		},
+		{
+			"at": [
+				8000,
+				-8700
+			],
+			"facing": 281,
+			"id": "defence:29",
+			"kind": "defence",
+			"locked": false,
+			"prefab": "mortar_battery"
+		}
+	],
+	"voiced_lines": [
+		"st_sw_sd_launch",
+		"st_sw_cp_moveup",
+		"st_sw_cp_launch",
+		"st_sw_01_launch",
+		"st_sw_ev_shelter",
+		"st_sw_cp_landfall",
+		"st_rf_03_transit",
+		"st_sw_cp_fleet",
+		"st_sw_01_landfall",
+		"st_sw_01_on_wall",
+		"st_sw_bat_fire",
+		"st_sw_01_fleet",
+		"st_sw_bat_rockets",
+		"st_sw_bat_reload",
+		"st_sw_cp_surge",
+		"st_sw_01_surge",
+		"st_sw_cp_a10",
+		"st_sw_01_a10",
+		"st_sw_cp_fleet_forts",
+		"st_sw_bat_out",
+		"st_sw_cp_breach",
+		"st_sw_cp_city",
+		"st_sw_01_city",
+		"st_sw_cp_wall_lost",
+		"st_sw_02_hear",
+		"st_sw_ev_cutoff",
+		"st_sw_gn_withdraw",
+		"st_sw_02_left",
+		"st_sw_01_withdraw",
+		"st_sw_03_failed",
+		"st_sw_wall_thanks",
+		"st_sw_01_dontlook",
+		"st_sw_03_bus",
+		"st_sw_01_grief",
+		"st_rf_cp_abort",
+		"st_rf_03_abort",
+		"st_rf_02_sorry",
+		"st_sw_ev_none",
+		"st_rf_cp_none",
+		"st_rf_01_pullback",
+		"st_rf_03_burning"
+	],
+	"walls": [
+		{
+			"height_m": 66,
+			"line": [
+				[
+					-5800,
+					-11000
+				],
+				[
+					-5075,
+					-10203
+				],
+				[
+					-4350,
+					-9767
+				],
+				[
+					-3625,
+					-9445
+				],
+				[
+					-2900,
+					-9201
+				],
+				[
+					-2175,
+					-9021
+				],
+				[
+					-1450,
+					-8897
+				],
+				[
+					-725,
+					-8824
+				],
+				[
+					0,
+					-8800
+				],
+				[
+					725,
+					-8824
+				],
+				[
+					1450,
+					-8897
+				],
+				[
+					2175,
+					-9021
+				],
+				[
+					2900,
+					-9201
+				],
+				[
+					3625,
+					-9445
+				],
+				[
+					4350,
+					-9767
+				],
+				[
+					5075,
+					-10203
+				],
+				[
+					5800,
+					-11000
+				]
+			],
+			"name": "THE WALL",
+			"sea": [
+				0,
+				-15500
+			]
+		}
+	],
+	"zone": "seawall"
+}

@@ -1,0 +1,40 @@
+{
+  "_doc": "Trailer v1 cut (tools/trailer/edit.py). cuts: [shot, capture, in, len, opts] | [card, text, len, opts] | [black, len] | [title, len]. music: pieces of audio/music/neverdieinvain2.mp3 end to end (from null: silence). Sections: A intro 0-10.45 (track 0.0), B lift 10.45-20.46 (track 79.30), C drop 20.46-45.58 (track 143.08 to the stop at 168.20: DOGE's death), silence 2.6 s (SIGNAL LOST), D the title on the slam (track 168.47).",
+  "game_gain": 0.0,
+  "cuts": [
+    ["shot", "lobby", 10.2, 1.6, {"fadein": 0.5}],
+    ["shot", "lobby", 15.0, 1.2, {}],
+    ["shot", "lobby", 17.1, 1.2, {}],
+    ["shot", "squad", 5.0, 1.8, {}],
+    ["shot", "brief", 26.1, 2.6, {"zoom": 1.25, "zx": 0.5, "zy": 0.45}],
+    ["card", "THE SKY BELONGS TO THEM", 2.05, {"size": 64, "fadein": 0.3, "fadeout": 0.05}],
+
+    ["shot", "noe", 1.0, 2.5, {"flash": true}],
+    ["shot", "noefp", 4.0, 2.1, {}],
+    ["shot", "noefp", 9.0, 2.4, {}],
+    ["shot", "brawl", 0.6, 3.006, {}],
+
+    ["shot", "brawl", 3.3, 1.2, {"speed": 0.5, "flash": true}],
+    ["shot", "pounce", 1.6, 1.6, {"zoom": 1.7, "zx": 0.5, "zy": 0.42}],
+    ["shot", "brawl", 5.6, 1.4, {}],
+    ["shot", "charge", 4.9, 2.0, {}],
+    ["shot", "gpack", 7.2, 2.2, {}],
+    ["shot", "ff", 2.0, 2.0, {}],
+    ["shot", "ff", 15.4, 1.6, {}],
+    ["shot", "eaten", 7.6, 4.2, {"zoom": 1.35, "zx": 0.85, "zy": 0.75}],
+    ["shot", "wingsd2", 16.4, 2.116, {"zoom": 1.8, "zx": 0.5, "zy": 0.42}],
+    ["shot", "crush", 1.3, 2.3, {}],
+    ["shot", "crush", 5.4, 3.0, {}],
+    ["shot", "crush", 8.95, 1.5, {}],
+
+    ["shot", "crush", 12.55, 2.6, {"hold": 2.3, "gain": -60}],
+    ["title", 9.0]
+  ],
+  "music": [
+    {"from": 0.0, "len": 10.45, "fadein": 0.3},
+    {"from": 79.30, "len": 10.006},
+    {"from": 143.08, "len": 25.12, "fadeout": 0.02},
+    {"from": null, "len": 2.6},
+    {"from": 168.47, "len": 9.0, "fadeout": 2.5, "gain": 1.0}
+  ]
+}

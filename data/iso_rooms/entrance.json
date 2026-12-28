@@ -1,0 +1,124 @@
+{
+ "name": "entrance",
+ "size": [
+  3,
+  4
+ ],
+ "kit": "_cool",
+ "vary": 0.0,
+ "floor_tex": "floor_granite",
+ "wall_tex": "wall_bulkhead",
+ "floor_m": 4.0,
+ "wall_m": [
+  2.0,
+  2.8
+ ],
+ "floor_rough": 0.3,
+ "ceiling_cool": true,
+ "pieces": [
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    3.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    3.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "door_2_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    2,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    1
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    2
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    4
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "corner_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  }
+ ],
+ "props": [],
+ "decals": [],
+ "doors": [{"at": [0, 0], "yaw": 0, "centre": [1.0, 0.0], "locked": false}],
+ "spawn": [
+  1.5,
+  2.0
+ ],
+ "sun": {
+  "color": [
+   0.82,
+   0.9,
+   1.0
+  ],
+  "energy": 0.6
+ },
+ "ambient": 0.45
+}

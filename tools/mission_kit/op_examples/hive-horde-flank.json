@@ -1,0 +1,25 @@
+{
+	"_note": "HIVE BEACH: HORDE with a wave set of the operation's own alongside the mission's waves: from 5:00 into the fight, four waves come round the west flank at the army's trench. At 10:00 the mission's own waves stop for good, and only the flank keeps coming. See OPERATIONS.md, \"Your own waves\".",
+	"format": "ndiv.variant.1",
+	"title": "HIVE BEACH: WEST FLANK",
+	"base": "hive_landing_horde",
+	"zone": "hive_naval",
+	"grade": "B",
+	"seed": "fresh",
+	"changes": {
+		"director": {
+			"sets": {
+				"west": {"label": "WEST FLANK", "start": false, "size": 300, "mix": "light", "lasers": 1, "first": 0, "every": 45, "waves": 4, "max_alive": 600, "toward": [-4000, 5300], "speed": 15}
+			}
+		},
+		"place": {
+			"add": {
+				"west_spawn": {"kind": "spawn", "at": [-9000, 2000], "pace": "west"}
+			}
+		},
+		"events": [
+			{"id": "flank_on", "when": {"reached": "hh_beach", "t": 300}, "do": [["waves", "west", "on"]]},
+			{"id": "mission_off", "when": {"reached": "hh_beach", "t": 600}, "do": [["waves", "mission", "off"]]}
+		]
+	}
+}

@@ -1,0 +1,66 @@
+{
+ "_doc": "Trailer v12 drop scream, in Japanese (scream_v12_build.py; docs/trailer_plan_v12.md). 'takes': the takes recorded per line (14 generations in all: the credit cap of 15).",
+ "voices": {},
+ "lines": [
+  {
+   "id": "scream12ja_ace_ute",
+   "who": "Ace (the frog ace)",
+   "voice": "Ace (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of his lungs] [battle cry] [furious] [voice tearing]",
+   "say": "全機、撃てぇぇぇーーっ！",
+   "ja": "全機、撃てぇぇぇーーっ！",
+   "takes": 5
+  },
+  {
+   "id": "scream12ja_ace_shageki",
+   "who": "Ace (the frog ace)",
+   "voice": "Ace (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of his lungs] [battle cry] [furious] [voice tearing]",
+   "say": "全機、射撃開始ーーっ！",
+   "ja": "全機、射撃開始ーーっ！",
+   "takes": 3
+  },
+  {
+   "id": "scream12ja_hq_ute",
+   "who": "Col. Kuze",
+   "voice": "Kuze (Masafumi)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of his lungs] [battle cry] [furious] [voice tearing]",
+   "say": "全機、撃てぇぇぇーーっ！",
+   "ja": "全機、撃てぇぇぇーーっ！",
+   "takes": 3
+  },
+  {
+   "id": "scream12ja_ln_ute",
+   "who": "the Nakamura Line's officer",
+   "voice": "Army (Ryusei)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of his lungs] [battle cry] [furious] [voice tearing]",
+   "say": "全機、撃てぇぇぇーーっ！",
+   "ja": "全機、撃てぇぇぇーーっ！",
+   "takes": 3
+  }
+ ]
+}

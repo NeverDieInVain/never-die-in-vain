@@ -1,0 +1,156 @@
+{
+ "room": "bedroom",
+ "name": "A BEDROOM",
+ "plan": "BEDROOM",
+ "image": [
+  210,
+  70,
+  503,
+  496
+ ],
+ "floor": [
+  [
+   360,
+   240,
+   273,
+   216
+  ]
+ ],
+ "art_floor": [
+  [
+   290,
+   240,
+   343,
+   216
+  ]
+ ],
+ "face_h": 130,
+ "walk_poly": [],
+ "south_rim": 456,
+ "props": [
+  {
+   "label": "DESK",
+   "kind": "furn",
+   "rect": [
+    423,
+    237,
+    150,
+    114
+   ],
+   "coll": [
+    429,
+    243,
+    138,
+    102
+   ]
+  },
+  {
+   "label": "LOCKER",
+   "kind": "furn",
+   "rect": [
+    570,
+    162,
+    69,
+    183
+   ],
+   "coll": [
+    576,
+    168,
+    57,
+    171
+   ]
+  }
+ ],
+ "decor": [
+  {
+   "label": "bed",
+   "rect": [
+    294,
+    244,
+    64,
+    160
+   ]
+  },
+  {
+   "label": "pinboard",
+   "rect": [
+    486,
+    152,
+    90,
+    72
+   ]
+  },
+  {
+   "label": "shelf",
+   "rect": [
+    390,
+    165,
+    90,
+    45
+   ]
+  }
+ ],
+ "seats": [],
+ "stands": [],
+ "uses": [
+  {
+   "at": [
+    498,
+    360
+   ],
+   "label": "DESK",
+   "kind": "use"
+  }
+ ],
+ "doors": [
+  {
+   "id": "door",
+   "label": "QUARTERS",
+   "leads": "the quarters",
+   "side": "S",
+   "c": 459,
+   "w": 58,
+   "line": 456,
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    430.0,
+    452,
+    58,
+    22
+   ],
+   "gate": [
+    430,
+    452,
+    58,
+    98
+   ],
+   "trigger": [
+    405.0,
+    386,
+    108,
+    70
+   ],
+   "heavy": false,
+   "to": "quarters",
+   "to_door": ""
+  }
+ ],
+ "signs": [],
+ "zones": [],
+ "floor_marks": [],
+ "plants": [],
+ "lamps": [],
+ "spawns": [
+  [
+   459,
+   430
+  ]
+ ],
+ "keep_clear": [],
+ "tv_at": null,
+ "plan_issues": []
+}

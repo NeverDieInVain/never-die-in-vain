@@ -1,0 +1,75 @@
+{
+  "name": "82 式突击炮 / TYPE 82",
+  "about": "中系 · 重弹  ·  1 级 / CN · High impact  ·  Tier 1 · 36 / 120 mm · 1700",
+  "model": "res://xinba/assets/mods/ndiv_type82/type82.scn",
+  "heat": {
+    "barrel_z": [
+      -4.88,
+      -3.79
+    ],
+    "bore_y": 1.73,
+    "bore_r": 0.222
+  },
+  "points": {
+    "muzzle": [
+      0,
+      1.73,
+      -4.88
+    ],
+    "muzzle2": [
+      0,
+      0.89,
+      -4.57
+    ],
+    "port": [
+      0.4,
+      1.62,
+      -0.92
+    ],
+    "mag": [
+      0,
+      0.19,
+      2.3034
+    ],
+    "grip": [
+      0,
+      0.78,
+      -0.28
+    ],
+    "rake": 0.344,
+    "mag_size": [
+      0.41,
+      2.08,
+      0.89
+    ],
+    "wrist": 30.0
+  },
+  "calibre": 36,
+  "order": 30,
+  "issued": true,
+  "stats": {
+    "rate": 15,
+    "dmg": 2.0,
+    "spread": 0.00475,
+    "mag": 1700,
+    "speed": 1160,
+    "pen": 0,
+    "reload": 2.42,
+    "spares": 1,
+    "sway": 0.04,
+    "kick": 0.83,
+    "bloom_rounds": 25,
+    "bloom": 10.76842105,
+    "pellets": 1
+  },
+  "modes": [
+    "AUTO",
+    "SEMI",
+    "BURST"
+  ],
+  "picker": "one_handed",
+  "pylon": {
+    "ok": true
+  },
+  "requires_tech": "xb_gun_type82"
+}

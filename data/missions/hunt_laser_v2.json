@@ -1,0 +1,21 @@
+{
+ "id": "hunt_laser_v2",
+ "name": "OPERATION: LASERJAGD",
+ "obsolete": true,
+ "_obsolete_doc": "Off the board (the Developer 2026-11-27: only LASERJAGD - HORDE on three maps, the two BEACHHEADs, THE SEAWALL and CULLING OPERATION: THE LINE stay; \"all other missions get mothballed\"). Kept in place, not archived: LASERJAGD - HORDE and THE LINE are built on its sortie data, and the benchmarks, debug scenes and co-op tests fly it. Still runs by --mission.",
+ "board_art": "res://assets/board/hunt_laser.png",
+ "name_ja": "レーザーヤークト作戦",
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "simulation": false,
+ "order": 4,
+ "category": "sortie",
+ "_doc": "OPERATION: LASERJAGD, the only LASERJAGD on the board since 2026-10-30 (the old modular hunt_laser and hunt_laser_anime obsolete; was LASERJAGD (NEW)) (docs/laserjagd_v2.md): the streamlined Laser-class hunt on the mission director, offered beside the modular OPERATION: LASERJAGD (hunt_laser) so the Developer can fly both and compare. A sortie template like hunt_laser (\"sortie\": \"laserjagd_v2\": data/sorties/laserjagd_v2/, built on laserjagd's mission): five stages in a fixed order, a handful of rolls, one route authority (the lead mode \"plan\", scripts/flight_route.gd), one wave director (scripts/wave_director.gd). This file is the board's only entry for it: no lounge code changed.",
+ "sortie": "laserjagd_v2",
+ "zone": "kitayama",
+ "zones": {"kitayama": 1, "coast": 1},
+ "player_wing": "TAKA",
+ "weapons": "hold",
+ "radio_alias": {"cp_down_four": ["cp_down_four_{flight}", "cp_down_four"], "signal_lost_04": ["signal_lost_04_{flight}", "signal_lost_04"], "grief_01a": ["grief_01b"]},
+ "description": "Hunt the Laser-class so the bombers can burn the valley. Launch and cross the line, push through to the Laser-class wave, kill every Laser-class, get clear for the bombers, and at the higher grades hold the line for a couple of minutes while they're late. Few stages, few rolls, everything briefed but one surprise at A and S."
+}

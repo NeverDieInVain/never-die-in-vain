@@ -1,0 +1,215 @@
+{
+ "room": "quarters",
+ "name": "QUARTERS",
+ "plan": "base",
+ "face_h": 320,
+ "floor": [
+  [
+   -780,
+   -1000,
+   220,
+   2000
+  ],
+  [
+   -560,
+   60,
+   500,
+   180
+  ]
+ ],
+ "props": [
+  {
+   "label": "WARDROBE",
+   "kind": "use",
+   "rect": [
+    -400.0,
+    60.0,
+    100.0,
+    60.0
+   ],
+   "facing": "S",
+   "height": 160
+  },
+  {
+   "label": "NOTICE",
+   "kind": "furn",
+   "rect": [
+    -780.0,
+    0.0,
+    24.0,
+    140.0
+   ],
+   "facing": "E",
+   "height": 100
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    -770.0,
+    930.0,
+    50.0,
+    50.0
+   ],
+   "facing": "S",
+   "height": 70
+  }
+ ],
+ "decor": [],
+ "zones": [],
+ "keep_clear": [],
+ "signs": [],
+ "doors": [
+  {
+   "id": "lobby",
+   "label": "LOBBY",
+   "leads": "Lobby",
+   "side": "E",
+   "c": 150,
+   "w": 180,
+   "line": -60,
+   "h": 230,
+   "heavy": false,
+   "to": "lobby",
+   "to_door": "quarters"
+  },
+  {
+   "id": "showers",
+   "label": "SHOWERS",
+   "leads": "Showers",
+   "side": "N",
+   "c": -670,
+   "w": 160,
+   "line": -1000,
+   "h": 230,
+   "heavy": false,
+   "to": "showers",
+   "to_door": "quarters"
+  },
+  {
+   "id": "r1",
+   "label": "01",
+   "leads": "01",
+   "side": "E",
+   "c": -850.0,
+   "w": 120,
+   "line": -560,
+   "h": 230,
+   "heavy": false,
+   "to": "bedroom_1",
+   "to_door": "door"
+  },
+  {
+   "id": "r5",
+   "label": "05",
+   "leads": "05",
+   "side": "W",
+   "c": -850.0,
+   "w": 120,
+   "line": -780,
+   "h": 230,
+   "heavy": false,
+   "to": "bedroom_5",
+   "to_door": "door"
+  },
+  {
+   "id": "r2",
+   "label": "02",
+   "leads": "02",
+   "side": "E",
+   "c": -490.0,
+   "w": 120,
+   "line": -560,
+   "h": 230,
+   "heavy": false,
+   "to": "bedroom_2",
+   "to_door": "door"
+  },
+  {
+   "id": "r6",
+   "label": "06",
+   "leads": "06",
+   "side": "W",
+   "c": -490.0,
+   "w": 120,
+   "line": -780,
+   "h": 230,
+   "heavy": false,
+   "to": "bedroom_6",
+   "to_door": "door"
+  },
+  {
+   "id": "r3",
+   "label": "03",
+   "leads": "03",
+   "side": "E",
+   "c": 450.0,
+   "w": 120,
+   "line": -560,
+   "h": 230,
+   "heavy": false,
+   "to": "bedroom_3",
+   "to_door": "door"
+  },
+  {
+   "id": "r7",
+   "label": "07",
+   "leads": "07",
+   "side": "W",
+   "c": 450.0,
+   "w": 120,
+   "line": -780,
+   "h": 230,
+   "heavy": false,
+   "to": "bedroom_7",
+   "to_door": "door"
+  },
+  {
+   "id": "r4",
+   "label": "04",
+   "leads": "04",
+   "side": "E",
+   "c": 810.0,
+   "w": 120,
+   "line": -560,
+   "h": 230,
+   "heavy": false,
+   "to": "bedroom_4",
+   "to_door": "door"
+  },
+  {
+   "id": "r8",
+   "label": "08",
+   "leads": "08",
+   "side": "W",
+   "c": 810.0,
+   "w": 120,
+   "line": -780,
+   "h": 230,
+   "heavy": false,
+   "to": "bedroom_8",
+   "to_door": "door"
+  }
+ ],
+ "seats": [],
+ "stands": [],
+ "uses": [
+  {
+   "at": [
+    -350,
+    180
+   ],
+   "label": "WARDROBE",
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   -670,
+   150
+  ]
+ ],
+ "plants": [],
+ "lamps": [],
+ "floor_marks": []
+}

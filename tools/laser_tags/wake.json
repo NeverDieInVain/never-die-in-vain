@@ -1,0 +1,177 @@
+{
+ "format": "ndiv.variant.1",
+ "title": "LASER WAKE",
+ "base": "open_kitayama",
+ "zone": "kitayama",
+ "grade": "B",
+ "seed": 1,
+ "changes": {
+  "respawns": 3,
+  "insertion": "orbital",
+  "place": {
+   "add": {
+    "drop_zone": {
+     "kind": "start",
+     "at": [
+      -250,
+      3300
+     ],
+     "face": 0
+    },
+    "post": {
+     "kind": "fcp",
+     "at": [
+      -150,
+      2300
+     ],
+     "face": 0
+    },
+    "post_guns": {
+     "kind": "defence",
+     "prefab": "strongpoint",
+     "at": [
+      -250,
+      2050
+     ],
+     "facing": 0
+    },
+    "post_tanks": {
+     "kind": "ally",
+     "type": "mbt",
+     "at": [
+      150,
+      2150
+     ],
+     "count": 4,
+     "face": 0,
+     "orders": "hold"
+    },
+    "valley": {
+     "kind": "spawn",
+     "at": [
+      -300,
+      -1400
+     ],
+     "pace": "assault"
+    },
+    "lz_asleep": {
+     "kind": "laser",
+     "at": [
+      -300,
+      900
+     ],
+     "count": 4,
+     "asleep": true
+    },
+    "lz_up": {
+     "kind": "laser",
+     "at": [
+      500,
+      900
+     ],
+     "count": 4
+    }
+   }
+  },
+  "director": {
+   "sets": {
+    "assault": {
+     "label": "ASSAULT",
+     "size": 350,
+     "mix": "mixed",
+     "first": 20,
+     "every": 75,
+     "toward": [
+      -150,
+      2300
+     ]
+    }
+   }
+  },
+  "events": [
+   {
+    "id": "wake_lz",
+    "when": {
+     "reached": "deploy",
+     "t": 30
+    },
+    "do": [
+     [
+      "wake",
+      "op_lz_asleep"
+     ]
+    ]
+   },
+   {
+    "id": "orders",
+    "when": {
+     "reached": "deploy",
+     "t": 5
+    },
+    "do": [
+     [
+      "objective",
+      "HOLD THE COMMAND POST"
+     ],
+     [
+      "mark",
+      [
+       -150,
+       2300
+      ],
+      "COMMAND POST"
+     ],
+     [
+      "say",
+      "cp_op_hold_position"
+     ]
+    ]
+   },
+   {
+    "id": "post_hurt",
+    "when": {
+     "loss": {
+      "of": "post:op_post",
+      "pct": 50
+     }
+    },
+    "do": [
+     [
+      "objective",
+      "SAVE THE COMMAND POST"
+     ]
+    ]
+   },
+   {
+    "id": "lost_post",
+    "when": {
+     "loss": {
+      "of": "post:op_post",
+      "pct": 100
+     }
+    },
+    "do": [
+     [
+      "lose"
+     ]
+    ]
+   },
+   {
+    "id": "held",
+    "when": {
+     "reached": "deploy",
+     "t": 600
+    },
+    "do": [
+     [
+      "say",
+      "cp_op_success_held"
+     ],
+     [
+      "win"
+     ]
+    ]
+   }
+  ]
+ }
+}

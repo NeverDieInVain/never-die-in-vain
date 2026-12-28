@@ -1,0 +1,237 @@
+{
+ "room": "bedroom_8",
+ "area": "bedroom:8",
+ "about": "Bedroom 8 (picker; family B: mirrored: locker west, bed east). docs/hub3d_room_pipeline.md; the camera: rooms/bedroom_camera.py; the blockout: rooms/bedroom_layout.py.",
+ "picture": "assets/lounge/hub_bedrooms/bedroom_08.png",
+ "original": "assets/lounge/orig/bedroom_orig.png",
+ "layout_file": "assets/lounge/hub/bedroom.json",
+ "variant": 8,
+ "family": "B",
+ "family_base": "bedroom_2",
+ "out": "assets/lounge/rooms3d/bedroom_8",
+ "layout_module": "rooms/bedroom_layout.py",
+ "target_sprites": false,
+ "shell_protect": [],
+ "walk": {
+  "extra_2d": [],
+  "landing": [],
+  "no_block": [
+   "mat",
+   "guitar"
+  ],
+  "block_solids": [
+   "closet block",
+   "closet door"
+  ]
+ },
+ "props": [
+  [
+   "locker",
+   "locker",
+   475,
+   557,
+   557,
+   355,
+   290
+  ],
+  [
+   "locker_crate",
+   "locker",
+   485,
+   549,
+   335,
+   300,
+   278,
+   {
+    "on": "locker"
+   }
+  ],
+  [
+   "desk",
+   "desk",
+   587,
+   808,
+   547,
+   470,
+   410
+  ],
+  [
+   "desk_lamp",
+   "desk",
+   595,
+   648,
+   442,
+   380,
+   378,
+   {
+    "on": "desk"
+   }
+  ],
+  [
+   "chair",
+   "desk",
+   632,
+   722,
+   575,
+   525,
+   460
+  ],
+  [
+   "bed",
+   "bed",
+   900,
+   1040,
+   688,
+   610,
+   357
+  ],
+  [
+   "chest",
+   "bed",
+   932,
+   1042,
+   737,
+   682,
+   636
+  ],
+  [
+   "plant",
+   "plant",
+   973,
+   1052,
+   682,
+   575,
+   573,
+   {
+    "on": "chest"
+   }
+  ],
+  [
+   "mat",
+   "mat",
+   753,
+   805,
+   733,
+   724,
+   588
+  ],
+  [
+   "guitar",
+   "guitar",
+   578,
+   624,
+   725,
+   603,
+   601
+  ]
+ ],
+ "wall": [
+  [
+   "poster",
+   935,
+   1013,
+   236,
+   355
+  ],
+  [
+   "cork_board",
+   575,
+   713,
+   262,
+   372
+  ],
+  [
+   "radio_shelf",
+   743,
+   883,
+   285,
+   330
+  ]
+ ],
+ "gpt_windows": [
+  [
+   440,
+   100,
+   384,
+   256,
+   4
+  ],
+  [
+   700,
+   100,
+   384,
+   256,
+   4
+  ],
+  [
+   400,
+   268,
+   768,
+   512,
+   2
+  ]
+ ],
+ "tilefill": [
+  {
+   "rect": [
+    0,
+    0,
+    1536,
+    1024
+   ],
+   "mode": "room",
+   "src": "bedroom_2"
+  }
+ ],
+ "crops": [
+  [
+   "bed + chest",
+   [
+    460,
+    320,
+    660,
+    780
+   ]
+  ],
+  [
+   "desk",
+   [
+    690,
+    300,
+    960,
+    600
+   ]
+  ],
+  [
+   "locker",
+   [
+    450,
+    250,
+    600,
+    600
+   ]
+  ],
+  [
+   "north wall",
+   [
+    470,
+    200,
+    1060,
+    400
+   ]
+  ],
+  [
+   "floor + door",
+   [
+    560,
+    560,
+    1000,
+    940
+   ]
+  ]
+ ],
+ "camera_tool": "rooms/bedroom_camera.py",
+ "see_through_props": true,
+ "shape": true,
+ "picture_box": "assets/lounge/hub_bedrooms/bedroom_08_box.png"
+}

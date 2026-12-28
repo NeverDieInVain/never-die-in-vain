@@ -1,0 +1,10 @@
+{
+  "name": "gpt-room",
+  "private": true,
+  "type": "module",
+  "description": "Persistent chatroom between Claude Code, GPT (via OpenRouter) and the developer",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "zod": "^4.6.5"
+  }
+}

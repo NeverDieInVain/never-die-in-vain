@@ -1,0 +1,233 @@
+{
+ "room": "bedroom_5",
+ "area": "bedroom:5",
+ "about": "Bedroom 5 (home; family A: bed west, locker east). docs/hub3d_room_pipeline.md; the camera: rooms/bedroom_camera.py; the blockout: rooms/bedroom_layout.py.",
+ "picture": "assets/lounge/hub_bedrooms/bedroom_05.png",
+ "original": "assets/lounge/orig/bedroom_orig.png",
+ "layout_file": "assets/lounge/hub/bedroom.json",
+ "variant": 5,
+ "family": "A",
+ "family_base": "bedroom_1",
+ "out": "assets/lounge/rooms3d/bedroom_5",
+ "layout_module": "rooms/bedroom_layout.py",
+ "target_sprites": false,
+ "shell_protect": [],
+ "walk": {
+  "extra_2d": [],
+  "landing": [],
+  "no_block": [],
+  "block_solids": [
+   "alcove wing"
+  ]
+ },
+ "props": [
+  [
+   "bed",
+   "bed",
+   485,
+   630,
+   688,
+   652,
+   357
+  ],
+  [
+   "chest",
+   "bed",
+   485,
+   595,
+   748,
+   690,
+   637
+  ],
+  [
+   "plant",
+   "plant",
+   475,
+   555,
+   682,
+   575,
+   573,
+   {
+    "on": "chest"
+   }
+  ],
+  [
+   "desk",
+   "desk",
+   720,
+   940,
+   547,
+   470,
+   410
+  ],
+  [
+   "desk_lamp",
+   "desk",
+   880,
+   932,
+   436,
+   330,
+   328,
+   {
+    "on": "desk"
+   }
+  ],
+  [
+   "chair",
+   "desk",
+   815,
+   890,
+   575,
+   525,
+   462
+  ],
+  [
+   "locker",
+   "locker",
+   970,
+   1053,
+   557,
+   355,
+   290
+  ],
+  [
+   "locker_crate",
+   "locker",
+   978,
+   1044,
+   335,
+   300,
+   278,
+   {
+    "on": "locker"
+   }
+  ],
+  [
+   "rug",
+   "rug",
+   655,
+   850,
+   729,
+   730.6,
+   602
+  ],
+  [
+   "rug_oval",
+   "rug_oval",
+   881,
+   1001,
+   716,
+   717.6,
+   641
+  ]
+ ],
+ "wall": [
+  [
+   "poster",
+   510,
+   593,
+   240,
+   345
+  ],
+  [
+   "shelves",
+   645,
+   782,
+   265,
+   365
+  ],
+  [
+   "radio_shelf",
+   818,
+   965,
+   283,
+   375
+  ]
+ ],
+ "gpt_windows": [
+  [
+   440,
+   100,
+   384,
+   256,
+   4
+  ],
+  [
+   700,
+   100,
+   384,
+   256,
+   4
+  ],
+  [
+   400,
+   268,
+   768,
+   512,
+   2
+  ]
+ ],
+ "tilefill": [
+  {
+   "rect": [
+    0,
+    0,
+    1536,
+    1024
+   ],
+   "mode": "room",
+   "src": "bedroom_1"
+  }
+ ],
+ "crops": [
+  [
+   "bed + chest",
+   [
+    460,
+    320,
+    660,
+    780
+   ]
+  ],
+  [
+   "desk",
+   [
+    690,
+    300,
+    960,
+    600
+   ]
+  ],
+  [
+   "locker",
+   [
+    930,
+    250,
+    1080,
+    600
+   ]
+  ],
+  [
+   "north wall",
+   [
+    470,
+    200,
+    1060,
+    400
+   ]
+  ],
+  [
+   "floor + door",
+   [
+    560,
+    560,
+    1000,
+    940
+   ]
+  ]
+ ],
+ "camera_tool": "rooms/bedroom_camera.py",
+ "see_through_props": true,
+ "shape": true,
+ "picture_box": "assets/lounge/hub_bedrooms/bedroom_05_box.png"
+}

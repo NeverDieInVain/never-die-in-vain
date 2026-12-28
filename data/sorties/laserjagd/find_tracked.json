@@ -1,0 +1,15 @@
+{
+ "stage": "find", "id": "tracked", "name": "SATELLITES TRACKING",
+ "about": "One behaviour, no roll (the Developer 2026-10-25: \"forget the satellites thing. Have it so satellites are tracking. Whether they fix a Laser-class group or not is irrelevant, since arty rounds are going in anyway. BETA reveal themselves as soon as they start firing\"). The satellites track the Laser-class wave's area and Kuze briefs exactly that. The flight goes straight to the wave on the shortest route; the fire mission goes in on the area as it closes. Each group is revealed the moment it fires (at the shells, at the flight, at anything: LaserNet.reveal_on_fire): its marker comes up and the wing calls it. The waypoint ('tracked:nest') is the nearest revealed group, else the tracked area, and the lead flies to that very point (\"to\": \"@waypoint\", THE ONE POINT, Story._wp_to_tick; the Developer 2026-10-26: the lead used to fly to the compile's nest approach while the marker sat on the herds), moving on 1.8 km short of it (where the approach was).",
+ "threat": 0, "weight": {"all": 1},
+ "entry": {"mode": "noe"}, "exit": {"mode": "noe", "at": "role:nest.approach"},
+ "facts": [{"en": "SATELLITES: TRACKING THE LASER-CLASS AREA", "ja": "衛星：レーザー級の区域を追尾中", "when": "brief"}],
+ "aim": "exact",
+ "beats": [
+  {"id": "find_tracked", "objective": "TO THE LASER-CLASS - SATELLITES TRACKING", "key": "FOLLOW TAKA-1 - STAY LOW, THEY GIVE THEMSELVES AWAY WHEN THEY FIRE", "waypoint": "tracked:nest", "marker": "route", "marker_label": "LASER-CLASS (TRACKED)", "pilot": "follow",
+   "start": "@prev_exit", "start_heading": "role:nest.approach",
+   "lead": {"mode": "route", "to": "@waypoint", "speed": 120.0, "agl": 10.0},
+   "cues": [[0.3, "urgent", "st_sj_cp_tracking"]],
+   "until": {"arrive": 1800.0}, "next": "@next"}
+ ]
+}

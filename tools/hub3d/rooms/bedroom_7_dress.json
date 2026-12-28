@@ -1,0 +1,35 @@
+{
+ "models": "rooms/bedroom_dress_models.py",
+ "scale": 1.3,
+ "style_ref": [
+  470,
+  330,
+  384,
+  256
+ ],
+ "picture": "assets/lounge/hub_bedrooms/bedroom_07_dressed.png",
+ "about": "Bedroom 07 (field naturalist / gardener). tools/hub3d/dress.py.",
+ "new": [
+  {
+   "name": "garden_desk",
+   "model": "garden_desk",
+   "on_prop": "desk",
+   "at": [
+    790,
+    446
+   ],
+   "over": true,
+   "prompt": "on the desk: three glass propagation jars with green cuttings rooting in water, a botanical notebook with pressed leaves, a jar of pebbles, soil-stained gloves"
+  },
+  {
+   "name": "plant_cluster",
+   "model": "plant_cluster",
+   "at": [
+    968,
+    744
+   ],
+   "rot": 0,
+   "prompt": "hardy green plants in mismatched salvaged containers: an old steel helmet, a dented tin, a small olive ammo box, a watering bottle beside them"
+  }
+ ]
+}

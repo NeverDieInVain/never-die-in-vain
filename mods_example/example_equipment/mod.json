@@ -1,0 +1,8 @@
+{
+	"id": "example_equipment",
+	"name": "Example: Type-92 Kai, Type 87 Carbine, Shotgun and HE, a missile rack",
+	"version": "1.4",
+	"author": "NDIV",
+	"description": "Adds a shield, three hand guns (one firing explosive shells) and a pauldron missile rack on the F-4 (data and two primitive-mesh scenes: the rest reuses the game's models).",
+	"game_version": "0.7"
+}

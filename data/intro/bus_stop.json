@@ -1,0 +1,23 @@
+{
+ "_doc": "The intro (scripts/intro.gd): bus_stop. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "An olive-drab army bus idles at the end of the street, its windows full of young faces in the same plain clothes as you."
+  },
+  {
+   "who": "driver",
+   "en": "Cadet! You're our last pickup on this side of the river. Stow your bag and get aboard. We're already behind schedule.",
+   "ja": "候補生！　川のこちら側は、お前で最後だ。荷物を積んで乗車しろ。予定が押している。",
+   "vo": "in_bus_stop_01"
+  },
+  {
+   "who": "sib",
+   "en": "{onee}! Don't forget the picture! A big one, with you in it!",
+   "ja": "{onee_ja}！　写真、忘れないでね！　でっかいやつ、自分も一緒に写ってるの！",
+   "vo": "in_bus_stop_02"
+  },
+  {
+   "stage": "The doors fold shut. Through the glass, your family get smaller, and then the corner takes them."
+  }
+ ]
+}

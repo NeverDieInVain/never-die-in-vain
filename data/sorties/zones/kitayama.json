@@ -1,0 +1,343 @@
+{
+ "_doc": "Places by ROLE for the modular sorties (scripts/sortie_gen.gd, docs/sortie_modules.md) on the Kitayama Valley zone. A stage variant names a place as \"role:<path>\" (e.g. role:start.pad, role:front.c, role:nest.g1); the compiler looks it up here, so the same sortie runs on any zone that has these roles. When a zone exports its own role points (docs/zone_builder.md), Terrain.point(<role name>) wins over this table (SortieGen.role_point). Coordinates: world metres, x east, z south (north is -z). Heights are the zone's.",
+ "zone": "kitayama",
+ "open": {"start": [-250, 3900], "heading": [-300, 1950], "name": "FARP KAMIYAMA", "map": "KITAYAMA VALLEY"},
+ "chaff_allowed": false,
+ "_chaff_doc": "Anti-laser (AL) chaff shells are heavy-metal rounds: the prefecture won't allow them over farmland. Kitayama is a farming valley (paddies and fields up its whole floor): no AL rounds. The artillery stage's GREAT roll falls back to the conventional barrage here (CP says why). A zone with \"chaff_allowed\": true in its own zone JSON (or here) may fire them.",
+ "names": {"front_name": "THE NAKAMURA LINE", "front_name_ja": "中村防衛線", "post_name": "HILL 512", "farp_name": "FARP KAMIYAMA", "alt_name": "ISHIDA",
+  "route_valley": "THE VALLEY FLOOR", "route_valley_ja": "谷底ルート", "route_east": "THE ISHIDA VALLEY", "route_east_ja": "石田渓谷ルート", "route_west": "THE WESTERN SLOPES", "route_west_ja": "西斜面ルート"},
+ "_names_doc": "Labels the packs take as {key} (briefing titles, map labels, facts). A zone without a hand table gets generic ones (SortieGen.derive_roles) and the type's generic_alias lines (no place names in them).",
+ "start": {
+  "pad": {"x": 2000.0, "z": 11800.0, "yaw": 0.0, "ground": true, "home": "pad", "name": "KITAYAMA FORWARD AIRFIELD", "name_ja": "北山前進飛行場"},
+  "post": {"x": -3950.0, "z": 4400.0, "yaw": 20.0, "ground": true, "home": "post", "name": "HILL 512 RESUPPLY POST", "name_ja": "五一二高地補給所"},
+  "farp": {"x": -250.0, "z": 3900.0, "yaw": 0.0, "ground": true, "home": "farp", "name": "FARP KAMIYAMA", "name_ja": "上山前進補給点"}
+ },
+ "front": {
+  "line": [[-2300, 1650], [-1500, 1580], [-700, 1620], [100, 1560], [900, 1600], [1700, 1550], [2500, 1600], [3100, 1660]],
+  "front_dir": [0, -1],
+  "c": [-300, 1950],
+  "cross": [-500, 1100],
+  "approach": [-600, 2700],
+  "hold": [700, 1900],
+  "hold_watch": [700, 900],
+  "assault": [-200, -400],
+  "assault_far": [-300, -2600],
+  "wide": {
+   "_doc": "THE CAPTAIN'S WING's wide line (SortieGen.wide_line; tools/sortie/line_probe.gd): the core is the line above, fully manned and deep; the flanks carry it on either side, thinly held.",
+   "core": [[-2300, 1650], [-1500, 1580], [-700, 1620], [100, 1560], [900, 1600], [1700, 1550], [2500, 1600], [3100, 1660]],
+   "left": [[-2300, 1650], [-2900, 1720], [-3500, 1800], [-4000, 1900]],
+   "right": [[3100, 1660], [3500, 1690], [3950, 1730]],
+   "all": [[-4000, 1900], [-3500, 1800], [-2900, 1720], [-2300, 1650], [-1500, 1580], [-700, 1620], [100, 1560], [900, 1600], [1700, 1550], [2500, 1600], [3100, 1660], [3500, 1690], [3950, 1730]]
+  },
+  "name": "THE NAKAMURA LINE",
+  "name_ja": "中村防衛線"
+ },
+ "push": {
+  "valley": [[-700, -1600], [-650, -4100], [-900, -6300]],
+  "east": [[1400, -2300], [2300, -4300], [1500, -6700]],
+  "west": [[-2700, -1900], [-2900, -4600], [-2400, -6800]]
+ },
+ "push_waves": {
+  "valley": [[-500, -2200], [-700, -4300], [-900, -5900]],
+  "east": [[1500, -2700], [2400, -4600], [1700, -6400]],
+  "west": [[-2600, -2400], [-2800, -4900], [-2500, -6500]]
+ },
+ "nest_sites": [
+  {"id": "kitano", "name": "KITANO", "c": [-1250, -8350], "groups": [[-1550, -8050], [-900, -8250], [-1300, -8800]], "search": [-700, -8000]},
+  {"id": "kitasawa", "name": "KITA-SAWA", "c": [1500, -9250], "groups": [[1150, -9050], [1800, -9050], [1550, -9650]], "search": [900, -9000]},
+  {"id": "okugawa", "name": "OKU-GAWA", "c": [-2300, -10500], "groups": [[-2000, -10200], [-2650, -10350], [-2250, -10950]], "search": [-1700, -10000]}
+ ],
+ "_horde_doc": "LASERJAGD - HORDE's slices here (role nest.h0..h7, SortieGen._horde_slice; the Developer 2026-11-18, drawn on the placement sheet: \"valley floor, but we spread them out more than now so they kinda fill the valley up\"): two abreast up the valley floor from 4.5 to 14 km north of Nakamura, each ~1.9 x 2.6 km, 90-96% open ground (not the wooded slopes). h0 / h1 nearest the line.",
+ "horde": [{"c": [-1544, -3750], "rx": 475, "rz": 750}, {"c": [-644, -4100], "rx": 475, "rz": 750}, {"c": [-1644, -5200], "rx": 475, "rz": 750}, {"c": [-594, -5550], "rx": 475, "rz": 750}, {"c": [-1444, -6650], "rx": 475, "rz": 750}, {"c": [-494, -7000], "rx": 475, "rz": 750}, {"c": [-1144, -8000], "rx": 475, "rz": 750}, {"c": [-394, -8550], "rx": 475, "rz": 750}],
+ "_horde_clusters_doc": "LASERJAGD - HORDE v3's Laser-class clusters (role nest.c0..c3): in the middle of the wall's depth up the valley floor (the wall: \"horde\", its slices widened to overlap: one wall, no gaps).",
+ "horde_clusters": [[-1244, -5000], [-644, -6000], [-1344, -6900], [-794, -7750]],
+ "search_sector": {"c": [-500, -9100], "r": 2600.0},
+ "exit": {
+  "safe_line": [-800, -3600],
+  "extract": [-650, -2600],
+  "extract_alt": [2300, -4300],
+  "extract_alt_name": "ISHIDA",
+  "divert_from": [-700, -5200]
+ },
+ "battery": {"guns": [-1100, 7800], "rockets": [300, 5000]},
+ "rtb": {"pad": [[-700, 4000], [2050, 10300]], "post": [[-1500, 5000], [-3000, 5200]], "farp": [[-400, 2900]]},
+ "_rtb_doc": "The way home from the front side, home itself not in it (rtb.<start>.out is it reversed: the way out).",
+ "_evac_doc": "REFUGEE EXTRACTION (data/sorties/refugee/, docs/sortie_modules.md): the towns a refugee sortie can evacuate, by the TOWN stage's variant (large / small / port). Packs name these as role:town.<key> (the rolled town's). c/r the town; muster the bus station (where the crowds walk to and the convoys load); lot where the convoys wait (on the road out); districts where the crowds come from; routes.main / routes.alt the roads out (alt: the bridge is down); exit where a vehicle counts as out (behind the army's line); axes.main / flank / sea the BETA's ways in (from: where a wave forms up out of sight, to: the town's edge it goes for); hold the flight's first post; arrive where the flight comes in; army the outskirts' positions (face deg, 0 north, 90 west); high the high ground a Laser-class group sets up on; trapped the district civilians get cut off in; breakdown / bridge places on the main road; bay (by sea) where packs come up out of the water by the piers; strike where a Destroyer-class charge goes for (the road out's first points; by sea the way down to the quay); port (Minato): berths for the ships and their way out to sea. lines: per-town takes of the generic lines (aliases); names: the town's own words for the packs' {evac_watch} {evac_guard} {hold_obj} {hold2_obj} {hold_label} {trapped_key} (sortie.json evac_names: by road). evac_by (the table's): sea = every town here goes by ship from the quay, no buses (the coast: the Developer 2026-10-22, \"for this map they should just go by ship\"; only Minato has a quay, so the coast rolls Minato).",
+ "evac_by": "road",
+ "evac": {
+  "large": {
+   "name": "NAKAMURA",
+   "name_ja": "中村",
+   "c": [-300, -1000],
+   "r": 340,
+   "muster": [-320, -900],
+   "lot": [-240, -600],
+   "districts": [[-520, -1250], [-60, -1220], [-620, -860], [-80, -780]],
+   "routes": {"main": [[-240, -600], [-196, -500], [-55, 0], [77, 500], [197, 1000], [304, 1500], [397, 2000], [445, 2300]], "alt": [[-240, -600], [-480, -250], [-250, 150], [25, 300], [445, 2300]]},
+   "exit": [445, 2300],
+   "axes": {"main": {"from": [-800, -5400], "to": [-420, -1480], "name": "NORTH", "name_ja": "北", "side": "N", "fire": [-545, -2774], "near": [-463, -1928], "post": [-445, -1739], "front": [-0.096, -0.995]}, "flank": {"from": [1700, -3600], "to": [120, -1320], "name": "THE ISHIDA VALLEY", "name_ja": "石田渓谷", "side": "E", "fire": [860, -2389], "near": [376, -1690], "post": [268, -1534], "front": [0.57, -0.822]}},
+   "hold": [-380, -1620],
+   "arrive": [-150, 400],
+   "army": [{"at": [-520, -1700], "face": 0}, {"at": [380, -1450], "face": -35}],
+   "high": [-3150, -1900],
+   "trapped": [-660, -1320],
+   "breakdown": [197, 1000],
+   "bridge": [-120, -260],
+   "lines": {},
+   "strike": [[-196, -500], [-55, 0]],
+   "via": {"pad": [[2050, 10300], [-700, 4000], [-200, 2400]], "farp": [[-400, 2900]], "station": []}
+  },
+  "small": {
+   "name": "KAMIYAMA",
+   "name_ja": "上山",
+   "c": [640, 4000],
+   "r": 230,
+   "muster": [620, 3980],
+   "lot": [619, 4300],
+   "districts": [[480, 3820], [800, 3840], [460, 4120], [790, 4130]],
+   "routes": {"main": [[619, 4300], [627, 4800], [618, 5500], [600, 6000], [576, 6500], [548, 7000], [525, 7400]], "alt": [[619, 4300], [420, 4600], [430, 4950], [624, 5200], [525, 7400]]},
+   "exit": [525, 7400],
+   "axes": {"main": {"from": [-100, -1600], "to": [600, 3650], "name": "NORTH - THROUGH THE LINE", "name_ja": "北・防衛線突破", "side": "N", "fire": [428, 2361], "near": [541, 3204], "post": [566, 3392], "front": [-0.132, -0.991]}, "flank": {"from": [-3300, 2700], "to": [320, 3950], "name": "THE WEST", "name_ja": "西", "side": "W", "fire": [-909, 3526], "near": [-105, 3803], "post": [74, 3865], "front": [-0.945, -0.326]}},
+   "hold": [600, 3480],
+   "arrive": [640, 5100],
+   "army": [{"at": [300, 3350], "face": 0}, {"at": [1000, 3420], "face": 0}],
+   "high": [-2100, 2900],
+   "trapped": [440, 3800],
+   "breakdown": [600, 6000],
+   "bridge": [627, 4750],
+   "lines": {},
+   "strike": [[627, 4800], [618, 5500]],
+   "via": {"pad": [[2050, 10300], [200, 7000]], "farp": [], "station": []}
+  }
+ },
+ "snd": {
+  "_doc": "SEARCH AND DESTROY (data/sorties/snd/, scripts/sortie_hunt.gd): where the line broke (breaches: 'at' on the line, 'spawn' the areas just behind it the groups leaked into), what they'll go for (targets: kind town / road / depot / guns / farp / post, r the place's radius, pop the people there), the evacuation roads (a convoy twist drives 'pts' from first to last; 'threat' the side the group comes from), the search sectors (the lead sweeps them with no report to go on) and the army units that can be cut off ('at', 'from' the way the group comes). Written by tools/sortie/gen_snd.py.",
+  "breaches": [
+   {
+    "id": "west",
+    "name": "THE WEST FLANK",
+    "at": [
+     -1500,
+     1580
+    ],
+    "spawn": [
+     [
+      -1350,
+      2450
+     ],
+     [
+      -1750,
+      2750
+     ]
+    ]
+   },
+   {
+    "id": "road",
+    "name": "THE ROAD",
+    "at": [
+     300,
+     1570
+    ],
+    "spawn": [
+     [
+      450,
+      2450
+     ],
+     [
+      100,
+      2750
+     ]
+    ]
+   },
+   {
+    "id": "east",
+    "name": "THE EAST BANK",
+    "at": [
+     2500,
+     1600
+    ],
+    "spawn": [
+     [
+      2400,
+      2500
+     ],
+     [
+      2750,
+      2750
+     ]
+    ]
+   }
+  ],
+  "targets": [
+   {
+    "id": "kamiyama",
+    "kind": "town",
+    "name": "KAMIYAMA",
+    "name_ja": "上山",
+    "at": [
+     640,
+     4000
+    ],
+    "r": 300,
+    "pop": 2600
+   },
+   {
+    "id": "minamida",
+    "kind": "town",
+    "name": "MINAMIDA",
+    "name_ja": "南田",
+    "at": [
+     470,
+     9000
+    ],
+    "r": 320,
+    "pop": 3200
+   },
+   {
+    "id": "road",
+    "kind": "road",
+    "name": "THE EVACUATION ROAD",
+    "name_ja": "避難道路",
+    "at": [
+     600,
+     6200
+    ],
+    "r": 260,
+    "pop": 900
+   },
+   {
+    "id": "guns",
+    "kind": "guns",
+    "name": "THE CORPS GUNS",
+    "name_ja": "軍団砲兵陣地",
+    "at": [
+     -1100,
+     7800
+    ],
+    "r": 250,
+    "pop": 120
+   },
+   {
+    "id": "farp",
+    "kind": "farp",
+    "name": "FARP KAMIYAMA",
+    "name_ja": "上山前進補給点",
+    "at": [
+     -250,
+     3900
+    ],
+    "r": 200,
+    "pop": 60
+   },
+   {
+    "id": "depot",
+    "kind": "depot",
+    "name": "THE SUPPLY DEPOT",
+    "name_ja": "補給廠",
+    "at": [
+     2100,
+     6900
+    ],
+    "r": 250,
+    "pop": 150
+   }
+  ],
+  "roads": [
+   {
+    "id": "national",
+    "name": "THE NATIONAL ROAD",
+    "name_ja": "国道",
+    "pts": [
+     [
+      600,
+      4300
+     ],
+     [
+      626,
+      5000
+     ],
+     [
+      600,
+      6000
+     ],
+     [
+      548,
+      7000
+     ],
+     [
+      490,
+      8000
+     ],
+     [
+      443,
+      9000
+     ]
+    ],
+    "threat": [
+     2400,
+     2600
+    ]
+   }
+  ],
+  "sectors": [
+   {
+    "name": "WEST",
+    "c": [
+     -1300,
+     3300
+    ],
+    "r": 1300
+   },
+   {
+    "name": "CENTRE",
+    "c": [
+     500,
+     3000
+    ],
+    "r": 1300
+   },
+   {
+    "name": "EAST",
+    "c": [
+     2300,
+     3300
+    ],
+    "r": 1300
+   },
+   {
+    "name": "SOUTH",
+    "c": [
+     700,
+     5800
+    ],
+    "r": 1600
+   }
+  ],
+  "cutoffs": [
+   {
+    "name": "THE 2ND TANK PLATOON",
+    "name_ja": "戦車第二小隊",
+    "at": [
+     1700,
+     3600
+    ],
+    "from": [
+     2500,
+     2600
+    ]
+   },
+   {
+    "name": "THE MORTAR SECTION",
+    "name_ja": "迫撃砲班",
+    "at": [
+     -900,
+     3300
+    ],
+    "from": [
+     -1500,
+     2500
+    ]
+   }
+  ]
+ }
+}

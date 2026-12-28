@@ -1,0 +1,23 @@
+TAKE 01: overall 2/10 | volume+exertion 3/10 | defiance 3/10 | rawness 2/10 | words yelled fast? yes | FAIL | Squeaky cartoon delivery, zero death-charge weight.
+TAKE 02: overall 2/10 | volume+exertion 3/10 | defiance 3/10 | rawness 2/10 | words yelled fast? yes | FAIL | High-pitched mascot squawk, no chest power.
+TAKE 03: overall 2/10 | volume+exertion 3/10 | defiance 2/10 | rawness 2/10 | words yelled fast? yes | FAIL | Whiny anime child tantrum, not a dying soldier.
+TAKE 04: overall 2/10 | volume+exertion 3/10 | defiance 2/10 | rawness 2/10 | words yelled fast? yes | FAIL | Thin, reedy screech lacking all breath support.
+TAKE 05: overall 1/10 | volume+exertion 2/10 | defiance 1/10 | rawness 1/10 | words yelled fast? no | FAIL | Extra screech tacked on, garbled the line completely.
+TAKE 06: overall 2/10 | volume+exertion 4/10 | defiance 3/10 | rawness 3/10 | words yelled fast? no | FAIL | Threw in an unscripted opening howl; theatrical pacing.
+TAKE 07: overall 3/10 | volume+exertion 3/10 | defiance 3/10 | rawness 2/10 | words yelled fast? no | FAIL | Spoken then shouted; sounds like an uncommitted line check.
+TAKE 08: overall 2/10 | volume+exertion 2/10 | defiance 2/10 | rawness 2/10 | words yelled fast? no | FAIL | Sluggish reading, completely devoid of urgency.
+TAKE 09: overall 4/10 | volume+exertion 4/10 | defiance 4/10 | rawness 3/10 | words yelled fast? yes | FAIL | Closer tempo, but thin and breathy; doesn't match REF A.
+TAKE 10: overall 3/10 | volume+exertion 3/10 | defiance 3/10 | rawness 2/10 | words yelled fast? yes | FAIL | Brittle tone breaks into a weak falsetto finish.
+TAKE 11: overall 2/10 | volume+exertion 2/10 | defiance 2/10 | rawness 1/10 | words yelled fast? yes | FAIL | Slurred the opening words, bizarre choked finish.
+TAKE 12: overall 2/10 | volume+exertion 3/10 | defiance 2/10 | rawness 2/10 | words yelled fast? yes | FAIL | Choked off abruptly; shrill and lightweight.
+TAKE 13: overall 2/10 | volume+exertion 2/10 | defiance 2/10 | rawness 1/10 | words yelled fast? yes | FAIL | Feeble, cute squeak; completely out of place.
+TAKE 14: overall 3/10 | volume+exertion 3/10 | defiance 3/10 | rawness 2/10 | words yelled fast? no | FAIL | Casual spoken opening followed by a generic shout.
+TAKE 15: overall 3/10 | volume+exertion 3/10 | defiance 3/10 | rawness 2/10 | words yelled fast? no | FAIL | Wooden, flat read; sounds bored rather than defiant.
+TAKE 16: overall 2/10 | volume+exertion 2/10 | defiance 2/10 | rawness 2/10 | words yelled fast? no | FAIL | Groggy, dopey cadence; completely lacks intensity.
+TAKE 17: overall 2/10 | volume+exertion 2/10 | defiance 2/10 | rawness 2/10 | words yelled fast? no | FAIL | Deadpan spoken words leading into a hollow shout.
+TAKE 18: overall 2/10 | volume+exertion 2/10 | defiance 2/10 | rawness 2/10 | words yelled fast? no | FAIL | Breath gives out instantly; whimpers before sustaining.
+TAKE 19: overall 2/10 | volume+exertion 3/10 | defiance 2/10 | rawness 2/10 | words yelled fast? no | FAIL | Added a useless lead-in scream; drags out the timing.
+TAKE 20: overall 2/10 | volume+exertion 2/10 | defiance 2/10 | rawness 2/10 | words yelled fast? no | FAIL | Half-hearted read ending in a tired, limp wail.
+
+### Ranked PASS Takes
+**None pass.** None of these takes come close to matching REF A (6/10), let alone clearing the 8/10 threshold for a dying battle charge. Send them all back.

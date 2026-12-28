@@ -1,0 +1,233 @@
+{
+ "room": "classroom",
+ "name": "CLASSROOM / SIMULATORS",
+ "plan": "base",
+ "face_h": 360,
+ "floor": [
+  [
+   2070,
+   300,
+   900,
+   650
+  ]
+ ],
+ "props": [
+  {
+   "label": "SCREEN",
+   "kind": "furn",
+   "rect": [
+    2930.0,
+    380.0,
+    40.0,
+    480.0
+   ],
+   "facing": "W",
+   "height": 220
+  },
+  {
+   "label": "SIM",
+   "kind": "furn",
+   "rect": [
+    2110.0,
+    360.0,
+    160.0,
+    200.0
+   ],
+   "facing": "S",
+   "height": 150
+  },
+  {
+   "label": "SIM",
+   "kind": "furn",
+   "rect": [
+    2320.0,
+    360.0,
+    160.0,
+    200.0
+   ],
+   "facing": "S",
+   "height": 150
+  },
+  {
+   "label": "SIM",
+   "kind": "furn",
+   "rect": [
+    2530.0,
+    360.0,
+    160.0,
+    200.0
+   ],
+   "facing": "S",
+   "height": 150
+  },
+  {
+   "label": "DESK",
+   "kind": "use",
+   "rect": [
+    2130.0,
+    720.0,
+    140.0,
+    70.0
+   ],
+   "facing": "S",
+   "height": 60
+  },
+  {
+   "label": "DESK",
+   "kind": "use",
+   "rect": [
+    2320.0,
+    720.0,
+    140.0,
+    70.0
+   ],
+   "facing": "S",
+   "height": 60
+  },
+  {
+   "label": "DESK",
+   "kind": "use",
+   "rect": [
+    2510.0,
+    720.0,
+    140.0,
+    70.0
+   ],
+   "facing": "S",
+   "height": 60
+  },
+  {
+   "label": "DESK",
+   "kind": "use",
+   "rect": [
+    2700.0,
+    720.0,
+    140.0,
+    70.0
+   ],
+   "facing": "S",
+   "height": 60
+  },
+  {
+   "label": "PODIUM",
+   "kind": "use",
+   "rect": [
+    2830.0,
+    800.0,
+    70.0,
+    120.0
+   ],
+   "facing": "W",
+   "height": 100
+  },
+  {
+   "label": "cabinets",
+   "kind": "furn",
+   "rect": [
+    2070.0,
+    590.0,
+    60.0,
+    110.0
+   ],
+   "facing": "E",
+   "height": 110
+  }
+ ],
+ "decor": [],
+ "zones": [],
+ "keep_clear": [],
+ "signs": [],
+ "doors": [
+  {
+   "id": "offices",
+   "label": "CORRIDOR",
+   "leads": "Corridor",
+   "side": "N",
+   "c": 2800,
+   "w": 180,
+   "line": 300,
+   "h": 230,
+   "heavy": false,
+   "to": "corridor",
+   "to_door": "classroom"
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    2190,
+    500
+   ],
+   "face": 0.0,
+   "group": "sim"
+  },
+  {
+   "at": [
+    2400,
+    500
+   ],
+   "face": 0.0,
+   "group": "sim"
+  },
+  {
+   "at": [
+    2610,
+    500
+   ],
+   "face": 0.0,
+   "group": "sim"
+  },
+  {
+   "at": [
+    2200,
+    830
+   ],
+   "face": 0.0,
+   "group": "desk"
+  },
+  {
+   "at": [
+    2390,
+    830
+   ],
+   "face": 0.0,
+   "group": "desk"
+  },
+  {
+   "at": [
+    2580,
+    830
+   ],
+   "face": 0.0,
+   "group": "desk"
+  },
+  {
+   "at": [
+    2770,
+    830
+   ],
+   "face": 0.0,
+   "group": "desk"
+  }
+ ],
+ "stands": [],
+ "uses": [
+  {
+   "at": [
+    2770,
+    860
+   ],
+   "label": "PODIUM",
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   2800,
+   400
+  ]
+ ],
+ "plants": [],
+ "lamps": [],
+ "floor_marks": []
+}

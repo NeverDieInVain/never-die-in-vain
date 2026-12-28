@@ -1,0 +1,229 @@
+{
+	"_doc": "GAME OPERATIONS sheet for THE SAKAIGAWA LINE on THE SAKAIGAWA LINE, at seed 1 and grade B (see OPERATIONS.md). Ids are for \"seed\": 1.",
+	"base": "open_sakaigawa",
+	"beats": [
+		"deploy"
+	],
+	"changes": {
+		"active_cap": {
+			"max": 2000,
+			"min": 320
+		},
+		"insertion": [
+			"orbital"
+		],
+		"kill_goal": {
+			"max": 99,
+			"min": 1
+		},
+		"pvp": [
+			"teams",
+			"ffa"
+		],
+		"respawns": {
+			"max": 99,
+			"min": 1,
+			"unlimited": -1
+		},
+		"scale_players": {
+			"max": 8,
+			"min": 1
+		},
+		"squad_style": [
+			"close",
+			"mid",
+			"ranged"
+		],
+		"takeover": [
+			true,
+			false
+		],
+		"time_of_day": [
+			"dawn",
+			"day",
+			"dusk",
+			"night"
+		],
+		"weather": [
+			"clear",
+			"overcast",
+			"rain",
+			"storm",
+			"dusk",
+			"dusk_rain",
+			"fog"
+		]
+	},
+	"fight_beat": "deploy",
+	"flight_start": [
+		2700,
+		-900
+	],
+	"front": {
+		"beta_come_from": "nowhere: an open map, with only the BETA you place or send in waves",
+		"home": [
+			2700,
+			-900
+		]
+	},
+	"grade": "B",
+	"groups": [],
+	"pace_during": {},
+	"paces": [],
+	"places": [
+		{
+			"at": [
+				-4300,
+				-300
+			],
+			"kind": "city",
+			"name": "KANDA",
+			"r": 404
+		},
+		{
+			"at": [
+				-7900,
+				-4700
+			],
+			"kind": "city",
+			"name": "ONO",
+			"r": 404
+		},
+		{
+			"at": [
+				-6600,
+				5600
+			],
+			"kind": "city",
+			"name": "NISHIMURA",
+			"r": 404
+		},
+		{
+			"at": [
+				3900,
+				4300
+			],
+			"kind": "city",
+			"name": "YASUDA",
+			"r": 293
+		},
+		{
+			"at": [
+				7300,
+				-700
+			],
+			"kind": "city",
+			"name": "MINOSE",
+			"r": 404
+		},
+		{
+			"at": [
+				4300,
+				-6300
+			],
+			"kind": "city",
+			"name": "FUKUDA",
+			"r": 293
+		},
+		{
+			"at": [
+				12400,
+				-2600
+			],
+			"kind": "waypoint",
+			"name": "pad"
+		},
+		{
+			"at": [
+				12400,
+				-2600
+			],
+			"kind": "waypoint",
+			"name": "start_1"
+		},
+		{
+			"at": [
+				450,
+				5000
+			],
+			"kind": "waypoint",
+			"name": "front_1"
+		},
+		{
+			"at": [
+				275,
+				0
+			],
+			"kind": "waypoint",
+			"name": "front_2"
+		},
+		{
+			"at": [
+				50,
+				-5000
+			],
+			"kind": "waypoint",
+			"name": "front_3"
+		},
+		{
+			"at": [
+				2300,
+				2500
+			],
+			"kind": "waypoint",
+			"name": "overwatch_radar"
+		},
+		{
+			"at": [
+				-5200,
+				3300
+			],
+			"kind": "waypoint",
+			"name": "laser_1"
+		},
+		{
+			"at": [
+				-7600,
+				-900
+			],
+			"kind": "waypoint",
+			"name": "laser_2"
+		},
+		{
+			"at": [
+				-5400,
+				-3600
+			],
+			"kind": "waypoint",
+			"name": "laser_3"
+		},
+		{
+			"at": [
+				-8600,
+				2900
+			],
+			"kind": "waypoint",
+			"name": "laser_4"
+		},
+		{
+			"at": [
+				-13500,
+				0
+			],
+			"kind": "waypoint",
+			"name": "beta_1"
+		},
+		{
+			"at": [
+				2700,
+				-900
+			],
+			"kind": "waypoint",
+			"name": "extract_1"
+		}
+	],
+	"seed": 1,
+	"units": [],
+	"voiced_lines": [],
+	"zone": "sakaigawa"
+}

@@ -1,0 +1,791 @@
+{
+ "_doc": "The breach-and-drag sequence (scripts/breach_scene.gd): a downed TSF's hatch torn open and the pilot pulled out and eaten. breached_<cs>_drag / me_breached_drag: the victim's open mic (cut off by the bite); react_breach_<cs>_<shoot|sob|listen|retch>: a wingmate hearing it; react_breach_<cs>_to_<victim>: the victim's name screamed. 'say' carries v3 audio tags inside the text; 'settings' are extra ElevenLabs voice_settings (tools/voice/lines.mjs). Same format as radio_lines.json 'lines'. breached_<cs>_bite / me_breached_bite: the bite itself, a wordless blood-curdling scream that chokes into gargling, cut dead into static mid-scream ('loud' + 'clear': the loudest thing on the radio).",
+ "lines": {
+  "breached_01_drag": {
+   "speaker": "01",
+   "tags": "[screaming at the top of her lungs] [hysterical] [terrified] [sobbing] [begging]",
+   "say": "いやっ、ハッチが…！ [shrieking] 離して、離してぇっ！ [wailing] お母さぁぁん—— ぎゃああっ",
+   "ja": "いやっ、ハッチが…！離して、離してぇっ！お母さぁぁん—— ぎゃああっ",
+   "en": "No— the hatch...! Let go, LET GO! MOMMM— AAGH—",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_02_drag": {
+   "speaker": "02",
+   "tags": "[screaming at the top of her lungs] [hysterical] [terrified] [sobbing] [begging]",
+   "say": "やだやだやだっ！ [shrieking] 引っ張らないで！痛いぃっ！ [wailing] お母さんっ—— いやぁぁっ",
+   "ja": "やだやだやだっ！引っ張らないで！痛いぃっ！お母さんっ—— いやぁぁっ",
+   "en": "No no NO! Don't pull me! It HURTS! Mom— NOOO—",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_03_drag": {
+   "speaker": "03",
+   "tags": "[screaming at the top of her lungs] [hysterical] [terrified] [sobbing] [begging]",
+   "say": "はなせっ、はなせよぉっ！ [screaming] 死にたくない、死にたくないっ！ [screaming] ママぁぁっ——",
+   "ja": "離せっ、離せよぉっ！死にたくない、死にたくないっ！ママぁぁっ——",
+   "en": "Let go, LET GO! I don't want to die, I don't want to DIE! MAMAAA—",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_S1_drag": {
+   "v4_tag": "[screaming]",
+   "v4_say": "ぐあっ！いや、いやぁっ！離して、離して！見るな、ホタル、見るな！",
+   "v4_loud": true,
+   "speaker": "S1",
+   "tags": "[terrified] [screaming in agony] [sobbing] [hysterical]",
+   "say": "ぐあっ…！ [shrieking] いやっ、いやぁっ！ [sobbing] 離して、離してぇっ！ [screaming in agony] 見るな、ホタル、見るなぁぁっ——",
+   "ja": "ぐあっ…！いやっ、いやぁっ！離して、離してぇっ！見るな、ホタル、見るなぁぁっ——",
+   "en": "GHH...! No, NO! Let go, LET GO! Don't look, Fireflies, DON'T LOOK—",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_S2_drag": {
+   "speaker": "S2",
+   "tags": "[screaming at the top of her lungs] [hysterical] [terrified] [sobbing] [begging]",
+   "say": "いやぁっ！ [begging] やめて、お願いやめてぇっ！ [wailing] お母さぁん—— いやぁぁっ",
+   "ja": "いやぁっ！やめて、お願いやめてぇっ！お母さぁん—— いやぁぁっ",
+   "en": "NO! Stop, please, STOP! MOMMM— NOOO—",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_S3_drag": {
+   "speaker": "S3",
+   "tags": "[screaming at the top of his lungs] [hysterical] [terrified] [sobbing] [begging]",
+   "say": "うわあああっ！ [shrieking] いやだ、いやだいやだぁっ！ [sobbing] 助けて、助けてくれよぉっ！ [wailing] 母さぁぁん——",
+   "ja": "うわあああっ！いやだ、いやだいやだぁっ！助けて、助けてくれよぉっ！母さぁぁん——",
+   "en": "AAAAAH! No, no no NO! Help me, somebody HELP ME! MOMMM—",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_S5_drag": {
+   "speaker": "S5",
+   "tags": "[screaming at the top of her lungs] [hysterical] [terrified] [sobbing]",
+   "say": "いやっ！ [shrieking] いやああっ！ [sobbing] 離して、お願い離してぇっ！ [wailing] 父さぁぁん——",
+   "ja": "いやっ！いやああっ！離して、お願い離してぇっ！父さぁぁん——",
+   "en": "NO! NOOOO! Let go, please LET GO! FATHERRR—",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_S6_drag": {
+   "speaker": "S6",
+   "tags": "[screaming at the top of his lungs] [hysterical] [terrified] [sobbing] [begging]",
+   "say": "やだやだやだっ！ [hyperventilating] 外に、外にぃっ！ [wailing] お母さぁぁん——",
+   "ja": "やだやだやだっ！外に、外にぃっ！お母さぁぁん——",
+   "en": "No no NO! Outside, it's pulling me OUTSIDE! MOMMM—",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_S7_drag": {
+   "v4_tag": "[screaming]",
+   "v4_say": "うわあっ！離せ、離せぇっ！いやだ、死にたくねぇよ！ばあちゃん！",
+   "v4_loud": true,
+   "speaker": "S7",
+   "tags": "[screaming at the top of his lungs] [hysterical] [terrified] [sobbing] [begging]",
+   "say": "うわあっ、うわああああっ！ [shrieking] 離せ、離せぇぇっ！ [sobbing] いやだ、死にたくねぇよぉっ！ [wailing] ばあちゃぁぁん——",
+   "ja": "うわあっ、うわああああっ！離せ、離せぇぇっ！いやだ、死にたくねぇよぉっ！ばあちゃぁぁん——",
+   "en": "AAAH, AAAAAH! Let go, LET GOOO! No, I don't wanna die! GRANDMAAA—",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "me_breached_drag": {
+   "speaker": "ME",
+   "tags": "[throat-tearing scream] [hysterical] [terrified] [sobbing] [screaming]",
+   "say": "うわあああああっ！ [sobbing] いやだ、いやだぁっ！ たすけてぇっ！ [screaming] かあさぁぁん——",
+   "ja": "うわあああああっ！いやだ、いやだぁっ！助けてぇっ！母さぁぁん——",
+   "en": "AAAAAAH! No, NO! HELP ME! MOMMM—",
+   "settings": {
+    "stability": 0.0,
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "salt": "3",
+   "v4_tags": {"h4": "[terrified]"},
+   "v4_says": {"h4": "いやだ、いやだぁっ！助けて！母さん！"},
+   "v4_louds": {"h4": true}
+  },
+  "me_breached_drag__b": {
+   "speaker": "ME",
+   "tags": "[screaming]",
+   "say": "いやだ、いやだぁっ！離れろっ！誰か—— 撃って、撃ってくれぇっ！",
+   "ja": "いやだ、いやだぁっ！離れろっ！誰か—— 撃って、撃ってくれぇっ——",
+   "en": "No, no, NO! Get it off me! Somebody— shoot it, SHOOT IT—",
+   "settings": {
+    "stability": 0.0,
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "v4_tag": "[screaming]",
+   "v4_loud": true,
+   "salts": {"bright": "4", "cool": "3", "hero": "2", "deep": "3", "tsf_m1": "1", "tsf_m2": "2", "tsf_m4": "9", "tsf_m6": "1", "tsf_f1": "1", "tsf_f2": "2", "tsf_f8": "9", "h4": "3"}
+  },
+  "me_breached_drag__c": {
+   "speaker": "ME",
+   "tags": "[terrified]",
+   "say": "つかまった！引きずり出される—— 助けてっ！お願い、まだ死にたく！",
+   "ja": "捕まった！引きずり出される—— 助けてっ！お願い、まだ死にたく——",
+   "en": "It's got me! It's pulling me out— HELP! Please, I don't want to—",
+   "settings": {
+    "stability": 0.0,
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "v4_tag": "[terrified]",
+   "v4_loud": true,
+   "salts": {"bright": "6", "cool": "6", "hero": "5", "deep": "5", "tsf_m1": "9", "tsf_m2": "3", "tsf_m4": "3", "tsf_m6": "3", "tsf_f1": "1", "tsf_f2": "7", "tsf_f8": "1", "h4": "3"}
+  },
+  "me_breached_drag__d": {
+   "speaker": "ME",
+   "tags": "[panicked]",
+   "say": "はなせ！はなせよぉっ！誰か、お願いっ！",
+   "ja": "うわあぁっ！離せ！離せよぉっ！誰か、お願いっ——",
+   "en": "AAAH! Let go! LET GO OF ME! Someone, PLEASE—",
+   "settings": {
+    "stability": 0.0,
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "v4_tag": "[panicked]",
+   "v4_loud": true,
+   "salts": {"bright": "5", "cool": "9", "hero": "6", "deep": "6", "tsf_m1": "2", "tsf_m2": "2", "tsf_m4": "1", "tsf_m6": "2", "tsf_f1": "2", "tsf_f2": "3", "tsf_f8": "3", "h4": "1"}
+  },
+  "react_breach_01_shoot": {
+   "speaker": "01",
+   "tags": "[screaming] [frantic] [desperate]",
+   "say": "撃って！ [shrieking] 撃って、早く引き剥がしてぇっ！",
+   "ja": "撃って！撃って、早く引き剥がしてぇっ！",
+   "en": "Shoot it! SHOOT IT, get it off—!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_01_sob": {
+   "speaker": "01",
+   "tags": "[sobbing] [horrified] [voice breaking] [hyperventilating]",
+   "say": "あ…ああ… [sobbing] いや…いやぁ… [wailing] いやああああっ",
+   "ja": "あ…ああ…いや…いやぁ…いやああああっ",
+   "en": "Ah... ah... no... nooo... NOOOOO—",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_01_listen": {
+   "speaker": "01",
+   "tags": "[screaming] [terrified] [crying] [pleading] [crying]",
+   "say": "聞かないで！ [shrieking] みんな、無線切って！聞いちゃだめぇっ！",
+   "ja": "聞かないで！みんな、無線切って！聞いちゃだめぇっ！",
+   "en": "Don't listen! Everyone, cut the channel! DON'T LISTEN!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_01_retch": {
+   "speaker": "01",
+   "tags": "[choking back sobs] [horrified] [gasping] [crying]",
+   "say": "うっ… [sobbing] ごめ…ごめん…なさい…",
+   "ja": "うっ…ごめ…ごめん…なさい…",
+   "en": "Hrk— ugh... s-sorry... I'm sorry...",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_02_shoot": {
+   "speaker": "02",
+   "tags": "[screaming] [frantic] [desperate]",
+   "say": "撃って、撃ってぇっ！ [shrieking] 当たって、お願い当たってよぉっ！",
+   "ja": "撃って、撃ってぇっ！当たって、お願い当たってよぉっ！",
+   "en": "Shoot, SHOOT! Hit it, please, HIT IT!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_02_sob": {
+   "speaker": "02",
+   "tags": "[sobbing] [horrified] [voice breaking] [hyperventilating]",
+   "say": "やだ… [sobbing] やだよぉ… [wailing] こんなの、こんなのやだぁぁっ",
+   "ja": "やだ…やだよぉ…こんなの、こんなのやだぁぁっ",
+   "en": "No... nooo... not like this, NOT LIKE THIS—",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_02_listen": {
+   "speaker": "02",
+   "tags": "[sobbing] [terrified] [screaming] [desperate]",
+   "say": "[sobbing] 聞いちゃだめ！ 耳ふさいで！聞かないでぇっ！",
+   "ja": "聞いちゃだめ！耳ふさいで！聞かないでぇっ！",
+   "en": "Don't listen! Cover your ears! DON'T LISTEN!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_02_retch": {
+   "speaker": "02",
+   "tags": "[choking back sobs] [horrified] [gasping] [crying]",
+   "say": "[gasping] っ… [sobbing] うぅ…",
+   "ja": "っ…うぅ…",
+   "en": "Hrrk— *gasp*... ugh...",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_03_shoot": {
+   "speaker": "03",
+   "tags": "[screaming] [frantic] [desperate]",
+   "say": "どけっ、どけよぉっ！ [shrieking] 撃つ、撃つからぁっ！",
+   "ja": "どけっ、どけよぉっ！撃つ、撃つからぁっ！",
+   "en": "Get off, GET OFF! I'm shooting, I'M SHOOTING!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_03_sob": {
+   "speaker": "03",
+   "tags": "[sobbing] [horrified] [voice breaking] [hyperventilating]",
+   "say": "やだ… [sobbing] やだ、やだよぉ… [wailing] いやだあああっ",
+   "ja": "やだ…やだ、やだよぉ…いやだあああっ",
+   "en": "No... no, nooo... NOOOOO—",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_03_listen": {
+   "speaker": "03",
+   "tags": "[sobbing] [terrified] [screaming] [desperate]",
+   "say": "[sobbing] 止めて、止めてよぉっ！ 声が、声が聞こえるっ！",
+   "ja": "止めて、止めてよぉっ！声が、声が聞こえるっ！",
+   "en": "Make it stop, MAKE IT STOP! I can hear it, I can HEAR it!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_03_retch": {
+   "speaker": "03",
+   "tags": "[choking back sobs] [horrified] [gasping] [crying]",
+   "say": "[sobbing] くそ…",
+   "ja": "くそ…",
+   "en": "Hrk— hrrk... damn it...",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_01_to_02": {
+   "speaker": "01",
+   "tags": "[screaming at the top of her lungs] [terrified] [crying] [anguished] [voice cracking]",
+   "say": "ツキカゲ！ [shrieking] ツキカゲぇぇっ！ [crying] いやああっ！",
+   "ja": "ツキカゲ！ツキカゲぇぇっ！いやああっ！",
+   "en": "Tsukikage! TSUKIKAGEEE! NOOOO!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_01_to_03": {
+   "speaker": "01",
+   "tags": "[screaming at the top of her lungs] [terrified] [crying] [anguished] [voice cracking]",
+   "say": "ハヤブサ！ [shrieking] やめて、ハヤブサぁぁっ！",
+   "ja": "ハヤブサ！やめて、ハヤブサぁぁっ！",
+   "en": "Hayabusa! No— HAYABUSAAA!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_02_to_01": {
+   "speaker": "02",
+   "tags": "[screaming at the top of her lungs] [terrified] [crying] [anguished] [voice cracking]",
+   "say": "リーダー！ [shrieking] リーダーぁぁっ！ [crying] いやああっ！",
+   "ja": "リーダー！リーダーぁぁっ！いやああっ！",
+   "en": "Leader! LEADERRR! NOOOO!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_02_to_03": {
+   "speaker": "02",
+   "tags": "[sobbing] [terrified] [screaming] [desperate]",
+   "say": "[sobbing] ハヤブサ！ ハヤブサぁぁっ！ だめぇっ！",
+   "ja": "ハヤブサ！ハヤブサぁぁっ！だめぇっ！",
+   "en": "Hayabusa! HAYABUSAAA! NO!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_03_to_01": {
+   "speaker": "03",
+   "tags": "[screaming at the top of her lungs] [terrified] [crying] [anguished] [voice cracking]",
+   "say": "リーダーっ！？ [shrieking] 嘘、嘘でしょ、リーダーぁぁっ！",
+   "ja": "リーダーっ！？嘘、嘘でしょ、リーダーぁぁっ！",
+   "en": "Leader?! No, no way, LEADERRR!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_03_to_02": {
+   "speaker": "03",
+   "tags": "[sobbing] [terrified] [screaming] [desperate]",
+   "say": "[sobbing] ツキカゲっ！ ツキカゲ、やだ、やだああっ！",
+   "ja": "ツキカゲっ！ツキカゲ、やだ、やだああっ！",
+   "en": "Tsukikage! TSUKIKAGE, no, NOOO!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S1_shoot": {
+   "v4_tag": "[shouting]",
+   "v4_say": "撃て！全機、そいつを撃て！引き剥がせ！",
+   "v4_loud": true,
+   "speaker": "S1",
+   "tags": "[roaring] [furious] [desperate]",
+   "say": "撃て！ [roaring] 全機、そいつを撃て！引き剥がせぇっ！",
+   "ja": "撃て！全機、そいつを撃て！引き剥がせぇっ！",
+   "en": "Shoot! All units, shoot that thing! TEAR IT OFF!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S1_sob": {
+   "v4_tag": "[screaming]",
+   "v4_say": "やめろ…やめろ！私の…私の子に！",
+   "v4_loud": true,
+   "speaker": "S1",
+   "tags": "[anguished] [voice breaking] [screaming]",
+   "say": "やめろ… [voice breaking] やめろぉぉっ！ [anguished] 私の…私の子にぃっ！",
+   "ja": "やめろ…やめろぉぉっ！私の…私の子にぃっ！",
+   "en": "Stop... STOP IT! Not... not one of mine!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S1_listen": {
+   "v4_tag": "[shouting]",
+   "v4_say": "全員、聞くな！チャンネルを切れ！聞くんじゃない！",
+   "v4_loud": true,
+   "speaker": "S1",
+   "tags": "[commanding] [screaming] [desperate]",
+   "say": "全員、聞くな！ [shouting] チャンネルを切れ！聞くんじゃないっ！",
+   "ja": "全員、聞くな！チャンネルを切れ！聞くんじゃないっ！",
+   "en": "Everyone, don't listen! Cut the channel! DON'T LISTEN!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S1_retch": {
+   "v4_tag": "[crying]",
+   "v4_say": "くそっ…くそっ！くそぉっ！",
+   "v4_loud": true,
+   "speaker": "S1",
+   "tags": "[choking back sobs] [horrified] [gasping] [crying]",
+   "say": "くそっ… [sobbing] くそぉぉっ！ [roaring] くそおおおおっ！",
+   "ja": "くそっ…くそぉぉっ！くそおおおおっ！",
+   "en": "Damn it... DAMN IT! DAAAMN IT!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S2_shoot": {
+   "speaker": "S2",
+   "tags": "[screaming] [frantic] [desperate]",
+   "say": "誰か、誰か撃って！ [begging] お願い、助けてあげてぇっ！",
+   "ja": "誰か、誰か撃って！お願い、助けてあげてぇっ！",
+   "en": "Someone, someone shoot it! Please, HELP THEM!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S2_sob": {
+   "speaker": "S2",
+   "tags": "[sobbing] [horrified] [voice breaking] [hyperventilating]",
+   "say": "いや… [sobbing] いやぁ… [wailing] こんなの、こんなのってぇっ…",
+   "ja": "いや…いやぁ…こんなの、こんなのってぇっ…",
+   "en": "No... nooo... this can't, this can't be...",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S2_listen": {
+   "speaker": "S2",
+   "tags": "[screaming] [terrified] [crying] [pleading] [crying]",
+   "say": "聞いちゃだめ… [shrieking] みんな、聞いちゃだめぇっ！",
+   "ja": "聞いちゃだめ…みんな、聞いちゃだめぇっ！",
+   "en": "Don't listen... everyone, DON'T LISTEN!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S2_retch": {
+   "speaker": "S2",
+   "tags": "[choking back sobs] [horrified] [gasping] [crying]",
+   "say": "うっ… [sobbing] ごめん…ごめんね…",
+   "ja": "うっ…ごめん…ごめんね…",
+   "en": "Hrk— hrrk... sorry... I'm so sorry...",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S3_shoot": {
+   "speaker": "S3",
+   "tags": "[screaming] [furious] [frantic]",
+   "say": "撃つ！今撃つ！ [roaring] 離れろ、離れろこの野郎ぉぉっ！",
+   "ja": "撃つ！今撃つ！離れろ、離れろこの野郎ぉぉっ！",
+   "en": "I'm shooting! Shooting NOW! Get off, get off, you BASTARD!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S3_retch": {
+   "speaker": "S3",
+   "tags": "[choking back sobs] [horrified] [gasping] [crying]",
+   "say": "うっ… [screaming] なんだよ、なんなんだよこれぇっ！",
+   "ja": "うっ…なんだよ、なんなんだよこれぇっ！",
+   "en": "Hrk— hrrk... what the hell, WHAT THE HELL IS THIS!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S3_sob": {
+   "speaker": "S3",
+   "tags": "[sobbing] [horrified] [voice breaking] [hyperventilating]",
+   "say": "嘘だろ… [sobbing] 嘘だろぉ… [wailing] こんなの嘘だぁぁっ",
+   "ja": "嘘だろ…嘘だろぉ…こんなの嘘だぁぁっ",
+   "en": "No way... no way... this isn't REAL—",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S3_listen": {
+   "speaker": "S3",
+   "tags": "[screaming] [terrified] [crying] [pleading] [crying]",
+   "say": "やめろ… [shrieking] やめてくれ、聞かせるなぁっ！",
+   "ja": "やめろ…やめてくれ、聞かせるなぁっ！",
+   "en": "Stop... make it stop, don't make us HEAR it!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S5_shoot": {
+   "speaker": "S5",
+   "tags": "[breathless] [frantic] [desperate]",
+   "say": "射線… [panicked] 撃てない、撃てないっ！ [screaming] 近すぎる…っ！",
+   "ja": "射線…撃てない、撃てないっ！近すぎる…っ！",
+   "en": "Line of fire... I can't shoot, I CAN'T! It's too close...!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S5_listen": {
+   "speaker": "S5",
+   "tags": "[screaming] [commanding] [voice breaking]",
+   "say": "全員、無線を切りなさい！ [voice breaking] 聞かないで！",
+   "ja": "全員、無線を切りなさい！聞かないで！",
+   "en": "All of you, cut the radio! DON'T LISTEN!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S5_sob": {
+   "speaker": "S5",
+   "tags": "[shaky breathing] [horrified] [whispering] [sobbing]",
+   "say": "いや… [shaky breathing] いや… [sobbing] いやぁ…",
+   "ja": "いや…いや…いやぁ…",
+   "en": "No... no... nooo...",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S5_retch": {
+   "speaker": "S5",
+   "tags": "[choking back sobs] [horrified] [gasping] [crying]",
+   "say": "っ… [gasping] は…はぁ…",
+   "ja": "っ…は…はぁ…",
+   "en": "Hrk— *gasp*... hah...",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S6_sob": {
+   "speaker": "S6",
+   "tags": "[terrified] [crying] [sobbing] [screaming]",
+   "say": "やだ、やだやだやだ… [wailing] こんなのやだぁぁっ！",
+   "ja": "やだ、やだやだやだ…こんなのやだぁぁっ！",
+   "en": "No, no no no... I don't want this, I DON'T WANT THIS!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S6_retch": {
+   "speaker": "S6",
+   "tags": "[choking back sobs] [horrified] [gasping] [crying]",
+   "say": "[sobbing] ごめんなさい、ごめんなさい…",
+   "ja": "ごめんなさい、ごめんなさい…",
+   "en": "Hrrk— I'm sorry, I'm sorry...",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S6_listen": {
+   "speaker": "S6",
+   "tags": "[terrified] [crying] [shrieking] [hyperventilating]",
+   "say": "止めて、止めてよ、 [shrieking] 声が、声がぁっ！",
+   "ja": "止めて、止めてよ、声が、声がぁっ！",
+   "en": "Stop it, stop it, the voice, THE VOICE!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S6_shoot": {
+   "speaker": "S6",
+   "tags": "[hyperventilating] [frantic] [sobbing]",
+   "say": "撃たなきゃ…撃たなきゃ… [sobbing] 手が、手が動かないぃっ！",
+   "ja": "撃たなきゃ…撃たなきゃ…手が、手が動かないぃっ！",
+   "en": "I have to shoot... have to shoot... my hands, MY HANDS WON'T MOVE!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S7_shoot": {
+   "v4_tag": "[screaming]",
+   "v4_say": "今行く！今行くからな！撃て、撃て！",
+   "v4_loud": true,
+   "speaker": "S7",
+   "tags": "[roaring] [desperate] [screaming]",
+   "say": "今行く！今行くからなぁっ！ [roaring] 撃て、撃てぇぇっ！",
+   "ja": "今行く！今行くからなぁっ！撃て、撃てぇぇっ！",
+   "en": "I'm coming! I'M COMING! Shoot, SHOOOT!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S7_sob": {
+   "v4_tag": "[crying]",
+   "v4_say": "そんな…そんな…！",
+   "v4_loud": true,
+   "speaker": "S7",
+   "tags": "[sobbing] [horrified] [voice breaking] [hyperventilating]",
+   "say": "そんな… [sobbing] そんなぁ… [wailing] うわあああっ",
+   "ja": "そんな…そんなぁ…うわあああっ",
+   "en": "No... no... AAAAAH—",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S7_listen": {
+   "v4_tag": "[shouting]",
+   "v4_say": "聞くな、みんな聞くな！聞いちゃだめだ！",
+   "v4_loud": true,
+   "speaker": "S7",
+   "tags": "[shouting] [voice breaking] [desperate]",
+   "say": "聞くな、みんな聞くな！ [voice breaking] 聞いちゃだめだっ！",
+   "ja": "聞くな、みんな聞くな！聞いちゃだめだっ！",
+   "en": "Don't listen, nobody listen! You can't listen to this!",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "react_breach_S7_retch": {
+   "v4_tag": "[strained]",
+   "speaker": "S7",
+   "tags": "[choking back sobs] [horrified] [gasping] [crying]",
+   "say": "うっ… [gasping] くそっ…",
+   "ja": "うっ…くそっ…",
+   "en": "Ugh... hrrk... damn...",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_01_bite": {
+   "speaker": "01",
+   "tags": "[screaming in agony] [agonized] [horrified] [choking]",
+   "say": "[blood-curdling scream] ぎゃああああああっ！！ [screaming] いやああああっ！！",
+   "ja": "ぎゃあああああああっ——ごぼっ——",
+   "en": "AAAAAAAGHHH— BLEEEUURRGGH—",
+   "loud": 6.0,
+   "clear": true,
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_02_bite": {
+   "speaker": "02",
+   "tags": "[screaming in agony] [agonized] [horrified] [choking]",
+   "say": "[blood-curdling scream] ぎゃあああああああああああああああああああっ！！",
+   "ja": "ぎゃあああああああっ——ごぼっ——",
+   "en": "AAAAAAAGHHH— BLEEEUURRGGH—",
+   "loud": 6.0,
+   "clear": true,
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "soldier_in_02_drag": {"speaker": "02", "tags": "[sobbing in horror] [panicking] [terrified]", "say": "[sobbing in horror] [panicking] 足が……足があっ……！ [blood-curdling scream] いやああああああっ！！ お母さんっ！！ [screaming, being dragged into its mouth] あああああああっ！！", "ja": "足が……足があっ……！いやああああああっ！！お母さんっ！！", "en": "My legs... my LEGS...! NOOOO!! MOM!!", "cut": 10.3, "seat_cut": 10.6, "settings": {"style": 1.0, "use_speaker_boost": true}, "_doc": "Soldier-class gets in (CockpitDeath.soldier_in for your own seat, SoldierInCam for a wingmate; BreachScene.soldier_lines): her open mic from the hatch tearing (the sobbing while it squeezes in, 'my legs' as it starts on them), cut at 'cut' s (after 'Mom!') by soldier_in_02_bite as it pulls her into its mouth. audio/radio/seat/soldier_in_02_drag.wav: the clean take for your own seat (lines.mjs --clean; its own cut 'seat_cut'). Don't re-record: these are the Developer's picks."},
+  "soldier_in_02_bite": {"speaker": "02", "tags": "[screaming in agony] [agonized] [horrified] [choking]", "say": "[blood-curdling scream] ぎゃあああああああああああああああああああっ！！", "ja": "ぎゃあああああああっ——", "en": "AAAAAAAGHHH—", "loud": 6.0, "clear": true, "settings": {"style": 1.0, "use_speaker_boost": true}, "_doc": "The pull into its mouth: cut dead into silence BreachScene.SOLDIER_BITE_T s in. The take is the clean scream_3 audition (audio/radio/seat/soldier_in_02_bite.wav, your own seat's) through tools/voice/radioize.mjs (lines.mjs's radio chain): don't re-record with lines.mjs."},
+  "breached_03_bite": {
+   "speaker": "03",
+   "tags": "[screaming in agony] [agonized] [horrified] [choking]",
+   "say": "[blood-curdling scream] ぎゃあああああああああああああああああああっ！！",
+   "ja": "ぎゃあああああああっ——ごぼっ——",
+   "en": "AAAAAAAGHHH— BLEEEUURRGGH—",
+   "loud": 6.0,
+   "clear": true,
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_S1_bite": {
+   "speaker": "S1",
+   "tags": "[screaming in agony] [agonized] [horrified] [choking]",
+   "say": "[blood-curdling scream] ぎゃあああああああああああああああああああっ！！",
+   "ja": "ぎゃあああああああっ——ごぼっ——",
+   "en": "AAAAAAAGHHH— BLEEEUURRGGH—",
+   "loud": 6.0,
+   "clear": true,
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_S2_bite": {
+   "speaker": "S2",
+   "tags": "[screaming in agony] [agonized] [horrified] [choking]",
+   "say": "[blood-curdling scream] ぎゃあああああああああああああああああああっ！！",
+   "ja": "ぎゃあああああああっ——ごぼっ——",
+   "en": "AAAAAAAGHHH— BLEEEUURRGGH—",
+   "loud": 6.0,
+   "clear": true,
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_S3_bite": {
+   "speaker": "S3",
+   "tags": "[screaming in agony] [agonized] [horrified] [choking]",
+   "say": "[blood-curdling scream] ぐあああああああああああああああああああっ！！",
+   "ja": "ぎゃあああああああっ——ごぼっ——",
+   "en": "AAAAAAAGHHH— BLEEEUURRGGH—",
+   "loud": 6.0,
+   "clear": true,
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_S5_bite": {
+   "speaker": "S5",
+   "tags": "[screaming in agony] [agonized] [horrified] [choking]",
+   "say": "[blood-curdling scream] ぎゃあああああああああああああああああああっ！！",
+   "ja": "ぎゃあああああああっ——ごぼっ——",
+   "en": "AAAAAAAGHHH— BLEEEUURRGGH—",
+   "loud": 6.0,
+   "clear": true,
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_S6_bite": {
+   "speaker": "S6",
+   "tags": "[screaming in agony] [agonized] [horrified] [choking]",
+   "say": "[blood-curdling scream] ぐあああああああああああああああああああっ！！",
+   "ja": "ぎゃあああああああっ——ごぼっ——",
+   "en": "AAAAAAAGHHH— BLEEEUURRGGH—",
+   "loud": 6.0,
+   "clear": true,
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "breached_S7_bite": {
+   "speaker": "S7",
+   "tags": "[screaming in agony] [agonized] [horrified] [choking]",
+   "say": "[blood-curdling scream] ぐあああああああああああああああああああっ！！",
+   "ja": "ぎゃあああああああっ——ごぼっ——",
+   "en": "AAAAAAAGHHH— BLEEEUURRGGH—",
+   "loud": 6.0,
+   "clear": true,
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   }
+  },
+  "me_breached_bite": {
+   "speaker": "ME",
+   "tags": "[throat-tearing scream] [screaming in agony] [choking]",
+  "salt": "6",
+   "say": "[blood-curdling scream] ぐあああああああああああああああああああっ！！",
+   "ja": "ぎゃあああああああっ——ごぼっ——",
+   "en": "AAAAAAAGHHH— BLEEEUURRGGH—",
+   "loud": 6.0,
+   "clear": true,
+   "settings": {
+    "stability": 0.0,
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "v4_tags": {"h4": ""},
+   "v4_says": {"h4": ""}
+  }
+ }
+}

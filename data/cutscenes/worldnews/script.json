@@ -1,0 +1,42 @@
+{
+ "_doc": "BWS World News (the lounge TV's channel 5, the British World Service's international news from London, in ENGLISH): the anchor Clare Whitfield (voice: Claude Actors - BWS Anchor Clare Whitfield, eleven_v4). Draft 1 in script_v1.md, GPT's human-speech and lore pass merged in script_v2.md, approved by the Developer 2026-12-19 ('Record it'). One GPT-picked tag a segment. Recorded as ONE take (tools/voice/news_take.mjs), split per segment (news_split.py --out assets/cutscenes/worldnews/vo), built by tools/worldnews_segments.py.",
+ "voice": "Claude Actors - BWS Anchor",
+ "model": "eleven_v4",
+ "stability": 0.5,
+ "segments": [
+  {
+   "id": "japan",
+   "tag": "",
+   "text": "Hello, and welcome to World News from the British World Service. I'm Clare Whitfield. We begin in Japan, where the Imperial Army is trying to hold its positions around Okayama after a third day of heavy fighting. Japan's Defence Ministry says the line is intact, but evacuation orders now cover several more districts further east. The UN Security Council meets in New York tomorrow to consider Japan's request for more help. Washington says American ships will be made available to carry civilians and supplies. There's been no decision on sending American ground troops."
+  },
+  {
+   "id": "channel",
+   "tag": "[serious]",
+   "text": "Here in Britain, commanders on the Channel coast are reporting the quietest week since April. European units remain dug in alongside the British Army in Kent and Sussex, though officers warn the lull may not last. In London, ministers from several of the European governments in exile met to discuss the refugee camps in northern England and Scotland. They want families who've spent more than a year in temporary housing moved into proper homes before the winter. The government says it'll set out its plans next week."
+  },
+  {
+   "id": "suez",
+   "tag": "[grave]",
+   "text": "In Egypt, United Nations and Egyptian forces say they've driven back the heaviest attack on the Suez line this year. A military spokesman in Ismailia said every sector of the line was still holding. He gave no casualty figures, and reporters haven't been allowed near the front. Behind the line, aid agencies in Cairo are warning of food shortages in the camps along the Nile. Several cargo ships carrying food and medicine have been sent to the Far East instead, and the next convoy round the Cape isn't due for another three weeks."
+  },
+  {
+   "id": "australia",
+   "tag": "",
+   "text": "Australia has agreed to take in another twenty thousand refugees over the coming year, most of them from camps in South-East Asia. The government in Canberra says the first ships should reach Brisbane next month. Farmers in Queensland have welcomed the decision. They say they've been short of workers all through this year's harvest. Local councils, though, are warning that they'll need more money for housing and doctors before large numbers can be settled outside the cities, and that's still being argued over with the states."
+  },
+  {
+   "id": "kew",
+   "tag": "[warm]",
+   "text": "At Kew Gardens in London, staff are cataloguing plants that refugees brought to Britain from continental Europe. Among them is a pink rose from a village garden in Normandy, grown from seeds carried across the Channel in a tea tin by Odette Lefèvre. The rose flowered at Kew for the first time this week. Mrs Lefèvre, who's ninety-two, came to see it on Tuesday. She said it smelled just as she remembered. Kew's botanists are now trying to work out which variety it is, and if it does well, cuttings will go to other gardens around the country."
+  }
+ ],
+ "ticker": [
+  "CHANNEL DEFENCES: CURFEW EASED IN FOLKESTONE AND HASTINGS",
+  "UN SECURITY COUNCIL TO DISCUSS JAPAN",
+  "SUEZ LINE HOLDS AFTER HEAVY FIGHTING",
+  "CAPE ROUTE: FURTHER DELAYS TO FAR EAST SHIPPING",
+  "CRICKET: SECOND TEST AT LORD'S POSTPONED",
+  "WEATHER: RAIN SPREADING ACROSS SCOTLAND FROM THE WEST",
+  "BWS WORLD SERVICE: NEWS EVERY HOUR, ON THE HOUR"
+ ]
+}

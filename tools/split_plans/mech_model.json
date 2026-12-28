@@ -1,0 +1,13 @@
+{"resolve": "anchor",
+ "layers": [
+  {"suffix": "state", "doc": "every member variable, constant (incl. the RIG_* tables), enum, signal and inner class", "take": ["vars","consts","enums","signals","classes"]},
+  {"suffix": "style", "doc": "which TSF model: style families, style_for (the one choice point), forced/debug styles", "ranges": [[400, 491]]},
+  {"suffix": "meshes", "doc": "pintle meshes and materials, merging parts, paint/armour materials, silhouette and far/mid LOD", "ranges": [[5165, 5470], [5805, 5950], [6139, 6430]]},
+  {"suffix": "fx", "doc": "damage effects and sparks, clingers on the hull, chew marks and scars, blowing apart, wrecks", "ranges": [[5951, 6138], [7164, 7443]]},
+  {"suffix": "arms", "doc": "rifle reloads and mags, holsters and the free hand", "ranges": [[4430, 4700], [5535, 5804]]},
+  {"suffix": "falls", "doc": "knock-down, struggle and get-up keyframes, fall kinds and codes", "ranges": [[6434, 7163]]},
+  {"suffix": "boarding", "doc": "hatch, lift, belly hoist, kneel, ladder and pole, entry points, panels", "ranges": [[7444, 7960]]},
+  {"suffix": "core", "doc": "building the TSF (_init and the builders it calls), gait helpers, ground IK, plumes, animation LOD and the rest", "rest": true}
+ ],
+ "leaf": {"names": ["_ready", "_process", "_physics_process", "_exit_tree", "_motion", "_pose", "_pose_arms", "_leg_ik"]}
+}

@@ -1,0 +1,29 @@
+{
+ "_doc": "The intro (scripts/intro.gd): arrival_papers. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "who": "kurenai",
+   "en": "Final term, everything signed off except the passing-out exercise. Your school was evacuated three weeks before you finished. That's rotten luck.",
+   "ja": "最終学期、卒業演習以外はすべて修了。修了の三週間前に学校が避難……ついてないわね。",
+   "vo": "in_arrival_papers_01",
+   "v4_tag": "[gentle]"
+  },
+  {
+   "who": "kurenai",
+   "en": "I'm Captain Kurenai. I command the TSF wing here. If you pass out, you'll be flying in it, and you'll be mine. So you'll pass out.",
+   "ja": "私は紅。ここの戦術機中隊を率いている。卒業すれば、あなたはうちの中隊で飛ぶことになる。私の部下にね。だから、ちゃんと卒業しなさい。",
+   "vo": "in_arrival_papers_02",
+   "v4_tag": "[firm]"
+  },
+  {
+   "who": "kurenai",
+   "en": "Your exercise is tomorrow morning, with the rest of this term's class. Seven others. You'll meet them in a minute.",
+   "ja": "演習は明日の朝。今期の同期と一緒よ。あと七人。すぐに会えるわ。",
+   "vo": "in_arrival_papers_03",
+   "v4_tag": "[calm]"
+  },
+  {
+   "stage": "Footsteps and voices from the lobby end of the corridor. Three cadets come round the corner, mid-argument."
+  }
+ ]
+}

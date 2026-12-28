@@ -1,0 +1,743 @@
+{
+ "room": "office",
+ "area": "office",
+ "about": "The C.O.'s office off the OFFICES corridor: the captain's desk (her seat), flags, cabinets, bookcase, map table, sofa corner, the door south.",
+ "picture": "assets/lounge/office_dressed.png",
+ "picture_undressed": "assets/lounge/office.png",
+ "dressed": true,
+ "original": "assets/lounge/orig/office_orig.png",
+ "layout_file": "assets/lounge/hub/office.json",
+ "out": "assets/lounge/rooms3d/office",
+ "layout_module": "rooms/office_layout.py",
+ "target_sprites": false,
+ "shell_protect": [],
+ "crops": [
+  [
+   "desk + her chair",
+   [
+    540,
+    200,
+    940,
+    520
+   ]
+  ],
+  [
+   "flags + window",
+   [
+    420,
+    60,
+    1050,
+    360
+   ]
+  ],
+  [
+   "cabinets + bookcase",
+   [
+    150,
+    170,
+    330,
+    850
+   ]
+  ],
+  [
+   "map console + screens",
+   [
+    1190,
+    130,
+    1380,
+    670
+   ]
+  ],
+  [
+   "sofa corner",
+   [
+    980,
+    560,
+    1260,
+    820
+   ]
+  ],
+  [
+   "door bay",
+   [
+    580,
+    730,
+    900,
+    1024
+   ]
+  ]
+ ],
+ "shadow_ring": [
+  46,
+  22
+ ],
+ "shell_neumann": [
+  [
+   534,
+   532,
+   940,
+   732
+  ]
+ ],
+ "walk": {
+  "extra_2d": [
+   "dead floor"
+  ],
+  "footprint_depth": {
+   "flag_w": 1.0,
+   "flag_e": 1.0,
+   "plant_nw": 1.2,
+   "plant_ne": 1.2,
+   "chair_co": -1.6
+  },
+  "landing": [],
+  "footprint_inset": {
+   "*": 6,
+   "coffee_table": 16
+  }
+ },
+ "cam_solve": {
+  "tile_m": 1.0,
+  "vp_guess": [
+   778,
+   -8135
+  ],
+  "guess": [
+   8093,
+   0.0,
+   178.7,
+   167.4
+  ],
+  "phase_guess": [],
+  "seam_runs": [],
+  "tile_px": [
+   620,
+   49
+  ],
+  "floor_box": [
+   330,
+   290,
+   1200,
+   800
+  ],
+  "row_range": [
+   -6,
+   12
+  ],
+  "vert_min_dx": 250,
+  "mats": [
+   [
+    530,
+    528,
+    940,
+    738
+   ]
+  ],
+  "exclude": [
+   [
+    0,
+    0,
+    1536,
+    290
+   ],
+   [
+    0,
+    0,
+    340,
+    1024
+   ],
+   [
+    1195,
+    0,
+    1536,
+    1024
+   ],
+   [
+    545,
+    285,
+    930,
+    512
+   ],
+   [
+    430,
+    270,
+    515,
+    355
+   ],
+   [
+    955,
+    270,
+    1040,
+    355
+   ],
+   [
+    990,
+    570,
+    1260,
+    820
+   ],
+   [
+    585,
+    735,
+    895,
+    1024
+   ],
+   [
+    0,
+    795,
+    1536,
+    1024
+   ]
+  ]
+ },
+ "camera_tool": "cam_solve",
+ "retouch": [
+  {
+   "name": "desk floor",
+   "rect": [
+    401,
+    307,
+    1094,
+    660
+   ],
+   "exclude": [
+    [
+     534,
+     530,
+     940,
+     736
+    ]
+   ],
+   "lanes": [
+    [
+     370,
+     286,
+     1120,
+     307
+    ],
+    [
+     370,
+     286,
+     401,
+     820
+    ],
+    [
+     1094,
+     286,
+     1125,
+     640
+    ],
+    [
+     370,
+     790,
+     1000,
+     810
+    ]
+   ],
+   "cols": [
+    404,
+    450,
+    495,
+    540,
+    585,
+    630,
+    675,
+    720,
+    765,
+    810,
+    855,
+    900,
+    945,
+    1002,
+    1066
+   ],
+   "rows": [
+    307,
+    356,
+    403,
+    454,
+    505,
+    557,
+    608
+   ],
+   "src": [
+    [
+     404,
+     403,
+     450,
+     454
+    ],
+    [
+     404,
+     454,
+     450,
+     505
+    ],
+    [
+     450,
+     454,
+     495,
+     505
+    ],
+    [
+     404,
+     505,
+     450,
+     557
+    ],
+    [
+     450,
+     505,
+     495,
+     557
+    ],
+    [
+     450,
+     403,
+     495,
+     454
+    ]
+   ],
+   "hp": 6
+  },
+  {
+   "name": "west strip (cabinets, bookcase)",
+   "rect": [
+    190,
+    300,
+    401,
+    800
+   ],
+   "light": "envelope",
+   "beyond_h": true,
+   "lanes": [
+    [
+     370,
+     286,
+     401,
+     820
+    ],
+    [
+     370,
+     778,
+     1000,
+     820
+    ]
+   ],
+   "exclude": [
+    [
+     150,
+     690,
+     240,
+     800
+    ]
+   ],
+   "anchors": [
+    [
+     401,
+     300,
+     416,
+     800
+    ],
+    [
+     150,
+     690,
+     240,
+     800
+    ]
+   ],
+   "cols": [
+    220,
+    266,
+    312,
+    358,
+    404
+   ],
+   "rows": [
+    290,
+    352,
+    403,
+    454,
+    505,
+    557,
+    609,
+    661,
+    713,
+    768,
+    820
+   ],
+   "src": [
+    [
+     404,
+     403,
+     450,
+     454
+    ],
+    [
+     404,
+     454,
+     450,
+     505
+    ],
+    [
+     450,
+     454,
+     495,
+     505
+    ],
+    [
+     404,
+     505,
+     450,
+     557
+    ],
+    [
+     450,
+     505,
+     495,
+     557
+    ],
+    [
+     450,
+     403,
+     495,
+     454
+    ]
+   ],
+   "hp": 6
+  },
+  {
+   "name": "east side (console, plant, sofa)",
+   "rect": [
+    1112,
+    300,
+    1375,
+    820
+   ],
+   "light": "envelope",
+   "beyond_h": true,
+   "converge": 635,
+   "lanes": [
+    [
+     1094,
+     286,
+     1125,
+     820
+    ],
+    [
+     370,
+     778,
+     1000,
+     820
+    ]
+   ],
+   "cols": [
+    1094,
+    1140,
+    1198,
+    1257,
+    1297,
+    1341,
+    1390
+   ],
+   "rows": [
+    349,
+    403,
+    454,
+    505,
+    558,
+    609,
+    663,
+    718,
+    774,
+    830
+   ],
+   "src": [
+    [
+     404,
+     403,
+     450,
+     454
+    ],
+    [
+     404,
+     454,
+     450,
+     505
+    ],
+    [
+     450,
+     454,
+     495,
+     505
+    ],
+    [
+     404,
+     505,
+     450,
+     557
+    ],
+    [
+     450,
+     505,
+     495,
+     557
+    ],
+    [
+     450,
+     403,
+     495,
+     454
+    ]
+   ],
+   "hp": 6
+  },
+  {
+   "name": "north strip (flags, plants, chair)",
+   "rect": [
+    300,
+    255,
+    1220,
+    293
+   ],
+   "light": "envelope",
+   "env_size": 81,
+   "env_pct": 90,
+   "beyond_h": true,
+   "lanes": [
+    [
+     370,
+     292,
+     1125,
+     307
+    ],
+    [
+     370,
+     292,
+     401,
+     820
+    ],
+    [
+     1094,
+     292,
+     1125,
+     820
+    ]
+   ],
+   "cols": [
+    312,
+    358,
+    404,
+    450,
+    495,
+    540,
+    585,
+    630,
+    675,
+    720,
+    765,
+    810,
+    855,
+    900,
+    945,
+    1002,
+    1066,
+    1112,
+    1158,
+    1204
+   ],
+   "rows": [
+    250,
+    301
+   ],
+   "src": [
+    [
+     404,
+     403,
+     450,
+     454
+    ],
+    [
+     404,
+     454,
+     450,
+     505
+    ],
+    [
+     450,
+     454,
+     495,
+     505
+    ],
+    [
+     404,
+     505,
+     450,
+     557
+    ],
+    [
+     450,
+     505,
+     495,
+     557
+    ],
+    [
+     450,
+     403,
+     495,
+     454
+    ]
+   ],
+   "hp": 6
+  },
+  {
+   "name": "coffee table",
+   "rect": [
+    940,
+    600,
+    1094,
+    820
+   ],
+   "light": "envelope",
+   "beyond_h": true,
+   "lanes": [
+    [
+     1094,
+     286,
+     1125,
+     820
+    ],
+    [
+     370,
+     778,
+     1000,
+     820
+    ]
+   ],
+   "cols": [
+    945,
+    1005,
+    1071,
+    1094
+   ],
+   "rows": [
+    349,
+    403,
+    454,
+    505,
+    558,
+    609,
+    663,
+    718,
+    774,
+    830
+   ],
+   "src": [
+    [
+     404,
+     403,
+     450,
+     454
+    ],
+    [
+     404,
+     454,
+     450,
+     505
+    ],
+    [
+     450,
+     454,
+     495,
+     505
+    ],
+    [
+     404,
+     505,
+     450,
+     557
+    ],
+    [
+     450,
+     505,
+     495,
+     557
+    ],
+    [
+     450,
+     403,
+     495,
+     454
+    ]
+   ],
+   "hp": 6
+  }
+ ],
+ "seam_fix": [
+  {
+   "n": 1,
+   "name": "bookcase-shadow-step",
+   "box": [
+    290,
+    390,
+    90,
+    440
+   ],
+   "kind": "brightness step (the old bookcase's shadow taken out beside the cabinets' kept one)",
+   "fix": "the painting's own floor (with its shadow) back round the new bookcase",
+   "source": "image",
+   "image": "assets/lounge/office.png",
+   "mask_png": "assets/lounge/rooms3d/office/src/seams/m01_floor.png"
+  },
+  {
+   "n": 4,
+   "name": "south-wall-cap-patch",
+   "box": [
+    136,
+    812,
+    200,
+    98
+   ],
+   "kind": "paint-out join (lighter and darker blocks on the south wall's cap and face where the old bookcase's hole was)",
+   "fix": "the painting's own clean wall cap and face (exact)",
+   "source": "image",
+   "image": "assets/lounge/office.png",
+   "mask": [
+    [
+     136,
+     812,
+     335,
+     910
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "name": "west-wall-step-at-cabinets",
+   "box": [
+    150,
+    352,
+    64,
+    80
+   ],
+   "kind": "paint-out join (the wall face and its cap jog sideways and change shade at the row where the old bookcase's top was)",
+   "fix": "GPT repaint (registered, drift-checked) of a band across the join, so the wall above runs into the wall below",
+   "source": "gpt",
+   "win": [
+    60,
+    200,
+    256,
+    384
+   ],
+   "mask": [
+    [
+     150,
+     366,
+     214,
+     418
+    ]
+   ],
+   "what": "This is the west wall seen from above, leaning: its pale metal cap with a thin light edge on the left, then its inner face in a narrow shaded slot beside the grey filing cabinets. Above the smudge the slot is in deep shadow; below it the wall face is lit softly by a lamp further down. Make the cap's edge line run straight on through the smudge along the same lean, and blend the face from the dark slot above into the lit face below gradually, with no step, no notch and no horizontal line."
+  }
+ ]
+}

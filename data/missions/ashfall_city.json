@@ -1,0 +1,16 @@
+{
+ "id": "ashfall_city",
+ "name": "ASHFALL",
+ "description": "Start on South Avenue, three kilometres south of the young Hive. The ruined city is empty: no BETA, no objectives.",
+ "category": "sortie",
+ "operation_only": true,
+ "open_map": true,
+ "order": 99,
+ "simulation": false,
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "sortie": "ashfall_city",
+ "zone": "ashfall",
+ "player_wing": "TAKA",
+ "board_art": "res://assets/board/ashfall.png"
+}

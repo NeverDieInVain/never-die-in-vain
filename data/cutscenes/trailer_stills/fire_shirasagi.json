@@ -1,0 +1,153 @@
+{
+ "title": "TRAILER STILL fire_shirasagi",
+ "about": "Shirasagi, side close, firing steady",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "shirasagi",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "IMPERIAL WHITE",
+   "number": 5,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": -15,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 160,
+   "area": [
+    260,
+    90
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -220
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -214
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grap",
+   "kind": "herd",
+   "beta": "grappler",
+   "count": 8,
+   "area": [
+    120,
+    40
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -260
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -254
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 1.2,
+   "do": "fire",
+   "actor": "shirasagi",
+   "target": [
+    20,
+    0,
+    -230
+   ],
+   "dur": 1.6,
+   "rate": 14,
+   "spread": 12
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    9,
+    9,
+    -10
+   ],
+   "look": [
+    -2,
+    10,
+    0
+   ],
+   "fov": 44,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    9,
+    9,
+    -10
+   ],
+   "look": [
+    -2,
+    10,
+    0
+   ],
+   "fov": 44,
+   "roll": 0
+  }
+ ]
+}

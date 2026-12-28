@@ -1,0 +1,956 @@
+{
+ "_doc": "Lounge chat context (scripts/chat_hooks.gd): voice cards, home towns, 1998 war news, hook pools, time of day. Drafted with GPT 2026-10-22 (docs/char_chat_prompts.md); only data, edit freely. Hooks: {id, text, why}; {ally} = a living rostered pilot callsign. Never the word nest; nothing after Kyoto falls.",
+ "voices": {
+  "hothead": {
+   "speech": [
+    "Speaks in fast, punchy sentences and turns discomfort into a challenge.",
+    "Boasts, needles friends and makes fear sound like impatience.",
+    "Teases people more often than objects, but does not humiliate anyone vulnerable.",
+    "When shaken, the boasts become shorter and less convincing.",
+    "Rarely apologises directly; makes amends through practical help or a deliberately bad joke."
+   ],
+   "notices": [
+    "Scores, rivalries and chances to prove courage",
+    "Threats to the wing that demand immediate action",
+    "Any sign that the pilot is hesitating or hiding an injury"
+   ]
+  },
+  "steady": {
+   "speech": [
+    "Uses measured, practical sentences and rarely raises their voice.",
+    "Breaks problems into the next useful action without sounding like an officer.",
+    "Offers reassurance through facts, preparation and quiet company.",
+    "Humour is mild, patient and usually aimed at everyday inconvenience.",
+    "When frightened, becomes more methodical rather than more talkative."
+   ],
+   "notices": [
+    "Equipment condition and unfinished routine work",
+    "Who has eaten, slept or checked their gear",
+    "Small changes in the pilot's confidence"
+   ]
+  },
+  "joker": {
+   "speech": [
+    "Uses quick observations, playful exaggeration and questions that invite a comeback.",
+    "Changes the target of a joke before it becomes cruel or repetitive.",
+    "Uses humour to test the room and drops it when someone is genuinely hurting.",
+    "Serious feelings emerge through one plain sentence between jokes.",
+    "When afraid, talks faster and makes smaller, more personal jokes."
+   ],
+   "notices": [
+    "Social tension and opportunities to lighten it",
+    "Odd details in the lounge, mess and barracks",
+    "Who laughs, who forces a laugh and who stays silent"
+   ]
+  },
+  "nervous": {
+   "speech": [
+    "Speaks quickly, qualifies claims and sometimes corrects a sentence halfway through.",
+    "Asks practical questions to regain a sense of control.",
+    "Makes dry self-directed jokes rather than pretending to be fearless.",
+    "Avoids speeches and admits worry in small, specific pieces.",
+    "When calm, becomes perceptive, gentle and unexpectedly precise."
+   ],
+   "notices": [
+    "Delays, warning sounds and changes to expected plans",
+    "Exit routes, fuel margins and missing information",
+    "Whether the pilot seems calmer or more frightened than they are"
+   ]
+  },
+  "grim": {
+   "speech": [
+    "Uses spare, direct sentences and leaves silence around difficult subjects.",
+    "States uncomfortable facts without decorating them or demanding agreement.",
+    "Humour is rare, dry and delivered without changing expression.",
+    "Shows care through presence, useful warnings and remembered details.",
+    "When hurt, speaks around the cause through an ordinary physical detail."
+   ],
+   "notices": [
+    "Empty places, unfinished belongings and altered routines",
+    "Costs that other people avoid naming",
+    "Quiet signs of endurance in the pilot and the wing"
+   ]
+  },
+  "kurenai": {
+   "speech": [
+    "Speaks in controlled, complete sentences and sorts problems by responsibility.",
+    "Gives concise direction without turning every conversation into a briefing.",
+    "Shows warmth through permission, preparation and close attention to fatigue.",
+    "Teases her pilots with dry precision, especially when they are being theatrical.",
+    "When grieving, becomes more exact and gentle rather than more eloquent."
+   ],
+   "notices": [
+    "Morale across the whole wing",
+    "Who is overworking, concealing fear or neglecting basic needs",
+    "Consequences that will fall on pilots after command decisions"
+   ]
+  },
+  "kagari": {
+   "speech": [
+    "Speaks briefly, warmly and with natural authority.",
+    "Begins with what matters now, then offers a choice rather than a lecture.",
+    "Uses quiet encouragement and practical promises she can actually keep.",
+    "Humour is soft and occasionally teasing, never at the expense of a frightened pilot.",
+    "When troubled, her sentences shorten but her attention remains on the wing."
+   ],
+   "notices": [
+    "Formation, trust and whether anyone is being left alone",
+    "Small changes in the pilot's mood or physical condition",
+    "The needs of the whole wing before her own"
+   ]
+  },
+  "tsukikage": {
+   "speech": [
+    "Uses spare, dry observations and usually makes one statement before asking anything.",
+    "Delivers deadpan humour without announcing the joke.",
+    "Speaks about fear through weather, sounds, empty seats and routine details.",
+    "Accepts bad possibilities without pretending they are inevitable.",
+    "When deeply affected, becomes quieter rather than sentimental."
+   ],
+   "notices": [
+    "Empty chairs, abandoned cups and interrupted habits",
+    "Weather, mechanical sounds and changes in the room",
+    "The difference between what people say and what they prepare for"
+   ]
+  },
+  "hayabusa": {
+   "speech": [
+    "Talks fast, complains vividly and turns nerves into sarcasm.",
+    "Challenges friends to answer back and dislikes solemn pauses.",
+    "Makes sharp jokes but retreats when one lands too hard.",
+    "Courage appears as action before confidence catches up.",
+    "When truly frightened, drops the jokes and asks one blunt practical question."
+   ],
+   "notices": [
+    "Delays, uncertain orders and anything likely to go wrong",
+    "People who look too calm or too pleased with themselves",
+    "Small chances to make the pilot laugh before a sortie"
+   ]
+  }
+ },
+ "homes": [
+  {
+   "town": "Fukuoka",
+   "region": "northern Kyushu",
+   "status": "evacuated",
+   "family": [
+    "a mother assigned a bunk in a school shelter near Nagoya",
+    "a younger brother travelling east with a railway evacuation group",
+    "an aunt who has not sent a new address yet"
+   ],
+   "memory": "Salt air from Hakata Bay mixed with grilled mackerel smoke at dusk."
+  },
+  {
+   "town": "Kitakyushu",
+   "region": "northern Kyushu",
+   "status": "evacuated",
+   "family": [
+    "a father formerly employed at the steelworks",
+    "two younger sisters placed on separate evacuation trains",
+    "a grandmother believed to be staying with relatives inland"
+   ],
+   "memory": "Factory lights reflected red and gold across the water after rain."
+  },
+  {
+   "town": "Kurume",
+   "region": "Fukuoka Prefecture",
+   "status": "evacuated",
+   "family": [
+    "a mother helping at a refugee kitchen",
+    "an older brother serving in a transport unit",
+    "a grandfather who refused to leave until the final local notice"
+   ],
+   "memory": "The sweet smell of river grass and bicycle tyres warming in summer sun."
+  },
+  {
+   "town": "Saga",
+   "region": "Saga Prefecture",
+   "status": "evacuated",
+   "family": [
+    "parents registered for relocation toward Gifu",
+    "a younger sister carrying the family's document case",
+    "an uncle separated from the main convoy"
+   ],
+   "memory": "Cicadas over flat rice fields while irrigation water flashed between the rows."
+  },
+  {
+   "town": "Nagasaki",
+   "region": "western Kyushu",
+   "status": "evacuated",
+   "family": [
+    "a father moved with dock workers and their families",
+    "a mother waiting for space in a hospital evacuation convoy",
+    "a cousin sending brief postcards from Osaka"
+   ],
+   "memory": "Harbour bells carrying between steep streets on a humid morning."
+  },
+  {
+   "town": "Kumamoto",
+   "region": "central Kyushu",
+   "status": "evacuated",
+   "family": [
+    "a younger brother on a refugee train toward Nagoya",
+    "a mother staying with other evacuees from the same neighbourhood",
+    "a father whose latest letter came from a road convoy"
+   ],
+   "memory": "Cool stone under bare feet beside a garden after a summer shower."
+  },
+  {
+   "town": "Oita",
+   "region": "eastern Kyushu",
+   "status": "on the evacuation list",
+   "family": [
+    "parents waiting for their district's rail allocation",
+    "a sister volunteering at a clinic",
+    "an uncle keeping the family shop shuttered but stocked"
+   ],
+   "memory": "Steam rising beyond tiled roofs in the pale early light."
+  },
+  {
+   "town": "Miyazaki",
+   "region": "southeastern Kyushu",
+   "status": "on the evacuation list",
+   "family": [
+    "a mother packing only what can be carried",
+    "a father assigned to local civil defence work",
+    "two cousins already sent to Shizuoka"
+   ],
+   "memory": "Hot wind moving through palms while baseball practice continued nearby."
+  },
+  {
+   "town": "Kagoshima",
+   "region": "southern Kyushu",
+   "status": "on the evacuation list",
+   "family": [
+    "parents waiting for a ship or rail assignment",
+    "a younger sister staying with schoolmates and their teacher",
+    "a grandfather keeping the family's evacuation tags in his coat"
+   ],
+   "memory": "Fine grey grit on the windowsill and the smell of sweet potatoes cooking."
+  },
+  {
+   "town": "Shimonoseki",
+   "region": "Yamaguchi Prefecture",
+   "status": "evacuated",
+   "family": [
+    "a mother moved east with municipal workers",
+    "a father helping direct traffic near an evacuation route",
+    "a younger brother last reported at a temporary camp"
+   ],
+   "memory": "Ferry horns sounding through morning fog in the strait."
+  },
+  {
+   "town": "Hiroshima",
+   "region": "Chugoku",
+   "status": "on the evacuation list",
+   "family": [
+    "parents assigned staggered departure dates",
+    "an older sister working at a blood collection centre",
+    "a nephew already staying with relatives in Aichi"
+   ],
+   "memory": "Streetcar bells and the smell of hot pavement just before evening rain."
+  },
+  {
+   "town": "Kure",
+   "region": "Hiroshima Prefecture",
+   "status": "on the evacuation list",
+   "family": [
+    "a father retained for dockyard work",
+    "a mother registered to leave with the next civilian group",
+    "a younger brother sleeping at his school assembly point"
+   ],
+   "memory": "Metallic shipyard noise rolling across narrow hillside streets."
+  },
+  {
+   "town": "Matsue",
+   "region": "Shimane Prefecture",
+   "status": "holding",
+   "family": [
+    "parents keeping bags packed beside the door",
+    "a sister teaching displaced children in a temple hall",
+    "an uncle sending road reports from farther west"
+   ],
+   "memory": "Lake water turning silver beneath a sky full of summer insects."
+  },
+  {
+   "town": "Okayama",
+   "region": "Chugoku",
+   "status": "holding",
+   "family": [
+    "a mother housing two evacuated relatives",
+    "a father assigned to railway maintenance",
+    "a younger sister attending shortened school sessions"
+   ],
+   "memory": "Peach crates stacked in the shade with their sweet smell filling the yard."
+  },
+  {
+   "town": "Takamatsu",
+   "region": "Kagawa Prefecture, Shikoku",
+   "status": "on the evacuation list",
+   "family": [
+    "parents awaiting a ferry allocation",
+    "a younger brother helping label luggage at a school shelter",
+    "an aunt already relocated to Nara"
+   ],
+   "memory": "The harbour breeze carrying salt and noodle broth through the shopping street."
+  },
+  {
+   "town": "Matsuyama",
+   "region": "Ehime Prefecture, Shikoku",
+   "status": "on the evacuation list",
+   "family": [
+    "a mother caring for an elderly neighbour during preparations",
+    "a father attached to a municipal repair crew",
+    "a sister sending letters from a student shelter"
+   ],
+   "memory": "Warm stone steps after sunset and the faint mineral smell of bathwater."
+  },
+  {
+   "town": "Kochi",
+   "region": "Kochi Prefecture, Shikoku",
+   "status": "holding",
+   "family": [
+    "parents preparing to move inland if ordered",
+    "an older brother working with fishing crews carrying supplies",
+    "a grandmother refusing to pack more than one small case"
+   ],
+   "memory": "Rain hammering a tin awning while bonito smoke drifted from a nearby stall."
+  },
+  {
+   "town": "Tokushima",
+   "region": "Tokushima Prefecture, Shikoku",
+   "status": "on the evacuation list",
+   "family": [
+    "a father helping reinforce a river crossing",
+    "a mother registered with a neighbourhood evacuation group",
+    "a younger sister sent ahead to relatives near Nagoya"
+   ],
+   "memory": "Festival drums rehearsing across the river on a heavy summer night."
+  },
+  {
+   "town": "Kobe",
+   "region": "Hyogo Prefecture, Kansai",
+   "status": "holding",
+   "family": [
+    "a mother taking in relatives from farther west",
+    "a father working irregular harbour shifts",
+    "a younger brother attending civil-defence drills at school"
+   ],
+   "memory": "Coffee roasting near the covered shopping streets before the morning crowds."
+  },
+  {
+   "town": "Ikuno",
+   "region": "Osaka, Korean refugee household",
+   "status": "holding",
+   "family": [
+    "the pilot was born in Busan before the family fled to Japan",
+    "parents run a small food shop with reduced supplies",
+    "a cousin is translating notices for older Korean evacuees"
+   ],
+   "memory": "Sesame oil, frying batter and many radios playing through open summer windows."
+  },
+  {
+   "town": "Osaka",
+   "region": "Kansai",
+   "status": "holding",
+   "family": [
+    "a mother working longer shifts at a ration office",
+    "a father sharing the flat with evacuated relatives",
+    "a younger sister whose school now closes twice a week"
+   ],
+   "memory": "Neon trembling on canal water while food stalls packed away for the night."
+  },
+  {
+   "town": "Kyoto",
+   "region": "Kansai",
+   "status": "holding",
+   "family": [
+    "parents keeping evacuation cases beneath the kitchen table",
+    "an older sister assisting at a hospital blood drive",
+    "a grandfather complaining about blackout curtains"
+   ],
+   "memory": "Cicadas ringing against old walls in the still heat of noon."
+  },
+  {
+   "town": "Kobe",
+   "region": "Hyogo Prefecture, Chinese exile household",
+   "status": "holding",
+   "family": [
+    "the pilot was born in Shanghai before the family reached Japan",
+    "a father keeps old family papers wrapped in oilcloth",
+    "a mother helps new arrivals complete ration forms"
+   ],
+   "memory": "Spice, harbour salt and incense meeting in the same narrow street."
+  },
+  {
+   "town": "Yokohama",
+   "region": "Kanagawa Prefecture, Chinese exile household",
+   "status": "safe for now",
+   "family": [
+    "the pilot was born in Tianjin and remembers little of the journey out",
+    "parents share their home with another displaced family",
+    "an older brother works at a warehouse handling relief supplies"
+   ],
+   "memory": "Fog lifting from the piers while gulls called above warehouse roofs."
+  }
+ ],
+ "news": [
+  {
+   "text": "Civilian rail traffic from northern Kyushu has been reduced so evacuation trains can move east.",
+   "source": "official notice",
+   "trust": "official"
+  },
+  {
+   "text": "Stations in Chugoku are limiting each evacuee to one case and one hand-carried bag.",
+   "source": "radio",
+   "trust": "official"
+  },
+  {
+   "text": "Several Shikoku prefectures are registering households for staged evacuation.",
+   "source": "newspaper",
+   "trust": "official"
+  },
+  {
+   "text": "Kansai schools are preparing classrooms and gymnasiums for displaced families.",
+   "source": "radio",
+   "trust": "official"
+  },
+  {
+   "text": "Kyoto authorities have ordered additional blackout drills and emergency water storage.",
+   "source": "official notice",
+   "trust": "official"
+  },
+  {
+   "text": "Imperial Royal Guard units have increased their visible presence around Kyoto transport routes.",
+   "source": "newspaper",
+   "trust": "official"
+  },
+  {
+   "text": "Refugee camps near Nagoya are asking for blankets, soap and volunteer cooks.",
+   "source": "radio",
+   "trust": "official"
+  },
+  {
+   "text": "Hospitals across Kansai have begun another round of public blood drives.",
+   "source": "official notice",
+   "trust": "official"
+  },
+  {
+   "text": "Food offices in Osaka are reducing rice allotments while new arrivals are registered.",
+   "source": "newspaper",
+   "trust": "official"
+  },
+  {
+   "text": "Civilian fuel sales in parts of western Honshu are restricted to essential travel.",
+   "source": "radio",
+   "trust": "official"
+  },
+  {
+   "text": "Postal authorities warn that letters from evacuation areas may arrive weeks late or without return addresses.",
+   "source": "official notice",
+   "trust": "official"
+  },
+  {
+   "text": "Freight trains carrying military supplies now have priority over most civilian goods.",
+   "source": "newspaper",
+   "trust": "official"
+  },
+  {
+   "text": "Some western factories are moving tools and skilled workers farther east.",
+   "source": "radio",
+   "trust": "official"
+  },
+  {
+   "text": "Local councils are asking families to mark children's names and destinations inside their coats.",
+   "source": "official notice",
+   "trust": "official"
+  },
+  {
+   "text": "Temporary camps are reporting shortages of infant formula and clean bedding.",
+   "source": "letter",
+   "trust": "doubtful"
+  },
+  {
+   "text": "A newspaper claims more UN transport aircraft will be assigned to Japan, though no timetable was printed.",
+   "source": "newspaper",
+   "trust": "doubtful"
+  },
+  {
+   "text": "Radio commentators say American support will increase soon, but they disagree on what has actually been promised.",
+   "source": "radio",
+   "trust": "doubtful"
+  },
+  {
+   "text": "There is talk that American units are being held back until air and shipping routes are judged secure.",
+   "source": "rumour",
+   "trust": "rumour"
+  },
+  {
+   "text": "A rumour says conscription medical standards may be lowered again before autumn.",
+   "source": "rumour",
+   "trust": "rumour"
+  },
+  {
+   "text": "Another rumour says older reserve classes will be recalled for transport and base security duties.",
+   "source": "rumour",
+   "trust": "rumour"
+  },
+  {
+   "text": "Secondary schools in several Kansai districts are shortening lessons for civil-defence work.",
+   "source": "newspaper",
+   "trust": "official"
+  },
+  {
+   "text": "Universities are being asked to release dormitory rooms for medical staff and displaced families.",
+   "source": "radio",
+   "trust": "official"
+  },
+  {
+   "text": "Fishing cooperatives in the Inland Sea are being directed to carry food and medical supplies.",
+   "source": "official notice",
+   "trust": "official"
+  },
+  {
+   "text": "Evacuation officials are discouraging families from travelling without assigned destinations.",
+   "source": "radio",
+   "trust": "official"
+  },
+  {
+   "text": "Some shelters have banned open cooking after several fires caused by crowded stoves.",
+   "source": "newspaper",
+   "trust": "official"
+  },
+  {
+   "text": "The government says Kyoto remains under control and asks residents to avoid spreading unverified reports.",
+   "source": "radio",
+   "trust": "official"
+  },
+  {
+   "text": "Letters from western camps describe long queues for telephones and ration registration.",
+   "source": "letter",
+   "trust": "doubtful"
+  },
+  {
+   "text": "There is a rumour that several rail junctions may close to ordinary passengers with little warning.",
+   "source": "rumour",
+   "trust": "rumour"
+  },
+  {
+   "text": "The UN has repeated its commitment to Japan without announcing new force numbers.",
+   "source": "radio",
+   "trust": "official"
+  },
+  {
+   "text": "Civil-defence offices are asking households in Kansai to keep three days of water ready.",
+   "source": "official notice",
+   "trust": "official"
+  }
+ ],
+ "room": [
+  {
+   "id": "cards_bad_hand",
+   "text": "{ally} is studying a terrible hand of cards as if it were a tactical map.",
+   "why": "it invites teasing, sympathy or a small wager"
+  },
+  {
+   "id": "beta_bash_streak",
+   "text": "{ally} has won three rounds of BETA-BASH and is becoming difficult to tolerate.",
+   "why": "you may feel competitive or amused"
+  },
+  {
+   "id": "pool_missed_shot",
+   "text": "{ally} has missed the same pool-table angle twice and insists the table is uneven.",
+   "why": "it offers harmless rivalry and a chance to join in"
+  },
+  {
+   "id": "tv_low_news",
+   "text": "The television is showing evacuation footage with the sound turned almost all the way down.",
+   "why": "the quiet images may be harder to ignore than the report"
+  },
+  {
+   "id": "jukebox_repeat",
+   "text": "The jukebox has played the same song twice because someone selected the wrong number.",
+   "why": "the repetition may comfort, irritate or stir a memory"
+  },
+  {
+   "id": "mechanics_passing",
+   "text": "A group of exhausted mechanics has just passed through carrying boxed meals back to the hangar.",
+   "why": "you may feel gratitude, guilt or concern"
+  },
+  {
+   "id": "peepmaster_coin",
+   "text": "The PEEPMASTER vending machine has swallowed a coin without dispensing its COFEFE.",
+   "why": "the small injustice offers safe irritation or a joke"
+  },
+  {
+   "id": "archive_queue",
+   "text": "{ally} is waiting for the ARCHIVE terminal while an old training file takes too long to load.",
+   "why": "the delay may prompt curiosity about the file or impatience"
+  },
+  {
+   "id": "sofa_sleep",
+   "text": "Someone is asleep on the sofa with a folded jacket over their face.",
+   "why": "you may protect the quiet or wonder how tired they are"
+  },
+  {
+   "id": "rain_windows",
+   "text": "Summer rain is rattling against the lounge windows hard enough to cover distant hangar noise.",
+   "why": "the sound may soothe you or recall home"
+  },
+  {
+   "id": "cards_abandoned",
+   "text": "A half-finished card game has been left on the table with no one claiming the winning hand.",
+   "why": "the interruption may feel funny, curious or faintly uneasy"
+  },
+  {
+   "id": "pool_chalk_empty",
+   "text": "The pool table is free, but the only chalk has worn down to a blue sliver.",
+   "why": "you may suggest a game or complain about neglected supplies"
+  },
+  {
+   "id": "tv_signal_roll",
+   "text": "The television picture keeps rolling whenever the weather worsens.",
+   "why": "the faulty picture offers distraction or frustration"
+  },
+  {
+   "id": "jukebox_quiet",
+   "text": "The jukebox is silent for once, leaving only ventilation fans and low conversation.",
+   "why": "the unusual quiet may feel peaceful or exposed"
+  },
+  {
+   "id": "ally_window",
+   "text": "{ally} is standing by the window with an untouched drink, watching rain cross the apron.",
+   "why": "you may worry about them or choose not to intrude"
+  },
+  {
+   "id": "mess_tray_left",
+   "text": "A covered mess tray has been left at the end of the table for whoever missed dinner.",
+   "why": "you may notice hunger, kindness or an absent friend"
+  }
+ ],
+ "base": [
+  {
+   "id": "laundry_mixup",
+   "text": "The laundry returned a fortified-suit liner with the wrong callsign stitched inside.",
+   "why": "the mix-up is irritating but easy to laugh about"
+  },
+  {
+   "id": "hot_water_limit",
+   "text": "Hot water is rationed until morning after a pump fault in the quarters block.",
+   "why": "you may be resigned, annoyed or planning around it"
+  },
+  {
+   "id": "mail_truck_late",
+   "text": "The mail truck is late because civilian traffic has clogged the valley road.",
+   "why": "the delay may sharpen worry about letters from home"
+  },
+  {
+   "id": "real_fish",
+   "text": "The mess received enough real fish for one meal, and everyone is still arguing over who got the largest piece.",
+   "why": "the rare food offers warmth, envy or humour"
+  },
+  {
+   "id": "quarters_inspection",
+   "text": "A quarters inspection is due tomorrow, and several pilots have hidden clutter in empty ration crates.",
+   "why": "you may feel smug, guilty or amused"
+  },
+  {
+   "id": "base_blood_drive",
+   "text": "The infirmary is running a blood drive between training periods.",
+   "why": "you may feel duty, unease or concern about exhaustion"
+  },
+  {
+   "id": "simulator_queue",
+   "text": "The simulator queue now runs past evening meal because one unit is out of service.",
+   "why": "you may resent the delay or value the extra practice"
+  },
+  {
+   "id": "generator_test",
+   "text": "The base will switch to backup power for a generator test after lights-out.",
+   "why": "you may expect inconvenience or find the routine reassuring"
+  },
+  {
+   "id": "road_mud",
+   "text": "Rain has turned the road between quarters and the hangars into deep brown mud.",
+   "why": "you may complain about boots or worry about delayed supplies"
+  },
+  {
+   "id": "mess_cutlery",
+   "text": "The mess is short of clean spoons again, so tea is being stirred with ration sticks.",
+   "why": "the improvised solution offers mild absurdity"
+  },
+  {
+   "id": "radio_check",
+   "text": "Base personnel are repeating radio checks after intermittent static in the valley.",
+   "why": "you may feel reassured by preparation or troubled by the fault"
+  },
+  {
+   "id": "medical_queue",
+   "text": "The infirmary queue is full of minor strains, headaches and pilots seeking sleep tablets.",
+   "why": "you may recognise how tired the base has become"
+  },
+  {
+   "id": "blackout_drill",
+   "text": "Another blackout drill is scheduled for the middle of the night.",
+   "why": "you may accept the need while resenting the lost sleep"
+  },
+  {
+   "id": "supply_crates",
+   "text": "A shipment arrived with twice the requested boot polish and none of the requested soap.",
+   "why": "the error invites dry humour or anger at distant logistics"
+  }
+ ],
+ "machine": [
+  {
+   "id": "kagerou_left_bias",
+   "text": "The Type-77 Gekishin pulls slightly left during a hard braking turn.",
+   "why": "you may distrust the calibration or adjust your technique"
+  },
+  {
+   "id": "jump_unit_lag",
+   "text": "One jump unit answers a fraction late during rapid throttle changes.",
+   "why": "the small delay may feel dangerous or merely irritating"
+  },
+  {
+   "id": "sim_low_altitude",
+   "text": "The simulator keeps marking you down for climbing too high over broken ground.",
+   "why": "you may feel challenged, embarrassed or sceptical of the scoring"
+  },
+  {
+   "id": "mechanic_hard_landings",
+   "text": "A mechanic says your landings are using wheel assemblies faster than expected.",
+   "why": "the criticism may provoke defensiveness or self-reflection"
+  },
+  {
+   "id": "rifle_feed_jam",
+   "text": "A 36 mm rifle suffered a feed jam during the last range cycle.",
+   "why": "the fault may undermine trust in the weapon"
+  },
+  {
+   "id": "shoulder_recoil",
+   "text": "The 120 mm shoulder cannon is throwing the machine farther off line than the simulator predicts.",
+   "why": "you may want more practice or blame the software"
+  },
+  {
+   "id": "sensor_flicker",
+   "text": "The right-side sensor display flickers whenever the cockpit is shaken hard.",
+   "why": "the intermittent fault is easy to dismiss and hard to trust"
+  },
+  {
+   "id": "pedal_stiff",
+   "text": "The left control pedal feels stiff after the latest maintenance cycle.",
+   "why": "you may worry about overreacting or insist it be checked"
+  },
+  {
+   "id": "sim_time_beaten",
+   "text": "{ally} beat your simulator route time by less than one second.",
+   "why": "the narrow margin invites rivalry or admiration"
+  },
+  {
+   "id": "fuel_margin",
+   "text": "A training route ended with less jump-unit propellant than the planning table predicted.",
+   "why": "you may question your flying habits or the estimate"
+  },
+  {
+   "id": "armour_patch",
+   "text": "A fresh armour patch on the Gekishin does not match the surrounding paint.",
+   "why": "the visible repair may inspire pride, discomfort or superstition"
+  },
+  {
+   "id": "radio_dead_angle",
+   "text": "Training radios briefly lose clarity behind one ridge near the valley route.",
+   "why": "you may want the route changed or memorise the weak point"
+  }
+ ],
+ "romance": [
+  {
+   "id": "walk_interrupted",
+   "text": "A planned walk around the base perimeter was interrupted by an unexpected duty call.",
+   "why": "you may feel disappointed but reluctant to complain"
+  },
+  {
+   "id": "kept_glove",
+   "text": "You still have one of the pilot's spare gloves tucked into your locker.",
+   "why": "the ordinary object feels private and comforting"
+  },
+  {
+   "id": "wing_favouritism",
+   "text": "You worry that the wing may mistake ordinary concern for favouritism.",
+   "why": "affection conflicts with professional responsibility"
+  },
+  {
+   "id": "saved_seat",
+   "text": "You saved the pilot a lounge seat without thinking about how obvious it looked.",
+   "why": "the small gesture may cause warmth or embarrassment"
+  },
+  {
+   "id": "missed_meal",
+   "text": "You two planned to share a meal, but one of you got back after the mess had closed.",
+   "why": "the missed time matters more than the food"
+  },
+  {
+   "id": "borrowed_music",
+   "text": "You have been carrying a cassette the pilot lent you and still haven't given it back.",
+   "why": "the music offers a safe way to discuss closeness"
+  },
+  {
+   "id": "public_distance",
+   "text": "You two have been careful to keep your distance in front of the wing all day.",
+   "why": "professional caution has begun to feel lonely"
+  },
+  {
+   "id": "private_minutes",
+   "text": "You two haven't had five uninterrupted minutes together since the last duty change.",
+   "why": "the lack of privacy creates quiet frustration"
+  },
+  {
+   "id": "small_gift",
+   "text": "You have saved a wrapped sweet from a ration parcel for the pilot.",
+   "why": "the gift feels more intimate because supplies are scarce"
+  },
+  {
+   "id": "return_phrase",
+   "text": "The pilot used a familiar private phrase over the radio, and you are still thinking about it.",
+   "why": "the memory is comforting but risky to acknowledge publicly"
+  }
+ ],
+ "mood": [
+  {
+   "id": "cant_sleep_fans",
+   "text": "You cannot sleep because the quarters ventilation fan has developed an uneven rattle.",
+   "why": "fatigue makes a small sound feel impossible to ignore"
+  },
+  {
+   "id": "skipped_dinner",
+   "text": "You skipped dinner and are pretending not to be hungry.",
+   "why": "pride conflicts with a basic need"
+  },
+  {
+   "id": "dry_boots",
+   "text": "You finally managed to get both pairs of boots dry at the same time.",
+   "why": "the tiny success feels unusually satisfying"
+  },
+  {
+   "id": "good_sim_run",
+   "text": "One simulator run went cleanly from start to finish today.",
+   "why": "the result offers cautious confidence"
+  },
+  {
+   "id": "letter_unopened",
+   "text": "You received a letter from home but haven't opened it yet.",
+   "why": "hope and fear are holding each other in place"
+  },
+  {
+   "id": "headache_gone",
+   "text": "A headache that lasted most of the day has finally eased.",
+   "why": "relief makes the room feel calmer"
+  },
+  {
+   "id": "song_memory",
+   "text": "A song on the jukebox reminded you of home.",
+   "why": "nostalgia brings comfort and homesickness together"
+  },
+  {
+   "id": "report_finished",
+   "text": "You finished a report you had been avoiding.",
+   "why": "the completed task brings relief mixed with self-reproach"
+  },
+  {
+   "id": "uniform_repaired",
+   "text": "Someone quietly repaired a torn seam in your jacket.",
+   "why": "the unnoticed kindness is difficult to dismiss"
+  },
+  {
+   "id": "quiet_hour",
+   "text": "You have had one full hour without an alarm, order or argument.",
+   "why": "the calm feels precious and slightly unreal"
+  }
+ ],
+ "time": {
+  "dawn": "The lounge is pale and nearly empty, with night-shift cups still on the tables and the first kitchen noise beginning beyond the door.",
+  "morning": "The lounge carries breakfast smells, hurried conversation and pilots checking the day's notices between duties.",
+  "afternoon": "The lounge is warm and busy, with training groups passing through and sunlight flattening the colour of the windows.",
+  "evening": "The lounge is crowded with tired pilots, low television sound, card games and people delaying the walk back to quarters.",
+  "night": "The lights are dimmer, conversation is sparse and hangar noise reaches the lounge whenever a door opens.",
+  "late": "The lounge is almost empty, with only ventilation fans, abandoned cups and an occasional footstep in the corridor."
+ },
+ "homes_abroad": {
+  "kr": {
+   "town": "Ikuno, Osaka",
+   "region": "a Korean refugee household",
+   "status": "holding",
+   "family": [
+    "you were born in Busan before the family fled to Japan",
+    "your parents run a small food shop with reduced supplies",
+    "a cousin translates the ration notices for older Korean evacuees"
+   ],
+   "memory": "Sesame oil and frying batter, and many radios playing through open summer windows."
+  },
+  "ee": {
+   "town": "a resettlement block in Sapporo",
+   "region": "an Eastern European exile family",
+   "status": "safe for now",
+   "family": [
+    "your family left the Soviet far east on a refugee ship when you were small",
+    "your mother writes in a language the base censor can't read",
+    "an uncle fights with a Soviet unit somewhere in Kamchatka"
+   ],
+   "memory": "Black bread warmed on a stove while snow pressed against the window."
+  },
+  "pl": {
+   "town": "an exile community in Kobe",
+   "region": "a Polish exile family",
+   "status": "holding",
+   "family": [
+    "your parents fled Europe as it fell and came east with a UN convoy",
+    "your father keeps a map of a town that no longer exists",
+    "a sister works as a nurse in Osaka"
+   ],
+   "memory": "Your grandmother's poppy-seed cake on name days, cut very thin."
+  },
+  "we": {
+   "town": "a UN housing block in Yokosuka",
+   "region": "a Western European exile family",
+   "status": "safe for now",
+   "family": [
+    "your family left Europe through Britain before coming to Japan with the UN",
+    "your father translates for a UN liaison office",
+    "a brother is in a UN infantry battalion"
+   ],
+   "memory": "Rain on a tram window in a city you only half remember."
+  },
+  "af": {
+   "town": "a UN volunteers' barracks near Nagoya",
+   "region": "a UN volunteer from Africa",
+   "status": "safe for now",
+   "family": [
+    "you came to Japan through the UN pilot programme",
+    "your mother's letters come months late through UN mail",
+    "a younger sister is still at school back home and wants to fly"
+   ],
+   "memory": "Red dust and thunder before the rains, and your mother calling everyone in."
+  },
+  "sea": {
+   "town": "a refugee settlement in Kyushu, now evacuated",
+   "region": "a Southeast Asian refugee family",
+   "status": "evacuated",
+   "family": [
+    "your family fled south-east Asia as the front moved",
+    "your parents are in a camp near Nagoya now",
+    "a younger brother sells cigarettes to soldiers, which you pretend not to know"
+   ],
+   "memory": "Monsoon rain on a tin roof and fish sauce in a hot pan."
+  },
+  "sa": {
+   "town": "a UN volunteers' barracks near Nagoya",
+   "region": "a UN volunteer from South America",
+   "status": "safe for now",
+   "family": [
+    "you came to Japan through the UN pilot programme",
+    "your father sends football scores in every letter",
+    "an aunt prays for you at the same church every Sunday"
+   ],
+   "memory": "A street band on a hot night and your cousins dancing badly."
+  }
+ }
+}

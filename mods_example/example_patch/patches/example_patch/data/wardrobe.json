@@ -1,0 +1,13 @@
+{
+	"items": {"__merge_by_id": [
+		{
+			"id": "example_range_hat",
+			"name": "Range Hat",
+			"slot": "head",
+			"tier": "C",
+			"price": 90,
+			"desc": "Lost property from the rifle range. Nobody came back for it.",
+			"model": "res://assets/wardrobe/hats/hat_boonie.glb"
+		}
+	]}
+}

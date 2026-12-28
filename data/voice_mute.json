@@ -1,0 +1,4 @@
+{
+ "_doc": "The v4 assessment mute (the Developer 2026-11-19: \"cull them, so their voices will be blank for now. I cant assess acting when its a constant mix of both v3 and v4\"). In sorties / multiplayer missions (not story missions), every voice whose data/voice_sheets.json sheet isn't eleven_v4 plays no audio: the subtitle and timing stay, only the sound is gone. The army net plays only v4 speakers' an_* takes. scripts/voice_mute.gd. Set enabled false to bring the v3 voices back.",
+ "enabled": true
+}

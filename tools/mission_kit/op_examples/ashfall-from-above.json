@@ -1,0 +1,19 @@
+{
+ "format": "ndiv.variant.1", "title": "ASHFALL: FROM ABOVE", "base": "ashfall_city", "zone": "ashfall", "grade": "B", "seed": 1,
+ "_note": "BETA that fall out of the sky, and BETA that are moved. A herd falls from 600 m as the fight starts, and what's left of it falls again on the other side at 0:40. At 1:00 a herd that was asleep in the north is suddenly close by. At 1:30 one more falls, from 900 m. See OPERATIONS.md, \"BETA from above\".",
+ "changes": {
+  "respawns": 5,
+  "place": {"add": {
+    "first_fall": {"kind": "herd", "at": [0, -900], "count": 300, "mix": "mixed", "height": 600},
+    "late_fall": {"kind": "herd", "at": [900, 300], "count": 300, "mix": "light", "reserve": true, "height": 900},
+    "ambush": {"kind": "herd", "at": [-3000, -4500], "count": 300, "mix": "light"},
+    "ridge_lasers": {"kind": "laser", "at": [1500, -1500], "count": 4, "height": 400}
+  }},
+  "events": [
+   {"id": "first_again", "when": {"reached": "deploy", "t": 40}, "do": [["teleport", "op_first_fall", [0, 1200], 500]]},
+   {"id": "ambush_jumps", "when": {"reached": "deploy", "t": 60}, "do": [["teleport", "op_ambush", [-700, 500]]]},
+   {"id": "arrive_late_fall", "when": {"reached": "deploy", "t": 90}, "do": [["release", "op_late_fall"]]},
+   {"id": "supplies", "when": {"reached": "deploy", "t": 180}, "every": 180, "do": [["supply_drop"], ["say", "cp_op_supply_inbound"]]},
+   {"id": "won", "when": {"kills": 700}, "do": [["say", "cp_op_success"], ["win"]]}
+  ]
+ }}

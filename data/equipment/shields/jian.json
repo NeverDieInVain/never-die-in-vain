@@ -1,0 +1,10 @@
+{
+	"name": "JIAN",
+	"about": "Edged shield: its bash cuts, blade first",
+	"order": 1,
+	"model": "res://assets/tsf/jian/jian_shield_tex.glb",
+	"albedo": "res://assets/tsf/jian/jian_shield_albedo.png",
+	"style": "edged",
+	"block_lift": 1.4,
+	"drag": 0.03
+}

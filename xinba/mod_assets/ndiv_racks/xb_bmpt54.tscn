@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[node name="Integral" type="Node3D"]
+
+[node name="Missile1" type="Node3D" parent="."]
+position = Vector3(2.098475, 7.256974, -0.339914)
+
+[node name="Missile2" type="Node3D" parent="."]
+position = Vector3(2.618558, 7.136024, -0.339914)

@@ -1,0 +1,22 @@
+{
+  "profiles": {
+    "xb_f47_ngad": {
+      "scan_s": 0.1,
+      "los_tries": 6,
+      "slew_deg_s": 240,
+      "fire_deg": 8,
+      "settle_s": 0,
+      "spread": 0.001,
+      "grace_s": 0.6,
+      "keep": 1.5,
+      "split": 0.5,
+      "flank_deg": 60,
+      "close_m": 300,
+      "close_bonus": 30,
+      "charge_bonus": 200,
+      "ahead": 0.5,
+      "ahead_from_kmh": 72,
+      "ahead_full_kmh": 360
+    }
+  }
+}

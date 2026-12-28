@@ -1,0 +1,21 @@
+{
+ "_retired": "RETIRED 2026-10-25 (the Developer: the satellites track the area, the guns always fire AL and HE): never rolled; a roll naming it flies find_tracked (sortie.json \"retired\"). Kept for reference.",
+ "stage": "find", "id": "none", "name": "SATELLITE: NO FIX",
+ "about": "The satellite can't find them. The flight sweeps the likely sites one by one, low, reading the ceiling and watching for beams, until the Laser-class give themselves away.",
+ "threat": 3, "weight": {"all": 0},
+ "entry": {"mode": "noe"}, "exit": {"mode": "noe", "at": "role:nest.approach"},
+ "facts": [{"en": "NO SAT FIX", "ja": "衛星：位置特定失敗", "when": "beat:find_none"}],
+ "aim": "sector",
+ "beats": [
+  {"id": "find_none", "objective": "FIND THE LASER-CLASS - NO SATELLITE FIX", "key": "SWEEP LOW - WATCH THE CEILING, WATCH FOR BEAMS", "waypoint": "lead", "pilot": "follow",
+   "start": "@prev_exit", "start_heading": "role:nest.sector",
+   "lead": {"mode": "route", "to": "role:nest.sweep_end", "via": "role:nest.sweep", "speed": 55.0, "agl": 9.0},
+   "cues": [[0.3, "urgent", "st_sj_cp_sat_none"], [0.5, "reveal", "NO SAT FIX"], ["+0.2", "say", "st_sj_03_kidding"], ["+0.2", "say", "st_sj_01_sweep"], [60.0, "say", "st_sj_02_ceiling"]],
+   "until": {"found": 1300.0, "t": 420.0}, "next": "find_none_found"},
+  {"id": "find_none_found", "objective": "LASER-CLASS LOCATED", "key": "FOLLOW TAKA-1", "waypoint": "group:nest", "marker": "route", "pilot": "follow",
+   "start": "role:nest.sector", "start_heading": "role:nest.c",
+   "lead": {"mode": "route", "to": "role:nest.approach", "no_retreat": true, "speed": 110.0, "agl": 9.0},
+   "cues": [[0.0, "urgent", "st_sj_02_found"], [0.2, "reveal", "LASER-CLASS LOCATED"], ["+0.2", "say", "st_sj_01_marked"]],
+   "until": {"all_cues": true, "arrive": 600.0, "t": 25.0}, "next": "@next"}
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_clean. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "stage": "It takes an hour. Somebody really was sick in pod three."
+  }
+ ]
+}

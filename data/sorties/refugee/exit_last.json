@@ -1,0 +1,297 @@
+{
+ "stage": "exit",
+ "id": "last",
+ "name": "ESCORT THE LAST CONVOY",
+ "about": "Everyone left piles onto the last convoy; the flight takes it out down the road with the herd on its heels. (By road only; by sea: the last ships.)",
+ "threat": 2,
+ "weight": {
+  "all": 3
+ },
+ "needs": "evac_road",
+ "else": "ships",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:town.exit"
+ },
+ "facts": [
+  {
+   "en": "EXIT: ESCORT THE LAST CONVOY",
+   "ja": "撤収：最終車列を護衛",
+   "when": "brief"
+  }
+ ],
+ "formations": [
+  {
+   "group": "last_charge",
+   "at": "role:town.axes.main.from",
+   "rx": 200.0,
+   "rz": 110.0,
+   "count": 40,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "destroyer": 0.45,
+    "tank": 0.4,
+    "warrior": 0.15
+   }
+  },
+  {
+   "group": "last_lot",
+   "at": "role:town.axes.flank.from",
+   "rx": 120.0,
+   "rz": 80.0,
+   "count": 35,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.5,
+    "warrior": 0.35,
+    "grappler": 0.15
+   }
+  },
+  {
+   "group": "last_ambush",
+   "at": "role:town.axes.flank.from",
+   "rx": 120.0,
+   "rz": 80.0,
+   "count": 70,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "warrior": 0.32,
+    "grappler": 0.08
+   }
+  }
+ ],
+ "briefing": [
+  {
+   "line": "rf_b_last",
+   "title": "THE LAST CONVOY",
+   "chip": 4,
+   "cam": {
+    "fit": [
+     "role:town.c",
+     "role:town.exit"
+    ],
+    "pad": 700
+   },
+   "do": [
+    {
+     "t": "route",
+     "id": "last",
+     "pts": "role:town.routes.main",
+     "col": "amber",
+     "flight": 4,
+     "label": "ESCORT IT OUT",
+     "label_at": 2,
+     "secs": 2.0
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "exit_last_call",
+   "objective": "THE LAST CONVOY - HOLD THE LOT WHILE THEY BOARD",
+   "key": "EVERYONE LEFT IS GETTING ON - KEEP THE BETA OFF THE BUSES",
+   "waypoint": "role:town.lot",
+   "marker": "near",
+   "marker_r": 250.0,
+   "marker_label": "LAST CONVOY - BOARDING",
+   "pilot": "fight",
+   "start": "role:town.hold",
+   "start_heading": "role:town.lot",
+   "lead": {
+    "mode": "fight",
+    "to": "role:town.lot",
+    "speed": 35.0
+   },
+   "cues": [
+    [
+     0.0,
+     "evac_last"
+    ],
+    [
+     0.0,
+     "music",
+     "res://audio/music/running_out_of_time_2.mp3",
+     2.78,
+     23.427,
+     115.735,
+     -1.0,
+     2.0
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_rf_ev_last"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_cp_last"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_01_last"
+    ],
+    [
+     12.0,
+     "wake",
+     "last_lot"
+    ],
+    [
+     12.0,
+     "advance",
+     "last_lot",
+     "role:town.lot",
+     20.0,
+     650.0
+    ],
+    [
+     13.0,
+     "evac_boarding_say",
+     "st_rf_ev_lot",
+     true
+    ]
+   ],
+   "until": {
+    "convoy_rolling": true,
+    "t": 80.0
+   },
+   "next": "exit_last_run"
+  },
+  {
+   "id": "exit_last_run",
+   "objective": "ESCORT THE LAST CONVOY OUT",
+   "key": "STAY WITH IT - KILL WHAT GOES FOR IT",
+   "waypoint": "evac_last",
+   "marker": "near",
+   "marker_r": 250.0,
+   "marker_label": "LAST CONVOY",
+   "pilot": "fight",
+   "start": "role:town.lot",
+   "start_heading": "role:town.exit",
+   "lead": {
+    "mode": "fight",
+    "to": "role:town.exit",
+    "speed": 30.0
+   },
+   "cues": [
+    [
+     0.0,
+     "evac_follow",
+     true
+    ],
+    [
+     0.0,
+     "stream",
+     [
+      "w_main1",
+      "w_main2",
+      "w_main3"
+     ],
+     "flight",
+     28.0,
+     22.0,
+     1500.0
+    ],
+    [
+     1.0,
+     "urgent",
+     "st_rf_dr_last"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_01_escort"
+    ],
+    [
+     0.0,
+     "music_swell",
+     3.0,
+     8.0
+    ],
+    [
+     22.0,
+     "wake",
+     "last_charge"
+    ],
+    [
+     22.0,
+     "advance",
+     "last_charge",
+     "role:town.breakdown",
+     33.0,
+     1500.0
+    ],
+    [
+     22.5,
+     "spot_road"
+    ]
+   ],
+   "until": {
+    "convoy_out": true,
+    "t": 320.0
+   },
+   "next": "exit_last_end"
+  },
+  {
+   "id": "exit_last_end",
+   "objective": "THE LAST CONVOY",
+   "key": "",
+   "waypoint": "role:town.exit",
+   "pilot": "follow",
+   "start": "role:town.exit",
+   "start_heading": "role:town.exit",
+   "lead": {
+    "mode": "hold",
+    "to": "role:town.exit"
+   },
+   "cues": [
+    [
+     0.0,
+     "evac_follow",
+     false
+    ],
+    [
+     0.0,
+     "stream",
+     "off"
+    ],
+    [
+     0.0,
+     "evac_close"
+    ],
+    [
+     0.0,
+     "hunt_done"
+    ],
+    [
+     0.0,
+     "mark_end",
+     "L"
+    ],
+    [
+     0.3,
+     "evac_verdict_last"
+    ],
+    [
+     3.0,
+     "music_out",
+     8.0
+    ]
+   ],
+   "until": {
+    "cues": 1.5,
+    "t": 25.0
+   },
+   "next": "@next"
+  }
+ ]
+}

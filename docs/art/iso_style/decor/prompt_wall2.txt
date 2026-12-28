@@ -1,0 +1,20 @@
+A sprite sheet of WALL DECORATIONS for several rooms of a military base in a pixel-art video game, each item drawn flat, straight-on (face-on on a wall, no perspective), on a plain flat pure magenta #FF00FF background, items well apart (at least 40 px of magenta between any two), nothing touching the image edges, no shadows on the background.
+
+Draw these 15 items in three rows of five, each centred in its own fifth of the row:
+1. a classroom chalkboard: dark green board in a wooden frame with a chalk tray, faint chalk diagrams of arrows and a robot silhouette (no readable words)
+2. a framed world map in muted colours
+3. a wooden-framed window with a soft blue sky and a distant mountain outside, warm sunlight
+4. a dartboard on a small wooden backing
+5. a cafe-style menu board, dark with chalk lines (no readable words)
+6. a bathroom mirror with a steel frame
+7. a row of three steel towel hooks with a white towel on one
+8. a small door name plate: a brass plate with engraved lines (no readable words)
+9. a framed photograph of a squad of pilots standing in front of a giant robot (simple, no faces in detail)
+10. a framed certificate / commendation with a gold seal (no readable words)
+11. a large painted yellow-and-black hazard warning sign with a lightning symbol (no words)
+12. a big stencilled number "03" in faded white paint (the only text allowed)
+13. a red wall telephone
+14. a bulletin of three small framed medal ribbons
+15. a wall-mounted flat screen showing a green radar sweep
+
+Style: crisp pixel art in a warm 90s anime military look like the attached room image: chunky clean pixels, a thin dark outline round each item, hard cel shading in 3-4 flat tones, no gradients, no blur, no text except item 12's number.

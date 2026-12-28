@@ -1,0 +1,74 @@
+{
+ "resolve": "anchor",
+ "layers": [
+  {
+   "suffix": "state",
+   "doc": "every member variable, constant, enum, signal and inner class (Unit, Kit, Ring)",
+   "take": [
+    "vars",
+    "consts",
+    "enums",
+    "signals",
+    "classes"
+   ]
+  },
+  {
+   "suffix": "audio",
+   "doc": "engine audio",
+   "ranges": [
+    [
+     4880,
+     4975
+    ]
+   ]
+  },
+  {
+   "suffix": "ballistics",
+   "doc": "shells, projectiles, AL rockets, impacts, hits on the BETA (active and in the mass)",
+   "ranges": [
+    [
+     3956,
+     4422
+    ]
+   ]
+  },
+  {
+   "suffix": "mech",
+   "doc": "the A-10 mech ally and the walkers (legs, falls, scrapes, wrecks, LOD), plus the aiming, laying and wreck helpers the units share with them",
+   "ranges": [
+    [
+     1067,
+     2457
+    ]
+   ]
+  },
+  {
+   "suffix": "units",
+   "doc": "the registry the BETA hunt, spawning, orders, brains, driving, guns, damage and wrecks",
+   "rest": true,
+   "names": [
+    "_weapons",
+    "_fire"
+   ]
+  },
+  {
+   "suffix": "net",
+   "doc": "multiplayer: state packets, events, client puppets' updates",
+   "ranges": [
+    [
+     4976,
+     5260
+    ]
+   ]
+  }
+ ],
+ "leaf": {
+  "names": [
+   "_ready",
+   "update",
+   "_process",
+   "_physics_process",
+   "_exit_tree"
+  ]
+ }
+}

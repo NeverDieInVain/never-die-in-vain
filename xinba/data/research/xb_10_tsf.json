@@ -1,0 +1,562 @@
+{
+  "tree": "xb_tsf",
+  "name": "TSF / 机体",
+  "order": 10,
+  "desc": "Research airframes by nation. / 按国别研发机体，首发四架机体免费。",
+  "currencies": [
+    {
+      "id": "xb_sl",
+      "name": "Silver Lions / 银狮",
+      "short": "SL",
+      "start": 0,
+      "cap": 1000000
+    },
+    {
+      "id": "xb_ge",
+      "name": "Golden Eagles / 金鹰",
+      "short": "GE",
+      "start": 0,
+      "cap": 1000000
+    }
+  ],
+  "earn": {
+    "xb_sl": {
+      "kills": {
+        "warrior": 0.2,
+        "tank": 1,
+        "grappler": 2,
+        "destroyer": 5
+      },
+      "outcome": {
+        "victory": 50,
+        "pyrrhic": 50
+      }
+    },
+    "xb_ge": {
+      "kills": {
+        "fort": 1,
+        "laser": 1,
+        "heavy_laser": 5
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "xb_tsf_j8f",
+      "name": "CN / J-8F",
+      "desc": "第1代  ·  歼-8F  /  J-8F  ·  3 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 2250
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_tsf_j9",
+      "name": "CN / J-9",
+      "desc": "第2代  ·  歼-9  /  J-9  ·  2 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 3250
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_tsf_j10",
+      "name": "CN / J-10",
+      "desc": "第2代  ·  歼-10 基础型  /  J-10  ·  3 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 3500
+      },
+      "requires": [
+        "xb_tsf_j8f"
+      ]
+    },
+    {
+      "id": "xb_tsf_j10b",
+      "name": "CN / J-10B",
+      "desc": "第2代  ·  猛龙  /  J-10B  ·  5 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 4750
+      },
+      "requires": [
+        "xb_tsf_j10"
+      ]
+    },
+    {
+      "id": "xb_tsf_j11",
+      "name": "CN / J-11",
+      "desc": "第2代  ·  歼-11  /  J-11  ·  2 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 4000
+      },
+      "requires": [
+        "xb_tsf_j10b"
+      ]
+    },
+    {
+      "id": "xb_tsf_j16od",
+      "name": "CN / J-16",
+      "desc": "第3代  ·  潜龙  /  J-16  ·  4 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 6750
+      },
+      "requires": [
+        "xb_tsf_j11"
+      ]
+    },
+    {
+      "id": "xb_tsf_j20",
+      "name": "CN / J-20",
+      "desc": "第3代  ·  威龙  /  J-20  ·  6 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 8250
+      },
+      "requires": [
+        "xb_tsf_j16od"
+      ]
+    },
+    {
+      "id": "xb_tsf_j36",
+      "name": "CN / J-36",
+      "desc": "第4代  ·  歼-36  /  J-36  ·  6 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 8250
+      },
+      "requires": [
+        "xb_tsf_j20"
+      ]
+    },
+    {
+      "id": "xb_tsf_j10x",
+      "name": "CN / J-10X",
+      "desc": "第2代  ·  歼-10X  /  J-10X  ·  4 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 4250
+      },
+      "requires": [
+        "xb_tsf_j10"
+      ]
+    },
+    {
+      "id": "xb_tsf_jf17",
+      "name": "CN / JF-17",
+      "desc": "第2代  ·  枭龙  /  JF-17  ·  4 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 4750
+      },
+      "requires": [
+        "xb_tsf_j9",
+        "xb_tsf_j10"
+      ]
+    },
+    {
+      "id": "xb_tsf_fc31",
+      "name": "CN / FC-31",
+      "desc": "第3代  ·  鹘鹰  /  FC-31  ·  4 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 6500
+      },
+      "requires": [
+        "xb_tsf_jf17"
+      ]
+    },
+    {
+      "id": "xb_tsf_f14",
+      "name": "US / F-14",
+      "desc": "第2代  ·  雄猫  /  F-14  ·  4 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 5000
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_tsf_f15us",
+      "name": "US / F-15",
+      "desc": "第2代  ·  鹰  /  F-15  ·  3 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 4000
+      },
+      "requires": [
+        "xb_tsf_f14"
+      ]
+    },
+    {
+      "id": "xb_tsf_f16w",
+      "name": "US / F-16",
+      "desc": "第2代  ·  战隼  /  F-16  ·  3 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 4000
+      },
+      "requires": [
+        "xb_tsf_f15us"
+      ]
+    },
+    {
+      "id": "xb_tsf_f22a",
+      "name": "US / F-22A",
+      "desc": "第3代  ·  猛禽  /  F-22A  ·  5 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 7500
+      },
+      "requires": [
+        "xb_tsf_f16w"
+      ]
+    },
+    {
+      "id": "xb_tsf_f5",
+      "name": "US / F-5",
+      "desc": "第1代  ·  自由战士  /  F-5  ·  2 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 1750
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_tsf_a10k",
+      "name": "US / A-10",
+      "desc": "第1代  ·  雷电 II  /  A-10  ·  1 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 1250
+      },
+      "requires": [
+        "xb_tsf_f5"
+      ]
+    },
+    {
+      "id": "xb_tsf_a10c",
+      "name": "US / A-10C",
+      "desc": "第1代  ·  雷电 II 飞行型  /  Thunderbolt II · Flight capable  ·  3 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 5500
+      },
+      "requires": [
+        "xb_tsf_a10k"
+      ]
+    },
+    {
+      "id": "xb_tsf_f15e",
+      "name": "US / F-15E",
+      "desc": "第2代  ·  攻击鹰  /  F-15E  ·  4 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 4750
+      },
+      "requires": [
+        "xb_tsf_f15us"
+      ]
+    },
+    {
+      "id": "xb_tsf_f15actv",
+      "name": "US / F-15 ACTV",
+      "desc": "第2代  ·  主动控制验证机  /  F-15 ACTV  ·  5 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 6250
+      },
+      "requires": [
+        "xb_tsf_f15e"
+      ]
+    },
+    {
+      "id": "xb_tsf_yf23",
+      "name": "US / YF-23",
+      "desc": "第3代  ·  黑寡妇 II  /  YF-23  ·  7 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 8750
+      },
+      "requires": [
+        "xb_tsf_f16w"
+      ]
+    },
+    {
+      "id": "xb_tsf_f47",
+      "name": "US / F-47",
+      "desc": "第4代  ·  四代战术机  /  F-47  ·  6 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 10000
+      },
+      "requires": [
+        "xb_tsf_yf23"
+      ]
+    },
+    {
+      "id": "xb_tsf_f18e",
+      "name": "US / F-18E",
+      "desc": "第2代  ·  超级大黄蜂  /  F-18E  ·  4 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 4500
+      },
+      "requires": [
+        "xb_tsf_f14"
+      ]
+    },
+    {
+      "id": "xb_tsf_f15",
+      "name": "JP / F-15J",
+      "desc": "第2代  ·  阳炎  /  F-15J  ·  2 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 3000
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_tsf_t97",
+      "name": "JP / 97 式",
+      "desc": "第3代  ·  吹雪  /  97 式  ·  1 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 4250
+      },
+      "requires": [
+        "xb_tsf_f15"
+      ]
+    },
+    {
+      "id": "xb_tsf_t94",
+      "name": "JP / 94 式",
+      "desc": "第3代  ·  不知火  /  94 式  ·  2 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 4500
+      },
+      "requires": [
+        "xb_tsf_t97"
+      ]
+    },
+    {
+      "id": "xb_tsf_type00a",
+      "name": "JP / 00A",
+      "desc": "第3代  ·  武御雷  /  00A  ·  3 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 6000
+      },
+      "requires": [
+        "xb_tsf_t94"
+      ]
+    },
+    {
+      "id": "xb_tsf_type00f",
+      "name": "JP / 00F",
+      "desc": "第3代  ·  武御雷  /  00F  ·  4 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 6500
+      },
+      "requires": [
+        "xb_tsf_type00a"
+      ]
+    },
+    {
+      "id": "xb_tsf_t941c",
+      "name": "JP / 94-1C",
+      "desc": "第3代  ·  不知火壹型丙  /  94-1C  ·  3 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 5500
+      },
+      "requires": [
+        "xb_tsf_t94"
+      ]
+    },
+    {
+      "id": "xb_tsf_xfj01",
+      "name": "JP / XFJ-01",
+      "desc": "第3代  ·  不知火贰型 一号机  /  XFJ-01  ·  6 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 8250
+      },
+      "requires": [
+        "xb_tsf_t941c"
+      ]
+    },
+    {
+      "id": "xb_tsf_t94p3",
+      "name": "JP / 94 式 P3",
+      "desc": "第3代  ·  不知火 Phase 3  /  94 式 P3  ·  7 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 9250
+      },
+      "requires": [
+        "xb_tsf_xfj01"
+      ]
+    },
+    {
+      "id": "xb_tsf_su27",
+      "name": "SU / Su-27",
+      "desc": "第2代  ·  苏-27  /  Su-27  ·  2 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 4000
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_tsf_su37ub",
+      "name": "SU / Su-37UB",
+      "desc": "第2代  ·  苏-37UB  /  Su-37UB  ·  6 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 7000
+      },
+      "requires": [
+        "xb_tsf_su27"
+      ]
+    },
+    {
+      "id": "xb_tsf_su47e",
+      "name": "SU / Su-47E",
+      "desc": "第3代  ·  金雕  /  Su-47E  ·  5 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 8000
+      },
+      "requires": [
+        "xb_tsf_su37ub"
+      ]
+    },
+    {
+      "id": "xb_tsf_su57_022",
+      "name": "SU / T50-1",
+      "requires": [
+        "xb_tsf_su47e"
+      ],
+      "cost": {
+        "xb_sl": 9000
+      },
+      "desc": "第3代  ·  T50-1  ·  6 词条 / Traits (F8)"
+    },
+    {
+      "id": "xb_tsf_mig23",
+      "name": "SU / MiG-23",
+      "desc": "第1代  ·  米格-23  /  MiG-23  ·  2 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 1750
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_tsf_mig29",
+      "name": "SU / MiG-29",
+      "desc": "第2代  ·  米格-29  /  MiG-29  ·  1 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 2750
+      },
+      "requires": [
+        "xb_tsf_mig23"
+      ]
+    },
+    {
+      "id": "xb_tsf_mig29ovt",
+      "name": "SU / MiG-29OVT",
+      "desc": "第2代  ·  米格-29OVT  /  MiG-29OVT  ·  4 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 4750
+      },
+      "requires": [
+        "xb_tsf_mig29"
+      ]
+    },
+    {
+      "id": "xb_tsf_su37m2",
+      "name": "SU / Su-37M2",
+      "desc": "第2代  ·  苏-37M2  /  Su-37M2  ·  4 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 5000
+      },
+      "requires": [
+        "xb_tsf_su27"
+      ]
+    },
+    {
+      "id": "xb_tsf_su30t4",
+      "name": "SU / Project100",
+      "desc": "第3代  ·  固定武装  /  Project100  ·  4 词条 / Traits (F8)",
+      "cost": {
+        "xb_sl": 7000
+      },
+      "requires": [
+        "xb_tsf_su37m2"
+      ]
+    },
+    {
+      "id": "xb_tsf_fck1",
+      "name": "EX / F-CK-1",
+      "desc": "第2代  ·  经国  /  F-CK-1  ·  联合研发 / Joint Research  ·  2 词条 / Traits (F8)  ·  300 金鹰 / GE",
+      "cost": {
+        "xb_ge": 300
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_tsf_lavi",
+      "name": "EX / Lavi",
+      "desc": "第2代  ·  幼狮  /  Lavi  ·  联合研发 / Joint Research  ·  3 词条 / Traits (F8)  ·  300 金鹰 / GE",
+      "cost": {
+        "xb_ge": 300
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_tsf_rafale",
+      "name": "EX / Rafale",
+      "desc": "第3代  ·  阵风  /  Rafale  ·  联合研发 / Joint Research  ·  6 词条 / Traits (F8)  ·  600 金鹰 / GE",
+      "cost": {
+        "xb_ge": 600
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_tsf_ef2000",
+      "name": "EX / EF-2000",
+      "desc": "第3代  ·  台风  /  EF-2000  ·  联合研发 / Joint Research  ·  6 词条 / Traits (F8)  ·  600 金鹰 / GE",
+      "cost": {
+        "xb_ge": 600
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_tsf_bmpt",
+      "name": "EX / BMPT",
+      "desc": "第3代  ·  终结者 2  /  BMPT  ·  Requires the rest of the fleet / 解锁其余全部机体后开放  ·  联合研发 / Joint Research  ·  600 金鹰 / GE",
+      "cost": {
+        "xb_ge": 600
+      },
+      "requires": [
+        "xb_tsf_f5",
+        "xb_tsf_mig23",
+        "xb_tsf_f16w",
+        "xb_tsf_mig29",
+        "xb_tsf_mig29ovt",
+        "xb_tsf_j8f",
+        "xb_tsf_j9",
+        "xb_tsf_f15",
+        "xb_tsf_f15us",
+        "xb_tsf_f18e",
+        "xb_tsf_su27",
+        "xb_tsf_f14",
+        "xb_tsf_f15e",
+        "xb_tsf_j10",
+        "xb_tsf_j10b",
+        "xb_tsf_j10x",
+        "xb_tsf_jf17",
+        "xb_tsf_fck1",
+        "xb_tsf_lavi",
+        "xb_tsf_t97",
+        "xb_tsf_t94",
+        "xb_tsf_t941c",
+        "xb_tsf_xfj01",
+        "xb_tsf_t94p3",
+        "xb_tsf_type00a",
+        "xb_tsf_type00f",
+        "xb_tsf_ef2000",
+        "xb_tsf_rafale",
+        "xb_tsf_f22a",
+        "xb_tsf_j11",
+        "xb_tsf_j16od",
+        "xb_tsf_j20",
+        "xb_tsf_yf23",
+        "xb_tsf_su37m2",
+        "xb_tsf_su37ub",
+        "xb_tsf_su47e",
+        "xb_tsf_j36",
+        "xb_tsf_su30t4",
+        "xb_tsf_a10k",
+        "xb_tsf_a10c",
+        "xb_tsf_fc31",
+        "xb_tsf_su57_022",
+        "xb_tsf_f15actv",
+        "xb_tsf_f47"
+      ]
+    }
+  ]
+}

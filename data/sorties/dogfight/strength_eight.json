@@ -1,0 +1,17 @@
+{
+ "stage": "strength",
+ "id": "eight",
+ "name": "EIGHT",
+ "about": "Eight machines: two flights.",
+ "threat": 4,
+ "tsf_fight": {
+  "count": 8
+ },
+ "facts": [
+  {
+   "en": "STRENGTH: EIGHT TSF",
+   "ja": "戦力：戦術機八機",
+   "when": "brief"
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "_about": "Allied ground vehicle types (scripts/allies.gd). speed m/s, accel m/s2, turn deg/s, hp, radius m (BETA contact), armour divides BETA bites/claws (not a Destroyer's trample), turret/gun deg/s. Weapons: kind direct (traced rounds through Weapons._spawn), shell (a fast flat HE shell, splash also hits the formation's mass), indirect (an arcing artillery shell), rocket (a ripple salvo). rate = shots (or bursts / salvos) per second; burst = rounds per burst at burst_rate; range m; min = minimum range; dmg / splash as Weapons; sound = a GunAudio sound (audio/sfx/<sound>_<n>.wav: WAV, as starting an Ogg voice costs ~0.55 ms); db at the muzzle; falloff m. Crew: [x, y, z, part (hull/turret), pose (stand/hatch/sit), yaw deg]. troops: dismounts carried. engine: the loop it drives on.",
+ "mbt": {
+  "name": "Type 9X main battle tank", "mesh": "mbt", "tracked": true,
+  "speed": 13.0, "accel": 2.6, "turn": 32.0, "hp": 150.0, "armour": 3.0, "radius": 4.6,
+  "turret_rate": 42.0, "gun_rate": 14.0, "gun_min": -8.0, "gun_max": 18.0,
+  "weapons": [
+   {"id": "main", "kind": "shell", "rate": 0.16, "range": 2600.0, "speed": 1650.0, "dmg": 16.0, "splash": 13.0, "mass": true, "prefer": "big", "sound": "ally_cannon", "db": 7.0, "falloff": 220.0, "recoil": 0.9, "aim_tol": 1.2},
+   {"id": "hmg", "kind": "direct", "mount": "mg", "rate": 0.55, "burst": 7, "burst_rate": 9.0, "range": 1000.0, "cal": 0.55, "dmg": 0.7, "spread": 0.012, "sound": "ally_hmg", "db": 0.0, "falloff": 140.0, "aim_tol": 6.0}
+  ],
+  "crew": [[0.75, 1.0, 0.25, "turret", "hatch", 0.0]],
+  "engine": "tank"
+ },
+ "eng": {"name": "Type 9X engineer carrier", "always_out": true, "mesh": "ifv", "tracked": true, "speed": 14.0, "accel": 3.0, "turn": 36.0, "hp": 260.0, "armour": 3.0, "radius": 4.0, "turret_rate": 60.0, "gun_rate": 30.0, "gun_min": -8.0, "gun_max": 40.0, "weapons": [{"id": "35mm", "kind": "direct", "rate": 0.45, "burst": 5, "burst_rate": 3.2, "range": 1600.0, "cal": 1.3, "dmg": 2.6, "splash": 4.5, "spread": 0.005, "sound": "ally_cannon", "db": -3.0, "falloff": 150.0, "aim_tol": 3.0}], "crew": [[0.45, 0.8, 0.3, "turret", "hatch", 0.0], [-0.85, 2.05, -1.75, "hull", "hatch", 0.0]], "troops": 6, "engine": "tank"},
+  "ifv": {
+  "name": "Type 9X infantry fighting vehicle", "mesh": "ifv", "tracked": true,
+  "speed": 14.0, "accel": 3.0, "turn": 36.0, "hp": 85.0, "armour": 2.0, "radius": 4.0,
+  "turret_rate": 60.0, "gun_rate": 30.0, "gun_min": -8.0, "gun_max": 40.0,
+  "weapons": [
+   {"id": "35mm", "kind": "direct", "rate": 0.45, "burst": 5, "burst_rate": 3.2, "range": 1600.0, "cal": 1.3, "dmg": 2.6, "splash": 4.5, "spread": 0.005, "sound": "ally_cannon", "db": -3.0, "falloff": 150.0, "aim_tol": 3.0}
+  ],
+  "crew": [[0.45, 0.8, 0.3, "turret", "hatch", 0.0], [-0.85, 2.05, -1.75, "hull", "hatch", 0.0]],
+  "troops": 6,
+  "engine": "tank"
+ },
+ "jeep": {
+  "name": "Type 9X light utility vehicle", "mesh": "jeep", "tracked": false,
+  "speed": 19.0, "accel": 4.5, "turn": 55.0, "hp": 18.0, "armour": 1.0, "radius": 2.6,
+  "turret_rate": 120.0, "gun_rate": 60.0, "gun_min": -10.0, "gun_max": 30.0,
+  "weapons": [
+   {"id": "lmg", "kind": "direct", "mount": "post", "rate": 0.5, "burst": 6, "burst_rate": 10.0, "range": 700.0, "cal": 0.35, "dmg": 0.45, "spread": 0.02, "sound": "ally_hmg", "db": -5.0, "falloff": 110.0, "aim_tol": 8.0}
+  ],
+  "crew": [[-0.38, 0.62, 0.05, "hull", "sit", 0.0], [0.38, 0.62, 0.05, "hull", "sit", 0.0], [0.0, 1.1, 1.85, "hull", "stand", 0.0]],
+  "engine": "truck"
+ },
+ "truck": {
+  "name": "Type 9X heavy cargo truck", "mesh": "truck", "tracked": false,
+  "speed": 15.0, "accel": 2.2, "turn": 34.0, "hp": 28.0, "armour": 1.0, "radius": 3.6,
+  "weapons": [],
+  "crew": [[-0.5, 1.15, -2.55, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "evac_truck": {
+  "name": "army cargo truck on evacuation duty, armoured cab (REFUGEE EXTRACTION: scripts/evac.gd)", "mesh": "truck", "tracked": false,
+  "speed": 15.0, "accel": 2.2, "turn": 34.0, "hp": 50.0, "armour": 1.5, "radius": 3.6,
+  "weapons": [],
+  "crew": [[-0.5, 1.15, -2.55, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "supply_frame": {
+  "name": "resupply convoy: the reloading frame's carrier, a long flatbed with the gantry folded on it (scripts/resupply.gd)", "mesh": "supply_frame", "tracked": false,
+  "speed": 14.0, "accel": 1.8, "turn": 30.0, "hp": 40.0, "armour": 1.3, "radius": 3.8,
+  "weapons": [],
+  "crew": [[-0.5, 1.15, -2.55, "hull", "sit", 0.0], [0.5, 1.15, -2.55, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "supply_rig": {
+  "name": "resupply convoy: a rig truck, its telescoping mast and clamp arms one reloading bay (scripts/resupply.gd, convoy rigs)", "mesh": "supply_rig", "tracked": false,
+  "speed": 14.0, "accel": 1.8, "turn": 30.0, "hp": 40.0, "armour": 1.3, "radius": 3.8,
+  "weapons": [],
+  "crew": [[-0.5, 1.15, -2.55, "hull", "sit", 0.0], [0.5, 1.15, -2.55, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "supply_ammo": {
+  "name": "resupply convoy: the ammunition truck, TSF magazines and 120 mm in a box body (scripts/resupply.gd)", "mesh": "supply_ammo", "tracked": false,
+  "speed": 14.0, "accel": 2.0, "turn": 32.0, "hp": 34.0, "armour": 1.2, "radius": 3.6,
+  "weapons": [],
+  "crew": [[-0.5, 1.15, -2.55, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "supply_fuel": {
+  "name": "resupply convoy: the propellant bowser (scripts/resupply.gd)", "mesh": "supply_fuel", "tracked": false,
+  "speed": 14.0, "accel": 2.0, "turn": 32.0, "hp": 30.0, "armour": 1.0, "radius": 3.6,
+  "weapons": [],
+  "crew": [[-0.5, 1.15, -2.55, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "bus": {
+  "name": "civilian evacuation bus (REFUGEE EXTRACTION: scripts/evac.gd)", "mesh": "bus", "tracked": false,
+  "speed": 15.0, "accel": 2.0, "turn": 30.0, "hp": 60.0, "armour": 1.5, "radius": 3.8,
+  "weapons": [],
+  "crew": [[-0.75, 1.2, -4.6, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "mlrs": {
+  "name": "Type 9X multiple rocket launcher", "mesh": "mlrs", "tracked": false,
+  "speed": 14.0, "accel": 2.0, "turn": 32.0, "hp": 32.0, "armour": 1.0, "radius": 3.8,
+  "turret_rate": 14.0, "gun_rate": 9.0, "gun_min": 0.0, "gun_max": 55.0, "deploy": 6.0,
+  "weapons": [
+   {"id": "rockets", "kind": "rocket", "rate": 0.022, "salvo": 12, "ripple": 0.32, "range": 16000.0, "min": 2500.0, "dmg": 26.0, "splash": 20.0, "spread": 110.0, "sound": "ally_mlrs", "db": 6.0, "falloff": 260.0, "aim_tol": 1.5}
+  ],
+  "crew": [[-0.5, 1.15, -2.55, "hull", "sit", 0.0], [0.5, 1.15, -2.55, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "mlrs_lr": {
+  "name": "Type 9X long-range rocket launcher (THE STRIKE's diversion, the Developer 2026-11-21: \"a diversionary artillery / rocket attack\"): the MLRS on extended-range rockets, firing from the line's side of the south hills deep into the basin",
+  "mesh": "mlrs", "tracked": false,
+  "speed": 14.0, "accel": 2.0, "turn": 32.0, "hp": 32.0, "armour": 1.0, "radius": 3.8,
+  "turret_rate": 14.0, "gun_rate": 9.0, "gun_min": 0.0, "gun_max": 60.0, "deploy": 6.0,
+  "weapons": [
+   {"id": "rockets", "kind": "rocket", "rate": 0.022, "salvo": 12, "ripple": 0.32, "range": 32000.0, "min": 2500.0, "dmg": 26.0, "splash": 20.0, "spread": 160.0, "sound": "ally_mlrs", "db": 6.0, "falloff": 260.0, "aim_tol": 1.5}
+  ],
+  "crew": [[-0.5, 1.15, -2.55, "hull", "sit", 0.0], [0.5, 1.15, -2.55, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "a6": {
+  "name": "A-6 Intruder TSA (Japan: Type-81 Wadatsumi), amphibious; for beach landings and holding positions: a heavy hitter that barely moves (the Developer 2026-11-04: AI only, 'a slow waddler'). A WALKER (scripts/allies.gd): its own skinned model, the torso twisted to lay the guns. turret_at: the chest joint in the hull frame; weapon 'at': muzzles in the gun frame (from tools/blender/a6_wadatsumi.py's model)",
+  "one_each": true, "mesh": "a6", "scene": "res://assets/units/a6/a6_wadatsumi.glb", "scene_far": "res://assets/units/a6/a6_wadatsumi_far.glb", "livery": "charcoal",
+  "tracked": true, "speed": 5.0, "accel": 0.6, "turn": 7.0, "walk_speed": 5.0, "height": 25.0,
+  "swim_speed": 9.0, "swim_accel": 1.2, "swim_depth": 6.0, "swim_pitch": 35.0, "swim_hip": 11.0, "hp": 1100.0, "armour": 5.0, "radius": 8.0, "heat_cool": 0.15, "trample": 150.0, "leg_hp": 520.0, "solid_r": 6.5, "tank_proof": true,
+  "turret_at": [0.0, 14.0, 0.2], "turret_rate": 14.0, "gun_rate": 8.0, "gun_min": -15.0, "gun_max": 25.0, "traverse": 70.0, "focus": 40.0,
+  "weapons": [
+   {"id": "pods57", "kind": "direct", "rate": 0.5, "burst": 6, "burst_rate": 5.0, "range": 2200.0, "cal": 1.8, "dmg": 12.0, "pen": 0.75, "spread": 0.004, "prefer": "heavy", "save_below": 0.2, "sound": "ac57", "sound_every": 1, "db": 6.0, "falloff": 260.0, "aim_tol": 2.5, "pod": true, "ammo": 800, "heat": [0, 0.06], "at": [[-4.35, 7.25, -7.5], [4.35, 7.25, -7.5]]},
+   {"id": "wrist36", "kind": "direct", "rate": 0.7, "burst": 16, "burst_light": 6, "sustain_rate": 2.2, "sustain_r": 450.0, "save_below": 0.2, "burst_rate": 40.0, "range": 1200.0, "cal": 1.0, "dmg": 1.2, "spread": 0.012, "sound": "ar_shot", "sound_every": 3, "db": 4.0, "falloff": 160.0, "aim_tol": 5.0, "arc": 35.0, "arm": true, "ammo": 4000, "heat": [1, 0.01], "at": [[-8.3, -0.8, -6.85], [8.3, -0.8, -6.85], [-8.3, -1.43, -6.8], [8.3, -1.43, -6.8]]}
+  ],
+  "crew": [],
+  "engine": ""
+ },
+ "a10": {
+  "name": "A-10 Thunderbolt II TSA: a big heavy piece of ass that holds a line and kills the thick of whatever comes near (docs/a10_tsa_role.md). A MechModel ('mech'; scripts/allies.gd _mech_*): swarms first, the rotaries spun up before they speak; stray Tank-class left to friends; holds with a short leash; hovers low for long moves.",
+  "mech": "a10k", "mesh": "a10", "livery": "WARTHOG CAMO", "tracked": true, "speed": 13.0, "accel": 3.0, "turn": 70.0, "height": 20.0, "tank_proof": true,
+  "hp": 1100.0, "armour": 6.0, "radius": 9.0, "trample": 150.0, "leg_hp": 500.0, "solid_r": 7.0,
+  "turret_at": [0.0, 17.13, -0.84], "turret_rate": 60.0, "gun_rate": 90.0, "gun_min": -180.0, "gun_max": 25.0, "traverse": 30.0,
+  "weapons": [
+   {"id": "rotary30", "kind": "direct", "prefer": "swarm", "mass": true, "rate": 0.45, "burst": 22, "burst_light": 22, "burst_rate": 21.5, "sustain_rate": 1.0, "sustain_r": 450.0, "save_below": 0.15, "range": 1400.0, "cal": 1.0, "dmg": 4.2, "splash": 5.5, "spread": 0.009, "sound": "", "sound_every": 99999, "aim_tol": 3.0, "ammo": 3000, "at": [[-6.43, 0.0, -7.55]]},
+   {"id": "rotary30r", "kind": "direct", "prefer": "swarm", "mass": true, "rate": 0.45, "burst": 22, "burst_light": 22, "burst_rate": 21.5, "sustain_rate": 1.0, "sustain_r": 450.0, "save_below": 0.15, "range": 1400.0, "cal": 1.0, "dmg": 4.2, "splash": 5.5, "spread": 0.009, "sound": "", "sound_every": 99999, "aim_tol": 3.0, "ammo": 3000, "at": [[6.43, 0.0, -7.55]]}
+  ],
+  "crew": [],
+  "engine": ""
+ },
+ "howitzer": {
+  "name": "Type 9X towed 155 mm howitzer", "mesh": "howitzer", "tracked": false, "towed": true,
+  "speed": 0.0, "accel": 0.0, "turn": 0.0, "hp": 45.0, "armour": 1.5, "radius": 3.6,
+  "turret_rate": 6.0, "gun_rate": 5.0, "gun_min": -2.0, "gun_max": 65.0, "traverse": 28.0,
+  "weapons": [
+   {"id": "155mm", "kind": "indirect", "rate": 0.13, "range": 19000.0, "min": 1200.0, "dmg": 34.0, "splash": 24.0, "spread": 60.0, "sound": "ally_howitzer", "db": 9.0, "falloff": 280.0, "recoil": 1.0, "aim_tol": 1.0}
+  ],
+  "crew": [[-1.3, 0.0, 0.6, "hull", "stand", 80.0], [1.2, 0.0, 1.2, "hull", "stand", -70.0], [0.4, 0.0, 2.6, "hull", "stand", 175.0], [-0.9, 0.0, 3.2, "hull", "stand", 160.0], [2.6, 0.0, 0.2, "hull", "stand", -30.0]],
+  "engine": ""
+ },
+ "spg": {
+  "name": "Type 9X 155 mm self-propelled howitzer", "mesh": "spg", "tracked": true,
+  "speed": 12.0, "accel": 2.2, "turn": 30.0, "hp": 110.0, "armour": 2.5, "radius": 4.6,
+  "turret_rate": 12.0, "gun_rate": 6.0, "gun_min": -3.0, "gun_max": 65.0, "deploy": 3.0,
+  "weapons": [
+   {"id": "155mm", "kind": "indirect", "rate": 0.15, "range": 19000.0, "min": 1200.0, "dmg": 34.0, "splash": 24.0, "spread": 60.0, "sound": "ally_howitzer", "db": 9.0, "falloff": 280.0, "recoil": 1.0, "aim_tol": 1.0}
+  ],
+  "crew": [[0.8, 1.55, 0.4, "turret", "hatch", 0.0]],
+  "engine": "tank"
+ },
+ "civ_sedan_w": {
+  "name": "civilian saloon car, fleeing (REFUGEE (NEW): scripts/civ_traffic.gd)",
+  "mesh": "civ_sedan_w", "tracked": false, "speed": 23.0, "accel": 3.5, "turn": 50.0, "hp": 8.0, "armour": 1.0, "radius": 2.3,
+  "weapons": [],
+  "crew": [[-0.38, 0.7, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "civ_sedan_n": {
+  "name": "civilian saloon car, fleeing (REFUGEE (NEW): scripts/civ_traffic.gd)",
+  "mesh": "civ_sedan_n", "tracked": false, "speed": 23.0, "accel": 3.5, "turn": 50.0, "hp": 8.0, "armour": 1.0, "radius": 2.3,
+  "weapons": [],
+  "crew": [[-0.38, 0.7, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "civ_sedan_r": {
+  "name": "civilian saloon car, fleeing (REFUGEE (NEW): scripts/civ_traffic.gd)",
+  "mesh": "civ_sedan_r", "tracked": false, "speed": 23.0, "accel": 3.5, "turn": 50.0, "hp": 8.0, "armour": 1.0, "radius": 2.3,
+  "weapons": [],
+  "crew": [[-0.38, 0.7, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "civ_kei_w": {
+  "name": "civilian kei car, fleeing (REFUGEE (NEW): scripts/civ_traffic.gd)",
+  "mesh": "civ_kei_w", "tracked": false, "speed": 20.0, "accel": 3.5, "turn": 50.0, "hp": 8.0, "armour": 1.0, "radius": 1.8,
+  "weapons": [],
+  "crew": [[-0.38, 0.7, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "civ_kei_y": {
+  "name": "civilian kei car, fleeing (REFUGEE (NEW): scripts/civ_traffic.gd)",
+  "mesh": "civ_kei_y", "tracked": false, "speed": 20.0, "accel": 3.5, "turn": 50.0, "hp": 8.0, "armour": 1.0, "radius": 1.8,
+  "weapons": [],
+  "crew": [[-0.38, 0.7, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "civ_van_w": {
+  "name": "civilian kei van, fleeing (REFUGEE (NEW): scripts/civ_traffic.gd)",
+  "mesh": "civ_van_w", "tracked": false, "speed": 18.0, "accel": 3.5, "turn": 50.0, "hp": 8.0, "armour": 1.0, "radius": 1.9,
+  "weapons": [],
+  "crew": [[-0.38, 0.7, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "civ_van_b": {
+  "name": "civilian kei van, fleeing (REFUGEE (NEW): scripts/civ_traffic.gd)",
+  "mesh": "civ_van_b", "tracked": false, "speed": 18.0, "accel": 3.5, "turn": 50.0, "hp": 8.0, "armour": 1.0, "radius": 1.9,
+  "weapons": [],
+  "crew": [[-0.38, 0.7, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "civ_qc_basic_w": {
+  "name": "civilian saloon car, fleeing (THE SEAWALL: Quaternius' Lowpoly Cars, tools/blender/civ_cars_quaternius.py)",
+  "mesh": "civ_qc_basic_w", "tracked": false, "speed": 23.0, "accel": 3.5, "turn": 50.0, "hp": 8.0, "armour": 1.0, "radius": 2.3,
+  "weapons": [],
+  "crew": [[-0.4, 0.75, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "civ_qc_basic_s": {
+  "name": "civilian saloon car, fleeing (THE SEAWALL: Quaternius' Lowpoly Cars, tools/blender/civ_cars_quaternius.py)",
+  "mesh": "civ_qc_basic_s", "tracked": false, "speed": 23.0, "accel": 3.5, "turn": 50.0, "hp": 8.0, "armour": 1.0, "radius": 2.3,
+  "weapons": [],
+  "crew": [[-0.4, 0.75, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "civ_qc_basic_n": {
+  "name": "civilian saloon car, fleeing (THE SEAWALL: Quaternius' Lowpoly Cars, tools/blender/civ_cars_quaternius.py)",
+  "mesh": "civ_qc_basic_n", "tracked": false, "speed": 23.0, "accel": 3.5, "turn": 50.0, "hp": 8.0, "armour": 1.0, "radius": 2.3,
+  "weapons": [],
+  "crew": [[-0.4, 0.75, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "civ_qc_hatch_r": {
+  "name": "civilian hatchback, fleeing (THE SEAWALL: Quaternius' Lowpoly Cars, tools/blender/civ_cars_quaternius.py)",
+  "mesh": "civ_qc_hatch_r", "tracked": false, "speed": 22.0, "accel": 3.5, "turn": 50.0, "hp": 8.0, "armour": 1.0, "radius": 2.0,
+  "weapons": [],
+  "crew": [[-0.4, 0.75, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "civ_qc_hatch_g": {
+  "name": "civilian hatchback, fleeing (THE SEAWALL: Quaternius' Lowpoly Cars, tools/blender/civ_cars_quaternius.py)",
+  "mesh": "civ_qc_hatch_g", "tracked": false, "speed": 22.0, "accel": 3.5, "turn": 50.0, "hp": 8.0, "armour": 1.0, "radius": 2.0,
+  "weapons": [],
+  "crew": [[-0.4, 0.75, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "civ_qc_tall_w": {
+  "name": "civilian tall hatchback, fleeing (THE SEAWALL: Quaternius' Lowpoly Cars, tools/blender/civ_cars_quaternius.py)",
+  "mesh": "civ_qc_tall_w", "tracked": false, "speed": 21.0, "accel": 3.5, "turn": 50.0, "hp": 8.0, "armour": 1.0, "radius": 2.0,
+  "weapons": [],
+  "crew": [[-0.4, 0.75, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "civ_qc_tall_b": {
+  "name": "civilian tall hatchback, fleeing (THE SEAWALL: Quaternius' Lowpoly Cars, tools/blender/civ_cars_quaternius.py)",
+  "mesh": "civ_qc_tall_b", "tracked": false, "speed": 21.0, "accel": 3.5, "turn": 50.0, "hp": 8.0, "armour": 1.0, "radius": 2.0,
+  "weapons": [],
+  "crew": [[-0.4, 0.75, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "civ_qc_taxi": {
+  "name": "civilian taxi, fleeing (THE SEAWALL: Quaternius' Lowpoly Cars, tools/blender/civ_cars_quaternius.py)",
+  "mesh": "civ_qc_taxi", "tracked": false, "speed": 23.0, "accel": 3.5, "turn": 50.0, "hp": 8.0, "armour": 1.0, "radius": 2.3,
+  "weapons": [],
+  "crew": [[-0.4, 0.75, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ },
+ "civ_qc_police": {
+  "name": "prefectural police car, directing the evacuation (THE SEAWALL: Quaternius' Lowpoly Cars)",
+  "mesh": "civ_qc_police", "tracked": false, "speed": 24.0, "accel": 4.0, "turn": 55.0, "hp": 10.0, "armour": 1.0, "radius": 2.3,
+  "weapons": [],
+  "crew": [[-0.4, 0.75, -0.1, "hull", "sit", 0.0]],
+  "engine": "truck"
+ }
+}

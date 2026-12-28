@@ -1,0 +1,341 @@
+{
+ "title": "TRAILER STILL beach_wide",
+ "about": "the line on the strand, the tide coming",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "kagari",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "KAGEROU SLATE",
+   "number": 1,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      -60,
+      0,
+      -200
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      -60,
+      0,
+      -200
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hayabusa",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "KAGEROU SLATE",
+   "number": 3,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -190
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -190
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tsukikage",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "KAGEROU SLATE",
+   "number": 2,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      60,
+      0,
+      -205
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      60,
+      0,
+      -205
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shirasagi",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "IMPERIAL WHITE",
+   "number": 5,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      -130,
+      0,
+      -215
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      -130,
+      0,
+      -215
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibuki",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "IMPERIAL WHITE",
+   "number": 7,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      120,
+      0,
+      -195
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      120,
+      0,
+      -195
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 320,
+   "area": [
+    260,
+    90
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -460
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -454
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grap",
+   "kind": "herd",
+   "beta": "grappler",
+   "count": 18,
+   "area": [
+    240,
+    60
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -560
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -554
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 1.0,
+   "do": "boom",
+   "at": [
+    -40,
+    0,
+    -470
+   ],
+   "size": 22
+  },
+  {
+   "t": 1.2,
+   "do": "fire",
+   "actor": "kagari",
+   "target": [
+    -60,
+    0,
+    -440
+   ],
+   "dur": 1.4,
+   "rate": 14,
+   "spread": 30
+  },
+  {
+   "t": 1.2,
+   "do": "fire",
+   "actor": "hayabusa",
+   "target": [
+    0,
+    0,
+    -440
+   ],
+   "dur": 1.4,
+   "rate": 14,
+   "spread": 30
+  },
+  {
+   "t": 1.2,
+   "do": "fire",
+   "actor": "tsukikage",
+   "target": [
+    60,
+    0,
+    -440
+   ],
+   "dur": 1.4,
+   "rate": 14,
+   "spread": 30
+  },
+  {
+   "t": 1.2,
+   "do": "fire",
+   "actor": "shirasagi",
+   "target": [
+    -130,
+    0,
+    -440
+   ],
+   "dur": 1.4,
+   "rate": 14,
+   "spread": 30
+  },
+  {
+   "t": 1.2,
+   "do": "fire",
+   "actor": "ibuki",
+   "target": [
+    120,
+    0,
+    -440
+   ],
+   "dur": 1.4,
+   "rate": 14,
+   "spread": 30
+  },
+  {
+   "t": 1.8,
+   "do": "boom",
+   "at": [
+    70,
+    0,
+    -520
+   ],
+   "size": 18
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    150,
+    7,
+    -120
+   ],
+   "look": [
+    -40,
+    12,
+    -330
+   ],
+   "fov": 48,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    150,
+    7,
+    -120
+   ],
+   "look": [
+    -40,
+    12,
+    -330
+   ],
+   "fov": 48,
+   "roll": 0
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "open_kitayama",
+ "name": "KITAYAMA VALLEY",
+ "description": "Start at FARP Kamiyama, halfway up the valley road. No BETA, no objectives.",
+ "category": "sortie",
+ "operation_only": true,
+ "open_map": true,
+ "order": 99,
+ "simulation": false,
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "sortie": "open_map",
+ "zone": "kitayama",
+ "zone_defences": false,
+ "front_lines": [],
+ "player_wing": "TAKA",
+ "params": [
+  [
+   "SECTOR",
+   "Minamida to Okumura"
+  ]
+ ],
+ "board_art": "res://assets/board/open_kitayama.png"
+}

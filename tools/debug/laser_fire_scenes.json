@@ -1,0 +1,676 @@
+{
+ "_doc": "LASER FIRE: Laser-class, Heavy Laser-class and a herd in the hills (tools/laser_fire_test.gd).",
+ "presets": [
+  {
+   "id": "laser_fire",
+   "category": "FPS / PERFORMANCE",
+   "name": "laser_fire",
+   "about": "tools: the BETA lasers' numbers (laser_fire_test)",
+   "zone": "asagiri",
+   "start": {
+    "x": -3100,
+    "z": -4100,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -60,
+      -40
+     ]
+    }
+   ],
+   "allies": [],
+   "heavy_lasers": [
+    {
+     "at": [
+      -600,
+      4000
+     ]
+    },
+    {
+     "at": [
+      600,
+      2300
+     ]
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 500,
+     "at": [
+      0,
+      900
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 200,
+     "at": [
+      60,
+      600
+     ],
+     "spread": 120,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 8,
+     "at": [
+      0,
+      1500
+     ],
+     "spread": 90,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 6,
+     "at": [
+      900,
+      2600
+     ],
+     "spread": 90,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 4,
+     "at": [
+      -2500,
+      5200
+     ],
+     "spread": 60,
+     "active": false
+    }
+   ],
+   "radio_script": false
+  },
+  {
+   "id": "laser_ordnance",
+   "category": "FPS / PERFORMANCE",
+   "name": "laser_ordnance",
+   "about": "tools: 128 Laser-class and a horde under a barrage (laser_ordnance_test)",
+   "zone": "asagiri",
+   "start": {
+    "x": -3100,
+    "z": -4100,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -60,
+      -40
+     ]
+    }
+   ],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 2500,
+     "at": [
+      0,
+      1500
+     ],
+     "spread": 320,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 800,
+     "at": [
+      60,
+      1400
+     ],
+     "spread": 200,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 80,
+     "at": [
+      900,
+      2600
+     ],
+     "spread": 160,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 40,
+     "at": [
+      0,
+      1600
+     ],
+     "spread": 220,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 32,
+     "at": [
+      0,
+      1500
+     ],
+     "spread": 110,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 32,
+     "at": [
+      900,
+      2600
+     ],
+     "spread": 110,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 32,
+     "at": [
+      -900,
+      2100
+     ],
+     "spread": 110,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 32,
+     "at": [
+      300,
+      3600
+     ],
+     "spread": 110,
+     "active": false
+    }
+   ],
+   "radio_script": false
+  },
+  {
+   "id": "laser_tunnel_spire",
+   "category": "FPS / PERFORMANCE",
+   "name": "laser_tunnel_spire",
+   "about": "tools: the Laser-class in the Hive's tunnels (laser_tunnel_test)",
+   "zone": "hive_spire",
+   "start": "spire_basin",
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -12,
+      -12
+     ]
+    }
+   ],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "laser",
+     "count": 8,
+     "at": [
+      0,
+      900
+     ],
+     "spread": 90,
+     "active": false
+    }
+   ],
+   "tunnel_swarm": {
+    "lasers": [
+     {
+      "at": "spire_basin",
+      "n": 4,
+      "spread": 60
+     },
+     {
+      "at": "spire_fork",
+      "n": 4,
+      "spread": 40
+     },
+     {
+      "at": "spire_reach",
+      "n": 4,
+      "spread": 60
+     },
+     {
+      "at": "spire_rim",
+      "n": 4,
+      "spread": 30
+     },
+     {
+      "at": "vox_core",
+      "n": 16,
+      "spread": 120
+     },
+     {
+      "at": "spire_nursery",
+      "n": 16,
+      "spread": 80
+     },
+     {
+      "at": "spire_septum",
+      "n": 16,
+      "spread": 60
+     }
+    ],
+    "waves": [
+     {
+      "t": 0.5,
+      "from": "route",
+      "dist": 400,
+      "spread": 60,
+      "kinds": {
+       "tank": 4,
+       "laser": 2
+      }
+     }
+    ]
+   },
+   "radio_script": false
+  },
+  {
+   "id": "laser_tunnel_stab",
+   "category": "FPS / PERFORMANCE",
+   "name": "laser_tunnel_stab",
+   "about": "tools: the Laser-class in the Hive's tunnels (laser_tunnel_test)",
+   "zone": "hive_tunnels",
+   "start": "hall_1",
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -12,
+      -12
+     ]
+    }
+   ],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "laser",
+     "count": 8,
+     "at": [
+      0,
+      900
+     ],
+     "spread": 90,
+     "active": false
+    }
+   ],
+   "tunnel_swarm": {
+    "lasers": [
+     {
+      "at": "hall_1",
+      "n": 4,
+      "spread": 60
+     },
+     {
+      "at": "hall_1_wide",
+      "n": 4,
+      "spread": 40
+     }
+    ],
+    "waves": [
+     {
+      "t": 0.5,
+      "from": "route",
+      "dist": 400,
+      "spread": 60,
+      "kinds": {
+       "tank": 4,
+       "laser": 2
+      }
+     }
+    ]
+   },
+   "radio_script": false
+  },
+  {
+   "id": "laser_tunnel_trunk",
+   "category": "FPS / PERFORMANCE",
+   "name": "laser_tunnel_trunk",
+   "about": "tools: the Laser-class in the Hive's tunnels (laser_tunnel_test)",
+   "zone": "hive_trunk",
+   "start": "trunk_swarm",
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -12,
+      -12
+     ]
+    }
+   ],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "laser",
+     "count": 8,
+     "at": [
+      0,
+      900
+     ],
+     "spread": 90,
+     "active": false
+    }
+   ],
+   "tunnel_swarm": {
+    "lasers": [
+     {
+      "at": "trunk_swarm",
+      "n": 4,
+      "spread": 60
+     },
+     {
+      "at": "trunk_veer",
+      "n": 4,
+      "spread": 40
+     }
+    ],
+    "waves": [
+     {
+      "t": 0.5,
+      "from": "route",
+      "dist": 400,
+      "spread": 60,
+      "kinds": {
+       "tank": 4,
+       "laser": 2
+      }
+     }
+    ]
+   },
+   "radio_script": false
+  },
+  {
+   "id": "laser_solid_city",
+   "category": "FPS / PERFORMANCE",
+   "name": "laser_solid_city",
+   "about": "tools: buildings between the Laser-class and a TSF (laser_solid_test)",
+   "zone": "city_lab",
+   "start": {
+    "x": 0,
+    "z": -40,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -12,
+      -12
+     ]
+    }
+   ],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "laser",
+     "count": 32,
+     "at": [
+      -1200,
+      300
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 32,
+     "at": [
+      1200,
+      -300
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 32,
+     "at": [
+      200,
+      1400
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 32,
+     "at": [
+      -200,
+      -1400
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "tank",
+     "count": 40,
+     "at": [
+      0,
+      1100
+     ],
+     "spread": 60,
+     "active": false
+    }
+   ],
+   "radio_script": false
+  },
+  {
+   "id": "laser_solid_wall",
+   "category": "FPS / PERFORMANCE",
+   "name": "laser_solid_wall",
+   "about": "tools: THE SEAWALL's concrete between them (laser_solid_test)",
+   "zone": "seawall",
+   "start": {
+    "x": 0.0,
+    "z": -8600.0,
+    "yaw": 0.0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -12,
+      -12
+     ]
+    }
+   ],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "laser",
+     "count": 12,
+     "at": [
+      0,
+      1150
+     ],
+     "spread": 60,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 12,
+     "at": [
+      1500,
+      1250
+     ],
+     "spread": 60,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 12,
+     "at": [
+      -1500,
+      1250
+     ],
+     "spread": 60,
+     "active": false
+    }
+   ],
+   "radio_script": false
+  },
+  {
+   "id": "laser_solid_hills",
+   "category": "FPS / PERFORMANCE",
+   "name": "laser_solid_hills",
+   "about": "tools: villages and hills: how much more of it is safe (laser_solid_test)",
+   "zone": "kitayama",
+   "start": {
+    "x": 0,
+    "z": 0,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -12,
+      -12
+     ]
+    }
+   ],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "laser",
+     "count": 12,
+     "at": [
+      0,
+      3000
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 12,
+     "at": [
+      2500,
+      1500
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 12,
+     "at": [
+      -2500,
+      1500
+     ],
+     "spread": 150,
+     "active": false
+    }
+   ],
+   "radio_script": false
+  },
+  {
+   "id": "laser_solid_sado",
+   "category": "FPS / PERFORMANCE",
+   "name": "laser_solid_sado",
+   "about": "tools: a city's streets: how much more of it is safe (laser_solid_test)",
+   "zone": "sado",
+   "start": "fly_city",
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -12,
+      -12
+     ]
+    }
+   ],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "laser",
+     "count": 12,
+     "at": [
+      0,
+      2500
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 12,
+     "at": [
+      2000,
+      1000
+     ],
+     "spread": 150,
+     "active": false
+    },
+    {
+     "kind": "laser",
+     "count": 12,
+     "at": [
+      -2000,
+      1000
+     ],
+     "spread": 150,
+     "active": false
+    }
+   ],
+   "radio_script": false
+  }
+ ]
+}

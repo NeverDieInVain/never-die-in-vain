@@ -1,0 +1,9 @@
+{
+ "_doc": "PLAYTESTING > KURENAI'S TUTORIALS (the Developer 2026-12-11): her four simulator programmes (scripts/training.gd) in teaching order, straight from the menu. Loaded with data/debug_scenes.json (DebugScenes.MORE_FILES).",
+ "presets": [
+  {"id": "play_tutorial_1", "category": "PLAYTESTING", "sub": "KURENAI'S TUTORIALS", "name": "TUTORIAL 1: BASIC FLIGHT", "about": "Walk  >  jump  >  hover  >  boost  >  NOE  >  roll  >  terrain-follow  >  laser ceiling  >  pylon guns", "story": {"mission": "training"}},
+  {"id": "play_tutorial_2", "category": "PLAYTESTING", "sub": "KURENAI'S TUTORIALS", "name": "TUTORIAL 2: ADVANCED MANOEUVRES", "about": "Pivot  >  spin  >  hard dash  >  up / down  >  units cut  >  NOE kicks  >  NOE pivot  >  THE BACK SHOT", "story": {"mission": "training_moves"}},
+  {"id": "play_tutorial_3", "category": "PLAYTESTING", "sub": "KURENAI'S TUTORIALS", "name": "TUTORIAL 3: COMBAT SURVIVAL", "about": "36 mm  >  120 mm  >  chaff  >  low run  >  radio wheel  >  crippled leg  >  eject", "story": {"mission": "training_survival"}},
+  {"id": "play_tutorial_4", "category": "PLAYTESTING", "sub": "KURENAI'S TUTORIALS", "name": "TUTORIAL 4: CLOSE COMBAT", "about": "Loadouts  >  holster  >  draw  >  cuts  >  parry  >  throw-off spin  >  NOE blade  >  the Type-92 shield", "story": {"mission": "training_cqb"}}
+ ]
+}

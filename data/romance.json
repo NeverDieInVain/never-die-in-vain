@@ -1,0 +1,133 @@
+{
+  "_doc": "Dating v1 (scripts/romance.gd): the authored lines for asking out Zero wing's pilots and their answer. Each line: [mood, text] (mood: neutral|happy|shy|sad|annoyed|surprised|serious; the VN chat window's bust reacts to it). 'ask' = the player's line; 'consider' = her reply when she agrees to think about it (pending until a sortie flown together that both survive); 'answer' = the scene on returning to the lounge (always yes for now); 'busy_*' = why she can't consider it right now; 'you_*' = why YOU can't ask (one at a time). {you} = the player's callsign. Stage 2+ (docs/romance_stage2.md): 'close' = her scene when she brings up CLOSE (the choice is choice_close), 'promise_yes' / 'promise_not_yet' = her answer when you ask her to promise (promise_ask), 'breakup' = her reaction when you end it (breakup_as: hurt|angry|quiet|saw_it_coming), 'close_greet' / 'promised_greet' = greetings at those levels (else dating_greet).",
+  "pairings": {"_doc": "Who can ask out whom (Romance.pairing_ok), [the player's body, the pilot's body] (look.body). The Developer 2026-10-19: male-female and female-female only for now; anything else gets no ask-out button, the typed ask-out isn't taken as one, and the pilot answers as a friend and comrade (the chat prompt's DATING block). An unknown body counts as allowed.", "allowed": [["male", "female"], ["female", "male"], ["female", "female"]]},
+  "ask": "Would you... go out with me? Properly, I mean. When we're not on the clock.",
+  "choice_ask": "Ask her out",
+  "choice_answer": "...And?",
+  "you_pending": "You're still waiting on {her}'s answer. One thing at a time.",
+  "you_dating": "You're with {her}. You're not that kind of pilot.",
+  "levels": {"_doc": "Stage 2+ gates (Romance.gate): sorties flown together since the yes (both home), dates (step 2), and for PROMISED a crisis come through together at CLOSE. The Developer 2026-10-21: 3 / 6 sounds right.", "close": {"together": 3, "dates": 2}, "promised": {"together": 6, "dates": 4, "crisis": true}},
+  "breakup": {"_doc": "Romance.break_up: sorties (yours) before you may ask anyone out again, and before asking her again.", "you_wait": 1, "ask_again": 3},
+  "choice_close": "I'm listening.",
+  "choice_keepsake": "Thank you. It's going up in my cockpit.",
+  "choice_promise": "Ask her to promise",
+  "promise_ask": "I want to ask you something, properly. Whatever happens out there... will you promise yourself to me? You and me.",
+  "promise_blocked": {"grieving": "Not now: she's grieving", "wait": "She said not yet: after the next sortie together"},
+  "choice_breakup": "We need to talk",
+  "breakup_confirm": "End it with {her}? You'll still fly together. You can't ask anyone out for a sortie, or {her} again for three.",
+  "breakup_yes": "End it",
+  "breakup_no": "Never mind",
+  "breakup_say": "I think we should stop. Us. ...I'm sorry.",
+  "you_cooldown": "You've only just ended things with someone. Give it a sortie.",
+  "ex_cooldown": "You ended it with {her}. It's too soon to ask her again.",
+  "characters": {
+    "kagari": {
+      "consider": [
+        ["surprised", "...Oh."],
+        ["shy", "That's... not what I expected you to ask, {you}."],
+        ["serious", "Let me think about it. Fly the next sortie with me. If we both come home, I'll give you an answer. Fair?"]
+      ],
+      "answer": [
+        ["shy", "{you}. Got a minute? It's about what you asked me."],
+        ["serious", "I said I'd think about it. I did. The whole way out, and the whole way back."],
+        ["choice", ""],
+        ["happy", "Yes. I'd like that. ...We go home together. Every time. That's the plan."]
+      ],
+      "busy_pending": [["serious", "I'm sorry, {you}. Someone's already asked me, and I owe them an answer first. It wouldn't be fair otherwise."]],
+      "busy_dating": [["shy", "...I'm already seeing someone, {you}. But thank you. Really."]],
+      "pending_greet": [["shy", "{you}. ...I haven't forgotten. After the next sortie, alright?"]],
+      "dating_greet": [["happy", "There you are. Sit with me a minute. The wing can wait."], ["shy", "{you}. ...I was hoping you'd come by."]],
+      "breakup_as": "quiet",
+      "keepsake": [
+        ["shy", "{you}. Got a second? ...Don't look at me like that, it's nothing bad."],
+        ["shy", "Tsukikage has a camera from before. I let her take one. Don't laugh."],
+        ["choice", ""],
+        ["happy", "For your cockpit. So someone's looking at you when it's bad out there. ...Fly low. Come back to it."]
+      ],
+      "close": [
+        ["serious", "{you}. Walk with me a second? ...Here's fine."],
+        ["shy", "I don't talk about before. Not to the wing, not to the Captain. Leaders don't get to."],
+        ["choice", ""],
+        ["sad", "My brother flew Type-77s. He taught me to fly low; he's why I fly low. He went to the continent in '96 and didn't come back."],
+        ["happy", "...There. Now you know something nobody else here does. I wanted it to be you."]
+      ],
+      "promise_yes": [["surprised", "...{you}."], ["shy", "You know I don't make promises I can't keep. That's why I'm going to make this one."], ["happy", "Yes. Yours, whatever they throw at us. ...Now we both have to come home. Every time. That's an order."]],
+      "promise_not_yet": [["serious", "Not yet, {you}. That isn't a no. Ask me again after the next sortie, when I'm sure I can keep it."]],
+      "breakup": [["serious", "...I see."], ["sad", "No. Don't explain. You don't owe me a speech."], ["serious", "We still fly together. I'll still bring you home. That part doesn't change."]],
+      "close_greet": [["happy", "{you}. Sit. ...I'm glad it's you I get to talk to."]],
+      "promised_greet": [["happy", "There you are. Mine, and late. Sit down."], ["shy", "{you}. ...Every time, remember. That's the deal."]]
+    },
+    "tsukikage": {
+      "consider": [
+        ["surprised", "...You're serious."],
+        ["shy", "People shouldn't make promises out here. You know that."],
+        ["serious", "...Fly the next one with me. If we're both still here after, ask me again. No. I'll tell you. Don't jinx it."]
+      ],
+      "answer": [
+        ["serious", "{you}. ...We're both still here."],
+        ["shy", "I kept waiting for the sky to make the decision for me. It didn't."],
+        ["choice", ""],
+        ["happy", "Yes. ...Don't tell Hayabusa. She'll want my locker AND you."]
+      ],
+      "busy_pending": [["serious", "Someone already asked. I told them I'd answer after a sortie. ...I keep my word, even the jinxed parts."]],
+      "busy_dating": [["neutral", "I'm seeing someone. ...Don't look at me like that, it surprised me too."]],
+      "pending_greet": [["shy", "...Don't ask. After the sortie. I said I'd tell you."]],
+      "dating_greet": [["shy", "...Oh. It's you. Good. Sit."], ["happy", "Checking the ceiling numbers. ...You can stay. I like the company."]],
+      "breakup_as": "saw_it_coming",
+      "keepsake": [
+        ["neutral", "Here. Before I change my mind."],
+        ["shy", "A mechanic owed me a favour and had film. It's not my best angle. Don't show Hayabusa."],
+        ["choice", ""],
+        ["neutral", "Tape it where you'll see it when the ceiling drops. That's all."]
+      ],
+      "close": [
+        ["neutral", "{you}. You have a minute. I checked."],
+        ["serious", "I don't do speeches. So, the short version."],
+        ["choice", ""],
+        ["sad", "My family's in Shimane. The front's coming west, and they're still there, waiting for it. I gave Hayabusa my locker because I didn't think I'd need it long."],
+        ["shy", "Lately I've been thinking I might keep the locker. ...That's your fault."]
+      ],
+      "promise_yes": [["surprised", "...You actually asked."], ["shy", "The sky belongs to the lasers. I don't. ...Yes."], ["happy", "Don't tell Hayabusa yet. She'll cry, and then she'll still want my locker."]],
+      "promise_not_yet": [["serious", "Ask me again after the next one. If we're both still here, I'll have run the numbers."]],
+      "breakup": [["neutral", "Mm. I wondered when."], ["serious", "It's fine. Most things end. You learn that out here."], ["sad", "...Keep low out there, {you}. That part I meant."]],
+      "close_greet": [["shy", "{you}. ...Sit. Quietly, please. Just here."]],
+      "promised_greet": [["happy", "You're late. I counted. ...Sit with me."]]
+    },
+    "hayabusa": {
+      "consider": [
+        ["surprised", "Wh- what? Me? You're asking ME?"],
+        ["annoyed", "Is this a bet? Did Tsukikage put you up to this? ...No? Oh. Oh no."],
+        ["shy", "Okay. Okay! I'll think about it. Fly the next sortie with me and don't die, and THEN I'll tell you. Deal. Stop looking at me."]
+      ],
+      "answer": [
+        ["shy", "{you}! Hey. Uh. So. About the thing."],
+        ["annoyed", "I thought about it for the WHOLE sortie, which is a terrible idea with lasers around, so that's your fault."],
+        ["choice", ""],
+        ["happy", "Yes! Obviously yes. ...You're buying the COFEFE though. All of it. Forever."]
+      ],
+      "busy_pending": [["annoyed", "Ugh, timing! Someone already asked me and I said I'd think about it. I can only panic about one of these at a time!"]],
+      "busy_dating": [["shy", "I'm, uh. Seeing someone. Yeah. Don't make it weird."]],
+      "pending_greet": [["shy", "Don't! Don't ask. I'm still thinking. After the sortie!"]],
+      "dating_greet": [["happy", "{you}! You brought food? No? ...Fine, you can stay anyway."], ["shy", "Hey. ...I saved you a seat. Don't make it a thing."]],
+      "breakup_as": "hurt",
+      "keepsake": [
+        ["happy", "Okay, close your eyes. No, open them. Ta-da."],
+        ["shy", "It's me, obviously. Blowing you a kiss. Tsukikage took it and laughed the whole time, so I owe her."],
+        ["choice", ""],
+        ["happy", "Stick it in your cockpit. If you crash, I'm taking it back. ...So don't."]
+      ],
+      "close": [
+        ["shy", "{you}! C'mere. No, not there, people'll hear."],
+        ["annoyed", "Okay. I'm bad at this, so don't laugh."],
+        ["choice", ""],
+        ["sad", "My sister's with the expeditionary force in Korea. She writes me every week and I never write back, because what do I even SAY?"],
+        ["shy", "...I wrote her about you. First letter in a year. So. That's where we are. Don't make it weird!"]
+      ],
+      "promise_yes": [["surprised", "Wait. Wait wait wait. Are you- is this-"], ["shy", "YES. Obviously yes, you idiot, did you see my face?"], ["happy", "I'm telling everyone. I'm telling the PEEPMASTER. I'm telling the BETA."]],
+      "promise_not_yet": [["annoyed", "Not- not yet! You can't just ASK that before a sortie, I'll fly into a hill! After the next one. Ask me after."]],
+      "breakup": [["surprised", "...What? Like, actually?"], ["sad", "No, it's- it's fine. It's fine! I'm fine. Totally."], ["annoyed", "...You're still buying the COFEFE. That's not negotiable."]],
+      "close_greet": [["happy", "{you}! Sit, sit. I saved you the good chair. It's a bad chair."]],
+      "promised_greet": [["shy", "Hey, you. ...Mine. Sit down before I say something soppy."]]
+    }
+  }
+}

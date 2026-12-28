@@ -1,0 +1,299 @@
+{
+ "stage": "exit",
+ "id": "ships",
+ "name": "HOLD UNTIL THE LAST SHIPS SAIL",
+ "about": "Minato: everyone left runs for the quay and the last ships; hold the quay until they cast off (the coast's port only, the only way out there; elsewhere the last convoy).",
+ "threat": 2,
+ "weight": {
+  "all": 3
+ },
+ "needs": "town:port",
+ "else": "last",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:town.exit"
+ },
+ "facts": [
+  {
+   "en": "EXIT: HOLD THE QUAY TILL THE SHIPS SAIL",
+   "ja": "撤収：出港まで岸壁を死守",
+   "when": "brief"
+  }
+ ],
+ "formations": [
+  {
+   "group": "quay_rush1",
+   "at": "role:town.axes.flank.from",
+   "rx": 120.0,
+   "rz": 80.0,
+   "count": 80,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.55,
+    "warrior": 0.35,
+    "grappler": 0.1
+   }
+  },
+  {
+   "group": "quay_rush2",
+   "at": "role:town.axes.main.from",
+   "rx": 140.0,
+   "rz": 90.0,
+   "count": 100,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.5,
+    "warrior": 0.35,
+    "grappler": 0.15
+   }
+  },
+  {
+   "group": "quay_rush3",
+   "at": "role:town.axes.flank.from",
+   "rx": 120.0,
+   "rz": 80.0,
+   "count": 90,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.5,
+    "warrior": 0.3,
+    "grappler": 0.2
+   }
+  }
+ ],
+ "briefing": [
+  {
+   "line": "rf_b_ships",
+   "title": "THE SHIPS",
+   "chip": 4,
+   "cam": {
+    "fit": [
+     "role:town.c",
+     "role:town.port.sail.1"
+    ],
+    "pad": 700
+   },
+   "do": [
+    {
+     "t": "route",
+     "id": "sail",
+     "pts": "role:town.port.sail",
+     "col": "cyan",
+     "label": "THE WAY OUT TO SEA",
+     "label_at": 1,
+     "secs": 2.0
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "exit_ships_call",
+   "objective": "HOLD THE QUAY - THE LAST SHIPS ARE LOADING",
+   "key": "EVERYONE LEFT IS RUNNING FOR THE QUAY",
+   "waypoint": "role:town.muster",
+   "marker": "near",
+   "marker_r": 400.0,
+   "marker_label": "THE QUAY - EVAC POINT",
+   "pilot": "fight",
+   "start": "role:town.hold",
+   "start_heading": "role:town.muster",
+   "lead": {
+    "mode": "fight",
+    "to": "role:town.muster",
+    "speed": 35.0
+   },
+   "timer": 130.0,
+   "timer_calls": {
+    "30": "st_rf_ev_ships30"
+   },
+   "cues": [
+    [
+     0.0,
+     "evac_last",
+     "ships"
+    ],
+    [
+     0.0,
+     "music",
+     "res://audio/music/running_out_of_time_2.mp3",
+     2.78,
+     23.427,
+     115.735,
+     -1.0,
+     2.0
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_rf_ev_ships"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_cp_ships"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_01_quay"
+    ],
+    [
+     0.0,
+     "stream",
+     [
+      "w_main1",
+      "w_main2",
+      "w_main3"
+     ],
+     "role:town.muster",
+     30.0,
+     18.0,
+     1800.0
+    ],
+    [
+     0.0,
+     "music_swell",
+     3.0,
+     8.0
+    ],
+    [
+     35.0,
+     "wake",
+     "quay_rush1"
+    ],
+    [
+     35.0,
+     "advance",
+     "quay_rush1",
+     "role:town.muster",
+     20.0,
+     900.0
+    ],
+    [
+     80.0,
+     "wake",
+     "quay_rush2"
+    ],
+    [
+     80.0,
+     "advance",
+     "quay_rush2",
+     "role:town.muster",
+     20.0,
+     950.0
+    ]
+   ],
+   "until": {
+    "timer": true
+   },
+   "next": "exit_ships_sail"
+  },
+  {
+   "id": "exit_ships_sail",
+   "objective": "THE LAST SHIPS ARE SAILING - COVER THEM",
+   "key": "KEEP THEM OFF THE QUAY",
+   "waypoint": "role:town.muster",
+   "marker": "near",
+   "marker_r": 400.0,
+   "marker_label": "THE QUAY - EVAC POINT",
+   "pilot": "fight",
+   "start": "role:town.muster",
+   "start_heading": "role:town.port.sail.0",
+   "lead": {
+    "mode": "fight",
+    "to": "role:town.muster",
+    "speed": 35.0
+   },
+   "cues": [
+    [
+     0.0,
+     "evac_ships"
+    ],
+    [
+     0.6,
+     "urgent",
+     "st_rf_ev_sail"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_03_horn"
+    ],
+    [
+     25.0,
+     "wake",
+     "quay_rush3"
+    ],
+    [
+     25.0,
+     "advance",
+     "quay_rush3",
+     "role:town.muster",
+     20.0,
+     900.0
+    ]
+   ],
+   "until": {
+    "ships_out": true,
+    "t": 150.0
+   },
+   "next": "exit_ships_end"
+  },
+  {
+   "id": "exit_ships_end",
+   "objective": "FALL BACK",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "role:town.muster",
+   "start_heading": "role:town.exit",
+   "lead": {
+    "mode": "route",
+    "to": "role:town.exit",
+    "speed": 70.0,
+    "agl": 14.0
+   },
+   "cues": [
+    [
+     0.0,
+     "stream",
+     "off"
+    ],
+    [
+     0.0,
+     "evac_close"
+    ],
+    [
+     0.0,
+     "hunt_done"
+    ],
+    [
+     0.0,
+     "mark_end",
+     "S"
+    ],
+    [
+     0.3,
+     "evac_verdict_ships"
+    ],
+    [
+     3.0,
+     "music_out",
+     8.0
+    ]
+   ],
+   "until": {
+    "arrive": 450.0,
+    "t": 80.0
+   },
+   "next": "@next"
+  }
+ ]
+}

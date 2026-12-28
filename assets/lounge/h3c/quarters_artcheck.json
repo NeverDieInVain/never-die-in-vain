@@ -1,0 +1,75 @@
+{
+ "disagree": [],
+ "props": [
+  {
+   "prop": "furn",
+   "rect": [
+    790,
+    270,
+    40,
+    140
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "table",
+   "rect": [
+    915,
+    290,
+    150,
+    100
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "furn",
+   "rect": [
+    1150,
+    270,
+    40,
+    140
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "LOCKERS",
+   "rect": [
+    440,
+    160,
+    56,
+    180
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "WARDROBE",
+   "rect": [
+    440,
+    340,
+    56,
+    130
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "furn",
+   "rect": [
+    80,
+    700,
+    40,
+    140
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "furn",
+   "rect": [
+    1860,
+    700,
+    40,
+    140
+   ],
+   "coll_covered_by_art": 1.0
+  }
+ ]
+}

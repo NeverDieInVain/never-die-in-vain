@@ -1,0 +1,146 @@
+{
+ "stage": "support",
+ "id": "guns",
+ "name": "GUNS ONLY",
+ "about": "Nobody on the ground but you; a battery behind the line answers fire missions.",
+ "threat": 2,
+ "weight": {
+  "D": 2,
+  "C": 2,
+  "B": 3,
+  "A": 3,
+  "S": 2
+ },
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any"
+ },
+ "facts": [
+  {
+   "en": "SUPPORT: ARTILLERY ONLY",
+   "ja": "支援：砲兵のみ",
+   "when": "brief"
+  }
+ ],
+ "allies": [
+  {
+   "name": "battery",
+   "type": "spg",
+   "count": 6,
+   "at": "role:battery.guns",
+   "face": 0.0,
+   "spacing": 45.0,
+   "orders": "silent"
+  },
+  {
+   "name": "checkpoint",
+   "type": "ifv",
+   "count": 1,
+   "at": "role:town.lot",
+   "face": 0.0,
+   "offset": [
+    0.0,
+    -40.0
+   ],
+   "orders": "hold"
+  },
+  {
+   "name": "checkpoint_mp",
+   "type": "jeep",
+   "count": 2,
+   "at": "role:town.lot",
+   "face": 0.0,
+   "offset": [
+    30.0,
+    -30.0
+   ],
+   "spacing": 14.0,
+   "orders": "hold"
+  }
+ ],
+ "defences": {
+  "positions": [
+   {
+    "prefab": "strongpoint",
+    "at": "role:town.axes.main.post",
+    "front": "role:town.axes.main.front"
+   }
+  ]
+ },
+ "merge": {
+  "hold": [
+   [
+    62.0,
+    "barrage",
+    "battery",
+    "role:town.axes.main.fire",
+    420.0,
+    45.0,
+    {
+     "keep": "role:town.c",
+     "keep_r": 700.0,
+     "adjust": 1500.0,
+     "shot": "st_rf_fd_shot",
+     "splash": "st_rf_fd_splash",
+     "splash_s": 7.0
+    }
+   ]
+  ],
+  "hold2": [
+   [
+    36.0,
+    "barrage",
+    "battery",
+    "role:town.axes.main.fire",
+    420.0,
+    40.0,
+    {
+     "keep": "role:town.c",
+     "keep_r": 700.0,
+     "adjust": 1500.0,
+     "shot": "st_rf_fd_shot",
+     "splash": "st_rf_fd_splash",
+     "splash_s": 7.0
+    }
+   ]
+  ]
+ },
+ "params": [
+  [
+   "SUPPORT",
+   "No troops in the town; a 155 mm battery on call"
+  ]
+ ],
+ "briefing": [
+  {
+   "line": "rf_b_guns",
+   "title": "SUPPORT - GUNS ONLY",
+   "chip": 3,
+   "params": [
+    "SUPPORT"
+   ],
+   "cam": {
+    "fit": [
+     "role:town.c",
+     "role:town.army.0.at",
+     "role:town.army.1.at"
+    ],
+    "pad": 800
+   },
+   "do": [
+    {
+     "t": "note",
+     "id": "n_guns",
+     "at": "role:town.axes.main.fire",
+     "text": "155 MM ON CALL",
+     "dx": 100,
+     "dy": 40,
+     "col": "amber",
+     "delay": 0.8
+    }
+   ]
+  }
+ ]
+}

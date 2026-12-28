@@ -1,0 +1,2305 @@
+{
+ "_doc": "Modular sorties (docs/sortie_modules.md, data/sorties/): LASERJAGD's lines, written once per variant and reused across every combination (st_sj_ prefix: the story's priority and crisis rules, Radio.tier). Speakers: CP, the SL (01: Kagari's take, or a generated lead's category via data/pilot_pool.json map), 02/03 (their own or their generated pilot's), LN (the Nakamura Line's company commander), PT (Hill 512 post), FP (the FARP crew), FD (the corps artillery's fire direction). Formal calls (to / self_id) are assembled from callsign clips for any wing and slot. Record: node tools/voice/lines.mjs --prefix st_sj_ (free-form) and node tools/voice/callsigns.mjs bodies --prefix st_sj_ / clips --wing TAKA --needed st_sj_ (calls).",
+ "lines": {
+  "st_sj_cp_launch_pad": {
+   "speaker": "CP",
+   "tags": "[crisp] [calm] [firm]",
+   "ja": "発進を許可する。前線まで十三キロ、NOEで行け。推進剤を無駄にするな。",
+   "en": "You're cleared to launch. It's thirteen kilometres to the line and NOE all the way, so don't waste your propellant.",
+   "say": "発進を許可する。前線までじゅうさんキロ、エヌオーイーで行け。すいしんざいを無駄にするな。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_01_launch": {
+   "speaker": "01",
+   "tags": "[focused] [determined]",
+   "ja": "全機、私に続け。低く、速く。レーザーの射線に入るな。",
+   "en": "All units, on me. Low and fast. Stay out of the lasers' line of fire.",
+   "say": "ぜんき、私に続け。低く、速く。レーザーの射線に入るな。"
+  },
+  "st_sj_03_long": {
+   "speaker": "03",
+   "tags": "[tense] [fast]",
+   "ja": "十三キロも這って行くのかよ…着く前に燃料切れになるって。",
+   "en": "Thirteen kilometres of crawling... we'll be out of fuel before we get there.",
+   "say": "じゅうさんキロも這って行くのかよ…着く前に燃料切れになるって。"
+  },
+  "st_sj_02_fuel": {
+   "speaker": "02",
+   "tags": "[calm] [firm]",
+   "ja": "だから歩ける所は歩く。ホバーは最後に取っておきなさい。",
+   "en": "So you walk where you can. Save the hover for the end."
+  },
+  "st_sj_01_quiet": {
+   "speaker": "01",
+   "tags": "[firm] [clipped]",
+   "ja": "私語はそこまで。前線が見えてくるわよ。",
+   "en": "That's enough chatter. The line's coming up."
+  },
+  "st_sj_pt_loaded": {
+   "speaker": "PT",
+   "tags": "[gruff] [shouting] [fast]",
+   "ja": "給油、弾薬、満タンだ！稜線の上は丸見えだぞ、さっさと降りろ！",
+   "en": "Fuelled and loaded! You're in plain sight up on that ridge, get down off it!",
+   "say": "きゅうゆ、弾薬、満タンだ！りょうせんの上は丸見えだぞ、さっさと降りろ！",
+   "pace": 1.15,
+   "max_gap": 0.12
+  },
+  "st_sj_01_launch_post": {
+   "speaker": "01",
+   "tags": "[urgent] [focused]",
+   "ja": "全機、私に続け。稜線を越えたらすぐに谷へ降りる。空を見せるな。",
+   "en": "All units, on me. Over the crest and straight down into the valley. Don't show them any sky.",
+   "say": "ぜんき、私に続け。りょうせんを越えたらすぐに谷へ降りる。空を見せるな。"
+  },
+  "st_sj_02_ridge": {
+   "speaker": "02",
+   "tags": "[tense] [quiet]",
+   "ja": "照射限界、低い…ここ、北のレーザー級から見えてる。",
+   "en": "The ceiling's low up here... the Laser-class up north can see this ridge.",
+   "say": "しょうしゃげんかい、低い…ここ、北のレーザーきゅうから見えてる。"
+  },
+  "st_sj_03_view": {
+   "speaker": "03",
+   "tags": "[nervous] [fast]",
+   "ja": "いい眺めだと思ったのに…早く降りよう、早く！",
+   "en": "And I thought it was a nice view... let's get down, now!"
+  },
+  "st_sj_fp_full": {
+   "speaker": "FP",
+   "tags": "[gruff] [shouting] [fast]",
+   "ja": "ホース外した、満タンだ！行け、行け！次の機体が待ってる！",
+   "en": "Hoses off, you're full! Go, go! There's another flight waiting!",
+   "pace": 1.15,
+   "max_gap": 0.12
+  },
+  "st_sj_03_short": {
+   "speaker": "03",
+   "tags": "[relieved] [fast]",
+   "ja": "ここからなら前線まですぐだ。燃料、たっぷり残るね。",
+   "en": "From here it's a hop to the line. Plenty of fuel left for once."
+  },
+  "st_sj_ln_quiet": {
+   "speaker": "LN",
+   "tags": "[gruff] [tense]",
+   "v4_say": "なかむらぼうえいせん。正面に大群が集まってる。谷じゅう奴らで埋まってるぞ。早くレーザー級を片付けてくれ、いつまでも持ちこたえられん。",
+   "ja": "中村防衛線。正面に大群が集まってる。谷じゅう奴らで埋まってるぞ。早くレーザー級を片付けてくれ、いつまでも持ちこたえられん。",
+   "en": "Nakamura Line. There's a huge horde massing out front, the whole valley's crawling with them. Get those lasers down fast, we can't hold this forever.",
+   "say": "なかむらぼうえいせん。正面に大群が集まってる。谷じゅう奴らで埋まってるぞ。早くレーザー級を片付けてくれ、いつまでも持ちこたえられん。",
+   "to": "flight",
+   "body": "gen",
+   "salt": "fl1"
+  },
+  "st_sj_01_line": {
+   "speaker": "01",
+   "tags": "[calm] [focused]",
+   "ja": "了解。頭を低くして。塹壕の上を抜ける。",
+   "en": "Copy. Keep your heads down. We're going over the trenches."
+  },
+  "st_sj_ln_luck": {
+   "speaker": "LN",
+   "tags": "[gruff] [fast]",
+   "ja": "帰りもここを通るんだろう。まだ線が残ってりゃいいがな。",
+   "en": "You'll be coming back this way. Here's hoping there's still a line to come back to.",
+   "pace": 1.15,
+   "max_gap": 0.12
+  },
+  "st_sj_03_trench": {
+   "speaker": "03",
+   "tags": "[tense] [quiet]",
+   "ja": "あの人たち、あんな溝の中で待ってるんだ…",
+   "en": "They just sit in those ditches and wait for it..."
+  },
+  "st_sj_ln_engaged": {
+   "speaker": "LN",
+   "tags": "[shouting over gunfire] [panicked] [fast] [out of breath]",
+   "ja": "聞こえるか！？鉄条網まで来てる、押し込まれてる！上を通るなら少しでも撃っていけ！",
+   "en": "Do you read?! They're at the wire, they're pushing us back! If you're going over, put some rounds down on the way!",
+   "say": "聞こえるか！？鉄条網まで来てる、押し込まれてる！上を通るなら少しでも撃っていけ！",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "bed": "gunfire",
+   "to": "flight",
+   "body": "gen",
+   "salt": "fl3"
+  },
+  "st_sj_01_over": {
+   "speaker": "01",
+   "tags": "[urgent] [shouting]",
+   "ja": "高度を上げて、上を越える！止まるな、跳び付かれるわよ！",
+   "en": "Up a little, over the top of them! Don't stop, they'll jump you!"
+  },
+  "st_sj_03_beg": {
+   "speaker": "03",
+   "tags": "[shouting] [angry] [desperate]",
+   "ja": "あそこで人が死んでるのよ！？少しだけでも——！",
+   "en": "People are dying down there! Just for a minute—!"
+  },
+  "st_sj_01_notours": {
+   "speaker": "01",
+   "tags": "[strained] [firm] [urgent]",
+   "ja": "私たちの仕事じゃない。レーザー級が先よ。前進！",
+   "en": "It's not our fight. The lasers come first. Keep moving!"
+  },
+  "st_sj_ln_begs": {
+   "speaker": "LN",
+   "tags": "[roaring] [furious] [fast] [over gunfire]",
+   "ja": "見捨てるのか！？戻ってこい、戻ってこいッ！！",
+   "en": "You're leaving us?! Come back, COME BACK!",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "bed": "gunfire",
+   "to": "flight",
+   "body": "gen",
+   "intensity": "urgent",
+   "salt": "fl2"
+  },
+  "st_sj_02_behind": {
+   "speaker": "02",
+   "tags": "[quiet] [tense]",
+   "ja": "…振り返らないで。前だけ見て。",
+   "en": "...Don't look back. Eyes front."
+  },
+  "st_sj_ln_contact": {
+   "speaker": "LN",
+   "tags": "[shouting over gunfire] [panicked] [fast]",
+   "ja": "接敵！正面、接敵！来たぞ、地震計の奴らだ！全員、射撃位置につけェ！",
+   "en": "Contact! Contact front! Here they come, it's the seismic! Everyone to the firing step!",
+   "say": "接敵！正面、接敵！来たぞ、じしんけいのやつらだ！全員、しゃげき位置につけェ！",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "bed": "gunfire"
+  },
+  "st_sj_02_seismic": {
+   "speaker": "02",
+   "tags": "[alarmed] [fast]",
+   "ja": "真下を通ってる！跳ばれる前に抜けて！",
+   "en": "They're right under us! Get through before they jump!"
+  },
+  "st_sj_cp_push": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "ja": "前方に先行するBETA群。交戦は最小限に。突破して前進せよ。",
+   "en": "There are advance waves ahead of you. Keep the engagement to a minimum: punch through and keep moving.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_02_contact": {
+   "speaker": "02",
+   "tags": "[urgent] [shouting]",
+   "ja": "前方、BETA群！数、多い！",
+   "en": "BETA ahead! A lot of them!",
+   "say": "前方、BETA群！かず、多い！"
+  },
+  "st_sj_01_through": {
+   "speaker": "01",
+   "tags": "[urgent] [focused] [shouting]",
+   "ja": "止まらないで、突き抜ける！撃つのは道を開ける分だけ！",
+   "en": "Don't stop, we punch through! Only shoot what's in your way!"
+  },
+  "st_sj_03_more": {
+   "speaker": "03",
+   "tags": "[panicked] [shouting]",
+   "ja": "まだいるの！？どれだけいるのよ！？",
+   "en": "MORE of them?! How many are there?!"
+  },
+  "st_sj_01_keepgoing": {
+   "speaker": "01",
+   "tags": "[urgent] [firm]",
+   "ja": "数えなくていい！低く、前へ！",
+   "en": "Don't count them! Low, and forward!"
+  },
+  "st_sj_02_again": {
+   "speaker": "02",
+   "tags": "[tense] [urgent]",
+   "ja": "三つ目の群れ…正面、来る！",
+   "en": "Third wave... dead ahead, here it comes!",
+   "say": "三つ目のむれ…正面、来る！"
+  },
+  "st_sj_03_howmany": {
+   "speaker": "03",
+   "tags": "[shouting] [frantic]",
+   "ja": "冗談でしょ、また！？",
+   "en": "You're kidding me, again?!"
+  },
+  "st_sj_cp_sat_exact": {
+   "speaker": "CP",
+   "tags": "[crisp] [urgent]",
+   "ja": "衛星から正確な位置が来た。レーザー級、三群、合計十二体。座標を送る。",
+   "en": "The satellite fix is in, and it's exact: three groups, twelve Laser-class. I'm sending you the coordinates now.",
+   "say": "衛星から正確な位置が来た。レーザー級、三群、合計じゅうにたい。座標を送る。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_cp_sat_exact_8": {
+   "speaker": "CP",
+   "tags": "[crisp] [urgent]",
+   "ja": "衛星から正確な位置が来た。レーザー級、二群、合計八体。座標を送る。",
+   "en": "The satellite fix is in, and it's exact: two groups, eight Laser-class. I'm sending you the coordinates now.",
+   "say": "衛星から正確な位置が来た。レーザー級、にぐん、合計はったい。座標を送る。",
+   "to": "all",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "The two-group nest (sortie.json nest_groups 2: alias of st_sj_cp_sat_exact)."
+  },
+  "st_sj_01_marked": {
+   "speaker": "01",
+   "tags": "[focused] [firm]",
+   "ja": "目標を表示した。全機、私に続け。",
+   "en": "Target's marked. All units, on me.",
+   "say": "目標を表示した。ぜんき、私に続け。"
+  },
+  "st_sj_cp_sat_vague": {
+   "speaker": "CP",
+   "tags": "[stern] [urgent]",
+   "ja": "衛星の解析が甘い。捜索範囲を送る。その中のどこかだ。目で探せ。",
+   "en": "The satellite's analysis is poor, so I'm sending you a search area. They're somewhere inside it: find them by eye.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_03_smudge": {
+   "speaker": "03",
+   "tags": "[incredulous] [fast]",
+   "ja": "どこかって…この谷全部じゃない！",
+   "en": "Somewhere?! That's the whole valley!"
+  },
+  "st_sj_01_spread": {
+   "speaker": "01",
+   "tags": "[focused] [calm]",
+   "ja": "低く飛んで、照射限界の数字を見て。急に下がった方角に、奴らがいる。",
+   "en": "Fly low and watch your ceiling. Where it suddenly drops, that's where they are.",
+   "say": "低く飛んで、しょうしゃげんかいの数字を見て。急に下がった方角に、やつらがいる。"
+  },
+  "st_sj_02_found": {
+   "speaker": "02",
+   "tags": "[urgent] [shouting]",
+   "ja": "見つけた！レーザー級、確認！",
+   "en": "Got them! Laser-class, confirmed!"
+  },
+  "st_sj_cp_sat_late": {
+   "speaker": "CP",
+   "tags": "[urgent] [crisp]",
+   "ja": "二回目の通過で正確な位置が取れた。今送る。遅くなってすまない。",
+   "en": "The second pass got an exact fix, and I'm sending it to you now. Sorry it's late.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_03_now": {
+   "speaker": "03",
+   "tags": "[sarcastic] [fast]",
+   "ja": "今さら！？…まあ、助かるけど。",
+   "en": "NOW they tell us?! ...Fine. Thanks."
+  },
+  "st_sj_cp_sat_none": {
+   "speaker": "CP",
+   "tags": "[grim] [stern]",
+   "ja": "衛星はレーザー級を捕捉できなかった。位置は不明。…自力で見つけろ。",
+   "en": "The satellite couldn't pick up the Laser-class, so their position is unknown. ...You'll have to find them yourselves.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_lj_cp_packs": {
+   "speaker": "CP",
+   "tags": "[crisp] [focused]",
+   "ja": "衛星の情報だ。主力の前方に、レーザー級の小集団が四つ進んでいる。谷の両側に二つずつ。後ろの主力は十から十五体だ。",
+   "say": "えいせいのじょうほうだ。しゅりょくのぜんぽうに、レーザーきゅうのしょうしゅうだんがよっつすすんでいる。たにのりょうがわにふたつずつ。うしろのしゅりょくはじゅうからじゅうごたいだ。",
+   "en": "Satellites show four small packs of Laser-class moving up ahead of the main wave, two on each side of the valley. The main wave behind them is ten to fifteen strong.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_lj_01_packs": {
+   "speaker": "01",
+   "tags": "[shouting] [commanding] [intense]",
+   "ja": "左の二つはこっちでやる！右はもう一つの小隊よ！低く速く突っ込め、チャフ用意、上空で止まるな！片付けたら、全機で主力を叩くぞ！",
+   "say": "ひだりのふたつはこっちでやる！みぎはもうひとつのしょうたいよ！ひくくはやくつっこめ、チャフようい、じょうくうでとまるな！かたづけたら、ぜんきでしゅりょくをたたくぞ！",
+   "en": "We take the two packs on our left! The other flight has the right! In fast and low, chaff ready, and don't stop over them! Once they're down, we all hit the main wave together!"
+  },
+  "st_lj_cp_push": {
+   "speaker": "CP",
+   "tags": "[crisp] [focused]",
+   "ja": "前線に向かうルートの上を、前衛の波が横切っている。途中で接敵するぞ。",
+   "say": "前線に向かうルートの上を、前衛の波が横切っている。途中で接敵するぞ。",
+   "en": "Advance waves are moving across your route to the line. Expect contact on the way in.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_lj_01_push": {
+   "speaker": "01",
+   "tags": "[shouting] [commanding] [urgent]",
+   "ja": "あの波に足止めされるな！真っ直ぐ突き抜けて、止まらずに進め！",
+   "say": "あのなみにあしどめされるな！まっすぐつきぬけて、とまらずにすすめ！",
+   "en": "Don't get tied down in those waves! Punch straight through and keep moving!"
+  },
+  "st_lj_cp_rs_late": {
+   "speaker": "CP",
+   "tags": "[crisp] [tense]",
+   "ja": "注意しろ、爆撃隊はまだ再装備中で、到着はかなり先になる。",
+   "say": "注意しろ、爆撃隊はまだ再装備中で、到着はかなり先になる。",
+   "en": "Be advised, the bombers are still re-arming. They won't be here for a while yet.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_lj_01_rs_late": {
+   "speaker": "01",
+   "tags": "[shouting] [commanding] [intense]",
+   "ja": "聞いたな！全機、防衛線まで戻れ！爆撃隊が来るまで、ここを持ちこたえるぞ！",
+   "say": "きいたな！ぜんき、ぼうえいせんまでもどれ！ばくげきたいがくるまで、ここをもちこたえるぞ！",
+   "en": "You heard CP! Everyone back to the line! We hold it until the bombers get here!"
+  },
+  "st_aj_cp_satfix2": {
+   "speaker": "CP",
+   "tags": "[crisp] [urgent] [focused]",
+   "ja": "衛星がレーザー級を捕捉した。二つの集団に分かれていて、それぞれ十体ほど、二千メートルほど離れている。タカは手前の集団を、シデンは奥の集団を叩け。砲兵が先に撃ち込むが、あの数では大半が撃ち落とされる。当てにするな。",
+   "say": "衛星がレーザーきゅうを捕捉した。二つの集団に分かれていて、それぞれじゅったいほど、にせんメートルほど離れている。タカは手前の集団を、シデンは奥の集団を叩け。ほうへいが先に撃ち込むが、あの数ではたいはんが撃ち落とされる。当てにするな。",
+   "en": "The satellites have fixed the Laser-class. They're split into two clusters of about ten each, a couple of kilometres apart. Taka, you take the near one; Shiden, the far one. The guns will fire on them ahead of you, but with that many, most of the shells will be shot down, so don't count on them."
+  },
+  "st_aj_cp_satfix": {
+   "speaker": "CP",
+   "tags": "[crisp] [urgent] [focused]",
+   "ja": "衛星が主力のレーザー級集団を捕捉した。数は十五から二十、一か所に固まっている。座標を送るぞ。砲兵が先に撃ち込むが、あの数では大半が撃ち落とされる。当てにするな。",
+   "say": "衛星が主力のレーザーきゅう集団を捕捉した。数はじゅうごからにじゅう、一か所に固まっている。座標を送るぞ。ほうへいが先に撃ち込むが、あの数ではたいはんが撃ち落とされる。当てにするな。",
+   "en": "The satellites have fixed the main Laser-class cluster. There are fifteen to twenty of them, all bunched in one place, and I'm sending you the coordinates now. The guns will fire on it ahead of you, but with that many, most of the shells will be shot down. Don't count on them."
+  },
+  "st_sj_cp_tracking": {
+   "speaker": "CP",
+   "tags": "[crisp] [focused] [firm]",
+   "ja": "衛星がレーザー級の群れを追尾している。区域を送るぞ。砲撃はその一帯に撃ち込むから、砲弾を撃った群れから位置が割れる。",
+   "say": "衛星がレーザー級の群れをついびしている。区域を送るぞ。ほうげきはその一帯に撃ち込むから、ほうだんを撃った群れから位置が割れる。",
+   "en": "Satellites are tracking the Laser-class wave, and I'm sending you the area. The guns are going in on all of it, so any group that fires at the shells gives itself away."
+  },
+  "st_sj_03_kidding": {
+   "speaker": "03",
+   "tags": "[shocked] [shouting]",
+   "ja": "嘘でしょ！？目隠しでレーザー級に突っ込めってこと！？",
+   "en": "You're kidding me! We go in blind?!"
+  },
+  "st_sj_01_sweep": {
+   "speaker": "01",
+   "tags": "[firm] [focused]",
+   "ja": "候補地を順に回る。低く、ゆっくり。照射限界と、ビームの光を見逃すな。",
+   "en": "We sweep the likely sites one by one. Low and slow. Watch your ceiling, and watch for beams.",
+   "say": "候補地を順に回る。低く、ゆっくり。しょうしゃげんかいと、ビームの光を見逃すな。"
+  },
+  "st_sj_02_ceiling": {
+   "speaker": "02",
+   "tags": "[tense] [quiet]",
+   "ja": "照射限界が下がってる…この先に何かいる。",
+   "en": "The ceiling's dropping... something's up ahead.",
+   "say": "しょうしゃげんかいが下がってる…この先に何かいる。"
+  },
+  "st_sj_01_noguns": {
+   "speaker": "01",
+   "tags": "[grim] [firm]",
+   "ja": "砲兵の支援はなし。分かってたことよ。私たちだけで行く。",
+   "en": "No guns today. We knew that. We go in on our own.",
+   "say": "ほうへいの支援はなし。分かってたことよ。私たちだけで行く。"
+  },
+  "st_sj_03_noguns": {
+   "speaker": "03",
+   "tags": "[bitter] [fast]",
+   "ja": "当たり前みたいに言わないでよ…",
+   "en": "Don't say it like it's normal..."
+  },
+  "st_sj_cp_firemission": {
+   "speaker": "CP",
+   "tags": "[crisp] [urgent]",
+   "ja": "射撃任務を開始する。目標、レーザー級の群れ。弾着まで三十秒。手前で待機、低く保て。",
+   "en": "Fire mission starting on the Laser-class wave, thirty seconds to splash. Hold short and stay low.",
+   "say": "しゃげき任務を開始する。目標、レーザーきゅうのむれ。だんちゃくまでさんじゅうびょう。手前で待機、低く保て。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_cp_firemission_al": {
+   "speaker": "CP",
+   "tags": "[crisp] [urgent]",
+   "ja": "射撃任務を開始する。まずAL弾、続いて榴弾。弾着まで三十秒。手前で待機。",
+   "en": "Fire mission starting: AL rounds first, then high explosive, thirty seconds to splash. Hold short.",
+   "say": "しゃげき任務を開始する。まずエーエルだん、続いてりゅうだん。だんちゃくまでさんじゅうびょう。手前で待機。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_fd_shot": {
+   "speaker": "FD",
+   "tags": "[shouting] [fast] [crisp]",
+   "ja": "射撃指揮所より、射撃開始！弾、出た！",
+   "en": "Fire direction: shot, over! Rounds on the way!",
+   "say": "しゃげき指揮所より、しゃげき開始！弾、出た！",
+   "pace": 1.1,
+   "max_gap": 0.12
+  },
+  "st_sj_fd_splash": {
+   "speaker": "FD",
+   "tags": "[shouting] [fast]",
+   "ja": "弾着、五秒前！",
+   "en": "Splash, five seconds!",
+   "say": "だんちゃく、五秒前！",
+   "pace": 1.1,
+   "max_gap": 0.12
+  },
+  "st_sj_fd_noal": {
+   "speaker": "FD",
+   "tags": "[gruff] [fast] [bitter]",
+   "ja": "AL弾は使えん。下は県の田んぼだ、重金属は撒くなとのお達しだ。榴弾だけで行く。",
+   "en": "No AL rounds. That's the prefecture's paddies down there: no heavy metals. HE only.",
+   "say": "エーエルだんは使えん。下は県のたんぼだ、重金属は撒くなとのお達しだ。りゅうだんだけで行く。",
+   "pace": 1.1,
+   "max_gap": 0.12
+  },
+  "st_sj_03_noal": {
+   "speaker": "03",
+   "tags": "[angry] [fast]",
+   "ja": "田んぼの心配して、こっちの心配はしないわけ！？",
+   "en": "They're worried about the rice, not us?!",
+   "say": "たんぼの心配して、こっちの心配はしないわけ！？"
+  },
+  "st_sj_03_beams": {
+   "speaker": "03",
+   "tags": "[awed] [tense]",
+   "ja": "見て…空が光ってる。全部、撃ち落としてる…",
+   "en": "Look... the sky's lighting up. They're shooting every shell down..."
+  },
+  "st_sj_01_gonow": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent] [commanding]",
+   "ja": "奴ら、再充填中！今よ、全機突入！",
+   "en": "They're recharging! NOW! All units, go, go!",
+   "say": "やつら、さいじゅうてん中！今よ、ぜんき突入！"
+  },
+  "st_sj_cp_window": {
+   "speaker": "CP",
+   "tags": "[urgent] [crisp]",
+   "ja": "レーザー級、再照射まで時間がある。今が窓だ。行け！",
+   "en": "The Laser-class are recharging. That's your window. Go!",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_01_weapons": {
+   "speaker": "01",
+   "tags": "[shouting] [commanding] [intense]",
+   "ja": "跳躍モード、突入！レーザー級を全部潰す！",
+   "en": "Jump mode, in we go! Every Laser-class dies!"
+  },
+  "st_sj_cp_kill": {
+   "speaker": "CP",
+   "tags": "[stern] [firm]",
+   "ja": "目標、レーザー級十二体。一体も生かしておくな。",
+   "en": "Twelve Laser-class. Leave none alive.",
+   "say": "目標、レーザー級じゅうにたい。一体も生かしておくな。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_cp_kill_8": {
+   "speaker": "CP",
+   "tags": "[stern] [firm]",
+   "ja": "目標、レーザー級八体。一体も生かしておくな。",
+   "en": "Eight Laser-class. Leave none alive.",
+   "say": "目標、レーザー級はったい。一体も生かしておくな。",
+   "to": "all",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "C / B tier's two-group nest (sortie.json nest_groups 2: alias of st_sj_cp_kill)."
+  },
+  "st_sj_cp_kill_16": {
+   "speaker": "CP",
+   "tags": "[alarmed] [urgent] [shouting]",
+   "ja": "群れの後方に予備群！第四群だ！レーザー級十六体！一体も生かしておくな！",
+   "en": "A reserve behind the wave - a fourth group! Sixteen Laser-class! Leave none alive!",
+   "say": "むれの後方に予備群！だいよんぐんだ！レーザー級じゅうろくたい！一体も生かしておくな！",
+   "to": "all",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "S tier's surprise reserve group (sortie.json nest_groups 4: alias of st_sj_cp_kill)."
+  },
+  "st_sj_02_where": {
+   "speaker": "02",
+   "tags": "[strained] [shouting]",
+   "ja": "群れの奥にいる！道を開けて！",
+   "en": "They're deep in the herd! Clear me a way!",
+   "say": "むれの奥にいる！道を開けて！"
+  },
+  "st_sj_02_lzkill": {
+   "settings": {"style": 1.0, "use_speaker_boost": true},
+   "speaker": "02",
+   "tags": "[shouting] [fierce] [breathless]",
+   "ja": "一体、仕留めた！",
+   "en": "Got one! It's down!",
+   "say": "いったい、しとめた！",
+   "_doc": "The wingman (02 / 03) who killed a Laser-class in the hunted groups (a generated pilot: its own 'kill' bark, data/pilot_pool.json map); sparse: StorySortie.LZ_CALL_GAP / LZ_WING_GAP, never in the breath of the SL's group count)."
+  },
+  "st_sj_03_lzkill": {
+   "settings": {"style": 1.0, "use_speaker_boost": true},
+   "speaker": "03",
+   "tags": "[shouting] [excited] [breathless]",
+   "ja": "やった！レーザー級、撃破！",
+   "en": "Yes! Laser-class down!",
+   "say": "やった！レーザーきゅう、ゲキハ！"
+  },
+  "st_sj_01_skyopen": {
+   "settings": {"style": 1.0, "use_speaker_boost": true},
+   "speaker": "01",
+   "tags": "[shouting] [elated] [breathless]",
+   "ja": "全部落とした！空が開いたよ！全機、離脱！",
+   "en": "That's all of them! The sky's open! All units, break off!",
+   "say": "ぜんぶ落とした！空が、ひらいたよ！ぜんき、りだつ！",
+   "_doc": "The last Laser-class dead (kill_done, after CP's st_sj_cp_lasers_down): the SL's cheer and the order out."
+  },
+  "st_sj_01_lzg_3": {
+  "settings": {
+   "style": 1.0,
+   "use_speaker_boost": true
+  },
+  "speaker": "01",
+  "tags": "[panting] [shouting] [urgent] [intense]",
+  "ja": "一群やった！あと三群！",
+  "en": "One group gone! Three to go!",
+  "say": "いちぐんやった！あとさんぐん！",
+  "_doc": "The SL's group count (StorySortie._kill_calls): a Laser-class GROUP wiped out while others remain, the flight lead (slot 01, or the acting lead 02 / 03 when 01 is down; an AI only: a human SL counts for himself, CP never counts) barks the groups left: _3 / _2 / _1 (the last group). A generated lead: data/pilot_pool.json map st_sj_0{n}_lzg_<k> -> sl_lzg_<k>."
+ },
+  "st_sj_01_lzg_2": {
+  "settings": {
+   "style": 1.0,
+   "use_speaker_boost": true
+  },
+  "speaker": "01",
+  "tags": "[panting] [shouting] [urgent] [intense]",
+  "ja": "一群やった！あと二群だよ！",
+  "en": "One group gone! Two left!",
+  "say": "いちぐんやった！あとにぐんだよ！"
+ },
+  "st_sj_01_lzg_1": {
+  "settings": {
+   "style": 1.0,
+   "use_speaker_boost": true
+  },
+  "speaker": "01",
+  "tags": "[panting] [shouting] [urgent] [intense]",
+  "ja": "あと一群！最後の群れだよ！",
+  "en": "One group left! It's the last one!",
+  "say": "あといちぐん！さいごのむれだよ！"
+ },
+  "st_sj_02_lzg_3": {
+  "settings": {
+   "style": 1.0,
+   "use_speaker_boost": true
+  },
+  "speaker": "02",
+  "tags": "[panting] [shouting] [urgent] [intense]",
+  "ja": "一群片付いた！残り三群！",
+  "en": "One group done! Three left!",
+  "say": "いちぐんかたづいた！のこりさんぐん！"
+ },
+  "st_sj_02_lzg_2": {
+  "settings": {
+   "style": 1.0,
+   "use_speaker_boost": true
+  },
+  "speaker": "02",
+  "tags": "[panting] [shouting] [urgent] [intense]",
+  "ja": "一群片付いた！残り二群！",
+  "en": "One group done! Two left!",
+  "say": "いちぐんかたづいた！のこりにぐん！"
+ },
+  "st_sj_02_lzg_1": {
+  "settings": {
+   "style": 1.0,
+   "use_speaker_boost": true
+  },
+  "speaker": "02",
+  "tags": "[panting] [shouting] [urgent] [intense]",
+  "ja": "一群片付いた！最後の一群よ！",
+  "en": "One group done! The last group!",
+  "say": "いちぐんかたづいた！さいごのいちぐんよ！"
+ },
+  "st_sj_03_lzg_3": {
+  "settings": {
+   "style": 1.0,
+   "use_speaker_boost": true
+  },
+  "speaker": "03",
+  "tags": "[panting] [shouting] [desperate] [intense]",
+  "ja": "一群潰した！まだ三群もいるの！？",
+  "en": "Got a group! Three more of them?!",
+  "say": "いちぐんつぶした！まだ、さんぐんもいるの！？"
+ },
+  "st_sj_03_lzg_2": {
+  "settings": {
+   "style": 1.0,
+   "use_speaker_boost": true
+  },
+  "speaker": "03",
+  "tags": "[panting] [shouting] [desperate] [intense]",
+  "ja": "一群潰した！あと二群！",
+  "en": "Got a group! Two left!",
+  "say": "いちぐんつぶした！あとにぐん！"
+ },
+  "st_sj_03_lzg_1": {
+  "settings": {
+   "style": 1.0,
+   "use_speaker_boost": true
+  },
+  "speaker": "03",
+  "tags": "[panting] [shouting] [desperate] [intense]",
+  "ja": "最後の一群！これで終わらせる！",
+  "en": "Last group! Let's finish this!",
+  "say": "さいごのいちぐん！これで、おわらせる！"
+ },
+  "st_sj_01_kd_strike_a": {
+  "salt": "7",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "01",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "全機、攻める！最高速で、群れの上を抜けて、通過しながらレーザー級を撃て！地面には、降りるな！",
+   "en": "All units, we're going in hard! Full speed over the top of them, shoot the Laser-class on the pass and don't touch the ground!",
+   "say": "ぜんき、せめる！さいこうそくで、むれのうえをぬけて、つうかしながらレーザーきゅうをうて！じめんには、おりるな！",
+   "_doc": "The flight lead's kill doctrine call (KillDoctrine, scripts/kill_doctrine.gd): the AI lead picks STRIKE or GRIND on the approach and says it before the kill; a generated lead: data/pilot_pool.json map st_sj_0{n}_kd_<doctrine>_<a|b> -> sl_kd_<doctrine>."
+  },
+  "st_sj_01_kd_strike_b": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "01",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "入って、片付けて、出る！全機、速度を落とすな！一気にレーザー級を叩くよ！",
+   "en": "In, done, out! All units, don't slow down! We hit the Laser-class all at once!",
+   "say": "はいって、かたづけて、でる！ぜんき、そくどをおとすな！いっきにレーザーきゅうを、たたくよ！"
+  },
+  "st_sj_01_kd_grind_a": {
+  "salt": "4",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "01",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "全機、ゆっくり押すよ！群れの縁から距離を取って、隊形を保て！寄ってきた奴は落とす！",
+   "en": "All units, we push slowly! Keep your distance from the edge of the herd and hold the formation! Anything that gets close, we kill it!",
+   "say": "ぜんき、ゆっくりおすよ！むれのふちからきょりをとって、たいけいをたもて！よってきたやつは、おとす！"
+  },
+  "st_sj_01_kd_grind_b": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "01",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "全機、焦るな！急がず確実に押し込むよ！互いに援護して、一歩ずつ詰めて！",
+   "en": "All units, don't rush! Slow and sure, we push in! Cover each other and close in step by step!",
+   "say": "ぜんき、あせるな！いそがずかくじつに、おしこむよ！たがいにえんごして、いっぽずつつめて！"
+  },
+  "st_sj_01_kd_ack_strike": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "了解、速攻だね！付いていく！",
+   "en": "Copy, fast it is! Right behind you!",
+   "say": "りょうかい、そっこうだね！ついていく！"
+  },
+  "st_sj_01_kd_ack_grind": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "了解、じっくり行くよ！隊形は任せて！",
+   "en": "Copy, slow and steady! I'll hold the formation!",
+   "say": "りょうかい、じっくりいくよ！たいけいは、まかせて！"
+  },
+  "st_sj_02_kd_strike_a": {
+  "salt": "2",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "02",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "私が、指揮を執る！全機、最高速で突入！通過しながら、レーザー級を撃って！",
+   "en": "I'm taking command! All units, full speed in! Shoot the Laser-class on the pass!",
+   "say": "わたしが、しきをとる！ぜんき、さいこうそくでとつにゅう！つうかしながら、レーザーきゅうをうって！"
+  },
+  "st_sj_02_kd_strike_b": {
+  "salt": "3",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "02",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "隊長の分まで、速攻で決める！全機、私に続いて！地面には降りないで！",
+   "en": "For the captain's sake, we finish this fast! All units, follow me! Don't touch the ground!",
+   "say": "たいちょうのぶんまで、そっこうできめる！ぜんき、わたしにつづいて！じめんには、おりないで！"
+  },
+  "st_sj_02_kd_grind_a": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "02",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "私が、指揮を執る。全機、群れから距離を取って、隊形を保って！近づく敵は全部落とすわ！",
+   "en": "I'm taking command. All units, keep your distance from the herd and hold the formation! Anything that comes close, we kill it!",
+   "say": "わたしが、しきをとる。ぜんき、むれからきょりをとって、たいけいをたもって！ちかづくてきは、ぜんぶおとすわ！"
+  },
+  "st_sj_02_kd_grind_b": {
+  "salt": "0",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "02",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "もう誰も失わない！全機、慎重に押し込むわよ！互いに援護して！",
+   "en": "We lose no one else! All units, push in carefully! Cover each other!",
+   "say": "もうだれもうしなわない！ぜんき、しんちょうにおしこむわよ！たがいにえんごして！"
+  },
+  "st_sj_02_kd_ack_strike": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "02",
+   "tags": "[shouting] [urgent]",
+   "ja": "了解、全速で行く！",
+   "en": "Copy, going in fast!",
+   "say": "りょうかい、ぜんそくでいく！"
+  },
+  "st_sj_02_kd_ack_grind": {
+  "salt": "4",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "02",
+   "tags": "[shouting] [urgent]",
+   "ja": "了解、ゆっくり行く。側面は任せて！",
+   "en": "Copy, slow and steady. I've got your flank.",
+   "say": "りょうかい、ゆっくりいく。そくめんは、まかせて！"
+  },
+  "st_sj_03_kd_strike_a": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "03",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "指揮は私が執る！全機、全速で突っ込むの！通り抜けながら、レーザー級を撃って！",
+   "en": "I have command! All units, full speed straight in! Shoot the Laser-class as we pass!",
+   "say": "しきは、わたしがとる！ぜんき、ぜんそくでつっこむの！とおりぬけながら、レーザーきゅうをうって！"
+  },
+  "st_sj_03_kd_strike_b": {
+  "salt": "1",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "03",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "迷ってる暇は、ないの！全機、一気に突っ込んで！地面には、降りないで！",
+   "en": "No time to hesitate! All units, charge in all at once! Don't touch the ground!",
+   "say": "まよってるひまは、ないの！ぜんき、いっきにつっこんで！じめんには、おりないで！"
+  },
+  "st_sj_03_kd_grind_a": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "03",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "指揮は、私が執るわ！全機、群れから離れて、固まって進んで！寄ってくるのは、全部落とす！",
+   "en": "I'm in command! All units, stay back from the herd and advance together! Anything that comes close, shoot it down!",
+   "say": "しきは、わたしがとるわ！ぜんき、むれからはなれて、かたまってすすんで！よってくるのは、ぜんぶおとす！"
+  },
+  "st_sj_03_kd_grind_b": {
+  "salt": "1",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "03",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "焦らないで！ゆっくり、確実に押すの！誰も置いていかない！",
+   "en": "Don't rush! Slow and sure! Nobody gets left behind!",
+   "say": "あせらないで！ゆっくり、かくじつにおすの！だれもおいていかない！"
+  },
+  "st_sj_03_kd_ack_strike": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "03",
+   "tags": "[shouting] [urgent]",
+   "ja": "了解！突っ込む！",
+   "en": "Copy! Going in!",
+   "say": "りょうかい！つっこむ！"
+  },
+  "st_sj_03_kd_ack_grind": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "03",
+   "tags": "[shouting] [urgent]",
+   "ja": "了解、固まって進む！",
+   "en": "Copy, advancing together!",
+   "say": "りょうかい、かたまってすすむ！"
+  },
+  "st_sj_cp_lasers_down": {
+   "speaker": "CP",
+   "tags": "[urgent] [relieved] [crisp]",
+   "ja": "レーザー級、全滅を確認！空が開いた！",
+   "en": "All Laser-class confirmed down! The sky is open!",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_03_did": {
+   "speaker": "03",
+   "tags": "[breathless] [laughing]",
+   "ja": "やった…本当にやったの…？",
+   "en": "We did it... we actually did it...?"
+  },
+  "st_sj_cp_bombers": {
+   "speaker": "CP",
+   "tags": "[urgent] [crisp]",
+   "ja": "爆撃機、進入開始。安全線の南まで後退せよ。巻き込まれるな。",
+   "en": "The bombers are starting their run. Fall back south of the safe line, and don't get caught in the strike.",
+   "say": "ばくげきき、進入開始。安全線の南まで後退せよ。巻き込まれるな。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_01_out": {
+   "speaker": "01",
+   "tags": "[urgent] [firm]",
+   "ja": "全機、離脱！南へ、全速！",
+   "en": "All units, break off! South, flat out!",
+   "say": "ぜんき、離脱！南へ、全速！"
+  },
+  "st_sj_cp_bombs_good": {
+   "speaker": "CP",
+   "tags": "[crisp] [calm]",
+   "ja": "爆撃完了。目標地域の群れは消滅した。",
+   "en": "Bombing complete. The herds in the target area are gone.",
+   "say": "爆撃完了。目標地域のむれは消滅した。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_cp_payoff": {
+   "speaker": "CP",
+   "tags": "[urgent] [awed] [voice breaking with relief]",
+   "settings": {"style": 0.8, "use_speaker_boost": true},
+   "ja": "全爆撃機、攻撃成功！敵の前線が全域で燃えている、BETA数千が消えた！レーザー級を落としたおかげだ、よくやった！",
+   "en": "All bombers report hits! The whole enemy front is burning, thousands of BETA wiped out! That's because you took down the Laser-class. Well done!",
+   "say": "ぜん爆撃機、攻撃成功！敵の前線が全域で燃えている、ベータすうせんが消えた！レーザーきゅうを落としたおかげだ、よくやった！",
+   "_doc": "The payoff (exit_bomb_after / exit_comp_after): the carpet has taken the whole broad front (Bombing.start_carpet). CP, for once not cold."
+  },
+  "st_sj_01_payoff": {
+   "speaker": "01",
+   "settings": {"style": 1.0, "use_speaker_boost": true},
+   "tags": "[shouting] [breathless] [tearful] [fierce]",
+   "ja": "見て…前線が全部燃えてる！これが私たちの戦った意味だ…誰の死も、無駄じゃなかった！",
+   "en": "Look at that... the whole front's burning! That's what we fought for... nobody died in vain!",
+   "say": "見て…前線がぜんぶ燃えてる！これがわたしたちの戦った意味だ…だれの死も、むだじゃなかった！",
+   "_doc": "The SL after CP's payoff: the carpet seen from the line. A generated lead: data/pilot_pool.json (relief)."
+  },
+  "st_sj_03_gone": {
+   "speaker": "03",
+   "tags": "[quiet] [shaky]",
+   "ja": "…全部、消えちゃった。",
+   "en": "...All of it. Just gone."
+  },
+  "st_sj_cp_holdline": {
+   "speaker": "CP",
+   "tags": "[stern] [urgent]",
+   "ja": "爆撃機は来ない。防衛線まで後退し、交代が来るまで陣地を維持せよ。",
+   "en": "No bombers today. Fall back to the line and hold a position there until you're relieved.",
+   "say": "ばくげききは来ない。ぼうえいせんまで後退し、こうたいが来るまで陣地を維持せよ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_01_back": {
+   "speaker": "01",
+   "tags": "[firm] [tired]",
+   "ja": "聞いたわね。来た道を戻る。今度はあの人たちを守る番。",
+   "en": "You heard her. Back the way we came. This time we stand with them."
+  },
+  "st_sj_ln_here": {
+   "speaker": "LN",
+   "tags": "[shouting over gunfire] [fast] [fierce]",
+   "ja": "戦術機が戻ってきたぞォ！撃て、撃ちまくれ！",
+   "en": "The TSF are back! Fire, keep firing!",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "bed": "gunfire"
+  },
+  "st_sj_01_hold": {
+   "speaker": "01",
+   "tags": "[shouting] [commanding]",
+   "ja": "線の上に降りる！一体も通すな！",
+   "en": "Down on the line! Nothing gets through!"
+  },
+  "st_sj_01_intercept": {
+   "_doc": "The squad lead takes the flight out from a hold post to meet a formation rolling in (Story._icpt_tick, 2026-10-19). A generated SL says its 'engage' bark instead (data/pilot_pool.json map).",
+   "speaker": "01",
+   "tags": "[shouting] [commanding] [urgent]",
+   "ja": "来るぞ！全機、続け！前に出て迎え撃つ！",
+   "en": "Here they come! All units, on me! We meet them out front!"
+  },
+  "st_sj_ln_more": {
+   "speaker": "LN",
+   "tags": "[shouting over gunfire] [panicked] [fast]",
+   "ja": "二波目だ！右翼、右翼が持たん！",
+   "en": "Second wave! The right flank, it won't hold!",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "bed": "gunfire"
+  },
+  "st_sj_ln_relief30": {
+   "speaker": "LN",
+   "tags": "[shouting over gunfire] [fast]",
+   "ja": "交代部隊、あと三十秒！持ちこたえろ！",
+   "en": "Relief's thirty seconds out! Hold on!",
+   "say": "こうたい部隊、あとさんじゅうびょう！持ちこたえろ！",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "bed": "gunfire"
+  },
+  "st_sj_ln_relieved": {
+   "speaker": "LN",
+   "tags": "[gruff] [out of breath]",
+   "ja": "交代が着いた…助かった。帰っていいぞ。",
+   "en": "Relief's here... we owe you. Go home.",
+   "say": "こうたいが着いた…助かった。帰っていいぞ。",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "to": "flight",
+   "body": "gen",
+   "salt": "fl1"
+  },
+  "st_sj_01_ok": {
+   "speaker": "01",
+   "tags": "[tired] [calm]",
+   "ja": "…全機、生きてる？点呼。",
+   "en": "...Everyone still breathing? Sound off.",
+   "say": "…ぜんき、生きてる？点呼。"
+  },
+  "st_sj_ln_dry": {
+   "speaker": "LN",
+   "tags": "[gruff] [bitter] [fast]",
+   "ja": "弾切れか…分かった、下がれ。あとはこっちでやる。",
+   "en": "Out of rounds... fine. Get out of here. We'll handle it.",
+   "say": "たまぎれか…分かった、下がれ。あとはこっちでやる。",
+   "pace": 1.15,
+   "max_gap": 0.12
+  },
+  "st_sj_cp_compromised": {
+   "speaker": "CP",
+   "tags": "[urgent] [alarmed]",
+   "ja": "離脱点が危険！安全線にBETA群が出現した！石田の谷へ迂回せよ！爆弾は待たないぞ！",
+   "en": "Extraction's compromised! BETA on the safe line! Divert east to the Ishida valley! The bombs won't wait!",
+   "say": "離脱点が危険！安全線にBETA群が出現した！いしだの谷へうかいせよ！爆たまは待たないぞ！",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_03_kidding2": {
+   "speaker": "03",
+   "tags": "[shouting] [frantic]",
+   "ja": "どこから湧いたのよ！？",
+   "en": "Where did THEY come from?!"
+  },
+  "st_sj_01_east": {
+   "speaker": "01",
+   "tags": "[urgent] [commanding]",
+   "ja": "東へ！NOE、全速！遅れたら爆弾の下よ！",
+   "en": "East! NOE, flat out! Fall behind and you're under the bombs!",
+   "say": "東へ！エヌオーイー、全速！遅れたら爆弾の下よ！"
+  },
+  "st_sj_01_made": {
+   "speaker": "01",
+   "tags": "[breathless] [relieved]",
+   "ja": "…間に合った。全機、伏せて待機。",
+   "en": "...We made it. Everyone down and wait.",
+   "say": "…間に合った。ぜんき、伏せて待機。"
+  },
+  "st_sj_cp_helpline": {
+   "speaker": "CP",
+   "tags": "[stern] [urgent]",
+   "ja": "追加命令。中村防衛線が攻撃を受けている。弾が残っているなら、支援に向かえ。",
+   "en": "New orders. The Nakamura Line is under attack. If you've got rounds left, go and help them.",
+   "say": "追加命令。なかむらぼうえいせんが攻撃を受けている。たまが残っているなら、支援に向かえ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_cp_relief_3": {
+   "salt": "5103",
+   "speaker": "CP",
+   "tags": "[stern] [urgent]",
+   "ja": "交代の小隊が向かっている。到着まで三分。それまで防衛線を守れ。",
+   "en": "A relief flight is on its way, three minutes out. Hold the line until they get there.",
+   "say": "交代の小隊が向かっている。到着まで三分。それまで防衛線を守れ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "THE RELIEF FLIGHT (scripts/relief_flight.gd, the Developer's LASERJAGD notes 2026-10-22 #5): CP's ETA (the minutes rounded), late, a machine short, none at all (S grade), on station. Said by the relief cue on every machine."
+  },
+  "st_sj_cp_relief_4": {
+   "speaker": "CP",
+   "tags": "[stern] [urgent]",
+   "ja": "交代の小隊が向かっている。到着まで四分。それまで防衛線を守れ。",
+   "en": "A relief flight is on its way, four minutes out. Hold the line until they get there.",
+   "say": "こうたいのしょうたいが向かっている。とうちゃくまでよんぷん。それまでぼうえいせんを守れ。",
+   "to": "flight",
+   "self_id": true,
+   "salt": "2",
+   "body": "gen"
+  },
+  "st_sj_cp_relief_5": {
+   "speaker": "CP",
+   "tags": "[stern] [urgent]",
+   "ja": "交代の小隊が向かっている。到着まで五分。それまで防衛線を守れ。",
+   "en": "A relief flight is on its way, five minutes out. Hold the line until they get there.",
+   "say": "交代の小隊が向かっている。到着までごふん。それまで防衛線を守れ。",
+   "to": "flight",
+   "self_id": true,
+   "salt": "335832",
+   "body": "gen"
+  },
+  "st_sj_cp_relief_late": {
+   "speaker": "CP",
+   "tags": "[urgent] [strained] [tense]",
+   "ja": "交代の小隊が遅れている！少なくともあと一分！持ちこたえろ！",
+   "en": "The relief flight's been held up! Another minute at least! Hold on!",
+   "say": "こうたいのしょうたいが遅れている！すくなくとも、あといっぷん！持ちこたえろ！",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "urgent"
+  },
+  "st_sj_cp_relief_short": {
+   "speaker": "CP",
+   "tags": "[grim] [tense]",
+   "ja": "交代の小隊は途中で一機失った。三機で向かっている。",
+   "en": "The relief flight lost a machine on the way in, but the other three are still coming.",
+   "say": "交代の小隊は途中で一機失った。三機で向かっている。",
+   "to": "flight",
+   "self_id": true,
+   "salt": "25103",
+   "body": "gen"
+  },
+  "st_sj_cp_relief_none": {
+   "speaker": "CP",
+   "tags": "[grim] [stern]",
+   "ja": "送れる交代部隊はない。全小隊が出払っている。持ちこたえられるだけ持ちこたえろ。",
+   "en": "There's no relief to send, because every flight is out. Hold on for as long as you can.",
+   "say": "送れるこうたいぶたいはない。ぜんしょうたいがではらっている。持ちこたえられるだけ持ちこたえろ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_cp_relief_on": {
+   "speaker": "CP",
+   "tags": "[urgent] [relieved] [crisp]",
+   "ja": "交代部隊が防衛線に到着した。引き継いで、後退しろ。",
+   "en": "The relief is on the line. Hand it over and pull back.",
+   "say": "こうたいぶたいが、ぼうえいせんに到着した。引き継いで、こうたいしろ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_cp_relief_1": {
+   "speaker": "CP",
+   "tags": "[stern] [urgent]",
+   "ja": "交代の小隊が向かっている。到着まで一分。それまで防衛線を守れ！",
+   "en": "A relief flight is on its way, a minute out. Hold the line until they get there!",
+   "say": "こうたいのしょうたいが向かっている。到着まで、いっぷん。それまで防衛線を守れ！",
+   "to": "flight",
+   "self_id": true,
+   "salt": "4",
+   "body": "gen",
+   "_doc": "THE RELIEF FLIGHT in a timed hold (relief.json timed_hold: the hold about two minutes, the Developer's report 2026-10-25 #16): a minute or two out (st_sj_cp_relief_<minutes>, rounded)."
+  },
+  "st_sj_cp_relief_2": {
+   "speaker": "CP",
+   "tags": "[stern] [urgent]",
+   "ja": "交代の小隊が向かっている。到着まで二分。それまで防衛線を守れ！",
+   "en": "A relief flight is on its way, two minutes out. Hold the line until they get there!",
+   "say": "こうたいのしょうたいが向かっている。到着まで、にふん。それまで防衛線を守れ！",
+   "to": "flight",
+   "self_id": true,
+   "salt": "5",
+   "body": "gen"
+  },
+  "st_sj_cp_relief_join": {
+   "speaker": "CP",
+   "tags": "[urgent] [relieved] [crisp]",
+   "ja": "交代の小隊が防衛線に着いた！爆撃隊が抜けるまで、一緒に持ちこたえろ！",
+   "en": "The relief flight's on the line with you! Hold together until the bombers are through!",
+   "say": "こうたいのしょうたいが防衛線に着いた！ばくげきたいが抜けるまで、一緒に持ちこたえろ！",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "THE RELIEF FLIGHT in a timed hold (relief.json's timed_hold on_line, the Developer's LASERJAGD report 2026-10-25 #9): on station the flight stays on the line with them till the bombers come (st_sj_cp_relief_on's 'pull back' is the HELP THE LINE hold's)."
+  },
+  "st_sj_cp_helpline_g": {
+   "speaker": "CP",
+   "tags": "[stern] [urgent]",
+   "ja": "追加命令。防衛線が攻撃を受けている。弾が残っているなら、支援に向かえ。",
+   "en": "New orders. The line is under attack. If you've got rounds left, go and help them.",
+   "say": "追加命令。ぼうえいせんが攻撃を受けている。たまが残っているなら、支援に向かえ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_cp_belay": {
+   "_doc": "HELP THE LINE belayed (extra_help_belay): the wave the flight was sent to is gone before it got there (the Developer 2026-10-23 #3). Free-form (no callsign call): CP to everyone.",
+   "speaker": "CP",
+   "tags": "[crisp] [firm] [fast]",
+   "ja": "全機、こちらCP。先の命令は取り消す。防衛線は持ちこたえた、押し返したそうだ。帰投せよ。",
+   "en": "All units, CP. Belay that order: the line's holding, they've pushed them back. Return to base.",
+   "say": "ぜんき、こちらシーピー。先の命令は取り消す。ぼうえいせんは持ちこたえた、押し返したそうだ。きとうせよ。"
+  },
+  "st_sj_ln_help": {
+   "speaker": "LN",
+   "tags": "[shouting over gunfire] [desperate] [fast]",
+   "ja": "誰でもいい、支援を！もう持たない！",
+   "en": "Anyone, we need support! We can't hold!",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "bed": "gunfire"
+  },
+  "st_sj_01_help": {
+   "speaker": "01",
+   "tags": "[determined] [firm]",
+   "ja": "行くわよ。今度は素通りしない。",
+   "en": "Let's go. This time we don't fly past."
+  },
+  "st_sj_ln_thanks": {
+   "speaker": "LN",
+   "tags": "[gruff] [out of breath] [hoarse]",
+   "ja": "…押し返した。礼を言う。次は最初から来てくれ。",
+   "en": "...We pushed them back. Thank you. Next time, come at the start.",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "to": "flight",
+   "body": "gen",
+   "salt": "fl1"
+  },
+  "st_sj_01_rtb": {
+   "speaker": "01",
+   "tags": "[tired] [calm]",
+   "ja": "全機、帰投する。私に続け。",
+   "en": "All units, we're going home. On me.",
+   "say": "ぜんき、きとうする。私に続け。"
+  },
+  "st_sj_cp_rtb": {
+   "speaker": "CP",
+   "tags": "[calm] [crisp]",
+   "ja": "了解、帰投を許可する。よくやった。",
+   "en": "Copy, you're cleared home. Good work.",
+   "say": "了解、きとうを許可する。よくやった。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_02_home": {
+   "speaker": "02",
+   "tags": "[tired] [quiet]",
+   "ja": "…帰ったら、まず寝る。",
+   "en": "...First thing when we're back, I'm sleeping."
+  },
+  "st_sj_03_home": {
+   "speaker": "03",
+   "tags": "[tired] [shaky] [laughing]",
+   "ja": "生きてる…まだ生きてるよ…",
+   "en": "Alive... we're still alive..."
+  },
+  "st_sj_cp_abort": {
+   "speaker": "CP",
+   "tags": "[grim] [urgent]",
+   "ja": "作戦中止。全機、帰投せよ。…このレーザー級は、次の部隊に回す。",
+   "en": "The hunt's off. All units, RTB. ...These Laser-class are someone else's job now.",
+   "say": "作戦中止。ぜんき、きとうせよ。…このレーザー級は、次の部隊に回す。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_03_abort": {
+   "speaker": "03",
+   "tags": "[bitter] [shaky]",
+   "ja": "ここまで来て、手ぶらで帰るの…？",
+   "en": "All this way, and we go home with nothing...?"
+  },
+  "st_sj_01_joker": {
+   "speaker": "01",
+   "tags": "[focused] [firm]",
+   "ja": "ジョーカー燃料。もう余裕はない、ホバーは控えて。",
+   "en": "Joker fuel. No more margin: go easy on the hover."
+  },
+  "st_sj_cp_joker": {
+   "speaker": "CP",
+   "tags": "[crisp] [stern]",
+   "ja": "ジョーカー燃料に達した機がある。推進剤を節約せよ。",
+   "en": "One of you is at joker fuel. Save your propellant.",
+   "say": "ジョーカー燃料に達した機がある。すいしんざいを節約せよ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_01_bingo": {
+   "speaker": "01",
+   "tags": "[urgent] [firm] [shouting]",
+   "ja": "ビンゴ燃料！これ以上は帰れなくなる。全機、撤退！",
+   "en": "Bingo fuel! Any more and we don't get home. All units, withdraw!",
+   "say": "ビンゴ燃料！これ以上は帰れなくなる。ぜんき、てったい！"
+  },
+  "st_sj_01_winchester": {
+   "speaker": "01",
+   "tags": "[urgent] [frustrated] [shouting]",
+   "ja": "弾がない、これじゃ戦えない！無意味よ、全機撤退！",
+   "en": "We're out of rounds, we can't fight like this! It's pointless: all units, withdraw!",
+   "say": "たまがない、これじゃ戦えない！無意味よ、ぜんきてったい！"
+  },
+  "st_sj_01_recall": {
+   "speaker": "01",
+   "tags": "[urgent] [firm]",
+   "ja": "全機、撤退する！私に続け！",
+   "en": "All units, we're pulling out! On me!",
+   "say": "ぜんき、てったいする！私に続け！"
+  },
+  "st_sj_cp_bingo": {
+   "speaker": "CP",
+   "tags": "[stern] [urgent]",
+   "ja": "そちらの推進剤はビンゴだ。作戦を中止し、帰投せよ。",
+   "en": "Your flight is at bingo fuel. Abort and RTB.",
+   "say": "そちらのすいしんざいはビンゴだ。作戦を中止し、きとうせよ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_cp_winchester": {
+   "speaker": "CP",
+   "tags": "[stern] [urgent]",
+   "ja": "弾切れの部隊を置いておく意味はない。帰投せよ。",
+   "en": "There's no point keeping a flight out there with no rounds. RTB.",
+   "say": "たまぎれの部隊を置いておく意味はない。きとうせよ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_cp_ack_rtb": {
+   "speaker": "CP",
+   "tags": "[crisp] [stern]",
+   "ja": "了解。撤退を承認する。帰投せよ。",
+   "en": "Copy, withdrawal approved. Come on home.",
+   "say": "了解。てったいを承認する。きとうせよ。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_01_form_a": {
+   "speaker": "01",
+   "tags": "[firm] [calm]",
+   "ja": "離れすぎ。隊列に戻って。",
+   "en": "You're too far out. Back in formation.",
+   "to": "player",
+   "body": "gen"
+  },
+  "st_sj_01_form_b": {
+   "speaker": "01",
+   "tags": "[urgent] [sharp]",
+   "ja": "遅れてる！今すぐ戻りなさい！",
+   "en": "You're falling behind! Back in, now!",
+   "to": "player",
+   "body": "gen"
+  },
+  "st_sj_01_form_c": {
+   "speaker": "01",
+   "tags": "[angry] [shouting]",
+   "ja": "最後の警告よ！隊列に戻らないなら、こっちで引っ張る！",
+   "en": "Last warning! Get back in formation or I take your machine!",
+   "to": "player",
+   "body": "gen"
+  },
+  "st_sj_01_slave": {
+   "speaker": "01",
+   "tags": "[cold] [firm]",
+   "ja": "遠隔操縦に切り替える。黙って乗ってなさい。",
+   "en": "Switching you to remote. Sit tight and keep quiet.",
+   "to": "player",
+   "body": "gen"
+  },
+  "st_sj_ln_quiet_g": {
+   "speaker": "LN",
+   "tags": "[gruff] [tense]",
+   "ja": "正面に大群が集まってる。谷じゅう奴らで埋まってるぞ。早くレーザー級を片付けてくれ、いつまでも持ちこたえられん。",
+   "en": "There's a huge horde massing out front, the whole valley's crawling with them. Get those lasers down fast, we can't hold this forever.",
+   "to": "flight",
+   "body": "gen",
+   "salt": "fl1"
+  },
+  "st_sj_cp_compromised_g": {
+   "speaker": "CP",
+   "tags": "[urgent] [alarmed]",
+   "ja": "離脱点が危険！安全線にBETA群が出現した！予備の離脱点へ迂回せよ！爆弾は待たないぞ！",
+   "en": "Extraction's compromised! BETA on the safe line! Divert to the alternate! The bombs won't wait!",
+   "say": "離脱点が危険！安全線にBETA群が出現した！予備の離脱点へうかいせよ！爆たまは待たないぞ！",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_cp_launch_pad_g": {
+   "speaker": "CP",
+   "tags": "[crisp] [calm] [firm]",
+   "ja": "発進を許可する。前線まで長い距離だ、NOEで行け。推進剤を無駄にするな。",
+   "en": "You're cleared to launch. It's a long way to the line and NOE all the way, so don't waste your propellant.",
+   "say": "発進を許可する。前線まで長い距離だ、エヌオーイーで行け。すいしんざいを無駄にするな。",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen"
+  },
+  "st_sj_03_long_g": {
+   "speaker": "03",
+   "tags": "[tense] [fast]",
+   "ja": "こんな距離を這って行くのかよ…着く前に燃料切れになるって。",
+   "en": "All that way crawling on the deck... we'll be out of fuel before we get there."
+  },
+  "st_sj_01_divert_g": {
+   "speaker": "01",
+   "tags": "[urgent] [commanding]",
+   "ja": "迂回する！NOE、全速！遅れたら爆弾の下よ！",
+   "en": "We divert! NOE, flat out! Fall behind and you're under the bombs!",
+   "say": "うかいする！エヌオーイー、全速！遅れたら爆弾の下よ！"
+  },
+  "st_sj_cp_grade_victory": {
+   "speaker": "CP",
+   "tags": "[calm] [crisp]",
+   "ja": "作戦成功。損害なし。…よくやった。",
+   "en": "Mission complete, with no losses. ...Well done."
+  },
+  "st_sj_cp_grade_pyrrhic": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "目標は達成した。…だが、帰ってこなかった者がいる。",
+   "en": "The objective is complete. ...Not everyone came back."
+  },
+  "st_sj_cp_grade_pyrrhic_civ": {
+   "_doc": "REFUGEE EXTRACTION, every pilot back but the town not all out (StorySortie.grade_line): says it's the civilians, not the pilots.",
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "目標は達成した。全機帰還。…だが、町の全員は救えなかった。",
+   "en": "The objective is complete. All pilots are back. ...But we couldn't get everyone out of that town.",
+   "say": "もくひょうはたっせいした。ぜんききかん。…だが、まちのぜんいんはすくえなかった。"
+  },
+  "st_sj_cp_grade_pyrrhic_both": {
+   "salt": "35832",
+   "_doc": "REFUGEE EXTRACTION, pilots lost and the town not all out (StorySortie.grade_line).",
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "目標は達成した。…だが、仲間を失った。町の人々も、全員は救えなかった。",
+   "en": "The objective is complete. ...But we lost pilots. And not everyone got out of that town.",
+   "say": "目標は達成した。…だが、仲間を失った。町の人々も、全員は救えなかった。"
+  },
+  "st_sj_cp_grade_victory_civ": {
+   "_doc": "REFUGEE EXTRACTION, a VICTORY (the town over its mark, every pilot back) with people still lost: never 'no losses' (StorySortie.grade_line).",
+   "speaker": "CP",
+   "tags": "[calm] [crisp]",
+   "ja": "作戦成功。全機帰還。…全員は救えなかったが、よくやった。",
+   "en": "Mission complete, and all units are back. ...We couldn't save them all, but well done.",
+   "say": "さくせんせいこう。ぜんききかん。…ぜんいんはすくえなかったが、よくやった。"
+  },
+  "st_sj_cp_grade_pyrrhic_hit": {
+   "_doc": "SEARCH AND DESTROY, every pilot back but a group reached a place first (a town, the convoy: the hunt's short): the people out there, never 'not everyone came back' (StorySortie.grade_line_for, the Developer 2026-10-19 #17).",
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "目標は達成した。全機帰還。…だが、間に合わなかった場所がある。",
+   "en": "The objective is complete. All pilots are back. ...But we didn't reach everyone in time.",
+   "say": "もくひょうはたっせいした。ぜんききかん。…だが、まにあわなかったばしょがある。"
+  },
+  "st_sj_cp_grade_pyrrhic_hit_both": {
+   "_doc": "SEARCH AND DESTROY, pilots lost and a place hit too (StorySortie.grade_line_for).",
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "目標は達成した。…だが、パイロットを失った。間に合わなかった場所もある。",
+   "en": "The objective is complete. ...But we lost pilots. And we didn't reach everyone in time.",
+   "say": "もくひょうは、たっせいした。…だが、パイロットをうしなった。まにあわなかったばしょもある。"
+  },
+  "st_sj_cp_grade_pyrrhic_short": {
+   "_doc": "Any sortie graded PYRRHIC on its short with every pilot back (StorySortie.grade_line_for's last resort): never 'not everyone came back'.",
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "目標は達成した。全機帰還。…だが、完全な勝利とは言えない。",
+   "en": "The objective is complete. All pilots are back. ...But it's not a clean win.",
+   "say": "もくひょうはたっせいした。ぜんききかん。…だが、かんぜんなしょうりとはいえない。"
+  },
+  "st_sj_cp_grade_withdrawn": {
+   "speaker": "CP",
+   "tags": "[cold] [stern]",
+   "ja": "作戦は失敗した。撤退を確認。…次がある。",
+   "en": "The mission has failed, and your withdrawal is confirmed. ...There'll be another.",
+   "say": "作戦は失敗した。てったいを確認。…次がある。"
+  },
+  "st_sj_cp_grade_loss": {
+   "speaker": "CP",
+   "tags": "[grim] [cold]",
+   "ja": "…全機、シグナルロスト。作戦は失敗した。",
+   "en": "...All signals lost. The mission has failed.",
+   "say": "…ぜんき、シグナルロスト。作戦は失敗した。"
+  },
+  "st_sj_aa_cp_report": {
+   "speaker": "CP",
+   "tags": "[urgent] [tense] [fast]",
+   "ja": "状況を報告せよ！どうなっている！？",
+   "en": "Report! What's your status?!",
+   "say": "じょうきょうを報告せよ！どうなっている！？",
+   "to": "all",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "urgent"
+  },
+  "st_sj_aa_cp_call1": {
+   "speaker": "CP",
+   "tags": "[urgent] [strained]",
+   "ja": "応答せよ…応答しろ！聞こえるか！？",
+   "en": "Report... Respond! Do you read?!",
+   "say": "おうとうせよ…おうとうしろ！聞こえるか！？",
+   "to": "slot:1",
+   "self_id": false,
+   "body": "gen",
+   "intensity": "urgent"
+  },
+  "st_sj_aa_cp_call2": {
+   "speaker": "CP",
+   "tags": "[urgent] [strained]",
+   "ja": "応答せよ…応答しろ！聞こえるか！？",
+   "en": "Report... Respond! Do you read?!",
+   "say": "おうとうせよ…おうとうしろ！聞こえるか！？",
+   "to": "slot:2",
+   "self_id": false,
+   "body": "gen",
+   "intensity": "urgent"
+  },
+  "st_sj_aa_cp_call3": {
+   "speaker": "CP",
+   "tags": "[urgent] [strained]",
+   "ja": "応答せよ…応答しろ！聞こえるか！？",
+   "en": "Report... Respond! Do you read?!",
+   "say": "おうとうせよ…おうとうしろ！聞こえるか！？",
+   "to": "slot:3",
+   "self_id": false,
+   "body": "gen",
+   "intensity": "urgent"
+  },
+  "st_sj_aa_cp_lost1": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…シグナルロスト。",
+   "en": "...Signal lost.",
+   "say": "…シグナルロスト。",
+   "to": "slot:1",
+   "self_id": false,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "st_sj_aa_cp_lost2": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…シグナルロスト。",
+   "en": "...Signal lost.",
+   "say": "…シグナルロスト。",
+   "to": "slot:2",
+   "self_id": false,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "st_sj_aa_cp_lost3": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "…シグナルロスト。",
+   "en": "...Signal lost.",
+   "say": "…シグナルロスト。",
+   "to": "slot:3",
+   "self_id": false,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "st_sj_aa_cp_across": {
+   "speaker": "CP",
+   "tags": "[tired] [grim] [quiet]",
+   "ja": "生存機、防衛線を越えた。…収容してやれ。",
+   "en": "The survivors are back across the line. ...Bring them in.",
+   "say": "せいぞんき、ぼうえいせんを越えた。…しゅうようしてやれ。"
+  },
+  "st_sj_aa_cp_nobody": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet] [cold]",
+   "ja": "…応答なし。誰も答えない。…全機喪失と記録しろ。",
+   "en": "...Nothing. Nobody's answering. ...Log the flight as lost.",
+   "say": "…おうとうなし。誰も答えない。…ぜんき、そうしつと記録しろ。"
+  },
+  "st_sj_aa_01_press": {
+   "speaker": "01",
+   "tags": "[shouting] [furious] [determined]",
+   "ja": "だめ、引かない！最後までやる！フォーを無駄死にさせない！",
+   "en": "No, we don't pull back! We finish it! Four does NOT die for nothing!",
+   "say": "だめ、引かない！最後までやる！フォーをむだじにさせない！"
+  },
+  "st_sj_aa_02_press": {
+   "speaker": "02",
+   "tags": "[cold] [quiet] [intense] [grieving]",
+   "ja": "…いいえ。最後までやる。フォーのために。",
+   "en": "...No. We finish it. For Four.",
+   "say": "…いいえ。さいごまでやる。フォーのために。"
+  },
+  "st_sj_aa_03_press": {
+   "speaker": "03",
+   "tags": "[shouting] [crying] [furious]",
+   "ja": "撤退なんかするもんか！フォーのためにやるんだ！行くよ！",
+   "en": "Screw falling back! We do this for Four! GO!",
+   "say": "てったいなんかするもんか！フォーのためにやるんだ！行くよ！"
+  },
+  "st_sj_aa_02_fallback": {
+   "speaker": "02",
+   "tags": "[urgent] [shouting] [strained]",
+   "ja": "離脱する！防衛線まで後退、私から離れないで！",
+   "en": "We're breaking off! Falling back to the line, stay with me!",
+   "say": "りだつする！ぼうえいせんまで後退、私から離れないで！"
+  },
+  "st_sj_aa_03_fallback": {
+   "speaker": "03",
+   "tags": "[panicked] [shouting] [fast]",
+   "ja": "離脱！防衛線まで下がるよ、急いで、急いで！",
+   "en": "Breaking off! Back to the line, go, GO!",
+   "say": "りだつ！ぼうえいせんまで下がるよ、急いで、急いで！"
+  },
+  "st_sj_02_gonow": {
+   "speaker": "02",
+   "tags": "[shouting] [urgent] [commanding]",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "ja": "再充填中！今よ、全機突入！",
+   "en": "They're recharging! Now! All units, go!",
+   "say": "さいじゅうてん中！今よ、ぜんき突入！",
+   "_doc": "The recharge window, called by the flight lead only (StorySortie.sl_window; the Developer, 2026-10-10: 'it's your window, that should be the SL'): slot 01, or the acting lead 02 / 03 when 01 is down. CP's st_sj_cp_window is out of play (kept on disk)."
+  },
+  "st_sj_03_gonow": {
+   "speaker": "03",
+   "tags": "[shouting] [urgent] [desperate]",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "ja": "再充填してる！今、今だよ！みんな、行って！",
+   "en": "They're recharging! Now, now! Everyone, GO!",
+   "say": "さいじゅうてんしてる！今、今だよ！みんな、行って！"
+  },
+  "st_sj_cp_firemission_go": {
+   "speaker": "CP",
+   "tags": "[urgent] [crisp] [fast] [commanding] [firm]",
+   "ja": "レーザー級の群れに砲撃！突入に合わせる！着弾はお前たちの直前だ、低く、そのまま来い！",
+   "en": "Fire mission on the wave, timed to your run! Rounds land just ahead of you. Stay low, keep coming!",
+   "say": "レーザー級のむれに、ほうげき！突入に合わせる！ちゃくだんは、お前たちの直前だ。低く、そのまま来い！",
+   "_doc": "The fire mission called on the way in (StorySortie._fire_watch: the flight's ETA to the wave against the shells' flight time), so the shells land a little before the flight arrives (the Developer, 2026-10-10: 'the artillery should start earlier so it arrives a bit before you do').",
+   "pace": 1.15
+  },
+  "st_sj_cp_firemission_al_go": {
+   "speaker": "CP",
+   "tags": "[urgent] [crisp] [fast] [commanding] [firm]",
+   "ja": "砲撃開始！先にAL弾、続いて榴弾！突入に合わせる、低く来い！",
+   "en": "Fire mission! AL rounds first, then high explosive! Timed to your run, stay low!",
+   "say": "ほうげき開始！先にエーエルだん、続いてりゅうだん！突入に合わせる、低く来い！",
+   "pace": 1.15
+  },
+  "st_sj_cp_wave_line": {
+   "speaker": "CP",
+   "tags": "[urgent] [crisp] [fast] [commanding] [firm]",
+   "ja": "レーザー級の群れが防衛線に到達した！防衛線が攻撃を受けている！時間をかければ、それだけ兵が死ぬぞ！",
+   "en": "The Laser-class wave has reached the line! The line's under attack! Every minute you lose, they lose men!",
+   "say": "レーザー級のむれが、ぼうえいせんに到達した！ぼうえいせんが攻撃を受けている！時間をかければ、それだけ兵が死ぬぞ！",
+   "_doc": "The march (Story._march_tick): a flight that dawdles lets the wave reach the army's line; it assaults it (StorySortie.wave_at_line, with the line's st_sj_ln_engaged)."
+  },
+  "st_sj_wd_01_clean": {
+   "speaker": "01",
+   "tags": "[tired] [warm] [relieved]",
+   "ja": "全機、よくやった。今日は誰も欠けてない。…慣れないでね。",
+   "en": "Good flying, all of you. Nobody's missing today. ...Don't get used to it.",
+   "say": "ぜんき、よくやった。今日は誰も欠けてない。…慣れないでね。",
+   "_doc": "The way home (StorySortie._winddown_start): the outcome's lines, one by one when the air's clear: clean (the objective done, nobody lost), loss (someone's gone), withdraw (failed or abandoned). A generated pilot says them in their own voice (data/pilot_pool.json map st_sj_wd_0{n}_<outcome> -> wd_<outcome>; after a loss a generated wingmate names the dead: wd_named)."
+  },
+  "st_sj_wd_02_clean": {
+   "speaker": "02",
+   "tags": "[calm] [tired] [quietly relieved]",
+   "ja": "四機そろって帰還…それだけで十分よ。毎回これがいい。",
+   "en": "All four of us going home... that's enough. I'll take that every time."
+  },
+  "st_sj_wd_03_clean": {
+   "speaker": "03",
+   "tags": "[laughing] [breathless] [relieved]",
+   "ja": "帰ったら食堂のもの全部食べる！全部だよ、全部！",
+   "en": "When we're back I'm eating everything in the mess! Everything, I mean it!"
+  },
+  "st_sj_wd_01_loss": {
+   "speaker": "01",
+   "tags": "[quiet] [controlled] [grieving]",
+   "ja": "…間を詰めて。隊列の穴を埋めなさい。…帰るわよ。",
+   "en": "...Close it up. Fill the gap in the formation. ...We're going home.",
+   "say": "…間をつめて。たいれつの穴を埋めなさい。…帰るわよ。"
+  },
+  "st_sj_wd_02_loss": {
+   "speaker": "02",
+   "tags": "[quiet] [hollow] [grieving]",
+   "ja": "…レーダーで、あの子の位置を探しちゃう。…空っぽなのに。",
+   "en": "...I keep looking for their slot on the scope. ...It's just empty."
+  },
+  "st_sj_wd_03_loss": {
+   "speaker": "03",
+   "tags": "[crying] [quiet] [shaky]",
+   "ja": "すぐ隣にいたのに…ほんとに、すぐ隣に…なのに、もういない…",
+   "en": "They were right there... right beside me... and now they're just gone..."
+  },
+  "st_sj_wd_01_withdraw": {
+   "speaker": "01",
+   "tags": "[bitter] [controlled] [tired]",
+   "ja": "何も得ずに帰る。…覚えておきなさい。必ず戻って、終わらせる。",
+   "en": "We go home with nothing. ...Remember this. We come back, and we finish it.",
+   "say": "何もえずに帰る。…覚えておきなさい。必ず戻って、終わらせる。"
+  },
+  "st_sj_wd_02_withdraw": {
+   "speaker": "02",
+   "tags": "[cold] [bitter] [quiet]",
+   "ja": "はっきり言うわ。私たちは逃げた。…そのつけは、誰か他の人が払う。",
+   "en": "Let's call it what it is. We ran. ...Someone else pays for it now."
+  },
+  "st_sj_wd_03_withdraw": {
+   "speaker": "03",
+   "tags": "[frustrated] [shaky] [angry]",
+   "ja": "あれだけ怖い思いして…何もなし？全部、無駄だったの！？",
+   "en": "All that, for nothing...? All that fear, for NOTHING?!"
+  },
+  "st_sj_cp_late": {
+   "salt": 3,
+   "_doc": "EXIT delayed (exit_dl): the hunt done, the strike package held up. The countdown it names is the hold's timer (180 s).",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [angry] [fast]",
+   "ja": "全機、こちらCP！攻撃隊が遅れている、まだ給油中だ！防衛線まで後退して持ちこたえろ！あと三分！",
+   "en": "All units, CP! The strike package is delayed, they're still refuelling! Fall back to the line and hold it! Three more minutes!",
+   "say": "全機、こちらシーピー！攻撃隊が遅れている、まだ給油中だ！防衛線まで後退して持ちこたえろ！あと三分！"
+  },
+  "st_sj_cp_slip": {
+   "salt": 3,
+   "_doc": "EXIT delayed, the slip (exit_dl_slip, a seeded even chance at 40 s left): two more minutes (the slip beat's 120 s).",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "speaker": "CP",
+   "tags": "[shouting] [furious] [fast]",
+   "ja": "CPより全機！攻撃隊が別任務に回された、また遅れる！あと二分！防衛線を死守しろ！",
+   "en": "CP to all units! The package has been re-tasked, they're late again! Two more minutes! Hold the line!",
+   "say": "シーピーより全機！攻撃隊が別任務に回された、また遅れる！あと二分！防衛線を死守しろ！"
+  },
+  "st_sj_cp_pkg_down": {
+   "salt": 3,
+   "_doc": "EXIT shotdown / straggler: the first package lased out of the sky (after the strike lead's last call).",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "speaker": "CP",
+   "tags": "[shouting] [alarmed] [urgent] [fast]",
+   "settings": {"style": 0.9, "use_speaker_boost": true},
+   "ja": "攻撃隊が撃墜された！繰り返す、爆撃機が落とされた！敵の後方からレーザー照射！",
+   "en": "Strike package is down! Repeat, the bombers are down! Laser fire from behind their lines!",
+   "say": "攻撃隊が撃墜された！繰り返す、爆撃機が落とされた！敵の後方からレーザー照射！"
+  },
+  "st_sj_cp_pkg_new": {
+   "salt": 3,
+   "_doc": "EXIT shotdown: the second package (the hold's 210 s after the fall-back: ~four minutes) and why the convoy is coming.",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [fierce] [fast]",
+   "ja": "新しい攻撃隊が発進する、到着まで四分！低空で迂回してくる！防衛線を守れ！補給輸送隊をそちらへ送る、そこで補給しろ！",
+   "en": "New package launching, ETA four minutes! They'll come in low, round it! Hold the line! A supply convoy is on its way up to rearm you!",
+   "say": "新しい攻撃隊が発進する、到着まで四分！低空で迂回してくる！防衛線を守れ！補給輸送隊をそちらへ送る、そこで補給しろ！"
+  },
+  "st_sj_cp_straggler": {
+   "salt": 3,
+   "_doc": "EXIT straggler: the shooter is a group the hunt never knew of: hunt it (place-free: both zones).",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "speaker": "CP",
+   "tags": "[shouting] [furious] [urgent] [fast]",
+   "ja": "把握していなかったレーザー級の群だ！そいつが爆撃機を落とした！見つけて潰せ！奴が生きている限り、次の攻撃隊は入れない！",
+   "en": "A Laser-class group we never knew was there! It got the bombers! Find it and kill it! The next package can't come in while it lives!",
+   "say": "把握していなかったレーザー級の群だ！そいつが爆撃機を落とした！見つけて潰せ！奴が生きている限り、次の攻撃隊は入れない！"
+  },
+  "st_sj_cp_straggler_down": {
+   "salt": 3,
+   "_doc": "EXIT straggler: the shooter dead, the second package cleared in (80 s): get back past the extraction point.",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [fierce] [fast]",
+   "ja": "それで最後だ！第二攻撃隊の進入を許可、到着まで八十秒！今すぐ離脱点の南へ戻れ！",
+   "en": "That's the last of them! Second package is cleared in, eighty seconds! Get back south of the extraction point, now!",
+   "say": "それで最後だ！第二攻撃隊の進入を許可、到着まで八十秒！今すぐ離脱点の南へ戻れ！"
+  },
+  "st_sj_cp_rs_late": {
+   "salt": 3,
+   "_doc": "EXIT resupply (the long delay): the plan in one call: the bombers late, hold the line till they come, the convoy rearms you there.",
+   "speaker": "CP",
+   "tags": "[stern] [urgent] [fast] [clipped]",
+   "ja": "全機、こちらCP。攻撃隊の到着はまだ先だ、再武装中。防衛線まで後退し、到着まで守れ。補給輸送隊をそこへ送る。",
+   "en": "All units, this is CP. The bombers are a long way off yet, they're re-arming. Fall back to the line and hold it till they come. A supply convoy is coming up to rearm you there.",
+   "say": "全機、こちらシーピー。攻撃隊の到着はまだ先だ、再武装中。防衛線まで後退し、到着まで守れ。補給輸送隊をそこへ送る。"
+  },
+  "st_sj_cp_cleared": {
+   "salt": 3,
+   "_doc": "The payoff: CP clears the run on the whole valley (after the strike lead's check-in).",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "speaker": "CP",
+   "tags": "[shouting] [fierce] [commanding] [fast]",
+   "ja": "攻撃隊長機、こちらCP！攻撃を許可する！離脱点より北、谷ごと全部焼き払え！",
+   "en": "Strike lead, CP! You are cleared hot! Everything north of the extraction point, the whole valley, burn it!",
+   "say": "こうげきたいちょうき、こちらシーピー！攻撃を許可する！離脱点より北、谷ごと全部焼き払え！"
+  },
+  "st_sj_cp_danger": {
+   "salt": 3,
+   "_doc": "The payoff's danger close (StorySortie._danger_tick, this machine's pilot): still beyond the extraction point, on the ground, with the carpet coming.",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "speaker": "CP",
+   "tags": "[screaming] [alarmed] [urgent] [fast]",
+   "settings": {"style": 1.0, "use_speaker_boost": true},
+   "ja": "まだ離脱点の北にいるぞ！至近弾になる！今すぐそこから出ろ！",
+   "en": "You're still north of the extraction point! Danger close! Get out of there, NOW!",
+   "say": "まだ離脱点の北にいるぞ！至近弾になる！今すぐそこから出ろ！"
+  },
+  "st_sj_cp_grade_victory_bomb": {
+   "salt": 3,
+   "_doc": "The wind-down's CP grade line after a LASERJAGD whose bombing run went in (StorySortie.grade_line): VICTORY.",
+   "speaker": "CP",
+   "tags": "[crisp] [firm] [warm underneath]",
+   "ja": "作戦成功。レーザー級は全滅、残りは爆撃機が片付けた。損害なし。…よくやった。",
+   "en": "Mission complete. The Laser-class have been wiped out, the bombers finished off the rest, and there were no losses. ...Well done.",
+   "say": "作戦成功。レーザー級は全滅、残りは爆撃機が片付けた。損害なし。…よくやった。"
+  },
+  "st_sj_cp_grade_pyrrhic_bomb": {
+   "_doc": "The wind-down's CP grade line after a LASERJAGD whose bombing run went in (StorySortie.grade_line): PYRRHIC VICTORY.",
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "敵の前線は燃えている。目標は達成した。…だが、帰ってこなかった者がいる。",
+   "en": "Their front is burning. The objective is complete. ...Not everyone came back.",
+   "say": "てきのぜんせんはもえている。もくひょうはたっせいした。…だが、かえってこなかったものがいる。"
+  },
+  "st_sj_bl_checkin": {
+   "salt": 3,
+   "_doc": "The payoff: the strike lead checks in as the bombers are called (every exit; in the shot-down ones, the first package's lead, just before the beams).",
+   "speaker": "BL",
+   "tags": "[shouting] [fierce] [exhilarated] [fast]",
+   "ja": "攻撃隊長機より全地上部隊へ！空が開いた、お前たちのおかげだ！攻撃隊進入、谷ごと焼き払う！",
+   "en": "Strike lead to all ground units! The sky's clear, thanks to you! Package inbound, we'll burn the whole valley!",
+   "say": "こうげきたいちょうきより、ぜんちじょうぶたいへ！そらがひらいた、おまえたちのおかげだ！こうげきたいしんにゅう、たにごとやきはらう！",
+   "pace": 1.15,
+   "max_gap": 0.12
+  },
+  "st_sj_bl_hit": {
+   "_doc": "EXIT shotdown / straggler: the strike lead as the first beam finds his bomber (Bombing.package_hit): the scream, cut.",
+   "speaker": "BL",
+   "tags": "[screaming] [panicked] [voice breaking]",
+   "settings": {"style": 1.0, "use_speaker_boost": true},
+   "ja": "照射！照射だ、どこから…！被弾、被弾した！二番機が…だめだ、落ち…",
+   "en": "Beams! Beams, where from...! I'm hit, I'm hit! Two's gone... we're going d...",
+   "say": "しょうしゃ！しょうしゃだ、どこから…！ひだん、ひだんした！にばんきが…だめだ、おち…"
+  },
+  "st_sj_bl_over": {
+   "salt": "35832",
+   "_doc": "The payoff: the carpet's stream (from our side) about to pass over the player (Bombing.stream_overhead: LJ round 3 report #6, the bombers unmistakable from the safe side).",
+   "speaker": "BL",
+   "tags": "[shouting] [fierce] [fast]",
+   "ja": "攻撃隊長機、防衛線上空を通過！地上部隊、上を見ろ、俺たちだ！",
+   "en": "Strike lead, crossing the line now! Ground units, look up, that's us!",
+   "say": "攻撃隊長機、防衛線上空を通過！地上部隊、上を見ろ、俺たちだ！"
+  },
+  "st_sj_bl_away": {
+   "_doc": "The payoff: the heavies' first release (Bombing.bombs_away).",
+   "speaker": "BL",
+   "tags": "[shouting] [fierce] [fast]",
+   "ja": "投下、投下！地上、頭を下げろ！",
+   "en": "Bombs away, bombs away! Heads down down there!",
+   "say": "とうか、とうか！ちじょう、あたまを、さげろ！"
+  },
+  "st_sj_bl_hits": {
+   "_doc": "The payoff: the carpet done (Bombing.finished).",
+   "speaker": "BL",
+   "tags": "[shouting] [exhilarated] [fast]",
+   "ja": "命中、命中！谷の端から端まで！攻撃隊長機、離脱する！",
+   "en": "Good hits, good hits, the length of the valley! Strike lead, egressing!",
+   "say": "めいちゅう、めいちゅう！たにのはしからはしまで！こうげきたいちょうき、りだつする！"
+  },
+  "st_sj_ln_late": {
+   "_doc": "EXIT delayed: the line hears the bombers are late.",
+   "speaker": "LN",
+   "tags": "[shouting over gunfire] [furious] [fast]",
+   "ja": "遅れるだと？！三分も持たんぞ！…くそっ！離れるなよ！",
+   "en": "Delayed?! We can't hold three minutes! ...Damn it! Stay with us!",
+   "say": "おくれるだと？！さんぷんも、もたんぞ！…くそっ！はなれるなよ！",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "bed": "gunfire",
+   "to": "flight",
+   "body": "gen",
+   "salt": "fl2"
+  },
+  "st_sj_ln_pkg_down": {
+   "_doc": "EXIT shotdown: the line sees the bombers fall.",
+   "speaker": "LN",
+   "tags": "[shouting over gunfire] [panicked] [fast]",
+   "ja": "爆撃機が落とされた？！じゃああの群れは誰が止めるんだ！全員、銃座に戻れ！",
+   "en": "They shot down the bombers?! Then who stops that wave?! Everyone, back on the guns!",
+   "say": "ばくげききがおとされた？！じゃああのむれはだれがとめるんだ！ぜんいん、じゅうざにもどれ！",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "bed": "gunfire"
+  },
+  "st_sj_ln_final": {
+   "salt": "35832",
+   "_doc": "The late packages' payoff: the line taking cover.",
+   "speaker": "LN",
+   "tags": "[shouting over gunfire] [urgent] [fast]",
+   "ja": "爆撃機が来るぞ！全員塹壕に伏せろ！頭を下げろ、下げろ！",
+   "en": "Bombers coming in! Everybody down in the trench! Heads down, heads down!",
+   "say": "爆撃機が来るぞ！全員塹壕に伏せろ！頭を下げろ、下げろ！",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "bed": "gunfire"
+  },
+  "st_sj_ln_valley": {
+   "_doc": "The payoff: the carpet's first rows (StorySortie._on_carpet_rank).",
+   "speaker": "LN",
+   "tags": "[shouting] [awed] [fast]",
+   "ja": "見ろ…谷が丸ごと吹き飛んでいく！頭を上げるな！",
+   "en": "Look at that... the whole valley's going up! Keep your heads down!",
+   "say": "みろ…たにがまるごとふきとんでいく！あたまをあげるな！",
+   "pace": 1.15,
+   "max_gap": 0.12
+  },
+  "st_sj_01_late": {
+   "salt": 3,
+   "_doc": "EXIT delayed: the SL after CP's delay call. A generated lead: data/pilot_pool.json (sl_hold).",
+   "speaker": "01",
+   "tags": "[shouting] [commanding] [urgent] [fast]",
+   "ja": "聞いたわね。防衛線に戻る。爆撃機が来るまで、私たちで持たせる！",
+   "en": "You heard her. Back to the line. We hold it till the bombers come!",
+   "say": "聞いたわね。防衛線に戻る。爆撃機が来るまで、私たちで持たせる！"
+  },
+  "st_sj_01_downed": {
+   "salt": 3,
+   "_doc": "EXIT shotdown: the SL after the new package's ETA. A generated lead: sl_hold.",
+   "speaker": "01",
+   "tags": "[shaken] [then shouting] [fierce] [urgent]",
+   "ja": "…爆撃機がやられた。なら、私たちが持たせる！誰も下がるな！",
+   "en": "...They got the bombers. Then we hold it ourselves! Nobody falls back!",
+   "say": "…爆撃機がやられた。なら、私たちが持たせる！誰も下がるな！"
+  },
+  "st_sj_01_straggler": {
+   "salt": 3,
+   "_doc": "EXIT straggler: the SL turns the flight back in. A generated lead: engage.",
+   "speaker": "01",
+   "tags": "[shouting] [commanding] [fierce] [fast]",
+   "ja": "全機、続け！もう一度突っ込んで、そいつを仕留める！低く、速く！",
+   "en": "All units, on me! We go back in and we finish it! Low and fast!",
+   "say": "全機、続け！もう一度突っ込んで、そいつを仕留める！低く、速く！"
+  },
+  "st_sj_02_bled": {
+   "_doc": "The payoff: Two, after the SL's 'nobody died in vain'. A generated pilot: relief.",
+   "speaker": "02",
+   "tags": "[quiet] [emotional] [steady]",
+   "ja": "…これが、私たちが血を流した理由。",
+   "en": "...That's what we bled for.",
+   "say": "…これが、わたしたちがちをながしたりゆう。"
+  },
+  "st_sj_03_late": {
+   "_doc": "EXIT delayed: Three's gripe. A generated pilot: gripe.",
+   "speaker": "03",
+   "tags": "[shouting] [outraged] [scared]",
+   "ja": "あと三分？！時間通りって言ったじゃない！",
+   "en": "Three more minutes?! They said they'd be on time!",
+   "say": "あとさんぷん？！じかんどおりっていったじゃない！"
+  },
+  "st_sj_03_slip": {
+   "_doc": "EXIT delayed, the slip: Three. A generated pilot: gripe.",
+   "speaker": "03",
+   "tags": "[shouting] [furious] [panting]",
+   "ja": "また？！わざとやってるでしょ！",
+   "en": "Again?! They're doing this on purpose!",
+   "say": "また？！わざと、やってるでしょ！"
+  },
+  "st_sj_03_falling": {
+   "_doc": "EXIT shotdown / straggler: Three sees the bombers burn and fall. A generated pilot: shock.",
+   "speaker": "03",
+   "tags": "[horrified] [voice breaking] [panting]",
+   "ja": "落ちてく…爆撃機が、落ちてく…！",
+   "en": "They're... they're falling... the bombers are falling...!",
+   "say": "おちてく…ばくげききが、おちてく…！"
+  },
+  "st_sj_fd_line": {
+   "salt": "67038",
+   "_doc": "EXIT's long holds (line_guns): the corps guns on the wave coming at the line (stripped with ARTILLERY none).",
+   "speaker": "FD",
+   "tags": "[shouting] [fast] [crisp]",
+   "ja": "射撃指揮所より防衛線へ、接近中の群れに射撃開始！弾、出た！",
+   "en": "Fire direction to the line: fire mission on the wave coming at you! Shot, over!",
+   "say": "射撃指揮所より防衛線へ、接近中の群れに射撃開始！弾、出た！",
+   "pace": 1.1,
+   "max_gap": 0.12
+  },
+  "st_lj2_cp_late": {
+   "_doc": "LASERJAGD (NEW) EXIT late (the A / S surprise): the bombers late after a briefed on-time run; the hold is 2:15 / 2:30. Recorded 2026-10-25.",
+   "speaker": "CP",
+   "tags": "[shouting] [urgent] [fast]",
+   "ja": "全機、こちらCP！攻撃隊の到着が遅れている！防衛線まで後退し、到着まで持ちこたえろ！あと数分だ！補給輸送隊をそちらへ送る！",
+   "en": "All units, this is CP! The strike package is running late! Fall back to the line and hold it until they get there, it's a few more minutes! I'm sending a supply convoy up to you!",
+   "say": "全機、こちらシーピー！こうげきたいの到着が遅れている！ぼうえいせんまで後退し、到着まで持ちこたえろ！あと数分だ！ほきゅうゆそうたいをそちらへ送る！"
+  },
+  "st_sj_cp_rw_deny": {
+   "speaker": "CP",
+   "tags": "[firm] [stern]",
+   "ja": "撤退は許可できない。その場を守れ。支援がそちらに向かっている。",
+   "say": "てったいは許可できない。その場を守れ。支援がそちらに向かっている。",
+   "en": "Negative, hold your position. Support is on its way to you.",
+   "to": "player",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "THE RADIO WHEEL's COMMAND set (6 > 9 CP, scripts/radio_wheel.gd, docs/radio_wheel.md): CP's answer to a pilot's procedural call, after it's out (the AI-reacts-after-radio rule). The grant is st_sj_cp_ack_rtb (StorySortie.withdraw); a call to the requester alone (\"to\": \"player\") plays only on their machine. A withdrawal request refused because support really is coming (a relief flight not yet on station, or Resupply.can_rearm)."
+  },
+  "st_sj_cp_rw_final": {
+   "speaker": "CP",
+   "tags": "[firm] [stern]",
+   "ja": "撤退は許可できない。あと少しで終わるから、もう少し持ちこたえろ。",
+   "say": "てったいは許可できない。あと少しで終わるから、もう少し持ちこたえろ。",
+   "en": "Negative, it's almost over. Hold out a little longer.",
+   "to": "player",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "A withdrawal request refused in a timed hold's last seconds (Story.timer under RadioWheel.FINAL_S)."
+  },
+  "st_sj_cp_solo_bingo": {
+   "speaker": "CP",
+   "tags": "[firm] [crisp]",
+   "ja": "燃料がビンゴだ。単独で離脱し、帰投せよ。小隊は任務を続行する。",
+   "say": "燃料がビンゴだ。たんどくで離脱し、きとうせよ。しょうたいは任務を続行する。",
+   "en": "You're at bingo. Break off and RTB alone. Your flight stays on task.",
+   "to": "player",
+   "salt": "1",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "THE SOLO WITHDRAWAL (StorySortie.solo_order, the Developer 2026-11-20): CP orders the player home alone; the flight fights on. Refusable for SOLO_REFUSE_S s on the wheel (CP > NEGATIVE, STAYING IN)."
+  },
+  "st_sj_cp_solo_winchester": {
+   "speaker": "CP",
+   "tags": "[firm] [crisp]",
+   "ja": "弾薬が尽きたな。単独で離脱し、帰投せよ。小隊は任務を続行する。",
+   "say": "だんやくが尽きたな。たんどくで離脱し、きとうせよ。しょうたいは任務を続行する。",
+   "en": "You're out of ammunition. Break off and RTB alone. Your flight stays on task.",
+   "to": "player",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "As st_sj_cp_solo_bingo, out of ammunition (not ordered by CP yet; a withdrawal the player asks for gets st_sj_cp_ack_rtb)."
+  },
+  "st_sj_cp_solo_lost": {
+   "speaker": "CP",
+   "tags": "[firm] [somber]",
+   "ja": "小隊は全滅した。離脱して帰投せよ。これは命令だ。",
+   "say": "しょうたいはぜんめつした。りだつして、きとうせよ。これは命令だ。",
+   "en": "Your flight's gone. Break off and RTB. That's an order.",
+   "to": "player",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "As st_sj_cp_solo_bingo, the rest of the flight down (not ordered by CP yet)."
+  },
+  "st_sj_cp_solo_refused": {
+   "speaker": "CP",
+   "tags": "[stern] [cold]",
+   "ja": "……了解した。記録には残す。ならば、結果で示せ。",
+   "say": "……りょうかいした。きろくには残す。ならば、けっかで示せ。",
+   "en": "...Understood. It's going on your record. Then make it count.",
+   "to": "player",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "CP's word when the player refuses the order home alone (StorySortie.solo_refuse): a strike and a debrief note."
+  },
+  "st_sj_cp_rw_stay": {
+   "speaker": "CP",
+   "tags": "[firm] [stern]",
+   "ja": "撤退は許可できない。小隊にはまだ弾薬が残っている。隊を離れず、僚機を援護しろ。",
+   "say": "てったいは許可できない。小隊にはまだ弾薬が残っている。隊を離れず、りょうきを援護しろ。",
+   "en": "Negative, your flight still has ammunition. Stay with them and cover your wingmates.",
+   "to": "player",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "A WINCHESTER request refused while the rest of the flight still has a real load (StorySortie's OTHERS_LOAD rule: the player alone dry isn't the flight dry)."
+  },
+  "st_sj_cp_rw_sup": {
+   "speaker": "CP",
+   "tags": "[crisp] [stern]",
+   "ja": "了解。支援がそちらに向かっている。到着まで持ちこたえろ。",
+   "say": "了解。支援がそちらに向かっている。到着まで持ちこたえろ。",
+   "en": "Copy, support is on its way to you. Hold out until it gets there.",
+   "to": "player",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "REQUEST SUPPORT answered while supply is on its way (Resupply.can_rearm); a relief flight coming is st_sj_cp_relief_<minutes>, nothing coming st_sj_cp_relief_none."
+  },
+  "st_sj_cp_rw_done": {
+   "speaker": "CP",
+   "tags": "[crisp] [calm]",
+   "ja": "了解。レーザー級の撃破を確認した。よくやった。",
+   "say": "了解。レーザーきゅうの撃破を確認した。よくやった。",
+   "en": "Copy, Laser-class destruction confirmed. Good work.",
+   "to": "player",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "The status report OBJECTIVE COMPLETE acknowledged."
+  },
+  "st_sj_cp_rw_dmg": {
+   "speaker": "CP",
+   "tags": "[crisp] [stern]",
+   "ja": "了解。無理はするな。状況が変わり次第、すぐに報告しろ。",
+   "say": "了解。無理はするな。状況が変わり次第、すぐに報告しろ。",
+   "en": "Copy. Don't push it, and report in the moment the situation changes.",
+   "to": "player",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "The status report HEAVY DAMAGE, STILL COMBAT EFFECTIVE acknowledged."
+  },
+  "st_sj_cp_rw_dmg_legs": {
+   "speaker": "CP",
+   "tags": "[urgent] [fast] [crisp] [commanding]",
+   "ja": "了解、戦闘不能と判断する。高度を保ち、小隊から離れるな。着地はするな。",
+   "say": "了解、戦闘不能と判断する。こうどを保ち、小隊から離れるな。ちゃくちはするな！",
+   "en": "Copy, you're out of the fight. Keep your altitude, stay with your flight, and don't set down.",
+   "to": "player",
+   "self_id": true,
+   "body": "gen",
+   "salt": "2",
+   "_doc": "The status report HEAVY DAMAGE on no legs (me_rw_cp_dmg_legs_a: not combat effective) acknowledged (the bug note 2026-11-01)."
+  },
+  "st_sj_cp_rw_dmg_dry": {
+   "speaker": "CP",
+   "tags": "[crisp] [stern] [urgent]",
+   "ja": "了解、戦闘不能と判断する。推進剤を一滴も無駄にするな。小隊から離れず、そこで着地はするな。",
+   "say": "了解、戦闘不能と判断する。推進剤をいってきも無駄にするな。小隊から離れず、そこでちゃくちはするな。",
+   "en": "Copy, you're out of the fight. Don't waste a drop of propellant, stay with your flight, and don't set down out there.",
+   "to": "player",
+   "self_id": true,
+   "body": "gen",
+   "_doc": "The status report HEAVY DAMAGE on no legs and next to no propellant (me_rw_cp_dmg_legs_dry_a: out of the fight, asking for recovery) acknowledged; no recovery promised (the bug note 2026-11-01)."
+  },
+  "st_sj_01_kp_laser": {
+   "_doc": "THE KILL PRESSURE (scripts/kill_pressure.gd, docs/laserjagd_v2.md): a Laser-class has a sight line on her on a strike's pass (the warning, before the shot: chaff, a duck under the line, a limb or the machine); also when the ceiling's own charge starts on her in a kill. A generated pilot: the pool's warning. Recorded 2026-10-26.",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "01",
+   "tags": "[screaming] [panicked] [urgent]",
+   "ja": "レーザー警報！狙われてるから低空で抜ける！",
+   "en": "Laser warning! They're targeting me, so I'm going low to get out!",
+   "salt": "7"
+  },
+  "st_sj_02_kp_laser": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "02",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "レーザーに捕捉された！高度を落として振り切る！",
+   "en": "The Laser-class have me locked! I'm dropping altitude to shake them!"
+  },
+  "st_sj_03_kp_laser": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "03",
+   "tags": "[screaming] [panicked]",
+   "ja": "うそでしょ、レーザーに狙われてる！レーザー警報、レーザー警報！",
+   "en": "No way, they're targeting me! Laser warning, laser warning!"
+  },
+  "st_sj_01_kp_low": {
+   "_doc": "THE KILL PRESSURE (scripts/kill_pressure.gd, docs/laserjagd_v2.md): a green pilot's mistake on the grind: she has drifted too low over the herd and says so before she pulls up. A generated pilot: the pool's kp_low. Recorded 2026-10-26.",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "01",
+   "tags": "[shouting] [panicked] [urgent]",
+   "ja": "低すぎた！上昇する！",
+   "en": "I got too low! Climbing!",
+   "salt": "2"
+  },
+  "st_sj_02_kp_low": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "02",
+   "tags": "[shouting] [panicked] [urgent]",
+   "ja": "高度が低すぎる！すぐに上げる！",
+   "en": "I'm too low! I'm climbing now!",
+   "salt": "2",
+   "say": "こうどが低すぎる！すぐに上げる！"
+  },
+  "st_sj_03_kp_low": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "03",
+   "tags": "[screaming] [panicked] [fast]",
+   "ja": "やばい、低すぎる！上がって、上がってよ！",
+   "en": "Damn, I'm too low! Come on, climb, climb!",
+   "salt": "2"
+  },
+  "st_sj_01_kp_late": {
+   "_doc": "THE KILL PRESSURE (scripts/kill_pressure.gd, docs/laserjagd_v2.md): a green pilot's mistake on the grind: she broke away from a Grappler- or Destroyer-class too late. A generated pilot: the pool's grappler. Recorded 2026-10-26.",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "01",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "近すぎる！離脱が遅れた、援護して！",
+   "en": "It's too close! I broke away too late, cover me!"
+  },
+  "st_sj_02_kp_late": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "02",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "しまった、離脱が遅れた！援護を頼む！",
+   "en": "Damn it, I broke away too late! Cover me!"
+  },
+  "st_sj_03_kp_late": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "03",
+   "tags": "[screaming] [panicked]",
+   "ja": "でかいのが目の前に！逃げ遅れた、誰か撃って！",
+   "en": "There's a big one right in front of me! I didn't get away in time, somebody shoot it!"
+  },
+  "st_sj_01_kp_drag": {
+   "_doc": "THE KILL PRESSURE (scripts/kill_pressure.gd, docs/laserjagd_v2.md): Tank-class clinging on her hull on the grind, too heavy for her units: she's sinking (PilotMech.load_sink). A generated pilot: the pool's onme. Recorded 2026-10-26.",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "01",
+   "tags": "[screaming] [panicked]",
+   "ja": "取り付かれて高度が保てない！引きずり下ろされる！",
+   "en": "They're all over me and I can't hold altitude! They're dragging me down!"
+  },
+  "st_sj_02_kp_drag": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "02",
+   "tags": "[screaming] [panicked]",
+   "ja": "重すぎて上がれない！引きずり下ろされる、早く撃ち落として！",
+   "en": "I'm too heavy to climb! They're dragging me down, shoot them off, quick!"
+  },
+  "st_sj_03_kp_drag": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "03",
+   "tags": "[screaming] [panicked]",
+   "ja": "やだ、落ちてく！引きずり下ろされてる、助けて！",
+   "en": "No, I'm going down! They're dragging me down, help me!"
+  },
+  "st_sj_01_kp_fuel": {
+   "_doc": "THE KILL PRESSURE (scripts/kill_pressure.gd, docs/laserjagd_v2.md): her propellant low on the grind's hover: she drops back behind the lead, away from the herd, and lands there. A generated pilot: the pool's kp_fuel. Recorded 2026-10-26.",
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "01",
+   "tags": "[shouting] [urgent] [intense]",
+   "ja": "推進剤がもう少ない！後方に下がって着地する、前は任せた！",
+   "en": "I'm low on propellant! I'm falling back to land, you take the front!",
+   "say": "すいしんざいがもう少ない！後方に下がって着地する、前は任せた！"
+  },
+  "st_sj_02_kp_fuel": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "02",
+   "tags": "[shouting] [panicked] [urgent]",
+   "ja": "推進剤がもう尽きる！後退して着地する、援護を頼む！",
+   "en": "I'm almost out of propellant! I'm falling back to land, cover me!",
+   "say": "すいしんざいがもう尽きる！後退して着地する、援護を頼む！",
+   "salt": "2"
+  },
+  "st_sj_03_kp_fuel": {
+   "settings": {
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "speaker": "03",
+   "tags": "[screaming] [panicked]",
+   "ja": "推進剤がもうほとんどない！下がって降りるから、置いてかないでよ！",
+   "en": "I'm almost dry! I'm dropping back to land, so don't leave me behind!",
+   "say": "すいしんざいがもうほとんどない！下がって降りるから、置いてかないでよ！"
+  },
+  "st_sj_cp_kp_charge": {
+   "_doc": "THE KILL PRESSURE (scripts/kill_pressure.gd, docs/laserjagd_v2.md): the grind's surprise at A / S: a Destroyer-class charge out of the herd through the flight's line, called a few seconds ahead. Recorded 2026-10-26.",
+   "speaker": "CP",
+   "tags": "[shouting] [alarmed] [urgent] [fast]",
+   "ja": "震動反応！突撃級が群れから飛び出した、そちらの編隊に向かっている！進路を空けろ！",
+   "en": "Seismic contact! Destroyer-class have broken from the herd and they're heading for your formation, so get out of their path!",
+   "salt": "3"
+  },
+  "st_sj_cp_kp_sight": {
+   "_doc": "THE KILL PRESSURE (scripts/kill_pressure.gd, docs/laserjagd_v2.md): the strike's surprise at A / S: the Laser-class sight lines spiking on the runs for a while, called a few seconds ahead. Recorded 2026-10-26.",
+   "speaker": "CP",
+   "tags": "[alarmed] [urgent] [commanding]",
+   "ja": "照射反応が急増している。レーザー級がそちらを捕捉しつつあるから、高度に注意しろ！",
+   "en": "Irradiation readings are spiking. The Laser-class are starting to lock on to you, so watch your altitude!",
+   "say": "照射反応が急増している。レーザーきゅうがそちらを捕捉しつつあるから、高度に注意しろ！"
+  }
+ }
+}

@@ -1,0 +1,221 @@
+From 103866c5e4744b482bc83bb32bf9167da865ea5a Mon Sep 17 00:00:00 2001
+From: Cigar-Frog Games <noreply@example.invalid>
+Date: Sat, 26 Dec 2026 22:24:58 +0000
+Subject: [PATCH] NDIV: a sound device above 48 kHz is mixed at 48 or 44.1 and
+ converted by Windows; a dictionary damaged by two threads is taken as empty
+ and logged with its script, not a crash (NDIV-6G)
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ core/variant/dictionary.cpp            | 31 ++++++++++++++++++++++++--
+ drivers/wasapi/audio_driver_wasapi.cpp | 29 +++++++++++++++++++-----
+ drivers/wasapi/audio_driver_wasapi.h   |  9 +++++++-
+ modules/gdscript/gdscript_vm.cpp       | 16 +++++++++++++
+ 4 files changed, 77 insertions(+), 8 deletions(-)
+
+diff --git a/core/variant/dictionary.cpp b/core/variant/dictionary.cpp
+index 9ca4ba2..5052f06 100644
+--- a/core/variant/dictionary.cpp
++++ b/core/variant/dictionary.cpp
+@@ -383,6 +383,15 @@ uint32_t Dictionary::recursive_hash(int recursion_count) const {
+ 	return hash_fmix32(h);
+ }
+ 
++// NDIV: two threads writing one dictionary can take its count below zero, and keys() then wrote into an array of no size: a
++// crash that named nothing (NDIV-6G). It's taken as empty and said in the log; the script VM says which script.
++static void _ndiv_damaged(const char *p_what, int p_count) {
++	static SafeNumeric<uint32_t> said;
++	if (said.increment() <= 40) {
++		ERR_PRINT(vformat("NDIV: a damaged dictionary (count %d) in %s(): written by two threads at once?", p_count, p_what));
++	}
++}
++
+ Array Dictionary::keys() const {
+ 	Array varr;
+ 	if (is_typed_key()) {
+@@ -392,10 +401,19 @@ Array Dictionary::keys() const {
+ 		return varr;
+ 	}
+ 
+-	varr.resize(size());
++	const int count = size();
++	if (unlikely(count < 0)) {
++		_ndiv_damaged("keys", count);
++		return varr;
++	}
++	varr.resize(count);
+ 
+ 	int i = 0;
+ 	for (const KeyValue<Variant, Variant> &E : _p->variant_map) {
++		if (unlikely(i >= count)) {
++			_ndiv_damaged("keys", size()); // It grew as we went through it: another thread's.
++			break;
++		}
+ 		varr[i] = E.key;
+ 		i++;
+ 	}
+@@ -412,10 +430,19 @@ Array Dictionary::values() const {
+ 		return varr;
+ 	}
+ 
+-	varr.resize(size());
++	const int count = size();
++	if (unlikely(count < 0)) {
++		_ndiv_damaged("values", count);
++		return varr;
++	}
++	varr.resize(count);
+ 
+ 	int i = 0;
+ 	for (const KeyValue<Variant, Variant> &E : _p->variant_map) {
++		if (unlikely(i >= count)) {
++			_ndiv_damaged("values", size()); // It grew as we went through it: another thread's.
++			break;
++		}
+ 		varr[i] = E.value;
+ 		i++;
+ 	}
+diff --git a/drivers/wasapi/audio_driver_wasapi.cpp b/drivers/wasapi/audio_driver_wasapi.cpp
+index 710e045..4b27a56 100644
+--- a/drivers/wasapi/audio_driver_wasapi.cpp
++++ b/drivers/wasapi/audio_driver_wasapi.cpp
+@@ -196,7 +196,11 @@ GODOT_GCC_WARNING_POP
+ 
+ static CMMNotificationClient notif_client;
+ 
+-Error AudioDriverWASAPI::audio_device_init(AudioDeviceWASAPI *p_device, bool p_input, bool p_reinit, bool p_no_audio_client_3) {
++// NDIV: IAudioClient3 can't convert, so a device set to 96 or 192 kHz had us mix two or four times the samples: more than some
++// PCs can do in time, and the sound stuttered. Above this, IAudioClient opens it and Windows converts.
++static constexpr DWORD NDIV_MAX_MIX_RATE = 48000;
++
++Error AudioDriverWASAPI::audio_device_init(AudioDeviceWASAPI *p_device, bool p_input, bool p_reinit, bool p_no_audio_client_3, HighRate p_high_rate) {
+ 	// This function can be called recursively, so clean up before starting:
+ 	audio_device_finish(p_device);
+ 
+@@ -385,7 +389,7 @@ Error AudioDriverWASAPI::audio_device_init(AudioDeviceWASAPI *p_device, bool p_i
+ 	if (!using_audio_client_3) {
+ 		DWORD streamflags = 0;
+ 		if ((DWORD)mix_rate != pwfex->nSamplesPerSec) {
+-			streamflags |= AUDCLNT_STREAMFLAGS_RATEADJUST;
++			streamflags |= p_high_rate == HIGH_RATE_CONVERT ? (AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM | AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY) : AUDCLNT_STREAMFLAGS_RATEADJUST;
+ 			pwfex->nSamplesPerSec = mix_rate;
+ 			pwfex->nAvgBytesPerSec = pwfex->nSamplesPerSec * pwfex->nChannels * (pwfex->wBitsPerSample / 8);
+ 		}
+@@ -423,11 +427,26 @@ Error AudioDriverWASAPI::audio_device_init(AudioDeviceWASAPI *p_device, bool p_i
+ 			// https://docs.microsoft.com/en-us/windows/win32/directshow/reference-time
+ 			// Convert REFTIME to seconds as godot uses for latency
+ 			real_latency = (float)latency / (float)REFTIMES_PER_SEC;
++			if (p_high_rate == HIGH_RATE_CONVERT && latency == 0) {
++				real_latency = (float)buffer_frames / (float)mix_rate; // Windows says 0 here.
++			}
+ 		}
+ 
+ 	} else {
+ 		IAudioClient3 *device_audio_client_3 = (IAudioClient3 *)p_device->audio_client;
+ 
++		if (p_high_rate == HIGH_RATE_ASK && pwfex->nSamplesPerSec > NDIV_MAX_MIX_RATE) {
++			const DWORD device_rate = pwfex->nSamplesPerSec;
++			CoTaskMemFree(pwfex);
++			mix_rate = device_rate % 44100 == 0 ? 44100 : 48000; // A whole fraction of the device's.
++			if (audio_device_init(p_device, p_input, true, true, HIGH_RATE_CONVERT) == OK) {
++				print_line(vformat("NDIV: the sound device runs at %d Hz: mixed at %d, Windows converts it.", (int64_t)device_rate, mix_rate));
++				return OK;
++			}
++			print_line(vformat("NDIV: the sound device runs at %d Hz and Windows won't convert it: mixed at that.", (int64_t)device_rate));
++			return audio_device_init(p_device, p_input, p_reinit, false, HIGH_RATE_OWN);
++		}
++
+ 		// AUDCLNT_STREAMFLAGS_RATEADJUST is an invalid flag with IAudioClient3, therefore we have to use
+ 		// the closest supported mix rate supported by the audio driver.
+ 		mix_rate = pwfex->nSamplesPerSec;
+@@ -443,7 +462,7 @@ Error AudioDriverWASAPI::audio_device_init(AudioDeviceWASAPI *p_device, bool p_i
+ 		if (hr != S_OK) {
+ 			print_verbose("WASAPI: GetSharedModeEnginePeriod failed with error 0x" + String::num_uint64(hr, 16) + ", falling back to IAudioClient.");
+ 			CoTaskMemFree(pwfex);
+-			return audio_device_init(p_device, p_input, p_reinit, true);
++			return audio_device_init(p_device, p_input, p_reinit, true, p_high_rate);
+ 		}
+ 
+ 		// Period frames must be an integral multiple of fundamental_period_frames or IAudioClient3 initialization will fail,
+@@ -464,7 +483,7 @@ Error AudioDriverWASAPI::audio_device_init(AudioDeviceWASAPI *p_device, bool p_i
+ 		if (hr != S_OK) {
+ 			print_verbose("WASAPI: InitializeSharedAudioStream failed with error 0x" + String::num_uint64(hr, 16) + ", falling back to IAudioClient.");
+ 			CoTaskMemFree(pwfex);
+-			return audio_device_init(p_device, p_input, p_reinit, true);
++			return audio_device_init(p_device, p_input, p_reinit, true, p_high_rate);
+ 		} else {
+ 			uint32_t output_latency_in_frames;
+ 			WAVEFORMATEX *current_pwfex;
+@@ -475,7 +494,7 @@ Error AudioDriverWASAPI::audio_device_init(AudioDeviceWASAPI *p_device, bool p_i
+ 			} else {
+ 				print_verbose("WASAPI: GetCurrentSharedModeEnginePeriod failed with error 0x" + String::num_uint64(hr, 16) + ", falling back to IAudioClient.");
+ 				CoTaskMemFree(pwfex);
+-				return audio_device_init(p_device, p_input, p_reinit, true);
++				return audio_device_init(p_device, p_input, p_reinit, true, p_high_rate);
+ 			}
+ 		}
+ 	}
+diff --git a/drivers/wasapi/audio_driver_wasapi.h b/drivers/wasapi/audio_driver_wasapi.h
+index 2f7ba8d..ea0f797 100644
+--- a/drivers/wasapi/audio_driver_wasapi.h
++++ b/drivers/wasapi/audio_driver_wasapi.h
+@@ -88,7 +88,14 @@ class AudioDriverWASAPI : public AudioDriver {
+ 	Error finish_output_device();
+ 	Error finish_input_device();
+ 
+-	Error audio_device_init(AudioDeviceWASAPI *p_device, bool p_input, bool p_reinit, bool p_no_audio_client_3 = false);
++	// NDIV: who converts the sound of a device that runs faster than we mix.
++	enum HighRate {
++		HIGH_RATE_ASK, // Windows, if it will.
++		HIGH_RATE_CONVERT, // Windows: this is that attempt.
++		HIGH_RATE_OWN, // Nobody: it wouldn't, so we mix at the device's rate, as before.
++	};
++
++	Error audio_device_init(AudioDeviceWASAPI *p_device, bool p_input, bool p_reinit, bool p_no_audio_client_3 = false, HighRate p_high_rate = HIGH_RATE_ASK);
+ 	Error audio_device_finish(AudioDeviceWASAPI *p_device);
+ 	PackedStringArray audio_device_get_list(bool p_input);
+ 
+diff --git a/modules/gdscript/gdscript_vm.cpp b/modules/gdscript/gdscript_vm.cpp
+index 067b891..e98c8cc 100644
+--- a/modules/gdscript/gdscript_vm.cpp
++++ b/modules/gdscript/gdscript_vm.cpp
+@@ -507,6 +507,20 @@ static void _ndiv_type_mismatch(const StringName &p_function, const String &p_pa
+ 	ERR_PRINT(vformat("NDIV: a %s where a script needs a %s, taken as empty: %s() at %s:%d.", Variant::get_type_name(p_got), Variant::get_type_name(p_want), p_function, p_path, p_line));
+ }
+ 
++// NDIV: a dictionary two threads wrote at once (Dictionary::keys): which script had it.
++// (Out of the VM's own function: its strings in there slowed every built-in call.)
++static _NO_INLINE_ void _ndiv_damaged_dictionary(const Variant *p_base, const StringName &p_function, const GDScript *p_script, const StringName &p_source, int p_line) {
++	static SafeNumeric<uint32_t> said;
++	if (said.increment() <= 40) {
++		ERR_PRINT(vformat("NDIV: a damaged dictionary (count %d) used by %s() at %s:%d.", VariantInternal::get_dictionary(p_base)->size(), p_function, p_script ? p_script->get_script_path() : String(p_source), p_line));
++	}
++}
++
++#define NDIV_CHECK_DICTIONARY(m_base, m_type) \
++	if (unlikely(m_type == Variant::DICTIONARY) && unlikely(VariantInternal::get_dictionary(m_base)->size() < 0)) { \
++		_ndiv_damaged_dictionary(m_base, name, _script, source, line > 0 ? line : _initial_line); \
++	}
++
+ #define NDIV_MISMATCH(m_got, m_want) _ndiv_type_mismatch(name, _script ? _script->get_script_path() : String(source), line > 0 ? line : _initial_line, m_got, m_want)
+ 
+ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_args, int p_argcount, Callable::CallError &r_err, CallState *p_state) {
+@@ -1959,6 +1973,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
+ 
+ 				Variant temp_ret;
+ 				Callable::CallError err;
++				NDIV_CHECK_DICTIONARY(base, base->get_type());
+ 				if (call_ret) {
+ 					GET_INSTRUCTION_ARG(ret, argc + 1);
+ 					base->callp(*methodname, (const Variant **)argptrs, argc, temp_ret, err);
+@@ -2425,6 +2440,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
+ 					Variant::construct(base_type, empty, nullptr, 0, ce);
+ 					method(&empty, (const Variant **)argptrs, argc, ret);
+ 				} else {
++					NDIV_CHECK_DICTIONARY(base, base_type);
+ 					method(base, (const Variant **)argptrs, argc, ret);
+ 				}
+ 
+-- 
+2.56.0.windows.1
+

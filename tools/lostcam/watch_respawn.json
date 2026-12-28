@@ -1,0 +1,50 @@
+{
+ "format": "ndiv.variant.1",
+ "title": "WATCH TEST, RESPAWNS",
+ "base": "open_coast",
+ "zone": "coast",
+ "grade": "B",
+ "seed": 1,
+ "changes": {
+  "place": {
+   "add": {
+    "herd": {
+     "kind": "herd",
+     "at": [
+      200,
+      -1200
+     ],
+     "count": 400
+    }
+   }
+  },
+  "events": [
+   {
+    "id": "orders",
+    "when": {
+     "reached": "deploy",
+     "t": 3
+    },
+    "do": [
+     [
+      "objective",
+      "WATCH TEST"
+     ]
+    ]
+   },
+   {
+    "id": "over",
+    "when": {
+     "reached": "deploy",
+     "t": 85
+    },
+    "do": [
+     [
+      "win"
+     ]
+    ]
+   }
+  ],
+  "respawns": 2
+ }
+}

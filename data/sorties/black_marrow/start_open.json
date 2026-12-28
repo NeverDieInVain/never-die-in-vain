@@ -1,0 +1,44 @@
+{
+ "id": "open",
+ "stage": "start",
+ "name": "START",
+ "threat": 0,
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "home"
+ },
+ "points": {
+  "start": "role:open.start",
+  "start_heading": "role:open.heading",
+  "home": "role:open.start",
+  "extract": "role:open.start",
+  "line": "role:open.start"
+ },
+ "facts": [],
+ "briefing": [],
+ "beats": [
+  {
+   "id": "deploy",
+   "objective": "role:open.map",
+   "key": "role:open.name",
+   "start": "start",
+   "start_heading": "start_heading",
+   "cues": [
+    [
+     0,
+     "park",
+     false
+    ],
+    [
+     0,
+     "weapons",
+     "free",
+     "quiet"
+    ]
+   ]
+  }
+ ]
+}

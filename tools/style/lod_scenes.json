@@ -1,0 +1,86 @@
+{
+ "about": "BETA LOD test scenes (per-creature LOD banding, docs/perf_audit.md): -- --debug-scenes-file=res://tools/style/lod_scenes.json --debug-scene=<id>. Big herds left in their mass, straddling the near / mid / box bands.",
+ "presets": [
+  {
+   "id": "lod_herd_hover", "category": "BETA",
+   "name": "LOD: A BIG HERD FROM A HOVER",
+   "about": "Hovering 40 m up, a herd of ~4,000 (Tank, Soldier, Grappler, Destroyer-class) 700-2,400 m ahead in its mass: every LOD band at once (FPS / draws bench).",
+   "zone": "kitayama",
+   "start": {"x": -500.0, "z": 10500.0, "yaw": 0.0},
+   "weapons": "hold", "weapons_auto": false,
+   "player": {"state": "hover", "alt": 40, "invuln": true, "prey": false},
+   "view": "chase",
+   "beta": [
+    {"kind": "tank", "count": 2400, "at": [0, 1550], "spread": 800, "active": false, "prey": null, "hold": true},
+    {"kind": "warrior", "count": 1200, "at": [-250, 1400], "spread": 650, "active": false, "prey": null, "hold": true},
+    {"kind": "grappler", "count": 90, "at": [300, 1500], "spread": 600, "active": false, "prey": null, "hold": true},
+    {"kind": "destroyer", "count": 50, "at": [-150, 1900], "spread": 450, "active": false, "prey": null, "hold": true}
+   ]
+  },
+  {
+   "id": "lod_herd_approach", "category": "BETA",
+   "name": "LOD: A BIG HERD APPROACHED AT SPEED",
+   "about": "NOE at 150 m/s straight at the same herd from 3.5 km out, chase view: every creature crosses the LOD bands (pop-in check, tools/style/pop_check.py).",
+   "zone": "kitayama",
+   "start": {"x": -500.0, "z": 10500.0, "yaw": 0.0},
+   "weapons": "hold", "weapons_auto": false,
+   "player": {"state": "noe", "speed": 150.0, "invuln": true, "prey": false, "boost": true},
+   "view": "chase",
+   "beta": [
+    {"kind": "tank", "count": 2400, "at": [0, 3500], "spread": 800, "active": false, "prey": null, "hold": true},
+    {"kind": "warrior", "count": 1200, "at": [-250, 3350], "spread": 650, "active": false, "prey": null, "hold": true},
+    {"kind": "grappler", "count": 90, "at": [300, 3450], "spread": 600, "active": false, "prey": null, "hold": true},
+    {"kind": "destroyer", "count": 50, "at": [-150, 3850], "spread": 450, "active": false, "prey": null, "hold": true}
+   ]
+  },
+  {
+   "id": "lod_herd_roll", "category": "BETA",
+   "name": "LOD: A HERD ROLLING PAST A FIXED VIEW",
+   "about": "Hovering 40 m up while a 3 km column (~2,400 Tank, 600 Soldier-class) rolls at you at 40 m/s in its mass: the ground holds still, so a still camera (--zonecam) sees only the BETA's own LOD changes (pop_check).",
+   "zone": "kitayama",
+   "start": {"x": -500.0, "z": 10500.0, "yaw": 0.0},
+   "weapons": "hold", "weapons_auto": false,
+   "player": {"state": "hover", "alt": 40, "invuln": true, "prey": false},
+   "view": "chase",
+   "beta": [
+    {"kind": "tank", "count": 2400, "at": [0, 1300], "spread": 300, "column": 3000, "roll": 40, "active": false, "prey": null},
+    {"kind": "warrior", "count": 600, "at": [150, 1400], "spread": 200, "column": 3000, "roll": 40, "active": false, "prey": null}
+   ]
+  },
+  {
+   "id": "lod_stampede_watch", "category": "BETA",
+   "name": "LOD: A DESTROYER STAMPEDE WATCHED",
+   "about": "DESTROYER STAMPEDE's stream (48 Destroyer-class, 200 m wide, rolling in from 900 m at 25 m/s) watched from a 30 m hover, weapons held (they charge through): the crowd LOD and triangles bench, no fight to vary it.",
+   "weapons": "hold", "weapons_auto": false,
+   "player": {"state": "hover", "alt": 30, "invuln": true},
+   "view": "cockpit",
+   "beta": [
+    {"kind": "destroyer", "count": 48, "at": [0, 900], "spread": 100, "column": 450, "roll": 25, "active": false}
+   ]
+  },
+  {
+   "id": "lod_destroyer_few", "category": "BETA",
+   "name": "LOD: A FEW DESTROYERS",
+   "about": "Four Destroyer-class standing 250-700 m ahead, a 30 m hover, weapons held: a small group keeps its detail further out (crowd LOD).",
+   "weapons": "hold", "weapons_auto": false,
+   "player": {"state": "hover", "alt": 30, "invuln": true, "prey": false},
+   "view": "cockpit",
+   "beta": [
+    {"kind": "destroyer", "count": 4, "at": [0, 450], "spread": 220, "active": false, "prey": null, "hold": true}
+   ]
+  },
+  {
+   "id": "lod_few_roll", "category": "BETA",
+   "name": "LOD: A FEW DESTROYERS ROLLING IN",
+   "about": "Hovering 40 m up while eight Destroyer-class roll in from 3.8 km at 40 m/s in their mass: a few, so CROWD LOD keeps them detailed out to beta_mid x1.4; with a still camera (--zonecam) they cross the far stand-ins' edge (pop_check).",
+   "zone": "kitayama",
+   "start": {"x": -500.0, "z": 10500.0, "yaw": 0.0},
+   "weapons": "hold", "weapons_auto": false,
+   "player": {"state": "hover", "alt": 40, "invuln": true, "prey": false},
+   "view": "chase",
+   "beta": [
+    {"kind": "destroyer", "count": 8, "at": [0, 3800], "spread": 120, "column": 300, "roll": 40, "active": false, "prey": null}
+   ]
+  }
+ ]
+}

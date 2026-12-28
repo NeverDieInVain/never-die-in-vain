@@ -1,0 +1,343 @@
+{
+ "name": "ready",
+ "size": [
+  8,
+  6
+ ],
+ "kit": "_cool",
+ "vary": 0.07,
+ "pieces": [
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "door_2_cool",
+   "at": [
+    3,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    1,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    2,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    5,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    6,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    7,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "door_2_cool",
+   "at": [
+    0,
+    4
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    1
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    2
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    5
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    6
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "corner_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  }
+ ],
+ "props": [
+  {
+   "p": "ops_board",
+   "at": [
+    1.6,
+    0.18
+   ],
+   "yaw": 0,
+   "y": 0.7,
+   "use": "board"
+  },
+  {
+   "p": "watch_console",
+   "at": [
+    6.4,
+    0.45
+   ],
+   "yaw": 0,
+   "use": "watch"
+  },
+  {
+   "p": "lockers",
+   "at": [
+    0.36,
+    5.0
+   ],
+   "yaw": 90,
+   "scale": 0.72,
+   "use": "lockers"
+  },
+  {
+   "p": "bench",
+   "at": [
+    1.45,
+    5.0
+   ],
+   "yaw": 90,
+   "scale": 0.7,
+   "seat": true
+  },
+  {
+   "p": "bin",
+   "at": [
+    0.35,
+    0.9
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "plant",
+   "at": [
+    7.5,
+    5.5
+   ],
+   "yaw": 0
+  }
+ ],
+ "decals": [
+  {
+   "tex": "lamp",
+   "on": "west",
+   "at": [
+    1.0,
+    1.75
+   ],
+   "glow": true
+  },
+  {
+   "tex": "lamp",
+   "on": "west",
+   "at": [
+    5.0,
+    2.1
+   ],
+   "glow": true
+  },
+  {
+   "tex": "clock",
+   "on": "north",
+   "at": [
+    6.0,
+    2.2
+   ]
+  },
+  {
+   "tex": "poster",
+   "on": "north",
+   "at": [
+    7.4,
+    1.6
+   ]
+  },
+  {
+   "tex": "scuffs",
+   "on": "floor",
+   "at": [
+    4.0,
+    3.0
+   ],
+   "yaw": 0
+  }
+ ],
+ "doors": [
+  {
+   "at": [
+    3,
+    0
+   ],
+   "yaw": 0,
+   "centre": [
+    4.0,
+    0.0
+   ],
+   "locked": false
+  },
+  {
+   "at": [
+    0,
+    4
+   ],
+   "yaw": 90,
+   "centre": [
+    0.0,
+    3.0
+   ],
+   "locked": false
+  }
+ ],
+ "spawn": [
+  4.0,
+  4.5
+ ]
+}

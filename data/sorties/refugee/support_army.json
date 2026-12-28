@@ -1,0 +1,154 @@
+{
+ "stage": "support",
+ "id": "army",
+ "name": "ARMY ON THE OUTSKIRTS",
+ "about": "An armoured company holds the outskirts; no guns: the battery's gone south.",
+ "threat": 1,
+ "weight": {
+  "D": 3,
+  "C": 3,
+  "B": 3,
+  "A": 2,
+  "S": 1
+ },
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any"
+ },
+ "facts": [
+  {
+   "en": "SUPPORT: ARMY ON THE OUTSKIRTS",
+   "ja": "支援：陸軍部隊",
+   "when": "brief"
+  }
+ ],
+ "allies": [
+  {
+   "name": "army_1",
+   "type": "mbt",
+   "count": 3,
+   "at": "role:town.army.0.at",
+   "face": "role:town.army.0.face",
+   "spacing": 40.0,
+   "orders": "hold"
+  },
+  {
+   "name": "army_2",
+   "type": "ifv",
+   "count": 2,
+   "at": "role:town.army.1.at",
+   "face": "role:town.army.1.face",
+   "spacing": 36.0,
+   "orders": "hold"
+  },
+  {
+   "name": "army_3",
+   "type": "mbt",
+   "count": 1,
+   "at": "role:town.army.1.at",
+   "face": "role:town.army.1.face",
+   "offset": [
+    0.0,
+    45.0
+   ],
+   "orders": "hold"
+  },
+  {
+   "name": "checkpoint",
+   "type": "ifv",
+   "count": 1,
+   "at": "role:town.lot",
+   "face": 0.0,
+   "offset": [
+    0.0,
+    -40.0
+   ],
+   "orders": "hold"
+  },
+  {
+   "name": "checkpoint_mp",
+   "type": "jeep",
+   "count": 2,
+   "at": "role:town.lot",
+   "face": 0.0,
+   "offset": [
+    30.0,
+    -30.0
+   ],
+   "spacing": 14.0,
+   "orders": "hold"
+  }
+ ],
+ "defences": {
+  "positions": [
+   {
+    "prefab": "strongpoint",
+    "at": "role:town.axes.main.post",
+    "front": "role:town.axes.main.front"
+   }
+  ]
+ },
+ "merge": {
+  "hold": [
+   [
+    3.0,
+    "say",
+    "st_rf_ao_hello"
+   ],
+   [
+    70.0,
+    "say",
+    "st_rf_ao_contact"
+   ]
+  ],
+  "hold2": [
+   [
+    30.0,
+    "say",
+    "st_rf_ao_heavy"
+   ]
+  ]
+ },
+ "params": [
+  [
+   "SUPPORT",
+   "An armoured company on the outskirts; no artillery"
+  ]
+ ],
+ "briefing": [
+  {
+   "line": "rf_b_army",
+   "title": "SUPPORT - ARMY ON THE OUTSKIRTS",
+   "chip": 3,
+   "params": [
+    "SUPPORT"
+   ],
+   "cam": {
+    "fit": [
+     "role:town.c",
+     "role:town.army.0.at",
+     "role:town.army.1.at"
+    ],
+    "pad": 800
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": "role:town.army.0.at",
+     "kind": "x",
+     "label": "ARMOUR",
+     "keep": true
+    },
+    {
+     "t": "mark",
+     "at": "role:town.army.1.at",
+     "kind": "x",
+     "label": "ARMOUR",
+     "keep": true
+    }
+   ]
+  }
+ ]
+}

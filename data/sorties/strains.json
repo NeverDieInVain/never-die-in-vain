@@ -1,0 +1,551 @@
+{
+ "_doc": "THE NEW STRAINS across the modular sorties (the Developer 2026-10-23: \"throw in the new beta strains: heavy laser class (ship killers), fort class (these on the higher / highest difficulty and used sparingly), across sorties\"). Read by SortieGen (scripts/sortie_gen.gd STRAINS): per sortie type, per DIFFICULTY grade, the odds of the roll's sub-roll \"strain\" (none / heavy / fort / both: one Heavy Laser-class at most; the Fort-class one, or a type's fort \"count\" {grade: [min, max]} rolled off the seed (sub-roll \"forts_n\"; --sortie-roll=...,forts:N forces it; 0: none), each its own creature (FortClass.all)); where each stands (a role place, then \"ahead\" m toward the enemy along the zone's front_dir and \"side\" m along the line, mirrored by a seeded coin, plus up to \"jitter\" m of seeded wander; \"at\" may be a list of places, the k-th Fort-class at the k-th, round again past the end, each kept \"spacing\" m (400) from the ones before); the briefing step and fact (\"HEAVY LASER SIGNATURE REPORTED\": the area only, never the exact place). In flight: scripts/strain_watch.gd (CP's calls, the marks), scripts/heavy_laser.gd (by sea the ship killer: scripts/evac_pressure.gd), scripts/fort_class.gd (asleep until a pilot is within wake_r). A grade not listed: none. docs/sortie_modules.md THE NEW STRAINS.",
+ "types": {
+  "laserjagd": {
+   "grades": {
+    "B": {
+     "heavy": 0.1
+    },
+    "A": {
+     "heavy": 0.24,
+     "fort": 0.05
+    },
+    "S": {
+     "heavy": 0.3,
+     "fort": 0.1,
+     "both": 0.05
+    }
+   },
+   "heavy": {
+    "at": "role:nest.c",
+    "ahead": 350.0,
+    "side": 1100.0,
+    "jitter": 250.0
+   },
+   "fort": {
+    "at": "role:nest.c",
+    "ahead": -900.0,
+    "side": -700.0,
+    "jitter": 300.0,
+    "wake_r": 2600.0
+   }
+  },
+  "laserjagd_v2": {
+   "_doc": "OPERATION: LASERJAGD (the Developer 2026-10-30: a Fort-class \"doesnt need to be killed, its just an extra danger since its probably near the laser class\"): a Fort-class only (no Heavy Laser-class: the approved balance), its odds by the hidden rolled grade like the sortie's other events; off a Laser-class pack, waking as a flight comes near; not an objective; it lifts the debrief's grade (sortie.json hardship \"fort\").",
+   "grades": {
+    "C": {
+     "fort": 0.08
+    },
+    "B": {
+     "fort": 0.12
+    },
+    "A": {
+     "fort": 0.15
+    },
+    "S": {
+     "fort": 0.2
+    }
+   },
+   "fort": {
+    "at": "role:nest.c",
+    "ahead": -900.0,
+    "side": -700.0,
+    "jitter": 300.0,
+    "wake_r": 2600.0
+   }
+  },
+  "snd": {
+   "grades": {
+    "B": {
+     "heavy": 0.08
+    },
+    "A": {
+     "heavy": 0.2,
+     "fort": 0.06
+    },
+    "S": {
+     "heavy": 0.28,
+     "fort": 0.12,
+     "both": 0.05
+    }
+   },
+   "heavy": {
+    "at": "role:front.c",
+    "ahead": 2600.0,
+    "side": 900.0,
+    "jitter": 500.0
+   },
+   "fort": {
+    "at": "role:front.c",
+    "ahead": 900.0,
+    "side": -1400.0,
+    "jitter": 500.0,
+    "wake_r": 2600.0
+   }
+  },
+  "refugee": {
+   "grades": {
+    "B": {
+     "heavy": 0.08
+    },
+    "A": {
+     "heavy": 0.24,
+     "fort": 0.04
+    },
+    "S": {
+     "heavy": 0.32,
+     "fort": 0.1,
+     "both": 0.04
+    }
+   },
+   "heavy": {
+    "at": "role:town.high",
+    "ahead": 0.0,
+    "side": 0.0,
+    "jitter": 120.0,
+    "brief_sea": "sx_b_heavy_ships"
+   },
+   "fort": {
+    "at": "role:town.axes.main.fire",
+    "ahead": 0.0,
+    "side": 0.0,
+    "jitter": 200.0,
+    "wake_r": 2400.0
+   }
+  },
+  "captain": {
+   "_doc": "THE CAPTAIN'S WING flies D and C only for now (its B / A / S are greyed on the board): the Heavy Laser-class comes rarely at C; the A / S rows are ready for when those grades open.",
+   "grades": {
+    "C": {
+     "heavy": 0.06
+    },
+    "B": {
+     "heavy": 0.12
+    },
+    "A": {
+     "heavy": 0.22,
+     "fort": 0.05
+    },
+    "S": {
+     "heavy": 0.28,
+     "fort": 0.1,
+     "both": 0.04
+    }
+   },
+   "heavy": {
+    "at": "role:front.c",
+    "ahead": 2800.0,
+    "side": 600.0,
+    "jitter": 400.0
+   },
+   "fort": {
+    "at": "role:front.c",
+    "ahead": 1300.0,
+    "side": -900.0,
+    "jitter": 400.0,
+    "wake_r": 2600.0
+   }
+  },
+  "laserjagd_anime": {
+   "_doc": "LASERJAGD - ANIME (docs/laserjagd_anime.md): the same odds at every grade, the grade being a hidden roll itself: a Heavy Laser-class 35 %, a Fort-class 15 %, rolled independently (heavy only 29.75 %, fort only 9.75 %, both 5.25 %). A Fort-class lifts the debrief's grade (sortie.json hardship).",
+   "grades": {
+    "C": {
+     "heavy": 0.2975,
+     "fort": 0.0975,
+     "both": 0.0525
+    },
+    "B": {
+     "heavy": 0.2975,
+     "fort": 0.0975,
+     "both": 0.0525
+    },
+    "A": {
+     "heavy": 0.2975,
+     "fort": 0.0975,
+     "both": 0.0525
+    },
+    "S": {
+     "heavy": 0.2975,
+     "fort": 0.0975,
+     "both": 0.0525
+    }
+   },
+   "heavy": {
+    "at": "role:nest.c",
+    "ahead": 350.0,
+    "side": 1100.0,
+    "jitter": 250.0
+   },
+   "fort": {
+    "at": "role:nest.c",
+    "ahead": -900.0,
+    "side": -700.0,
+    "jitter": 300.0,
+    "wake_r": 2600.0
+   }
+  },
+  "refugee_v2": {
+   "_doc": "REFUGEE (NEW) (docs/missions/minato_evac_design.md rolls B and D, independent: the Fort-class f and the Heavy Laser-class h a grade, so both = f*h): the Fort-class marches on the town from inland once the hold starts (story 'fort_go': FortClass THE MARCH); the Heavy Laser-class on the eastern headland ridge, 6-7 km from the bay with its line over the water, on the ships 45 s apart, 3 hits a ship (mission 'heavy_ship'), the flight sent for it (story 'hl_hunt'). With both, the Fort stands guard by the Heavy Laser-class instead (one Fort-class at most).",
+   "grades": {
+    "C": {
+     "fort": 0.05
+    },
+    "B": {
+     "both": 0.015,
+     "fort": 0.135,
+     "heavy": 0.085
+    },
+    "A": {
+     "both": 0.075,
+     "fort": 0.225,
+     "heavy": 0.175
+    },
+    "S": {
+     "both": 0.18,
+     "fort": 0.27,
+     "heavy": 0.22
+    }
+   },
+   "fort": {
+    "at": [
+     5000,
+     -1350
+    ],
+    "ahead": 0.0,
+    "side": 0.0,
+    "jitter": 600.0,
+    "wake_r": 0.0,
+    "goal": "role:town.c",
+    "hunt_r": 450.0,
+    "guard": 220.0
+   },
+   "heavy": {
+    "at": [
+     10800,
+     -6000
+    ],
+    "ahead": 0.0,
+    "side": 0.0,
+    "jitter": 250.0,
+    "first": 100.0,
+    "brief_sea": "sx_b_heavy_ships",
+    "_at_doc": "probed 2026-11-03: the headland's seaward slope, every spot within 400 m sees the berth and the sail route even from a 20 m eye (the ridge's crest east of it did not)"
+   }
+  },
+  "seawall": {
+   "_doc": "THE SEAWALL (docs/missions/seawall_design.md; no grades, the Developer 2026-11-04: a hopeless last stand): always twenty-six Fort-class waiting (the Developer 2026-11-08: \"as the mission goes on there need to be more and more and more\") under the surf off the sand (never out in deep water: main.gd's _strain_dry walks those to the start) and the Heavy Laser-class coming ashore on the beach east of the middle with THE SURGE (on the east headland till the Developer's 2026-11-08 \"random heavy laser on cliff\"), turning first on the battleships offshore (SeawallSite.hl_ships, the fleet's FleetDamage). One Fort-class marches mid-siege, then the story keeps more coming ('fort_keep': a lost one replaced, more at once as it goes on); the first of THE SURGE's carries the Laser-class (SeawallSite.lz_carrier). The Heavy Laser-class holds until the surge's 'heavy_go' (its 'first' 99999).",
+   "grades": {
+    "C": {
+     "both": 1.0
+    },
+    "B": {
+     "both": 1.0
+    },
+    "A": {
+     "both": 1.0
+    },
+    "S": {
+     "both": 1.0
+    }
+   },
+   "fort": {
+    "surf": 100.0,
+    "at": [
+     [
+      0,
+      -9900
+     ],
+     [
+      0,
+      -9750
+     ],
+     [
+      225,
+      -9593
+     ],
+     [
+      -225,
+      -9593
+     ],
+     [
+      300,
+      -9754
+     ],
+     [
+      -300,
+      -9754
+     ],
+     [
+      450,
+      -9910
+     ],
+     [
+      -450,
+      -9910
+     ],
+     [
+      675,
+      -9613
+     ],
+     [
+      -675,
+      -9613
+     ],
+     [
+      750,
+      -9778
+     ],
+     [
+      -750,
+      -9778
+     ],
+     [
+      900,
+      -9940
+     ],
+     [
+      -900,
+      -9940
+     ],
+     [
+      1125,
+      -9653
+     ],
+     [
+      -1125,
+      -9653
+     ],
+     [
+      1200,
+      -9822
+     ],
+     [
+      -1200,
+      -9822
+     ],
+     [
+      1350,
+      -9991
+     ],
+     [
+      -1350,
+      -9991
+     ],
+     [
+      1575,
+      -9714
+     ],
+     [
+      -1575,
+      -9714
+     ],
+     [
+      1800,
+      -10062
+     ],
+     [
+      -1800,
+      -10062
+     ],
+     [
+      2000,
+      -9950
+     ],
+     [
+      -2000,
+      -9950
+     ],
+     [
+      2500,
+      -10212
+     ],
+     [
+      -2500,
+      -10212
+     ],
+     [
+      2900,
+      -10010
+     ],
+     [
+      -2900,
+      -10010
+     ],
+     [
+      3400,
+      -10478
+     ],
+     [
+      -3400,
+      -10478
+     ]
+    ],
+    "ahead": 0.0,
+    "side": 0.0,
+    "jitter": 50.0,
+    "wake_r": 1.0,
+    "goal": "role:town.c",
+    "hunt_r": 260.0,
+    "march_both": true,
+    "count": {
+     "C": [
+      26,
+      26
+     ],
+     "B": [
+      26,
+      26
+     ],
+     "A": [
+      26,
+      26
+     ],
+     "S": [
+      26,
+      26
+     ]
+    },
+    "spacing": 330.0
+   },
+   "heavy": {
+    "at": [
+     2300,
+     -9760
+    ],
+    "ahead": 0.0,
+    "side": 0.0,
+    "jitter": 200.0,
+    "first": 99999.0
+   }
+  },
+  "hive_landing": {
+   "_doc": "OPERATION: BEACHHEAD (THE HIVE (COAST), the Developer 2026-11-03: \"Heavy laser class firing back at the ships\"; 2026-11-04: \"a heavy laser class mandatory rather than a roll. There should also be fort class here, a roll can determine how many\"): the Heavy Laser-class ALWAYS, on the high ground west of the beachhead with its line over the water to the fleet (scripts/fleet_damage.gd: HeavyLaser's ships; our carrier never one of them), 50 s between shots, two hits a ship; 'both' adds the Fort-class, how many by the grade's count (C 1, B 1-2, A 1-2, S 2-3; the most 3), round its place (each its own seeded wander, 450 m clear of the others), each asleep till a pilot's within wake_r. Its HQ briefing line is the ships' one. Round 5 (the Developer 2026-11-04: \"give the heavy laser class a fort class protecting it, didn't see a fort class the entire mission\"): both at every grade, the Fort-class standing guard either side of the Heavy Laser-class (\"guard\" 450 m); the flight's kill_heavy beat after the beachhead's hold goes in for it. 2026-11-05 (the Developer: \"leave them out at the start\"): no roll here any more; the mission raises its own three after the beachhead's hold (tools/sortie/gen_hive_landing.py HL_RAISE, the story's heavy_raise).",
+   "grades": {},
+   "heavy": {
+    "at": [
+     3300,
+     3200
+    ],
+    "ahead": 0.0,
+    "side": 0.0,
+    "jitter": 300.0,
+    "first": 300.0,
+    "brief": "sx_b_heavy_ships"
+   },
+   "fort": {
+    "at": [
+     3300,
+     3200
+    ],
+    "count": {
+     "C": [
+      1,
+      1
+     ],
+     "B": [
+      1,
+      2
+     ],
+     "A": [
+      1,
+      2
+     ],
+     "S": [
+      2,
+      3
+     ]
+    },
+    "spacing": 450.0,
+    "ahead": 0.0,
+    "side": 0.0,
+    "jitter": 300.0,
+    "wake_r": 1300.0,
+    "guard": 450.0
+   }
+  },
+  "line_cull": {
+   "_doc": "CULLING OPERATION: THE LINE (the Developer 2026-11-28: \"culling can have some fort class in it, an easy roll just one or two fort class, a harder roll might be 4 ... taking down a fort counts as 100 kills\"): Fort-class always, in the wave west of the flight's posts, how many by the grade (C 1-2, B 2-3, A 3-4, S 4), each asleep till a pilot's within wake_r. Each one killed counts 100 on the mission's count (the kill beats' \"fort_kills\", tools/sortie/gen_line.py).",
+   "grades": {
+    "C": {
+     "fort": 1.0
+    },
+    "B": {
+     "fort": 1.0
+    },
+    "A": {
+     "fort": 1.0
+    },
+    "S": {
+     "fort": 1.0
+    }
+   },
+   "fort": {
+    "at": [
+     [
+      -3200,
+      -700
+     ],
+     [
+      -4000,
+      600
+     ],
+     [
+      -4700,
+      -400
+     ],
+     [
+      -3600,
+      1500
+     ]
+    ],
+    "ahead": 0.0,
+    "side": 0.0,
+    "jitter": 300.0,
+    "spacing": 600.0,
+    "wake_r": 2600.0,
+    "count": {
+     "C": [
+      1,
+      2
+     ],
+     "B": [
+      2,
+      3
+     ],
+     "A": [
+      3,
+      4
+     ],
+     "S": [
+      4,
+      4
+     ]
+    }
+   }
+  }
+ },
+ "facts": {
+  "heavy": {
+   "en": "HEAVY LASER SIGNATURE REPORTED",
+   "ja": "重光線級の反応あり"
+  },
+  "fort": {
+   "en": "FORT-CLASS SIGHTED",
+   "ja": "要塞級の目撃情報"
+  }
+ },
+ "briefing": {
+  "heavy": {
+   "line": "sx_b_heavy",
+   "title": "HEAVY LASER SIGNATURE REPORTED",
+   "label": "HEAVY LASER-CLASS (REPORTED)",
+   "r": 1500
+  },
+  "fort": {
+   "line": "sx_b_fort",
+   "title": "FORT-CLASS SIGHTED",
+   "label": "FORT-CLASS (SIGHTED)",
+   "r": 1200
+  }
+ }
+}

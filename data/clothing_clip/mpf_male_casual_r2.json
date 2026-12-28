@@ -1,0 +1,1 @@
+{"build":"mpf_male_casual","near":0.002,"points":[[0.0111,1.4842,-0.1119,0.0103],[0.064,1.285,0.147,0.0001],[0.0824,1.3269,0.1259,-0.0006]],"poses":241,"space":"item mesh (glTF, Y up)","worst_per_clip":{"hand/Hold_R":1,"hand/Sip_R_f":1,"idle":1,"idle_talking":1,"jog_fwd":2,"rest":1,"sitting_idle":1,"sitting_talking":1,"smoke/Smoke_Drag":1,"smoke/Smoke_Rest":1,"walk":1}}

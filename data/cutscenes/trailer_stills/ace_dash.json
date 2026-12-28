@@ -1,0 +1,95 @@
+{
+ "title": "TRAILER STILL ace_dash",
+ "about": "Ace mid-dash, close",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "ace",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": {
+    "main": "#5e8f3c",
+    "trim": "#27301f",
+    "accent": "#e8c43a",
+    "pattern": "solid",
+    "decals": {
+     "chest": "frog",
+     "l_shoulder": "number"
+    }
+   },
+   "number": 4,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      6,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 90,
+     "mode": "jump",
+     "roll": 25
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      6,
+      0
+     ]
+    }
+   ],
+   "sword": "one"
+  }
+ ],
+ "events": [
+  {
+   "t": 0.8,
+   "do": "boost",
+   "actor": "ace",
+   "dur": 2.2
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    4,
+    12,
+    -22
+   ],
+   "look": [
+    0,
+    15,
+    0
+   ],
+   "fov": 50,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    4,
+    12,
+    -22
+   ],
+   "look": [
+    0,
+    15,
+    0
+   ],
+   "fov": 50,
+   "roll": 0
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "layers": [
+  {
+   "suffix": "state",
+   "doc": "every member variable, constant, enum, signal and inner class",
+   "take": [
+    "vars",
+    "consts",
+    "enums",
+    "signals",
+    "classes"
+   ],
+   "names": [
+    "_load_mission"
+   ]
+  },
+  {
+   "suffix": "ui",
+   "doc": "shared helpers: panels, labels, buttons, speech lines, small lookups",
+   "ranges": [
+    [
+     5709,
+     6002
+    ]
+   ],
+   "names": [
+    "_say",
+    "_room_state",
+    "_primed_persona"
+   ],
+   "exclude": [
+    "_build_ui",
+    "_left_early",
+    "_myroom_video_steps"
+   ]
+  },
+  {
+   "suffix": "world",
+   "doc": "areas, fronts, props, doors, crossings, camera, walking and E interactions",
+   "ranges": [
+    [
+     104,
+     133
+    ],
+    [
+     635,
+     1160
+    ],
+    [
+     3160,
+     3629
+    ]
+   ],
+   "names": [
+    "_roomy_in",
+    "_roomy",
+    "_show_rects",
+    "_draw_rects",
+    "_arrival",
+    "_room_music"
+   ],
+   "exclude": [
+    "_go_area",
+    "_unhandled_input",
+    "_cross",
+    "_interactions",
+    "_sortie_left",
+    "_on_roster",
+    "_doorway",
+    "_interactions_now",
+    "_seat_taken",
+    "_stand",
+    "_move"
+   ]
+  },
+  {
+   "suffix": "net",
+   "doc": "other pilots in the lounge: their sprites and typed chat",
+   "ranges": [
+    [
+     4543,
+     4934
+    ]
+   ],
+   "exclude": [
+    "_on_msg",
+    "_cross",
+    "_interactions",
+    "_sortie_left",
+    "_on_roster",
+    "_doorway",
+    "_interactions_now",
+    "_seat_taken",
+    "_stand"
+   ]
+  },
+  {
+   "suffix": "flow",
+   "doc": "briefing, sortie flow, the wing and launch, the creator, the board, terminals and amenities",
+   "rest": true
+  },
+  {
+   "suffix": "hub",
+   "doc": "the dispatchers that call into every part: area changes, input, the lobby message handler, the UI build, the overlay",
+   "names": [
+    "_go_area",
+    "_unhandled_input",
+    "_on_msg",
+    "_build_ui",
+    "_left_early",
+    "_myroom_video_steps",
+    "_draw_overlay",
+    "_cross",
+    "_interactions",
+    "_server_changed",
+    "_sortie_left",
+    "_on_roster",
+    "_doorway",
+    "_interactions_now",
+    "_seat_taken",
+    "_stand",
+    "_claim",
+    "_move"
+   ]
+  },
+  {
+   "suffix": "tests",
+   "doc": "the inline --*-test scenarios and their screenshot helpers (test runs only)",
+   "ranges": [
+    [
+     1191,
+     3058
+    ],
+    [
+     5006,
+     5071
+    ],
+    [
+     5126,
+     5236
+    ]
+   ],
+   "exclude": [
+    "_roomy_in",
+    "_roomy",
+    "_show_rects",
+    "_draw_rects",
+    "_arrival"
+   ]
+  }
+ ],
+ "leaf": {
+  "names": [
+   "_ready",
+   "_process",
+   "_exit_tree"
+  ]
+ }
+}

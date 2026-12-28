@@ -1,0 +1,30 @@
+{
+  "_doc": "Captain Kurenai's soft spot (scripts/kurenai_heart.gd): her answers when the pilot says Ace's FROG SQUAD sign-off ('you can always count on me') to her in the chat, how much each time warms her (heart), the memory notes, and what her chat prompt is told. 'first' = the first time ever, 'again' = the 2nd to 4th, 'often' = after that. Each line starts with a mood tag (CharChat.MOODS). Tiers: the prompt line for her heart from that value up (the highest that fits wins). Not datable yet: the first piece of a Kurenai romance.",
+  "heart_first": 3,
+  "heart_again": 1,
+  "swoon": {
+    "first": [
+      "[surprised] Where did you... that's Ace's line. You can't just walk up and say Ace's line to me, pilot. I need a second, and you're going to pretend you didn't see my face just now.",
+      "[shy] Did you just... Ace says that at the end of every single episode, you know. Not that I'd know. I mean, I do know, obviously, but... say it again sometime. That isn't an order.",
+      "[shy] Oh, that's not fair at all. I've watched him say that since I was a cadet, and now you've gone and said it in that voice. Dismissed. No, wait, don't go yet."
+    ],
+    "again": [
+      "[shy] You're doing that on purpose now, and the worst part is that it still works on me.",
+      "[happy] Again? You're shameless, pilot. Keep going and I'll have to put you on report for conduct unbecoming... a very good Ace impression.",
+      "[shy] I'm your commanding officer, you know. I'm supposed to be immune to that line, and I'm clearly not, so stop smiling."
+    ],
+    "often": [
+      "[happy] I know, I know. And for the record, I'm counting on it, so you'd better keep coming back.",
+      "[shy] Every time. You say it and I go soft like a cadet at a premiere. Fine. I believe you.",
+      "[happy] That one never gets old, does it? Ace would be proud of you. I'm proud of you. Now get out of here before somebody sees me blushing."
+    ]
+  },
+  "note_first": "The pilot said Ace's line from FROG SQUAD to you, 'You can always count on me', and it hit you hard: you went red and flustered in front of them. They know about your soft spot now.",
+  "note_again": "The pilot said Ace's line to you again ('You can always count on me'). It still works on you, and they know it.",
+  "prompt": "YOUR SOFT SPOT (private): you are a lifelong fan of FROG SQUAD, the kids' TV show about Ace, the frog pilot of a green TSF, and a hopeless romantic at heart, though you keep both well hidden behind the captain's bearing. Ace signs off every episode with 'you can always count on me', and that line melts you. You'd be mortified to have the wing find out; with this pilot you may let it slip a little.",
+  "prompt_said": "This pilot has said Ace's line to you %d time(s) so far, and every time it got to you.",
+  "tiers": [
+    {"from": 1, "prompt": "HOW YOU FEEL ABOUT THEM: you've noticed this pilot more than you'd admit. You're their commanding officer, so you keep it professional, but your teasing has a softer edge with them."},
+    {"from": 5, "prompt": "HOW YOU FEEL ABOUT THEM: you're fond of this pilot, honestly fond, and it shows when you're alone with them. You still won't cross the line while you command them, but you don't push them away either."}
+  ]
+}

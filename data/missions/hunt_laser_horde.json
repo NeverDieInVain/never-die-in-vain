@@ -1,0 +1,38 @@
+{
+ "id": "hunt_laser_horde",
+ "name": "OPERATION: LASERJAGD - HORDE",
+ "board_art": "res://assets/board/laserjagd_horde.png",
+ "name_ja": "レーザーヤークト作戦・大群",
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "simulation": false,
+ "order": 5,
+ "category": "sortie",
+ "_doc": "OPERATION: LASERJAGD - HORDE (the Developer 2026-11-18): LASERJAGD with one huge, spread-out wave rolling on the line in place of the packs and the main wave, Laser-class in clusters through it, fresh droves keeping it topped up (data/sorties/laserjagd_horde). Beside LASERJAGD on the board, to fly both.",
+ "sortie": "laserjagd_horde",
+ "zone": "kitayama",
+ "zones": {
+  "kitayama": 1,
+  "coast": 1,
+  "sakaigawa": 1
+ },
+ "zone_sortie": {
+  "sakaigawa": "laserjagd_line"
+ },
+ "player_wing": "TAKA",
+ "weapons": "hold",
+ "radio_alias": {
+  "cp_down_four": [
+   "cp_down_four_{flight}",
+   "cp_down_four"
+  ],
+  "signal_lost_04": [
+   "signal_lost_04_{flight}",
+   "signal_lost_04"
+  ],
+  "grief_01a": [
+   "grief_01b"
+  ]
+ },
+ "description": "Hunt the Laser-class spread through one huge wave rolling on the line, before the droves behind it wear you down. Kill every Laser-class, get clear for the bombers, and at the higher grades hold the line while they're late."
+}

@@ -1,0 +1,231 @@
+{
+ "stage": "start",
+ "id": "hangar",
+ "name": "THE HANGAR",
+ "about": "In the east mountain's launch hangar, the sirens going, the sea boiling. Shiden Flight is shot out of the mouth first; the flight steps onto the catapults and follows, along to the wall.",
+ "intro": "boot",
+ "service": {
+  "kind": "none"
+ },
+ "entry": {
+  "mode": "ground"
+ },
+ "exit": {
+  "mode": "noe",
+  "at": "role:town.wall"
+ },
+ "facts": [
+  {
+   "en": "START: THE EAST MOUNTAIN'S LAUNCH HANGAR",
+   "ja": "出撃：東山の発進格納庫",
+   "when": "brief"
+  }
+ ],
+ "points": {
+  "start": [
+   7140.0,
+   -13125.0
+  ],
+  "start_heading": [
+   6034,
+   -13125
+  ],
+  "home": "role:start.rear"
+ },
+ "beats": [
+  {
+   "id": "start_hangar",
+   "objective": "STAND BY IN THE HANGAR",
+   "key": "WALK ONTO YOUR CATAPULT PLATES",
+   "waypoint": "role:town.wall",
+   "pilot": "wait",
+   "director": "town",
+   "lead": {
+    "mode": "hold",
+    "to": "start"
+   },
+   "cues": [
+    [
+     0.0,
+     "hangar_seq",
+     1
+    ],
+    [
+     0.0,
+     "air_raid"
+    ],
+    [
+     0.0,
+     "wall_breakable",
+     false
+    ],
+    [
+     0.0,
+     "ow_hold",
+     [
+      725,
+      -8700
+     ]
+    ],
+    [
+     3.9,
+     "urgent",
+     "st_sw_sd_launch"
+    ],
+    [
+     6.0,
+     "hangar_first"
+    ],
+    [
+     8.6,
+     "hangar_seq",
+     2
+    ],
+    [
+     8.8,
+     "urgent",
+     "st_sw_cp_moveup"
+    ],
+    [
+     "+1.2",
+     "hangar_walk"
+    ]
+   ],
+   "until": {
+    "hangar": true,
+    "t": 75.0
+   },
+   "next": "start_hangar_clear"
+  },
+  {
+   "id": "start_hangar_clear",
+   "objective": "LAUNCH",
+   "key": "ON THE CATAPULT - STAND BY",
+   "waypoint": "role:town.wall",
+   "pilot": "wait",
+   "director": "town",
+   "lead": {
+    "mode": "hold",
+    "to": "start"
+   },
+   "cues": [
+    [
+     0.0,
+     "hangar_seq",
+     3
+    ],
+    [
+     0.0,
+     "tube_sfx",
+     "tube_charge",
+     -6.0,
+     0.15
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_sw_cp_launch"
+    ],
+    [
+     5.3,
+     "say",
+     "st_sw_01_launch"
+    ],
+    [
+     5.6,
+     "catapult",
+     110.0
+    ]
+   ],
+   "until": {
+    "all_cues": true,
+    "t": 5.8999999999999995
+   },
+   "next": "start_farp_go"
+  },
+  {
+   "id": "start_farp_go",
+   "objective": "TO THE WALL",
+   "key": "FOLLOW TAKA-1 - NOE, FULL BOOST",
+   "plan_label": "THE WALL",
+   "waypoint": "role:town.wall",
+   "pilot": "follow",
+   "director": "town",
+   "start": "start",
+   "start_heading": "start_heading",
+   "lead": {
+    "mode": "plan",
+    "to": "role:town.wall",
+    "speed": 140.0,
+    "agl": 10.0,
+    "end": "through",
+    "via": [
+     [
+      6034,
+      -13125
+     ]
+    ]
+   },
+   "cues": [
+    [
+     2.0,
+     "say",
+     "st_sw_ev_shelter"
+    ],
+    [
+     4.0,
+     "hangar_seq",
+     4
+    ],
+    [
+     8.0,
+     "fleet_fire",
+     true
+    ],
+    [
+     12.0,
+     "urgent",
+     "st_sw_cp_landfall"
+    ],
+    [
+     12.0,
+     "park",
+     false
+    ],
+    [
+     14.0,
+     "say",
+     "st_rf_03_transit"
+    ],
+    [
+     22.0,
+     "say",
+     "st_sw_cp_fleet"
+    ],
+    [
+     30.0,
+     "say",
+     "st_sw_01_landfall"
+    ],
+    [
+     40.0,
+     "fort_go",
+     "",
+     1,
+     false,
+     1
+    ],
+    [
+     40.0,
+     "fort_keep",
+     1,
+     60.0
+    ]
+   ],
+   "until": {
+    "arrive": 700.0
+   },
+   "next": "@next"
+  }
+ ]
+}

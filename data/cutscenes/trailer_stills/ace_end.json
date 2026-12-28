@@ -1,0 +1,118 @@
+{
+ "title": "TRAILER STILL ace_end",
+ "about": "Ace standing in front of the fallen Fort-class",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "ace",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": {
+    "main": "#5e8f3c",
+    "trim": "#27301f",
+    "accent": "#e8c43a",
+    "pattern": "solid",
+    "decals": {
+     "chest": "frog",
+     "l_shoulder": "number"
+    }
+   },
+   "number": 4,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 180,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "sword": "one"
+  },
+  {
+   "id": "f1",
+   "kind": "fort",
+   "mid": 32,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -40
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -40
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0.0,
+   "do": "kill",
+   "actor": "f1"
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    0,
+    9,
+    26
+   ],
+   "look": [
+    0,
+    14,
+    -10
+   ],
+   "fov": 40,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    0,
+    9,
+    26
+   ],
+   "look": [
+    0,
+    14,
+    -10
+   ],
+   "fov": 40,
+   "roll": 0
+  }
+ ]
+}

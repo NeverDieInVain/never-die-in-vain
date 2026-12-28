@@ -1,0 +1,25 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_pods_win. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "kurenai",
+   "en": "That's enough. Out of the pods, all of you, and stop arguing about who cut whom.",
+   "ja": "そこまで。全員ポッドから出ろ。誰が誰を斬ったかで揉めるな。",
+   "vo": "i2_pods_01",
+   "v4_tag": "[amused]"
+  },
+  {
+   "who": "hayabusa",
+   "en": "Did you see that? Everyone saw that, right? Please tell me someone recorded it!",
+   "ja": "見た？ 今の、みんな見たよね？ 誰か録画してるよね！",
+   "vo": "i2_pods_win_01"
+  },
+  {
+   "who": "kogarashi",
+   "en": "The simulator's broken! My machine would never fall over like that! The cleaning cloths can wait, I want a rematch!",
+   "ja": "シミュレーターが壊れてるんだって！ あたしの機体があんな転び方するわけない！ 掃除はあと、もう一回！",
+   "vo": "i2_pods_win_02",
+   "say": "しみゅれーたーが壊れてるんだって！ あたしの機体があんな転び方するわけない！ 掃除はあと、もういっかい！"
+  }
+ ]
+}

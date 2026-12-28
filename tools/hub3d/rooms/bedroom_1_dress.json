@@ -1,0 +1,66 @@
+{
+ "models": "rooms/bedroom_dress_models.py",
+ "scale": 1.3,
+ "style_ref": [
+  470,
+  330,
+  384,
+  256
+ ],
+ "picture": "assets/lounge/hub_bedrooms/bedroom_01_dressed.png",
+ "about": "Bedroom 01 (issue-standard: a disciplined new arrival - almost bare, everything squared away). tools/hub3d/dress.py.",
+ "new": [
+  {
+   "name": "boots_pair",
+   "model": "boots_pair",
+   "at": [
+    632,
+    742
+   ],
+   "rot": 0,
+   "prompt": "a pair of black combat boots side by side, laced, polished, toes perfectly aligned"
+  },
+  {
+   "name": "duffel",
+   "model": "duffel",
+   "at": [
+    962,
+    650
+   ],
+   "rot": 0,
+   "prompt": "a packed olive-green regulation duffel bag on the floor, a name stencilled on it in white, its brown strap loose"
+  },
+  {
+   "name": "folded_stack",
+   "model": "folded_stack",
+   "on_prop": "chest",
+   "at": [
+    566,
+    664
+   ],
+   "over": true,
+   "prompt": "a grey-blue spare blanket folded square like a parade ground, a white pillowcase folded on top"
+  },
+  {
+   "name": "manuals",
+   "model": "manuals",
+   "on_prop": "desk",
+   "at": [
+    762,
+    444
+   ],
+   "over": true,
+   "prompt": "a stack of thick maintenance manuals with coloured index tabs, a yellow highlighter, and a small framed family photo leaning beside them"
+  },
+  {
+   "name": "welcome_box",
+   "model": "welcome_box",
+   "at": [
+    895,
+    722
+   ],
+   "rot": 8,
+   "prompt": "an unopened squadron welcome package: a cardboard box with a red ribbon tied round it and the paperwork tucked under the ribbon"
+  }
+ ]
+}

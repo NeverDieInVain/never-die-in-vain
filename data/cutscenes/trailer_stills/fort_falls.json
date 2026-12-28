@@ -1,0 +1,89 @@
+{
+ "title": "TRAILER STILL fort_falls",
+ "about": "the Fort-class coming down",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "f1",
+   "kind": "fort",
+   "mid": 32,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0.0,
+   "do": "kill",
+   "actor": "f1"
+  },
+  {
+   "t": 2.3,
+   "do": "boom",
+   "at": [
+    0,
+    4,
+    0
+   ],
+   "size": 30
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    50,
+    6,
+    70
+   ],
+   "look": [
+    0,
+    18,
+    0
+   ],
+   "fov": 48,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    50,
+    6,
+    70
+   ],
+   "look": [
+    0,
+    18,
+    0
+   ],
+   "fov": 48,
+   "roll": 0
+  }
+ ]
+}

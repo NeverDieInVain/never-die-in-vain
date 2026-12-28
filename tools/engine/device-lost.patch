@@ -1,0 +1,126 @@
+From 542daea1983b4840ecc47679fb278c6cdaefb024 Mon Sep 17 00:00:00 2001
+From: Cigar-Frog Games <noreply@example.invalid>
+Date: Sun, 27 Dec 2026 00:01:56 +0000
+Subject: [PATCH] NDIV: DirectX 12 logs Windows' reason, once, when the
+ graphics card drops out (Intel Arc reports)
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ .../d3d12/rendering_device_driver_d3d12.cpp   | 51 +++++++++++++++++++
+ drivers/d3d12/rendering_device_driver_d3d12.h |  2 +
+ 2 files changed, 53 insertions(+)
+
+diff --git a/drivers/d3d12/rendering_device_driver_d3d12.cpp b/drivers/d3d12/rendering_device_driver_d3d12.cpp
+index fd03504..3ef5bd7 100644
+--- a/drivers/d3d12/rendering_device_driver_d3d12.cpp
++++ b/drivers/d3d12/rendering_device_driver_d3d12.cpp
+@@ -938,6 +938,9 @@ RDD::BufferID RenderingDeviceDriverD3D12::buffer_create(uint64_t p_size, BitFiel
+ 				IID_PPV_ARGS(buffer.GetAddressOf()));
+ 	}
+ 
++	if (!SUCCEEDED(res)) {
++		_note_device_lost("making a buffer");
++	}
+ 	ERR_FAIL_COND_V_MSG(!SUCCEEDED(res), BufferID(), "Can't create buffer of size: " + itos(p_size) + ", error " + vformat("0x%08ux", (uint64_t)res) + ".");
+ 
+ 	// Bookkeep.
+@@ -1401,6 +1404,9 @@ RDD::TextureID RenderingDeviceDriverD3D12::texture_create(const TextureFormat &p
+ 					IID_PPV_ARGS(main_texture.GetAddressOf()));
+ 			initial_state = D3D12_RESOURCE_STATE_COPY_DEST;
+ 		}
++		if (!SUCCEEDED(res)) {
++			_note_device_lost("making a texture");
++		}
+ 		ERR_FAIL_COND_V_MSG(!SUCCEEDED(res), TextureID(), "CreateResource failed with error " + vformat("0x%08ux", (uint64_t)res) + ".");
+ 		texture = main_texture.Get();
+ 	}
+@@ -2505,6 +2511,7 @@ Error RenderingDeviceDriverD3D12::command_queue_execute_and_present(CommandQueue
+ 		SwapChain *swap_chain = (SwapChain *)(p_swap_chains[i].id);
+ 		res = swap_chain->d3d_swap_chain->Present(swap_chain->sync_interval, swap_chain->present_flags);
+ 		if (!SUCCEEDED(res)) {
++			_note_device_lost("showing the picture");
+ 			print_verbose(vformat("D3D12: Presenting swapchain failed with error 0x%08ux.", (uint64_t)res));
+ 			any_present_failed = true;
+ 		}
+@@ -2796,6 +2803,9 @@ Error RenderingDeviceDriverD3D12::swap_chain_resize(CommandQueueID p_cmd_queue,
+ 	if (swap_chain->d3d_swap_chain != nullptr) {
+ 		_swap_chain_release_buffers(swap_chain);
+ 		res = swap_chain->d3d_swap_chain->ResizeBuffers(p_desired_framebuffer_count, surface->width, surface->height, DXGI_FORMAT_UNKNOWN, creation_flags);
++		if (!SUCCEEDED(res)) {
++			_note_device_lost("resizing the picture's buffers");
++		}
+ 		ERR_FAIL_COND_V(!SUCCEEDED(res), ERR_UNAVAILABLE);
+ 	} else {
+ 		DEV_ASSERT(swap_chain->render_pass.id == 0);
+@@ -2834,6 +2844,9 @@ Error RenderingDeviceDriverD3D12::swap_chain_resize(CommandQueueID p_cmd_queue,
+ 			res = context_driver->dxgi_factory_get()->CreateSwapChainForHwnd(command_queue->d3d_queue.Get(), surface->hwnd, &swap_chain_desc, nullptr, nullptr, swap_chain_1.GetAddressOf());
+ 		}
+ 
++		if (!SUCCEEDED(res)) {
++			_note_device_lost("making the picture's buffers");
++		}
+ 		ERR_FAIL_COND_V(!SUCCEEDED(res), ERR_CANT_CREATE);
+ 
+ 		swap_chain_1.As(&swap_chain->d3d_swap_chain);
+@@ -5677,7 +5690,45 @@ void RenderingDeviceDriverD3D12::command_insert_breadcrumb(CommandBufferID p_cmd
+ /**** SUBMISSION ****/
+ /********************/
+ 
++// NDIV: the graphics card dropped out: Windows' reason for it, logged once, as soon as anything notices. Every later error only says
++// that it's gone (0x887a0005), and players' reports never said why. Any thread may call this (buffers are made off the render thread).
++void RenderingDeviceDriverD3D12::_note_device_lost(const char *p_doing) {
++	if (!device || device_lost_noted.is_set()) {
++		return;
++	}
++	const HRESULT reason = device->GetDeviceRemovedReason();
++	if (SUCCEEDED(reason) || !device_lost_noted.set_if_clear()) {
++		return;
++	}
++	const char *what = "a reason Godot doesn't know";
++	switch (reason) {
++		case DXGI_ERROR_DEVICE_HUNG:
++			what = "DEVICE_HUNG: it stopped on commands the game sent, bad ones or too long";
++			break;
++		case DXGI_ERROR_DEVICE_REMOVED:
++			what = "DEVICE_REMOVED: taken away, or its driver updated or restarted";
++			break;
++		case DXGI_ERROR_DEVICE_RESET:
++			what = "DEVICE_RESET: reset, a badly formed command";
++			break;
++		case DXGI_ERROR_DRIVER_INTERNAL_ERROR:
++			what = "DRIVER_INTERNAL_ERROR: the driver's own fault";
++			break;
++		case DXGI_ERROR_INVALID_CALL:
++			what = "INVALID_CALL: the game used DirectX 12 wrongly";
++			break;
++		case E_OUTOFMEMORY:
++			what = "OUT OF MEMORY";
++			break;
++		default:
++			break;
++	}
++	ERR_PRINT(vformat("NDIV: device removed, Windows' reason 0x%08ux (%s). Noticed %s, frame %d.", (uint64_t)(uint32_t)reason, what, p_doing, frames_drawn));
++}
++
+ void RenderingDeviceDriverD3D12::begin_segment(uint32_t p_frame_index, uint32_t p_frames_drawn) {
++	_note_device_lost("starting a frame");
++
+ 	frame_idx = p_frame_index;
+ 	frames[frame_idx].descriptor_allocation_count = 0;
+ 
+diff --git a/drivers/d3d12/rendering_device_driver_d3d12.h b/drivers/d3d12/rendering_device_driver_d3d12.h
+index 14b3c41..a12087f 100644
+--- a/drivers/d3d12/rendering_device_driver_d3d12.h
++++ b/drivers/d3d12/rendering_device_driver_d3d12.h
+@@ -113,6 +113,8 @@ class RenderingDeviceDriverD3D12 : public RenderingDeviceDriver {
+ 	RenderingContextDriver::Device context_device;
+ 	Microsoft::WRL::ComPtr<IDXGIAdapter> adapter;
+ 	Microsoft::WRL::ComPtr<ID3D12Device> device;
++	SafeFlag device_lost_noted; // NDIV.
++	void _note_device_lost(const char *p_doing);
+ 	DeviceLimits device_limits;
+ 	RDD::Capabilities device_capabilities;
+ 	uint32_t feature_level = 0; // Major * 10 + minor.
+-- 
+2.56.0.windows.1
+

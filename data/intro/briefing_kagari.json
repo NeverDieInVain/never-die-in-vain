@@ -1,0 +1,77 @@
+{
+ "_doc": "The intro (scripts/intro.gd): briefing_kagari. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "The morning of the exercise. The class in hardsuits, the screen on, and Kagari at the front with a pointer. Captain Kurenai leans against the wall with her arms folded."
+  },
+  {
+   "who": "kurenai",
+   "en": "Kagari has the briefing. It's her plan as well as her flight, so if you don't like it, take it up with her afterwards. Go ahead.",
+   "ja": "ブリーフィングはかがりが行う。作戦も小隊も彼女のものよ。気に入らなければ、あとで本人に言いなさい。始めて。",
+   "vo": "in_briefing_kagari_01",
+   "v4_tag": "[wry]"
+  },
+  {
+   "who": "kagari",
+   "en": "Thank you, ma'am. The passing-out exercise is a four-against-four bout at Minamida, the village two kilometres north of the base. It's been evacuated, and the training command uses it as an urban range.",
+   "ja": "ありがとうございます。卒業演習は、基地の北二キロにある南田村での四対四の模擬戦です。住民は避難済みで、教育隊が市街地訓練場として使っています。",
+   "vo": "in_briefing_kagari_02"
+  },
+  {
+   "who": "kagari",
+   "en": "Flight one: me, Tsukikage, Hayabusa, and our transfer. Flight two: Shirasagi, Kogarashi, Ibuki and Shigure. We start at the south end of the village; they start at the north.",
+   "ja": "第一小隊は、私、つきかげ、はやぶさ、そして転属の子。第二小隊は、白鷺、こがらし、いぶき、時雨。私たちは村の南端から、向こうは北端から始めます。",
+   "vo": "in_briefing_kagari_03"
+  },
+  {
+   "who": "kagari",
+   "en": "Marker rounds only, from the rifles. The shoulder guns stay locked. Four paint hits on a machine and it's out: it stops firing, walks to the edge of the range and stands down. The last flight with anyone standing wins.",
+   "ja": "使うのはライフルの模擬弾だけ。肩の砲はロックされたまま。一機に四発当たったら撃墜判定。射撃をやめて、訓練場の端まで歩いて待機。最後まで誰かが残っていた小隊の勝ち。",
+   "vo": "in_briefing_kagari_04"
+  },
+  {
+   "who": "kagari",
+   "en": "Lieutenant Yashiro runs range control and keeps the score. The captain will be watching from the hill.",
+   "ja": "屋代中尉が訓練場の管制と採点を担当します。大尉は丘の上から見ています。",
+   "vo": "in_briefing_kagari_05"
+  },
+  {
+   "who": "kurenai",
+   "en": "And so will I be marking. Win or lose, I want to see a flight that fights together. A flight of four heroes is just four targets.",
+   "ja": "私も採点するわよ。勝っても負けても、一緒に戦う小隊が見たい。英雄が四人いても、それは的が四つあるだけ。",
+   "vo": "in_briefing_kagari_06",
+   "v4_tag": "[serious]"
+  },
+  {
+   "who": "kagari",
+   "en": "Our plan: we go up the main street in two pairs, one each side, and we keep each other in sight. Shirasagi will try to come round the east side, because she always does. We let her, and we're waiting.",
+   "ja": "作戦。私たちは二機ずつに分かれて大通りの両側を進む。互いに見える距離を保って。白鷺は東側から回り込んでくる。いつもそうだから。回り込ませて、待ち伏せる。",
+   "vo": "in_briefing_kagari_07"
+  },
+  {
+   "who": "hayabusa",
+   "en": "And if she doesn't come round the east side?",
+   "ja": "東側から来なかったら？",
+   "vo": "in_briefing_kagari_08"
+  },
+  {
+   "who": "kagari",
+   "en": "Then we improvise, and you'll enjoy that more anyway.",
+   "ja": "そのときは臨機応変に。あなたはそっちのほうが楽しいでしょ。",
+   "vo": "in_briefing_kagari_09"
+  },
+  {
+   "who": "kurenai",
+   "en": "One more thing. Try not to flatten the houses. The training command sends me the bill, and I send it to whoever knocked them down.",
+   "ja": "もうひとつ。家をなるべく踏み潰さないこと。教育隊は請求書を私に回してくる。私はそれを、壊した本人に回す。",
+   "vo": "in_briefing_kagari_10",
+   "v4_tag": "[wry]"
+  },
+  {
+   "who": "kagari",
+   "en": "That's all. Mount up. Hangar in ten minutes.",
+   "ja": "以上です。搭乗準備。十分後に格納庫で。",
+   "vo": "in_briefing_kagari_11"
+  }
+ ]
+}

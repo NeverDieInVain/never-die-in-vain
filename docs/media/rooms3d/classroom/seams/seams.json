@@ -1,0 +1,137 @@
+[
+ {
+  "room": "classroom",
+  "n": 1,
+  "name": "se-planter-ring",
+  "box": [
+   1163,
+   700,
+   95,
+   155
+  ],
+  "kind": "prop-to-shell edge (a lighter notch over the fern's top and a hard step where the new planter's shadow ring met the floor)",
+  "fix": "GPT repaint of the floor and soft shadow round the planter (registered, drift-checked, membrane-blended to the floor round it)",
+  "before": "docs/media/rooms3d/classroom/seams/seam_01_se-planter-ring.png#left",
+  "after": "docs/media/rooms3d/classroom/seams/seam_01_se-planter-ring.png#right"
+ },
+ {
+  "room": "classroom",
+  "n": 2,
+  "name": "sw-planter-ring",
+  "box": [
+   283,
+   698,
+   88,
+   157
+  ],
+  "kind": "prop-to-shell edge (a hard step where the new planter's shadow ring met the floor)",
+  "fix": "GPT repaint of the floor and soft shadow round the planter (registered, drift-checked, membrane-blended)",
+  "before": "docs/media/rooms3d/classroom/seams/seam_02_sw-planter-ring.png#left",
+  "after": "docs/media/rooms3d/classroom/seams/seam_02_sw-planter-ring.png#right"
+ },
+ {
+  "room": "classroom",
+  "n": 3,
+  "name": "north-wall-foot-blobs-w",
+  "box": [
+   481,
+   394,
+   59,
+   13
+  ],
+  "kind": "earlier edit's patch (a53724af floor fix): dark blotches at the north wall's foot where an orange light spill was painted out",
+  "fix": "each row from the plain wall foot and floor beside it (exact pixels)",
+  "before": "docs/media/rooms3d/classroom/seams/seam_03_north-wall-foot-blobs-w.png#left",
+  "after": "docs/media/rooms3d/classroom/seams/seam_03_north-wall-foot-blobs-w.png#right"
+ },
+ {
+  "room": "classroom",
+  "n": 4,
+  "name": "north-wall-foot-blob-e",
+  "box": [
+   1000,
+   394,
+   30,
+   13
+  ],
+  "kind": "earlier edit's patch (a53724af floor fix): a dark blotch at the north wall's foot",
+  "fix": "each row from the plain wall foot and floor beside it (exact pixels)",
+  "before": "docs/media/rooms3d/classroom/seams/seam_04_north-wall-foot-blob-e.png#left",
+  "after": "docs/media/rooms3d/classroom/seams/seam_04_north-wall-foot-blob-e.png#right"
+ },
+ {
+  "room": "classroom",
+  "n": 5,
+  "name": "north-wall-foot-seams",
+  "box": [
+   484,
+   395,
+   46,
+   12
+  ],
+  "kind": "(part of seams 3 and 4: the floor's grid lines up to the wall)",
+  "fix": "the grid lines continued straight up from just below (exact pixels)",
+  "before": "docs/media/rooms3d/classroom/seams/seam_05_north-wall-foot-seams.png#left",
+  "after": "docs/media/rooms3d/classroom/seams/seam_05_north-wall-foot-seams.png#right"
+ },
+ {
+  "room": "classroom",
+  "n": 6,
+  "name": "desk-floor",
+  "box": [
+   280,
+   380,
+   990,
+   490
+  ],
+  "kind": "not a seam",
+  "fix": "checked: last round's retouched floor round the desks, chairs, computers and stools: grid exact, no ghosts",
+  "before": "docs/media/rooms3d/classroom/seams/seam_06_desk-floor.png#left",
+  "after": "docs/media/rooms3d/classroom/seams/seam_06_desk-floor.png#right"
+ },
+ {
+  "room": "classroom",
+  "n": 7,
+  "name": "ne-poster-clock",
+  "box": [
+   1070,
+   50,
+   200,
+   250
+  ],
+  "kind": "not a seam",
+  "fix": "checked: last round's wall-panel rebuild round the poster and clock: continuous",
+  "before": "docs/media/rooms3d/classroom/seams/seam_07_ne-poster-clock.png#left",
+  "after": "docs/media/rooms3d/classroom/seams/seam_07_ne-poster-clock.png#right"
+ },
+ {
+  "room": "classroom",
+  "n": 8,
+  "name": "door-bay",
+  "box": [
+   600,
+   800,
+   320,
+   224
+  ],
+  "kind": "not a seam",
+  "fix": "checked: the south wall, the door bay and the lamp: continuous",
+  "before": "docs/media/rooms3d/classroom/seams/seam_08_door-bay.png#left",
+  "after": "docs/media/rooms3d/classroom/seams/seam_08_door-bay.png#right"
+ },
+ {
+  "room": "classroom",
+  "n": 9,
+  "name": "flag-and-crest",
+  "box": [
+   270,
+   60,
+   210,
+   370
+  ],
+  "kind": "not a seam",
+  "fix": "checked: the flag and crest against the north wall and floor: no halo",
+  "before": "docs/media/rooms3d/classroom/seams/seam_09_flag-and-crest.png#left",
+  "after": "docs/media/rooms3d/classroom/seams/seam_09_flag-and-crest.png#right"
+ }
+]

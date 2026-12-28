@@ -1,0 +1,539 @@
+{
+ "presets": [
+  {
+   "id": "ashfall_views",
+   "category": "WORLD / TERRAIN",
+   "sub": "ASHFALL",
+   "name": "ASHFALL: SOUTH AVENUE",
+   "about": "Fly the ruined city from the southern approach. The avenues run all the way to the edge of the map. Clear the rooftops or land on the surviving blocks. No BETA.",
+   "zone": "ashfall",
+   "start": {
+    "x": 0,
+    "z": 1320,
+    "yaw": 0
+   },
+   "weather": "overcast",
+   "player": {
+    "state": "hover",
+    "alt": 46,
+    "invuln": true,
+    "prey": false
+   },
+   "beta": [],
+   "view": "chase",
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "shots": [
+    {
+     "n": "avenue",
+     "t": 1,
+     "rel": "player",
+     "eye": [
+      -13,
+      17,
+      -45
+     ],
+     "at": [
+      22,
+      -3,
+      150
+     ],
+     "fov": 57,
+     "taa": true
+    },
+    {
+     "n": "rim",
+     "t": 1.6,
+     "rel": "player",
+     "eye": [
+      -242,
+      15,
+      1035
+     ],
+     "at": [
+      0,
+      -22,
+      1320
+     ],
+     "fov": 47,
+     "taa": true
+    },
+    {
+     "n": "above",
+     "t": 2.2,
+     "rel": "player",
+     "eye": [
+      705,
+      415,
+      479
+     ],
+     "at": [
+      0,
+      -58,
+      1320
+     ],
+     "fov": 57,
+     "taa": true
+    },
+    {
+     "n": "street",
+     "t": 2.8,
+     "rel": "player",
+     "eye": [
+      23,
+      -32,
+      455
+     ],
+     "at": [
+      -5,
+      -19,
+      870
+     ],
+     "fov": 61,
+     "taa": true
+    },
+    {
+     "n": "west",
+     "t": 3.4,
+     "rel": "player",
+     "eye": [
+      -1400,
+      72,
+      1015
+     ],
+     "at": [
+      -650,
+      -15,
+      1275
+     ],
+     "fov": 54,
+     "taa": true
+    },
+    {
+     "n": "collapse",
+     "t": 4.8,
+     "rel": "player",
+     "eye": [
+      -462,
+      58,
+      478
+     ],
+     "at": [
+      10,
+      -17,
+      1245
+     ],
+     "fov": 52,
+     "taa": true
+    },
+    {
+     "n": "shaft",
+     "t": 5.6,
+     "rel": "player",
+     "eye": [
+      87,
+      124,
+      1467
+     ],
+     "at": [
+      0,
+      -11,
+      1320
+     ],
+     "fov": 52,
+     "taa": true
+    },
+    {
+     "n": "fault",
+     "eye": [
+      127,
+      178,
+      -455
+     ],
+     "at": [
+      712,
+      -64,
+      460
+     ],
+     "fov": 51,
+     "rel": "player",
+     "taa": true,
+     "t": 6.6
+    },
+    {
+     "n": "basin",
+     "eye": [
+      880,
+      84,
+      445
+     ],
+     "at": [
+      1390,
+      -104,
+      1492
+     ],
+     "fov": 48,
+     "rel": "player",
+     "taa": true,
+     "t": 7.4
+    },
+    {
+     "n": "works",
+     "eye": [
+      -940,
+      72,
+      1278
+     ],
+     "at": [
+      -1570,
+      12,
+      1636
+     ],
+     "fov": 49,
+     "rel": "player",
+     "taa": true,
+     "t": 8.2
+    },
+    {
+     "n": "crown",
+     "eye": [
+      320,
+      93,
+      1470
+     ],
+     "at": [
+      530,
+      26,
+      2730
+     ],
+     "fov": 53,
+     "rel": "player",
+     "taa": true,
+     "t": 9
+    },
+    {
+     "n": "flyover",
+     "eye": [
+      -310,
+      -5,
+      722
+     ],
+     "at": [
+      -1160,
+      -9,
+      998
+     ],
+     "fov": 51,
+     "rel": "player",
+     "taa": true,
+     "t": 9.8
+    },
+    {
+     "n": "rift",
+     "eye": [
+      615,
+      11,
+      842
+     ],
+     "at": [
+      15,
+      -61,
+      1340
+     ],
+     "fov": 51,
+     "rel": "player",
+     "taa": true,
+     "t": 10.6
+    },
+    {
+     "n": "shelf",
+     "eye": [
+      80,
+      200,
+      -230
+     ],
+     "at": [
+      50,
+      -56,
+      1565
+     ],
+     "fov": 57,
+     "rel": "player",
+     "taa": true,
+     "t": 11.4
+    },
+    {
+     "n": "terraces",
+     "eye": [
+      1400,
+      181,
+      330
+     ],
+     "at": [
+      1140,
+      -91,
+      1825
+     ],
+     "fov": 48,
+     "rel": "player",
+     "taa": true,
+     "t": 12.2
+    },
+    {
+     "n": "plant",
+     "eye": [
+      -930,
+      106,
+      1065
+     ],
+     "at": [
+      -1570,
+      18,
+      1647
+     ],
+     "fov": 53,
+     "rel": "player",
+     "taa": true,
+     "t": 13
+    },
+    {
+     "n": "scar",
+     "eye": [
+      332,
+      -14,
+      557
+     ],
+     "at": [
+      762,
+      -54,
+      370
+     ],
+     "fov": 57,
+     "rel": "player",
+     "taa": true,
+     "t": 13.8
+    },
+    {
+     "n": "rise",
+     "eye": [
+      -75,
+      24,
+      1805
+     ],
+     "at": [
+      -475,
+      46,
+      2670
+     ],
+     "fov": 53,
+     "rel": "player",
+     "taa": true,
+     "t": 14.6
+    },
+    {
+     "n": "power",
+     "eye": [
+      -1307,
+      44,
+      1233
+     ],
+     "at": [
+      -1532,
+      22,
+      1700
+     ],
+     "fov": 57,
+     "rel": "player",
+     "taa": true,
+     "t": 15.4
+    }
+   ]
+  },
+  {
+   "id": "ashfall_stress",
+   "category": "WORLD / TERRAIN",
+   "sub": "ASHFALL",
+   "name": "ASHFALL: THE BREACH",
+   "about": "A mixed horde pours down South Avenue from the crater. Break sideways through the collapsed estates or take the roofs. Invulnerable, no lasers.",
+   "zone": "ashfall",
+   "start": {
+    "x": 0,
+    "z": 1320,
+    "yaw": 0
+   },
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 450,
+     "at": [
+      0,
+      770
+     ],
+     "spread": 105,
+     "column": 260,
+     "aim": [
+      0,
+      -200
+     ],
+     "roll": 12,
+     "active": false
+    },
+    {
+     "kind": "warrior",
+     "count": 240,
+     "at": [
+      -195,
+      860
+     ],
+     "spread": 150,
+     "column": 260,
+     "aim": [
+      0,
+      -200
+     ],
+     "roll": 12,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 72,
+     "at": [
+      205,
+      820
+     ],
+     "spread": 118,
+     "column": 220,
+     "aim": [
+      0,
+      -200
+     ],
+     "roll": 12,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 5,
+     "at": [
+      0,
+      970
+     ],
+     "spread": 70,
+     "column": 110,
+     "aim": [
+      0,
+      -200
+     ],
+     "roll": 12,
+     "active": false
+    }
+   ],
+   "view": "chase",
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "shots": [
+    {
+     "n": "horde",
+     "t": 7,
+     "rel": "player",
+     "eye": [
+      -14,
+      35,
+      -38
+     ],
+     "at": [
+      24,
+      21,
+      240
+     ],
+     "fov": 56,
+     "taa": false
+    },
+    {
+     "n": "crossing",
+     "t": 11,
+     "rel": "player",
+     "eye": [
+      86,
+      82,
+      168
+     ],
+     "at": [
+      -30,
+      0,
+      430
+     ],
+     "fov": 50,
+     "taa": false
+    },
+    {
+     "n": "pass",
+     "t": 16,
+     "rel": "player",
+     "eye": [
+      -8,
+      14,
+      -14
+     ],
+     "at": [
+      0,
+      4,
+      90
+     ],
+     "fov": 56,
+     "taa": false
+    }
+   ]
+  },
+  {
+   "id": "ashfall_fringe",
+   "category": "WORLD / TERRAIN",
+   "sub": "ASHFALL",
+   "name": "ASHFALL: SOUTH AVENUE",
+   "about": "Fly the ruined city from the southern approach. The avenues run all the way to the edge of the map. Clear the rooftops or land on the surviving blocks. No BETA.",
+   "zone": "ashfall",
+   "start": {
+    "x": 10500,
+    "z": -11000,
+    "yaw": 0
+   },
+   "weather": "overcast",
+   "player": {
+    "state": "hover",
+    "alt": 110,
+    "invuln": true,
+    "prey": false
+   },
+   "beta": [],
+   "view": "chase",
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "shots": [
+    {
+     "n": "district",
+     "t": 1.25,
+     "rel": "player",
+     "eye": [
+      -9,
+      36,
+      -70
+     ],
+     "at": [
+      190,
+      -11,
+      612
+     ],
+     "fov": 57,
+     "taa": true
+    }
+   ]
+  }
+ ]
+}

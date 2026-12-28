@@ -1,0 +1,19 @@
+Edit the FIRST image (a pixel grid template: two panels and an empty third column) into a head sheet. Keep the template's canvas, flat grey background, panels, the grid's position and its square size exactly, and leave the third column empty; draw one head in each of the two panels: 3/4 BACK and BACK.
+
+THE VIEWS (critical): both panels show her from BEHIND. 3/4 BACK (the left panel): she has turned AWAY from us, her face pointing into the screen and to the LEFT: we see the back and the right side of her skull, her right ear, the back of her neck, and at most the edge of her cheek; NO eyes, NO nose, NO mouth, NO face. BACK (the middle panel): the back of her head straight on, both ears just showing, the back of her neck. The SECOND image's two panels show both views at the right size and place (coarsely drawn); the FOURTH image's 3/4 BACK and BACK panels show the same views finished at a smaller size.
+
+THE GRID (critical): every small square of the grid is ONE pixel of the head. Fill whole squares only, one flat colour per square: no half squares, no pixels between the lines, no finer detail inside a square. Keep the grid's squares exactly as they are (do not redraw the grid coarser or finer): every square counts.
+
+THE HEAD: the SECOND image is the same grid with the head at exactly the right SIZE and PLACE but drawn too coarsely (each of its pixels covers more than one square). Redraw that head on the fine grid, square for square the same outline, the same size, the same place in each panel, the chin resting exactly on the thin BLUE line, the same short bare neck under it, the same ears. It is BALD: a smooth rounded scalp in the skin colours, no hair at all (this is a base layer: hairstyles go over it later).
+
+THE SAME HEAD: the THIRD image is this exact head from the front, the 3/4 front and the side: the back views must be the same skull, the same ears, the same neck, the same size and pixel style, consistent with it. Her face for reference (a young adult woman, soft anime pixel style): keep it, but use the finer grid for real detail: shaped upper and lower eyelids, separate lashes, the iris with its dark top, light bottom and a white highlight, slim eyebrows, a small nose with a little shadow, a small mouth (2-3 squares of #a87460), a defined jaw and chin, the ear's inner curve. In the SIDE view: a clear profile with a small pointed nose, lips and chin. The same face in every view, consistent from angle to angle. No blush.
+
+STYLE: crisp pixel art on that grid: a dark 1-pixel outline, 3-tone cel shading lit from the upper left, no gradients, no blur, no anti-aliasing, no dithering noise.
+
+COLOURS: use only these flat colours:
+- outline and lashes: #141019
+- skin: #ffecde (light), #f2cdb4 (base), #d6a88c (shade)
+- eyes: iris #2a5fd0 with #12285a dark top and #78a0f0 light bottom, eye white #f2eef4, one white #ffffff highlight
+- mouth: #a87460
+
+Do NOT draw: any hair, headsets, headbands, ear pieces or any head gear, text, labels, shadows on the background, shoulders or clothes. Leave the grid lines, the blue line and the red line as they are.

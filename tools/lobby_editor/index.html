@@ -1,0 +1,1626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lobby Layout Editor</title>
+<style>
+:root {
+  --bg: #15171c; --panel: #1e2128; --panel2: #262a33; --line: #343a46; --text: #e3e6ec; --dim: #8d94a3;
+  --accent: #5fb4ff; --warn: #ff6b6b; --ok: #6fd38a; --sel: #ffd23f;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.35 system-ui, "Segoe UI", sans-serif; overflow: hidden; }
+#app { display: grid; grid-template-columns: 56px 1fr 300px; grid-template-rows: 44px 1fr 24px; height: 100%; }
+#top { grid-column: 1 / 4; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--panel); border-bottom: 1px solid var(--line); white-space: nowrap; overflow-x: auto; }
+#top h1 { font-size: 14px; margin: 0 8px 0 0; letter-spacing: .04em; }
+#tools { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; padding: 6px 0; gap: 3px; overflow-y: auto; }
+#tools button { width: 44px; height: 38px; padding: 0; font-size: 11px; line-height: 1.05; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#tools button b { font-size: 9px; color: var(--dim); font-weight: 600; }
+#tools button.on { background: var(--accent); color: #0b1220; border-color: var(--accent); }
+#tools button.on b { color: #0b1220; }
+#tools hr { width: 36px; border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+#stage { position: relative; overflow: hidden; }
+canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+#side { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; }
+#status { grid-column: 1 / 4; background: var(--panel); border-top: 1px solid var(--line); padding: 3px 10px; color: var(--dim); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button, select, input { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 4px; font: inherit; }
+button { padding: 4px 9px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: #2d5d8a; border-color: #3f7cb5; }
+select, input { padding: 3px 5px; }
+input[type=number] { width: 62px; }
+input[type=range] { width: 80px; }
+input[type=checkbox] { accent-color: var(--accent); }
+.sep { width: 1px; height: 24px; background: var(--line); margin: 0 2px; }
+section { border-bottom: 1px solid var(--line); padding: 8px 10px; }
+section h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center; }
+.row { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+.row label { width: 64px; color: var(--dim); flex: none; }
+.row input[type=text], .row select { flex: 1; min-width: 0; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.grid4 input { width: 100%; }
+.grid4 span { font-size: 10px; color: var(--dim); text-align: center; }
+.layers { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+.layers label { display: flex; gap: 5px; align-items: center; }
+.list { max-height: 220px; overflow-y: auto; font-size: 12px; }
+.list div { padding: 2px 0; border-bottom: 1px dotted #2c313b; cursor: pointer; }
+.list div:hover { color: var(--accent); }
+.add { color: var(--ok); } .del { color: var(--warn); } .chg { color: var(--sel); }
+.issue { color: var(--warn); }
+.muted { color: var(--dim); }
+kbd { background: var(--panel2); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font-size: 11px; }
+#help { font-size: 12px; color: var(--dim); }
+#help p { margin: 3px 0; }
+#toast { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: #2d5d8a; padding: 6px 14px; border-radius: 5px; opacity: 0; transition: opacity .25s; pointer-events: none; }
+#toast.show { opacity: 1; }
+#toast.err { background: #8a2d2d; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <h1>LOBBY LAYOUT EDITOR</h1>
+    <select id="srcSel" title="Layout: the game's lobbies are read-only templates; save under a design name"></select>
+    <select id="roomSel" title="Room"></select>
+    <button id="newRoomBtn" title="Start a blank room in this design">New room</button>
+    <div class="sep"></div>
+    <input id="designName" type="text" placeholder="design name" style="width:130px" title="Saved to docs/lobby_designs/&lt;name&gt;/&lt;room&gt;.json">
+    <button id="saveBtn" class="primary" title="Ctrl+S">Save</button>
+    <button id="pngBtn" title="Save the plan view as a PNG">PNG</button>
+    <div class="sep"></div>
+    <button id="undoBtn" title="Ctrl+Z">Undo</button>
+    <button id="redoBtn" title="Ctrl+Y">Redo</button>
+    <div class="sep"></div>
+    <select id="viewSel" title="Tab: the plan, or the lobby's 2D projection (north walls as facades, side walls as strips, y-sorted props)"><option value="plan">Plan view</option><option value="proj">Projection view</option></select>
+    <label>Snap <select id="snapSel"><option>1</option><option>5</option><option selected>10</option><option>20</option><option>50</option></select></label>
+    <label title="The room's current game art underneath"><input id="artChk" type="checkbox"> Art</label>
+    <input id="artOp" type="range" min="0" max="100" value="55">
+    <button id="fitBtn" title="0">Fit</button>
+  </div>
+
+  <div id="tools"></div>
+
+  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div></div>
+
+  <div id="side">
+    <section id="inspector"><h2>Selection</h2><div class="muted">Nothing selected.</div></section>
+    <section><h2>Room</h2>
+      <div class="row"><label>Name</label><input id="roomName" type="text"></div>
+      <div class="row"><label>Wall face</label><input id="faceH" type="number" step="10"> <span class="muted">px tall (north walls)</span></div>
+      <div class="row"><label>Floor</label><span id="roomStats" class="muted"></span></div>
+    </section>
+    <section><h2>Notes <span id="notesCount" class="muted"></span></h2><div id="notesList" class="list"></div>
+      <div class="row" style="margin-top:6px"><span id="sketchCount" class="muted" style="flex:1"></span><button id="clearSketchBtn" title="Remove every sketch stroke in this room">Clear sketch</button></div></section>
+    <section><h2>Check <button id="checkBtn" title="Re-run (runs on every change)">run</button></h2><div id="checks" class="list"></div></section>
+    <section><h2>Changes since load <span id="chgCount" class="muted"></span></h2><div id="changes" class="list"></div></section>
+    <section><h2>Show</h2><div class="layers" id="layers"></div></section>
+    <section id="help"><h2>Keys</h2>
+      <p><kbd>V</kbd> select, drag, box-select; <kbd>Shift</kbd>+click adds to the selection</p>
+      <p>Pick a tool on the left, then click (points) or drag (areas) on the plan.</p>
+      <p><kbd>Del</kbd> delete · <kbd>Ctrl+D</kbd> duplicate · arrows nudge (<kbd>Shift</kbd> ×10)</p>
+      <p><kbd>Q</kbd> note (click, or drag an area) · <kbd>H</kbd> sketch (right-drag rubs out)</p>
+      <p><kbd>Tab</kbd> plan / projection view · <kbd>O</kbd> open / shut every door (doors also open as the test pilot walks up)</p>
+      <p><kbd>R</kbd>/<kbd>Shift+R</kbd> turn seats 45°, props a quarter · <kbd>Ctrl+Z</kbd>/<kbd>Ctrl+Y</kbd></p>
+      <p>Wheel zoom · middle-drag or <kbd>Space</kbd>+drag pan · <kbd>0</kbd> fit</p>
+      <p><kbd>C</kbd> walk a test pilot: <kbd>WASD</kbd>, <kbd>Shift</kbd> runs (150 / 270 px/s, the game's speeds)</p>
+      <p>Doors: drag along a wall edge; they snap to the floor's edges and pick their kind from the wall (north = front face, south = rim slider, east/west = edge-on side door).</p>
+    </section>
+  </div>
+  <div id="status">Loading…</div>
+</div>
+
+<script>
+"use strict";
+// ---------------------------------------------------------------- constants (mirror the game and tools/lobby_export.py)
+const WALK = 150, RUN = 270, R_PILOT = 14, CELL = 6, COLL_INSET = 6, TRIG_PAD = 25, FACE_H = 200, E_RADIUS = 80;
+const LISTS = ["floor", "props", "decor", "zones", "keep_clear", "signs", "doors", "seats", "stands", "uses", "spawns", "plants", "lamps", "floor_marks", "editor_notes", "editor_sketch"];
+const KIND_COL = { use: "#3d7fc4", furn: "#8a6a48", tv: "#5a5f6b", new: "#b8508a", pool: "#2f7d4f", seat: "#7a5aa8" };
+const PRESETS = [
+  ["Generic", 80, 60, "furn"], ["Sofa (3)", 160, 50, "furn"], ["Sofa (4)", 210, 50, "furn"], ["Armchair", 50, 50, "furn"],
+  ["Coffee table", 90, 50, "furn"], ["Table (4)", 120, 80, "furn"], ["Table (2)", 70, 70, "furn"], ["Chair", 34, 34, "furn"],
+  ["Bench", 150, 36, "furn"], ["Side bench", 40, 140, "furn"], ["Bed", 70, 130, "furn"], ["Lockers", 56, 180, "furn"],
+  ["Desk", 110, 60, "furn"], ["Wall board", 180, 80, "use"], ["Terminal", 80, 110, "use"], ["Wardrobe", 80, 60, "use"],
+  ["Jukebox", 60, 90, "use"], ["Arcade", 90, 75, "use"], ["TV (side-on)", 60, 160, "tv"], ["Pool table", 240, 130, "pool"],
+  ["Card table", 100, 100, "use"], ["Plant pot", 40, 40, "furn"],
+];
+const TOOLS = [
+  ["select", "Select", "V"], ["walk", "Walk", "C"], ["measure", "Ruler", "M"], null,
+  ["floor", "Floor", "F"], ["prop", "Prop", "P"], ["door", "Door", "D"], ["seat", "Seat", "S"],
+  ["use", "Use E", "U"], ["stand", "Stand", "T"], ["spawn", "Spawn", "N"], null,
+  ["zone", "Zone", "Z"], ["keep", "Keep clr", "X"], ["sign", "Sign", "G"], ["decor", "Decor", "B"],
+  ["mark", "Arrow", "A"], ["plant", "Plant", "K"], ["lamp", "Lamp", "L"], ["tv", "TV view", "Y"], null,
+  ["note", "Note", "Q"], ["sketch", "Sketch", "H"],
+];
+const LAYERS = { art: "Art", floor: "Floor", walls: "Walls", props: "Props", coll: "Collision", doors: "Doors", seats: "Seats",
+  points: "Use/stand", spawns: "Spawns", zones: "Zones", signs: "Signs", decor: "Decor/plants", walk: "Walk check", grid: "Grid", notes: "Notes", sketch: "Sketch" };
+// item types -> [list key, geometry]
+const TYPES = {
+  floor: ["floor", "rectArr"], prop: ["props", "rect"], decor: ["decor", "rect"], zone: ["zones", "rect"], keep: ["keep_clear", "rect"],
+  sign: ["signs", "rect"], door: ["doors", "door"], seat: ["seats", "at"], stand: ["stands", "at"], use: ["uses", "at"],
+  spawn: ["spawns", "ptArr"], plant: ["plants", "ptArr"], lamp: ["lamps", "ptArr"], mark: ["floor_marks", "at"], tv: ["tv_at", "single"],
+  note: ["editor_notes", "note"], sketch: ["editor_sketch", "stroke"],
+};
+
+// ---------------------------------------------------------------- state
+const S = {
+  sources: {}, src: null, roomName: null, d: null, base: null, readonly: true,
+  view: { x: 0, y: 0, z: 0.4 }, viewMode: "plan", tool: "select", sel: [], undo: [], redo: [],
+  layers: { art: false, floor: true, walls: true, props: true, coll: true, doors: true, seats: true, points: true, spawns: true, notes: true, sketch: true,
+    zones: true, signs: true, decor: true, walk: false, grid: true },
+  sketchCol: "#ff4d4d", sketchW: 4, drag: null, hover: null, mouse: [0, 0], space: false, art: null, artOp: 0.55, preset: 0, kind: "furn",
+  geo: null, grid: null, issues: [], chibi: null, keys: {}, measure: null, dirty: false,
+};
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const $ = id => document.getElementById(id);
+
+// ---------------------------------------------------------------- helpers
+const clone = o => JSON.parse(JSON.stringify(o));
+const snapV = v => { const s = +$("snapSel").value; return Math.round(v / s) * s; };
+const r1 = v => Math.round(v * 10) / 10;
+function fvec(a) { return [-Math.sin(a), -Math.cos(a)]; }
+function inRect(p, r, pad = 0) { return p[0] >= r[0] - pad && p[0] <= r[0] + r[2] + pad && p[1] >= r[1] - pad && p[1] <= r[1] + r[3] + pad; }
+function normRect(r) { if (r[2] < 0) { r[0] += r[2]; r[2] = -r[2]; } if (r[3] < 0) { r[1] += r[3]; r[3] = -r[3]; } return r; }
+function collOf(r) { const i = Math.min(r[2], r[3]) > 30 ? COLL_INSET : 2; return [r[0] + i, r[1] + i, r[2] - 2 * i, r[3] - 2 * i]; }
+function toast(msg, err) { const t = $("toast"); t.textContent = msg; t.className = "show" + (err ? " err" : ""); clearTimeout(t._h); t._h = setTimeout(() => t.className = "", 2200); }
+function strip(o) { // editor-only keys start with _
+  if (Array.isArray(o)) return o.map(strip);
+  if (o && typeof o === "object") { const n = {}; for (const k in o) if (k[0] !== "_") n[k] = strip(o[k]); return n; }
+  return o;
+}
+
+// ---------------------------------------------------------------- item access
+function list(t) { return TYPES[t][0] === "tv_at" ? null : S.d[TYPES[t][0]]; }
+function itemsOf(t) { if (t === "tv") return S.d.tv_at ? [S.d.tv_at] : []; return list(t) || []; }
+function obj(it) { return it.t === "tv" ? S.d.tv_at : list(it.t)[it.i]; }
+function rectOf(it) {
+  const o = obj(it), g = TYPES[it.t][1];
+  if (g === "rectArr") return o;
+  if (g === "rect") return o.rect;
+  return null;
+}
+function ptOf(it) {
+  const o = obj(it), g = TYPES[it.t][1];
+  if (g === "ptArr" || g === "single") return o;
+  if (g === "at") return o.at;
+  return null;
+}
+function boundsOf(it) {
+  const r = rectOf(it); if (r) return r;
+  if (it.t === "door") return doorGeo(obj(it)).hit;
+  if (it.t === "note") { const L = noteLayout(obj(it)), b = L.box; return [L.pin[0] - L.r, b[1], b[0] + b[2] - L.pin[0] + L.r, Math.max(b[3], L.pin[1] + L.r - b[1])]; }
+  if (it.t === "sketch") return strokeBounds(obj(it));
+  const p = ptOf(it); return [p[0] - 10, p[1] - 10, 20, 20];
+}
+function labelOf(it) {
+  const o = obj(it);
+  switch (it.t) {
+    case "floor": return "floor " + it.i;
+    case "prop": return (o.label && o.label !== o.kind ? o.label : (o.kind || "prop")) + " (" + (o.kind || "?") + ")";
+    case "door": return "door " + (o.label || o.id) + " [" + o.side + "]";
+    case "seat": return "seat " + it.i + (o.group ? " · " + o.group : "");
+    case "stand": return "stand · " + o.kind;
+    case "use": return "E · " + o.label;
+    case "sign": return "sign · " + o.text;
+    case "zone": case "keep": case "decor": return it.t + " · " + (o.label || "");
+    case "mark": return "arrow · " + o.text;
+    case "tv": return "TV view point";
+    case "note": return `note #${noteNum(o)}: ${(o.text || "").slice(0, 40)}`;
+    case "sketch": return "sketch stroke";
+    default: return it.t + " " + it.i;
+  }
+}
+
+// ---------------------------------------------------------------- the floor's outline: wall edges + walk_poly
+function outline(floor) {
+  const xs = [...new Set(floor.flatMap(r => [r[0], r[0] + r[2]]))].sort((a, b) => a - b);
+  const ys = [...new Set(floor.flatMap(r => [r[1], r[1] + r[3]]))].sort((a, b) => a - b);
+  const nx = xs.length - 1, ny = ys.length - 1;
+  const fill = (i, j) => {
+    if (i < 0 || j < 0 || i >= nx || j >= ny) return false;
+    const c = [(xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2];
+    return floor.some(r => inRect(c, r));
+  };
+  const segs = [], edges = [];
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    if (!fill(i, j)) continue;
+    const x0 = xs[i], x1 = xs[i + 1], y0 = ys[j], y1 = ys[j + 1];
+    if (!fill(i, j - 1)) { segs.push({ side: "N", line: y0, a: x0, b: x1 }); edges.push([x0, y0, x1, y0]); }
+    if (!fill(i + 1, j)) { segs.push({ side: "E", line: x1, a: y0, b: y1 }); edges.push([x1, y0, x1, y1]); }
+    if (!fill(i, j + 1)) { segs.push({ side: "S", line: y1, a: x0, b: x1 }); edges.push([x1, y1, x0, y1]); }
+    if (!fill(i - 1, j)) { segs.push({ side: "W", line: x0, a: y0, b: y1 }); edges.push([x0, y1, x0, y0]); }
+  }
+  // merge collinear wall pieces
+  segs.sort((p, q) => p.side.localeCompare(q.side) || p.line - q.line || p.a - q.a);
+  const merged = [];
+  for (const s of segs) {
+    const m = merged[merged.length - 1];
+    if (m && m.side === s.side && m.line === s.line && m.b === s.a) m.b = s.b; else merged.push({ ...s });
+  }
+  // trace loops (clockwise on screen)
+  const from = new Map();
+  for (const e of edges) { const k = e[0] + "," + e[1]; if (!from.has(k)) from.set(k, []); from.get(k).push(e); }
+  const used = new Set(), loops = [];
+  for (const e0 of edges) {
+    if (used.has(e0)) continue;
+    const loop = []; let e = e0;
+    while (e && !used.has(e)) {
+      used.add(e); loop.push([e[0], e[1]]);
+      const nxt = (from.get(e[2] + "," + e[3]) || []).filter(n => !used.has(n));
+      e = nxt[0];
+    }
+    const simp = loop.filter((p, i) => { // drop collinear vertices
+      const a = loop[(i - 1 + loop.length) % loop.length], b = loop[(i + 1) % loop.length];
+      return !((a[0] === p[0] && p[0] === b[0]) || (a[1] === p[1] && p[1] === b[1]));
+    });
+    loops.push(simp);
+  }
+  const area = l => Math.abs(l.reduce((s, p, i) => { const q = l[(i + 1) % l.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+  loops.sort((a, b) => area(b) - area(a));
+  return { segs: merged, loops };
+}
+function floorArea(floor) { // union area via the same cell grid
+  const xs = [...new Set(floor.flatMap(r => [r[0], r[0] + r[2]]))].sort((a, b) => a - b);
+  const ys = [...new Set(floor.flatMap(r => [r[1], r[1] + r[3]]))].sort((a, b) => a - b);
+  let a = 0;
+  for (let j = 0; j < ys.length - 1; j++) for (let i = 0; i < xs.length - 1; i++) {
+    const c = [(xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2];
+    if (floor.some(r => inRect(c, r))) a += (xs[i + 1] - xs[i]) * (ys[j + 1] - ys[j]);
+  }
+  return a;
+}
+
+// ---------------------------------------------------------------- doors (tools/lobby_export.py door_geo + trigger)
+function doorGeo(d) {
+  const c = d.c, w = d.w, line = d.line, side = d.side;
+  let kind, dir, face, gate, trigger;
+  const tw = w + 2 * TRIG_PAD;
+  const opH = Math.round(Math.max(92, ((S.d && S.d.face_h) || FACE_H) * 0.65)); // (a north doorway: 65% of the wall, taller than a chibi)
+  if (side === "N") { kind = "front"; dir = [0, -1]; face = [c - w / 2, line - opH, w, opH]; gate = [c - w / 2 + 10, line - 75, w - 20, 100]; trigger = [c - tw / 2, line, tw, 60]; }
+  else if (side === "S") { kind = "rim"; dir = [0, 1]; face = [c - w / 2, line - 4, w, 22]; gate = [c - w / 2 + 10, line - 25, w - 20, 100]; trigger = [c - tw / 2, line - 70, tw, 70]; }
+  else {
+    kind = "side"; const out = side === "W" ? -1 : 1; dir = [out, 0];
+    face = [out < 0 ? line - 30 : line, c - w / 2 - 6, 30, w + 12];
+    gate = [out < 0 ? line - 45 : line - 30, c - w / 2 + 8, 75, w - 16];
+    trigger = side === "W" ? [line, c - tw / 2, 60, tw] : [line - 60, c - tw / 2, 60, tw];
+  }
+  if (!d._dirty && d.gate) { // untouched: the game's own door, exactly as saved (the hub's hand-fitted doors too)
+    kind = d.kind || kind; dir = d.dir || dir; gate = d.gate; trigger = d.trigger || d.gate; face = d.face || face;
+  }
+  const hit = side === "N" || side === "S" ? [c - w / 2, line - 30, w, 60] : [line - 30, c - w / 2, 60, w];
+  return { kind, dir, face, gate, trigger, hit };
+}
+function nearestWall(p, maxD = 80) {
+  let best = null;
+  for (const s of S.geo.segs) {
+    const along = s.side === "N" || s.side === "S" ? p[0] : p[1], across = s.side === "N" || s.side === "S" ? p[1] : p[0];
+    const t = Math.max(s.a, Math.min(s.b, along)), dd = Math.hypot(along - t, across - s.line);
+    if (dd < maxD && (!best || dd < best.dd)) best = { s, t, dd };
+  }
+  return best;
+}
+function placeDoor(d, p) {
+  const w = nearestWall(p, 200); if (!w) return;
+  const s = w.s, half = Math.min(d.w / 2, (s.b - s.a) / 2);
+  d.side = s.side; d.line = s.line; d.c = snapV(Math.max(s.a + half, Math.min(s.b - half, w.t)));
+  d._dirty = true;
+}
+
+// ---------------------------------------------------------------- the walk grid (planner's Grid: centre >= R_PILOT from walls and collision)
+function buildGrid() {
+  const d = S.d, fl = d.floor;
+  if (!fl.length) { S.grid = null; return; }
+  const x0 = Math.min(...fl.map(r => r[0])) - 2 * CELL, y0 = Math.min(...fl.map(r => r[1])) - 2 * CELL;
+  const x1 = Math.max(...fl.map(r => r[0] + r[2])) + 2 * CELL, y1 = Math.max(...fl.map(r => r[1] + r[3])) + 2 * CELL;
+  const nx = Math.ceil((x1 - x0) / CELL), ny = Math.ceil((y1 - y0) / CELL);
+  const raw = new Uint8Array(nx * ny);
+  const stamp = (r, v) => {
+    const i0 = Math.max(0, Math.ceil((r[0] - x0) / CELL - 0.5)), i1 = Math.min(nx, Math.ceil((r[0] + r[2] - x0) / CELL - 0.5));
+    const j0 = Math.max(0, Math.ceil((r[1] - y0) / CELL - 0.5)), j1 = Math.min(ny, Math.ceil((r[1] + r[3] - y0) / CELL - 0.5));
+    for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) raw[j * nx + i] = v;
+  };
+  for (const r of fl) stamp(r, 1);
+  for (const p of d.props) { const c = propColl(p); if (c) stamp(c, 0); }
+  // chamfer distance (3-4) to the nearest blocked cell, in px
+  const INF = 1e9, dist = new Float32Array(nx * ny);
+  for (let k = 0; k < nx * ny; k++) dist[k] = raw[k] ? INF : 0;
+  const a = CELL, b = CELL * Math.SQRT2;
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const k = j * nx + i; if (!dist[k]) continue; let v = dist[k];
+    if (i > 0) v = Math.min(v, dist[k - 1] + a);
+    if (j > 0) { v = Math.min(v, dist[k - nx] + a); if (i > 0) v = Math.min(v, dist[k - nx - 1] + b); if (i < nx - 1) v = Math.min(v, dist[k - nx + 1] + b); }
+    dist[k] = v;
+  }
+  for (let j = ny - 1; j >= 0; j--) for (let i = nx - 1; i >= 0; i--) {
+    const k = j * nx + i; if (!dist[k]) continue; let v = dist[k];
+    if (i < nx - 1) v = Math.min(v, dist[k + 1] + a);
+    if (j < ny - 1) { v = Math.min(v, dist[k + nx] + a); if (i < nx - 1) v = Math.min(v, dist[k + nx + 1] + b); if (i > 0) v = Math.min(v, dist[k + nx - 1] + b); }
+    dist[k] = v;
+  }
+  const free = new Uint8Array(nx * ny);
+  for (let k = 0; k < nx * ny; k++) free[k] = dist[k] >= R_PILOT - CELL / 2 ? 1 : 0; // (cell centres: half a cell of slack)
+  S.grid = { x0, y0, nx, ny, raw, free, reach: null };
+}
+function cellOf(p) { const g = S.grid; return [Math.floor((p[0] - g.x0) / CELL), Math.floor((p[1] - g.y0) / CELL)]; }
+function isFree(p) { const g = S.grid; if (!g) return false; const [i, j] = cellOf(p); return i >= 0 && j >= 0 && i < g.nx && j < g.ny && g.free[j * g.nx + i] === 1; }
+function nearFreeCell(p, rad = 3) {
+  const g = S.grid, [ci, cj] = cellOf(p);
+  for (let r = 0; r <= rad; r++) for (let j = cj - r; j <= cj + r; j++) for (let i = ci - r; i <= ci + r; i++)
+    if (i >= 0 && j >= 0 && i < g.nx && j < g.ny && g.free[j * g.nx + i]) return j * g.nx + i;
+  return -1;
+}
+function propColl(p) { if (p._coll === "none") return null; if (p._coll === "custom" && p.coll) return p.coll; return collOf(p.rect); }
+function seatApproach(x, y, a) { // tools/lobby_export.py approach()
+  const [fx, fy] = fvec(a);
+  for (const [dx, dy] of [[fx * 40, fy * 40], [fx * 52, fy * 52], [-fx * 46, -fy * 46], [fy * 46, -fx * 46], [-fy * 46, fx * 46],
+    [fx * 40 + fy * 46, fy * 40 - fx * 46], [fx * 40 - fy * 46, fy * 40 + fx * 46], [fx * 70, fy * 70], [-fx * 70, -fy * 70]])
+    if (isFree([x + dx, y + dy])) return [r1(x + dx), r1(y + dy)];
+  return [r1(x + fx * 40), r1(y + fy * 40)];
+}
+
+// ---------------------------------------------------------------- the check: reachability from the spawns and doors
+function runChecks() {
+  const d = S.d, out = [];
+  S.geo = outline(d.floor);
+  buildGrid();
+  const g = S.grid;
+  if (!g) { S.issues = [{ msg: "No floor yet: draw one with the Floor tool (F)." }]; renderChecks(); return; }
+  const reach = new Uint8Array(g.nx * g.ny), q = [];
+  const seed = p => { const k = nearFreeCell(p, 4); if (k >= 0 && !reach[k]) { reach[k] = 1; q.push(k); } };
+  d.spawns.forEach(seed);
+  for (const dr of d.doors) { const geo = doorGeo(dr); seed([geo.trigger[0] + geo.trigger[2] / 2, geo.trigger[1] + geo.trigger[3] / 2]); }
+  while (q.length) {
+    const k = q.pop(), i = k % g.nx, j = (k / g.nx) | 0;
+    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const ni = i + di, nj = j + dj; if (ni < 0 || nj < 0 || ni >= g.nx || nj >= g.ny) continue;
+      const nk = nj * g.nx + ni; if (g.free[nk] && !reach[nk]) { reach[nk] = 1; q.push(nk); }
+    }
+  }
+  g.reach = reach;
+  const reached = p => { const k = nearFreeCell(p, 2); return k >= 0 && reach[k]; };
+  if (!d.spawns.length) out.push({ msg: "No spawn points: arrivals have nowhere to appear (Spawn tool, N)." });
+  if (!d.doors.length) out.push({ msg: "No doors." });
+  // doors: some reachable cell inside the trigger
+  d.doors.forEach((dr, i) => {
+    const t0 = doorGeo(dr).trigger, m = R_PILOT + CELL, t = [t0[0] - m, t0[1] - m, t0[2] + 2 * m, t0[3] + 2 * m]; let ok = false; // (the pilot's footprint touches it)
+    for (let y = t[1]; y <= t[1] + t[3] && !ok; y += CELL) for (let x = t[0]; x <= t[0] + t[2] && !ok; x += CELL) {
+      const [ci, cj] = cellOf([x, y]); if (ci >= 0 && cj >= 0 && ci < g.nx && cj < g.ny && reach[cj * g.nx + ci]) ok = true;
+    }
+    const w = nearestWall([dr.side === "N" || dr.side === "S" ? dr.c : dr.line, dr.side === "N" || dr.side === "S" ? dr.line : dr.c], 4);
+    if (dr._dirty && (!w || w.s.side !== dr.side)) out.push({ it: { t: "door", i }, msg: `Door ${dr.label || dr.id} is not on a ${dr.side} wall edge any more.` });
+    else if (!ok) out.push({ it: { t: "door", i }, msg: `Door ${dr.label || dr.id}: a pilot can't reach it.` });
+  });
+  d.seats.forEach((s, i) => {
+    const ap = seatApproach(s.at[0], s.at[1], s.face);
+    if (!reached(ap)) out.push({ it: { t: "seat", i }, msg: `Seat ${i}${s.group ? " (" + s.group + ")" : ""}: nowhere reachable to sit down from.` });
+  });
+  d.stands.forEach((s, i) => { if (!reached(s.at)) out.push({ it: { t: "stand", i }, msg: `Standing spot ${i} (${s.kind}) is on furniture or out of reach.` }); });
+  d.uses.forEach((u, i) => { if (!reached(u.at)) out.push({ it: { t: "use", i }, msg: `E point ${u.label}: out of reach.` }); });
+  d.spawns.forEach((s, i) => { if (!isFree(s)) out.push({ it: { t: "spawn", i }, msg: `Spawn ${i} is in a wall or furniture.` }); });
+  // pinches: floor that's walkable but cut off
+  let total = 0, got = 0; for (let k = 0; k < g.nx * g.ny; k++) if (g.free[k]) { total++; if (reach[k]) got++; }
+  if (total && got < total * 0.98) out.push({ msg: `${Math.round((1 - got / total) * 100)}% of the walkable floor is cut off (red in Walk check).` });
+  projChecks(out);
+  S.issues = out; renderChecks();
+}
+function renderChecks() {
+  const el = $("checks"); el.innerHTML = "";
+  if (!S.issues.length) { el.innerHTML = '<div class="add">All clear: every door, seat, E point and standing spot can be reached.</div>'; return; }
+  for (const is of S.issues) {
+    const div = document.createElement("div"); div.className = "issue"; div.textContent = "• " + is.msg;
+    if (is.it) div.onclick = () => { S.sel = [is.it]; centreOn(boundsOf(is.it)); refresh(); };
+    el.appendChild(div);
+  }
+}
+
+// ---------------------------------------------------------------- changes since load (the layout lock's diff, item by item)
+function snapshot(d) {
+  const m = new Map(), keyed = (t, arr, keyf, valf) => {
+    const seen = {};
+    arr.forEach(o => { let k = t + ":" + keyf(o); seen[k] = (seen[k] || 0) + 1; k += "#" + (seen[k] - 1); m.set(k, valf(o)); });
+  };
+  const R = r => r.map(v => Math.round(v)).join(",");
+  keyed("floor", d.floor, () => "", R);
+  keyed("prop", d.props, o => o.label || o.kind, o => R(o.rect) + " faces " + o.facing + " h" + o.height + (o._coll === "none" ? " no-coll" : ""));
+  keyed("decor", d.decor, o => o.label || "", o => R(o.rect));
+  keyed("zone", d.zones, o => o.label || "", o => R(o.rect));
+  keyed("keep", d.keep_clear, o => o.label || "", o => R(o.rect));
+  keyed("sign", d.signs, o => o.text + "/" + o.kind, o => R(o.rect) + " " + o.colour);
+  keyed("door", d.doors, o => o.id, o => `${o.side} c=${Math.round(o.c)} w=${Math.round(o.w)} line=${Math.round(o.line)} ${o.label}`);
+  keyed("seat", d.seats, o => o.group || "", o => R(o.at) + " face " + Math.round(o.face * 180 / Math.PI) + "°");
+  keyed("stand", d.stands, o => o.kind, o => R(o.at));
+  keyed("use", d.uses, o => o.label, o => R(o.at));
+  keyed("spawn", d.spawns, () => "", R);
+  keyed("plant", d.plants, () => "", R);
+  keyed("lamp", d.lamps, () => "", R);
+  keyed("mark", d.floor_marks, o => o.text, o => R(o.at) + " " + o.dir);
+  if (d.tv_at) m.set("tv", R(d.tv_at));
+  m.set("room:wall face", (d.face_h || FACE_H) + " px");
+  return m;
+}
+function renderChanges() {
+  const a = S.base, b = snapshot(S.d), el = $("changes"), rows = [];
+  for (const [k, v] of b) { if (!a.has(k)) rows.push(["add", "+ " + k + "  " + v]); else if (a.get(k) !== v) rows.push(["chg", "~ " + k + "  " + a.get(k) + " → " + v]); }
+  for (const [k, v] of a) if (!b.has(k)) rows.push(["del", "− " + k + "  (was " + v + ")"]);
+  el.innerHTML = rows.length ? "" : '<div class="muted">No changes.</div>';
+  for (const [c, t] of rows) { const div = document.createElement("div"); div.className = c; div.textContent = t; el.appendChild(div); }
+  $("chgCount").textContent = rows.length ? rows.length : "";
+}
+
+// ---------------------------------------------------------------- loading and saving
+function normalise(d) {
+  for (const k of LISTS) if (!Array.isArray(d[k])) d[k] = [];
+  if (!("face_h" in d)) d.face_h = FACE_H;
+  for (const p of d.props) {
+    if (!p.kind) p.kind = "furn";
+    if (p.coll === null) p._coll = "none";
+    else if (p.coll && JSON.stringify(p.coll.map(Math.round)) !== JSON.stringify(collOf(p.rect).map(Math.round))) p._coll = "custom";
+    else p._coll = "auto";
+  }
+  const geo = outline(d.floor);
+  for (const dr of d.doors) {
+    if (dr.side && dr.c != null) continue;
+    // an older door (the hub's): its wall from its walk-through direction, its centre and width from its face / doorway
+    const v = dr.dir || [0, -1], r = dr.face || dr.gate, g = dr.gate || r;
+    dr.side = v[1] < 0 ? "N" : v[1] > 0 ? "S" : v[0] < 0 ? "W" : "E";
+    const h = dr.side === "N" || dr.side === "S";
+    dr.c = h ? r[0] + r[2] / 2 : r[1] + r[3] / 2; dr.w = Math.round(dr.face ? (h ? r[2] : r[3]) : (h ? g[2] : g[3]) + 20);
+    const at = [g[0] + g[2] / 2, g[1] + g[3] / 2], segs = geo.segs.filter(s => s.side === dr.side);
+    let best = null;
+    for (const s of segs) { const along = h ? at[0] : at[1], across = h ? at[1] : at[0], t = Math.max(s.a, Math.min(s.b, along)), dd = Math.hypot(along - t, across - s.line); if (!best || dd < best.dd) best = { dd, s }; }
+    dr.line = best ? best.s.line : (h ? at[1] : at[0]);
+    dr._legacy = true;
+  }
+  S.geo = geo;
+  for (const p of d.props) { if (!DIRS.includes(p.facing)) p.facing = defaultFacing(p); if (p.height == null) p.height = defaultHeight(p); }
+  return d;
+}
+async function loadSources() {
+  const r = await fetch("/api/designs"); S.sources = (await r.json()).sources;
+  const sel = $("srcSel"), keep = sel.value; sel.innerHTML = "";
+  for (const k in S.sources) { const o = document.createElement("option"); o.value = k; o.textContent = k + (S.sources[k].readonly ? " (read-only)" : ""); sel.appendChild(o); }
+  if (keep && S.sources[keep]) sel.value = keep;
+}
+function fillRooms(prefer) {
+  const src = S.sources[$("srcSel").value], sel = $("roomSel"); sel.innerHTML = "";
+  for (const r of src.rooms) { const o = document.createElement("option"); o.value = o.textContent = r; sel.appendChild(o); }
+  if (prefer && src.rooms.includes(prefer)) sel.value = prefer;
+}
+async function loadRoom(srcKey, room) {
+  if (S.dirty && !confirm("Unsaved changes in this room. Load another anyway?")) { $("srcSel").value = S.src; fillRooms(S.roomName); return; }
+  const src = S.sources[srcKey];
+  const d = await (await fetch("/" + src.dir + "/" + room + ".json")).json();
+  S.src = srcKey; S.roomName = room; S.readonly = src.readonly;
+  S.d = normalise(d); S._loadedFloor = clone(S.d.floor); S._loadedFaceH = S.d.face_h; S.base = snapshot(S.d); S.undo = []; S.redo = []; S.sel = []; S.chibi = null; S.dirty = false;
+  if (src.readonly && S.d.face_h < FACE_H) S.d.face_h = FACE_H; // (the square-wall lobby: the original hub's taller walls; it shows in the change list)
+  if (!S.readonly) $("designName").value = srcKey;
+  else if (!$("designName").value) $("designName").value = "my_lobby";
+  loadArt(); runChecks(); S.userView = false; fit(); refresh();
+  setStatus(`Loaded ${src.dir}/${room}.json` + (S.readonly ? " — a game file: Save writes a copy under your design name, never over the game's." : ""));
+}
+function loadArt() {
+  const d = S.d; S.art = null;
+  let p = d.editor_underlay || d.tex || (S.sources[S.src] ? S.sources[S.src].dir + "/" + S.roomName + ".png" : null);
+  if (!p) return;
+  p = p.replace("res://", "");
+  if (!d.editor_underlay && S.sources[S.src] && S.sources[S.src].readonly) d.editor_underlay = "res://" + p;
+  const img = new Image(); img.onload = () => { S.art = img; draw(); }; img.onerror = () => { S.art = null; }; img.src = "/" + p;
+}
+function exportRoom() {
+  const d = clone(S.d), geo = outline(d.floor);
+  const floorChanged = JSON.stringify(S.d.floor) !== JSON.stringify(S._loadedFloor);
+  for (const p of d.props) {
+    if (p._coll === "none") p.coll = null; else if (p._coll !== "custom") p.coll = collOf(p.rect).map(r1);
+    p.rect = p.rect.map(r1);
+  }
+  for (const dr of d.doors) {
+    if (dr._dirty || !dr.gate) { const g = doorGeo(dr); dr.kind = g.kind; dr.dir = g.dir; dr.face = g.face; dr.gate = g.gate; dr.trigger = g.trigger; }
+    if (dr._legacy && !dr._dirty) { delete dr.side; delete dr.c; delete dr.w; delete dr.line; }
+    else if (!("heavy" in dr)) dr.heavy = false;
+  }
+  for (const s of d.seats) if (s._dirty || !s.approach) s.approach = seatApproach(s.at[0], s.at[1], s.face);
+  if (floorChanged || !d.walk_poly || d.face_h !== S._loadedFaceH) {
+    d.walk_poly = geo.loops[0] || [];
+    d.art_floor = clone(d.floor);
+    const fl = d.floor, x0 = Math.min(...fl.map(r => r[0])), y0 = Math.min(...fl.map(r => r[1]));
+    const x1 = Math.max(...fl.map(r => r[0] + r[2])), y1 = Math.max(...fl.map(r => r[1] + r[3])), top = (d.face_h || FACE_H) + 40;
+    if (fl.length) d.image = [Math.round(x0 - 80), Math.round(y0 - top), Math.round(x1 - x0 + 160), Math.round(y1 - y0 + top + 110)];
+    const south = geo.segs.filter(s => s.side === "S").map(s => s.line);
+    if (south.length && "south_rim" in d) d.south_rim = Math.max(...south);
+  }
+  d.room = d.room || S.roomName;
+  d.plan_issues = S.issues.map(i => ({ key: i.it ? i.it.t + ":" + i.it.i : "room", what: i.msg }));
+  d.editor = { saved: new Date().toISOString(), from: S.src + "/" + S.roomName };
+  return strip(d);
+}
+async function save() {
+  const name = $("designName").value.trim();
+  if (!/^[A-Za-z0-9_\-]{1,40}$/.test(name) || name.startsWith("game")) { toast("Design name: letters, digits, _ and - only", true); $("designName").focus(); return; }
+  const room = S.roomName;
+  const r = await fetch(`/api/save?design=${encodeURIComponent(name)}&room=${encodeURIComponent(room)}`, { method: "POST", body: JSON.stringify(exportRoom()) });
+  const j = await r.json();
+  if (!r.ok) { toast(j.error || "save failed", true); return; }
+  S.dirty = false; toast("Saved " + j.saved); setStatus("Saved " + j.saved);
+  await loadSources();
+  if (S.src !== name) { // carry on editing the design copy
+    S.src = name; S.readonly = false; $("srcSel").value = name; fillRooms(room);
+  }
+  S._loadedFloor = clone(S.d.floor);
+}
+
+async function savePng() { // the whole room at 1:1, saved beside the design (docs/lobby_designs/<design>/<room>_<view>.png)
+  const name = $("designName").value.trim();
+  if (!/^[A-Za-z0-9_\-]{1,40}$/.test(name) || name.startsWith("game")) { toast("Design name: letters, digits, _ and - only", true); return; }
+  const keep = { view: { ...S.view }, w: cv.width, h: cv.height, sel: S.sel, cw: cv.style.width, ch: cv.style.height };
+  const b = worldBounds(), pad = 140, W = Math.ceil(b[2] + 2 * pad), H = Math.ceil(b[3] + 2 * pad);
+  const dpr = devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; S.view = { x: b[0] - pad, y: b[1] - pad, z: 1 }; S.sel = [];
+  Object.defineProperty(cv, "clientWidth", { value: W, configurable: true }); Object.defineProperty(cv, "clientHeight", { value: H, configurable: true });
+  draw();
+  const url = cv.toDataURL("image/png");
+  delete cv.clientWidth; delete cv.clientHeight;
+  cv.width = keep.w; cv.height = keep.h; S.view = keep.view; S.sel = keep.sel; draw();
+  const r = await fetch(`/api/png?design=${encodeURIComponent(name)}&room=${encodeURIComponent(S.roomName)}&view=${S.viewMode}`, { method: "POST", body: url });
+  const j = await r.json(); toast(r.ok ? "Saved " + j.saved : (j.error || "failed"), !r.ok);
+  return j.saved;
+}
+
+// ---------------------------------------------------------------- undo
+function commit() { S.undo.push(S._pre); if (S.undo.length > 200) S.undo.shift(); S.redo = []; S.dirty = true; afterChange(); }
+function pre() { S._pre = JSON.stringify(S.d); }
+function edit(fn) { pre(); fn(); commit(); }
+function undo() { if (!S.undo.length) return; S.redo.push(JSON.stringify(S.d)); S.d = JSON.parse(S.undo.pop()); S.sel = []; afterChange(); }
+function redo() { if (!S.redo.length) return; S.undo.push(JSON.stringify(S.d)); S.d = JSON.parse(S.redo.pop()); S.sel = []; afterChange(); }
+function afterChange() { runChecks(); refresh(); }
+
+// ---------------------------------------------------------------- view
+function resize() { const r = cv.parentElement.getBoundingClientRect(), dpr = devicePixelRatio || 1; cv.width = r.width * dpr; cv.height = r.height * dpr; if (S.d && !S.userView) fit(); else draw(); }
+function w2s(p) { return [(p[0] - S.view.x) * S.view.z, (p[1] - S.view.y) * S.view.z]; }
+function s2w(p) { return [p[0] / S.view.z + S.view.x, p[1] / S.view.z + S.view.y]; }
+function worldBounds() {
+  const d = S.d, rs = [...d.floor, ...d.props.map(p => p.rect)];
+  if (S.art && d.image) rs.push(d.image);
+  if (!rs.length) return [0, 0, 2400, 1300];
+  const x0 = Math.min(...rs.map(r => r[0])), y0 = Math.min(...rs.map(r => r[1])) - (d.face_h || FACE_H);
+  const x1 = Math.max(...rs.map(r => r[0] + r[2])), y1 = Math.max(...rs.map(r => r[1] + r[3]));
+  return [x0, y0, x1 - x0, y1 - y0];
+}
+function fit() {
+  const b = worldBounds(), W = cv.clientWidth, H = cv.clientHeight;
+  const z = Math.min(W / (b[2] + 160), H / (b[3] + 160));
+  S.view.z = z; S.view.x = b[0] + b[2] / 2 - W / 2 / z; S.view.y = b[1] + b[3] / 2 - H / 2 / z; draw();
+}
+function centreOn(r) { const W = cv.clientWidth, H = cv.clientHeight; S.view.x = r[0] + r[2] / 2 - W / 2 / S.view.z; S.view.y = r[1] + r[3] / 2 - H / 2 / S.view.z; }
+
+// ---------------------------------------------------------------- drawing
+function draw() {
+  if (!S.d) return;
+  const dpr = devicePixelRatio || 1, z = S.view.z, d = S.d, L = S.layers;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#101216"; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(dpr * z, 0, 0, dpr * z, -S.view.x * z * dpr, -S.view.y * z * dpr);
+  const px = 1 / z; // one screen pixel in world units
+  const text = (t, x, y, size = 12, col = "#e3e6ec", align = "center", base = "middle") => {
+    ctx.save(); ctx.font = `600 ${size * px}px system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = base; ctx.fillText(t, x, y); ctx.restore();
+  };
+  const rect = (r, fill, stroke, lw = 1, dash) => {
+    if (fill) { ctx.fillStyle = fill; ctx.fillRect(r[0], r[1], r[2], r[3]); }
+    if (stroke) { ctx.save(); ctx.strokeStyle = stroke; ctx.lineWidth = lw * px; if (dash) ctx.setLineDash(dash.map(v => v * px)); ctx.strokeRect(r[0], r[1], r[2], r[3]); ctx.restore(); }
+  };
+  // grid
+  if (L.grid) {
+    const v0 = s2w([0, 0]), v1 = s2w([cv.clientWidth, cv.clientHeight]);
+    const step = z > 0.6 ? 10 : 50;
+    ctx.lineWidth = px;
+    for (let x = Math.floor(v0[0] / step) * step; x < v1[0]; x += step) { ctx.strokeStyle = x % 100 === 0 ? "#252a33" : "#1a1d23"; ctx.beginPath(); ctx.moveTo(x, v0[1]); ctx.lineTo(x, v1[1]); ctx.stroke(); }
+    for (let y = Math.floor(v0[1] / step) * step; y < v1[1]; y += step) { ctx.strokeStyle = y % 100 === 0 ? "#252a33" : "#1a1d23"; ctx.beginPath(); ctx.moveTo(v0[0], y); ctx.lineTo(v1[0], y); ctx.stroke(); }
+  }
+  // art underlay
+  if (L.art && S.art && d.image) { ctx.globalAlpha = S.artOp; ctx.imageSmoothingEnabled = z < 1; ctx.drawImage(S.art, d.image[0], d.image[1], d.image[2], d.image[3]); ctx.globalAlpha = 1; }
+  const over = L.art && S.art ? 0.35 : 1, P = S.viewMode === "proj";
+  if (P) {
+    const moving = stepDoors();
+    drawProjection(text, rect, px);
+    if (moving && !doorRaf) doorRaf = requestAnimationFrame(() => { doorRaf = 0; draw(); });
+    else if (!moving) doorT = 0;
+  }
+  // floor
+  if (!P && L.floor) { ctx.globalAlpha = over; for (const r of d.floor) rect(r, "#3b3f47"); ctx.globalAlpha = 1; }
+  // walls: north faces (face_h tall, seen from the camera) + edges
+  if (!P && L.walls && S.geo) {
+    const fh = d.face_h || FACE_H;
+    ctx.globalAlpha = over;
+    for (const s of S.geo.segs) {
+      if (s.side === "N") { rect([s.a, s.line - fh, s.b - s.a, fh], "#4d5566"); rect([s.a, s.line - fh, s.b - s.a, 10], "#6b7487"); }
+      else if (s.side === "S") rect([s.a, s.line, s.b - s.a, 26], "#596174");
+      else rect([s.side === "W" ? s.line - 24 : s.line, s.a, 24, s.b - s.a], "#545c6e");
+    }
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = "#9aa3b5"; ctx.lineWidth = 2 * px;
+    for (const s of S.geo.segs) {
+      ctx.beginPath();
+      if (s.side === "N" || s.side === "S") { ctx.moveTo(s.a, s.line); ctx.lineTo(s.b, s.line); } else { ctx.moveTo(s.line, s.a); ctx.lineTo(s.line, s.b); }
+      ctx.stroke();
+    }
+    if (z > 0.25) for (const s of S.geo.segs) if (s.side === "N") text("N wall face " + fh + " px", (s.a + s.b) / 2, s.line - fh / 2, 10, "#8d94a3");
+  }
+  // walk check overlay
+  if (L.walk && S.grid) {
+    const g = S.grid;
+    for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
+      const k = j * g.nx + i;
+      if (g.free[k]) { ctx.fillStyle = g.reach && g.reach[k] ? "rgba(80,200,120,0.18)" : "rgba(255,70,70,0.45)"; ctx.fillRect(g.x0 + i * CELL, g.y0 + j * CELL, CELL, CELL); }
+    }
+  }
+  // zones / keep clear
+  if (L.zones) {
+    for (const z2 of d.zones) { rect(z2.rect, "rgba(95,180,255,0.06)", "#5fb4ff", 1, [6, 4]); text(z2.label || "", z2.rect[0] + 6, z2.rect[1] + 10, 11, "#5fb4ff", "left"); }
+    for (const k of d.keep_clear) { rect(k.rect, "rgba(255,107,107,0.06)", "#ff6b6b", 1, [3, 4]); text(k.label || "keep clear", k.rect[0] + 6, k.rect[1] + k.rect[3] - 10, 11, "#ff8b8b", "left"); }
+  }
+  // decor, plants, lamps
+  if (!P && L.decor) {
+    for (const o of d.decor) { rect(o.rect, "rgba(160,160,170,0.18)", "#777e8c", 1); if (o.label) text(o.label, o.rect[0] + o.rect[2] / 2, o.rect[1] + o.rect[3] / 2, 10, "#aab"); }
+    for (const p of d.plants) { ctx.fillStyle = "#3f8f4a"; ctx.beginPath(); ctx.arc(p[0], p[1], 18, 0, 7); ctx.fill(); ctx.fillStyle = "#6cc46f"; ctx.beginPath(); ctx.arc(p[0] - 4, p[1] - 4, 9, 0, 7); ctx.fill(); }
+    for (const p of d.lamps) { ctx.fillStyle = "#ffe08a"; ctx.beginPath(); ctx.arc(p[0], p[1], 7, 0, 7); ctx.fill(); ctx.strokeStyle = "rgba(255,224,138,.35)"; ctx.lineWidth = 2 * px; ctx.beginPath(); ctx.arc(p[0], p[1], 14, 0, 7); ctx.stroke(); }
+  }
+  // props
+  if (!P && L.props) for (const p of d.props) {
+    const r = p.rect, col = KIND_COL[p.kind] || "#6a6f7c";
+    rect(r, col + "cc", "#0b0d10", 1.5);
+    const name = p.label && p.label !== p.kind ? p.label : p.kind;
+    if (r[2] * z > 26) text(name, r[0] + r[2] / 2, r[1] + r[3] / 2, Math.min(12, Math.max(8, r[2] * z / 8)), "#fff");
+    if (L.coll) { const c = propColl(p); if (c) rect(c, null, "#ff5c8a", 1, [4, 3]); else text("no collision", r[0] + r[2] / 2, r[1] + r[3] - 8, 9, "#ffb"); }
+  }
+  // signs
+  if (!P && L.signs) for (const s of d.signs) {
+    const col = s.colour || "#fff";
+    rect(s.rect, s.kind === "floor" ? "rgba(0,0,0,0)" : "#0d1117", col, 1.5, s.kind === "hang" ? [5, 3] : null);
+    text(s.text || "", s.rect[0] + s.rect[2] / 2, s.rect[1] + s.rect[3] / 2, Math.min(12, s.rect[3] * z * 0.6), col);
+  }
+  // floor arrows
+  if (!P && L.signs) for (const m of d.floor_marks) {
+    const v = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] }[m.dir] || [0, -1], [x, y] = m.at;
+    ctx.strokeStyle = "#cfd5e0"; ctx.fillStyle = "#cfd5e0"; ctx.lineWidth = 3 * px;
+    ctx.beginPath(); ctx.moveTo(x - v[0] * 40, y - v[1] * 40); ctx.lineTo(x + v[0] * 40, y + v[1] * 40); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x + v[0] * 52, y + v[1] * 52); ctx.lineTo(x + v[0] * 34 - v[1] * 12, y + v[1] * 34 + v[0] * 12); ctx.lineTo(x + v[0] * 34 + v[1] * 12, y + v[1] * 34 - v[0] * 12); ctx.fill();
+    text(m.text || "", x - v[1] * 0 + (v[0] ? 0 : 0), y + (v[1] ? 0 : 18), 10, "#cfd5e0");
+  }
+  // doors
+  if (!P && L.doors) d.doors.forEach(dr => {
+    const g = doorGeo(dr), col = dr.locked ? "#888" : dr.heavy ? "#ffd23f" : "#5fb4ff";
+    // the cut in the wall
+    if (dr.side === "N" || dr.side === "S") rect([dr.c - dr.w / 2, dr.line - 3, dr.w, 6], "#101216");
+    else rect([dr.line - 3, dr.c - dr.w / 2, 6, dr.w], "#101216");
+    rect(g.face, col + "55", col, 1.5);
+    rect(g.trigger, null, col, 1, [4, 4]);
+    const cx = g.face[0] + g.face[2] / 2, cy = g.face[1] + g.face[3] / 2;
+    ctx.strokeStyle = col; ctx.lineWidth = 2 * px; ctx.beginPath(); ctx.moveTo(cx - g.dir[0] * 30, cy - g.dir[1] * 30); ctx.lineTo(cx + g.dir[0] * 10, cy + g.dir[1] * 10); ctx.stroke();
+    const lx = dr.side === "W" ? g.face[0] - 6 : dr.side === "E" ? g.face[0] + g.face[2] + 6 : cx;
+    text((dr.label || dr.id) + (dr.to ? "  → " + dr.to : ""), lx, dr.side === "N" ? g.face[1] - 10 : dr.side === "S" ? g.face[1] + g.face[3] + 12 : cy, 11, col, dr.side === "W" ? "right" : dr.side === "E" ? "left" : "center");
+  });
+  // seats
+  if (!P && L.seats) d.seats.forEach(s => {
+    const [x, y] = s.at, [fx, fy] = fvec(s.face);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(-s.face);
+    ctx.fillStyle = "#b48cff"; ctx.fillRect(-13, -11, 26, 24); ctx.fillStyle = "#6c4fb0"; ctx.fillRect(-13, 9, 26, 6); // backrest behind
+    ctx.restore();
+    ctx.strokeStyle = "#e6d9ff"; ctx.lineWidth = 2 * px; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + fx * 26, y + fy * 26); ctx.stroke();
+    if (s.group && z > 0.5) text(s.group, x, y + 22, 9, "#c9b5ff");
+  });
+  // use points + stands
+  if (L.points) {
+    for (const u of d.uses) {
+      ctx.strokeStyle = "rgba(255,210,63,.22)"; ctx.lineWidth = px; ctx.beginPath(); ctx.arc(u.at[0], u.at[1], E_RADIUS, 0, 7); ctx.stroke();
+      ctx.fillStyle = "#ffd23f"; ctx.beginPath(); ctx.arc(u.at[0], u.at[1], 10, 0, 7); ctx.fill(); text("E", u.at[0], u.at[1] + 0.5, 11, "#111");
+      if (z > 0.35) text(u.label || "", u.at[0], u.at[1] + 20, 9, "#ffd23f");
+    }
+    for (const s of d.stands) {
+      const [x, y] = s.at; ctx.fillStyle = "#6fd3c8"; ctx.beginPath(); ctx.moveTo(x, y - 8); ctx.lineTo(x + 8, y); ctx.lineTo(x, y + 8); ctx.lineTo(x - 8, y); ctx.fill();
+      if (z > 0.6) text(s.kind, x, y + 15, 8, "#6fd3c8");
+    }
+    if (d.tv_at) { const [x, y] = d.tv_at; rect([x - 10, y - 7, 20, 14], "#222", "#9fd", 1.5); if (z > 0.4) text("TV view", x, y + 16, 9, "#9fd"); }
+  }
+  if (L.spawns) for (const s of d.spawns) {
+    ctx.strokeStyle = "#47d7ff"; ctx.lineWidth = 2 * px; ctx.beginPath(); ctx.arc(s[0], s[1], R_PILOT, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(s[0] - 6, s[1] - 6); ctx.lineTo(s[0] + 6, s[1] + 6); ctx.moveTo(s[0] + 6, s[1] - 6); ctx.lineTo(s[0] - 6, s[1] + 6); ctx.stroke();
+  }
+  // test pilot
+  if (!P && S.chibi) {
+    const [x, y] = S.chibi;
+    ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(x, y, R_PILOT, R_PILOT * 0.55, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = "#2b3a5c"; ctx.fillRect(x - 9, y - 30, 18, 26); // the chibi's body, ~the lobby sprite's scale
+    ctx.fillStyle = "#f2d2b6"; ctx.beginPath(); ctx.arc(x, y - 40, 13, 0, 7); ctx.fill();
+    ctx.fillStyle = "#3a2a22"; ctx.beginPath(); ctx.arc(x, y - 44, 13, Math.PI, 0); ctx.fill();
+    ctx.strokeStyle = "#ffd23f"; ctx.lineWidth = 1.5 * px; ctx.beginPath(); ctx.arc(x, y, R_PILOT, 0, 7); ctx.stroke();
+  }
+  // ruler
+  if (S.measure) {
+    const [a, b] = S.measure, dd = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    ctx.strokeStyle = "#ffd23f"; ctx.lineWidth = 2 * px; ctx.setLineDash([6 * px, 4 * px]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]);
+    text(`${Math.round(dd)} px · walk ${(dd / WALK).toFixed(1)} s · run ${(dd / RUN).toFixed(1)} s`, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 14, 12, "#ffd23f");
+  }
+  drawNotes(rect);
+  // check markers
+  for (const is of S.issues) if (is.it && itemExists(is.it)) { const b = boundsOf(is.it); rect([b[0] - 6, b[1] - 6, b[2] + 12, b[3] + 12], null, "#ff4d4d", 2, [3, 3]); }
+  // selection
+  for (const it of S.sel) {
+    if (!itemExists(it)) continue;
+    const b = boundsOf(it); rect([b[0] - 3, b[1] - 3, b[2] + 6, b[3] + 6], null, "#ffd23f", 2);
+  }
+  if (S.sel.length === 1 && itemExists(S.sel[0])) for (const h of handles(S.sel[0])) rect([h.x - 5 * px, h.y - 5 * px, 10 * px, 10 * px], "#ffd23f", "#000", 1);
+  // in-progress drag shapes
+  if (S.drag && S.drag.kind === "box") { const r = normRect([...S.drag.box]); rect(r, "rgba(255,210,63,.08)", "#ffd23f", 1, [4, 3]); }
+  if (S.drag && S.drag.kind === "create" && S.drag.rect) { const r = normRect([...S.drag.rect]); rect(r, "rgba(95,180,255,.2)", "#5fb4ff", 1.5); text(`${Math.round(r[2])} × ${Math.round(r[3])}`, r[0] + r[2] / 2, r[1] - 10, 11, "#5fb4ff"); }
+}
+function itemExists(it) { if (it.t === "tv") return !!S.d.tv_at; const l = list(it.t); return l && it.i < l.length; }
+function handles(it) {
+  if (it.t === "door") {
+    const d = obj(it), h = d.side === "N" || d.side === "S";
+    return h ? [{ x: d.c - d.w / 2, y: d.line, k: "dw-" }, { x: d.c + d.w / 2, y: d.line, k: "dw+" }] : [{ x: d.line, y: d.c - d.w / 2, k: "dw-" }, { x: d.line, y: d.c + d.w / 2, k: "dw+" }];
+  }
+  if (it.t === "seat") { const s = obj(it), [fx, fy] = fvec(s.face); return [{ x: s.at[0] + fx * 34, y: s.at[1] + fy * 34, k: "rot" }]; }
+  const r = rectOf(it); if (!r) return [];
+  const [x, y, w, h] = r;
+  return [[x, y, "nw"], [x + w / 2, y, "n"], [x + w, y, "ne"], [x + w, y + h / 2, "e"], [x + w, y + h, "se"], [x + w / 2, y + h, "s"], [x, y + h, "sw"], [x, y + h / 2, "w"]].map(([x2, y2, k]) => ({ x: x2, y: y2, k }));
+}
+
+// ---------------------------------------------------------------- the 2D projection (the Developer's lobby rules, 2026-10-20)
+// A fixed orthographic camera, Stardew / Pokémon style, with SQUARE walls: the floor straight from above
+// (rectangular tiles, nothing converges or leans), north walls as upright front-facing facades (face_h tall),
+// east / west walls as thin straight edge-on strips (never the old hub's inward lean), south walls as a low rim
+// with gaps for the exits. A prop = its footprint on the floor (collision) plus an upright front face `height` px
+// tall, drawn upward from the footprint; everything is sorted by its ground-contact y.
+const DIRS = ["N", "E", "S", "W"], AWAY = { N: "S", S: "N", W: "E", E: "W" }, WALL_NAME = { N: "north", S: "south", E: "east", W: "west" };
+const H_BY_LABEL = { BOARD: 80, WATCH: 70, RECRUIT: 70, ARCHIVE: 90, COMPUTER: 60, WARDROBE: 100, TV: 60, "BETA-BASH": 30, JUKEBOX: 80,
+  PEEPMASTER: 90, POOL: 30, LOCKERS: 110, NOTICE: 70, table: 30, "TSF TERMINAL": 70, TSF: 420 };
+const H_BY_KIND = { use: 70, tv: 60, pool: 30, new: 70, furn: 32 };
+const PRESET_H = { "Generic": 32, "Sofa (3)": 34, "Sofa (4)": 34, "Armchair": 34, "Coffee table": 18, "Table (4)": 30, "Table (2)": 30, "Chair": 24,
+  "Bench": 22, "Side bench": 22, "Bed": 26, "Lockers": 110, "Desk": 30, "Wall board": 80, "Terminal": 60, "Wardrobe": 100, "Jukebox": 80,
+  "Arcade": 90, "TV (side-on)": 60, "Pool table": 30, "Card table": 30, "Plant pot": 50 };
+const PAL = { southFace: "#5d6170", southPost: "#4a4e5b", stripLip: "#5b6170", floorA: "#64606a", floorB: "#6a6670", facade: "#70737f", facadeLow: "#5d6170", base: "#3a3e4a", cap: "#2a2e3a", strip: "#2e323c",
+  stripEdge: "#7b8292", rimTop: "#596174", rimFace: "#2c3242", thresh: "#8d94a3", doorDark: "#15171c" };
+const STRIP = 24, SIDE = 64, SOUTH_H = 100, SOUTH_RISE = 70, RIM = 26, TILE = 40, PORTAL = 165, DOOR_SPEED = 3.2; // (PORTAL: the hub's door portal height)
+// door animation: how open each door is (0..1), easing toward its target (the test pilot near it, or O for all)
+const DOOR_ANIM = new Map();
+let doorT = 0, doorRaf = 0;
+function doorTarget(dr) {
+  if (S.doorsOpen) return 1;
+  if (!S.chibi) return 0;
+  const t = doorGeo(dr).trigger, m = 40;
+  return inRect(S.chibi, [t[0] - m, t[1] - m, t[2] + 2 * m, t[3] + 2 * m]) ? 1 : 0;
+}
+function doorOpen(dr) { return DOOR_ANIM.has(dr) ? DOOR_ANIM.get(dr) : 0; }
+function stepDoors() { // advance every door toward its target; true while any is still moving
+  const now = performance.now(), dt = Math.min(0.05, doorT ? (now - doorT) / 1000 : 0); doorT = now;
+  let moving = false;
+  for (const dr of S.d.doors) {
+    const v = doorOpen(dr), t = doorTarget(dr);
+    if (v !== t) { const n = v < t ? Math.min(t, v + DOOR_SPEED * dt) : Math.max(t, v - DOOR_SPEED * dt); DOOR_ANIM.set(dr, n); moving = true; }
+  }
+  return moving;
+}
+function defaultHeight(p) { return H_BY_LABEL[p.label] ?? H_BY_KIND[p.kind] ?? 32; }
+function wallContacts(r, tol = 12) { // the walls a footprint stands against
+  const out = new Set(); if (!S.geo) return out;
+  for (const s of S.geo.segs) {
+    if (s.side === "N" || s.side === "S") {
+      if (r[0] + r[2] > s.a + 2 && r[0] < s.b - 2) {
+        if (s.side === "N" && Math.abs(r[1] - s.line) <= tol) out.add("N");
+        if (s.side === "S" && Math.abs(r[1] + r[3] - s.line) <= tol) out.add("S");
+      }
+    } else if (r[1] + r[3] > s.a + 2 && r[1] < s.b - 2) {
+      if (s.side === "W" && Math.abs(r[0] - s.line) <= tol) out.add("W");
+      if (s.side === "E" && Math.abs(r[0] + r[2] - s.line) <= tol) out.add("E");
+    }
+  }
+  return out;
+}
+function defaultFacing(p) { // away from the wall it stands against (never into another: a niche, a corner)
+  const c = wallContacts(p.rect);
+  for (const w of ["N", "W", "E", "S"]) if (c.has(w) && !c.has(AWAY[w])) return AWAY[w];
+  return "S";
+}
+function mountedOn(p) { // a thin piece flush against a wall (a board, a screen, a notice board): which wall
+  const c = wallContacts(p.rect), r = p.rect;
+  if (c.has("N") && r[3] <= 30) return "N";
+  if (c.has("W") && r[2] <= 30) return "W";
+  if (c.has("E") && r[2] <= 30) return "E";
+  return null;
+}
+function spriteRect(p) { const H = p.height ?? 32, r = p.rect; return [r[0], r[1] - H, r[2], r[3] + H]; }
+function turnProp(p, step) { // re-angle: a quarter turn of its facing and its footprint, about its centre
+  p.facing = DIRS[(DIRS.indexOf(p.facing || "S") + step + 4) % 4];
+  const r = p.rect, cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2;
+  [r[2], r[3]] = [r[3], r[2]]; r[0] = snapV(cx - r[2] / 2); r[1] = snapV(cy - r[3] / 2);
+  if (p._coll === "custom") p.coll = collOf(r);
+}
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1, 7), 16), m = v => Math.max(0, Math.min(255, Math.round(f > 0 ? v + (255 - v) * f : v * (1 + f))));
+  return `rgb(${m(n >> 16)},${m((n >> 8) & 255)},${m(n & 255)})`;
+}
+function projChecks(out) {
+  const d = S.d, fh = d.face_h || FACE_H;
+  d.props.forEach((p, i) => {
+    const it = { t: "prop", i }, f = p.facing || "S", name = p.label && p.label !== p.kind ? p.label : p.kind, c = wallContacts(p.rect), m = mountedOn(p);
+    if (p.label === "plant") { /* (round: no front to face anywhere) */ }
+    else if (c.has(f)) out.push({ it, msg: `${name} faces into the ${WALL_NAME[f]} wall (R turns it).` });
+    else if (m && f !== AWAY[m]) out.push({ it, msg: `${name} is mounted on the ${WALL_NAME[m]} wall but faces ${f}: it must face ${AWAY[m]}${m === "N" ? "" : " (a side-on sprite: side walls are edge-on strips)"}.` });
+    const sr = spriteRect(p);
+    for (const dr of d.doors) {
+      if (dr.side === "S") {
+        const zone = [dr.c - dr.w / 2 - 20, dr.line - 120, dr.w + 40, 120];
+        if (sr[0] < zone[0] + zone[2] && sr[0] + sr[2] > zone[0] && sr[1] < zone[1] + zone[3] && sr[1] + sr[3] > zone[1])
+          out.push({ it, msg: `${name} stands in front of the south exit ${dr.label || dr.id}: it must stay visible and open.` });
+      } else if (dr.side === "N") {
+        const op = [dr.c - dr.w / 2, dr.line - 84, dr.w, 104];
+        if (sr[0] < op[0] + op[2] && sr[0] + sr[2] > op[0] && sr[1] < op[1] + op[3] && sr[1] + sr[3] > op[1])
+          out.push({ it, msg: `${name} covers the ${dr.label || dr.id} doorway.` });
+      }
+    }
+  });
+  d.doors.forEach((dr, i) => {
+    const k = dr._dirty ? doorGeo(dr).kind : (dr.kind || doorGeo(dr).kind), it = { t: "door", i };
+    if ((dr.side === "E" || dr.side === "W") && k === "front") out.push({ it, msg: `Door ${dr.label || dr.id} has a north-style facade on the ${WALL_NAME[dr.side]} wall: side doors are openings in the wall strip.` });
+  });
+  const onFacade = r => S.geo.segs.some(s => s.side === "N" && r[0] + r[2] > s.a && r[0] < s.b && r[1] >= s.line - fh - 12 && r[1] + r[3] <= s.line + 12);
+  d.signs.forEach((sg, i) => {
+    if (sg.kind === "wall" && !onFacade(sg.rect)) out.push({ it: { t: "sign", i }, msg: `Sign "${sg.text}" is a wall sign but is not on a north wall face (side walls take a flat plate on the wall top: kind "floor" or "hang").` });
+  });
+}
+function drawProjection(text, rect, px) {
+  const d = S.d, L = S.layers, geo = S.geo, fh = d.face_h || FACE_H;
+  if (!geo) return;
+  const segs = geo.segs, at = (x, y) => x + "," + y, plates = [];
+  const nCorner = new Set(), sCorner = new Set();
+  for (const s of segs) { if (s.side === "N") { nCorner.add(at(s.a, s.line)); nCorner.add(at(s.b, s.line)); } if (s.side === "S") { sCorner.add(at(s.a, s.line)); sCorner.add(at(s.b, s.line)); } }
+  const doorsOn = s => d.doors.filter(x => x.side === s.side && Math.abs(x.line - s.line) < 1 && x.c >= s.a && x.c <= s.b);
+  const box = (r, H, col, f) => { // a prop: top face, front face, facing marks
+    const [x, y, w, dd] = r;
+    rect([x, y - H, w, dd], shade(col, 0.22)); rect([x, y + dd - H, w, H], f === "N" ? shade(col, -0.45) : shade(col, -0.2));
+    if (f === "S") { rect([x + w * 0.12, y + dd - H + H * 0.18, w * 0.76, H * 0.56], shade(col, 0.05)); rect([x + w * 0.12, y + dd - H + H * 0.18, w * 0.76, 2 * px], shade(col, 0.5)); }
+    else if (f === "N") rect([x, y - H, w, Math.min(6, dd / 3)], shade(col, 0.55));
+    else if (f === "E") { rect([x + w - Math.min(6, w / 3), y - H, Math.min(6, w / 3), dd], shade(col, 0.55)); rect([x + w * 0.7, y + dd - H + H * 0.18, w * 0.22, H * 0.56], shade(col, 0.05)); }
+    else if (f === "W") { rect([x, y - H, Math.min(6, w / 3), dd], shade(col, 0.55)); rect([x + w * 0.08, y + dd - H + H * 0.18, w * 0.22, H * 0.56], shade(col, 0.05)); }
+    rect([x, y - H, w, dd + H], null, "#0b0d10", 1.2);
+  };
+  const sign = s => {
+    const col = s.colour || "#fff";
+    if (s.kind === "floor") { rect(s.rect, "rgba(0,0,0,.18)"); text(s.text || "", s.rect[0] + s.rect[2] / 2, s.rect[1] + s.rect[3] / 2, Math.min(12, s.rect[3] * S.view.z * 0.6), col); return; }
+    rect(s.rect, "#0d1117", col, 1.5);
+    if (s.kind === "hang") { ctx.strokeStyle = "#8d94a3"; ctx.lineWidth = px; ctx.beginPath(); ctx.moveTo(s.rect[0] + 10, s.rect[1]); ctx.lineTo(s.rect[0] + 10, s.rect[1] - 16); ctx.moveTo(s.rect[0] + s.rect[2] - 10, s.rect[1]); ctx.lineTo(s.rect[0] + s.rect[2] - 10, s.rect[1] - 16); ctx.stroke(); }
+    text(s.text || "", s.rect[0] + s.rect[2] / 2, s.rect[1] + s.rect[3] / 2, Math.min(12, s.rect[3] * S.view.z * 0.6), col);
+  };
+  // the doors, open 0..1 (they slide open as the test pilot walks up, at the game's LoungeDoor speed)
+  function sideDoor(s, dr, x, o) { // a side door SEEN SIDE-ON from above: never a door face, only the leaves' top edges
+    const W = s.side === "W", into = W ? 1 : -1, g0 = dr.c - dr.w / 2, g1 = dr.c + dr.w / 2, half = dr.w / 2;
+    const accent = dr.heavy ? "#ffd23f" : "#9aa2b2";
+    // the bay: the wall top is cut away over the doorway; the passage floor runs through, darker toward the far room
+    const grad = ctx.createLinearGradient(W ? x : x + SIDE, 0, W ? x + SIDE : x, 0);
+    grad.addColorStop(0, "#14161b"); grad.addColorStop(1, "#3b3d45");
+    rect([x, g0, SIDE, dr.w], grad);
+    if (o > 0.02) { // light from the far room once it's open
+      const lg = ctx.createLinearGradient(W ? x : x + SIDE, 0, W ? x + SIDE : x, 0); lg.addColorStop(0, "rgba(200,185,138,0)"); lg.addColorStop(1, "rgba(200,185,138,1)");
+      ctx.globalAlpha = o * 0.35; rect([x, g0 + 6, SIDE, dr.w - 12], lg); ctx.globalAlpha = 1;
+    }
+    // the pocket slots the leaves run into, cut along the wall top beyond each jamb
+    const lx = x + SIDE / 2 - 3;
+    rect([lx, g0 - half - 2, 6, half + 2], "#22252d"); rect([lx, g1, 6, half + 2], "#22252d");
+    // the two leaves, edge-on: thick bars on the door line, meeting in the middle when shut, sliding into the pockets
+    const slide = o * half;
+    const leaf = (y0, y1) => {
+      rect([lx - 1, y0, 8, y1 - y0], "#aab2c1"); rect([lx - 1, y0, 2, y1 - y0], "#e4e8ef"); rect([lx + 5, y0, 2, y1 - y0], "#5d6474");
+      rect([lx - 1, y0, 8, y1 - y0], null, "#1b1e24", 1);
+    };
+    ctx.save(); ctx.beginPath(); ctx.rect(x - 2, g0 - half - 2, SIDE + 4, dr.w + 2 * half + 4); ctx.clip();
+    leaf(g0 - slide, dr.c - slide); leaf(dr.c + slide, g1 + slide);
+    ctx.restore();
+    if (o < 0.98) { rect([lx - 1, dr.c - slide - 1, 8, 2], dr.heavy ? "#ffd23f" : "#2c313b"); }
+    // the jambs: the wall thickens into the room each side of the bay (their top lit, their room-side face darker)
+    const jx = W ? x : x - 10, jw = SIDE + 10;
+    for (const jy of [g0 - 16, g1]) {
+      rect([jx, jy, jw, 16], "#5a6070"); rect([jx, jy, jw, 4], "#7d8495");
+      rect([W ? s.line : s.line - 10, jy, 10, 16], "#3d424f"); rect([jx, jy, jw, 16], null, "#1b1e24", 1);
+      if (dr.heavy) for (let k = 2; k < jw - 2; k += 8) rect([jx + k, jy + 6, 4, 6], "#ffd23f");
+    }
+    // the threshold plate on the room's floor (riveted), and a hazard edge on a heavy door
+    const tx = W ? s.line + 2 : s.line - 18;
+    rect([tx, g0 + 2, 16, dr.w - 4], dr.heavy ? "#b4a04a" : "#8d94a3"); rect([tx, g0 + 2, 16, dr.w - 4], null, "#3d424f", 1);
+    ctx.fillStyle = "#565c6a"; for (const yy of [g0 + 8, dr.c, g1 - 8]) for (const xx of [tx + 4, tx + 12]) { ctx.beginPath(); ctx.arc(xx, yy, 1.6, 0, 7); ctx.fill(); }
+    // the lamp in the wall top above the bay: amber shut, green open
+    const lc = o > 0.5 ? "#6fe08a" : "#ffb347";
+    const lx2 = W ? s.line + 1 : s.line - 9; // (on the north jamb's room-side face, clear of the pocket)
+    ctx.fillStyle = "#1b1e24"; ctx.fillRect(lx2, g0 - 14, 8, 12);
+    ctx.fillStyle = lc; ctx.fillRect(lx2 + 2, g0 - 12, 4, 8);
+    // the name plate: a flat sign on the wall top, read straight (it overhangs the room a little)
+    if (!d.signs.some(sg => sg.text === dr.label && sg.kind !== "wall")) {
+      ctx.save(); ctx.font = `700 ${11}px system-ui, sans-serif`;
+      const tw = Math.max(70, ctx.measureText(dr.label || dr.id).width + 18); ctx.restore();
+      const pxc = x + SIDE / 2 + into * (tw / 2 - SIDE / 2 - 2), py = g0 - half - 30;
+      plates.push(() => { // (drawn after the north walls, which can stand over the wall top)
+        rect([pxc - tw / 2, py, tw, 20], "#0d1117", accent, 1.5);
+        text(dr.label || dr.id, pxc, py + 10.5, 11, dr.heavy ? "#ffd23f" : "#dfe4ec");
+      });
+    }
+  }
+  function northDoor(s, dr, o) { // an opening in the facade under a raised portal; two leaves slide apart behind it
+    const opH = Math.round(Math.max(92, fh * 0.65)), op = [dr.c - dr.w / 2, s.line - opH, dr.w, opH], pt = Math.max(fh + 24, PORTAL), pw = dr.w + 44; // (a doorway taller than a chibi; the portal stands proud of the wall)
+    rect([dr.c - pw / 2, s.line - pt, pw, pt], "#646876"); rect([dr.c - pw / 2, s.line - pt - 10, pw, 10], PAL.cap);
+    rect([dr.c - pw / 2, s.line - pt, 14, pt], "#565a68"); rect([dr.c + pw / 2 - 14, s.line - pt, 14, pt], "#565a68");
+    rect([op[0] - 5, op[1] - 5, op[2] + 10, op[3] + 5], dr.heavy ? "#ffd23f" : "#9aa2b2");
+    const grad = ctx.createLinearGradient(0, op[1], 0, s.line); grad.addColorStop(0, "#0e1014"); grad.addColorStop(1, "#2c2f37");
+    rect(op, grad);
+    if (o > 0.02) { const lg = ctx.createLinearGradient(0, op[1], 0, s.line); lg.addColorStop(0, "rgba(200,185,138,.15)"); lg.addColorStop(1, "rgba(200,185,138,.6)"); ctx.globalAlpha = o; rect([op[0] + 8, op[1] + 10, op[2] - 16, op[3] - 10], lg); ctx.globalAlpha = 1; }
+    ctx.save(); ctx.beginPath(); ctx.rect(op[0], op[1], op[2], op[3]); ctx.clip();
+    const slide = o * dr.w / 2, lw = dr.w / 2;
+    for (const [x0, sgn] of [[op[0] - slide, -1], [dr.c + slide, 1]]) {
+      rect([x0, op[1], lw, opH], dr.heavy ? "#6a6040" : "#7b808d"); rect([x0, op[1], lw, opH], null, "#2c313b", 1.5);
+      rect([x0 + (sgn < 0 ? lw - 14 : 6), op[1] + 22, 8, 26], "#3a5f7d");
+      if (dr.heavy) for (let k = 0; k < opH; k += 18) rect([x0, op[1] + k, lw, 7], "rgba(255,210,63,.55)");
+    }
+    ctx.restore();
+    const lc = o > 0.5 ? "#6fe08a" : "#ffb347"; ctx.fillStyle = lc; ctx.fillRect(dr.c - 5, s.line - pt + 8, 10, 5);
+    rect([dr.c - dr.w / 2, s.line, dr.w, 8], dr.heavy ? "#c9a227" : PAL.thresh);
+  }
+  function drawSprites() { // everything standing on the floor, sorted by its ground-contact y
+    const items = [];
+    if (L.props) for (const p of d.props) items.push([p.rect[1] + p.rect[3], () => {
+      const col = KIND_COL[p.kind] || "#6a6f7c", H = p.height ?? 32;
+      box(p.rect, H, col, p.facing || "S");
+      const name = p.label && p.label !== p.kind ? p.label : p.kind;
+      if (p.rect[2] * S.view.z > 30) text(name, p.rect[0] + p.rect[2] / 2, p.rect[1] - H + p.rect[3] / 2, Math.min(11, Math.max(8, p.rect[2] * S.view.z / 8)), "#fff");
+      if (L.coll) { const c = propColl(p); if (c) rect(c, null, "rgba(255,92,138,.8)", 1, [4, 3]); }
+    }]);
+    if (L.seats) for (const s of d.seats) {
+      if (d.props.some(p => inRect(s.at, p.rect, 2))) { // a place on a sofa / bench: no chair of its own, just its facing
+        const [fx, fy] = fvec(s.face), p = d.props.find(q => inRect(s.at, q.rect, 2)), H = p.height ?? 32;
+        items.push([p.rect[1] + p.rect[3] + 0.01, () => { ctx.strokeStyle = "rgba(230,217,255,.85)"; ctx.lineWidth = 2 * px; ctx.beginPath(); ctx.moveTo(s.at[0], s.at[1] - H); ctx.lineTo(s.at[0] + fx * 14, s.at[1] - H + fy * 14); ctx.stroke(); }]);
+        continue;
+      }
+      const [x, y] = s.at, [fx, fy] = fvec(s.face), dir = Math.abs(fy) >= Math.abs(fx) ? (fy > 0 ? "S" : "N") : (fx > 0 ? "E" : "W");
+      const seat = [x - 13, y - 11, 26, 22], back = { S: [x - 13, y - 11, 26, 6], N: [x - 13, y + 5, 26, 6], E: [x - 13, y - 11, 6, 22], W: [x + 7, y - 11, 6, 22] }[dir];
+      items.push([y + 11, () => {
+        if (dir === "N") { box(seat, 16, "#7a5aa8", dir); box(back, 38, "#5c4290", dir); }
+        else { box(back, 38, "#5c4290", dir); box(seat, 16, "#7a5aa8", dir); }
+      }]);
+    }
+    if (L.decor) for (const p of d.plants) items.push([p[1] + 14, () => {
+      box([p[0] - 14, p[1] - 14, 28, 28], 22, "#6b4a35", "S");
+      ctx.fillStyle = "#3f8f4a"; ctx.beginPath(); ctx.arc(p[0], p[1] - 46, 22, 0, 7); ctx.fill(); ctx.fillStyle = "#6cc46f"; ctx.beginPath(); ctx.arc(p[0] - 6, p[1] - 52, 11, 0, 7); ctx.fill();
+    }]);
+    if (S.chibi) items.push([S.chibi[1], () => drawChibi(S.chibi)]);
+    items.sort((a, b) => a[0] - b[0]).forEach(i => i[1]());
+  }
+  // 1 the floor: rectangular tiles on the world grid
+  if (L.floor) for (const r of d.floor)
+    for (let y = Math.floor(r[1] / TILE) * TILE; y < r[1] + r[3]; y += TILE) for (let x = Math.floor(r[0] / TILE) * TILE; x < r[0] + r[2]; x += TILE) {
+      const x0 = Math.max(x, r[0]), y0 = Math.max(y, r[1]), x1 = Math.min(x + TILE, r[0] + r[2]), y1 = Math.min(y + TILE, r[1] + r[3]);
+      ctx.fillStyle = ((x / TILE + y / TILE) & 1) ? PAL.floorA : PAL.floorB; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+    }
+  const onWall = r => segs.some(s => s.side === "N" && r[0] + r[2] > s.a && r[0] < s.b && Math.abs(r[1] - s.line) < 24);
+  if (L.decor) for (const o of d.decor) if (!onWall(o.rect)) rect(o.rect, "rgba(150,140,120,.35)", "rgba(0,0,0,.3)", 1); // rugs, floor plates
+  if (L.signs) {
+    for (const s of d.signs) if (s.kind === "floor") sign(s);
+    for (const m of d.floor_marks) {
+      const v = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] }[m.dir] || [0, -1], [x, y] = m.at;
+      ctx.fillStyle = "rgba(230,232,240,.55)"; ctx.beginPath(); ctx.moveTo(x + v[0] * 40, y + v[1] * 40); ctx.lineTo(x + v[0] * 14 - v[1] * 16, y + v[1] * 14 + v[0] * 16); ctx.lineTo(x + v[0] * 14 + v[1] * 16, y + v[1] * 14 - v[0] * 16); ctx.fill();
+      ctx.fillRect(Math.min(x - v[0] * 30, x + v[0] * 14) - (v[0] ? 0 : 5), Math.min(y - v[1] * 30, y + v[1] * 14) - (v[1] ? 0 : 5), v[0] ? 44 : 10, v[1] ? 44 : 10);
+      if (m.text) text(m.text, x, y + (v[1] ? 0 : 20), 9, "rgba(230,232,240,.8)");
+    }
+  }
+  for (const dr of d.doors) if (dr.side === "S") rect([dr.c - dr.w / 2, dr.line - 6, dr.w, 6], dr.heavy ? "#c9a227" : PAL.thresh); // the south thresholds
+  if (!L.walls) { drawSprites(); return; }
+  // 2 east / west walls: straight edge-on walls seen from above (their top, an inner lip, an outer edge), running up to
+  //   the cap where they meet a north wall and down through the rim; side doors are bays cut through them
+  for (const s of segs) if (s.side === "W" || s.side === "E") {
+    const W = s.side === "W", x = W ? s.line - SIDE : s.line;
+    const top = nCorner.has(at(s.line, s.a)) ? s.a - fh - 10 : s.a, bot = sCorner.has(at(s.line, s.b)) ? s.b + SOUTH_H : s.b;
+    rect([x, top, SIDE, bot - top], PAL.strip);
+    rect([W ? s.line - 12 : s.line, top, 12, bot - top], PAL.stripLip); // the inner face, seen as a strip
+    rect([W ? s.line - 13 : s.line + 12, top, 1.5, bot - top], PAL.stripEdge);
+    rect([W ? x : x + SIDE - 3, top, 3, bot - top], PAL.cap); // the outer edge
+    for (const dr of doorsOn(s)) sideDoor(s, dr, x, doorOpen(dr));
+  }
+  // 3 north walls: upright facades (cap, panel, baseboard); doors are openings in them under a raised portal, as the hub's
+  for (const s of segs) if (s.side === "N") {
+    const w = s.b - s.a;
+    rect([s.a, s.line - fh, w, fh], PAL.facade); rect([s.a, s.line - fh * 0.38, w, fh * 0.38], PAL.facadeLow);
+    rect([s.a, s.line - 7, w, 7], PAL.base); rect([s.a, s.line - fh - 10, w, 10], PAL.cap);
+    for (const dr of doorsOn(s)) northDoor(s, dr, doorOpen(dr));
+  }
+  if (L.decor) {
+    for (const o of d.decor) if (onWall(o.rect)) {
+      const s = segs.find(q => q.side === "N" && o.rect[0] + o.rect[2] > q.a && o.rect[0] < q.b && Math.abs(o.rect[1] - q.line) < 24);
+      rect([o.rect[0], s.line - fh + 16, o.rect[2], fh * 0.42], "#3c5a72", "#1d2a36", 2);
+      if (o.label) text(o.label, o.rect[0] + o.rect[2] / 2, s.line - fh + 16 + fh * 0.21, 10, "#cfe3f5");
+    }
+    for (const p of d.lamps) {
+      const s = segs.find(q => q.side === "N" && p[0] >= q.a && p[0] <= q.b && Math.abs(p[1] - q.line) < 24), y = s ? s.line - fh + 4 : p[1];
+      ctx.fillStyle = "#ffe08a"; ctx.beginPath(); ctx.arc(p[0], y, 6, 0, 7); ctx.fill();
+    }
+  }
+  if (L.signs) for (const s of d.signs) if (s.kind === "wall") sign(s);
+  plates.forEach(f => f());
+  drawSprites();
+  // 5 south walls (World of Anterra style, the Developer 2026-10-20): a cutaway wall face hanging below the floor's edge
+  //   (a dark cap, then the lower face, ~one chibi tall), never hiding the room; an exit is a full front-facing doorway
+  //   whose frame rises above the cut, the passage floor showing through it, its two leaves sliding apart
+  for (const s of segs) if (s.side === "S") {
+    const gaps = doorsOn(s).map(dr => [dr.c - dr.w / 2, dr.c + dr.w / 2, dr]).sort((p, q) => p[0] - q[0]);
+    let x = s.a;
+    for (const g of [...gaps, [s.b, s.b, null]]) {
+      if (g[0] > x) {
+        rect([x, s.line, g[0] - x, SOUTH_H], PAL.southFace); rect([x, s.line, g[0] - x, 14], PAL.cap);
+        rect([x, s.line + 14, g[0] - x, 3], PAL.stripEdge); rect([x, s.line + SOUTH_H - 8, g[0] - x, 8], PAL.base);
+        for (let px2 = x + 60; px2 < g[0] - 20; px2 += 120) rect([px2, s.line + 14, 8, SOUTH_H - 22], PAL.southPost); // posts
+      }
+      x = Math.max(x, g[1]);
+    }
+    for (const dr of doorsOn(s)) southDoor(s, dr, doorOpen(dr));
+  }
+  if (L.signs) for (const s of d.signs) if (s.kind === "hang") sign(s);
+  function southDoor(s, dr, o) {
+    const g0 = dr.c - dr.w / 2, top = s.line - SOUTH_RISE, bot = s.line + SOUTH_H, col = dr.heavy ? "#c9a227" : "#8a8f9c";
+    // the passage below the floor's edge: the floor carries on through the doorway, darker toward the outside
+    const grad = ctx.createLinearGradient(0, s.line, 0, bot); grad.addColorStop(0, PAL.floorB); grad.addColorStop(1, "#2a2c33");
+    rect([g0, s.line, dr.w, SOUTH_H], grad);
+    if (S.chibi && S.chibi[0] > g0 && S.chibi[0] < g0 + dr.w && S.chibi[1] > s.line - 20) drawChibi(S.chibi); // walking through it
+    // the leaves (as tall as the doorway), sliding apart behind the posts
+    ctx.save(); ctx.beginPath(); ctx.rect(g0, top, dr.w, bot - top); ctx.clip();
+    const half = dr.w / 2, sl = o * half;
+    for (const [lx0, sgn] of [[g0 - sl, -1], [dr.c + sl, 1]]) {
+      ctx.globalAlpha = 0.92;
+      rect([lx0, s.line, half, SOUTH_H], dr.heavy ? "#6a6040" : "#7b808d"); rect([lx0, s.line, half, SOUTH_H], null, "#2c313b", 1.5);
+      rect([lx0 + (sgn < 0 ? half - 14 : 6), s.line + 18, 8, 30], "#3a5f7d");
+      if (dr.heavy) for (let k = 0; k < SOUTH_H; k += 18) rect([lx0, s.line + k, half, 7], "rgba(255,210,63,.55)");
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+    // the frame: two posts and a lintel standing up past the cut (the wall's full height would be there; the rest is cut away)
+    rect([g0 - 12, top, 12, bot - top], col); rect([g0 + dr.w, top, 12, bot - top], col);
+    rect([g0 - 12, top - 12, dr.w + 24, 14], col); rect([g0 - 12, top - 12, dr.w + 24, 14], null, "#1b1e24", 1);
+    rect([g0 - 12, top, 12, bot - top], null, "#1b1e24", 1); rect([g0 + dr.w, top, 12, bot - top], null, "#1b1e24", 1);
+    ctx.fillStyle = o > 0.5 ? "#6fe08a" : "#ffb347"; ctx.fillRect(dr.c - 5, top - 9, 10, 6);
+    if (dr.heavy) for (let k = 0; k < dr.w + 24; k += 16) rect([g0 - 12 + k, top - 12, 8, 4], "#1b1e24");
+  }
+}
+function drawChibi(c) { // the lobby chibi at its in-game scale: ~100 px feet to head, upright, never skewed by the room
+  const [x, y] = c;
+  ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(x, y, R_PILOT + 2, 7, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = "#121116"; ctx.fillRect(x - 10, y - 14, 8, 14); ctx.fillRect(x + 2, y - 14, 8, 14);
+  ctx.fillStyle = "#262e40"; ctx.fillRect(x - 13, y - 50, 26, 38);
+  ctx.fillStyle = "#56627a"; ctx.fillRect(x - 13, y - 50, 26, 8); ctx.fillRect(x - 17, y - 48, 5, 26); ctx.fillRect(x + 12, y - 48, 5, 26);
+  ctx.fillStyle = "#ffe1cc"; ctx.beginPath(); ctx.arc(x, y - 72, 24, 0, 7); ctx.fill();
+  ctx.fillStyle = "#3b2a22"; ctx.beginPath(); ctx.arc(x, y - 78, 25, Math.PI * 1.02, Math.PI * 1.98); ctx.fill(); ctx.fillRect(x - 25, y - 80, 50, 6);
+  ctx.fillStyle = "#1a1420"; ctx.fillRect(x - 10, y - 68, 5, 8); ctx.fillRect(x + 5, y - 68, 5, 8);
+}
+
+// ---------------------------------------------------------------- notes + sketches (the Developer's notes to Claude, saved with the design)
+// editor_notes: [{id, at, rect?, text, status: "open" | "done", reply, created}]: Claude reads them, makes the change,
+// marks them done and replies. editor_sketch: [{col, w, pts}]: freehand strokes. Neither is part of the layout: the game
+// ignores both keys, and the change list leaves them out.
+const SKETCH_COLS = ["#ff4d4d", "#ffd23f", "#47d7ff", "#6fd38a", "#ffffff"];
+function noteNum(n) { return +(String(n.id || "").replace(/\D/g, "")) || 0; }
+function wrapText(t, maxW) { // lines of t no wider than maxW in the current ctx.font
+  const out = [];
+  for (const para of String(t || "").split("\n")) {
+    let line = "";
+    for (const w of para.split(" ")) {
+      const test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width > maxW && line) { out.push(line); line = w; } else line = test;
+    }
+    out.push(line);
+  }
+  return out;
+}
+function noteLayout(n) { // the note's pin + bubble in world units (they keep their screen size at any zoom)
+  const z = S.view.z, fs = 12 / z, pad = 6 / z, maxW = 220 / z;
+  ctx.save(); ctx.font = `600 ${fs}px system-ui, sans-serif`;
+  const lines = wrapText(n.text || "(empty note: type in the panel)", maxW).map(l => [l, 0]);
+  if (n.reply) wrapText("Claude: " + n.reply, maxW).forEach(l => lines.push([l, 1]));
+  const w = Math.max(...lines.map(l => ctx.measureText(l[0]).width)) + 2 * pad;
+  ctx.restore();
+  const x = n.at[0] + 12 / z, y = n.at[1] - 12 / z, h = lines.length * fs * 1.3 + 2 * pad;
+  return { pin: [n.at[0], n.at[1]], r: 10 / z, box: [x, y, Math.max(w, 60 / z), h], lines, fs, pad };
+}
+function strokeBounds(st) {
+  const xs = st.pts.map(q => q[0]), ys = st.pts.map(q => q[1]), m = st.w / 2 + 4 / S.view.z;
+  return [Math.min(...xs) - m, Math.min(...ys) - m, Math.max(...xs) - Math.min(...xs) + 2 * m, Math.max(...ys) - Math.min(...ys) + 2 * m];
+}
+function strokeHit(st, p, tol) {
+  for (let i = 1; i < st.pts.length; i++) {
+    const a = st.pts[i - 1], b = st.pts[i], dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy;
+    const t = L ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)) : 0;
+    if (Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy) <= tol + st.w / 2) return true;
+  }
+  return st.pts.length === 1 && Math.hypot(p[0] - st.pts[0][0], p[1] - st.pts[0][1]) <= tol + st.w / 2;
+}
+function drawStroke(st) {
+  ctx.save(); ctx.strokeStyle = st.col; ctx.lineWidth = st.w; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.globalAlpha = 0.9;
+  ctx.beginPath(); st.pts.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]));
+  if (st.pts.length === 1) ctx.lineTo(st.pts[0][0] + 0.01, st.pts[0][1]);
+  ctx.stroke(); ctx.restore();
+}
+function drawNotes(rect) {
+  const d = S.d, z = S.view.z;
+  if (S.layers.sketch) { d.editor_sketch.forEach(drawStroke); if (S.drag && S.drag.kind === "sketch") drawStroke(S.drag.st); }
+  if (!S.layers.notes) return;
+  d.editor_notes.forEach(n => {
+    const done = n.status === "done", col = done ? "#6fd38a" : "#ffd23f", L = noteLayout(n);
+    if (n.rect) rect(n.rect, done ? "rgba(111,211,138,.06)" : "rgba(255,210,63,.08)", col, 2, [8, 5]);
+    const [bx, by, bw, bh] = L.box;
+    ctx.fillStyle = done ? "rgba(20,40,28,.92)" : "rgba(40,34,12,.94)"; ctx.fillRect(bx, by, bw, bh);
+    ctx.strokeStyle = col; ctx.lineWidth = 1.5 / z; ctx.strokeRect(bx, by, bw, bh);
+    ctx.save(); ctx.font = `600 ${L.fs}px system-ui, sans-serif`; ctx.textBaseline = "top";
+    L.lines.forEach(([t, isReply], k) => { ctx.fillStyle = isReply ? "#9fd2ff" : done ? "#b9dcc4" : "#fff4cf"; ctx.fillText(t, bx + L.pad, by + L.pad + k * L.fs * 1.3); });
+    ctx.restore();
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(L.pin[0], L.pin[1], L.r, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#111"; ctx.lineWidth = 1.5 / z; ctx.stroke();
+    ctx.save(); ctx.font = `800 ${11 / z}px system-ui, sans-serif`; ctx.fillStyle = "#111"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(done ? "✓" : String(noteNum(n)), L.pin[0], L.pin[1] + 0.5 / z); ctx.restore();
+  });
+}
+function renderNotes() {
+  const el = $("notesList"), notes = S.d.editor_notes, open = notes.filter(n => n.status !== "done").length;
+  $("notesCount").textContent = notes.length ? `${open} open · ${notes.length - open} done` : "";
+  el.innerHTML = notes.length ? "" : '<div class="muted">No notes. Q: click to pin one, or drag to mark an area. H: sketch.</div>';
+  notes.forEach((n, i) => {
+    const div = document.createElement("div"); div.className = n.status === "done" ? "muted" : "chg";
+    div.textContent = `${n.status === "done" ? "✓" : "●"} #${noteNum(n)} ${(n.text || "(empty)").slice(0, 80)}` + (n.reply ? `  ↳ ${n.reply.slice(0, 60)}` : "");
+    div.onclick = () => { S.sel = [{ t: "note", i }]; centreOn(boundsOf({ t: "note", i })); refresh(); };
+    el.appendChild(div);
+  });
+  $("sketchCount").textContent = S.d.editor_sketch.length ? `${S.d.editor_sketch.length} strokes` : "";
+}
+function noteInspector(div, o) {
+  const ta = (label, val, onset, rows = 4) => {
+    const l = document.createElement("div"); l.className = "muted"; l.textContent = label; div.appendChild(l);
+    const t = document.createElement("textarea"); t.rows = rows; t.value = val || ""; t.style.cssText = "width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:4px;font:inherit;padding:4px";
+    t.onchange = () => edit(() => onset(t.value)); div.appendChild(t); return t;
+  };
+  const t = ta("Note", o.text, v => { o.text = v; }, 5); t.id = "noteText";
+  div.appendChild(field("Status", o.status, v => { o.status = v; }, { options: ["open", "done"] }));
+  ta("Claude's reply", o.reply, v => { o.reply = v; }, 3);
+  const m = document.createElement("div"); m.className = "muted";
+  m.textContent = `#${noteNum(o)} · ${o.created ? o.created.slice(0, 16).replace("T", " ") : ""}${o.rect ? " · marks an area" : ""}. Save, then tell Claude "check my notes".`; div.appendChild(m);
+}
+function sketchToolPanel(div) {
+  const row = document.createElement("div"); row.className = "row";
+  const l = document.createElement("label"); l.textContent = "Colour"; row.appendChild(l);
+  for (const c of SKETCH_COLS) {
+    const b = document.createElement("button"); b.style.cssText = `width:22px;height:22px;padding:0;background:${c};border:2px solid ${S.sketchCol === c ? "#fff" : "transparent"}`;
+    b.onclick = () => { S.sketchCol = c; renderInspector(); }; row.appendChild(b);
+  }
+  div.appendChild(row);
+  div.appendChild(field("Pen", S.sketchW, v => { S.sketchW = Math.max(1, +v || 4); }, { options: ["2", "4", "8", "14"] }));
+  const m = document.createElement("div"); m.className = "muted"; m.textContent = "Drag to draw. Right-drag rubs strokes out. Strokes save with the design; select one (V) to move or delete it."; div.appendChild(m);
+}
+
+// ---------------------------------------------------------------- hit testing
+const HIT_ORDER = [["note", "notes"], ["sketch", "sketch"], ["seat", "seats"], ["use", "points"], ["stand", "points"], ["spawn", "spawns"], ["tv", "points"], ["plant", "decor"], ["lamp", "decor"], ["mark", "signs"],
+  ["door", "doors"], ["sign", "signs"], ["prop", "props"], ["decor", "decor"], ["keep", "zones"], ["zone", "zones"], ["floor", "floor"]];
+function hitAt(p) {
+  const pad = 6 / S.view.z;
+  for (const [t, layer] of HIT_ORDER) {
+    if (!S.layers[layer]) continue;
+    const arr = itemsOf(t);
+    for (let i = arr.length - 1; i >= 0; i--) {
+      const it = { t, i };
+      if (t === "sketch") { if (strokeHit(arr[i], p, 6 / S.view.z)) return it; continue; }
+      if (t === "zone" || t === "keep" || t === "floor") { // big areas: pick by their border or label, not their inside
+        const r = rectOf(it), inner = [r[0] + 14 / S.view.z, r[1] + 14 / S.view.z, r[2] - 28 / S.view.z, r[3] - 28 / S.view.z];
+        if (inRect(p, r, pad) && (t === "floor" || !inRect(p, inner))) return it; continue;
+      }
+      if (inRect(p, boundsOf(it), pad)) return it;
+    }
+  }
+  return null;
+}
+function handleAt(p) {
+  if (S.sel.length !== 1 || !itemExists(S.sel[0])) return null;
+  const tol = 8 / S.view.z;
+  for (const h of handles(S.sel[0])) if (Math.abs(p[0] - h.x) < tol && Math.abs(p[1] - h.y) < tol) return h;
+  return null;
+}
+
+// ---------------------------------------------------------------- creating items
+function addItem(t, p, rect) {
+  const d = S.d; let it;
+  const sp = [snapV(p[0]), snapV(p[1])];
+  switch (t) {
+    case "floor": d.floor.push(rect); it = { t, i: d.floor.length - 1 }; break;
+    case "prop": {
+      const pr = PRESETS[S.preset], r = rect || [sp[0] - pr[1] / 2, sp[1] - pr[2] / 2, pr[1], pr[2]];
+      const kind = rect ? S.kind : pr[3];
+      const label = rect ? (kind === "furn" ? "furn" : kind.toUpperCase()) : (pr[3] === "furn" ? "furn" : pr[0].toUpperCase().replace(/ \(.*\)/, ""));
+      const np = { label, kind, rect: r.map(snapV), _coll: "auto" }; np.facing = defaultFacing(np); np.height = rect ? (H_BY_KIND[kind] ?? 32) : (PRESET_H[pr[0]] ?? 32);
+      d.props.push(np); it = { t, i: d.props.length - 1 };
+      if (kind === "use" || kind === "tv" || kind === "new") { // an interactable gets its E point in front of it
+        const rr = d.props[d.props.length - 1].rect;
+        d.uses.push({ at: [snapV(rr[0] + rr[2] / 2), snapV(rr[1] + rr[3] + 35)], label, kind: kind === "tv" ? "use" : kind });
+      }
+      break;
+    }
+    case "decor": d.decor.push({ label: "", rect }); it = { t, i: d.decor.length - 1 }; break;
+    case "zone": d.zones.push({ label: "ZONE", rect }); it = { t, i: d.zones.length - 1 }; break;
+    case "keep": d.keep_clear.push({ label: "kept clear", rect }); it = { t, i: d.keep_clear.length - 1 }; break;
+    case "sign": d.signs.push({ rect: rect || [sp[0] - 70, sp[1] - 12, 140, 24], text: "SIGN", colour: "#5fb4ff", kind: "wall" }); it = { t, i: d.signs.length - 1 }; break;
+    case "door": {
+      const n = d.doors.length + 1, dr = { id: "door" + n, label: "DOOR " + n, leads: "", side: "N", c: sp[0], w: 120, line: sp[1], heavy: false, _dirty: true };
+      placeDoor(dr, p); d.doors.push(dr); it = { t, i: d.doors.length - 1 }; break;
+    }
+    case "seat": d.seats.push({ at: sp, face: S.lastFace || 0, group: S.lastGroup || "", _dirty: true }); it = { t, i: d.seats.length - 1 }; break;
+    case "stand": d.stands.push({ at: sp, kind: S.lastStand || "idle" }); it = { t, i: d.stands.length - 1 }; break;
+    case "use": d.uses.push({ at: sp, label: "USE", kind: "use" }); it = { t, i: d.uses.length - 1 }; break;
+    case "spawn": d.spawns.push(sp); it = { t, i: d.spawns.length - 1 }; break;
+    case "plant": d.plants.push(sp); it = { t, i: d.plants.length - 1 }; break;
+    case "lamp": d.lamps.push(sp); it = { t, i: d.lamps.length - 1 }; break;
+    case "mark": d.floor_marks.push({ at: sp, dir: "N", text: "" }); it = { t, i: d.floor_marks.length - 1 }; break;
+    case "note": {
+      const id = "n" + (Math.max(0, ...d.editor_notes.map(noteNum)) + 1), n = { id, at: rect ? [rect[0], rect[1]] : [r1(p[0]), r1(p[1])], text: "", status: "open", reply: "", created: new Date().toISOString() };
+      if (rect) n.rect = rect;
+      d.editor_notes.push(n); it = { t, i: d.editor_notes.length - 1 };
+      setTimeout(() => { const ta = $("noteText"); if (ta) ta.focus(); }, 30);
+      break;
+    }
+    case "tv": d.tv_at = sp; it = { t: "tv", i: 0 }; break;
+  }
+  return it;
+}
+const AREA_TOOLS = new Set(["floor", "zone", "keep", "decor"]);
+const AREA_OR_CLICK = new Set(["prop", "sign", "note"]);
+
+// ---------------------------------------------------------------- moving
+function moveItem(it, o, dx, dy) { // o: the item's state at drag start
+  const t = it.t, g = TYPES[t][1], cur = obj(it);
+  if (g === "rectArr") { cur[0] = snapV(o[0] + dx); cur[1] = snapV(o[1] + dy); }
+  else if (g === "rect") {
+    cur.rect[0] = snapV(o.rect[0] + dx); cur.rect[1] = snapV(o.rect[1] + dy);
+    if (cur._coll === "custom" && o.coll) { cur.coll[0] = o.coll[0] + (cur.rect[0] - o.rect[0]); cur.coll[1] = o.coll[1] + (cur.rect[1] - o.rect[1]); }
+  }
+  else if (g === "at") { cur.at[0] = snapV(o.at[0] + dx); cur.at[1] = snapV(o.at[1] + dy); if (t === "seat") cur._dirty = true; }
+  else if (g === "ptArr" || g === "single") { cur[0] = snapV(o[0] + dx); cur[1] = snapV(o[1] + dy); }
+  else if (t === "note") { cur.at = [o.at[0] + dx, o.at[1] + dy]; if (o.rect) cur.rect = [o.rect[0] + dx, o.rect[1] + dy, o.rect[2], o.rect[3]]; }
+  else if (t === "sketch") cur.pts = o.pts.map(q => [r1(q[0] + dx), r1(q[1] + dy)]);
+  else if (t === "door") {
+    const h = o.side === "N" || o.side === "S";
+    placeDoor(cur, h ? [o.c + dx, o.line + dy] : [o.line + dx, o.c + dy]);
+  }
+}
+function eraseAt(p) {
+  const l = S.d.editor_sketch, n = l.length;
+  for (let i = l.length - 1; i >= 0; i--) if (strokeHit(l[i], p, 10 / S.view.z)) l.splice(i, 1);
+  if (l.length !== n) { S.drag.removed = true; S.sel = []; }
+}
+function resizeItem(it, o, h, p) {
+  if (it.t === "door") { const d = obj(it), along = d.side === "N" || d.side === "S" ? p[0] : p[1]; d.w = Math.max(40, snapV(Math.abs(along - o.c) * 2)); d._dirty = true; return; }
+  if (it.t === "seat") { const s = obj(it), a = Math.atan2(-(p[0] - s.at[0]), -(p[1] - s.at[1])); s.face = +(Math.round(a / (Math.PI / 4)) * Math.PI / 4).toFixed(6); s._dirty = true; S.lastFace = s.face; return; }
+  const r = rectOf(it), base = TYPES[it.t][1] === "rect" ? o.rect : o;
+  let [x0, y0, x1, y1] = [base[0], base[1], base[0] + base[2], base[1] + base[3]];
+  const sx = snapV(p[0]), sy = snapV(p[1]);
+  if (h.k.includes("w")) x0 = Math.min(sx, x1 - 4); if (h.k.includes("e")) x1 = Math.max(sx, x0 + 4);
+  if (h.k.includes("n")) y0 = Math.min(sy, y1 - 4); if (h.k.includes("s")) y1 = Math.max(sy, y0 + 4);
+  r[0] = x0; r[1] = y0; r[2] = x1 - x0; r[3] = y1 - y0;
+}
+
+// ---------------------------------------------------------------- mouse
+cv.addEventListener("contextmenu", e => e.preventDefault());
+cv.addEventListener("mousedown", e => {
+  const sp = [e.offsetX, e.offsetY], p = s2w(sp);
+  if (e.button === 1 || (e.button === 0 && S.space)) { S.userView = true; S.drag = { kind: "pan", sp, view: { ...S.view } }; return; }
+  if (S.tool === "sketch" && (e.button === 0 || e.button === 2)) {
+    if (e.button === 2) { pre(); S.drag = { kind: "erase", removed: false }; eraseAt(p); }
+    else S.drag = { kind: "sketch", st: { col: S.sketchCol, w: r1(S.sketchW / S.view.z), pts: [[r1(p[0]), r1(p[1])]] } };
+    draw(); return;
+  }
+  if (e.button !== 0) return;
+  const tool = S.tool;
+  if (tool === "measure") { S.measure = [p, p]; S.drag = { kind: "measure" }; draw(); return; }
+  if (tool === "walk") { S.chibi = isFree(p) ? p : (() => { const k = nearFreeCell(p, 8); if (k < 0) return null; const g = S.grid; return [g.x0 + (k % g.nx + .5) * CELL, g.y0 + ((k / g.nx | 0) + .5) * CELL]; })(); draw(); return; }
+  if (tool === "select") {
+    const h = handleAt(p);
+    if (h) { pre(); S.drag = { kind: "resize", h, it: S.sel[0], o: clone(obj(S.sel[0])), p0: p }; return; }
+    const it = hitAt(p);
+    if (it) {
+      const already = S.sel.some(s => s.t === it.t && s.i === it.i);
+      if (e.shiftKey) { S.sel = already ? S.sel.filter(s => !(s.t === it.t && s.i === it.i)) : [...S.sel, it]; refresh(); return; }
+      if (!already) S.sel = [it];
+      pre(); S.drag = { kind: "move", p0: p, items: S.sel.map(s => ({ it: s, o: clone(obj(s)) })), moved: false };
+      refresh(); return;
+    }
+    if (!e.shiftKey) S.sel = [];
+    S.drag = { kind: "box", box: [p[0], p[1], 0, 0], add: e.shiftKey }; refresh(); return;
+  }
+  // a creating tool
+  if (S.readonly && !S._warned) { S._warned = true; toast("Editing a copy: Save writes it under your design name"); }
+  if (AREA_TOOLS.has(tool) || AREA_OR_CLICK.has(tool)) { S.drag = { kind: "create", tool, p0: [snapV(p[0]), snapV(p[1])], rect: null }; return; }
+  edit(() => { const it = addItem(tool, p); S.sel = it ? [it] : []; });
+});
+window.addEventListener("mousemove", e => {
+  const r = cv.getBoundingClientRect(), sp = [e.clientX - r.left, e.clientY - r.top], p = s2w(sp);
+  S.mouse = p;
+  const D = S.drag;
+  if (D) {
+    if (D.kind === "pan") { S.view.x = D.view.x - (sp[0] - D.sp[0]) / S.view.z; S.view.y = D.view.y - (sp[1] - D.sp[1]) / S.view.z; }
+    else if (D.kind === "measure") S.measure[1] = p;
+    else if (D.kind === "sketch") { const q = D.st.pts[D.st.pts.length - 1]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) * S.view.z > 2) D.st.pts.push([r1(p[0]), r1(p[1])]); }
+    else if (D.kind === "erase") eraseAt(p);
+    else if (D.kind === "box") { D.box[2] = p[0] - D.box[0]; D.box[3] = p[1] - D.box[1]; }
+    else if (D.kind === "create") { const q = [snapV(p[0]), snapV(p[1])]; D.rect = [D.p0[0], D.p0[1], q[0] - D.p0[0], q[1] - D.p0[1]]; }
+    else if (D.kind === "move") { const dx = p[0] - D.p0[0], dy = p[1] - D.p0[1]; if (Math.hypot(dx, dy) * S.view.z > 2) D.moved = true; if (D.moved) for (const m of D.items) moveItem(m.it, m.o, dx, dy); if (D.moved && S.layers.walk) { S.geo = outline(S.d.floor); } }
+    else if (D.kind === "resize") resizeItem(D.it, D.o, D.h, p);
+    draw(); if (D.kind === "move" || D.kind === "resize") renderInspector();
+  }
+  const g = S.grid, f = g ? isFree(p) : false;
+  $("status").textContent = `x ${Math.round(p[0])}  y ${Math.round(p[1])}   ·   zoom ${Math.round(S.view.z * 100)}%   ·   ${f ? "walkable" : "not walkable"}   ·   ${S.src || ""}/${S.roomName || ""}${S.dirty ? " (unsaved)" : ""}`;
+  if (!D && S.tool === "select") { const h = handleAt(p); cv.style.cursor = h ? "nwse-resize" : hitAt(p) ? "move" : "default"; }
+  else if (!D) cv.style.cursor = S.tool === "walk" ? "pointer" : "crosshair";
+});
+window.addEventListener("mouseup", e => {
+  const D = S.drag; S.drag = null; if (!D) return;
+  if (D.kind === "move") { if (D.moved) commit(); else refresh(); }
+  else if (D.kind === "resize") commit();
+  else if (D.kind === "box") {
+    const b = normRect([...D.box]), got = [];
+    if (b[2] * S.view.z > 3 || b[3] * S.view.z > 3) {
+      for (const [t, layer] of HIT_ORDER) { if (!S.layers[layer] || t === "floor") continue; itemsOf(t).forEach((_, i) => { const bb = boundsOf({ t, i }); if (bb[0] >= b[0] && bb[1] >= b[1] && bb[0] + bb[2] <= b[0] + b[2] && bb[1] + bb[3] <= b[1] + b[3]) got.push({ t, i }); }); }
+      S.sel = D.add ? [...S.sel, ...got] : got;
+    }
+    refresh();
+  }
+  else if (D.kind === "sketch") edit(() => { S.d.editor_sketch.push(D.st); });
+  else if (D.kind === "erase") { if (D.removed) commit(); else draw(); }
+  else if (D.kind === "create") {
+    const r = D.rect ? normRect([...D.rect]) : null, big = r && r[2] >= 6 && r[3] >= 6;
+    if (AREA_TOOLS.has(D.tool) && !big) { draw(); return; }
+    edit(() => { const it = addItem(D.tool, D.p0, big ? r : null); S.sel = it ? [it] : []; });
+  }
+  else draw();
+});
+cv.addEventListener("wheel", e => {
+  e.preventDefault(); S.userView = true;
+  const sp = [e.offsetX, e.offsetY], p = s2w(sp), z = Math.max(0.05, Math.min(6, S.view.z * Math.pow(1.0015, -e.deltaY)));
+  S.view.z = z; S.view.x = p[0] - sp[0] / z; S.view.y = p[1] - sp[1] / z; draw();
+}, { passive: false });
+cv.addEventListener("dblclick", e => { // double-click a door: jump to its room
+  const it = hitAt(s2w([e.offsetX, e.offsetY]));
+  if (it && it.t === "door") { const d = obj(it), rooms = S.sources[S.src].rooms, to = d.to && (rooms.includes(d.to) ? d.to : null); if (to) { loadRoom(S.src, to).then(() => { $("roomSel").value = to; }); } }
+});
+
+// ---------------------------------------------------------------- keys
+window.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") { if (e.key === "Escape") e.target.blur(); return; }
+  const k = e.key.toLowerCase();
+  if (e.ctrlKey || e.metaKey) {
+    if (k === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+    else if (k === "y") { e.preventDefault(); redo(); }
+    else if (k === "s") { e.preventDefault(); save(); }
+    else if (k === "d") { e.preventDefault(); duplicate(); }
+    else if (k === "a") { e.preventDefault(); S.sel = []; for (const [t, layer] of HIT_ORDER) if (S.layers[layer] && t !== "floor") itemsOf(t).forEach((_, i) => S.sel.push({ t, i })); refresh(); }
+    return;
+  }
+  if (S.tool === "walk" && S.chibi && ["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright", "shift"].includes(k)) { S.keys[k] = true; e.preventDefault(); startWalk(); return; }
+  if (k === " ") { S.space = true; e.preventDefault(); return; }
+  if (k === "o" && S.viewMode === "proj") { S.doorsOpen = !S.doorsOpen; draw(); return; }
+  if (k === "tab") { e.preventDefault(); S.viewMode = S.viewMode === "proj" ? "plan" : "proj"; $("viewSel").value = S.viewMode; draw(); return; }
+  if (k === "delete" || k === "backspace") { e.preventDefault(); deleteSel(); return; }
+  if (k === "escape") { S.sel = []; S.measure = null; setTool("select"); return; }
+  if (k === "0") { fit(); return; }
+  if (k === "r" && S.sel.some(s => s.t === "seat" || s.t === "prop")) { edit(() => { for (const s of S.sel) { const o = obj(s); if (s.t === "seat") { o.face = +(o.face + (e.shiftKey ? -1 : 1) * Math.PI / 4).toFixed(6); o._dirty = true; S.lastFace = o.face; } else if (s.t === "prop") turnProp(o, e.shiftKey ? -1 : 1); } }); return; }
+  if (k.startsWith("arrow") && S.sel.length) {
+    e.preventDefault(); const st = e.shiftKey ? 10 : 1, dx = k === "arrowleft" ? -st : k === "arrowright" ? st : 0, dy = k === "arrowup" ? -st : k === "arrowdown" ? st : 0;
+    edit(() => { for (const s of S.sel) { const o = clone(obj(s)); const keep = $("snapSel").value; $("snapSel").value = "1"; moveItem(s, o, dx, dy); $("snapSel").value = keep; } }); return;
+  }
+  const t = TOOLS.find(x => x && x[2].toLowerCase() === k); if (t) setTool(t[0]);
+});
+window.addEventListener("keyup", e => { const k = e.key.toLowerCase(); if (k === " ") S.space = false; delete S.keys[k]; });
+let walking = false, lastT = 0;
+function startWalk() { if (walking) return; walking = true; lastT = performance.now(); requestAnimationFrame(stepWalk); }
+function stepWalk(t) {
+  const dt = Math.min(0.05, (t - lastT) / 1000); lastT = t; const K = S.keys;
+  let vx = (K.d || K.arrowright ? 1 : 0) - (K.a || K.arrowleft ? 1 : 0), vy = (K.s || K.arrowdown ? 1 : 0) - (K.w || K.arrowup ? 1 : 0);
+  if ((!vx && !vy) || !S.chibi || S.tool !== "walk") { walking = false; return; }
+  const n = Math.hypot(vx, vy), sp = (K.shift ? RUN : WALK) * dt; vx = vx / n * sp; vy = vy / n * sp;
+  const c = S.chibi;
+  if (isFree([c[0] + vx, c[1]])) c[0] += vx; if (isFree([c[0], c[1] + vy])) c[1] += vy; // (slides along walls like the game)
+  const vw = s2w([0, 0]), ve = s2w([cv.clientWidth, cv.clientHeight]), m = 120 / S.view.z;
+  if (c[0] < vw[0] + m || c[0] > ve[0] - m || c[1] < vw[1] + m || c[1] > ve[1] - m) centreOn([c[0], c[1], 0, 0]);
+  draw(); requestAnimationFrame(stepWalk);
+}
+
+function deleteSel() {
+  if (!S.sel.length) return;
+  edit(() => {
+    const byType = {};
+    for (const s of S.sel) (byType[s.t] = byType[s.t] || []).push(s.i);
+    for (const t in byType) {
+      if (t === "tv") { S.d.tv_at = null; continue; }
+      const l = list(t); byType[t].sort((a, b) => b - a).forEach(i => l.splice(i, 1));
+    }
+    S.sel = [];
+  });
+}
+function duplicate() {
+  if (!S.sel.length) return;
+  edit(() => {
+    const out = [];
+    for (const s of S.sel) {
+      if (s.t === "tv") continue;
+      const c = clone(obj(s)), l = list(s.t); l.push(c); const it = { t: s.t, i: l.length - 1 };
+      moveItem(it, clone(c), 20, 20); if (s.t === "door") { c.id += "_copy"; } out.push(it);
+    }
+    S.sel = out;
+  });
+}
+
+// ---------------------------------------------------------------- the inspector
+function field(label, val, onset, opts = {}) {
+  const row = document.createElement("div"); row.className = "row";
+  const l = document.createElement("label"); l.textContent = label; row.appendChild(l);
+  let inp;
+  if (opts.options) {
+    inp = document.createElement("select");
+    const vals = [...new Set([...(opts.options), val].filter(v => v !== undefined && v !== null))];
+    for (const v of vals) { const o = document.createElement("option"); o.value = v; o.textContent = v; inp.appendChild(o); }
+    if (opts.free) { const o = document.createElement("option"); o.value = "__new"; o.textContent = "other…"; inp.appendChild(o); }
+    inp.value = val ?? "";
+    inp.onchange = () => { let v = inp.value; if (v === "__new") { v = prompt(label + ":"); if (!v) { inp.value = val; return; } } edit(() => onset(v)); };
+  } else if (opts.check) {
+    inp = document.createElement("input"); inp.type = "checkbox"; inp.checked = !!val; inp.onchange = () => edit(() => onset(inp.checked));
+  } else if (opts.color) {
+    inp = document.createElement("input"); inp.type = "color"; inp.value = val || "#ffffff"; inp.onchange = () => edit(() => onset(inp.value));
+  } else {
+    inp = document.createElement("input"); inp.type = opts.num ? "number" : "text"; inp.value = val ?? ""; if (opts.step) inp.step = opts.step;
+    inp.onchange = () => edit(() => onset(opts.num ? +inp.value : inp.value));
+  }
+  row.appendChild(inp); return row;
+}
+function rectFields(r, extra) {
+  const wrap = document.createElement("div"); wrap.className = "grid4";
+  ["x", "y", "w", "h"].forEach((n, i) => { const s = document.createElement("span"); s.textContent = n; wrap.appendChild(s); });
+  ["x", "y", "w", "h"].forEach((n, i) => {
+    const inp = document.createElement("input"); inp.type = "number"; inp.value = Math.round(r[i] * 10) / 10;
+    inp.onchange = () => edit(() => { r[i] = +inp.value; if (extra) extra(); }); wrap.appendChild(inp);
+  });
+  return wrap;
+}
+function kindsIn(t, key, defaults) { return [...new Set([...defaults, ...itemsOf(t).map(o => o[key]).filter(Boolean)])]; }
+function renderInspector() {
+  const el = $("inspector"); el.innerHTML = "<h2>Selection</h2>";
+  const sel = S.sel.filter(itemExists);
+  if (!sel.length) {
+    const t = S.tool, div = document.createElement("div");
+    if (t === "prop") {
+      div.appendChild(field("Preset", PRESETS[S.preset][0], v => { S.preset = PRESETS.findIndex(p => p[0] === v); }, { options: PRESETS.map(p => p[0]) }));
+      div.appendChild(field("Drag kind", S.kind, v => { S.kind = v; }, { options: kindsIn("prop", "kind", ["furn", "use", "tv", "new", "pool"]), free: true }));
+      const m = document.createElement("div"); m.className = "muted"; m.textContent = "Click to drop the preset, or drag out any size (it gets the drag kind)."; div.appendChild(m);
+    } else if (t === "sketch") sketchToolPanel(div);
+    else if (t === "note") div.innerHTML = '<div class="muted">Click to pin a note, or drag to mark an area with one. Type it here. Save, then tell Claude "check my notes": it makes the change, marks the note done and replies.</div>';
+    else div.innerHTML = '<div class="muted">Nothing selected.</div>';
+    el.appendChild(div); return;
+  }
+  if (sel.length > 1) {
+    const div = document.createElement("div"); div.innerHTML = `<div>${sel.length} items</div><div class="muted">${sel.map(labelOf).slice(0, 12).join("<br>")}${sel.length > 12 ? "<br>…" : ""}</div>`;
+    el.appendChild(div); return;
+  }
+  const it = sel[0], o = obj(it), div = document.createElement("div");
+  const title = document.createElement("div"); title.style.fontWeight = "600"; title.textContent = labelOf(it); div.appendChild(title);
+  switch (it.t) {
+    case "floor": div.appendChild(rectFields(o)); break;
+    case "prop":
+      div.appendChild(field("Label", o.label, v => { const old = o.label; o.label = v; for (const u of S.d.uses) if (u.label === old) u.label = v; }));
+      div.appendChild(field("Kind", o.kind, v => { o.kind = v; }, { options: kindsIn("prop", "kind", ["furn", "use", "tv", "new", "pool"]), free: true }));
+      div.appendChild(rectFields(o.rect));
+      div.appendChild(field("Faces", o.facing, v => { o.facing = v; }, { options: DIRS }));
+      div.appendChild(field("Height", o.height, v => { o.height = v; }, { num: true, step: 5 }));
+      { const m = document.createElement("div"); m.className = "muted"; m.textContent = "Faces = the side its front shows (S = toward the camera). Height = its upright face in the projection view. R turns it a quarter (the footprint too)."; div.appendChild(m); }
+      div.appendChild(field("Collision", o._coll, v => { o._coll = v; if (v === "custom") o.coll = collOf(o.rect); }, { options: ["auto", "none", "custom"] }));
+      if (o._coll === "custom") div.appendChild(rectFields(o.coll));
+      { const m = document.createElement("div"); m.className = "muted"; m.textContent = "auto = the art footprint inset 6 px (2 px under 30 px), as the export does. none = art only, walked over."; div.appendChild(m); }
+      break;
+    case "door":
+      div.appendChild(field("Id", o.id, v => { o.id = v; }));
+      div.appendChild(field("Label", o.label, v => { o.label = v; }));
+      div.appendChild(field("Leads", o.leads, v => { o.leads = v; }));
+      div.appendChild(field("To room", o.to || "", v => { if (v) o.to = v; else delete o.to; }, { options: ["", ...(S.sources[S.src] ? S.sources[S.src].rooms : [])], free: true }));
+      div.appendChild(field("To door", o.to_door || "", v => { if (v) o.to_door = v; else delete o.to_door; }));
+      div.appendChild(field("Width", o.w, v => { o.w = v; o._dirty = true; }, { num: true, step: 10 }));
+      div.appendChild(field("Heavy", o.heavy, v => { o.heavy = v; }, { check: true }));
+      div.appendChild(field("Locked", o.locked, v => { if (v) o.locked = true; else delete o.locked; }, { check: true }));
+      { const m = document.createElement("div"); m.className = "muted"; m.textContent = `${o.side} wall · ${doorGeo(o).kind} door · centre ${Math.round(o.c)} · line ${Math.round(o.line)}. Double-click a door with a To room to open that room.`; div.appendChild(m); }
+      break;
+    case "seat":
+      div.appendChild(field("Group", o.group, v => { o.group = v; S.lastGroup = v; }, { options: kindsIn("seat", "group", [""]), free: true }));
+      div.appendChild(field("Facing", Math.round(o.face * 180 / Math.PI), v => { o.face = +(v * Math.PI / 180).toFixed(6); o._dirty = true; S.lastFace = o.face; }, { num: true, step: 45 }));
+      { const m = document.createElement("div"); m.className = "muted"; m.textContent = "0° faces north (up the screen), 90° west, 180° south, -90° east. Drag the yellow handle or press R."; div.appendChild(m); }
+      break;
+    case "stand": div.appendChild(field("Kind", o.kind, v => { o.kind = v; S.lastStand = v; }, { options: kindsIn("stand", "kind", ["idle", "board"]), free: true })); break;
+    case "use":
+      div.appendChild(field("Label", o.label, v => { o.label = v; }, { options: [...new Set(S.d.props.map(p => p.label).filter(l => l && l !== "furn"))], free: true }));
+      div.appendChild(field("Kind", o.kind, v => { o.kind = v; }, { options: ["use", "new"], free: true }));
+      { const m = document.createElement("div"); m.className = "muted"; m.textContent = "The game finds interactables by label (BOARD, WATCH, ARCHIVE, COMPUTER, WARDROBE, JUKEBOX, PEEPMASTER, RECRUIT, TSF TERMINAL …). The circle is the 80 px E radius."; div.appendChild(m); }
+      break;
+    case "sign":
+      div.appendChild(field("Text", o.text, v => { o.text = v; }));
+      div.appendChild(field("Kind", o.kind, v => { o.kind = v; }, { options: ["wall", "floor", "hang"], free: true }));
+      div.appendChild(field("Colour", o.colour, v => { o.colour = v; }, { color: true }));
+      div.appendChild(rectFields(o.rect)); break;
+    case "zone": case "keep": case "decor":
+      div.appendChild(field("Label", o.label, v => { o.label = v; })); div.appendChild(rectFields(o.rect)); break;
+    case "note": noteInspector(div, o); break;
+    case "sketch": div.appendChild(field("Colour", o.col, v => { o.col = v; }, { options: SKETCH_COLS })); break;
+    case "mark":
+      div.appendChild(field("Text", o.text, v => { o.text = v; }));
+      div.appendChild(field("Points", o.dir, v => { o.dir = v; }, { options: ["N", "S", "E", "W"] })); break;
+  }
+  const pt = ptOf(it);
+  if (pt && it.t !== "door" && it.t !== "note") {
+    const row = document.createElement("div"); row.className = "grid4";
+    row.innerHTML = "<span>x</span><span>y</span><span></span><span></span>";
+    [0, 1].forEach(i => { const inp = document.createElement("input"); inp.type = "number"; inp.value = Math.round(pt[i]); inp.onchange = () => edit(() => { pt[i] = +inp.value; if (it.t === "seat") o._dirty = true; }); row.insertBefore(inp, row.children[2 + i]); });
+    div.appendChild(row);
+  }
+  const bar = document.createElement("div"); bar.className = "row"; bar.style.marginTop = "8px";
+  const del = document.createElement("button"); del.textContent = "Delete"; del.onclick = deleteSel;
+  const dup = document.createElement("button"); dup.textContent = "Duplicate"; dup.onclick = duplicate;
+  bar.append(del, dup); div.appendChild(bar);
+  el.appendChild(div);
+}
+function renderRoom() {
+  const d = S.d; $("roomName").value = d.name || ""; $("faceH").value = d.face_h || FACE_H;
+  const a = d.floor.length ? floorArea(d.floor) : 0;
+  $("roomStats").textContent = `${Math.round(a / 1000)}k px² · ${d.props.length} props · ${d.seats.length} seats · ${d.doors.length} doors`;
+}
+function refresh() { renderInspector(); renderRoom(); renderChanges(); renderNotes(); draw(); }
+function setStatus(t) { $("status").textContent = t; }
+function setTool(t) {
+  S.tool = t; for (const b of document.querySelectorAll("#tools button")) b.classList.toggle("on", b.dataset.tool === t);
+  if (t === "walk" && !S.chibi && S.d && S.d.spawns.length) S.chibi = [...S.d.spawns[0]];
+  renderInspector(); draw();
+}
+
+// ---------------------------------------------------------------- UI wiring
+function buildUI() {
+  const tb = $("tools");
+  for (const t of TOOLS) {
+    if (!t) { tb.appendChild(document.createElement("hr")); continue; }
+    const b = document.createElement("button"); b.dataset.tool = t[0]; b.innerHTML = `${t[1]}<b>${t[2]}</b>`; b.title = `${t[1]} (${t[2]})`;
+    b.onclick = () => setTool(t[0]); tb.appendChild(b);
+  }
+  const ly = $("layers");
+  for (const k in LAYERS) {
+    const l = document.createElement("label"), c = document.createElement("input"); c.type = "checkbox"; c.checked = S.layers[k]; c.id = "ly_" + k;
+    c.onchange = () => { S.layers[k] = c.checked; if (k === "art") $("artChk").checked = c.checked; draw(); };
+    l.append(c, LAYERS[k]); ly.appendChild(l);
+  }
+  $("artChk").onchange = e => { S.layers.art = e.target.checked; $("ly_art").checked = e.target.checked; if (S.layers.art && !S.art) toast("This room has no art to show"); draw(); };
+  $("artOp").oninput = e => { S.artOp = e.target.value / 100; draw(); };
+  $("viewSel").onchange = e => { S.viewMode = e.target.value; e.target.blur(); draw(); };
+  $("fitBtn").onclick = fit;
+  $("clearSketchBtn").onclick = () => { if (S.d.editor_sketch.length && confirm("Remove every sketch stroke in this room?")) edit(() => { S.d.editor_sketch = []; S.sel = []; }); }; $("undoBtn").onclick = undo; $("redoBtn").onclick = redo; $("saveBtn").onclick = save; $("checkBtn").onclick = runChecks;
+  $("srcSel").onchange = () => { fillRooms(S.roomName); loadRoom($("srcSel").value, $("roomSel").value); };
+  $("roomSel").onchange = () => loadRoom($("srcSel").value, $("roomSel").value);
+  $("roomName").onchange = e => edit(() => { S.d.name = e.target.value; });
+  $("faceH").onchange = e => edit(() => { S.d.face_h = +e.target.value; });
+  $("pngBtn").onclick = savePng;
+  $("newRoomBtn").onclick = () => {
+    const n = prompt("New room name (letters, digits, _ -):", "room"); if (!n || !/^[A-Za-z0-9_\-]{1,40}$/.test(n)) return;
+    if (S.dirty && !confirm("Unsaved changes in this room. Start a new one anyway?")) return;
+    S.roomName = n; S.d = normalise({ room: n, name: n.toUpperCase(), face_h: FACE_H, floor: [[0, 0, 1200, 700]], spawns: [[600, 600]] });
+    S.base = snapshot({ ...S.d, floor: [], spawns: [] }); S.undo = []; S.redo = []; S.sel = []; S.art = null; S.dirty = true; S._loadedFloor = null;
+    const o = document.createElement("option"); o.value = o.textContent = n; $("roomSel").appendChild(o); $("roomSel").value = n;
+    runChecks(); fit(); refresh();
+  };
+  window.addEventListener("resize", resize);
+  window.addEventListener("beforeunload", e => { if (S.dirty) { e.preventDefault(); e.returnValue = ""; } });
+}
+(async function main() {
+  buildUI(); resize(); setTool("select");
+  try {
+    await loadSources();
+    const first = Object.keys(S.sources).find(k => !S.sources[k].readonly) || "game: h3c";
+    $("srcSel").value = first; fillRooms("lobby");
+    await loadRoom(first, $("roomSel").value);
+  } catch (e) { setStatus("Couldn't reach the editor's server: run  python tools/lobby_editor/serve.py  — " + e); }
+})();
+</script>
+</body>
+</html>

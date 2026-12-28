@@ -1,0 +1,14 @@
+CHANGES FOR MODDERS
+
+What changed in the game's own files with each version. If a mod of yours names a file or key
+listed here, check it. Made automatically by comparing the two versions.
+MODS in the main menu lists what the game left out of each mod you have on.
+
+
+0.8.0-alpha (since 0.7.13-alpha)
+--------------------------------
+No file or key a mod can use was taken out, moved or renamed.
+
+Values changed in the game's data files (a mod with its own whole copy keeps the old ones)
+  data/controls_card.json
+    ~ caps.laser_cam: ["LASER-", "CLASS", "CAMERA"] -> ["LASER-CLASS", "CAMERA"]

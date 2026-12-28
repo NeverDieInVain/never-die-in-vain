@@ -1,0 +1,6 @@
+{
+ "_doc": "The single-player callsign picks offered when you enlist a pilot (lounge creator; scripts/callsign_picker.gd, docs/player_callsigns.md). Every entry MUST be a callsign from data/pilot_pool.json (its 'en'), because the AI wingmates' voices only have name clips for those: an unknown entry is skipped. Condense or reorder freely; groups are just headings in the picker. Multiplayer pilots pick from the whole pool instead.",
+ "groups": [
+  {"name": "CALLSIGNS", "callsigns": ["KAGE", "RONIN", "FROST", "ACE", "JINX", "FLARE", "TAMA", "ROOSTER", "MAVERICK"]}
+ ]
+}

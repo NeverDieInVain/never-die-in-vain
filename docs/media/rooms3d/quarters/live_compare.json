@@ -1,0 +1,38 @@
+{
+ "lounge_hub3d_0_doors_w": {
+  "exact_pct": 92.51291232638889,
+  "within4_pct": 97.95355902777779,
+  "within4_or_1px_tie_pct": 99.88628472222221,
+  "max": 227
+ },
+ "lounge_hub3d_1_doors_e": {
+  "exact_pct": 88.92046440972223,
+  "within4_pct": 96.33734809027777,
+  "within4_or_1px_tie_pct": 99.98025173611111,
+  "max": 229
+ },
+ "lounge_hub3d_2_south_w": {
+  "exact_pct": 95.84201388888889,
+  "within4_pct": 98.96506076388889,
+  "within4_or_1px_tie_pct": 99.9006076388889,
+  "max": 225
+ },
+ "lounge_hub3d_3_nook": {
+  "exact_pct": 92.59244791666667,
+  "within4_pct": 98.14680989583333,
+  "within4_or_1px_tie_pct": 99.82530381944444,
+  "max": 226
+ },
+ "lounge_hub3d_4_wardrobe": {
+  "exact_pct": 95.84407552083334,
+  "within4_pct": 99.07237413194444,
+  "within4_or_1px_tie_pct": 99.84689670138889,
+  "max": 224
+ },
+ "lounge_hub3d_5_crates": {
+  "exact_pct": 84.24240451388889,
+  "within4_pct": 94.81087239583333,
+  "within4_or_1px_tie_pct": 99.80381944444444,
+  "max": 229
+ }
+}

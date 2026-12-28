@@ -1,0 +1,52 @@
+{
+ "_doc": "Teito News at Seven (the lounge TV's news): the anchor Reiko Hanamura. Draft 1 in script_v1.md; 'en' is GPT's human-speech pass of it (2026-10-20), 'text' GPT's broadcast-Japanese version of that (2026-10-20 late, the Developer), read in JAPANESE with 'en' as the subtitles (subs.json, per sentence). Recorded as ONE take (tools/voice/news_take.mjs), split per segment. 2026-12-19 (the Developer: 'the takes want to be v4 in a new custom voice', 'it needed to be japanese language / jap accent'): eleven_v4, a designed Japanese newsreader voice, one GPT-picked tag a segment ('tag'; 'v3_tag' the old v3 direction for Anchor (Akari)). BETA is written ベータ in 'text' and subs.json (v4 read the Latin BETA as a short ベタ).",
+ "voice": "Claude Actors - Teito News Anchor",
+ "model": "eleven_v4",
+ "stability": 0.5,
+ "segments": [
+  {
+   "id": "front",
+   "tag": "",
+   "text": "こんばんは。『帝都ニュース七時』です。花村玲子がお伝えします。岡山戦線では、激しい戦闘が三日目に入りました。帝国陸軍は、今夜も本州西部の防衛線を維持していると発表しています。帝国国防省は、死傷者の数を明らかにしていません。戦時情報法により、戦闘地域の映像はお伝えできません。岡山と倉敷からの避難列車は、当面、運行が続けられます。避難の指示を受けた方は、荷物を一つにまとめ、配給手帳と身分証明書を必ずお持ちください。神戸と大阪の避難所は、今夜も夜通し開設されます。",
+   "en": "Good evening. This is Teito News at Seven. I'm Reiko Hanamura. The Imperial Army says its positions in western Honshu are holding tonight, following a third day of heavy fighting along the Okayama front. The Defence Ministry has not released casualty figures. The Wartime Information Act prevents us from showing pictures from the battle area. Evacuation trains will continue to run from Okayama and Kurashiki until further notice. Residents ordered to evacuate should take one bag, their ration book and their identification papers. Shelters in Kobe and Osaka will remain open throughout the night.",
+   "v3_tag": "[professional, composed news anchor, serious]"
+  },
+  {
+   "id": "rlf",
+   "tag": "[serious]",
+   "text": "続いて、治安に関するニュースです。警察によりますと、けさ早く、名古屋郊外にある国連の救援物資集積所で火事があり、放火の疑いが強いということです。現場からは、難民解放戦線を名乗るビラが見つかりました。けが人はいませんでしたが、コメや医薬品、およそ四十トンが焼失しました。警察庁は、難民キャンプの住民に情報の提供を呼びかけています。警察の担当者は、焼けた物資はキャンプで配るためのものだったとしています。警察は、三人から事情を聴いています。",
+   "en": "Turning to security news, police say a fire at a United Nations relief depot outside Nagoya early this morning was started deliberately. Leaflets bearing the name of the Refugee Liberation Front were found at the scene. No one was hurt. Police say about forty tonnes of rice and medical supplies were destroyed. The National Police Agency has appealed to residents of the refugee camps for information. A police spokesman said the supplies had been intended for distribution in the camps. Three people are being held for questioning.",
+   "v3_tag": "[professional news anchor, grave]"
+  },
+  {
+   "id": "cat",
+   "tag": "[warm]",
+   "text": "ここで、静岡から明るい話題です。金谷駅に数週間前から住みついている三毛猫のタマが、名誉駅長に任命されました。駅員によりますと、タマは九州からの避難列車に乗ってやって来て、そのまま駅を離れなくなったということです。いまでは小さな駅長帽をかぶり、切符売り場には専用の座布団も用意されています。駅員は、タマが職員や利用客の心を和ませていると話しています。好物は煮干しで、週の配給に余裕があるときにもらっているということです。",
+   "en": "Now, some welcome news from Shizuoka. Tama, a calico cat who has lived at Kanaya station for several weeks, has been named its honorary stationmaster. Station staff say she arrived aboard an evacuation train from Kyushu and has stayed at the station ever since. She now has a small stationmaster's cap, and her own cushion in the ticket office. Workers at Kanaya say Tama has helped lift spirits among staff and passengers. They also say she is especially fond of dried sardines, when the weekly ration permits.",
+   "v3_tag": "[news anchor, warmer, a light story, a faint smile]"
+  },
+  {
+   "id": "ministry",
+   "tag": "[formal]",
+   "text": "帝国国防省からのお知らせです。現在、全国各地の若者が、日本を守るため任務に就いています。戦術機の衛士は、三年間の専門訓練を受けたのち、実戦部隊に配属されます。今年十七歳になる方には、召集通知が郵送されます。通知の内容をよく確認し、記載された日時と場所に出頭してください。国を守るためには、国民一人ひとりが、それぞれに課せられた任務を果たすことが必要です。",
+   "en": "This is a message from the Imperial Ministry of Defence. Young men and women from every prefecture are now serving in the defence of Japan. Tactical Surface Fighter pilots undergo three years of specialist training before entering active service. Those who turn seventeen this year will receive their mobilisation papers by post. Read the instructions carefully, and report at the date and place shown. The defence of the nation depends upon every citizen carrying out the duty assigned to them.",
+   "v3_tag": "[formal, official government announcement, measured]"
+  },
+  {
+   "id": "kashgar",
+   "tag": "[solemn]",
+   "text": "中国西部のカシュガルにベータが降下してから、今週で二十五年になります。一九七三年に最初の知らせが日本に届いた当時、戦火はまだ遠いものと受け止められていました。しかし、その後の十年間で、ベータは中央アジアの広い範囲へと進出しました。けさ、東京の日比谷公園にある慰霊碑には、少数の人たちが追悼に訪れました。その一人、八十一歳の太田健司さんは、娘を現地に派遣された国連軍で亡くしています。太田さんは、「あのころは、日本は安全だと思っていました」と話していました。将軍府は、日曜日の正午に一分間の黙とうをささげるよう、国民に呼びかけています。",
+   "en": "This week marks twenty-five years since the BETA landed at Kashgar, in western China. When the first reports reached Japan in 1973, the fighting seemed very far away. Over the following decade, the BETA advanced across much of Central Asia. A small crowd gathered at the memorial in Hibiya Park this morning. Among them was eighty-one-year-old Kenji Ota, whose daughter served with the United Nations forces sent to the region. At the time, we believed Japan was safe, Mr Ota told us. The Shogunate has asked the public to observe one minute of silence, at noon on Sunday.",
+   "v3_tag": "[news anchor, solemn, quiet]"
+  }
+ ],
+ "ticker": [
+  "RATION CARDS: NEW ISSUANCE BEGINS ON THE 1ST AT MUNICIPAL OFFICES",
+  "CURFEW FROM 22:00 IN HYOGO, OKAYAMA AND TOTTORI PREFECTURES",
+  "BLOOD DONATIONS: RED CROSS CENTRES OPEN UNTIL MIDNIGHT",
+  "PROFESSIONAL BASEBALL: REMAINING CENTRAL LEAGUE GAMES POSTPONED",
+  "SANYO LINE: EVACUATION SERVICES ONLY WEST OF HIMEJI",
+  "CIVILIAN FLIGHTS WEST OF NAGOYA SUSPENDED UNTIL FURTHER NOTICE",
+  "FROG SQUAD: SATURDAYS AT 8:00 ON CHANNEL 4"
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "models": "rooms/bedroom_dress_models.py",
+ "scale": 1.3,
+ "style_ref": [
+  470,
+  330,
+  384,
+  256
+ ],
+ "picture": "assets/lounge/hub_bedrooms/bedroom_02_dressed.png",
+ "about": "Bedroom 02 (idol fan: an exuberant collector). tools/hub3d/dress.py.",
+ "new": [
+  {
+   "name": "photo_cards",
+   "model": "photo_cards",
+   "on_wall": [
+    644,
+    370
+   ],
+   "wall": true,
+   "over": true,
+   "prompt": "a cluster of pastel idol photo cards and a pink concert ticket pinned to the cork board"
+  },
+  {
+   "name": "idol_desk",
+   "model": "idol_desk",
+   "on_prop": "desk",
+   "at": [
+    722,
+    444
+   ],
+   "over": true,
+   "prompt": "on the desk: a pink mug full of glowing light sticks, a stack of fan-club magazines, a little yellow plush mascot and a framed signed photo"
+  },
+  {
+   "name": "magazine_stack",
+   "model": "magazine_stack",
+   "at": [
+    868,
+    744
+   ],
+   "rot": 0,
+   "prompt": "a teetering stack of colourful fan magazines on the floor, one open on top with pink headphones on it"
+  }
+ ]
+}

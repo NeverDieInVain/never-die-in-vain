@@ -1,0 +1,87 @@
+{
+ "title": "TRAILER STILL ace_head",
+ "about": "Ace's machine's head, close, still",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "ace",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": {
+    "main": "#5e8f3c",
+    "trim": "#27301f",
+    "accent": "#e8c43a",
+    "pattern": "solid",
+    "decals": {
+     "chest": "frog",
+     "l_shoulder": "number"
+    }
+   },
+   "number": 4,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "sword": "one"
+  }
+ ],
+ "events": [],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    0,
+    15.5,
+    -6
+   ],
+   "look": [
+    0,
+    15,
+    0
+   ],
+   "fov": 34,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    0,
+    15.5,
+    -6
+   ],
+   "look": [
+    0,
+    15,
+    0
+   ],
+   "fov": 34,
+   "roll": 0
+  }
+ ]
+}

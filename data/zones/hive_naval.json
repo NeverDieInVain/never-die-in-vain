@@ -1,0 +1,961 @@
+{
+ "id": "hive_naval",
+ "name": "THE HIVE (COAST)",
+ "name_ja": "ハイヴ（沿岸）",
+ "about": "PREVIEW (docs/maps/hive_plan.md, THE NAVAL HIVE; the Developer 2026-11-03: \"copy the same basic terrain, on a new map, with a South side sea frontage with enough space for ships (naval hive type landing mission)\"): not in any mission yet. THE HIVE's ground (the swept crater bowl, the cratered apron, the mined-down benches, the gates, the wrecks) with the sea to the south: the shoreline ~8 km south of the monument, a bluff falling to a strand, the shallows shelving off to deep water ~8 km out to the map's edge for the fleet. The plain lowered to 95 m so the whole pit stands above the sea. The spire: GPT concept + Meshy (assets/hive/naval/). Baked by tools/gen_hive.gd --zone=hive_naval from the 'hive' block below; x east, z south, metres.",
+ "heights": "res://data/zones/hive_naval_h.bin",
+ "map": "res://data/zones/hive_naval_map.bin",
+ "seed": 1616,
+ "chaff_allowed": true,
+ "road": [
+  0.0,
+  1.0,
+  0.0,
+  1.0,
+  0.0,
+  1000000.0
+ ],
+ "road_z": [
+  0.0,
+  0.0
+ ],
+ "terrain": {
+  "base": 95.0
+ },
+ "cover": {
+  "farm": 0.0,
+  "forest": 0.0,
+  "treeline": 5000.0,
+  "farm_max": 0.0,
+  "trees": 0.0,
+  "tree_near": 0.0,
+  "tree_mid": 0.0,
+  "farm_items": 0.0,
+  "ground_detail": 0.0,
+  "lone_trees": 0.0
+ },
+ "farms": 0,
+ "front_band": false,
+ "barren": {
+  "rock": [
+   0.44,
+   0.4,
+   0.35
+  ],
+  "dust": [
+   0.55,
+   0.48,
+   0.38
+  ],
+  "dark": [
+   0.24,
+   0.22,
+   0.21
+  ]
+ },
+ "sky": "dust",
+ "ranges": {
+  "_doc": "SKY STYLE PAINTERLY's painted backdrop ranges (shaders/horizon_sky.gdshader) on this zone: a barren, dusty plain's, warm, no forest teal (THE NAVAL HIVE: greyed 70% toward the bedrock, 2026-11-03)",
+  "near_lit": [
+   0.491,
+   0.468,
+   0.454
+  ],
+  "near_sh": [
+   0.307,
+   0.297,
+   0.299
+  ],
+  "mid_lit": [
+   0.586,
+   0.573,
+   0.568
+  ],
+  "mid_sh": [
+   0.431,
+   0.425,
+   0.434
+  ],
+  "far_lit": [
+   0.695,
+   0.69,
+   0.695
+  ],
+  "far_sh": [
+   0.572,
+   0.571,
+   0.585
+  ],
+  "sky_h": [
+   0.746,
+   0.738,
+   0.735
+  ]
+ },
+ "horizon": {
+  "_doc": "the CLASSIC style's ridgelines (shaders/horizon.gdshader) on this zone",
+  "near_col": [
+   0.332,
+   0.316,
+   0.307
+  ],
+  "far_col": [
+   0.547,
+   0.533,
+   0.527
+  ]
+ },
+ "hive": {
+  "c": [
+   0.0,
+   0.0
+  ],
+  "plain": 95.0,
+  "monument": {
+   "h": 1150.0,
+   "r": 480.0,
+   "p": 0.6,
+   "hull_top": 0.92,
+   "hole_k": 0.3,
+   "core_k": 0.7,
+   "core_in": 30.0,
+   "core_top": 0.44,
+   "shaft_r": 18.0,
+   "shaft_floor": 560.0,
+   "yaw": 17.0,
+   "model": "res://assets/hive/naval/hive_spire_meshy.glb",
+   "shape": "res://data/zones/hive_naval_spire_shape.json",
+   "sink": 12.0,
+   "own_material": true,
+   "albedo_gain": 1.45,
+   "haze_k": 0.55,
+   "haze_max": 0.85,
+   "_model_doc": "THE NAVAL HIVE's spire (v2 2026-11-17): the v1 model -> GPT refined -> Meshy, cleaned by tools/blender/hive_spire_naval.py (3 LODs, its own baked 4096 albedo: own_material, drawn by hive_mineral.gdshader with the slate tile); shape: its baked outline (HiveSpireShape, Props.collide) and solid core (gen_hive.gd's heightmap core, inside the mesh)"
+  },
+  "crater": {
+   "floor_r": 680.0,
+   "floor_h": -60.0,
+   "rim_r": 1750.0,
+   "rim_h": 150.0,
+   "lip_h": 70.0,
+   "lip_w": 110.0,
+   "bowl_p": 1.8,
+   "rim_var": 0.35,
+   "apron_r": 4800.0,
+   "grooves": {
+    "n": 40,
+    "h": 8.0,
+    "swirl": 0.32
+   },
+   "pocks": {
+    "n": 150,
+    "r": [
+     60.0,
+     420.0
+    ],
+    "from": 2000.0,
+    "to": 5400.0
+   },
+   "trenches": {
+    "hw": 60.0,
+    "depth": 14.0,
+    "th": [
+     48,
+     112,
+     205,
+     252,
+     318
+    ]
+   }
+  },
+  "gate_model": "res://assets/hive/hive_gate.glb",
+  "drift_model": "res://assets/hive/hive_drift.glb",
+  "_burrows_doc": "THE BURROWS (the Developer 2026-11-04: 'you can have tunnels where beta emerge (TSFs can't go in, too small)'): small BETA mouths (~10 m, hard), points tunnel_<id> with out and spawn; tools/gen_hive.gd _burrow, the burrow mesh in hive_drift.glb (scripts/hive_site.gd)",
+  "burrows": [
+   {"id": "t1", "c": [-1300, 4650], "out": [0, 1]},
+   {"id": "t2", "c": [-200, 4300], "out": [0, 1]},
+   {"id": "t3", "c": [1100, 4650], "out": [0, 1]},
+   {"id": "t4", "c": [1050, 3300], "out": [0, 1]},
+   {"id": "t5", "c": [2200, 3500], "out": [0, 1]},
+   {"id": "t6", "c": [1350, 2350], "out": [0.6427, 0.7661]},
+   {"id": "t7", "c": [2150, 2350], "out": [0.6427, 0.7661]}
+  ],
+  "tunnels": {
+   "_doc": "where a gate leads below (HiveSite.tunnel_entry): OPERATION: BEACHHEAD takes g02 for phase 2 (the descent, not built yet)",
+   "g02": {
+    "zone": "hive_tunnels",
+    "start": "gate_mouth"
+   },
+   "g05": {
+    "zone": "hive_tunnels",
+    "start": "gate_mouth"
+   }
+  },
+  "gate_depth": 0.42,
+  "gates": [
+   {
+    "id": "g01",
+    "c": [
+     820,
+     -2255
+    ],
+    "r": 110
+   },
+   {
+    "id": "g02",
+    "c": [
+     1735,
+     2068
+    ],
+    "r": 95,
+    "style": "drift",
+    "_style_doc": "THE DRIFT MOUTH (the Developer 2026-11-04: 'it needs to be a horizontal access structure rather than vertical'): gen_hive.gd _drift_gate + hive_drift.glb",
+    "cavern": {"kit": true, "lining": 16.0, "scale": 0.43, "vault": 0.42, "chain": ["s", "r", "r", "r", "c", "s"], "raise": false, "_doc": "THE DRIFT'S CAVERN (the Developer 2026-11-13: 'an underground cavern, i.e. you go through the gate, down a slight tunnel, then into the cavern'; 'properly underground'; 'use some pieces from the hive tunnel ... the rebuild, the newest version'): THE TRUNK KIT behind the drift's lining, at scale, port to port down the chain (s straight, r ramp, c the cavern piece, its middle squashed to vault of its height): tools/blender/drift_cavern_kit.py builds it and bakes its shape (data/drift_cavern_grid.bin, data/drift_cavern_kit.json) for scripts/drift_cavern.gd. Nothing raised over it (gen_hive.gd)."}
+   },
+   {
+    "id": "g03",
+    "c": [
+     -2222,
+     595
+    ],
+    "r": 120
+   },
+   {
+    "id": "g04",
+    "c": [
+     4153,
+     -1113
+    ],
+    "r": 80
+   },
+   {
+    "id": "g05",
+    "c": [
+     -903,
+     5121
+    ],
+    "r": 90
+   },
+   {
+    "id": "g06",
+    "c": [
+     -3677,
+     -3085
+    ],
+    "r": 85
+   },
+   {
+    "id": "g07",
+    "c": [
+     -4997,
+     3499
+    ],
+    "r": 70
+   },
+   {
+    "id": "g08",
+    "c": [
+     5075,
+     2367
+    ],
+    "r": 75
+   },
+   {
+    "id": "g09",
+    "c": [
+     -1424,
+     -8075
+    ],
+    "r": 65
+   },
+   {
+    "id": "g11",
+    "c": [
+     5975,
+     -5014
+    ],
+    "r": 60
+   },
+   {
+    "id": "g12",
+    "c": [
+     -9800,
+     0
+    ],
+    "r": 65
+   }
+  ],
+  "terraces": {
+   "from_r": 4300,
+   "every": 1000,
+   "steps": 11,
+   "rise": 4.0,
+   "riser": 0.0,
+   "wobble": 420
+  },
+  "quarries": [],
+  "riverbed": {
+   "name": "the old river bed (south)",
+   "pts": [
+    [
+     -17500,
+     2200
+    ],
+    [
+     -11000,
+     4600
+    ],
+    [
+     -6000,
+     5200
+    ],
+    [
+     -1500,
+     6400
+    ],
+    [
+     3500,
+     5600
+    ],
+    [
+     8000,
+     4300
+    ],
+    [
+     12500,
+     2000
+    ],
+    [
+     17500,
+     1200
+    ]
+   ],
+   "hw": 200.0,
+   "depth": 32.0
+  },
+  "riverbed2": {
+   "name": "the old river bed (north-west)",
+   "pts": [
+    [
+     -17500,
+     -9800
+    ],
+    [
+     -12500,
+     -7000
+    ],
+    [
+     -9500,
+     -3500
+    ],
+    [
+     -8200,
+     900
+    ],
+    [
+     -6000,
+     5200
+    ]
+   ],
+   "hw": 140.0,
+   "depth": 26.0
+  },
+  "buttes": [
+   {
+    "c": [
+     13600,
+     -13200
+    ],
+    "r": 2000,
+    "h": 115,
+    "steps": 1,
+    "skirt": 240
+   },
+   {
+    "c": [
+     -15600,
+     -9300
+    ],
+    "r": 1300,
+    "h": 85,
+    "steps": 1,
+    "skirt": 240
+   },
+   {
+    "c": [
+     -4200,
+     -16200
+    ],
+    "r": 1200,
+    "h": 75,
+    "steps": 1,
+    "skirt": 240
+   },
+   {
+    "c": [
+     -9000,
+     -4500
+    ],
+    "r": 700,
+    "h": 34,
+    "steps": 1,
+    "skirt": 240
+   },
+   {
+    "c": [
+     6800,
+     -8600
+    ],
+    "r": 500,
+    "h": 24,
+    "steps": 1,
+    "skirt": 240
+   },
+   {
+    "c": [
+     -5600,
+     -11200
+    ],
+    "r": 900,
+    "h": 44,
+    "steps": 1,
+    "skirt": 240
+   },
+   {
+    "c": [
+     11800,
+     -3300
+    ],
+    "r": 600,
+    "h": 30,
+    "steps": 1,
+    "skirt": 240
+   },
+   {
+    "c": [
+     2600,
+     -12600
+    ],
+    "r": 600,
+    "h": 28,
+    "steps": 1,
+    "skirt": 240
+   },
+   {
+    "c": [
+     8600,
+     3900
+    ],
+    "r": 420,
+    "h": 18,
+    "steps": 1,
+    "skirt": 240
+   },
+   {
+    "c": [
+     -11600,
+     -12800
+    ],
+    "r": 800,
+    "h": 38,
+    "steps": 1,
+    "skirt": 240
+   }
+  ],
+  "ops": {
+   "_doc": "THE NAVAL ASSAULT (THE NAVAL HIVE): the fleet stands off to the south; the landing comes over the strand and up the bluff to a beachhead on its top, the firebases pushed out from it to the ring. The west staging (the land approach up the old river bed) is kept as the second axis. Roles as THE HIVE's (staging / artillery / firebase / ring / seal / entry).",
+   "staging": [
+    {
+     "id": "stage_beach",
+     "c": [
+      0,
+      7100
+     ],
+     "half": [
+      2400,
+      420
+     ],
+     "edge": "south",
+     "note": "the beachhead on top of the bluff: what the landing holds once it's off the strand"
+    },
+    {
+     "id": "stage_w",
+     "c": [
+      -14900,
+      6600
+     ],
+     "half": [
+      620,
+      1500
+     ],
+     "edge": "west",
+     "note": "the landing's staging area: up from the beachhead (off-map west) along the old south river bed"
+    }
+   ],
+   "artillery": [
+    {
+     "id": "arty_b1",
+     "c": [
+      -3800,
+      6300
+     ],
+     "half": [
+      300,
+      110
+     ],
+     "guns": 6
+    },
+    {
+     "id": "arty_b2",
+     "c": [
+      3800,
+      6300
+     ],
+     "half": [
+      300,
+      110
+     ],
+     "guns": 6
+    },
+    {
+     "id": "arty_w1",
+     "c": [
+      -13300,
+      9600
+     ],
+     "half": [
+      110,
+      300
+     ],
+     "guns": 6
+    },
+    {
+     "id": "arty_w2",
+     "c": [
+      -13400,
+      1200
+     ],
+     "half": [
+      110,
+      300
+     ],
+     "guns": 6
+    }
+   ],
+   "firebases": [
+    {
+     "id": "fb_b1",
+     "c": [
+      -5400,
+      5700
+     ],
+     "r": 160
+    },
+    {
+     "id": "fb_b2",
+     "c": [
+      0,
+      6100
+     ],
+     "r": 150
+    },
+    {
+     "id": "fb_b3",
+     "c": [
+      5400,
+      5700
+     ],
+     "r": 160
+    },
+    {
+     "id": "fb_w1",
+     "c": [
+      -11300,
+      7200
+     ],
+     "r": 150
+    },
+    {
+     "id": "fb_w2",
+     "c": [
+      -11000,
+      1600
+     ],
+     "r": 150
+    }
+   ],
+   "lines": [
+    {
+     "id": "line_b",
+     "pts": [
+      [
+       -9000,
+       5400
+      ],
+      [
+       -4500,
+       5100
+      ],
+      [
+       0,
+       5000
+      ],
+      [
+       4500,
+       5100
+      ],
+      [
+       9000,
+       5400
+      ]
+     ],
+     "note": "the beachhead's line: a berm with a ditch in front (north, toward the Hive)"
+    },
+    {
+     "id": "line_w",
+     "pts": [
+      [
+       -12300,
+       -1800
+      ],
+      [
+       -11900,
+       2900
+      ],
+      [
+       -12000,
+       9200
+      ]
+     ],
+     "note": "the landing's line"
+    }
+   ],
+   "ring": {
+    "r": 6300,
+    "note": "stage (a)'s objective: the perimeter ring (it follows the second bench's riser, 6.3 km out): take it and hold it so the descent can go in",
+    "pts": [
+     [
+      -6300,
+      0
+     ],
+     [
+      -4455,
+      4455
+     ],
+     [
+      0,
+      6300
+     ],
+     [
+      4455,
+      4455
+     ],
+     [
+      6300,
+      0
+     ]
+    ]
+   },
+   "seal": [
+    "g12",
+    "g05",
+    "g07",
+    "g08"
+   ],
+   "entry": "g05",
+   "entry_alt": "g02",
+   "lasers": [
+    "laser_2",
+    "laser_3",
+    "laser_4",
+    "laser_5",
+    "laser_6"
+   ]
+  },
+  "wrecks": {
+   "seed": 98,
+   "fields": [
+    {
+     "name": "where the last landing broke, on the strand and up the bluff",
+     "a": [
+      -5200,
+      6500
+     ],
+     "b": [
+      4800,
+      6200
+     ],
+     "w": 600,
+     "clusters": 9,
+     "tsf": 110,
+     "tank": 150
+    },
+    {
+     "name": "the assault on gate g05",
+     "c": [
+      -900,
+      5300
+     ],
+     "r": 500,
+     "tsf": 16,
+     "tank": 6
+    },
+    {
+     "name": "the few who reached the crater rim",
+     "a": [
+      -700,
+      2050
+     ],
+     "b": [
+      1300,
+      1950
+     ],
+     "w": 160,
+     "tsf": 12,
+     "tank": 0
+    },
+    {
+     "name": "the west approach, along the south river bed",
+     "a": [
+      -14000,
+      3600
+     ],
+     "b": [
+      -6500,
+      5100
+     ],
+     "w": 500,
+     "clusters": 5,
+     "tsf": 20,
+     "tank": 40
+    }
+   ]
+  },
+  "coast": {
+   "_doc": "tools/gen_hive.gd _coast: the sea frontage",
+   "shore_z": 8000,
+   "wobble": 520.0,
+   "ramp": 2200.0,
+   "bluff": 30.0,
+   "beach": 140.0,
+   "shelf": 900.0,
+   "shelf_d": 14.0,
+   "deep": 70.0,
+   "deep_w": 2600.0
+  },
+  "rocks": {
+   "_doc": "THE ROCKS (scripts/hive_rocks.gd, the Developer 2026-11-03: a rocky, desolate wasteland): broken bedrock over the plain, outcrops on the cuts; density x every count",
+   "density": 1.0,
+   "ruins": [
+    {
+     "name": "a scraped town at the crossroads",
+     "c": [
+      -7500,
+      -9000
+     ],
+     "r": 650
+    },
+    {
+     "name": "a scraped town by the railway",
+     "c": [
+      10600,
+      -4500
+     ],
+     "r": 480
+    },
+    {
+     "name": "a scraped village on the north-south road",
+     "c": [
+      -7400,
+      1600
+     ],
+     "r": 380
+    }
+   ]
+  },
+  "_lore_doc": "THE LORE OF THE GROUND (the Developer 2026-11-03: the BETA are biological mining machines; they'd strip the easy stuff first, topsoil, forests, what humans built, and dig hard rock only where they must, the Hive's own shafts): the plain is SCRAPED, not quarried. A gentle, wide, smooth bowl of subsoil planed in long passes (the terraces' riser 0, a 4 m rise a km: no benches), deeper scrape grooves (scour_h), no quarry pits; bare bedrock only where hills were planed off (the buttes and stumps: one cut face round a flat top), the coast's bluff and the crater's lip; the human land's last traces: road embankments broken into lengths and the rubble of scraped towns (rocks.ruins).",
+  "scour_h": 2.2,
+  "embankments": [
+   {
+    "name": "the old north-south road",
+    "pts": [
+     [
+      -7500,
+      5200
+     ],
+     [
+      -7300,
+      0
+     ],
+     [
+      -7600,
+      -6000
+     ],
+     [
+      -7400,
+      -16000
+     ]
+    ],
+    "w": 28,
+    "h": 2.6
+   },
+   {
+    "name": "the old east-west road",
+    "pts": [
+     [
+      -16000,
+      -9200
+     ],
+     [
+      -7500,
+      -9000
+     ],
+     [
+      0,
+      -9400
+     ],
+     [
+      8000,
+      -9000
+     ],
+     [
+      16000,
+      -9500
+     ]
+    ],
+    "w": 28,
+    "h": 2.4
+   },
+   {
+    "name": "the old railway",
+    "pts": [
+     [
+      5600,
+      -2600
+     ],
+     [
+      10000,
+      -4400
+     ],
+     [
+      16000,
+      -6200
+     ]
+    ],
+    "w": 22,
+    "h": 3.2
+   }
+  ],
+  "ground_tone": 1.0,
+  "ground_slate": 1.0,
+  "army_dressing": false
+ },
+ "waypoints": {
+  "start_1": {
+   "x": 0.0,
+   "z": 14000.0,
+   "role": "start",
+   "yaw": 0.0,
+   "ground": false,
+   "note": "at sea, 14 km south: off the fleet, the run in over the water to the strand (the debug preview's)"
+  },
+  "start_2": {
+   "x": -14700.0,
+   "z": 5600.0,
+   "role": "start",
+   "yaw": 90.0,
+   "ground": true,
+   "note": "the west edge: the landing variant, off the west staging area by the old south river bed"
+  },
+  "extract_1": {
+   "x": 1500.0,
+   "z": 14500.0,
+   "role": "extract",
+   "note": "back out to the fleet"
+  },
+  "front_1": {
+   "x": -4000.0,
+   "z": 5300.0,
+   "role": "front",
+   "yaw": 0.0,
+   "line": "the beachhead's line"
+  },
+  "front_2": {
+   "x": 0.0,
+   "z": 5300.0,
+   "role": "front",
+   "yaw": 0.0,
+   "line": "the beachhead's line"
+  },
+  "front_3": {
+   "x": 4000.0,
+   "z": 5300.0,
+   "role": "front",
+   "yaw": 0.0,
+   "line": "the beachhead's line"
+  },
+  "laser_1": {
+   "x": 0.0,
+   "z": -1900.0,
+   "role": "laser",
+   "note": "provisional Laser-class sites: the crater rim and the apron"
+  },
+  "laser_2": {
+   "x": 1650.0,
+   "z": 950.0,
+   "role": "laser"
+  },
+  "laser_3": {
+   "x": -1650.0,
+   "z": 950.0,
+   "role": "laser"
+  },
+  "laser_4": {
+   "x": 3200.0,
+   "z": 3600.0,
+   "role": "laser"
+  },
+  "laser_5": {
+   "x": -3400.0,
+   "z": 3300.0,
+   "role": "laser"
+  },
+  "laser_6": {
+   "x": 2600.0,
+   "z": 3900.0,
+   "role": "laser",
+   "note": "the south apron, over the old river bed"
+  },
+  "monument": {
+   "x": 0.0,
+   "z": 0.0,
+   "note": "the monument's centre"
+  },
+  "fleet": {
+   "x": 0.0,
+   "z": 12500.0,
+   "role": "fleet",
+   "note": "the fleet's station: deep water ~5 km off the strand"
+  },
+  "beach": {
+   "x": 0.0,
+   "z": 8000.0,
+   "role": "beach",
+   "note": "the strand, mid-frontage"
+  }
+ },
+ "sea": {
+  "level": 0.0,
+  "colour_deep": [
+   0.07,
+   0.12,
+   0.15
+  ],
+  "colour_shallow": [
+   0.2,
+   0.27,
+   0.26
+  ],
+  "waves": 0.6
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "id": "pad",
+ "stage": "start",
+ "name": "RESERVE PAD",
+ "threat": 0,
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "home"
+ },
+ "points": {
+  "start": [
+   -35,
+   3350
+  ],
+  "start_heading": [
+   -3900,
+   2625
+  ],
+  "home": [
+   -35,
+   3350
+  ],
+  "extract": [
+   4030,
+   -4400
+  ],
+  "mano": [
+   -3900,
+   2625
+  ],
+  "shelter": [
+   -2200,
+   -700
+  ],
+  "port": [
+   4600,
+   -4670
+  ],
+  "line": [
+   -5604,
+   3903
+  ]
+ },
+ "facts": [],
+ "briefing": [
+  {
+   "focus": {
+    "pts": [
+     "start",
+     "mano",
+     "shelter",
+     "port"
+    ],
+    "pad": 1400
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": "start",
+     "kind": "base",
+     "label": "RESERVE PAD",
+     "keep": true
+    },
+    {
+     "t": "mark",
+     "at": "mano",
+     "kind": "town",
+     "label": "MANO",
+     "keep": true
+    },
+    {
+     "t": "mark",
+     "at": "shelter",
+     "kind": "base",
+     "label": "SHELTER",
+     "keep": true
+    },
+    {
+     "t": "mark",
+     "at": "port",
+     "kind": "base",
+     "label": "RYOTSU",
+     "keep": true
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "deploy",
+   "objective": "SADO ISLAND",
+   "key": "KUNINAKA RESERVE PAD",
+   "start": "start",
+   "start_heading": "start_heading",
+   "cues": [
+    [
+     0,
+     "park",
+     false
+    ],
+    [
+     0,
+     "weapons",
+     "free",
+     "quiet"
+    ]
+   ]
+  }
+ ]
+}

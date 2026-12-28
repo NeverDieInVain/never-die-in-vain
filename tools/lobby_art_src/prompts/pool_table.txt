@@ -1,0 +1,5 @@
+A single game prop sprite: a POOL TABLE (billiards table) seen from STRAIGHT ABOVE, strictly top-down orthographic, exactly like the table tops and floor in the reference image (the reference is the game's lounge, its art style is the target: soft-shaded detailed pixel art, muted dark steel-blue and grey palette with warm amber and wood accents, crisp dark outlines, gentle top-left light).
+
+The table: a long rectangle (about 2:1), green felt playing surface, dark wooden rails with small diamond sights along them, six black pockets (four corners and the middle of each long side), a white head-string dot, a few coloured balls racked in a triangle at one end and the white cue ball at the other, one cue stick lying along the felt. The rail is a flat frame seen from directly above.
+
+STRICT RULES: pure top-down view looking straight down, NO isometric, NO 3/4 angle, NO visible table sides, legs or front panel, NO perspective. The table fills about 90% of the image width, centred. Flat solid pure magenta background (#FF00FF) everywhere around the table, no floor, no shadow on the background, no text, no border.

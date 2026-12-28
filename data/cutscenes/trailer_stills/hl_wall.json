@@ -1,0 +1,236 @@
+{
+ "title": "TRAILER STILL hl_wall",
+ "about": "the wall of Fort-class, the Heavy Lasers behind, a beam",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "hl1",
+   "kind": "heavy_laser",
+   "mid": 14,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      -60,
+      0,
+      -40
+     ],
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 3.0,
+     "at": [
+      -60,
+      0,
+      -40
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hl2",
+   "kind": "heavy_laser",
+   "mid": 14,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      70,
+      0,
+      -60
+     ],
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 3.0,
+     "at": [
+      70,
+      0,
+      -60
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f1",
+   "kind": "fort",
+   "mid": 32,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      -150,
+      0,
+      120
+     ],
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 3.0,
+     "at": [
+      -150,
+      0,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "kind": "fort",
+   "mid": 32,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      10,
+      0,
+      140
+     ],
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 3.0,
+     "at": [
+      10,
+      0,
+      140
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f3",
+   "kind": "fort",
+   "mid": 32,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      170,
+      0,
+      110
+     ],
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 3.0,
+     "at": [
+      170,
+      0,
+      110
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 160,
+   "area": [
+    260,
+    80
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      220
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      226
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0.2,
+   "do": "charge",
+   "actor": "hl1",
+   "dur": 1.8
+  },
+  {
+   "t": 2.0,
+   "do": "hl_fire",
+   "actor": "hl1",
+   "dur": 1.0
+  },
+  {
+   "t": 2.0,
+   "do": "beam",
+   "from": {
+    "actor": "hl1",
+    "offset": [
+     0,
+     20,
+     -2
+    ]
+   },
+   "to": [
+    400,
+    30,
+    3000
+   ],
+   "dur": 1.0,
+   "width": 5
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    60,
+    8,
+    480
+   ],
+   "look": [
+    0,
+    30,
+    40
+   ],
+   "fov": 46,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    60,
+    8,
+    480
+   ],
+   "look": [
+    0,
+    30,
+    40
+   ],
+   "fov": 46,
+   "roll": 0
+  }
+ ]
+}

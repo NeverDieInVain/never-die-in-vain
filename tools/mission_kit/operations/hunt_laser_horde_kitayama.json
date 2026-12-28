@@ -1,0 +1,638 @@
+{
+	"_doc": "GAME OPERATIONS sheet for OPERATION: LASERJAGD - HORDE on KITAYAMA VALLEY, at seed 1 and grade B (see OPERATIONS.md). Ids are for \"seed\": 1.",
+	"base": "hunt_laser_horde",
+	"beats": [
+		"start_farp",
+		"start_farp_go",
+		"start_farp_line",
+		"push_in",
+		"kill_in",
+		"kill_done",
+		"exit_bomb",
+		"exit_bomb_after",
+		"rtb_home",
+		"rtb_end",
+		"rtb_abort"
+	],
+	"changes": {
+		"active_cap": {
+			"max": 2000,
+			"min": 320
+		},
+		"endless": [
+			true,
+			false
+		],
+		"insertion": [
+			"orbital"
+		],
+		"kill_goal": {
+			"max": 99,
+			"min": 1
+		},
+		"pvp": [
+			"teams",
+			"ffa"
+		],
+		"respawns": {
+			"max": 99,
+			"min": 1,
+			"unlimited": -1
+		},
+		"scale_players": {
+			"max": 8,
+			"min": 1
+		},
+		"squad_style": [
+			"close",
+			"mid",
+			"ranged"
+		],
+		"takeover": [
+			true,
+			false
+		],
+		"time_of_day": [
+			"dawn",
+			"day",
+			"dusk",
+			"night"
+		],
+		"wave_destroyer": {
+			"max": 0.6,
+			"min": 0.0
+		},
+		"wave_gap": {
+			"max": 2.0,
+			"min": 0.5
+		},
+		"wave_grappler": {
+			"max": 0.6,
+			"min": 0.0
+		},
+		"wave_size": {
+			"max": 2.0,
+			"min": 0.5
+		},
+		"wave_spread": {
+			"max": 3.0,
+			"min": 0.4
+		},
+		"wave_tank": {
+			"max": 1.0,
+			"min": 0.0
+		},
+		"wave_warrior": {
+			"max": 0.6,
+			"min": 0.0
+		},
+		"weather": [
+			"clear",
+			"overcast",
+			"rain",
+			"storm",
+			"dusk",
+			"dusk_rain",
+			"fog"
+		]
+	},
+	"fight_beat": "push_in",
+	"flight_start": [
+		-250,
+		3900
+	],
+	"front": {
+		"beta_come_from": "north",
+		"home": [
+			2000,
+			11800
+		],
+		"line": [
+			-300,
+			1950
+		],
+		"safe_side": "south"
+	},
+	"grade": "B",
+	"groups": [
+		"nest"
+	],
+	"pace_during": {
+		"hold": [],
+		"kill": [
+			"KILL THE LASER-CLASS"
+		],
+		"push": [
+			"PUSH - TO THE LASER-CLASS"
+		]
+	},
+	"paces": [
+		"push",
+		"kill",
+		"hold"
+	],
+	"places": [
+		{
+			"at": [
+				-1500,
+				11500
+			],
+			"kind": "base",
+			"name": "KITAYAMA FORWARD AIRFIELD"
+		},
+		{
+			"at": [
+				470,
+				9000
+			],
+			"kind": "town",
+			"name": "MINAMIDA",
+			"r": 260
+		},
+		{
+			"at": [
+				640,
+				4000
+			],
+			"kind": "town",
+			"name": "KAMIYAMA",
+			"r": 230
+		},
+		{
+			"at": [
+				-300,
+				-1000
+			],
+			"kind": "town",
+			"name": "NAKAMURA",
+			"r": 340
+		},
+		{
+			"at": [
+				2300,
+				-4200
+			],
+			"kind": "town",
+			"name": "ISHIDA",
+			"r": 200
+		},
+		{
+			"at": [
+				-1540,
+				-8000
+			],
+			"kind": "town",
+			"name": "KITANO",
+			"r": 260
+		},
+		{
+			"at": [
+				-3900,
+				-12300
+			],
+			"kind": "town",
+			"name": "OKUMURA",
+			"r": 160
+		},
+		{
+			"at": [
+				-1650,
+				11300
+			],
+			"kind": "waypoint",
+			"name": "pad"
+		},
+		{
+			"at": [
+				-1500,
+				11500
+			],
+			"kind": "waypoint",
+			"name": "base"
+		},
+		{
+			"at": [
+				-1500,
+				10600
+			],
+			"kind": "waypoint",
+			"name": "runway_n"
+		},
+		{
+			"at": [
+				1700,
+				5600
+			],
+			"kind": "waypoint",
+			"name": "alpha"
+		},
+		{
+			"at": [
+				500,
+				1200
+			],
+			"kind": "waypoint",
+			"name": "bravo"
+		},
+		{
+			"at": [
+				900,
+				-3800
+			],
+			"kind": "waypoint",
+			"name": "charlie"
+		},
+		{
+			"at": [
+				-1200,
+				-9200
+			],
+			"kind": "waypoint",
+			"name": "delta"
+		},
+		{
+			"at": [
+				-3500,
+				-2000
+			],
+			"kind": "waypoint",
+			"name": "echo"
+		},
+		{
+			"at": [
+				-1650,
+				11300
+			],
+			"kind": "waypoint",
+			"name": "start_1"
+		},
+		{
+			"at": [
+				1700,
+				5600
+			],
+			"kind": "waypoint",
+			"name": "start_2"
+		},
+		{
+			"at": [
+				-700,
+				3300
+			],
+			"kind": "waypoint",
+			"name": "front_1"
+		},
+		{
+			"at": [
+				600,
+				3100
+			],
+			"kind": "waypoint",
+			"name": "front_2"
+		},
+		{
+			"at": [
+				1900,
+				3300
+			],
+			"kind": "waypoint",
+			"name": "front_3"
+		},
+		{
+			"at": [
+				640,
+				4000
+			],
+			"kind": "waypoint",
+			"name": "help_1"
+		},
+		{
+			"at": [
+				-300,
+				-1000
+			],
+			"kind": "waypoint",
+			"name": "help_2"
+		},
+		{
+			"at": [
+				500,
+				1200
+			],
+			"kind": "waypoint",
+			"name": "push_a_1"
+		},
+		{
+			"at": [
+				-300,
+				-1600
+			],
+			"kind": "waypoint",
+			"name": "push_a_2"
+		},
+		{
+			"at": [
+				-800,
+				-4200
+			],
+			"kind": "waypoint",
+			"name": "push_a_3"
+		},
+		{
+			"at": [
+				-2600,
+				600
+			],
+			"kind": "waypoint",
+			"name": "push_b_1"
+		},
+		{
+			"at": [
+				-3500,
+				-2000
+			],
+			"kind": "waypoint",
+			"name": "push_b_2"
+		},
+		{
+			"at": [
+				-2800,
+				-4700
+			],
+			"kind": "waypoint",
+			"name": "push_b_3"
+		},
+		{
+			"at": [
+				900,
+				-3800
+			],
+			"kind": "waypoint",
+			"name": "push_c_1"
+		},
+		{
+			"at": [
+				2300,
+				-5600
+			],
+			"kind": "waypoint",
+			"name": "push_c_2"
+		},
+		{
+			"at": [
+				3200,
+				-7900
+			],
+			"kind": "waypoint",
+			"name": "push_c_3"
+		},
+		{
+			"at": [
+				-1430,
+				-5200
+			],
+			"kind": "waypoint",
+			"name": "laser_1"
+		},
+		{
+			"at": [
+				3600,
+				-8600
+			],
+			"kind": "waypoint",
+			"name": "laser_2"
+		},
+		{
+			"at": [
+				-1200,
+				-9200
+			],
+			"kind": "waypoint",
+			"name": "laser_3"
+		},
+		{
+			"at": [
+				-1500,
+				-12500
+			],
+			"kind": "waypoint",
+			"name": "beta_1"
+		},
+		{
+			"at": [
+				-3900,
+				-12300
+			],
+			"kind": "waypoint",
+			"name": "beta_2"
+		},
+		{
+			"at": [
+				-1650,
+				11300
+			],
+			"kind": "waypoint",
+			"name": "extract_1"
+		},
+		{
+			"at": [
+				1200,
+				7200
+			],
+			"kind": "waypoint",
+			"name": "extract_2"
+		},
+		{
+			"at": [
+				0,
+				2000
+			],
+			"kind": "waypoint",
+			"name": "safe_1"
+		},
+		{
+			"at": [
+				-1700,
+				10900
+			],
+			"kind": "waypoint",
+			"name": "resupply_1"
+		},
+		{
+			"at": [
+				-3500,
+				-2000
+			],
+			"kind": "waypoint",
+			"name": "overwatch_1"
+		}
+	],
+	"seed": 1,
+	"units": [
+		{
+			"at": [
+				-1100,
+				7800
+			],
+			"count": 8,
+			"face": 0,
+			"id": "ally:battery_guns",
+			"kind": "ally",
+			"locked": true,
+			"orders": "silent",
+			"type": "spg"
+		},
+		{
+			"at": [
+				300,
+				5000
+			],
+			"count": 3,
+			"face": 0,
+			"id": "ally:battery_rockets",
+			"kind": "ally",
+			"locked": true,
+			"orders": "silent",
+			"type": "mlrs"
+		},
+		{
+			"at": [
+				-300,
+				1950
+			],
+			"count": 4,
+			"face": 0,
+			"id": "ally:line_tanks",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "mbt"
+		},
+		{
+			"at": [
+				700,
+				1900
+			],
+			"count": 2,
+			"face": 0,
+			"id": "ally:line_ifv",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "ifv"
+		},
+		{
+			"at": [
+				-300,
+				1950
+			],
+			"count": 2,
+			"face": 0,
+			"id": "ally:line_a10",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "a10"
+		},
+		{
+			"at": [
+				-300,
+				1950
+			],
+			"count": 2,
+			"face": 25,
+			"id": "ally:flank_tanks_e",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "mbt"
+		},
+		{
+			"at": [
+				-300,
+				1950
+			],
+			"count": 2,
+			"face": -25,
+			"id": "ally:flank_tanks_w",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "mbt"
+		},
+		{
+			"at": [
+				-1544,
+				-3750
+			],
+			"count": 155,
+			"id": "herd:0",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-1644,
+				-5200
+			],
+			"count": 155,
+			"id": "herd:2",
+			"kind": "herd",
+			"locked": true,
+			"mix": "heavy"
+		},
+		{
+			"at": [
+				-1444,
+				-6650
+			],
+			"count": 155,
+			"id": "herd:4",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-1144,
+				-8000
+			],
+			"count": 155,
+			"id": "herd:6",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		}
+	],
+	"voiced_lines": [
+		"st_sj_fp_full",
+		"st_sj_01_launch",
+		"me_copy",
+		"st_sj_03_short",
+		"st_sj_ln_quiet",
+		"st_sj_01_line",
+		"st_sj_ln_luck",
+		"st_sj_03_trench",
+		"st_lj_cp_push",
+		"st_lj_01_push",
+		"st_sj_01_through",
+		"st_lj_01_packs",
+		"st_sj_02_where",
+		"st_sj_cp_lasers_down",
+		"st_sj_01_skyopen",
+		"st_sj_03_did",
+		"st_sj_cp_bombers",
+		"st_sj_01_out",
+		"st_sj_bl_checkin",
+		"st_sj_cp_cleared",
+		"st_sj_cp_payoff",
+		"st_sj_01_payoff",
+		"st_sj_02_bled",
+		"st_sj_03_gone",
+		"st_sj_01_rtb",
+		"st_sj_cp_abort",
+		"st_sj_03_abort"
+	],
+	"zone": "kitayama"
+}

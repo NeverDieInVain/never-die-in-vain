@@ -1,0 +1,113 @@
+{
+	"format": "ndiv.plan.1",
+	"map": "kitayama",
+	"title": "River Watch",
+	"seed": 577,
+	"start": {
+		"view": "spectator",
+		"takeover": [
+			"raven"
+		]
+	},
+	"groups": {
+		"raven": {
+			"unit": "f15",
+			"at": [
+				-1000,
+				2250
+			],
+			"count": 4,
+			"heading_deg": 45,
+			"formation": "wedge",
+			"orders": [
+				{
+					"do": "move",
+					"to": [
+						-550,
+						1480
+					]
+				},
+				{
+					"do": "move",
+					"to": [
+						45,
+						730
+					]
+				},
+				{
+					"do": "move",
+					"to": [
+						610,
+						250
+					]
+				},
+				{
+					"do": "hold"
+				}
+			],
+			"spacing_m": 100
+		},
+		"mbt_01": {
+			"unit": "mbt",
+			"at": [
+				1340,
+				2130
+			],
+			"count": 4,
+			"heading_deg": 0,
+			"formation": "line",
+			"orders": [],
+			"spacing_m": 60,
+			"arrival_s": 0
+		},
+		"herd_01": {
+			"unit": "beta_mixed",
+			"at": [
+				1400,
+				-980
+			],
+			"count": 80,
+			"heading_deg": 180,
+			"formation": "front",
+			"orders": [
+				{
+					"do": "advance",
+					"to": [
+						1120,
+						290
+					]
+				},
+				{
+					"do": "advance",
+					"to": [
+						1340,
+						2130
+					]
+				}
+			],
+			"width_m": 400
+		},
+		"a10_01": {
+			"unit": "a10",
+			"at": [
+				-2190,
+				120
+			],
+			"count": 4,
+			"heading_deg": 0,
+			"formation": "line",
+			"orders": [],
+			"spacing_m": 60,
+			"arrival_s": 12
+		}
+	},
+	"objectives": [
+		{
+			"id": "protect_01",
+			"type": "protect",
+			"group": "mbt_01",
+			"min_alive": 1,
+			"seconds": 180
+		}
+	]
+}

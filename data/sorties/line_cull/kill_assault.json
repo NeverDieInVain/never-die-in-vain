@@ -1,0 +1,340 @@
+{
+ "stage": "kill",
+ "id": "assault",
+ "name": "CULL THE WAVE",
+ "about": "Stage 3, THE CULL: the flight down into the wave in jump mode (THE GRIND), the director's droves topping it up; the beat ends when the flights' kills since it began reach the count (until kills). Then back behind the line (kill_done).",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "noe",
+  "at": "role:front.approach"
+ },
+ "briefing": [
+  {
+   "line": "lc_b_kill",
+   "title": "CULL THE WAVE: 2,000 KILLS",
+   "chip": 4,
+   "cam": [
+    [
+     -1500,
+     0
+    ],
+    7000
+   ],
+   "do": [
+    {
+     "t": "objective",
+     "id": "kill",
+     "at": [
+      -1500,
+      0
+     ],
+     "r": 1400,
+     "label": "THE WAVE: 2,000 KILLS BEFORE IT REACHES THE LINE"
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "kill_in",
+   "objective": "CULL THE WAVE",
+   "tally": [
+    0,
+    2000
+   ],
+   "kills_all": true,
+   "fort_kills": 100,
+   "key": "LAND - KILL EVERYTHING - STAY UNDER THE CEILING",
+   "waypoint": [
+    -1500,
+    0
+   ],
+   "pilot": "fight",
+   "director": "kill",
+   "merge": "kill",
+   "start": "role:front.cross",
+   "start_heading": [
+    -1500,
+    0
+   ],
+   "awake": [
+    "nest"
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     -1500,
+     0
+    ],
+    "speed": 110.0,
+    "agl": 12.0,
+    "end": "post",
+    "standoff": 0.0
+   },
+   "plan_label": "ADVANCE",
+   "cues": [
+    [
+     0.0,
+     "urgent",
+     "st_lc_01_in"
+    ]
+   ],
+   "until": {
+    "kills": 400
+   },
+   "next": "kill_push1"
+  },
+  {
+   "id": "kill_push1",
+   "objective": "CULL THE WAVE",
+   "tally": [
+    400,
+    2000
+   ],
+   "kills_all": true,
+   "fort_kills": 100,
+   "key": "FORWARD WITH TAKA-1 - KEEP KILLING",
+   "waypoint": [
+    -1800,
+    0
+   ],
+   "pilot": "fight",
+   "director": "kill",
+   "start": [
+    -1500,
+    0
+   ],
+   "start_heading": [
+    -1800,
+    0
+   ],
+   "awake": [
+    "nest"
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     -1800,
+     0
+    ],
+    "speed": 30.0,
+    "agl": 12.0,
+    "end": "post",
+    "standoff": 0.0
+   },
+   "plan_label": "ADVANCE",
+   "cues": [
+    [
+     0.0,
+     "reveal",
+     "THEY'RE THINNING - PUSH OUT"
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_lc_01_push1"
+    ]
+   ],
+   "until": {
+    "kills": 400
+   },
+   "next": "kill_push2"
+  },
+  {
+   "id": "kill_push2",
+   "objective": "CULL THE WAVE",
+   "tally": [
+    800,
+    2000
+   ],
+   "kills_all": true,
+   "fort_kills": 100,
+   "key": "FORWARD WITH TAKA-1 - KEEP KILLING",
+   "waypoint": [
+    -2100,
+    0
+   ],
+   "pilot": "fight",
+   "director": "kill",
+   "start": [
+    -1800,
+    0
+   ],
+   "start_heading": [
+    -2100,
+    0
+   ],
+   "awake": [
+    "nest"
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     -2100,
+     0
+    ],
+    "speed": 30.0,
+    "agl": 12.0,
+    "end": "post",
+    "standoff": 0.0
+   },
+   "plan_label": "ADVANCE",
+   "cues": [],
+   "until": {
+    "kills": 400
+   },
+   "next": "kill_push3"
+  },
+  {
+   "id": "kill_push3",
+   "objective": "CULL THE WAVE",
+   "tally": [
+    1200,
+    2000
+   ],
+   "kills_all": true,
+   "fort_kills": 100,
+   "key": "FORWARD WITH TAKA-1 - KEEP KILLING",
+   "waypoint": [
+    -2400,
+    0
+   ],
+   "pilot": "fight",
+   "director": "kill",
+   "start": [
+    -2100,
+    0
+   ],
+   "start_heading": [
+    -2400,
+    0
+   ],
+   "awake": [
+    "nest"
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     -2400,
+     0
+    ],
+    "speed": 30.0,
+    "agl": 12.0,
+    "end": "post",
+    "standoff": 0.0
+   },
+   "plan_label": "ADVANCE",
+   "cues": [
+    [
+     0.3,
+     "urgent",
+     "st_lc_01_push2"
+    ]
+   ],
+   "until": {
+    "kills": 400
+   },
+   "next": "kill_push4"
+  },
+  {
+   "id": "kill_push4",
+   "objective": "CULL THE WAVE",
+   "tally": [
+    1600,
+    2000
+   ],
+   "kills_all": true,
+   "fort_kills": 100,
+   "key": "FORWARD WITH TAKA-1 - KEEP KILLING",
+   "waypoint": [
+    -2700,
+    0
+   ],
+   "pilot": "fight",
+   "director": "kill",
+   "start": [
+    -2400,
+    0
+   ],
+   "start_heading": [
+    -2700,
+    0
+   ],
+   "awake": [
+    "nest"
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     -2700,
+     0
+    ],
+    "speed": 30.0,
+    "agl": 12.0,
+    "end": "post",
+    "standoff": 0.0
+   },
+   "plan_label": "ADVANCE",
+   "cues": [],
+   "until": {
+    "kills": 400
+   },
+   "next": "kill_done"
+  },
+  {
+   "id": "kill_done",
+   "objective": "COUNT MADE - BACK BEHIND THE LINE",
+   "key": "FOLLOW TAKA-1 - NOE",
+   "waypoint": "role:front.approach",
+   "pilot": "follow",
+   "start": [
+    -2700,
+    0
+   ],
+   "start_heading": "role:front.approach",
+   "awake": [
+    "nest"
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": "role:front.approach",
+    "speed": 140.0,
+    "agl": 30.0,
+    "end": "through"
+   },
+   "cues": [
+    [
+     0.0,
+     "hunt_done"
+    ],
+    [
+     0.2,
+     "reveal",
+     "COUNT MADE: 2,000 BETA KILLED"
+    ],
+    [
+     "+0.3",
+     "urgent",
+     "st_lc_cp_done"
+    ],
+    [
+     "+0.3",
+     "urgent",
+     "st_lc_01_out"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_lc_03_out"
+    ]
+   ],
+   "until": {
+    "cues": 0.3,
+    "t": 60.0
+   },
+   "next": "@next"
+  }
+ ]
+}

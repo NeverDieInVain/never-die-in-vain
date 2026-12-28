@@ -1,0 +1,135 @@
+{
+ "disagree": [],
+ "props": [
+  {
+   "prop": "BOARD",
+   "rect": [
+    620,
+    100,
+    180,
+    80
+   ],
+   "coll_covered_by_art": 0.824
+  },
+  {
+   "prop": "RECRUIT",
+   "rect": [
+    1380,
+    100,
+    60,
+    60
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "ARCHIVE",
+   "rect": [
+    1580,
+    100,
+    260,
+    110
+   ],
+   "coll_covered_by_art": 0.757
+  },
+  {
+   "prop": "furn",
+   "rect": [
+    1340,
+    300,
+    240,
+    40
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "COMPUTER",
+   "rect": [
+    420,
+    450,
+    80,
+    110
+   ],
+   "coll_covered_by_art": 0.785
+  },
+  {
+   "prop": "WARDROBE",
+   "rect": [
+    100,
+    640,
+    80,
+    60
+   ],
+   "coll_covered_by_art": 0.956
+  },
+  {
+   "prop": "TV",
+   "rect": [
+    100,
+    880,
+    60,
+    160
+   ],
+   "coll_covered_by_art": 0.821
+  },
+  {
+   "prop": "table",
+   "rect": [
+    250,
+    915,
+    70,
+    90
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "furn",
+   "rect": [
+    410,
+    840,
+    75,
+    240
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "BETA-BASH",
+   "rect": [
+    2180,
+    950,
+    100,
+    100
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "JUKEBOX",
+   "rect": [
+    2330,
+    850,
+    60,
+    90
+   ],
+   "coll_covered_by_art": 0.997
+  },
+  {
+   "prop": "PEEPMASTER",
+   "rect": [
+    2300,
+    640,
+    90,
+    75
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "POOL",
+   "rect": [
+    1640,
+    655,
+    240,
+    130
+   ],
+   "coll_covered_by_art": 1.0
+  }
+ ]
+}

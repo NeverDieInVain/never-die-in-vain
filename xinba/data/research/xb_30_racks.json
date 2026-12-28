@@ -1,0 +1,61 @@
+{
+  "tree": "xb_racks",
+  "name": "MISSILES / 导弹",
+  "order": 30,
+  "desc": "Missile pod development. / 导弹舱研发。",
+  "nodes": [
+    {
+      "id": "xb_rack_pod16",
+      "name": "Type 92 · 16-cell",
+      "desc": "92 式 16 管 · 轻型导弹箱 · 近程压制 / Light pod · Short-range support",
+      "cost": {
+        "xb_sl": 1300
+      },
+      "requires": []
+    },
+    {
+      "id": "xb_rack_mltms18",
+      "name": "MLTMS-18",
+      "desc": "MLTMS-18 · 轻型导弹箱 · 持续压制 / Light pod · Sustained fire",
+      "cost": {
+        "xb_sl": 1850
+      },
+      "requires": [
+        "xb_rack_pod16"
+      ]
+    },
+    {
+      "id": "xb_rack_phenix",
+      "name": "Phenix Triple",
+      "desc": "Phenix 三联装 · 重型导弹箱 · 远程覆盖 / Heavy pod · Area saturation",
+      "cost": {
+        "xb_sl": 2400
+      },
+      "requires": [
+        "xb_rack_mltms18"
+      ]
+    },
+    {
+      "id": "xb_rack_aim54cpp",
+      "name": "AIM-54CPP Quad",
+      "desc": "AIM-54CPP 四联装 · 重型导弹箱 · 高速打击 / Heavy pod · High-speed strike",
+      "cost": {
+        "xb_sl": 2950
+      },
+      "requires": [
+        "xb_rack_phenix"
+      ]
+    },
+    {
+      "id": "xb_rack_r376m",
+      "name": "R-376M",
+      "desc": "R-376M · 重型导弹箱 · 区域打击 / Heavy pod · Area strike",
+      "cost": {
+        "xb_sl": 3500
+      },
+      "requires": [
+        "xb_rack_aim54cpp"
+      ]
+    }
+  ]
+}

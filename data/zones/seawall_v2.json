@@ -1,0 +1,17 @@
+{
+ "_doc": "THE SEAWALL's terrain version 2 (tools/gen_seawall_v2.gd; docs/terrain_versions.md): the launch hangar's site remade (the Developer 2026-12-06: \"remove these and make the terrain look more sensible\"; \"the mountaisdie looks a bit crude and the whole area could do with some work nicening it\"): the cones and the levelled shelf under the mouth a talus apron, the stepped cliff one face with spurs, gullies and ledges, buttresses either side of the mouth, a ridge for the flat top. A patch over the zone's own bins: 614 cells changed in x 6594..7344, z -13500..-12750; everything else is the zone's own. No micro-relief (\"micro\".\"off\"). --terrain=v1 is the old ground.",
+ "version": 2,
+ "patch": {
+  "rect": [
+   722,
+   79,
+   27,
+   28
+  ],
+  "heights": "res://data/zones/seawall_v2_patch_h.bin",
+  "map": "res://data/zones/seawall_v2_patch_map.bin"
+ },
+ "micro": {
+  "off": true
+ }
+}

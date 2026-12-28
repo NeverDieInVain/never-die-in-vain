@@ -1,0 +1,81 @@
+{
+ "_doc": "THE ORBITAL DIVERS (scripts/orbital_divers.gd; the Developer 2026-12-13): shared by every mission whose sortie's \"mission\" block has \"reinforce\": {\"kind\": \"orbital\", \"own_lost\": n, \"stages\": [...]}. eta: s from CP's call going out on the air to their feet on the ground (the dive is the last 14 of them, so 15 at least). clear_s: how long they hold the ground they came down on before they join the flight. station: [right, _, back] m off the flight's lead. slots / flanks: each one's place off their own lead, flying / fighting. The TSF is data/tsf_models.json's flights.orbital. lines: CP's call, then the lead's as the shells fall, as they split, and on the ground.",
+ "callsigns": [
+  "HALBERD"
+ ],
+ "class": "ACE",
+ "eta": 30.0,
+ "clear_s": 12.0,
+ "note": "ORBITAL DIVERS",
+ "station": [
+  -300.0,
+  0.0,
+  60.0
+ ],
+ "slots": {
+  "0": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "1": [
+   -70.0,
+   0.0,
+   60.0
+  ],
+  "2": [
+   70.0,
+   0.0,
+   60.0
+  ],
+  "3": [
+   0.0,
+   0.0,
+   120.0
+  ]
+ },
+ "flanks": {
+  "0": [
+   0.0,
+   0.0,
+   -40.0
+  ],
+  "1": [
+   -70.0,
+   0.0,
+   0.0
+  ],
+  "2": [
+   70.0,
+   0.0,
+   0.0
+  ],
+  "3": [
+   0.0,
+   0.0,
+   60.0
+  ]
+ },
+ "loadouts": [
+  "storm_vanguard",
+  "gun_sweeper",
+  "storm_vanguard",
+  "gun_sweeper"
+ ],
+ "livery": {
+  "main": "#3f6596",
+  "trim": "#1b2535",
+  "accent": "#dfe6ee",
+  "pattern": "split",
+  "decals": {
+   "l_shoulder": "insignia",
+   "r_shoulder": "number"
+  }
+ },
+ "lines": {
+  "call": "st_od_cp_call",
+  "drop": "st_od_1_drop",
+  "split": "st_od_1_split",
+  "down": "st_od_1_down"
+ }
+}

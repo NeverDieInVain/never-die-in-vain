@@ -1,0 +1,38 @@
+{
+ "lounge_hub3d_briefing_0_front": {
+  "exact_pct": 99.7314453125,
+  "within4_pct": 99.98383246527777,
+  "within4_or_1px_tie_pct": 99.9951171875,
+  "max": 222
+ },
+ "lounge_hub3d_briefing_1_podium": {
+  "exact_pct": 73.91417100694444,
+  "within4_pct": 94.33376736111111,
+  "within4_or_1px_tie_pct": 99.9404296875,
+  "max": 251
+ },
+ "lounge_hub3d_briefing_2_flag": {
+  "exact_pct": 99.79654947916666,
+  "within4_pct": 99.95475260416666,
+  "within4_or_1px_tie_pct": 99.98546006944444,
+  "max": 225
+ },
+ "lounge_hub3d_briefing_3_sw": {
+  "exact_pct": 99.8330078125,
+  "within4_pct": 99.96202256944444,
+  "within4_or_1px_tie_pct": 99.98676215277777,
+  "max": 221
+ },
+ "lounge_hub3d_briefing_4_se": {
+  "exact_pct": 99.73111979166667,
+  "within4_pct": 99.91134982638889,
+  "within4_or_1px_tie_pct": 99.98328993055556,
+  "max": 224
+ },
+ "lounge_hub3d_briefing_5_door": {
+  "exact_pct": 96.35112847222223,
+  "within4_pct": 99.32291666666667,
+  "within4_or_1px_tie_pct": 99.9738498263889,
+  "max": 224
+ }
+}

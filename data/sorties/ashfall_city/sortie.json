@@ -1,0 +1,119 @@
+{
+ "id": "ashfall_city",
+ "stages": [
+  {
+   "id": "start",
+   "name": "SOUTH AVENUE",
+   "variants": [
+    "avenue"
+   ]
+  }
+ ],
+ "weathers": {
+  "overcast": 1
+ },
+ "grades": {
+  "order": [
+   "B"
+  ],
+  "default": "B",
+  "B": {
+   "allowed": true,
+   "tier": "hard",
+   "desc": "Open operation in ASHFALL.",
+   "weights": {
+    "start": {
+     "avenue": 1
+    }
+   }
+  }
+ },
+ "objective": {
+  "en": "ASHFALL",
+  "ja": "灰燼都市"
+ },
+ "mission": {
+  "zone": "ashfall",
+  "weather": "overcast",
+  "player_wing": "TAKA",
+  "generated_wing": true,
+  "steps": [
+   "DEPLOY"
+  ],
+  "briefer": {
+   "name": "COMMAND",
+   "portrait": "hq"
+  },
+  "params": [
+   [
+    "BASE",
+    "South Avenue"
+   ],
+   [
+    "SECTOR",
+    "The Hive and the ruined city"
+   ]
+  ],
+  "formations": [],
+  "allies": []
+ },
+ "story": {
+  "title": "ASHFALL",
+  "flight_name": "TAKA",
+  "debrief_title": "ASHFALL",
+  "player_label": "04",
+  "sortie": true,
+  "open_map": true,
+  "player_spot": [
+   0,
+   0
+  ],
+  "beta_speed": 1,
+  "death_debrief": 9,
+  "flight": [],
+  "flight_slots": {
+   "01": [
+    -50,
+    0,
+    40
+   ],
+   "02": [
+    50,
+    0,
+    40
+   ],
+   "03": [
+    -95,
+    0,
+    85
+   ],
+   "04": [
+    95,
+    0,
+    85
+   ]
+  },
+  "flight_flanks": {
+   "01": [
+    -70,
+    0,
+    -15
+   ],
+   "02": [
+    70,
+    0,
+    -15
+   ],
+   "03": [
+    -120,
+    0,
+    30
+   ],
+   "04": [
+    120,
+    0,
+    30
+   ]
+  }
+ }
+}

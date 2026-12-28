@@ -1,0 +1,379 @@
+{
+ "room": "classroom",
+ "variant": "hub",
+ "source": "scripts/lounge.gd @ bc723e4a (the original hub lobby)",
+ "tex": "res://assets/lounge/hub_classroom_dressed.png",
+ "image": [
+  0,
+  0,
+  1536,
+  1024
+ ],
+ "floor": [
+  [
+   300,
+   395,
+   950,
+   455
+  ]
+ ],
+ "props": [
+  {
+   "label": "PODIUM",
+   "rect": [
+    1075,
+    320,
+    125,
+    140
+   ],
+   "coll": [
+    1075,
+    320,
+    125,
+    140
+   ]
+  },
+  {
+   "label": "pillar",
+   "rect": [
+    270,
+    700,
+    80,
+    150
+   ],
+   "coll": [
+    270,
+    700,
+    80,
+    150
+   ]
+  },
+  {
+   "label": "pillar",
+   "rect": [
+    1190,
+    700,
+    80,
+    150
+   ],
+   "coll": [
+    1190,
+    700,
+    80,
+    150
+   ]
+  },
+  {
+   "label": "flag",
+   "rect": [
+    365,
+    380,
+    60,
+    35
+   ],
+   "coll": [
+    365,
+    380,
+    60,
+    35
+   ]
+  },
+  {
+   "label": "desk",
+   "rect": [
+    522,
+    462,
+    156,
+    70
+   ],
+   "coll": [
+    522,
+    462,
+    156,
+    70
+   ]
+  },
+  {
+   "label": "desk",
+   "rect": [
+    872,
+    462,
+    156,
+    70
+   ],
+   "coll": [
+    872,
+    462,
+    156,
+    70
+   ]
+  },
+  {
+   "label": "desk",
+   "rect": [
+    522,
+    622,
+    156,
+    70
+   ],
+   "coll": [
+    522,
+    622,
+    156,
+    70
+   ]
+  },
+  {
+   "label": "desk",
+   "rect": [
+    872,
+    622,
+    156,
+    70
+   ],
+   "coll": [
+    872,
+    622,
+    156,
+    70
+   ]
+  },
+  {
+   "label": "COMPUTER",
+   "rect": [
+    298,
+    440,
+    44,
+    104
+   ],
+   "coll": [
+    298,
+    440,
+    44,
+    104
+   ]
+  },
+  {
+   "label": "COMPUTER",
+   "rect": [
+    298,
+    590,
+    44,
+    104
+   ],
+   "coll": [
+    298,
+    590,
+    44,
+    104
+   ]
+  },
+  {
+   "label": "COMPUTER",
+   "rect": [
+    1208,
+    470,
+    44,
+    104
+   ],
+   "coll": [
+    1208,
+    470,
+    44,
+    104
+   ]
+  },
+  {
+   "label": "COMPUTER",
+   "rect": [
+    1208,
+    600,
+    44,
+    104
+   ],
+   "coll": [
+    1208,
+    600,
+    44,
+    104
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    566,
+    548
+   ],
+   "face": 0.0,
+   "group": "class",
+   "approach": null
+  },
+  {
+   "at": [
+    633,
+    548
+   ],
+   "face": 0.0,
+   "group": "class",
+   "approach": null
+  },
+  {
+   "at": [
+    916,
+    548
+   ],
+   "face": 0.0,
+   "group": "class",
+   "approach": null
+  },
+  {
+   "at": [
+    983,
+    548
+   ],
+   "face": 0.0,
+   "group": "class",
+   "approach": null
+  },
+  {
+   "at": [
+    566,
+    708
+   ],
+   "face": 0.0,
+   "group": "class",
+   "approach": null
+  },
+  {
+   "at": [
+    633,
+    708
+   ],
+   "face": 0.0,
+   "group": "class",
+   "approach": null
+  },
+  {
+   "at": [
+    916,
+    708
+   ],
+   "face": 0.0,
+   "group": "class",
+   "approach": null
+  },
+  {
+   "at": [
+    983,
+    708
+   ],
+   "face": 0.0,
+   "group": "class",
+   "approach": null
+  },
+  {
+   "at": [
+    364,
+    492.0
+   ],
+   "face": 1.570796,
+   "group": "computer",
+   "approach": null
+  },
+  {
+   "at": [
+    364,
+    642.0
+   ],
+   "face": 1.570796,
+   "group": "computer",
+   "approach": null
+  },
+  {
+   "at": [
+    1186,
+    522.0
+   ],
+   "face": -1.570796,
+   "group": "computer",
+   "approach": null
+  },
+  {
+   "at": [
+    1186,
+    652.0
+   ],
+   "face": -1.570796,
+   "group": "computer",
+   "approach": null
+  }
+ ],
+ "doors": [
+  {
+   "id": "offices",
+   "label": "OFFICES",
+   "kind": "front",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    708,
+    868,
+    110,
+    105
+   ],
+   "gate": [
+    720,
+    845,
+    90,
+    105
+   ],
+   "trigger": [
+    720,
+    845,
+    90,
+    105
+   ],
+   "to": "offices",
+   "to_door": "classroom"
+  }
+ ],
+ "uses": [],
+ "spawns": [
+  [
+   765,
+   800
+  ],
+  [
+   700,
+   780
+  ],
+  [
+   830,
+   780
+  ],
+  [
+   765,
+   420
+  ]
+ ],
+ "stands": [],
+ "plan_issues": [],
+ "name": "THE CLASSROOM",
+ "screen": [
+  492,
+  114,
+  556,
+  210
+ ],
+ "points": {
+  "lectern": [
+   1137,
+   482
+  ]
+ },
+ "tex_undressed": "res://assets/lounge/hub_classroom.png",
+ "walk_mask": "res://assets/lounge/rooms3d/classroom/walk_mask.png"
+}

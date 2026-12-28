@@ -1,0 +1,19 @@
+{
+ "stage": "kill", "id": "assault", "name": "THE ASSAULT ON THE LASER-CLASS",
+ "about": "Into the herds in jump mode, on the legs, and kill every Laser-class (three groups of four). The objective.",
+ "threat": 2, "weight": {"all": 1},
+ "entry": {"mode": "any"}, "exit": {"mode": "any", "at": "role:nest.c"},
+ "briefing": [{"line": "sj_b_kill", "title": "KILL THE LASER-CLASS", "chip": 4, "cam": ["role:nest.sector", 7000], "do": [{"t": "objective", "id": "kill", "at": "role:nest.sector", "r": 1400, "label": "{nest_label}"}]}],
+ "beats": [
+  {"id": "kill_in", "objective": "KILL THE LASER-CLASS", "key": "JUMP MODE IN - EVERY LASER-CLASS", "waypoint": "lasers:nest", "marker": "near", "marker_r": 120.0, "marker_label": "LASER-CLASS", "pilot": "fight",
+   "start": "role:nest.approach", "start_heading": "role:nest.c", "awake": ["nest"],
+   "lead": {"mode": "ring", "to": "role:nest.c", "speed": 32.0, "standoff": 330.0},
+   "cues": [[0.0, "say", "st_sj_01_weapons"], [0.3, "say", "st_sj_cp_kill"], [0.0, "laser_tally", "nest"], [8.0, "nest_support"], [40.0, "say", "st_sj_02_where"], [90.0, "say", "st_sj_03_more"]],
+   "until": {"lasers_dead": "nest"}, "next": "kill_done"},
+  {"id": "kill_done", "objective": "THE SKY IS OPEN", "key": "", "waypoint": "lead", "pilot": "follow",
+   "start": "role:nest.c", "start_heading": "role:exit.safe_line", "awake": ["nest"],
+   "lead": {"mode": "route", "to": "role:nest.approach", "speed": 120.0, "agl": 30.0},
+   "cues": [[0.0, "hunt_done"], [0.2, "reveal", "LASER-CLASS DESTROYED"], ["+0.3", "urgent", "st_sj_cp_lasers_down"], ["+0.3", "urgent", "st_sj_01_skyopen"], ["+0.4", "urgent", "st_sj_03_did"]],
+   "until": {"cues": 0.3, "t": 26.0}, "next": "@next"}
+ ]
+}

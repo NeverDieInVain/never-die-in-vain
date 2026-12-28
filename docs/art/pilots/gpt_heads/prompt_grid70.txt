@@ -1,0 +1,20 @@
+Edit the FIRST image (a pixel grid turnaround template) into a head turnaround sheet. Keep the template's canvas, flat grey background, five panels, panel order and the grid's position exactly; draw one head in each panel: FRONT, 3/4 FRONT, SIDE, 3/4 BACK, BACK. All the turned views face screen LEFT.
+
+THE GRID (critical): every small square of the grid is ONE pixel of the head. Fill whole squares only, one flat colour per square, every pixel exactly one square: no half squares, no pixels between the lines, no finer detail inside a square.
+
+THE MASTER: the SECOND image is the same grid with a finished head on it. Match it square for square in everything except the hair and the face's own features: the head's size (44 squares wide, 50 squares from the crown to the chin), the face's size and place, the eye line, the chin resting exactly on the thin BLUE line in every view, the short bare neck straight down from under the chin, and the head's place in each panel. The faint outline in the FIRST image is that master head's silhouette: keep the new head the same size.
+
+THE HEAD: {HEAD}
+
+STYLE: crisp clean pixel art on that grid: a dark 1-pixel outline, 3-tone cel shading lit from the upper left, no gradients, no blur, no anti-aliasing, no dithering noise.
+
+COLOURS: use only these flat colours:
+- outline and lashes: #141019
+- skin: #ffecde (light), #f2cdb4 (base), #d6a88c (shade)
+- hair: #8a5a46 (shine), #644034 (base), #4a2e26 (shade), #2e1c18 (deepest)
+- eyes: iris #2a5fd0 with #12285a dark top and #78a0f0 light bottom, eye white #f2eef4, one white #ffffff highlight
+- mouth: #a87460
+
+LAYOUT: long hair may hang below the chin but never below the short RED line. Head, neck and hair only: no shoulders, no collar, no clothes.
+
+Do NOT draw: headsets, headbands, ear pieces, visors or any head gear, hair accessories (plain ties in the hair's darkest brown only), text, labels, shadows on the background. Leave the grid lines, the blue line and the red line as they are.

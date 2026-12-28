@@ -1,0 +1,14 @@
+(62 px heads, two sheets: send this with grid96_bald_a_master.png for FRONT / 3/4 FRONT / SIDE, then again with grid96_bald_b_master.png for 3/4 BACK / BACK, attaching the finished sheet A as a second image so the hair matches. Replace {HAIR} with the hairstyle.)
+
+Edit the FIRST image: it is a bald pilot's head on a pixel grid, drawn in the views labelled above each panel (the turned views face screen LEFT; the 3/4 BACK and BACK views show the back of the head, no face). ADD A HAIRSTYLE to her head in every view. Keep everything else exactly: the canvas, background, grid, the blue and red lines, the empty column, and every square of her face, ears, neck and head outline where the hair does not cover it. If a SECOND image is attached, it is the same head with this hairstyle already drawn in the other views: match its hair exactly.
+
+THE GRID (critical): every small square is ONE pixel. Fill whole squares only, one flat colour per square: no half squares, no pixels between the lines, no finer detail inside a square.
+
+THE HAIR: {HAIR}
+The hair sits ON the bald head: it covers the scalp completely (no skin showing through on top), its outline a few squares outside the skull all round (hair has volume), the fringe over the forehead down to about the eyebrows, the face itself (eyes, brows, nose, mouth, cheeks, jaw, chin) left uncovered and unchanged. The same hairstyle in every view, consistent from angle to angle. Hair may hang below the chin behind the neck or over the shoulders, but never below the short RED line, and never above the top of the grid.
+
+STYLE: crisp pixel art at the grid's pixel size: a dark 1-pixel outline round the hair, 3-tone cel shading lit from the upper left, separate locks and strands, no gradients, no blur, no anti-aliasing, no dithering noise.
+
+COLOURS: hair only in these flat colours: #8a5a46 (shine), #644034 (base), #4a2e26 (shade), #2e1c18 (deepest); outline #141019.
+
+Do NOT draw: headsets, headbands, ear pieces, visors or any head gear, hair accessories (plain ties in the hair's darkest brown only), text, labels, shadows on the background, shoulders or clothes.

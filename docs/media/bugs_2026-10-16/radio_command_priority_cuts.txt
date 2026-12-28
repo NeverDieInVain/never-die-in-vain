@@ -1,0 +1,10 @@
+Radio cuts (RADIOLOG CUT, the debrief close excluded), before = 9598dbb1's radio.gd, after = command priority. --radiolog runs: hunt_laser --auto=full --invuln seeds 2007 / 1010; captain_wing --auto=story --sortie-grade=B --sortie-seed=515 --invuln --tough
+rp_before_lj1.log: cuts 5 (story 3, CP 0), urgent lines waited on a command 0, script errors 0 | st_sj_ln_quiet_g x1, grappler x1, me_grappler x1, st_sj_01_form_a x1, st_sj_01_bingo x1
+rp_after2_lj1.log: cuts 5 (story 3, CP 0), urgent lines waited on a command 0, script errors 0 | st_sj_ln_quiet_g x1, grappler x1, me_grappler x1, st_sj_01_joker x1, st_sj_01_bingo x1
+rp_before_lj2.log: cuts 10 (story 5, CP 1), urgent lines waited on a command 0, script errors 0 | st_sj_ln_engaged x1, st_sj_cp_firemission_go x1, st_sj_fd_shot x1, st_sj_01_lzg_2 x1, grappler x1, st_sj_01_gonow x1
+rp_after2_lj2.log: cuts 8 (story 3, CP 0), urgent lines waited on a command 2, script errors 0 | st_sj_ln_engaged x1, st_sj_01_lzg_2 x1, st_sj_01_lzg_1 x1, grappler x1, react_down_03 x1, react_eject_03 x1
+rp_before_cw.log: cuts 0 (story 0, CP 0), urgent lines waited on a command 0, script errors 0 | 
+rp_after2_cw.log: cuts 0 (story 0, CP 0), urgent lines waited on a command 0, script errors 0 | 
+
+RADIOLOG 248.93 me_laser waits for st_sj_cp_kill (a command) to finish
+RADIOLOG 263.58 st_sj_01_lzg_2 waits for st_sj_cp_firemission_go (a command) to finish

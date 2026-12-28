@@ -1,0 +1,807 @@
+{
+ "_doc": "MELEE AI debug scenes (scripts/melee_ai.gd, docs/melee_ai.md): AI TSFs fighting with the Type-79 by pilot class, against BETA and each other. Loaded with data/debug_scenes.json (DebugScenes.MORE_FILES). --melee-cam[=slot]: the camera beside the fight (tools/melee_cam.gd); --meleelog: MELEE lines.",
+ "presets": [
+  {
+   "id": "cqbai_beta_rookie",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI: ROOKIE WINGMATE V BETA",
+   "about": "One AI wingmate (slot 02) flying as a ROOKIE, the Type-79 only (blades from the start, never the guns), against two Grappler-class and a pack of Tank-class 160 m beyond it. Watch how it fights: on foot at a blade's length, the NOE drive-by, boost jumps in and out; its reads, parries, whiffs and panics are its class's. You stand well back, unhurt, ignored. --melee-cam puts the camera beside it.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      260
+     ],
+     "class": "ROOKIE",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "grappler",
+     "count": 2,
+     "near": "wing:2",
+     "at": [
+      0,
+      160
+     ],
+     "spread": 30,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 10,
+     "near": "wing:2",
+     "at": [
+      0,
+      200
+     ],
+     "spread": 45,
+     "prey": "wing:2",
+     "face": "wing:2"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "cqbai_beta_pilot",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI: PILOT WINGMATE V BETA",
+   "about": "One AI wingmate (slot 02) flying as a PILOT, the Type-79 only (blades from the start, never the guns), against two Grappler-class and a pack of Tank-class 160 m beyond it. Watch how it fights: on foot at a blade's length, the NOE drive-by, boost jumps in and out; its reads, parries, whiffs and panics are its class's. You stand well back, unhurt, ignored. --melee-cam puts the camera beside it.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      260
+     ],
+     "class": "PILOT",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "grappler",
+     "count": 2,
+     "near": "wing:2",
+     "at": [
+      0,
+      160
+     ],
+     "spread": 30,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 10,
+     "near": "wing:2",
+     "at": [
+      0,
+      200
+     ],
+     "spread": 45,
+     "prey": "wing:2",
+     "face": "wing:2"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "cqbai_beta_veteran",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI: VETERAN WINGMATE V BETA",
+   "about": "One AI wingmate (slot 02) flying as a VETERAN, the Type-79 only (blades from the start, never the guns), against two Grappler-class and a pack of Tank-class 160 m beyond it. Watch how it fights: on foot at a blade's length, the NOE drive-by, boost jumps in and out; its reads, parries, whiffs and panics are its class's. You stand well back, unhurt, ignored. --melee-cam puts the camera beside it.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      260
+     ],
+     "class": "VETERAN",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "grappler",
+     "count": 2,
+     "near": "wing:2",
+     "at": [
+      0,
+      160
+     ],
+     "spread": 30,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 10,
+     "near": "wing:2",
+     "at": [
+      0,
+      200
+     ],
+     "spread": 45,
+     "prey": "wing:2",
+     "face": "wing:2"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "cqbai_beta_ace",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI: ACE WINGMATE V BETA",
+   "about": "One AI wingmate (slot 02) flying as a ACE, the Type-79 only (blades from the start, never the guns), against two Grappler-class and a pack of Tank-class 160 m beyond it. Watch how it fights: on foot at a blade's length, the NOE drive-by, boost jumps in and out; its reads, parries, whiffs and panics are its class's. You stand well back, unhurt, ignored. --melee-cam puts the camera beside it.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      260
+     ],
+     "class": "ACE",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "grappler",
+     "count": 2,
+     "near": "wing:2",
+     "at": [
+      0,
+      160
+     ],
+     "spread": 30,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 10,
+     "near": "wing:2",
+     "at": [
+      0,
+      200
+     ],
+     "spread": 45,
+     "prey": "wing:2",
+     "face": "wing:2"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "cqbai_beta_ace_gunner",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI: ACE (GUNNER) WINGMATE V BETA",
+   "about": "One AI wingmate (slot 02) flying as a ACE (GUNNER), the Type-79 only (blades from the start, never the guns), against two Grappler-class and a pack of Tank-class 160 m beyond it. Watch how it fights: on foot at a blade's length, the NOE drive-by, boost jumps in and out; its reads, parries, whiffs and panics are its class's. You stand well back, unhurt, ignored. --melee-cam puts the camera beside it.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      260
+     ],
+     "class": "ACE",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true,
+     "ace": "gunner"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "grappler",
+     "count": 2,
+     "near": "wing:2",
+     "at": [
+      0,
+      160
+     ],
+     "spread": 30,
+     "prey": "wing:2",
+     "face": "wing:2"
+    },
+    {
+     "kind": "tank",
+     "count": 10,
+     "near": "wing:2",
+     "at": [
+      0,
+      200
+     ],
+     "spread": 45,
+     "prey": "wing:2",
+     "face": "wing:2"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "cqbai_duel_rookie_v_veteran",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI DUEL: ROOKIE WINGMATE V VETERAN ENEMY TSF",
+   "about": "A TSF duel, both AI: your wingmate 02 (ROOKIE) against a hostile TSF (VETERAN), 120 m apart, the Type-79 each. Each picks its way in (on foot, the NOE drive-by, boost jumps) and switches as the fight goes; the hostile's hull is its own 150, the wingmate's is real (tough: gets back up when knocked over). You stand back, unhurt. --melee-cam puts the camera on them.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -10,
+      240
+     ],
+     "class": "ROOKIE",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      10,
+      360
+     ],
+     "class": "VETERAN",
+     "pylons": "empty",
+     "hostile": true,
+     "foe": "wing"
+    }
+   ],
+   "beta": [],
+   "view": "chase"
+  },
+  {
+   "id": "cqbai_duel_pilot_v_pilot",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI DUEL: PILOT WINGMATE V PILOT ENEMY TSF",
+   "about": "A TSF duel, both AI: your wingmate 02 (PILOT) against a hostile TSF (PILOT), 120 m apart, the Type-79 each. Each picks its way in (on foot, the NOE drive-by, boost jumps) and switches as the fight goes; the hostile's hull is its own 150, the wingmate's is real (tough: gets back up when knocked over). You stand back, unhurt. --melee-cam puts the camera on them.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -10,
+      240
+     ],
+     "class": "PILOT",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      10,
+      360
+     ],
+     "class": "PILOT",
+     "pylons": "empty",
+     "hostile": true,
+     "foe": "wing"
+    }
+   ],
+   "beta": [],
+   "view": "chase"
+  },
+  {
+   "id": "cqbai_duel_veteran_v_veteran",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI DUEL: VETERAN WINGMATE V VETERAN ENEMY TSF",
+   "about": "A TSF duel, both AI: your wingmate 02 (VETERAN) against a hostile TSF (VETERAN), 120 m apart, the Type-79 each. Each picks its way in (on foot, the NOE drive-by, boost jumps) and switches as the fight goes; the hostile's hull is its own 150, the wingmate's is real (tough: gets back up when knocked over). You stand back, unhurt. --melee-cam puts the camera on them.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -10,
+      240
+     ],
+     "class": "VETERAN",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      10,
+      360
+     ],
+     "class": "VETERAN",
+     "pylons": "empty",
+     "hostile": true,
+     "foe": "wing"
+    }
+   ],
+   "beta": [],
+   "view": "chase"
+  },
+  {
+   "id": "cqbai_duel_ace_kenjutsu_v_veteran",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI DUEL: ACE (KENJUTSU) WINGMATE V VETERAN ENEMY TSF",
+   "about": "A TSF duel, both AI: your wingmate 02 (ACE (KENJUTSU)) against a hostile TSF (VETERAN), 120 m apart, the Type-79 each. Each picks its way in (on foot, the NOE drive-by, boost jumps) and switches as the fight goes; the hostile's hull is its own 150, the wingmate's is real (tough: gets back up when knocked over). You stand back, unhurt. --melee-cam puts the camera on them.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -10,
+      240
+     ],
+     "class": "ACE",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true,
+     "ace": "kenjutsu"
+    },
+    {
+     "slot": 3,
+     "at": [
+      10,
+      360
+     ],
+     "class": "VETERAN",
+     "pylons": "empty",
+     "hostile": true,
+     "foe": "wing"
+    }
+   ],
+   "beta": [],
+   "view": "chase"
+  },
+  {
+   "id": "cqbai_duel_ace_gunner_v_ace_kenjutsu",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI DUEL: ACE (GUNNER) WINGMATE V ACE (KENJUTSU) ENEMY TSF",
+   "about": "A TSF duel, both AI: your wingmate 02 (ACE (GUNNER)) against a hostile TSF (ACE (KENJUTSU)), 120 m apart, the Type-79 each. Each picks its way in (on foot, the NOE drive-by, boost jumps) and switches as the fight goes; the hostile's hull is its own 150, the wingmate's is real (tough: gets back up when knocked over). You stand back, unhurt. --melee-cam puts the camera on them.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -10,
+      240
+     ],
+     "class": "ACE",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true,
+     "ace": "gunner"
+    },
+    {
+     "slot": 3,
+     "at": [
+      10,
+      360
+     ],
+     "class": "ACE",
+     "pylons": "empty",
+     "hostile": true,
+     "foe": "wing",
+     "ace": "kenjutsu"
+    }
+   ],
+   "beta": [],
+   "view": "chase"
+  },
+  {
+   "id": "cqbai_duel_veteran_v_ace_berserker",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI DUEL: VETERAN WINGMATE V ACE (BERSERKER) ENEMY TSF",
+   "about": "A TSF duel, both AI: your wingmate 02 (VETERAN) against a hostile TSF (ACE (BERSERKER)), 120 m apart, the Type-79 each. Each picks its way in (on foot, the NOE drive-by, boost jumps) and switches as the fight goes; the hostile's hull is its own 150, the wingmate's is real (tough: gets back up when knocked over). You stand back, unhurt. --melee-cam puts the camera on them.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -10,
+      240
+     ],
+     "class": "VETERAN",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      10,
+      360
+     ],
+     "class": "ACE",
+     "pylons": "empty",
+     "hostile": true,
+     "foe": "wing",
+     "ace": "berserker"
+    }
+   ],
+   "beta": [],
+   "view": "chase"
+  },
+  {
+   "id": "cqbai_hostile_you",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI: AN ENEMY ACE COMES FOR YOU",
+   "about": "A hostile TSF flown by an ACE (blade master) 300 m ahead comes for you with everything: the NOE drive-by, boost jumps into a falling cut, then on foot at a blade's length; it reads and parries your cuts and counters. You: the Type-79 drawn two-handed, no guns, invulnerable (RMB tap parries, hold blocks). It gets back up when you put it down.",
+   "player": {
+    "pylons": "dualsword",
+    "state": "ground",
+    "invuln": true,
+    "unarmed": true,
+    "prey": false,
+    "pintles": "empty",
+    "sword": true
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      0,
+      300
+     ],
+     "class": "ACE",
+     "ace": "kenjutsu",
+     "pylons": "empty",
+     "hostile": true,
+     "foe": "me",
+     "spar": true
+    }
+   ],
+   "beta": [],
+   "view": "cockpit"
+  },
+  {
+   "id": "cqbai_blades_order",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI: THE BLADES ORDER (A MIXED FLIGHT)",
+   "about": "Three AI wingmates (rookie 01, veteran 02, ace 03) on WEAPONS HOLD, each a Type-79 on its pylon as well as the guns, a Grappler-class pack 250 m ahead; at 2 s the flight is ordered to BLADES: each takes it up after the order, one by one (OrderPace), draws and goes in its own way. You: invulnerable, ignored.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -40,
+      30
+     ],
+     "class": "ROOKIE",
+     "pylons": "t87sword",
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      40,
+      30
+     ],
+     "class": "VETERAN",
+     "pylons": "t87sword",
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      0,
+      -30
+     ],
+     "class": "ACE",
+     "pylons": "t87sword",
+     "tough": true
+    }
+   ],
+   "beta": [
+    {
+     "kind": "grappler",
+     "count": 4,
+     "at": [
+      0,
+      250
+     ],
+     "spread": 50,
+     "prey": null
+    },
+    {
+     "kind": "tank",
+     "count": 12,
+     "at": [
+      0,
+      280
+     ],
+     "spread": 60,
+     "prey": null
+    }
+   ],
+   "triggers": [
+    {
+     "t": 2.0,
+     "do": "blades",
+     "on": true
+    }
+   ],
+   "view": "chase",
+   "weapons": "hold",
+   "weapons_auto": false
+  },
+  {
+   "id": "cqbai_flight_3v3",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI: FLIGHT V FLIGHT, 3 V 3 (BLADES)",
+   "about": "Your three AI wingmates (ace blade master 01, veteran 02, rookie 03) against an enemy flight of three TSFs (ace berserker E1, veteran E2, pilot E3) 300 m off, the Type-79 each. Everyone picks a fight (the nearest enemy; the mismatches decide it), comes in on foot, the NOE drive-by or boost jumps, switches as it goes, and helps where a mate is losing only by chance. Enemy hulls their own 150, yours real (tough: back up when knocked over). You stand back, unhurt, ignored.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -40,
+      0
+     ],
+     "class": "ACE",
+     "ace": "kenjutsu",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      0,
+      0
+     ],
+     "class": "VETERAN",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      40,
+      0
+     ],
+     "class": "ROOKIE",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true
+    }
+   ],
+   "hostiles": [
+    {
+     "at": [
+      -40,
+      300
+     ],
+     "class": "ACE",
+     "ace": "berserker",
+     "pylons": "empty",
+     "foe": "wing"
+    },
+    {
+     "at": [
+      0,
+      300
+     ],
+     "class": "VETERAN",
+     "pylons": "empty",
+     "foe": "wing"
+    },
+    {
+     "at": [
+      40,
+      300
+     ],
+     "class": "PILOT",
+     "pylons": "empty",
+     "foe": "wing"
+    }
+   ],
+   "beta": [],
+   "view": "chase"
+  },
+  {
+   "id": "cqbai_flight_vets_v_rookies",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI: 3 VETERANS V 3 ROOKIES (BLADES)",
+   "about": "Three AI veterans (01-03) against three enemy rookie TSFs 300 m off, blades only: the gap between the classes, flight against flight.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      -40,
+      0
+     ],
+     "class": "VETERAN",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true
+    },
+    {
+     "slot": 2,
+     "at": [
+      0,
+      0
+     ],
+     "class": "VETERAN",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true
+    },
+    {
+     "slot": 3,
+     "at": [
+      40,
+      0
+     ],
+     "class": "VETERAN",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true
+    }
+   ],
+   "hostiles": [
+    {
+     "at": [
+      -40,
+      300
+     ],
+     "class": "ROOKIE",
+     "pylons": "empty",
+     "foe": "wing"
+    },
+    {
+     "at": [
+      0,
+      300
+     ],
+     "class": "ROOKIE",
+     "pylons": "empty",
+     "foe": "wing"
+    },
+    {
+     "at": [
+      40,
+      300
+     ],
+     "class": "ROOKIE",
+     "pylons": "empty",
+     "foe": "wing"
+    }
+   ],
+   "beta": [],
+   "view": "chase"
+  },
+  {
+   "id": "cqbai_flight_you",
+   "category": "CQB", "sub": "MELEE AI",
+   "name": "MELEE AI: YOU AND A WINGMATE V AN ENEMY FLIGHT",
+   "about": "You (the Type-79 drawn two-handed, no guns, invulnerable) and your veteran wingmate 02 against three enemy TSFs 300 m off (pilot E1, veteran E2, ace blade master E3): they go for whoever's nearest, you included. RMB tap parries, hold blocks.",
+   "player": {
+    "pylons": "dualsword",
+    "state": "ground",
+    "invuln": true,
+    "unarmed": true,
+    "prey": false,
+    "pintles": "empty",
+    "sword": true
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      30,
+      0
+     ],
+     "class": "VETERAN",
+     "pylons": "empty",
+     "melee": true,
+     "tough": true
+    }
+   ],
+   "hostiles": [
+    {
+     "at": [
+      -40,
+      300
+     ],
+     "class": "PILOT",
+     "pylons": "empty"
+    },
+    {
+     "at": [
+      0,
+      320
+     ],
+     "class": "VETERAN",
+     "pylons": "empty"
+    },
+    {
+     "at": [
+      40,
+      300
+     ],
+     "class": "ACE",
+     "ace": "kenjutsu",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "view": "cockpit"
+  }
+ ]
+}

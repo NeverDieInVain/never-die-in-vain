@@ -1,0 +1,96 @@
+{
+ "_doc": "The intro (scripts/intro.gd): arrival_cadets. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "who": "hayabusa",
+   "en": "...and I'm telling you, if you put the curry on the rice instead of next to it, it's a completely different meal.",
+   "ja": "……だから言ってるでしょ、カレーをご飯の横じゃなくて上にかけたら、もう別の料理なんだって。",
+   "vo": "in_arrival_cadets_01"
+  },
+  {
+   "who": "tsukikage",
+   "en": "It is not a different meal. It's the same meal, arranged by someone with no self-control.",
+   "ja": "別の料理じゃない。同じ料理。自制心のない人が盛り付けただけ。",
+   "vo": "in_arrival_cadets_02"
+  },
+  {
+   "who": "kurenai",
+   "en": "Kagari. Tsukikage. Hayabusa. Over here, please.",
+   "ja": "かがり、つきかげ、はやぶさ。ちょっと来て。",
+   "vo": "in_arrival_cadets_03",
+   "v4_tag": "[calm]"
+  },
+  {
+   "stage": "All three snap to attention, so fast it's almost comic."
+  },
+  {
+   "who": "kurenai",
+   "en": "This is the transfer from Tsuiki. They'll be passing out with you. Show them round, get them into a room, and get them to Lieutenant Yashiro's class at fourteen hundred.",
+   "ja": "築城からの転属よ。あなたたちと一緒に卒業する。基地を案内して、部屋に入れて、一四〇〇の屋代中尉の授業に連れてきなさい。",
+   "say": "築城からの転属よ。あなたたちと一緒に卒業する。基地を案内して、部屋に入れて、ひとよんまるまるの屋代中尉の授業に連れてきなさい。",
+   "vo": "in_arrival_cadets_04",
+   "v4_tag": "[firm]"
+  },
+  {
+   "who": "kagari",
+   "en": "Yes, ma'am.",
+   "ja": "はい、大尉。",
+   "vo": "in_arrival_cadets_05"
+  },
+  {
+   "who": "kagari",
+   "en": "I'm Kagari. That's Tsukikage, and the one with opinions about curry is Hayabusa. Welcome to Kitayama. We only got here two weeks ago ourselves, so we know exactly how lost you feel.",
+   "ja": "かがりよ。こっちがつきかげ、カレーにうるさいのがはやぶさ。北山へようこそ。私たちも二週間前に来たばかりだから、迷子の気持ちはよく分かるわ。",
+   "vo": "in_arrival_cadets_06"
+  },
+  {
+   "who": "hayabusa",
+   "en": "Wait, you're from Tsuiki? In Kyushu? Did you see them? The BETA? What are they like up close?",
+   "ja": "待って、築城って九州の？　見たの？　BETA。近くで見るとどんな感じ？",
+   "vo": "in_arrival_cadets_07"
+  },
+  {
+   "who": "tsukikage",
+   "en": "Hayabusa.",
+   "ja": "はやぶさ。",
+   "vo": "in_arrival_cadets_08"
+  },
+  {
+   "who": "hayabusa",
+   "en": "What? It's a normal question!",
+   "ja": "なによ。普通の質問でしょ！",
+   "vo": "in_arrival_cadets_09"
+  },
+  {
+   "choice": [
+    {
+     "en": "We were gone before they got close.",
+     "ja": "近づく前に避難したから。",
+     "then": [
+      {
+       "who": "hayabusa",
+       "en": "Oh. Right. Good. That's... good, actually. Sorry.",
+       "ja": "あ……そっか。よかった。うん、それはよかった。ごめん。",
+       "vo": "in_arrival_cadets_10"
+      }
+     ]
+    },
+    {
+     "en": "I saw the fires on the horizon. That was enough.",
+     "ja": "地平線の炎は見た。それで十分だった。",
+     "then": [
+      {
+       "stage": "For a moment nobody says anything."
+      },
+      {
+       "who": "hayabusa",
+       "en": "...Yeah. Sorry. That was a stupid question.",
+       "ja": "……そっか。ごめん。バカな質問だった。",
+       "vo": "in_arrival_cadets_11"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

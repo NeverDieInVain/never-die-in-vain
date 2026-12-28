@@ -1,0 +1,23 @@
+{
+ "_doc": "Baked by tools/gen_zone.gd from takane.json (zone builder): the places its features export. Terrain.set_zone merges these under the JSON's own waypoints.",
+ "waypoints": {
+  "town_kamioka": {
+   "auto": true,
+   "name": "KAMIOKA",
+   "r": 619.9,
+   "role": "town",
+   "style": "city",
+   "x": -3600.0,
+   "z": 1900.0
+  },
+  "town_nishihara": {
+   "auto": true,
+   "name": "NISHIHARA",
+   "r": 403.9,
+   "role": "town",
+   "style": "city",
+   "x": -9100.0,
+   "z": -5600.0
+  }
+ }
+}

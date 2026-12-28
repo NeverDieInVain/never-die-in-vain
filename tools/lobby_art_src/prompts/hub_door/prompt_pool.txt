@@ -1,0 +1,5 @@
+EDIT the FIRST image in place (1024x1024, a 4x nearest-neighbour enlargement of top-down pixel-art game art; every 4x4 block is one game pixel). Output the SAME image; change ONLY the box x 160..860, y 260..760. Every pixel outside it must stay identical.
+
+In that box: redraw the pool table as a finer, nicer pool table in the same top-down style, about 15% bigger than the current one and centred on the same spot: a dark wood frame with brass corner fittings and six pockets, green felt, the triangle of coloured balls racked at one end and the white cue ball at the other, a cue lying along one side of the table. Seen straight from above (orthographic, every edge axis-aligned, NOT isometric), a soft shadow under it on the floor. The floor tiles around it in the box: unchanged except under the new, slightly bigger table and its shadow.
+
+Match the first image's palette, lighting, outline weight and pixel detail exactly. No text, no border.

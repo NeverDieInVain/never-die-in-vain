@@ -1,0 +1,298 @@
+{
+ "apu": {
+  "skin": "",
+  "talk": true
+ },
+ "chad": {
+  "skin": "#f3b78e",
+  "talk": true
+ },
+ "doge": {
+  "skin": "",
+  "talk": true
+ },
+ "doge_smug": {
+  "skin": "",
+  "talk": true
+ },
+ "doomer": {
+  "skin": "#f4cbad",
+  "talk": true
+ },
+ "f0": {
+  "skin": "#fccfac",
+  "talk": true
+ },
+ "f1": {
+  "skin": "#fcd1b2",
+  "talk": true
+ },
+ "f2": {
+  "skin": "#fcd1b0",
+  "talk": true
+ },
+ "f3": {
+  "skin": "#fcceb0",
+  "talk": true
+ },
+ "f4": {
+  "skin": "#fccfaa",
+  "talk": true
+ },
+ "frog": {
+  "skin": "",
+  "talk": true
+ },
+ "frog_smug": {
+  "skin": "",
+  "talk": true
+ },
+ "g00": {
+  "skin": "#fbc89e",
+  "talk": true
+ },
+ "g01": {
+  "skin": "#f9c299",
+  "talk": true
+ },
+ "g02": {
+  "skin": "#fccfaa",
+  "talk": true
+ },
+ "g03": {
+  "skin": "#fbc99f",
+  "talk": true
+ },
+ "g04": {
+  "skin": "#f4bf98",
+  "talk": true
+ },
+ "g05": {
+  "skin": "#f7ae76",
+  "talk": true
+ },
+ "g06": {
+  "skin": "#facea8",
+  "talk": true
+ },
+ "g07": {
+  "skin": "#f2ab7d",
+  "talk": true
+ },
+ "g08": {
+  "skin": "#fac9a7",
+  "talk": true
+ },
+ "g09": {
+  "skin": "#fbd0af",
+  "talk": true
+ },
+ "g10": {
+  "skin": "#fbc9a1",
+  "talk": true
+ },
+ "g11": {
+  "skin": "#fbc9a4",
+  "talk": true
+ },
+ "g12": {
+  "skin": "#f8bf8e",
+  "talk": true
+ },
+ "g13": {
+  "skin": "#f6bd8f",
+  "talk": true
+ },
+ "g14": {
+  "skin": "#fcc8a1",
+  "talk": true
+ },
+ "g15": {
+  "skin": "#fcc397",
+  "talk": true
+ },
+ "g16": {
+  "skin": "#d18851",
+  "talk": true
+ },
+ "g17": {
+  "skin": "#f9c69c",
+  "talk": true
+ },
+ "g18": {
+  "skin": "#dd9259",
+  "talk": true
+ },
+ "g19": {
+  "skin": "#fabe8d",
+  "talk": true
+ },
+ "g20": {
+  "skin": "#f7c59c",
+  "talk": true
+ },
+ "g21": {
+  "skin": "#f8c29a",
+  "talk": true
+ },
+ "g22": {
+  "skin": "#f9bc90",
+  "talk": true
+ },
+ "g23": {
+  "skin": "#f8ba90",
+  "talk": true
+ },
+ "g24": {
+  "skin": "#fcd2ad",
+  "talk": true
+ },
+ "g25": {
+  "skin": "#facea8",
+  "talk": true
+ },
+ "g26": {
+  "skin": "#fbcfac",
+  "talk": true
+ },
+ "g27": {
+  "skin": "#d18459",
+  "talk": true
+ },
+ "g28": {
+  "skin": "#facca7",
+  "talk": true
+ },
+ "g29": {
+  "skin": "#fac9a3",
+  "talk": true
+ },
+ "g30": {
+  "skin": "#fbcaa0",
+  "talk": true
+ },
+ "g31": {
+  "skin": "#f3c09b",
+  "talk": true
+ },
+ "g32": {
+  "skin": "#fcc99d",
+  "talk": true
+ },
+ "g33": {
+  "skin": "#f6bd89",
+  "talk": true
+ },
+ "g34": {
+  "skin": "#fbc18f",
+  "talk": true
+ },
+ "g35": {
+  "skin": "#f8c7a4",
+  "talk": true
+ },
+ "kirishima": {
+  "skin": "#fcc7a1",
+  "talk": true
+ },
+ "m0": {
+  "skin": "#fdceab",
+  "talk": true
+ },
+ "m1": {
+  "skin": "#facba4",
+  "talk": true
+ },
+ "m2": {
+  "skin": "#fccea9",
+  "talk": true
+ },
+ "m3": {
+  "skin": "#fccea7",
+  "talk": true
+ },
+ "m4": {
+  "skin": "#fbcaa8",
+  "talk": true
+ },
+ "peepo": {
+  "skin": "",
+  "talk": true
+ },
+ "s4_fbob": {
+  "skin": "#fccbaa",
+  "talk": true
+ },
+ "s4_fbraid": {
+  "skin": "#fcc9a7",
+  "talk": true
+ },
+ "s4_fmedium": {
+  "skin": "#fcc7a6",
+  "talk": true
+ },
+ "s4_fpigtails": {
+  "skin": "#fccaa9",
+  "talk": true
+ },
+ "s4_fpixie": {
+  "skin": "#fdcaa5",
+  "talk": true
+ },
+ "s4_fponytail": {
+  "skin": "#fcccab",
+  "talk": true
+ },
+ "s4_fspacebuns": {
+  "skin": "#fdcead",
+  "talk": true
+ },
+ "s4_ftopbun": {
+  "skin": "#fdcdac",
+  "talk": true
+ },
+ "s4_ftwintails": {
+  "skin": "#fcc9ac",
+  "talk": true
+ },
+ "s4_mcrewcut": {
+  "skin": "#fcc199",
+  "talk": true
+ },
+ "s4_mmedium": {
+  "skin": "#fcc49a",
+  "talk": true
+ },
+ "s4_mmessy": {
+  "skin": "#fdc29b",
+  "talk": true
+ },
+ "s4_mreceding": {
+  "skin": "#fcbd93",
+  "talk": true
+ },
+ "s4_msidepart": {
+  "skin": "#fdbc92",
+  "talk": true
+ },
+ "s4_mslickback": {
+  "skin": "#fcc196",
+  "talk": true
+ },
+ "s4_mspiky": {
+  "skin": "#fcc19a",
+  "talk": true
+ },
+ "s5_f": {
+  "skin": "#fccca7",
+  "talk": true
+ },
+ "s5_m": {
+  "skin": "#fcc194",
+  "talk": true
+ },
+ "wojak": {
+  "skin": "#f8cda8",
+  "talk": true
+ }
+}

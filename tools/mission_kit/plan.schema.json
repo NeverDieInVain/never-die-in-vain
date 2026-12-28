@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NDIV custom mission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "title", "map", "seed", "start", "groups", "objectives"],
+  "properties": {
+    "format": {"const": "ndiv.plan.1"},
+    "title": {"type": "string", "pattern": "\\S", "maxLength": 100},
+    "map": {"enum": ["kitayama","asagiri","coast","kunihara","sakaigawa","seawall","sado","takane","dustbowl","dustbowl_flat","hive","hive_naval","ashfall","city_lab","corridor"]},
+    "briefing": {"type": "string", "maxLength": 500},
+    "supply": {
+      "type":"object","additionalProperties":false,"required":["interval_s","at"],
+      "properties":{
+        "interval_s":{"type":"integer","minimum":60,"maximum":86400},
+        "at":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number","minimum":-15920,"maximum":15920}}
+      }
+    },
+    "beta_cap": {"type":"integer","minimum":1,"maximum":10000,"description":"Maximum live BETA across the battlefield, including delayed starting forces."},
+    "events": {"type": "array", "maxItems": 128, "items": {"$ref": "#/$defs/event"}},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+    "start": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["view", "takeover"],
+      "properties": {
+        "view": {"const": "spectator"},
+        "insertion": {"enum": ["ground","orbital"],"description":"Fly Mission can drop an opening flight of eight TSFs on any surface map. Watch begins on the ground."},
+        "takeover": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
+      }
+    },
+    "groups": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/group"}
+    },
+    "objectives": {"type": "array", "items": {"$ref": "#/$defs/objective"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$"},
+    "seconds": {"type": "integer", "minimum": 1, "maximum": 86400},
+    "event": {
+      "type": "object", "additionalProperties": false, "required": ["id","when","action"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "after": {"$ref": "#/$defs/id"},
+        "source": {"$ref": "#/$defs/id"}, "target": {"$ref": "#/$defs/id"},
+        "when": {"enum": ["time","player","enter","loss","lasers","seat","route","destroyed","protected"]},
+        "action": {"enum": ["stage","spawn","signal","move","withdraw","advance","hold","win","lose"]},
+        "point": {"$ref": "#/$defs/location"}, "to": {"$ref": "#/$defs/location"},
+        "value": {"type": "integer", "minimum": 0, "maximum": 86400, "description": "Elapsed seconds, or a casualty percentage for a loss trigger (1 to 100)."},
+        "radius": {"type": "number", "minimum": 1, "maximum": 32000},
+        "text": {"type": "string", "maxLength": 100}, "cue": {"type": "string"},
+        "radio": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "^(?=.*\\S)[^\\r\\n]+$"}
+      }
+    },
+    "slot": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "pilot": {"type": "string", "maxLength": 24, "pattern": "^[^\\n]*$"},
+        "offset": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type":"number","minimum":-8000,"maximum":8000}},
+        "loadout": {"enum": ["STRIKER","VANGUARD","GUNNER"]},
+        "pylons": {"enum": ["cannon","bare","t87","t87sword","dualsword"]},
+        "policy": {"enum": ["engage","guard","silent"]}, "skill": {"enum": ["rookie","regular","veteran"]}
+      }
+    },
+    "location": {
+      "description": "Selected map landmark ID or local [east, south] in metres.",
+      "oneOf": [
+        {"type": "string"},
+        {"type": "array", "minItems": 2, "maxItems": 2,
+         "items": {"type": "number", "minimum": -16000, "maximum": 16000}}
+      ]
+    },
+    "ramp": {
+      "type":"object","additionalProperties":false,"required":["max_alive","add","every"],
+      "properties":{
+        "max_alive":{"type":"integer","minimum":1,"maximum":10000},
+        "add":{"type":"integer","minimum":0,"maximum":10000},
+        "every":{"type":"integer","minimum":1,"maximum":86400},
+        "mix":{"enum":["mixed","light","armoured","tank"],"default":"mixed"},
+        "lasers":{"type":"integer","minimum":0,"maximum":16,"default":0},
+        "laser_from":{"type":"integer","minimum":2,"maximum":86400,"default":4},
+        "forts":{"type":"integer","minimum":0,"maximum":4,"default":0},
+        "fort_from":{"type":"integer","minimum":2,"maximum":86400,"default":8}
+      }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "count", "at", "heading_deg", "formation", "orders"],
+      "properties": {
+        "unit": {"enum": ["mbt","a10","f4","f15","beta_mixed"]},
+        "count": {"type": "integer", "minimum": 1, "description": "A lasers value may not exceed count. Tank and A-10 slots take offset only. A beta_cap must be at least the largest herd count; a herd pool (max_alive plus lasers) is at most 10000."},
+        "at": {"$ref": "#/$defs/location"},
+        "heading_deg": {"type": "number", "minimum": 0, "exclusiveMaximum": 360},
+        "arrival_s": {"type": "integer", "minimum": 0, "maximum": 86400, "default": 0},
+        "reserve": {"type": "boolean"},
+        "lasers": {"type": "integer", "minimum": 0},
+        "ramp": {"$ref":"#/$defs/ramp"},
+        "repeat_s": {"type": "integer", "minimum": 5, "maximum": 86400},
+        "slots": {"type":"object","propertyNames":{"pattern":"^(0|[1-9][0-9]{0,3})$"},"additionalProperties":{"$ref":"#/$defs/slot"}},
+        "formation": {"type": "string"},
+        "spacing_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 8000, "description": "Also at most 8000 / (count - 1): the whole formation spans 8 km at most."},
+        "width_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 8000},
+        "orders": {"type": "array", "items": {"$ref": "#/$defs/order"}}
+      },
+      "dependentRequired": {"ramp":["repeat_s"]},
+      "dependentSchemas": {"repeat_s":{"properties":{"lasers":{"const":0}}}},
+      "if": {"properties": {"unit": {"const": "beta_mixed"}}},
+      "then": {
+        "required": ["width_m"],
+        "properties": {
+          "spacing_m": false, "slots": false,
+          "count": {"maximum": 10000},
+          "formation": {"enum": ["cluster","front","column"]},
+          "orders": {"items": {"properties": {"do": {"enum": ["advance","wait"]}}}}
+        }
+      },
+      "else": {
+        "required": ["spacing_m"],
+        "properties": {
+          "width_m": false, "lasers": false, "repeat_s": false, "ramp": false,
+          "formation": {"enum": ["line","column","wedge","diamond","echelon"]},
+          "orders": {"items": {"properties": {"do": {"enum": ["move","wait","withdraw","hold"]}}}}
+        },
+        "if": {"properties": {"unit": {"enum": ["f4","f15"]}}},
+        "then": {"properties": {"count": {"maximum": 16}}},
+        "else": {"properties": {"count": {"maximum": 128}}}
+      }
+    },
+    "order": {
+      "type": "object", "additionalProperties": false,
+      "required": ["do"],
+      "properties": {
+        "do": {"enum": ["move", "advance", "hold", "wait", "withdraw"]},
+        "seconds": {"$ref": "#/$defs/seconds"},
+        "to": {"$ref": "#/$defs/location"},
+        "via": {"type": "array", "items": {"$ref": "#/$defs/location"}}
+      },
+      "if": {"properties": {"do": {"const": "wait"}}},
+      "then": {"required": ["seconds"], "properties": {"to": false, "via": false}},
+      "else": {
+        "properties": {"seconds": false},
+        "if": {"properties": {"do": {"const": "hold"}}},
+        "then": {"properties": {"to": false, "via": false}},
+        "else": {"required": ["to"]}
+      }
+    },
+    "objective": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "type", "group", "min_alive", "seconds"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "type": {"const": "protect"},
+        "group": {"$ref": "#/$defs/id"},
+        "min_alive": {"type": "integer", "minimum": 1, "description": "At most the group's count. The group must be allied and present at launch (not a reserve or a late arrival)."},
+        "seconds": {"$ref": "#/$defs/seconds"}
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+Edit the FIRST image (a turnaround template) into a head turnaround sheet. Keep the template's canvas, flat grey background, five panels and panel order exactly; draw one head in each panel: FRONT, 3/4 FRONT, SIDE, 3/4 BACK, BACK. All the turned views face screen LEFT.
+
+THE HEAD: the SECOND image is our pilot's head (front / 3/4 / side / 3/4 back / back). Keep her EXACTLY: the same chibi head shape and size, the same face (the same eyes, the same tiny nose, the same small 2-pixel mouth, no blush), the same skin, the same short neck, the same pixel-art style, the same colours, the same position in each panel. Change ONLY her hairstyle, to this:
+a low ponytail: the hair smoothly gathered at the nape into one ponytail that hangs straight down her back to between the shoulder blades, a few short loose strands framing the face, a short straight fringe. NO cowlick: the curled strand on top of the head in the SECOND image is removed, the top of the head is smooth.
+
+The hair is the same brown with the same shading as in the SECOND image. Keep the hair a believable cut for a military pilot. No hair accessories of any colour except plain hair ties in the hair's own darkest brown where the style needs them.
+
+STYLE: crisp chibi pixel art exactly like the SECOND image: chunky clean pixels, a dark 1-pixel outline, 3-tone cel shading lit from the upper left, no gradients, no blur, no anti-aliasing, no dithering noise.
+
+COLOURS: use only these flat colours:
+- outline and lashes: #141019
+- skin: #ffecde (light), #f2cdb4 (base), #d6a88c (shade)
+- hair: #8a5a46 (shine), #644034 (base), #4a2e26 (shade), #2e1c18 (deepest)
+- eyes: iris #2a5fd0 with #12285a dark top and #78a0f0 light bottom, eye white #f2eef4, one white #ffffff highlight
+- mouth: #a87460
+
+LAYOUT (critical): each head is centred in its panel between the dashed guides, at the same size and height as in the SECOND image; the chin sits on the thin BLUE line; a short bare neck goes straight down from under the chin. Long hair may hang down below the chin, but never below the short RED line. Head, neck and hair only: no shoulders, no collar, no clothes.
+
+Do NOT draw: headsets, headbands, ear pieces or any head gear, text, labels, the guide lines themselves, shadows on the background.

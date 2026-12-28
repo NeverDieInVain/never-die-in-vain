@@ -1,0 +1,38 @@
+{
+ "lounge_hub3d_0_table": {
+  "exact_pct": 99.27983940972223,
+  "within4_pct": 99.79861111111111,
+  "within4_or_1px_tie_pct": 99.88747829861111,
+  "max": 226
+ },
+ "lounge_hub3d_1_sofa": {
+  "exact_pct": 90.8671875,
+  "within4_pct": 97.5419921875,
+  "within4_or_1px_tie_pct": 98.68532986111111,
+  "max": 242
+ },
+ "lounge_hub3d_2_north": {
+  "exact_pct": 88.55924479166667,
+  "within4_pct": 95.61957465277777,
+  "within4_or_1px_tie_pct": 99.73687065972221,
+  "max": 225
+ },
+ "lounge_hub3d_3_ne": {
+  "exact_pct": 98.98838975694444,
+  "within4_pct": 99.7431640625,
+  "within4_or_1px_tie_pct": 99.845703125,
+  "max": 237
+ },
+ "lounge_hub3d_4_pool": {
+  "exact_pct": 71.03927951388889,
+  "within4_pct": 89.75726996527777,
+  "within4_or_1px_tie_pct": 99.91558159722223,
+  "max": 225
+ },
+ "lounge_hub3d_5_stairs": {
+  "exact_pct": 86.55729166666667,
+  "within4_pct": 95.96158854166667,
+  "within4_or_1px_tie_pct": 99.28287760416666,
+  "max": 226
+ }
+}

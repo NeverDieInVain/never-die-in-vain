@@ -1,0 +1,11 @@
+{
+ "_retired": "RETIRED 2026-10-25 (the Developer: the satellites track the area, the guns always fire AL and HE): never rolled; a roll naming it flies arty_guns (sortie.json \"retired\"). Kept for reference.",
+ "stage": "arty", "id": "none", "name": "NO ARTILLERY",
+ "about": "The corps guns have been pulled to another sector: no fire on the Laser-class, no guns on the waves at the line, no supply canisters (a hold's only resupply is the convoy). A modifier: no beats of its own.",
+ "guns": false,
+ "entry": {"mode": "any"}, "exit": {"mode": "any"},
+ "facts": [{"en": "NO ARTILLERY", "ja": "砲兵支援なし", "when": "brief"}],
+ "briefing": [{"line": "sj_b_noguns", "title": "FIRE SUPPORT: NONE", "params": ["ARTILLERY"], "cam": {"fit": ["role:battery.guns", "role:nest.sector"], "pad": 900},
+  "do": [{"t": "note", "id": "n_guns", "at": "role:battery.guns", "text": "CORPS GUNS REDEPLOYED\nNO FIRE SUPPORT", "dx": 40, "dy": -40, "col": "red"}]}],
+ "params": [["ARTILLERY", "None: the corps guns are redeployed"]]
+}

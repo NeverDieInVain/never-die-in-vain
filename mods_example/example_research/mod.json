@@ -1,0 +1,8 @@
+{
+	"id": "example_research",
+	"name": "Example: Research Tree",
+	"version": "1.0",
+	"author": "NDIV",
+	"description": "A small research tree with two currencies. Researching CARBINE REFIT opens the Type 87 Compact in the hangar.",
+	"game_version": "0.7"
+}

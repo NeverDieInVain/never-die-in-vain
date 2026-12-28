@@ -1,0 +1,117 @@
+{
+ "_doc": "NAMED LOADOUTS (the Developer 2026-10-20): the standard fits the hangar issues, by name, so a mission, the board or the wardrobe can ask for one (Livery.LOADOUTS / Livery.with_loadout). Each goes on through Livery.apply_loadout (docs/cqb_module.md, 'Hand-carried Type-79'): 'pylons' (Livery.PINTLE_LOADS: what rides the two shoulder pylons; t87sword = the AC Type 87-P on the LEFT pylon, the Type-79 sword on the RIGHT), 'shield' and 'shield_side' (the Type-92 in place of that hand's gun), 'hand_sword' (none | right | left | both | two) or per hand 'hands' ({left / right: gun | shield | sword, grip}): STORM VANGUARD's sword rides its pylon as the Developer defined it; 'hand_sword': 'right' would put it in the hand instead. The hand guns are the AC Type 87 (WeaponMeshes.DEFAULT_RIFLE: the 36 mm and its 120 mm HE barrel, G) in every one. A story flight member's 'loadout' (scripts/story.gd _livery) and a story's 'player_loadout' (Story.persona_of) put one on. Livery codes carry pintle + shield already: nothing new on the wire.",
+ "order": [
+  "gun_sweeper",
+  "heavy_sweeper",
+  "storm_vanguard",
+  "cadet"
+ ],
+ "gun_sweeper": {
+  "name": "GUN SWEEPER",
+  "name_ja": "ガン・スイーパー",
+  "pylons": "t87",
+  "hand_sword": "none",
+  "shield": false,
+  "guns": "AC Type 87 x2 (hands)  +  AC Type 87-P x2 (pylons)",
+  "about": "Four machine guns: a Type 87 in each hand and an 87-P on each pylon. A wall of 36 mm for the small classes, and the Type 87s' 120 mm for anything bigger. Eats ammunition."
+ },
+ "heavy_sweeper": {
+  "name": "HEAVY SWEEPER",
+  "name_ja": "ヘヴィ・スイーパー",
+  "pylons": "ac57",
+  "hand_sword": "none",
+  "shield": false,
+  "guns": "AC Type 87 x2 (hands)  +  57 mm autocannon x2 (pylons)",
+  "about": "Two machine guns in the hands, a 57 mm autocannon on each pylon: armour-piercing slugs that go through Grappler-class and the BETA behind them. The flight's answer to the big ones."
+ },
+ "storm_vanguard": {
+  "name": "STORM VANGUARD",
+  "name_ja": "ストーム・バンガード",
+  "pylons": "t87sword",
+  "hand_sword": "none",
+  "shield": true,
+  "shield_side": "left",
+  "guns": "Type-92 shield (left arm)  +  AC Type 87 (right hand)  +  AC Type 87-P (left pylon)  +  Type-79 sword (right pylon)",
+  "about": "Up front: the Type-92 shield on the left arm and a Type 87 in the right hand, an 87-P on the shield side's pylon and the Type-79 sword on the other. The shield takes the blows meant for the flight."
+ },
+ "cadet": {
+  "name": "CADET",
+  "name_ja": "訓練生",
+  "pylons": "ac57one",
+  "hand_sword": "none",
+  "shield": false,
+  "guns": "AC Type 87 x2 (hands)  +  57 mm autocannon x1 (left pylon; the right pylon bare)",
+  "about": "The simple fit a cadet goes out in: a Type 87 in each hand and one 57 mm autocannon on the left pylon, the right one bare. FIREFLIES' rookies (the Developer 2026-10-20)."
+ },
+ "trainee": {
+  "name": "TRAINEE",
+  "name_ja": "訓練機",
+  "pylons": "bare",
+  "hand_sword": "none",
+  "shield": false,
+  "guns": "AC Type 87 x2 (hands); nothing on the pylons",
+  "about": "The intro's cadets (the Developer 2026-10-25: 'remove their pintle weapons'): a Type 87 in each hand and bare pylons, no sword. Not in the hangar's order (not issued from the wardrobe)."
+ },
+ "cadet_shield": {"name": "CADET (SHIELD)", "name_ja": "訓練生 (盾)", "pylons": "bare", "hand_sword": "none", "shield": true, "shield_side": "left", "guns": "Type-92 shield (left arm)  +  AC Type 87 (right hand); nothing on the pylons", "about": "Hotaru's cooler heads (the Developer 2026-11-06): a Type 87 and the shield, bare pylons. Not in the hangar's order."},
+ "cadet_long": {"name": "CADET (LONG RIFLE)", "name_ja": "訓練生 (長銃)", "pylons": "bare", "hand_sword": "none", "shield": false, "rifle": "t87s", "guns": "AC Type 87 Support (in both hands); nothing on the pylons", "about": "Hotaru's long rifles (the Developer 2026-11-06): the one long gun in both hands, bare pylons, no 120 mm. Not in the hangar's order."},
+ "kurenai_blade": {
+  "name": "COMMANDER",
+  "name_ja": "指揮官機",
+  "pylons": "t87sword",
+  "hand_sword": "none",
+  "shield": false,
+  "guns": "AC Type 87 x2 (hands)  +  AC Type 87-P (left pylon)  +  Type-79 sword (right pylon)",
+  "about": "Kurenai in the intro (the Developer 2026-10-25: 'give her a sword and pintle Mgun'): the pylon machine gun on the left, her Type-79 on the right. Not in the hangar's order."
+ },
+ "sim_shield": {
+  "name": "SIM: SHIELD AND GUN",
+  "name_ja": "訓練：盾と銃",
+  "pylons": "empty",
+  "shield": true,
+  "shield_side": "left",
+  "hand_sword": "none"
+ },
+ "sim_long": {"name": "SIM: SUPPORT GUN", "name_ja": "訓練：支援火器", "pylons": "empty", "shield": false, "rifle": "t87s", "hand_sword": "none"},
+  "sim_sword": {
+  "name": "SIM: SWORD AND GUN",
+  "name_ja": "訓練：長刀と銃",
+  "pylons": "empty",
+  "shield": false,
+  "hand_sword": "right"
+ },
+ "wing_shield": {
+  "name": "WING: SHIELD AND GUN",
+  "name_ja": "僚機：盾と銃",
+  "pylons": "t87",
+  "shield": true,
+  "shield_side": "left",
+  "hand_sword": "none",
+  "guns": "Type-92 shield (left arm)  +  AC Type 87 (right hand)  +  AC Type 87-P x2 (pylons)",
+  "about": "The wing's shield pilots (wing_loadouts, the Developer 2026-11-27): the Type-92 and one Type 87, an 87-P on each pylon. Not in the hangar's order."
+ },
+ "wing_sword": {
+  "name": "WING: SWORD AND GUN",
+  "name_ja": "僚機：長刀と銃",
+  "pylons": "t87",
+  "shield": false,
+  "hand_sword": "right",
+  "guns": "Type-79 sword (right hand)  +  AC Type 87 (left hand)  +  AC Type 87-P x2 (pylons)",
+  "about": "The wing's sword pilot (wing_loadouts, the Developer 2026-11-27): the Type-79 in the right hand from the launch, a Type 87 in the left, an 87-P on each pylon. Not in the hangar's order."
+ },
+ "merc_ace": {
+  "name": "MERC ACE",
+  "name_ja": "傭兵エース",
+  "pylons": "ac57",
+  "shield": false,
+  "hand_sword": "right",
+  "guns": "Type-79 sword (right hand)  +  AC Type 87 (left hand)  +  57 mm autocannon x2 (pylons)",
+  "about": "A hired ace's fit (list item 39, PilotGen.MERC_LOADOUT: Main._slot_loadout): the Type-79 in the right hand from the launch, a Type 87 in the left, a 57 mm autocannon on each pylon for the big ones. Not in the hangar's order."
+ },
+ "wing_loadouts": {
+  "_doc": "THE WING'S OWN LOADOUTS (the Developer 2026-11-27: 'can you give me wingmates their own loadouts now, e.g. maybe two have shield + mgun, one has sword+mgun, one is dual machine gun, all have 2 machine gun pintles'): an AI pilot's fit by its position in the flight (1 the lead .. 4; the other flight's slots 21-24 are positions 1-4), each a loadout key of this file. Livery.wing_loadout / with_wing_loadout; used by Main._slot_loadout (the wing), Story._livery (a story flight's slots 1-4) and OtherWing (a member its 'loadouts' list leaves out). AI only: a human in the slot flies their own hangar's fit. What is set explicitly wins: a mission's 'slot_loadouts', a story member's 'loadout', the other flight's 'loadouts', a debug scene's wing entry (pylons / hands / hand_sword / shield). The same data on every machine: nothing on the wire.",
+  "1": "wing_shield",
+  "2": "wing_shield",
+  "3": "wing_sword",
+  "4": "gun_sweeper"
+ }
+}

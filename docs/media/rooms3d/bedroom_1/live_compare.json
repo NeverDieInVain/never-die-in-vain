@@ -1,0 +1,8 @@
+{
+ "lounge_hub3d_0_mid": {
+  "exact_pct": 99.42892795138889,
+  "within4_pct": 99.8779296875,
+  "within4_or_1px_tie_pct": 99.9677734375,
+  "max": 224
+ }
+}

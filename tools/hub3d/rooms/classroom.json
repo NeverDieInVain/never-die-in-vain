@@ -1,0 +1,302 @@
+{
+ "room": "classroom",
+ "area": "classroom",
+ "about": "The hub's CLASSROOM off the OFFICES corridor: 8 desk seats facing the big screen (LectureProjector), the lectern (E turns the lore page), 4 wall computers (the CRT terminal), the flag. A parallel (oblique) painting: its camera is tools/hub3d/rooms/classroom_cam.py, not cam_solve.py.",
+ "picture": "assets/lounge/hub_classroom_dressed.png",
+ "picture_undressed": "assets/lounge/hub_classroom.png",
+ "dressed": true,
+ "original": "assets/lounge/hub_classroom.png",
+ "layout_file": "assets/lounge/hub/classroom.json",
+ "out": "assets/lounge/rooms3d/classroom",
+ "layout_module": "rooms/classroom_layout.py",
+ "target_sprites": false,
+ "shell_protect": [],
+ "crops": [
+  [
+   "flag + crest",
+   [
+    270,
+    60,
+    480,
+    430
+   ]
+  ],
+  [
+   "lectern + poster + clock",
+   [
+    1060,
+    80,
+    1300,
+    470
+   ]
+  ],
+  [
+   "desks NW",
+   [
+    500,
+    440,
+    720,
+    740
+   ]
+  ],
+  [
+   "desks NE",
+   [
+    850,
+    440,
+    1070,
+    740
+   ]
+  ],
+  [
+   "west computers",
+   [
+    280,
+    420,
+    430,
+    720
+   ]
+  ],
+  [
+   "east computers",
+   [
+    1120,
+    450,
+    1270,
+    720
+   ]
+  ],
+  [
+   "SW plant",
+   [
+    240,
+    690,
+    380,
+    870
+   ]
+  ],
+  [
+   "door",
+   [
+    620,
+    830,
+    920,
+    1024
+   ]
+  ]
+ ],
+ "walk": {
+  "extra_2d": [],
+  "footprint_depth": {
+   "flag": 0.5,
+   "plant_ne": 0.6,
+   "plant_sw": 0.6,
+   "plant_se": 0.6
+  },
+  "drop_footprints": true,
+  "landing": []
+ },
+ "camera_tool": "rooms/classroom_cam.py",
+ "retouch": [
+  {
+   "name": "NE wall panel (poster, clock)",
+   "op": "wall",
+   "rect": [
+    1098,
+    85,
+    1224,
+    192
+   ],
+   "src_x": [
+    1165,
+    1175
+   ],
+   "median": true,
+   "vcols": [
+    [
+     1199,
+     1224,
+     72
+    ]
+   ]
+  },
+  {
+   "name": "floor (desks, computers, planters)",
+   "rect": [
+    282,
+    395,
+    1258,
+    855
+   ],
+   "light": "envelope",
+   "cols": [
+    216,
+    351,
+    486,
+    621,
+    756,
+    891,
+    1026,
+    1161,
+    1296
+   ],
+   "rows": [
+    355,
+    429,
+    503,
+    577,
+    651,
+    725,
+    799,
+    873
+   ],
+   "src": [
+    [
+     351,
+     725,
+     486,
+     799
+    ],
+    [
+     756,
+     725,
+     891,
+     799
+    ],
+    [
+     1026,
+     725,
+     1161,
+     799
+    ]
+   ],
+   "hp": 6
+  }
+ ],
+ "seam_fix": [
+  {
+   "n": 1,
+   "name": "se-planter-ring",
+   "box": [
+    1163,
+    700,
+    95,
+    155
+   ],
+   "kind": "prop-to-shell edge (a lighter notch over the fern's top and a hard step where the new planter's shadow ring met the floor)",
+   "fix": "GPT repaint of the floor and soft shadow round the planter (registered, drift-checked, membrane-blended to the floor round it)",
+   "source": "gpt",
+   "win": [
+    1050,
+    590,
+    256,
+    384
+   ],
+   "mask_png": "assets/lounge/rooms3d/classroom/src/seams/m01_ring_se.png",
+   "what": "The smudge is the plain floor round a steel planter with a fern: light grey-beige floor tiles with thin darker grid lines, with the planter's soft contact shadow on the floor right under and beside it, fading out evenly. Continue the tiles and grid lines exactly; no light patch, no notch, no hard edge round the shadow."
+  },
+  {
+   "n": 2,
+   "name": "sw-planter-ring",
+   "box": [
+    283,
+    698,
+    88,
+    157
+   ],
+   "kind": "prop-to-shell edge (a hard step where the new planter's shadow ring met the floor)",
+   "fix": "GPT repaint of the floor and soft shadow round the planter (registered, drift-checked, membrane-blended)",
+   "source": "gpt",
+   "win": [
+    200,
+    590,
+    256,
+    384
+   ],
+   "mask_png": "assets/lounge/rooms3d/classroom/src/seams/m02_ring_sw.png",
+   "what": "The smudge is the plain floor round a steel planter with a fern: light grey-beige floor tiles with thin darker grid lines, with the planter's soft contact shadow on the floor right under and beside it, fading out evenly. Continue the tiles and grid lines exactly; no light patch, no notch, no hard edge round the shadow. Do NOT redraw the fern, the planter, the computer desk or anything else: they must stay pixel-identical; only the blurry floor round the planter changes."
+  },
+  {
+   "n": 3,
+   "name": "north-wall-foot-blobs-w",
+   "box": [
+    481,
+    394,
+    59,
+    13
+   ],
+   "kind": "earlier edit's patch (a53724af floor fix): dark blotches at the north wall's foot where an orange light spill was painted out",
+   "fix": "each row from the plain wall foot and floor beside it (exact pixels)",
+   "source": "row",
+   "src_x": [
+    556,
+    604
+   ],
+   "mask": [
+    [
+     481,
+     395,
+     541,
+     407
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "north-wall-foot-blob-e",
+   "box": [
+    1000,
+    394,
+    30,
+    13
+   ],
+   "kind": "earlier edit's patch (a53724af floor fix): a dark blotch at the north wall's foot",
+   "fix": "each row from the plain wall foot and floor beside it (exact pixels)",
+   "source": "row",
+   "src_x": [
+    1034,
+    1066
+   ],
+   "mask": [
+    [
+     1001,
+     395,
+     1031,
+     407
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "name": "north-wall-foot-seams",
+   "box": [
+    484,
+    395,
+    46,
+    12
+   ],
+   "kind": "(part of seams 3 and 4: the floor's grid lines up to the wall)",
+   "fix": "the grid lines continued straight up from just below (exact pixels)",
+   "source": "lean",
+   "lean": 0.0,
+   "band": [
+    407,
+    419
+   ],
+   "mask": [
+    [
+     484,
+     395,
+     490,
+     407
+    ],
+    [
+     1023,
+     395,
+     1030,
+     407
+    ]
+   ]
+  }
+ ]
+}

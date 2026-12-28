@@ -1,0 +1,8 @@
+{
+	"name": "TYPE-92 KAI",
+	"about": "Type-92 refit: nine reactive plates",
+	"model": "res://assets/tsf/k89/k89_shield_tex.glb",
+	"albedo": "res://assets/tsf/k89/k89_shield_albedo.png",
+	"style": "plates",
+	"plates": 9
+}

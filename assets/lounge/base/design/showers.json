@@ -1,0 +1,301 @@
+{
+ "room": "showers",
+ "name": "SHOWERS / TOILETS / LAUNDRY",
+ "plan": "base",
+ "face_h": 320,
+ "floor": [
+  [
+   -1220,
+   -1560,
+   1100,
+   500
+  ]
+ ],
+ "props": [
+  {
+   "label": "SHOWER 1",
+   "kind": "use",
+   "rect": [
+    -1200.0,
+    -1560.0,
+    100.0,
+    110.0
+   ],
+   "facing": "S",
+   "height": 210
+  },
+  {
+   "label": "SHOWER 2",
+   "kind": "use",
+   "rect": [
+    -1090.0,
+    -1560.0,
+    100.0,
+    110.0
+   ],
+   "facing": "S",
+   "height": 210
+  },
+  {
+   "label": "SHOWER 3",
+   "kind": "use",
+   "rect": [
+    -980.0,
+    -1560.0,
+    100.0,
+    110.0
+   ],
+   "facing": "S",
+   "height": 210
+  },
+  {
+   "label": "SHOWER 4",
+   "kind": "use",
+   "rect": [
+    -870.0,
+    -1560.0,
+    100.0,
+    110.0
+   ],
+   "facing": "S",
+   "height": 210
+  },
+  {
+   "label": "STALL 1",
+   "kind": "use",
+   "rect": [
+    -740.0,
+    -1560.0,
+    110.0,
+    120.0
+   ],
+   "facing": "S",
+   "height": 210
+  },
+  {
+   "label": "STALL 2",
+   "kind": "use",
+   "rect": [
+    -620.0,
+    -1560.0,
+    110.0,
+    120.0
+   ],
+   "facing": "S",
+   "height": 210
+  },
+  {
+   "label": "STALL 3",
+   "kind": "use",
+   "rect": [
+    -500.0,
+    -1560.0,
+    110.0,
+    120.0
+   ],
+   "facing": "S",
+   "height": 210
+  },
+  {
+   "label": "BASIN 1",
+   "kind": "use",
+   "rect": [
+    -1200.0,
+    -1110.0,
+    70.0,
+    50.0
+   ],
+   "facing": "N",
+   "height": 70
+  },
+  {
+   "label": "BASIN 2",
+   "kind": "use",
+   "rect": [
+    -1120.0,
+    -1110.0,
+    70.0,
+    50.0
+   ],
+   "facing": "N",
+   "height": 70
+  },
+  {
+   "label": "BASIN 3",
+   "kind": "use",
+   "rect": [
+    -1040.0,
+    -1110.0,
+    70.0,
+    50.0
+   ],
+   "facing": "N",
+   "height": 70
+  },
+  {
+   "label": "LOCKERS",
+   "kind": "furn",
+   "rect": [
+    -176.0,
+    -1410.0,
+    56.0,
+    250.0
+   ],
+   "facing": "W",
+   "height": 170
+  },
+  {
+   "label": "bench",
+   "kind": "furn",
+   "rect": [
+    -920.0,
+    -1260.0,
+    300.0,
+    40.0
+   ],
+   "facing": "N",
+   "height": 24
+  },
+  {
+   "label": "LAUNDRY",
+   "kind": "furn",
+   "rect": [
+    -350.0,
+    -1550.0,
+    160.0,
+    60.0
+   ],
+   "facing": "S",
+   "height": 90
+  }
+ ],
+ "decor": [],
+ "zones": [],
+ "keep_clear": [],
+ "signs": [],
+ "doors": [
+  {
+   "id": "quarters",
+   "label": "QUARTERS",
+   "leads": "Quarters",
+   "side": "S",
+   "c": -670,
+   "w": 160,
+   "line": -1060,
+   "h": 230,
+   "heavy": false,
+   "to": "quarters",
+   "to_door": "showers"
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    -850,
+    -1245
+   ],
+   "face": 0.0,
+   "group": "bench"
+  },
+  {
+   "at": [
+    -690,
+    -1245
+   ],
+   "face": 0.0,
+   "group": "bench"
+  }
+ ],
+ "stands": [],
+ "uses": [
+  {
+   "at": [
+    -1150,
+    -1410
+   ],
+   "label": "SHOWER 1",
+   "kind": "use"
+  },
+  {
+   "at": [
+    -1040,
+    -1410
+   ],
+   "label": "SHOWER 2",
+   "kind": "use"
+  },
+  {
+   "at": [
+    -930,
+    -1410
+   ],
+   "label": "SHOWER 3",
+   "kind": "use"
+  },
+  {
+   "at": [
+    -820,
+    -1410
+   ],
+   "label": "SHOWER 4",
+   "kind": "use"
+  },
+  {
+   "at": [
+    -685,
+    -1400
+   ],
+   "label": "STALL 1",
+   "kind": "use"
+  },
+  {
+   "at": [
+    -565,
+    -1400
+   ],
+   "label": "STALL 2",
+   "kind": "use"
+  },
+  {
+   "at": [
+    -445,
+    -1400
+   ],
+   "label": "STALL 3",
+   "kind": "use"
+  },
+  {
+   "at": [
+    -1165,
+    -1150
+   ],
+   "label": "BASIN 1",
+   "kind": "use"
+  },
+  {
+   "at": [
+    -1085,
+    -1150
+   ],
+   "label": "BASIN 2",
+   "kind": "use"
+  },
+  {
+   "at": [
+    -1005,
+    -1150
+   ],
+   "label": "BASIN 3",
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   -670,
+   -1130
+  ]
+ ],
+ "plants": [],
+ "lamps": [],
+ "floor_marks": []
+}

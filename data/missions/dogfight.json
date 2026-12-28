@@ -1,0 +1,33 @@
+{
+ "id": "dogfight",
+ "name": "DOGFIGHT ARENA",
+ "name_ja": "迎撃：所属不明機",
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "simulation": false,
+ "order": 99,
+ "category": "sortie",
+ "_doc": "Dev only (off the board): THE DOGFIGHT ARENA, tools/sortie/gen_dogfight.py. Flown from the PLAYTESTING page.",
+ "sortie": "dogfight",
+ "zone": "takane",
+ "zones": {
+  "takane": 1
+ },
+ "player_wing": "TAKA",
+ "board_art": "res://assets/board/hunt_laser.png",
+ "radio_alias": {
+  "cp_down_four": [
+   "cp_down_four_{flight}",
+   "cp_down_four"
+  ],
+  "signal_lost_04": [
+   "signal_lost_04_{flight}",
+   "signal_lost_04"
+  ],
+  "grief_01a": [
+   "grief_01b"
+  ]
+ },
+ "description": "DOGFIGHT ARENA. TSF against TSF on TAKANE's basin floor, for tuning the fight.",
+ "dev": true
+}

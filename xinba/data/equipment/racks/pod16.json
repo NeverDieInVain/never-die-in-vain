@@ -1,0 +1,46 @@
+{
+  "name": "Type 92 x16",
+  "about": "16 per side | 1000 m | 370 m/s",
+  "order": 20,
+  "requires_tech": "xb_rack_pod16",
+  "model": "res://xinba/mod_assets/ndiv_racks/pod16.tscn",
+  "issued": true,
+  "missiles": 16,
+  "salvo": 1,
+  "salvo_gap": 0.3,
+  "muzzle": [
+    0,
+    1.4,
+    -3.45
+  ],
+  "lock": {
+    "time_s": 0.2,
+    "max_locks": 6,
+    "per_target": 1,
+    "drop_s": 0.5,
+    "tones": true,
+    "priority": [
+      "laser",
+      "destroyer",
+      "grappler",
+      "tank",
+      "tsf",
+      "warrior"
+    ]
+  },
+  "projectile": {
+    "kind": "missile",
+    "speed": 370,
+    "accel": 200,
+    "launch_speed": 40,
+    "turn": 120,
+    "fuel": 5,
+    "arm": 30,
+    "lock_range": 1000,
+    "lock_cone": 10,
+    "radius": 42,
+    "damage": 75,
+    "falloff": 0.5,
+    "smoke": true
+  }
+}

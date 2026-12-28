@@ -1,0 +1,21 @@
+TAKE 01: overall 2/10 | volume+exertion 3/10 | defiance 3/10 | rawness (vocal tear) 2/10 | words yelled fast? no | FAIL | Choppy, theatrical cartoon heroine; zero desperation.
+TAKE 02: overall 2/10 | volume+exertion 3/10 | defiance 3/10 | rawness (vocal tear) 2/10 | words yelled fast? no | FAIL | Segmented phrasing, tame anime voice, holding back.
+TAKE 03: overall 2/10 | volume+exertion 3/10 | defiance 3/10 | rawness (vocal tear) 2/10 | words yelled fast? no | FAIL | Shrill and staccato; sounds like a children's show.
+TAKE 04: overall 2/10 | volume+exertion 3/10 | defiance 3/10 | rawness (vocal tear) 2/10 | words yelled fast? no | FAIL | Artificial pitch drop, sterile cadence, no battle grit.
+TAKE 05: overall 3/10 | volume+exertion 4/10 | defiance 3/10 | rawness (vocal tear) 3/10 | words yelled fast? no | FAIL | Segmented start, elongated screech ends in a breathy sigh.
+TAKE 06: overall 2/10 | volume+exertion 3/10 | defiance 3/10 | rawness (vocal tear) 2/10 | words yelled fast? no | FAIL | Punctuated like a speech, utterly lacking lethal momentum.
+TAKE 07: overall 3/10 | volume+exertion 4/10 | defiance 4/10 | rawness (vocal tear) 3/10 | words yelled fast? no | FAIL | Hammy villain cadence, slow broken rhythm.
+TAKE 08: overall 3/10 | volume+exertion 4/10 | defiance 3/10 | rawness (vocal tear) 3/10 | words yelled fast? no | FAIL | Sluggish delivery; disjointed syllables kill all velocity.
+TAKE 09: overall 3/10 | volume+exertion 4/10 | defiance 4/10 | rawness (vocal tear) 3/10 | words yelled fast? no | FAIL | Louder push, but ruined by the stop-start phrasing.
+TAKE 10: overall 2/10 | volume+exertion 2/10 | defiance 2/10 | rawness (vocal tear) 2/10 | words yelled fast? no | FAIL | Casual reading pacing; lacks all urgency and force.
+TAKE 11: overall 2/10 | volume+exertion 2/10 | defiance 2/10 | rawness (vocal tear) 2/10 | words yelled fast? no | FAIL | Dragged out, whiny pitch drop at the tail end.
+TAKE 12: overall 2/10 | volume+exertion 3/10 | defiance 3/10 | rawness (vocal tear) 2/10 | words yelled fast? no | FAIL | Staccato theater-kid yell, far too clean.
+TAKE 13: overall 2/10 | volume+exertion 3/10 | defiance 3/10 | rawness (vocal tear) 2/10 | words yelled fast? no | FAIL | Timid, choppy delivery topped off with an audible gasp.
+TAKE 14: overall 1/10 | volume+exertion 2/10 | defiance 2/10 | rawness (vocal tear) 1/10 | words yelled fast? no | FAIL | Added grunt at start, sluggish and completely flat.
+TAKE 15: overall 4/10 | volume+exertion 5/10 | defiance 4/10 | rawness (vocal tear) 4/10 | words yelled fast? no | FAIL | Decent volume, but broken into robotic three-part stops.
+TAKE 16: overall 2/10 | volume+exertion 3/10 | defiance 3/10 | rawness (vocal tear) 2/10 | words yelled fast? no | FAIL | Squeaky, cute tone; sounds like a magical mascot.
+TAKE 17: overall 4/10 | volume+exertion 5/10 | defiance 4/10 | rawness (vocal tear) 4/10 | words yelled fast? no | FAIL | Forceful scream, but still fatally segmented at the front.
+TAKE 18: overall 3/10 | volume+exertion 4/10 | defiance 3/10 | rawness (vocal tear) 3/10 | words yelled fast? no | FAIL | High volume, but the stop-start rhythm destroys the charge.
+
+**Pass takes ranked:**
+None pass. Every single take failed to deliver the line in a single, fast, all-out charge, relying instead on theatrical staccato phrasing that doesn't even match REF A.

@@ -1,0 +1,106 @@
+{
+ "room": "hall",
+ "godot_live_1to1_vs_painting": {
+  "exact_pct": 99.7161865234375,
+  "within4_pct": 100.0,
+  "mean_abs": 0.0010740492078993055,
+  "max": 1
+ },
+ "software_render_vs_painting": {
+  "exact_pct": 99.8971939086914,
+  "within4_pct": 99.99332427978516,
+  "mean_abs": 0.0007650587293836805,
+  "max": 21
+ },
+ "live_poses_2d_vs_3d": {
+  "lounge_hub3d_hall_0_bench": {
+   "exact_pct": 95.547,
+   "within4_pct": 98.475,
+   "within4_or_1px_tie_pct": 99.821
+  },
+  "lounge_hub3d_hall_1_table": {
+   "exact_pct": 95.943,
+   "within4_pct": 98.518,
+   "within4_or_1px_tie_pct": 99.84
+  },
+  "lounge_hub3d_hall_2_west": {
+   "exact_pct": 99.373,
+   "within4_pct": 99.838,
+   "within4_or_1px_tie_pct": 99.952
+  },
+  "lounge_hub3d_hall_3_east": {
+   "exact_pct": 99.543,
+   "within4_pct": 99.966,
+   "within4_or_1px_tie_pct": 99.988
+  },
+  "lounge_hub3d_hall_4_lantern": {
+   "exact_pct": 95.661,
+   "within4_pct": 98.378,
+   "within4_or_1px_tie_pct": 99.505
+  },
+  "lounge_hub3d_hall_5_door": {
+   "exact_pct": 89.422,
+   "within4_pct": 97.876,
+   "within4_or_1px_tie_pct": 99.82
+  }
+ },
+ "camera": {
+  "model": "far pinhole (a parallel view's limit): pitch 0, vertical image plane; Godot PROJECTION_FRUSTUM",
+  "px_per_m": 30.660086448570688,
+  "view_down_deg": 37.03050918489048,
+  "ns_edge_slope_rms": 0.0019329251954331994,
+  "ew_rows_rms_px": 1.0812156329971438,
+  "ns_seams_rms_px": 5.854908586880572
+ },
+ "shell": {
+  "gpt_windows_accepted": {
+   "w00": {
+    "gpt": "hub3d-hall-shell-w00-20261017155412.png",
+    "drift_mean": 3.48
+   },
+   "w06": {
+    "gpt": "hub3d-hall-shell-w06b-20261017155409.png",
+    "drift_mean": 3.06
+   },
+   "w07": {
+    "gpt": "hub3d-hall-shell-w07-20261017155412.png",
+    "drift_mean": 2.87
+   },
+   "w08": {
+    "gpt": "hub3d-hall-shell-w08-20261017155412.png",
+    "drift_mean": 2.68
+   },
+   "w01": {
+    "gpt": "hub3d-hall-shell-w01-20261017155654.png",
+    "drift_mean": 4.36
+   },
+   "w02": {
+    "gpt": "hub3d-hall-shell-w02b-20261017160228.png",
+    "drift_mean": 5.32
+   },
+   "w03": {
+    "gpt": "hub3d-hall-shell-w03b-20261017160417.png",
+    "drift_mean": 5.68
+   },
+   "w04": {
+    "gpt": "hub3d-hall-shell-w04b-20261017160553.png",
+    "drift_mean": 5.63
+   },
+   "w05": {
+    "gpt": "hub3d-hall-shell-w05-20261017160908.png",
+    "drift_mean": 6.85
+   }
+  },
+  "hole_px": 329855,
+  "prop_alpha_px": 225786,
+  "shadow_decals": 35,
+  "reconstruction_within4_pct": 100.0,
+  "pulls": {
+   "plant_w": {
+    "scale": 0.9977475498311541,
+    "pixels": 78,
+    "pull_m": 9.018328997190679
+   }
+  }
+ }
+}

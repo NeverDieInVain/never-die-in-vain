@@ -1,0 +1,20 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_brief_shigure. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "kurenai",
+   "en": "Shigure, you were last. The pods are yours tonight, whatever the score.",
+   "ja": "時雨、お前が最後だ。今夜のポッド掃除はお前だ、勝っても負けてもな。",
+   "vo": "i2_brief_shigure_01",
+   "v4_tag": "[gentle]",
+   "say": "しぐれ、お前が最後だ。今夜のポッド掃除はお前だ、勝っても負けてもな。"
+  },
+  {
+   "who": "shigure",
+   "en": "Yes, Captain. Sorry. I was... sorry.",
+   "ja": "はい、大尉。すみません。あの……すみません。",
+   "vo": "i2_brief_shigure_02",
+   "say": "はい、たいい。すみません。あの……すみません。"
+  }
+ ]
+}

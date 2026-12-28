@@ -1,0 +1,513 @@
+{
+ "_doc": "The new intro's simulator bout: radio lines, as data/radio_lines.json 'lines'. Ids st_sim_*, written by tools/intro/gen_sim.py. Voices: node tools/voice/lines.mjs --prefix st_sim_.",
+ "lines": {
+  "st_sim_ku_ceil": {
+   "v4_tag": "[wry]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[dry] [amused]",
+   "ja": "言い忘れたが、上空にはレーザーの天井を設定してある。一番高い建物より上に出た者は、その場で撃墜扱いだ。",
+   "en": "One more thing. There's a simulated laser ceiling just above the tallest building. Climb through it and you're out on the spot."
+  },
+  "st_sim_ku_ready_b": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[firm]",
+   "ja": "時間切れだ。次の合図で始める。",
+   "en": "Time's up. The next word you hear from me starts it."
+  },
+  "st_sim_ku_go_b": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[firm]",
+   "ja": "第二戦、開始。",
+   "en": "Round two. Go."
+  },
+  "st_sim_ku_hold_b": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[amused]",
+   "ja": "そこまでだ。全機、銃を下ろせ。",
+   "en": "That's enough. All machines, guns down."
+  },
+  "st_sim_contact_a_b": {
+   "speaker": "01",
+   "tags": "[urgent] [focused]",
+   "ja": "見えた！ 角を使って、足を止めないで！",
+   "en": "I see them! Use the corners and don't stop moving!"
+  },
+  "st_sim_contact_b_b": {
+   "speaker": "C5",
+   "tags": "[elegant] [polite]",
+   "ja": "また正面からお越しですの？ 少しは学習なさいませ。",
+   "en": "From the front again? Do try learning something."
+  },
+  "st_sim_duel_03_b": {
+   "speaker": "03",
+   "tags": "[playful] [fast]",
+   "ja": "もう一回やる、小枯？ 今度は手加減なしだよ！",
+   "en": "Again, Kogarashi? No holding back this time!",
+   "say": "もう一回やる、こがらし？ 今度は手加減なしだよ！"
+  },
+  "st_sim_duel_c6_b": {
+   "speaker": "C6",
+   "tags": "[energetic] [loud]",
+   "ja": "さっきのは準備運動だよ！ 覚悟しな！",
+   "en": "That last one was a warm-up! Get ready!"
+  },
+  "st_sim_kill_01_b": {
+   "speaker": "01",
+   "tags": "[excited] [firm]",
+   "ja": "新入り、いいよ！ 本当に初めてなの？",
+   "en": "That's it, new kid! Is this really your first time?",
+   "say": "しんいり、いいよ！ 本当に初めてなの？"
+  },
+  "st_sim_kill_03_b": {
+   "speaker": "03",
+   "tags": "[playful] [fast]",
+   "ja": "ちょっと、あたしの分も残しといてよ！",
+   "en": "Hey, leave some for me!"
+  },
+  "st_sim_meout_02_b": {
+   "speaker": "02",
+   "tags": "[deadpan] [dry]",
+   "ja": "新人が落ちた。惜しかったね、たぶん。",
+   "en": "New kid's down. That was close, probably."
+  },
+  "st_sim_meout_c7_b": {
+   "speaker": "C7",
+   "tags": "[warm] [cheerful]",
+   "ja": "新入りさん、お疲れさま！ 晩ごはん、大盛りにしてもらおうね！",
+   "en": "Good effort, new kid! We'll get you a big helping at dinner!",
+   "say": "しんいりさん、お疲れさま！ 晩ごはん、大盛りにしてもらおうね！"
+  },
+  "st_sim_out_01_b": {
+   "speaker": "01",
+   "tags": "[frustrated] [loud]",
+   "ja": "くそっ、ここまで！ みんな、あとは頼んだ！",
+   "en": "Damn it, that's me! It's all on you now!"
+  },
+  "st_sim_out_02_b": {
+   "speaker": "02",
+   "tags": "[deadpan] [dry]",
+   "ja": "ここまでか。眠かったから、ちょうどいいかな。",
+   "en": "That's me finished. I was getting sleepy anyway."
+  },
+  "st_sim_out_03_b": {
+   "speaker": "03",
+   "tags": "[outraged] [fast]",
+   "ja": "ちょっと待って、まだ動けるって！ 動けるのに！",
+   "en": "Hang on, I can still move! I can still move!"
+  },
+  "st_sim_out_c5_b": {
+   "speaker": "C5",
+   "tags": "[elegant] [polite]",
+   "ja": "まあ、面倒ですこと。修理代はどなたに請求しようかしら。",
+   "en": "How tiresome. I wonder who I should send the repair bill to."
+  },
+  "st_sim_out_c6_b": {
+   "speaker": "C6",
+   "tags": "[outraged] [loud]",
+   "ja": "うそでしょ！ 絶対ズルしてる！ 誰かズルしてるって！",
+   "en": "No way! Someone's cheating! Somebody is definitely cheating!"
+  },
+  "st_sim_out_c7_b": {
+   "speaker": "C7",
+   "tags": "[warm] [cheerful]",
+   "ja": "やられちゃったー！ お腹はぺこぺこなのにー！",
+   "en": "Got me! And I'm still so hungry!"
+  },
+  "st_sim_out_c8_b": {
+   "speaker": "C8",
+   "tags": "[nervous] [quiet]",
+   "ja": "す、すみません、ここまでです……",
+   "en": "S-sorry, that's as far as I got."
+  },
+  "st_sim_ku_r1": {
+   "v4_tag": "[amused]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[dry] [amused]",
+   "ja": "スタートラインで一分やる。作戦を相談しろ。回線は両チーム共通だ、全部相手に聞こえるぞ。せいぜい楽しめ。",
+   "en": "You have a minute on the start line to talk it over. Both teams share this channel, so the other side will hear every word. Try to enjoy that."
+  },
+  "st_sim_ku_r2": {
+   "v4_tag": "[wry]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[dry] [amused]",
+   "ja": "第二戦。装備を替えた者もいるな。もう一分やる。今度は頭を使ってみろ。",
+   "en": "Round two, and some of you have swapped. You have another minute. See if you can use your heads this time."
+  },
+  "st_sim_ku_ready": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[firm]",
+   "ja": "時間だ。私の合図で火器を解放する。",
+   "en": "That's your minute. Weapons go live on my word."
+  },
+  "st_sim_01_p1": {
+   "speaker": "01",
+   "tags": "[focused] [firm]",
+   "ja": "よし、聞いて。盾を前にして、全員で真ん中の通りを進むよ。通りから出ないで。当たる距離に入るまで弾を無駄にしないこと。",
+   "en": "All right, listen. We go up the middle together with our shields in front. Stay in the streets, and don't waste rounds until you're close enough to hurt someone."
+  },
+  "st_sim_01_p2": {
+   "speaker": "01",
+   "tags": "[focused] [firm]",
+   "ja": "隼は長刀で東から回って、後ろを取って。月影は長銃で後ろから援護。",
+   "en": "Hayabusa, take your sword round the east side and come at them from behind. Tsukikage, stay back with the long gun and cover us.",
+   "say": "はやぶさは長刀で東から回って、後ろを取って。つきかげは長銃で後ろから援護。"
+  },
+  "st_sim_03_p1": {
+   "speaker": "03",
+   "tags": "[playful] [fast]",
+   "ja": "ひとりで、長刀で、東から回り込み？ やっと分かってくれる人がいた！",
+   "en": "Round the east side, on my own, with a sword? Finally, somebody here understands me."
+  },
+  "st_sim_02_p1": {
+   "speaker": "02",
+   "tags": "[deadpan] [dry]",
+   "ja": "援護はする。真っ二つにされたら、ちゃんと記録しておくね。",
+   "en": "I'll be covering you. If you get cut in half, I'll be sure to make a note of it."
+  },
+  "st_sim_c5_p1": {
+   "speaker": "C5",
+   "tags": "[elegant] [polite]",
+   "ja": "ご丁寧に全部教えてくださって、篝さん。小枯さん、東はあなたにお任せしますわ。顔ではなく長刀で迎えてくださいね。",
+   "en": "How thoughtful of you to announce all that, Kagari. Kogarashi, the east side is yours. Do try to meet her with your sword and not your face.",
+   "say": "ご丁寧に全部教えてくださって、かがりさん。こがらしさん、東はあなたにお任せしますわ。顔ではなく長刀で迎えてくださいね。"
+  },
+  "st_sim_c6_p1": {
+   "speaker": "C6",
+   "tags": "[energetic] [loud]",
+   "ja": "やった、東側！ 隼、そこ動かないでよ、今行くから！",
+   "en": "Yes! The east side! Hayabusa, stay right where you are, I'm coming to get you!",
+   "say": "やった、東側！ はやぶさ、そこ動かないでよ、今行くから！"
+  },
+  "st_sim_c7_p1": {
+   "speaker": "C7",
+   "tags": "[warm] [cheerful]",
+   "ja": "小枯、先に転んだら、晩ごはんもらうからね。",
+   "en": "Kogarashi, if you fall over first, I'm having your dinner.",
+   "say": "こがらし、先に転んだら、晩ごはんもらうからね。"
+  },
+  "st_sim_c8_p1": {
+   "speaker": "C8",
+   "tags": "[nervous] [quiet]",
+   "ja": "あの……向こうにも聞かれたなら、作戦、変えたほうが……すみません。ただ思っただけです。",
+   "en": "Um... now that they've heard us as well, should somebody change the plan? Sorry. Sorry, it was only a thought."
+  },
+  "st_sim_01_ask1": {
+   "speaker": "01",
+   "tags": "[focused] [firm]",
+   "ja": "新入り、ここのポッドは初めてでしょ。だから選ばせてあげる。私の隣につくか、隼と東から回るか。早く決めて。",
+   "en": "New kid, it's your first time in our pods, so it's your pick. Stay at my shoulder, or go round the east side with Hayabusa. Make up your mind quickly.",
+   "say": "しんいり、ここのポッドは初めてでしょ。だから選ばせてあげる。私のとなりにつくか、はやぶさと東から回るか。早く決めて。"
+  },
+  "st_sim_01_mid1": {
+   "speaker": "01",
+   "tags": "[focused] [firm]",
+   "ja": "よし。離れないで、私と同じ目標を撃って。たぶん大丈夫。",
+   "en": "Good. Stay close, shoot what I shoot, and you'll do fine. Probably."
+  },
+  "st_sim_03_east1": {
+   "speaker": "03",
+   "tags": "[playful] [fast]",
+   "ja": "え、私と来るの？ ついてきてよ、それと少しは私にも残しといて！",
+   "en": "Oh, you're coming with me? Try to keep up, and leave some for me!"
+  },
+  "st_sim_c6_east1": {
+   "speaker": "C6",
+   "tags": "[energetic] [loud]",
+   "ja": "二人も来るの？ 最高！ 斬る相手が増えた！",
+   "en": "Two of you? Perfect! More to cut!"
+  },
+  "st_sim_01_q1": {
+   "speaker": "01",
+   "tags": "[focused] [firm]",
+   "ja": "作戦は同じ、ただしもっと固まって。月影は私と前へ。新入りは長刀と銃だから、寄られたら斬っていいよ。私か隼、どっちを援護するか決めて。",
+   "en": "Same plan, but stay closer together. Tsukikage, up front with me. New kid, you've got a sword and a gun now, so if they get close, cut them. Cover me or cover Hayabusa, it's your call.",
+   "say": "作戦は同じ、ただしもっと固まって。つきかげは私と前へ。しんいりは長刀と銃だから、寄られたら斬っていいよ。私かはやぶさ、どっちを援護するか決めて。"
+  },
+  "st_sim_01_mid2": {
+   "speaker": "01",
+   "tags": "[focused] [firm]",
+   "ja": "よし。私の後ろにいて、背中は任せたよ。",
+   "en": "Good. Stay behind me, and keep them off my back."
+  },
+  "st_sim_03_east2": {
+   "speaker": "03",
+   "tags": "[playful] [fast]",
+   "ja": "やった、分かってるね！ 東の角、見ててよ！",
+   "en": "Ha! Finally, someone with taste. Watch the corners on the east side for me!"
+  },
+  "st_sim_me_mid1": {
+   "speaker": "ME",
+   "tags": "[focused]",
+   "ja": "了解、隣につく。",
+   "en": "At your shoulder. Got it.",
+   "say": "了解、となりにつく。"
+  },
+  "st_sim_me_east1": {
+   "speaker": "ME",
+   "tags": "[eager]",
+   "ja": "隼と東へ行く。",
+   "en": "I'll go east with Hayabusa.",
+   "say": "はやぶさと東へ行く。"
+  },
+  "st_sim_me_mid2": {
+   "speaker": "ME",
+   "tags": "[focused]",
+   "ja": "篝、背中は任せて。",
+   "en": "I've got your back, Kagari.",
+   "say": "かがり、背中は任せて。"
+  },
+  "st_sim_me_east2": {
+   "speaker": "ME",
+   "tags": "[excited] [energetic]",
+   "ja": "隼、東側は援護する。",
+   "en": "Hayabusa, I'll cover you on the east side.",
+   "say": "はやぶさ、東側は援護する。"
+  },
+  "st_sim_cb_01": {
+   "speaker": "01",
+   "tags": "[focused] [firm]",
+   "ja": "新入り、角を忘れないで。",
+   "en": "New kid, remember the corners.",
+   "say": "しんいり、角を忘れないで。"
+  },
+  "st_sim_cb_02": {
+   "speaker": "02",
+   "tags": "[deadpan] [dry]",
+   "ja": "近づく時は盾を上げて、新人。記録はまだ取ってるから。",
+   "en": "Shield up when you close, new kid. I'm still making that note."
+  },
+  "st_sim_cb_03": {
+   "speaker": "03",
+   "tags": "[playful] [fast]",
+   "ja": "新入り、さっき言ったこと覚えてるよね。本人には内緒だよ！",
+   "en": "Remember what I told you, new kid. Not a word to you-know-who!",
+   "say": "しんいり、さっき言ったこと覚えてるよね。本人には内緒だよ！"
+  },
+  "st_sim_cb_c6": {
+   "speaker": "C6",
+   "tags": "[energetic] [loud]",
+   "ja": "ちょっと、今の何？ あたしのこと？ 何て言ったの？",
+   "en": "Hey, what was that? Is that about me? What did she tell you?"
+  },
+  "st_sim_03_q1": {
+   "speaker": "03",
+   "tags": "[playful] [fast]",
+   "ja": "また東ね。小枯が曲がり角を覚えたか見てやろっと。",
+   "en": "The east side again, then. Let's see if Kogarashi has learned what a corner is.",
+   "say": "また東ね。こがらしが曲がり角を覚えたか見てやろっと。"
+  },
+  "st_sim_c5_q1": {
+   "speaker": "C5",
+   "tags": "[elegant] [polite]",
+   "ja": "時雨さん、長銃はあなたに。落ち着いて。標的に謝るのはおやめなさいね。",
+   "en": "Shigure, you have the long gun. Take your time, and do try not to apologize to the target.",
+   "say": "しぐれさん、長銃はあなたに。落ち着いて。標的に謝るのはおやめなさいね。"
+  },
+  "st_sim_c8_q1": {
+   "speaker": "C8",
+   "tags": "[nervous] [quiet]",
+   "ja": "やってみます。すみません。あ、はい。",
+   "en": "I'll try. Sorry. I mean, yes."
+  },
+  "st_sim_contact_a": {
+   "speaker": "01",
+   "tags": "[urgent] [focused]",
+   "ja": "前方に敵！ 盾を上げて、止まらないで！",
+   "en": "Contact ahead! Shields up, and keep moving!"
+  },
+  "st_sim_contact_b": {
+   "speaker": "C5",
+   "tags": "[elegant] [polite]",
+   "ja": "いらっしゃいましたわ。予告どおり、時間ぴったりですこと。",
+   "en": "There they are. Right on time, and exactly where they said they'd be."
+  },
+  "st_sim_duel_03": {
+   "speaker": "03",
+   "tags": "[playful] [fast]",
+   "ja": "見つけた、小枯！ 顔も持ってきた？",
+   "en": "Found you, Kogarashi! Did you bring your face?",
+   "say": "見つけた、こがらし！ 顔も持ってきた？"
+  },
+  "st_sim_duel_c6": {
+   "speaker": "C6",
+   "tags": "[energetic] [loud]",
+   "ja": "長刀なら持ってきたよ、今から叩き込んでやる！",
+   "en": "I brought my sword, and I'm about to bring it down on you!"
+  },
+  "st_sim_kill_01": {
+   "speaker": "01",
+   "tags": "[excited] [firm]",
+   "ja": "やるじゃない、新入り！ その調子！",
+   "en": "Nice work, new kid! Keep it up!",
+   "say": "やるじゃない、しんいり！ その調子！"
+  },
+  "st_sim_kill_03": {
+   "speaker": "03",
+   "tags": "[playful] [fast]",
+   "ja": "おっ、新人のくせにやるじゃん！ さっき言ったこと、取り消すよ！",
+   "en": "Hey, the new kid bites! I take back what I said!"
+  },
+  "st_sim_meout_02": {
+   "speaker": "02",
+   "tags": "[deadpan] [dry]",
+   "ja": "新人がやられたよ。ちゃんと記録しておくね。",
+   "en": "The new kid's been hit. I'll be sure to make a note of it."
+  },
+  "st_sim_meout_c7": {
+   "speaker": "C7",
+   "tags": "[warm] [cheerful]",
+   "ja": "ごめんね新入りさん！ 悪気はないの！ おにぎり半分いる？",
+   "en": "Oh, sorry, new kid! Nothing personal! Do you want half a rice ball?",
+   "say": "ごめんねしんいりさん！ 悪気はないの！ おにぎり半分いる？"
+  },
+  "st_sim_out_01": {
+   "speaker": "01",
+   "tags": "[frustrated] [loud]",
+   "ja": "やられた！ 私抜きで負けたら許さないから！",
+   "en": "I'm out! Don't you dare lose this without me!"
+  },
+  "st_sim_out_02": {
+   "speaker": "02",
+   "tags": "[deadpan] [dry]",
+   "ja": "やられた。誰か記録しといて。",
+   "en": "I'm out. Somebody make a note of it."
+  },
+  "st_sim_out_03": {
+   "speaker": "03",
+   "tags": "[outraged] [fast]",
+   "ja": "えっ、嘘！ 今のなし！ 判定おかしいって！",
+   "en": "What? No! That didn't count! I want that looked at!"
+  },
+  "st_sim_out_c5": {
+   "speaker": "C5",
+   "tags": "[elegant] [polite]",
+   "ja": "あら。なんて見苦しい。このことは他言無用ですわ。",
+   "en": "Oh. How very undignified. We shall not speak of this."
+  },
+  "st_sim_out_c6": {
+   "speaker": "C6",
+   "tags": "[outraged] [loud]",
+   "ja": "壊れてる！ シミュレーター壊れてるって！ あたしの機体がこんな倒れ方するわけない！",
+   "en": "It's broken! The simulator's broken! My machine would never fall over like that!"
+  },
+  "st_sim_out_c7": {
+   "speaker": "C7",
+   "tags": "[warm] [cheerful]",
+   "ja": "あー、あたしは終わり！ みんな、晩ごはんの席取っといて！",
+   "en": "Oh, that's me done! Save me a seat at dinner, everyone!"
+  },
+  "st_sim_out_c8": {
+   "speaker": "C8",
+   "tags": "[nervous] [quiet]",
+   "ja": "やられました……みんな、本当にすみません……",
+   "en": "I'm out. I'm so sorry, everyone. I'm sorry."
+  },
+  "st_sim_won_01": {
+   "speaker": "01",
+   "tags": "[focused] [firm]",
+   "ja": "まず一勝。調子に乗らないで、まだ終わってないよ。",
+   "en": "That's one to us. Don't let it go to your heads, it isn't over."
+  },
+  "st_sim_won_c5": {
+   "speaker": "C5",
+   "tags": "[elegant] [polite]",
+   "ja": "礼儀として譲って差し上げただけですわ、篝さん。次はありません。",
+   "en": "We were merely being polite, Kagari. That ends now.",
+   "say": "礼儀として譲って差し上げただけですわ、かがりさん。次はありません。"
+  },
+  "st_sim_lost_c5": {
+   "speaker": "C5",
+   "tags": "[elegant] [polite]",
+   "ja": "ありがとう、篝さん。もう少しで勝負になるところでしたわ。",
+   "en": "Thank you, Kagari. That was very nearly a contest.",
+   "say": "ありがとう、かがりさん。もう少しで勝負になるところでしたわ。"
+  },
+  "st_sim_lost_03": {
+   "speaker": "03",
+   "tags": "[playful] [fast]",
+   "ja": "今のはわざと勝たせたの。みんな見てたよね？ わざとだよね？",
+   "en": "We let them have that one. Everyone saw us let them have that one, right?"
+  },
+  "st_sim_tie_ku": {
+   "v4_tag": "[wry]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[dry] [amused]",
+   "ja": "引き分けだ。誰も何も勝ち取っていない。もう一度。",
+   "en": "A draw. Nobody has earned anything. Go again."
+  },
+  "st_sim_ku_go": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[firm]",
+   "ja": "シミュレーター起動。始めろ。",
+   "en": "Simulator live. Begin."
+  },
+  "st_sim_ku_hold": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[amused]",
+   "ja": "そこまで。全機、停止。",
+   "en": "That's the round. All machines, hold."
+  },
+  "st_sim_03_r1": {
+   "speaker": "03",
+   "tags": "[playful] [fast]",
+   "ja": "よーし、白鷺の顔に一発お見舞いしてやろっと！",
+   "en": "Right, I'm going to put one straight between Shirasagi's eyes!",
+   "say": "よーし、しらさぎの顔に一発お見舞いしてやろっと！"
+  },
+  "st_sim_c5_r1": {
+   "speaker": "C5",
+   "tags": "[elegant] [polite]",
+   "ja": "はやぶささん、全部聞こえていますよ。回線が開いているのはご存じ？",
+   "en": "We can hear you, Hayabusa. You do realize this is an open channel?"
+  },
+  "st_sim_01_r1": {
+   "speaker": "01",
+   "tags": "[focused] [firm]",
+   "ja": "長距離で撃っても弾が跳ねるだけだよ！ 通りを使って距離を詰めて！",
+   "en": "You're only bouncing rounds off them from out here! Use the streets and get in close!"
+  },
+  "st_sim_c6_r1": {
+   "speaker": "C6",
+   "tags": "[energetic] [loud]",
+   "ja": "突撃ーっ！ 作戦なら、今やってるこれだよ！",
+   "en": "Charge! The plan? This is the plan!"
+  },
+  "st_sim_c8_r1": {
+   "speaker": "C8",
+   "tags": "[nervous] [quiet]",
+   "ja": "すみません、すみません、撃ちます、すみません！",
+   "en": "Sorry, sorry, I'm firing now, sorry!"
+  },
+  "st_sim_02_r2": {
+   "speaker": "02",
+   "tags": "[deadpan] [dry]",
+   "ja": "盾か。重いね。誰か斬りかかってきたら、その人のせいってことで。",
+   "en": "A shield, then. It's heavy. If someone runs into it, that's their own fault."
+  },
+  "st_sim_c7_r2": {
+   "speaker": "C7",
+   "tags": "[warm] [cheerful]",
+   "ja": "負けたチームのおごりって話、まだ有効だよね？ お腹すいた！",
+   "en": "The losers are still buying dinner, aren't they? I'm starving!"
+  },
+  "st_sim_c6_r2": {
+   "speaker": "C6",
+   "tags": "[energetic] [loud]",
+   "ja": "長刀は誰にも渡さないよ！ 全部まとめて真っ二つにしてやる！",
+   "en": "Nobody's getting this sword off me! I'm cutting the whole lot of you in half!"
+  },
+  "st_sim_03_r2": {
+   "speaker": "03",
+   "tags": "[playful] [fast]",
+   "ja": "小枯、それ毎回言ってるよね。で、毎回転んでる。",
+   "en": "You say that every time, Kogarashi, and every time you fall over.",
+   "say": "こがらし、それ毎回言ってるよね。で、毎回転んでる。"
+  }
+ }
+}

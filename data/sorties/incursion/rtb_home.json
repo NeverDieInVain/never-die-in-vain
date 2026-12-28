@@ -1,0 +1,134 @@
+{
+ "stage": "rtb",
+ "id": "home",
+ "name": "RTB",
+ "about": "Home to the forward pad down the south road (the debrief's wind-down). rtb_abort: out of fuel, out of rounds or ordered out before the count.",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any"
+ },
+ "beats": [
+  {
+   "id": "rtb_home",
+   "objective": "RTB",
+   "key": "FOLLOW TAKA-1 - F: FORMATION LOCK - BACKSPACE: SKIP TO THE DEBRIEF",
+   "waypoint": "home",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "plan",
+    "to": "home",
+    "via": [
+     "role:rtb.this.back"
+    ],
+    "speed": 140.0,
+    "agl": 14.0,
+    "end": "land"
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "winddown",
+     30.0,
+     45.0
+    ],
+    [
+     1.0,
+     "say",
+     "st_sj_01_rtb"
+    ]
+   ],
+   "until": {
+    "winddown": true,
+    "t": 90.0
+   },
+   "next": "rtb_end"
+  },
+  {
+   "id": "rtb_end",
+   "objective": "RTB",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "home",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "plan",
+    "to": "home",
+    "via": [
+     "role:rtb.this.back"
+    ],
+    "speed": 140.0,
+    "agl": 14.0,
+    "end": "land"
+   },
+   "cues": [
+    [
+     0.0,
+     "end_sortie",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "rtb_abort",
+   "objective": "ABORT - RTB",
+   "key": "FOLLOW TAKA-1, HOME - BACKSPACE: SKIP TO THE DEBRIEF",
+   "waypoint": "home",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "plan",
+    "to": "home",
+    "via": [
+     "role:rtb.this.back"
+    ],
+    "speed": 140.0,
+    "agl": 14.0,
+    "end": "land"
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "mark_end",
+     "X"
+    ],
+    [
+     0.0,
+     "winddown",
+     30.0,
+     45.0
+    ],
+    [
+     0.5,
+     "urgent",
+     "st_in_cp_abort"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_in_03_abort"
+    ]
+   ],
+   "until": {
+    "winddown": true,
+    "t": 90.0
+   },
+   "next": "rtb_end"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "edge_pixels": 31229,
+ "median_px": 0.0,
+ "p90_px": 3.0,
+ "within1_pct": 82.41057990969932,
+ "within2_pct": 88.1360274104198,
+ "groups": {
+  "east": {
+   "pixels": 2781,
+   "median_px": 0.0,
+   "p90_px": 2.0,
+   "within1_pct": 85.79647608773823,
+   "within2_pct": 92.08917655519598
+  },
+  "mess": {
+   "pixels": 2241,
+   "median_px": 0.0,
+   "p90_px": 3.196899890899658,
+   "within1_pct": 73.71709058456047,
+   "within2_pct": 84.02498884426596
+  },
+  "north": {
+   "pixels": 6308,
+   "median_px": 0.0,
+   "p90_px": 2.0,
+   "within1_pct": 85.5580215599239,
+   "within2_pct": 90.82117945466075
+  },
+  "props": {
+   "pixels": 4991,
+   "median_px": 0.0,
+   "p90_px": 2.0,
+   "within1_pct": 85.53396113003406,
+   "within2_pct": 91.64496092967342
+  },
+  "sofa": {
+   "pixels": 2292,
+   "median_px": 0.0,
+   "p90_px": 4.0,
+   "within1_pct": 74.52006980802793,
+   "within2_pct": 80.41012216404887
+  },
+  "south": {
+   "pixels": 5501,
+   "median_px": 0.0,
+   "p90_px": 8.0,
+   "within1_pct": 76.51336120705326,
+   "within2_pct": 81.8214870023632
+  },
+  "stairs": {
+   "pixels": 3491,
+   "median_px": 0.0,
+   "p90_px": 1.0,
+   "within1_pct": 97.30736178745344,
+   "within2_pct": 99.28387281581209
+  },
+  "west": {
+   "pixels": 3624,
+   "median_px": 0.0,
+   "p90_px": 4.0,
+   "within1_pct": 75.0,
+   "within2_pct": 81.87086092715232
+  }
+ }
+}

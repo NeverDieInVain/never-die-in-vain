@@ -1,0 +1,38 @@
+{
+ "_doc": "Where this type's flight lands when a GAME OPERATION starts with an ORBITAL DROP (scripts/custom_missions/variant.gd landing).",
+ "join_running": true,
+ "orbital": {
+  "zones": {
+   "kitayama": {
+    "at": [
+     -274,
+     2950
+    ],
+    "face": [
+     -300,
+     1950
+    ]
+   },
+   "coast": {
+    "at": [
+     -3130,
+     -458
+    ],
+    "face": [
+     -2000,
+     -450
+    ]
+   },
+   "sakaigawa": {
+    "at": [
+     1391,
+     -77
+    ],
+    "face": [
+     350,
+     0
+    ]
+   }
+  }
+ }
+}

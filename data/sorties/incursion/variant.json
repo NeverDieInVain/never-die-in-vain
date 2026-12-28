@@ -1,0 +1,17 @@
+{
+ "_doc": "Where this type's flight lands when a GAME OPERATION starts with an ORBITAL DROP (scripts/custom_missions/variant.gd landing).",
+ "orbital": {
+  "zones": {
+   "kunihara": {
+    "at": [
+     -1945,
+     4850
+    ],
+    "face": [
+     -900,
+     3900
+    ]
+   }
+  }
+ }
+}

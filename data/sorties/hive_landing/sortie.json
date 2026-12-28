@@ -1,0 +1,4350 @@
+{
+ "_doc": "OPERATION: BEACHHEAD (docs/missions/hive_landing_design.md): the naval Hive landing, phase 1, on THE HIVE (COAST). Written by tools/sortie/gen_hive_landing.py: edit that and re-run it.",
+ "id": "hive_landing",
+ "stages": [
+  {
+   "id": "start",
+   "name": "OFF THE CARRIER",
+   "variants": [
+    "carrier"
+   ]
+  },
+  {
+   "id": "beach",
+   "name": "THE BEACHHEAD",
+   "variants": [
+    "armour",
+    "guns",
+    "damaged"
+   ]
+  },
+  {
+   "id": "supply",
+   "name": "THE RESTOCK",
+   "variants": [
+    "drop"
+   ]
+  },
+  {
+   "id": "push",
+   "name": "THE DRIFT MOUTH",
+   "variants": [
+    "front",
+    "flank",
+    "counter"
+   ]
+  },
+  {
+   "id": "rtb",
+   "name": "BACK TO THE SHIP",
+   "variants": [
+    "fleet"
+   ]
+  }
+ ],
+ "abort_stages": [
+  "start",
+  "beach",
+  "supply",
+  "push"
+ ],
+ "objective": {
+  "kind": "hold",
+  "group": "gate",
+  "_doc": "Done when the drift mouth is held to the end (the cue hunt_done)."
+ },
+ "generic_alias": {},
+ "weathers": {
+  "clear": 3,
+  "overcast": 3,
+  "dusk": 1,
+  "rain": 1
+ },
+ "story": {
+  "title": "TAKA FLIGHT",
+  "flight_name": "TAKA",
+  "debrief_title": "BEACHHEAD",
+  "player_label": "04",
+  "sortie": true,
+  "player_spot": [
+   0.0,
+   0.0
+  ],
+  "beta_speed": 1.0,
+  "radio_tail": 0.35,
+  "queue_expire": 25.0,
+  "death_debrief": 9.0,
+  "death_cams": true,
+  "flight": [],
+  "flight_slots": {
+   "01": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "02": [
+    -80.0,
+    0.0,
+    70.0
+   ],
+   "03": [
+    80.0,
+    0.0,
+    70.0
+   ]
+  },
+  "flight_flanks": {
+   "01": [
+    0.0,
+    0.0,
+    -40.0
+   ],
+   "02": [
+    -90.0,
+    0.0,
+    10.0
+   ],
+   "03": [
+    90.0,
+    0.0,
+    10.0
+   ]
+  },
+  "laser_far": {
+   "from": 8000.0,
+   "min_elev_deg": 0.07,
+   "earth_k": 1.333
+  },
+  "follow": {
+   "who": "01",
+   "r": 900.0,
+   "back_r": 400.0,
+   "after": 8.0,
+   "every": 12.0,
+   "forgive": 60.0,
+   "say": [
+    "st_sj_01_form_a",
+    "st_sj_01_form_b",
+    "st_sj_01_form_c"
+   ],
+   "slave": {
+    "say": "st_sj_01_slave",
+    "release": "",
+    "label": "TAKA 01",
+    "min": 6.0,
+    "max": 40.0,
+    "hold": 1.5
+   }
+  },
+  "success_endings": [
+   "L",
+   "S",
+   "F"
+  ],
+  "_success_doc": "Story-side endings (the grade is MissionStatus's from Evac.objective_done and the losses): L the last convoy escorted (out or lost), S the ships sailed, F held then fell back. X: withdrawn before the evacuation was done (the town abandoned). Dying is dying.",
+  "plan_labels": {},
+  "air_start": true,
+  "carrier_start": {
+   "at": [
+    0,
+    12600
+   ],
+   "heading": 0,
+   "launch_side": "bow",
+   "hangar": 25.0,
+   "hold": 75.0,
+   "deck": [
+    [
+     0.5,
+     "sfx",
+     "carrier_gq",
+     -2.0
+    ],
+    [
+     1.0,
+     "fleet_fire",
+     true
+    ],
+    [
+     1.0,
+     "front_life",
+     true
+    ],
+    [
+     1.0,
+     "ally_spawn",
+     "a6"
+    ],
+    [
+     1.0,
+     "ally_spawn",
+     "a6_far"
+    ],
+    [
+     1.0,
+     "ally_spawn",
+     "a10"
+    ],
+    [
+     1.0,
+     "fleet_forts",
+     [
+      600,
+      4800
+     ],
+     5200.0,
+     0.35
+    ],
+    [
+     1.0,
+     "army_net",
+     "fleet",
+     0.25
+    ],
+    [
+     1.5,
+     "ally_order",
+     "a6_gate",
+     "go",
+     [
+      2220,
+      3050
+     ]
+    ],
+    [
+     1.5,
+     "music",
+     "res://audio/music/radio_static.mp3",
+     0.0,
+     0.0,
+     202.0,
+     0.0,
+     5.0
+    ],
+    [
+     2.2,
+     "sfx",
+     "carrier_pipe",
+     -4.0
+    ],
+    [
+     3.0,
+     "say",
+     "st_hl_sc_hangar"
+    ],
+    [
+     10.0,
+     "say",
+     "st_hl_02_hangar"
+    ],
+    [
+     16.8,
+     "say",
+     "st_hl_03_hangar"
+    ],
+    [
+     19.2,
+     "sfx",
+     "carrier_pipe",
+     -4.0
+    ],
+    [
+     20.0,
+     "ally_order",
+     "a10",
+     "go",
+     [
+      -650,
+      7700
+     ]
+    ],
+    [
+     20.0,
+     "say",
+     "st_hl_sc_elevators"
+    ],
+    [
+     27.0,
+     "say",
+     "st_hl_01_hangar"
+    ],
+    [
+     34.0,
+     "say",
+     "st_hl_02_hive1"
+    ],
+    [
+     41.0,
+     "say",
+     "st_hl_03_hive1"
+    ],
+    [
+     45.0,
+     "say",
+     "st_hl_01_hive1"
+    ],
+    [
+     52.0,
+     "say",
+     "st_hl_02_deck"
+    ],
+    [
+     55.0,
+     "say",
+     "st_hl_01_deck"
+    ],
+    [
+     59.5,
+     "sfx",
+     "carrier_gq",
+     -3.0
+    ],
+    [
+     61.2,
+     "sfx",
+     "carrier_pipe",
+     -4.0
+    ],
+    [
+     62.0,
+     "say",
+     "st_hl_sc_launch"
+    ],
+    [
+     68.5,
+     "say",
+     "st_hl_01_launch"
+    ]
+   ],
+   "feed": {
+    "title": "DATALINK  4TH AMPHIBIOUS BN  BEACH FEED",
+    "shots": [
+     {
+      "label": "LANDING CRAFT LCU-2  BOW CAM",
+      "eye": [
+       -200,
+       9300,
+       18
+      ],
+      "look": [
+       -300,
+       7700,
+       12
+      ],
+      "fov": 32.0,
+      "drift": 5.0
+     },
+     {
+      "label": "WADATSUMI-1  HELMET CAM",
+      "follow": "a6",
+      "fov": 55.0
+     },
+     {
+      "label": "OBS DRONE  STRAND WEST",
+      "eye": [
+       -1500,
+       8350,
+       70
+      ],
+      "look": [
+       -1000,
+       7650,
+       0
+      ],
+      "fov": 46.0,
+      "drift": 8.0
+     },
+     {
+      "label": "WADATSUMI-4  HELMET CAM",
+      "follow": "a6",
+      "fov": 55.0
+     },
+     {
+      "label": "OBS DRONE  STRAND EAST",
+      "eye": [
+       1600,
+       8250,
+       60
+      ],
+      "look": [
+       950,
+       7600,
+       0
+      ],
+      "fov": 46.0,
+      "drift": -8.0
+     },
+     {
+      "label": "OBS DRONE  THE BLUFF",
+      "eye": [
+       300,
+       7500,
+       110
+      ],
+      "look": [
+       0,
+       6600,
+       0
+      ],
+      "fov": 50.0,
+      "drift": 10.0
+     }
+    ]
+   },
+   "escort": {
+    "to": [
+     6500,
+     6900
+    ]
+   },
+   "model": "tsf_carrier",
+   "mode": "",
+   "second_first": true
+  },
+  "fleet": {
+   "carrier": [
+    0,
+    12600,
+    0
+   ],
+   "battleships": [
+    [
+     -2400,
+     10900,
+     90,
+     11
+    ],
+    [
+     2500,
+     11100,
+     90,
+     12
+    ],
+    [
+     -10200,
+     10600,
+     90,
+     13
+    ],
+    [
+     10600,
+     10700,
+     90,
+     14
+    ]
+   ],
+   "carriers": [
+    [
+     -6800,
+     13600,
+     0
+    ],
+    [
+     7400,
+     13900,
+     0
+    ],
+    [
+     -3300,
+     10150,
+     90,
+     true
+    ]
+   ],
+   "escorts": [
+    [
+     -1300,
+     11500,
+     30,
+     11
+    ],
+    [
+     1500,
+     13900,
+     180,
+     12
+    ],
+    [
+     -4300,
+     12300,
+     90,
+     13
+    ],
+    [
+     4600,
+     12500,
+     90,
+     14
+    ],
+    [
+     -8800,
+     12000,
+     80,
+     11
+    ],
+    [
+     9300,
+     12100,
+     100,
+     12
+    ]
+   ],
+   "bombard": {
+    "ships": [
+     0,
+     1
+    ],
+    "at": [
+     [
+      0,
+      6700
+     ],
+     [
+      -900,
+      6500
+     ],
+     [
+      900,
+      6600
+     ],
+     [
+      0,
+      6300
+     ]
+    ]
+   },
+   "far_bombard": {
+    "ships": [
+     2,
+     3
+    ],
+    "at": [
+     [
+      -10500,
+      7000
+     ],
+     [
+      -11000,
+      6600
+     ],
+     [
+      -9900,
+      6800
+     ],
+     [
+      11000,
+      7000
+     ],
+     [
+      10600,
+      6600
+     ],
+     [
+      11400,
+      6800
+     ]
+    ]
+   },
+   "damage": {
+    "far_lasers": [
+     [
+      -9000,
+      3500
+     ],
+     [
+      9500,
+      3600
+     ],
+     [
+      -6000,
+      1500
+     ],
+     [
+      6500,
+      1800
+     ],
+     [
+      -12000,
+      4500
+     ],
+     [
+      12500,
+      4400
+     ]
+    ],
+    "seed": 77
+   }
+  }
+ },
+ "mission": {
+  "zone": "hive_naval",
+  "weather": "clear",
+  "player_wing": "TAKA",
+  "generated_wing": true,
+  "propellant_capacity": 100.0,
+  "steps": [
+   "OFF THE CARRIER",
+   "THE BEACHHEAD",
+   "THE RESTOCK",
+   "THE DRIFT MOUTH",
+   "BACK TO THE SHIP"
+  ],
+  "briefer": {
+   "name": "COL. KUZE",
+   "portrait": "hq"
+  },
+  "params": [
+   [
+    "FLIGHT",
+    "Taka Flight: eight TSF in two elements of four (Taka 1-4, Taka 5-8), off the carrier"
+   ],
+   [
+    "PROPELLANT",
+    "One tank to the beachhead. The fleet fires supply canisters onto it: open one before the push"
+   ],
+   [
+    "CHAFF",
+    "1 load per pilot (Y)"
+   ]
+  ],
+  "_formations_doc": "THE STRAND and THE BLUFF: BETA already ashore (awake: they come for the flight as it lands); THE APRON'S LASER-CLASS (their sight lines reach the water: the low ceiling on the run in); the rolled second group (lz); the director's pool parks beyond the Hive. The push variants add the drift mouth's own.",
+  "formations": [
+   {
+    "group": "apron",
+    "at": [
+     1600,
+     3700
+    ],
+    "rx": 160.0,
+    "rz": 110.0,
+    "count": 90,
+    "lasers": 8,
+    "laser_spread": 70.0,
+    "asleep": true,
+    "lurk": true,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   },
+   {
+    "group": "lz",
+    "at": [
+     -2300,
+     3300
+    ],
+    "rx": 140.0,
+    "rz": 100.0,
+    "count": 70,
+    "lasers": 6,
+    "laser_spread": 60.0,
+    "asleep": true,
+    "lurk": true,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   },
+   {
+    "group": "bluff",
+    "at": [
+     -1800,
+     6550
+    ],
+    "rx": 1000.0,
+    "rz": 480.0,
+    "count": 120,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "bluff",
+    "at": [
+     1800,
+     6550
+    ],
+    "rx": 1000.0,
+    "rz": 480.0,
+    "count": 120,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "bluff",
+    "at": [
+     0,
+     6400
+    ],
+    "rx": 900.0,
+    "rz": 400.0,
+    "count": 120,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "bluff",
+    "at": [
+     -247,
+     6625
+    ],
+    "rx": 111.0,
+    "rz": 87.4,
+    "count": 66,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "bluff",
+    "at": [
+     454,
+     6306
+    ],
+    "rx": 119.2,
+    "rz": 98.3,
+    "count": 50,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "bluff",
+    "at": [
+     -2110,
+     6407
+    ],
+    "rx": 128.1,
+    "rz": 94.5,
+    "count": 33,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "bluff",
+    "at": [
+     -2382,
+     6984
+    ],
+    "rx": 135.8,
+    "rz": 93.0,
+    "count": 51,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "strand",
+    "at": [
+     -1500,
+     7650
+    ],
+    "rx": 1100.0,
+    "rz": 320.0,
+    "count": 130,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "strand",
+    "at": [
+     1900,
+     7650
+    ],
+    "rx": 1100.0,
+    "rz": 320.0,
+    "count": 130,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "strand",
+    "at": [
+     67,
+     7761
+    ],
+    "rx": 95.1,
+    "rz": 68.4,
+    "count": 60,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "strand",
+    "at": [
+     -451,
+     7550
+    ],
+    "rx": 122.2,
+    "rz": 91.0,
+    "count": 66,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "strand",
+    "at": [
+     502,
+     7763
+    ],
+    "rx": 95.2,
+    "rz": 84.8,
+    "count": 34,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     -2926,
+     6213
+    ],
+    "rx": 221.5,
+    "rz": 116.4,
+    "count": 18,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     -2325,
+     6440
+    ],
+    "rx": 173.3,
+    "rz": 153.0,
+    "count": 24,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     972,
+     6259
+    ],
+    "rx": 200.3,
+    "rz": 133.1,
+    "count": 20,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     2978,
+     6176
+    ],
+    "rx": 244.6,
+    "rz": 132.5,
+    "count": 12,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     -1809,
+     6627
+    ],
+    "rx": 246.0,
+    "rz": 120.8,
+    "count": 17,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     -1698,
+     7111
+    ],
+    "rx": 245.8,
+    "rz": 158.9,
+    "count": 20,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     -866,
+     6387
+    ],
+    "rx": 249.0,
+    "rz": 109.8,
+    "count": 25,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     1410,
+     7649
+    ],
+    "rx": 179.7,
+    "rz": 156.4,
+    "count": 22,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     1378,
+     6368
+    ],
+    "rx": 179.7,
+    "rz": 110.5,
+    "count": 22,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     -983,
+     6635
+    ],
+    "rx": 218.2,
+    "rz": 158.8,
+    "count": 18,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     2767,
+     7855
+    ],
+    "rx": 231.1,
+    "rz": 126.6,
+    "count": 27,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     274,
+     7281
+    ],
+    "rx": 177.4,
+    "rz": 164.0,
+    "count": 13,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     608,
+     7321
+    ],
+    "rx": 195.9,
+    "rz": 163.3,
+    "count": 13,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     895,
+     7884
+    ],
+    "rx": 200.9,
+    "rz": 156.6,
+    "count": 15,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     -331,
+     7498
+    ],
+    "rx": 170.6,
+    "rz": 114.0,
+    "count": 20,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     -145,
+     6946
+    ],
+    "rx": 185.0,
+    "rz": 130.6,
+    "count": 24,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     -2172,
+     7377
+    ],
+    "rx": 247.6,
+    "rz": 154.6,
+    "count": 23,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "landing",
+    "at": [
+     -1471,
+     7454
+    ],
+    "rx": 248.7,
+    "rz": 129.2,
+    "count": 27,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.76,
+     "warrior": 0.05,
+     "grappler": 0.19
+    }
+   },
+   {
+    "group": "beach_l",
+    "at": [
+     -1494,
+     6433
+    ],
+    "rx": 70.9,
+    "rz": 39.8,
+    "count": 16,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    },
+    "lasers": 2,
+    "laser_spread": 40.0,
+    "asleep": true,
+    "lurk": true
+   },
+   {
+    "group": "beach_l",
+    "at": [
+     -1670,
+     5464
+    ],
+    "rx": 67.8,
+    "rz": 38.6,
+    "count": 11,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    },
+    "lasers": 3,
+    "laser_spread": 40.0,
+    "asleep": true,
+    "lurk": true
+   },
+   {
+    "group": "beach_l",
+    "at": [
+     194,
+     5585
+    ],
+    "rx": 59.7,
+    "rz": 53.0,
+    "count": 11,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    },
+    "lasers": 2,
+    "laser_spread": 40.0,
+    "asleep": true,
+    "lurk": true
+   },
+   {
+    "group": "beach_l",
+    "at": [
+     672,
+     5225
+    ],
+    "rx": 52.0,
+    "rz": 53.6,
+    "count": 11,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    },
+    "lasers": 3,
+    "laser_spread": 40.0,
+    "asleep": true,
+    "lurk": true
+   },
+   {
+    "group": "beach_l",
+    "at": [
+     1920,
+     6650
+    ],
+    "rx": 68.1,
+    "rz": 55.2,
+    "count": 18,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    },
+    "lasers": 2,
+    "laser_spread": 40.0,
+    "asleep": true,
+    "lurk": true
+   },
+   {
+    "group": "beach_l",
+    "at": [
+     1821,
+     5662
+    ],
+    "rx": 61.1,
+    "rz": 51.3,
+    "count": 18,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    },
+    "lasers": 3,
+    "laser_spread": 40.0,
+    "asleep": true,
+    "lurk": true
+   },
+   {
+    "group": "beach_l",
+    "at": [
+     397,
+     5973
+    ],
+    "rx": 57.8,
+    "rz": 44.7,
+    "count": 15,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    },
+    "lasers": 2,
+    "laser_spread": 40.0,
+    "asleep": true,
+    "lurk": true
+   },
+   {
+    "group": "inland",
+    "at": [
+     -4200,
+     5000
+    ],
+    "rx": 1300.0,
+    "rz": 1000.0,
+    "count": 60,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.8,
+     "warrior": 0.05,
+     "grappler": 0.15
+    },
+    "asleep": true
+   },
+   {
+    "group": "inland",
+    "at": [
+     -1600,
+     4100
+    ],
+    "rx": 1300.0,
+    "rz": 900.0,
+    "count": 60,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.8,
+     "warrior": 0.05,
+     "grappler": 0.15
+    },
+    "asleep": true
+   },
+   {
+    "group": "inland",
+    "at": [
+     1600,
+     4300
+    ],
+    "rx": 1300.0,
+    "rz": 900.0,
+    "count": 60,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.8,
+     "warrior": 0.05,
+     "grappler": 0.15
+    },
+    "asleep": true
+   },
+   {
+    "group": "inland",
+    "at": [
+     4400,
+     4900
+    ],
+    "rx": 1300.0,
+    "rz": 1000.0,
+    "count": 60,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.8,
+     "warrior": 0.05,
+     "grappler": 0.15
+    },
+    "asleep": true
+   },
+   {
+    "group": "inland",
+    "at": [
+     -3982,
+     5259
+    ],
+    "rx": 134.5,
+    "rz": 78.4,
+    "count": 38,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.8,
+     "warrior": 0.05,
+     "grappler": 0.15
+    },
+    "asleep": true
+   },
+   {
+    "group": "inland",
+    "at": [
+     -2284,
+     5369
+    ],
+    "rx": 103.0,
+    "rz": 94.2,
+    "count": 38,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.8,
+     "warrior": 0.05,
+     "grappler": 0.15
+    },
+    "asleep": true
+   },
+   {
+    "group": "inland",
+    "at": [
+     -3850,
+     3581
+    ],
+    "rx": 105.7,
+    "rz": 78.0,
+    "count": 45,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.8,
+     "warrior": 0.05,
+     "grappler": 0.15
+    },
+    "asleep": true
+   },
+   {
+    "group": "inland",
+    "at": [
+     3968,
+     5010
+    ],
+    "rx": 115.3,
+    "rz": 93.4,
+    "count": 24,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.8,
+     "warrior": 0.05,
+     "grappler": 0.15
+    },
+    "asleep": true
+   },
+   {
+    "group": "inland",
+    "at": [
+     -3319,
+     5080
+    ],
+    "rx": 104.7,
+    "rz": 71.2,
+    "count": 23,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.8,
+     "warrior": 0.05,
+     "grappler": 0.15
+    },
+    "asleep": true
+   },
+   {
+    "group": "inland",
+    "at": [
+     -2869,
+     6222
+    ],
+    "rx": 137.0,
+    "rz": 84.8,
+    "count": 31,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.8,
+     "warrior": 0.05,
+     "grappler": 0.15
+    },
+    "asleep": true
+   },
+   {
+    "group": "inland",
+    "at": [
+     1725,
+     5854
+    ],
+    "rx": 122.0,
+    "rz": 72.3,
+    "count": 41,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.8,
+     "warrior": 0.05,
+     "grappler": 0.15
+    },
+    "asleep": true
+   },
+   {
+    "group": "inland",
+    "at": [
+     -4180,
+     6400
+    ],
+    "rx": 90.0,
+    "rz": 70.0,
+    "count": 45,
+    "drift": 0.0,
+    "asleep": true,
+    "mix": {
+     "tank": 0.75,
+     "warrior": 0.05,
+     "grappler": 0.2
+    }
+   },
+   {
+    "group": "inland",
+    "at": [
+     2670,
+     2350
+    ],
+    "rx": 90.0,
+    "rz": 70.0,
+    "count": 45,
+    "drift": 0.0,
+    "asleep": true,
+    "mix": {
+     "tank": 0.75,
+     "warrior": 0.05,
+     "grappler": 0.2
+    }
+   },
+   {
+    "group": "inland",
+    "at": [
+     5480,
+     6450
+    ],
+    "rx": 90.0,
+    "rz": 70.0,
+    "count": 45,
+    "drift": 0.0,
+    "asleep": true,
+    "mix": {
+     "tank": 0.75,
+     "warrior": 0.05,
+     "grappler": 0.2
+    }
+   },
+   {
+    "group": "far_w",
+    "at": [
+     -5200,
+     7100
+    ],
+    "rx": 600.0,
+    "rz": 220.0,
+    "count": 220,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   },
+   {
+    "group": "far_e",
+    "at": [
+     5600,
+     7150
+    ],
+    "rx": 600.0,
+    "rz": 220.0,
+    "count": 220,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   },
+   {
+    "group": "shore_far",
+    "at": [
+     -9713,
+     7120
+    ],
+    "rx": 71.1,
+    "rz": 44.9,
+    "count": 16,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   },
+   {
+    "group": "shore_far",
+    "at": [
+     -7002,
+     6954
+    ],
+    "rx": 56.1,
+    "rz": 48.3,
+    "count": 11,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   },
+   {
+    "group": "shore_far",
+    "at": [
+     -6434,
+     6562
+    ],
+    "rx": 63.3,
+    "rz": 45.2,
+    "count": 18,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   },
+   {
+    "group": "shore_far",
+    "at": [
+     -10669,
+     7397
+    ],
+    "rx": 83.6,
+    "rz": 53.9,
+    "count": 17,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   },
+   {
+    "group": "shore_far",
+    "at": [
+     -10734,
+     6796
+    ],
+    "rx": 59.6,
+    "rz": 61.4,
+    "count": 14,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   },
+   {
+    "group": "shore_far",
+    "at": [
+     -8126,
+     6639
+    ],
+    "rx": 81.8,
+    "rz": 42.8,
+    "count": 14,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   },
+   {
+    "group": "shore_far",
+    "at": [
+     10682,
+     6626
+    ],
+    "rx": 87.5,
+    "rz": 44.1,
+    "count": 9,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   },
+   {
+    "group": "shore_far",
+    "at": [
+     4316,
+     7086
+    ],
+    "rx": 84.0,
+    "rz": 45.2,
+    "count": 13,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   },
+   {
+    "group": "shore_far",
+    "at": [
+     7968,
+     7338
+    ],
+    "rx": 85.1,
+    "rz": 55.9,
+    "count": 17,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   },
+   {
+    "group": "shore_far",
+    "at": [
+     3768,
+     7293
+    ],
+    "rx": 65.8,
+    "rz": 44.3,
+    "count": 16,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   },
+   {
+    "group": "shore_far",
+    "at": [
+     9858,
+     7024
+    ],
+    "rx": 80.4,
+    "rz": 61.6,
+    "count": 20,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   },
+   {
+    "group": "shore_far",
+    "at": [
+     7703,
+     7128
+    ],
+    "rx": 75.3,
+    "rz": 45.8,
+    "count": 15,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.85,
+     "warrior": 0.05,
+     "grappler": 0.1
+    }
+   }
+  ],
+  "allies": [],
+  "allies_later": {
+   "armour_wave1": [
+    {
+     "name": "lf_tanks_1",
+     "type": "mbt",
+     "count": 4,
+     "at": [
+      -900,
+      5900
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 60,
+     "route": [
+      [
+       -1500,
+       7980
+      ],
+      [
+       -1300,
+       6900
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "lf_ifv_1",
+     "type": "ifv",
+     "count": 3,
+     "at": [
+      900,
+      5950
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 55,
+     "route": [
+      [
+       1800,
+       7960
+      ],
+      [
+       1400,
+       6900
+      ]
+     ],
+     "orders": "hold"
+    }
+   ],
+   "armour_wave2": [
+    {
+     "name": "lf_tanks_2",
+     "type": "mbt",
+     "count": 4,
+     "at": [
+      1600,
+      5900
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 60,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       800,
+       6900
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "lf_ifv_2",
+     "type": "ifv",
+     "count": 3,
+     "at": [
+      -1800,
+      5950
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 55,
+     "route": [
+      [
+       -1500,
+       7980
+      ],
+      [
+       -1600,
+       6900
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "lf_eng",
+     "type": "eng",
+     "count": 3,
+     "at": [
+      300,
+      5950
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 45,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       300,
+       6900
+      ]
+     ],
+     "orders": "hold",
+     "held_back": true
+    },
+    {
+     "name": "lf_tanks_3",
+     "type": "mbt",
+     "count": 4,
+     "at": [
+      0,
+      5950
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 60,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       0,
+       6900
+      ]
+     ],
+     "orders": "hold"
+    }
+   ],
+   "armour_wave3": [
+    {
+     "name": "lf_guns",
+     "type": "howitzer",
+     "count": 4,
+     "at": [
+      -600,
+      6550
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 40,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       0,
+       7000
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "lf_trucks",
+     "type": "truck",
+     "count": 3,
+     "at": [
+      700,
+      6600
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 30,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       400,
+       7000
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "lf_eng_2",
+     "type": "eng",
+     "count": 2,
+     "at": [
+      100,
+      6450
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 45,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       100,
+       7000
+      ]
+     ],
+     "orders": "hold",
+     "held_back": true
+    }
+   ],
+   "guns_wave1": [
+    {
+     "name": "lf_tanks_1",
+     "type": "mbt",
+     "count": 4,
+     "at": [
+      -900,
+      5900
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 60,
+     "route": [
+      [
+       -1500,
+       7980
+      ],
+      [
+       -1300,
+       6900
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "lf_ifv_1",
+     "type": "ifv",
+     "count": 3,
+     "at": [
+      900,
+      5950
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 55,
+     "route": [
+      [
+       1800,
+       7960
+      ],
+      [
+       1400,
+       6900
+      ]
+     ],
+     "orders": "hold"
+    }
+   ],
+   "guns_wave2": [
+    {
+     "name": "lf_tanks_2",
+     "type": "mbt",
+     "count": 4,
+     "at": [
+      1600,
+      5900
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 60,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       800,
+       6900
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "lf_ifv_2",
+     "type": "ifv",
+     "count": 3,
+     "at": [
+      -1800,
+      5950
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 55,
+     "route": [
+      [
+       -1500,
+       7980
+      ],
+      [
+       -1600,
+       6900
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "lf_eng",
+     "type": "eng",
+     "count": 3,
+     "at": [
+      300,
+      5950
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 45,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       300,
+       6900
+      ]
+     ],
+     "orders": "hold",
+     "held_back": true
+    }
+   ],
+   "guns_wave3": [
+    {
+     "name": "lf_guns",
+     "type": "howitzer",
+     "count": 4,
+     "at": [
+      -600,
+      6550
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 40,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       0,
+       7000
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "lf_trucks",
+     "type": "truck",
+     "count": 3,
+     "at": [
+      700,
+      6600
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 30,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       400,
+       7000
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "lf_eng_2",
+     "type": "eng",
+     "count": 2,
+     "at": [
+      100,
+      6450
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 45,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       100,
+       7000
+      ]
+     ],
+     "orders": "hold",
+     "held_back": true
+    },
+    {
+     "name": "lf_rockets",
+     "type": "mlrs",
+     "count": 3,
+     "at": [
+      500,
+      6700
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 40,
+     "route": [
+      [
+       1800,
+       7960
+      ],
+      [
+       600,
+       7050
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "lf_spg",
+     "type": "spg",
+     "count": 3,
+     "at": [
+      -1400,
+      6650
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 45,
+     "route": [
+      [
+       -1500,
+       7980
+      ],
+      [
+       -1300,
+       7050
+      ]
+     ],
+     "orders": "hold"
+    }
+   ],
+   "damaged_wave1": [
+    {
+     "name": "lf_tanks_1",
+     "type": "mbt",
+     "count": 4,
+     "at": [
+      -1500,
+      7700
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 60,
+     "route": [],
+     "orders": "hold",
+     "wrecked": 2
+    },
+    {
+     "name": "lf_ifv_1",
+     "type": "ifv",
+     "count": 2,
+     "at": [
+      900,
+      5950
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 55,
+     "route": [
+      [
+       1800,
+       7960
+      ],
+      [
+       1400,
+       6900
+      ]
+     ],
+     "orders": "hold"
+    }
+   ],
+   "damaged_wave2": [
+    {
+     "name": "lf_tanks_2",
+     "type": "mbt",
+     "count": 4,
+     "at": [
+      1600,
+      5900
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 60,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       800,
+       6900
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "lf_ifv_2",
+     "type": "ifv",
+     "count": 3,
+     "at": [
+      -1800,
+      5950
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 55,
+     "route": [
+      [
+       -1500,
+       7980
+      ],
+      [
+       -1600,
+       6900
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "lf_eng",
+     "type": "eng",
+     "count": 3,
+     "at": [
+      300,
+      5950
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 45,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       300,
+       6900
+      ]
+     ],
+     "orders": "hold",
+     "held_back": true
+    }
+   ],
+   "damaged_wave3": [
+    {
+     "name": "lf_guns",
+     "type": "howitzer",
+     "count": 4,
+     "at": [
+      -600,
+      6550
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 40,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       0,
+       7000
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "lf_trucks",
+     "type": "truck",
+     "count": 3,
+     "at": [
+      700,
+      6600
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 30,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       400,
+       7000
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "lf_eng_2",
+     "type": "eng",
+     "count": 2,
+     "at": [
+      100,
+      6450
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 45,
+     "route": [
+      [
+       300,
+       8030
+      ],
+      [
+       100,
+       7000
+      ]
+     ],
+     "orders": "hold",
+     "held_back": true
+    }
+   ],
+   "a6": [
+    {
+     "name": "a6_w",
+     "type": "a6",
+     "count": 3,
+     "at": [
+      -1100,
+      7900
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 120,
+     "route": [
+      [
+       -1100,
+       9500
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "name": "a6_e",
+     "type": "a6",
+     "count": 3,
+     "at": [
+      1150,
+      7750
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 120,
+     "route": [
+      [
+       1150,
+       9100
+      ]
+     ],
+     "orders": "hold",
+     "pace": 8.0
+    },
+    {
+     "name": "a6_gate",
+     "type": "a6",
+     "count": 4,
+     "at": [
+      1900,
+      7700
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 120,
+     "route": [
+      [
+       1900,
+       9000
+      ]
+     ],
+     "orders": "hold",
+     "pace": 8.0
+    }
+   ],
+   "a6_far": [
+    {
+     "name": "a6_far_w",
+     "type": "a6",
+     "count": 4,
+     "at": [
+      -5200,
+      7700
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 130,
+     "route": [
+      [
+       -5200,
+       9300
+      ]
+     ],
+     "orders": "hold",
+     "livery": "sea_grey",
+     "pace": 8.0
+    },
+    {
+     "name": "a6_far_e",
+     "type": "a6",
+     "count": 4,
+     "at": [
+      5600,
+      7750
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 130,
+     "route": [
+      [
+       5600,
+       9300
+      ]
+     ],
+     "orders": "hold",
+     "livery": "sea_grey",
+     "pace": 8.0
+    }
+   ],
+   "a10": [
+    {
+     "name": "a10",
+     "type": "a10",
+     "count": 4,
+     "at": [
+      -3300,
+      10150
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 80,
+     "orders": "hold",
+     "ammo_k": 6.0,
+     "go_spacing": 220.0
+    }
+   ],
+   "fob": [
+    {
+     "name": "fob_tanks",
+     "type": "mbt",
+     "count": 3,
+     "at": [
+      150,
+      7700
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 45,
+     "route": [
+      [
+       130,
+       8030
+      ],
+      [
+       150,
+       7700
+      ]
+     ],
+     "orders": "hold"
+    },
+    {
+     "_convoy": 0,
+     "of": 2
+    },
+    {
+     "_convoy": 1,
+     "of": 2
+    },
+    {
+     "name": "fob_ifv",
+     "type": "ifv",
+     "count": 2,
+     "at": [
+      480,
+      7720
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 40,
+     "route": [
+      [
+       520,
+       8030
+      ],
+      [
+       480,
+       7720
+      ]
+     ],
+     "orders": "hold"
+    }
+   ],
+   "eng_test": [
+    {
+     "name": "lf_eng",
+     "type": "eng",
+     "count": 3,
+     "at": [
+      1735,
+      2800
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 45,
+     "orders": "hold",
+     "held_back": true
+    },
+    {
+     "name": "lf_eng_2",
+     "type": "eng",
+     "count": 2,
+     "at": [
+      1735,
+      3100
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 45,
+     "orders": "hold",
+     "held_back": true
+    },
+    {
+     "name": "a6_gate",
+     "type": "a6",
+     "count": 2,
+     "at": [
+      2220,
+      3300
+     ],
+     "face": 0,
+     "formation": "line",
+     "spacing": 120,
+     "orders": "hold",
+     "pace": 8.0
+    }
+   ]
+  },
+  "landing_craft": {
+   "from": [
+    0,
+    12600
+   ],
+   "speed": 14.0,
+   "waves": {
+    "armour_wave1": {
+     "beach": [
+      [
+       -1500,
+       7980
+      ],
+      [
+       1800,
+       7960
+      ]
+     ],
+     "eta": 110.0
+    },
+    "armour_wave2": {
+     "beach": [
+      [
+       1800,
+       7960
+      ],
+      [
+       300,
+       8030
+      ],
+      [
+       -600,
+       8000
+      ],
+      [
+       1000,
+       8020
+      ]
+     ],
+     "eta": 175.0
+    },
+    "armour_wave3": {
+     "beach": [
+      [
+       -1500,
+       7980
+      ],
+      [
+       1800,
+       7960
+      ],
+      [
+       300,
+       8030
+      ]
+     ],
+     "eta": 120.0
+    },
+    "guns_wave1": {
+     "beach": [
+      [
+       -1500,
+       7980
+      ],
+      [
+       1800,
+       7960
+      ]
+     ],
+     "eta": 110.0
+    },
+    "guns_wave2": {
+     "beach": [
+      [
+       1800,
+       7960
+      ],
+      [
+       300,
+       8030
+      ],
+      [
+       -600,
+       8000
+      ]
+     ],
+     "eta": 175.0
+    },
+    "guns_wave3": {
+     "beach": [
+      [
+       -1500,
+       7980
+      ],
+      [
+       1800,
+       7960
+      ],
+      [
+       300,
+       8030
+      ],
+      [
+       -600,
+       8000
+      ],
+      [
+       1000,
+       8020
+      ]
+     ],
+     "eta": 120.0
+    },
+    "damaged_wave1": {
+     "beach": [
+      [
+       -1500,
+       7980
+      ],
+      [
+       1800,
+       7960
+      ]
+     ],
+     "eta": 110.0,
+     "hit": [
+      0
+     ]
+    },
+    "damaged_wave2": {
+     "beach": [
+      [
+       1800,
+       7960
+      ],
+      [
+       300,
+       8030
+      ],
+      [
+       -600,
+       8000
+      ]
+     ],
+     "eta": 175.0
+    },
+    "damaged_wave3": {
+     "beach": [
+      [
+       -1500,
+       7980
+      ],
+      [
+       1800,
+       7960
+      ],
+      [
+       300,
+       8030
+      ]
+     ],
+     "eta": 120.0
+    },
+    "fob": {
+     "beach": [
+      [
+       130,
+       8030
+      ],
+      [
+       260,
+       8030
+      ],
+      [
+       390,
+       8030
+      ],
+      [
+       520,
+       8030
+      ]
+     ],
+     "eta": 50.0
+    }
+   }
+  },
+  "ally_aim": {
+   "near": 500.0,
+   "far": 2200.0,
+   "spread_x": 3.5,
+   "shell_scatter": 0.025
+  },
+  "resupply": {
+   "quiet": true,
+   "convoy": {
+    "later": true,
+    "rigs": true,
+    "frame": [
+     300,
+     7840
+    ],
+    "yaw": 180.0,
+    "bays": 4,
+    "route": [
+     [
+      330,
+      7960
+     ],
+     [
+      330,
+      7890
+     ]
+    ],
+    "park": [
+     [
+      325,
+      7820
+     ],
+     [
+      360,
+      7820
+     ],
+     [
+      395,
+      7820
+     ]
+    ],
+    "speed": 12.0,
+    "stock_k": 1.0,
+    "ai_reach": 6000.0,
+    "other_wing": true
+   },
+   "drop": {
+    "rounds": 3,
+    "delay": 22.0,
+    "battery": [
+     0,
+     12600
+    ],
+    "sigma": 70.0,
+    "wild": 0.12,
+    "fail": 0.05
+   }
+  },
+  "heavy_ship": {
+   "cool": 50.0,
+   "hits": 2,
+   "first": true
+  },
+  "fob_rearm": true,
+  "ride_home": {
+   "x": 330.0,
+   "z": 7890.0,
+   "name": "THE FOB"
+  },
+  "hl_calls_scripted": true,
+  "forts": [
+   {
+    "x": -4300,
+    "z": 1300,
+    "wake_r": 700.0
+   },
+   {
+    "x": 4700,
+    "z": 900,
+    "wake_r": 700.0
+   },
+   {
+    "x": -2700,
+    "z": -1900,
+    "wake_r": 700.0
+   },
+   {
+    "x": 2900,
+    "z": -2300,
+    "wake_r": 700.0
+   },
+   {
+    "x": -6600,
+    "z": 3900,
+    "wake_r": 700.0
+   },
+   {
+    "x": 7100,
+    "z": 3600,
+    "wake_r": 700.0
+   },
+   {
+    "x": -2800,
+    "z": 6200,
+    "wake_r": 1600.0
+   },
+   {
+    "x": -3700,
+    "z": 6900,
+    "wake_r": 1600.0
+   },
+   {
+    "x": -3700,
+    "z": 4400,
+    "wake_r": 1600.0
+   },
+   {
+    "x": -2500,
+    "z": 5000,
+    "wake_r": 1600.0
+   },
+   {
+    "x": -2000,
+    "z": 3900,
+    "wake_r": 1600.0
+   },
+   {
+    "x": 500,
+    "z": 4900,
+    "wake_r": 1600.0
+   },
+   {
+    "x": 2600,
+    "z": 4600,
+    "wake_r": 1600.0
+   },
+   {
+    "x": 3600,
+    "z": 5300,
+    "wake_r": 1600.0
+   },
+   {
+    "x": 4800,
+    "z": 4600,
+    "wake_r": 1600.0
+   },
+   {
+    "x": 2700,
+    "z": 6100,
+    "wake_r": 1600.0
+   },
+   {
+    "x": 1100,
+    "z": 5700,
+    "wake_r": 1600.0
+   },
+   {
+    "x": -1200,
+    "z": 5600,
+    "wake_r": 1600.0
+   },
+   {
+    "x": -800,
+    "z": 3500,
+    "wake_r": 1600.0
+   },
+   {
+    "x": 4600,
+    "z": 3400,
+    "wake_r": 1600.0
+   },
+   {
+    "x": -3000,
+    "z": 2600,
+    "wake_r": 1600.0
+   },
+   {
+    "x": 3600,
+    "z": 6800,
+    "wake_r": 1600.0
+   },
+   {
+    "x": 2300,
+    "z": 1300,
+    "wake_r": 500.0,
+    "goal": [
+     1735,
+     2300
+    ],
+    "hunt_r": 350.0
+   }
+  ],
+  "heavy_lasers": []
+ },
+ "front_life": {
+  "line": [
+   [
+    -2700,
+    5760
+   ],
+   [
+    -1350,
+    5680
+   ],
+   [
+    0,
+    5650
+   ],
+   [
+    1350,
+    5680
+   ],
+   [
+    2700,
+    5760
+   ]
+  ],
+  "front_dir": [
+   0.0,
+   -1.0
+  ],
+  "c": [
+   0,
+   5650
+  ],
+  "flights": {
+   "n": 5,
+   "size": [
+    3,
+    4
+   ],
+   "areas": [
+    {
+     "c": [
+      -6000,
+      6900
+     ],
+     "r": 2200,
+     "dir": [
+      1,
+      0.05
+     ]
+    },
+    {
+     "c": [
+      6500,
+      6900
+     ],
+     "r": 2200,
+     "dir": [
+      1,
+      -0.05
+     ]
+    },
+    {
+     "c": [
+      -5000,
+      3200
+     ],
+     "r": 2000,
+     "dir": [
+      0.6,
+      -0.8
+     ]
+    },
+    {
+     "c": [
+      5500,
+      3000
+     ],
+     "r": 2000,
+     "dir": [
+      0.6,
+      0.8
+     ]
+    }
+   ],
+   "lasers": [
+    [
+     -2600,
+     -2600
+    ],
+    [
+     2800,
+     -2400
+    ],
+    [
+     -3800,
+     900
+    ],
+    [
+     3700,
+     1100
+    ],
+    [
+     0,
+     -4200
+    ],
+    [
+     -1200,
+     3200
+    ]
+   ],
+   "loss_every": [
+    30,
+    60
+   ],
+   "beaches": [
+    [
+     -10500,
+     7300
+    ],
+    [
+     11000,
+     7300
+    ]
+   ]
+  }
+ },
+ "grades": {
+  "order": [
+   "C",
+   "B",
+   "A",
+   "S"
+  ],
+  "default": "B",
+  "C": {
+   "allowed": true,
+   "tier": "hard",
+   "desc": "OPERATION: BEACHHEAD: off the carrier, the bluff, the beachhead, the canisters, the drift mouth.",
+   "weights": {
+    "start": {
+     "carrier": 1
+    },
+    "beach": {
+     "armour": 4,
+     "guns": 3,
+     "damaged": 1
+    },
+    "supply": {
+     "drop": 1
+    },
+    "push": {
+     "front": 4,
+     "flank": 2,
+     "counter": 1
+    },
+    "rtb": {
+     "fleet": 1
+    }
+   },
+   "beta": {
+    "count": 0.85,
+    "speed": 1.0,
+    "assault": 1.0
+   },
+   "director": {
+    "tiers": [
+     {
+      "pool": 4,
+      "count": 147,
+      "destroyers": 2,
+      "mix": {
+       "tank": 0.818,
+       "warrior": 0.05,
+       "grappler": 0.132
+      },
+      "rx": 420.0,
+      "rz": 240.0
+     },
+     {
+      "pool": 4,
+      "count": 231,
+      "destroyers": 2,
+      "mix": {
+       "tank": 0.798,
+       "warrior": 0.05,
+       "grappler": 0.152
+      },
+      "rx": 480.0,
+      "rz": 270.0
+     },
+     {
+      "pool": 3,
+      "count": 336,
+      "destroyers": 3,
+      "mix": {
+       "tank": 0.794,
+       "warrior": 0.05,
+       "grappler": 0.156
+      },
+      "rx": 540.0,
+      "rz": 300.0
+     },
+     {
+      "pool": 3,
+      "count": 441,
+      "destroyers": 4,
+      "mix": {
+       "tank": 0.79,
+       "warrior": 0.05,
+       "grappler": 0.16
+      },
+      "rx": 600.0,
+      "rz": 330.0
+     }
+    ]
+   },
+   "hold_timer": {
+    "beach_hold": 120.0,
+    "gate_hold": 66.0,
+    "gate_hold_b": 44.0,
+    "gate_hold2": 110.0,
+    "gate_hold3": 110.0
+   },
+   "lz": 0.15
+  },
+  "B": {
+   "allowed": true,
+   "tier": "hard",
+   "desc": "OPERATION: BEACHHEAD: off the carrier, the bluff, the beachhead, the canisters, the drift mouth.",
+   "weights": {
+    "start": {
+     "carrier": 1
+    },
+    "beach": {
+     "armour": 4,
+     "guns": 3,
+     "damaged": 2
+    },
+    "supply": {
+     "drop": 1
+    },
+    "push": {
+     "front": 4,
+     "flank": 3,
+     "counter": 2
+    },
+    "rtb": {
+     "fleet": 1
+    }
+   },
+   "beta": {
+    "count": 1.0,
+    "speed": 1.0,
+    "assault": 1.0
+   },
+   "director": {
+    "tiers": [
+     {
+      "pool": 4,
+      "count": 182,
+      "destroyers": 2,
+      "mix": {
+       "tank": 0.818,
+       "warrior": 0.05,
+       "grappler": 0.132
+      },
+      "rx": 420.0,
+      "rz": 240.0
+     },
+     {
+      "pool": 4,
+      "count": 286,
+      "destroyers": 3,
+      "mix": {
+       "tank": 0.798,
+       "warrior": 0.05,
+       "grappler": 0.152
+      },
+      "rx": 480.0,
+      "rz": 270.0
+     },
+     {
+      "pool": 3,
+      "count": 416,
+      "destroyers": 4,
+      "mix": {
+       "tank": 0.794,
+       "warrior": 0.05,
+       "grappler": 0.156
+      },
+      "rx": 540.0,
+      "rz": 300.0
+     },
+     {
+      "pool": 3,
+      "count": 546,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.79,
+       "warrior": 0.05,
+       "grappler": 0.16
+      },
+      "rx": 600.0,
+      "rz": 330.0
+     }
+    ]
+   },
+   "hold_timer": {
+    "beach_hold": 120.0,
+    "gate_hold": 72.0,
+    "gate_hold_b": 48.0,
+    "gate_hold2": 120.0,
+    "gate_hold3": 120.0
+   },
+   "lz": 0.35
+  },
+  "A": {
+   "allowed": true,
+   "tier": "harder",
+   "desc": "OPERATION: BEACHHEAD: off the carrier, the bluff, the beachhead, the canisters, the drift mouth.",
+   "weights": {
+    "start": {
+     "carrier": 1
+    },
+    "beach": {
+     "armour": 4,
+     "guns": 3,
+     "damaged": 3
+    },
+    "supply": {
+     "drop": 1
+    },
+    "push": {
+     "front": 4,
+     "flank": 3,
+     "counter": 3
+    },
+    "rtb": {
+     "fleet": 1
+    }
+   },
+   "beta": {
+    "count": 1.15,
+    "speed": 1.0,
+    "assault": 1.0
+   },
+   "director": {
+    "tiers": [
+     {
+      "pool": 4,
+      "count": 217,
+      "destroyers": 3,
+      "mix": {
+       "tank": 0.818,
+       "warrior": 0.05,
+       "grappler": 0.132
+      },
+      "rx": 420.0,
+      "rz": 240.0
+     },
+     {
+      "pool": 4,
+      "count": 341,
+      "destroyers": 4,
+      "mix": {
+       "tank": 0.798,
+       "warrior": 0.05,
+       "grappler": 0.152
+      },
+      "rx": 480.0,
+      "rz": 270.0
+     },
+     {
+      "pool": 3,
+      "count": 496,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.794,
+       "warrior": 0.05,
+       "grappler": 0.156
+      },
+      "rx": 540.0,
+      "rz": 300.0
+     },
+     {
+      "pool": 3,
+      "count": 651,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.79,
+       "warrior": 0.05,
+       "grappler": 0.16
+      },
+      "rx": 600.0,
+      "rz": 330.0
+     }
+    ],
+    "setpiece": {
+     "pace": "hold",
+     "after": 55.0,
+     "toward": "line",
+     "line": "st_hl_cp_dd",
+     "ln": "st_hl_01_dd",
+     "count": 12,
+     "destroyers": 12,
+     "rx": 180.0,
+     "rz": 45.0
+    }
+   },
+   "hold_timer": {
+    "beach_hold": 135.0,
+    "gate_hold": 78.0,
+    "gate_hold_b": 52.0,
+    "gate_hold2": 130.0,
+    "gate_hold3": 130.0
+   },
+   "lz": 0.6
+  },
+  "S": {
+   "allowed": true,
+   "tier": "brutal",
+   "desc": "OPERATION: BEACHHEAD: off the carrier, the bluff, the beachhead, the canisters, the drift mouth.",
+   "weights": {
+    "start": {
+     "carrier": 1
+    },
+    "beach": {
+     "armour": 4,
+     "guns": 3,
+     "damaged": 4
+    },
+    "supply": {
+     "drop": 1
+    },
+    "push": {
+     "front": 4,
+     "flank": 4,
+     "counter": 4
+    },
+    "rtb": {
+     "fleet": 1
+    }
+   },
+   "beta": {
+    "count": 1.3,
+    "speed": 1.0,
+    "assault": 1.0
+   },
+   "director": {
+    "tiers": [
+     {
+      "pool": 4,
+      "count": 245,
+      "destroyers": 3,
+      "mix": {
+       "tank": 0.818,
+       "warrior": 0.05,
+       "grappler": 0.132
+      },
+      "rx": 420.0,
+      "rz": 240.0
+     },
+     {
+      "pool": 4,
+      "count": 385,
+      "destroyers": 4,
+      "mix": {
+       "tank": 0.798,
+       "warrior": 0.05,
+       "grappler": 0.152
+      },
+      "rx": 480.0,
+      "rz": 270.0
+     },
+     {
+      "pool": 3,
+      "count": 560,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.794,
+       "warrior": 0.05,
+       "grappler": 0.156
+      },
+      "rx": 540.0,
+      "rz": 300.0
+     },
+     {
+      "pool": 3,
+      "count": 735,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.79,
+       "warrior": 0.05,
+       "grappler": 0.16
+      },
+      "rx": 600.0,
+      "rz": 330.0
+     }
+    ],
+    "setpiece": {
+     "pace": "hold",
+     "after": 55.0,
+     "toward": "line",
+     "line": "st_hl_cp_dd",
+     "ln": "st_hl_01_dd",
+     "count": 12,
+     "destroyers": 12,
+     "rx": 180.0,
+     "rz": 45.0
+    }
+   },
+   "hold_timer": {
+    "beach_hold": 150.0,
+    "gate_hold": 84.0,
+    "gate_hold_b": 56.0,
+    "gate_hold2": 140.0,
+    "gate_hold3": 140.0
+   },
+   "lz": 0.85
+  }
+ },
+ "grade_roll": {
+  "_doc": "THE ROLLED GRADE (the Developer 2026-10-26: \"if it's 4 rookies there is almost no chance of an S tier roll\"; scripts/sortie_grade.gd, docs/laserjagd_v2.md): the board offers no DIFFICULTY for this sortie; the leader's prime rolls it from the flight's experience. Each pilot in the sortie (the humans' own pilots, the AI wing) scores class_pts[class] + sorties_pts x min(sorties / sorties_full, 1) + kills_pts x min(kills / kills_full, 1); the flight's score is the average of its mean and its median over score_full (0 = four fresh rookies, 1 = four aces), so one ace among three rookies lifts it a bit, not to the top. The weights are interpolated between the 'curve' rows by that score, then the guardrails multiply them: 'streak' (this sortie's last flight was A / S: a downweight, not a ban), 'loss' (the base's last sortie lost someone), 'new' (a pilot in their first sorties: by the share of the flight that is new). Never D (not in the curve). --sortie-grade= still forces one.",
+  "class_pts": {
+   "ROOKIE": 0.0,
+   "PILOT": 1.0,
+   "VETERAN": 2.0,
+   "ACE": 3.0,
+   "KENSEI": 3.5
+  },
+  "sorties_pts": 0.5,
+  "sorties_full": 20,
+  "kills_pts": 0.25,
+  "kills_full": 600,
+  "score_full": 3.0,
+  "curve": [
+   [
+    0.0,
+    {
+     "C": 0.55,
+     "B": 0.385,
+     "A": 0.06,
+     "S": 0.005
+    }
+   ],
+   [
+    0.33,
+    {
+     "C": 0.36,
+     "B": 0.45,
+     "A": 0.17,
+     "S": 0.02
+    }
+   ],
+   [
+    0.67,
+    {
+     "C": 0.15,
+     "B": 0.42,
+     "A": 0.33,
+     "S": 0.1
+    }
+   ],
+   [
+    1.0,
+    {
+     "C": 0.08,
+     "B": 0.32,
+     "A": 0.4,
+     "S": 0.2
+    }
+   ]
+  ],
+  "streak": {
+   "after": [
+    "A",
+    "S"
+   ],
+   "k": {
+    "A": 0.6,
+    "S": 0.4
+   }
+  },
+  "loss": {
+   "k": {
+    "C": 1.3,
+    "A": 0.7,
+    "S": 0.5
+   }
+  },
+  "new": {
+   "sorties": 3,
+   "k": {
+    "A": 0.5,
+    "S": 0.2
+   }
+  }
+ },
+ "briefing_open": [
+  {
+   "line": "hl_b_open",
+   "title": "OPERATION: BEACHHEAD",
+   "cam": {
+    "fit": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      12600
+     ]
+    ],
+    "pad": 1500
+   },
+   "params": [
+    "FLIGHT"
+   ],
+   "do": [
+    {
+     "t": "mark",
+     "at": [
+      0,
+      0
+     ],
+     "kind": "x",
+     "col": "red",
+     "label": "THE HIVE",
+     "keep": true
+    },
+    {
+     "t": "area",
+     "id": "hive",
+     "at": [
+      0,
+      0
+     ],
+     "r": 1800,
+     "label": "THE HIVE",
+     "col": "red",
+     "delay": 0.8,
+     "keep": true
+    }
+   ]
+  },
+  {
+   "line": "hl_b_launch",
+   "title": "THE FLEET - YOU LAUNCH FROM THE CARRIER",
+   "cam": {
+    "fit": [
+     [
+      0,
+      12600
+     ],
+     [
+      0,
+      8100
+     ]
+    ],
+    "pad": 1200
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": [
+      0,
+      12600
+     ],
+     "kind": "base",
+     "label": "THE CARRIER",
+     "keep": true
+    },
+    {
+     "t": "route",
+     "id": "run_in",
+     "pts": [
+      [
+       0,
+       11700
+      ],
+      [
+       0,
+       8100
+      ],
+      [
+       0,
+       6500
+      ]
+     ],
+     "col": "cyan",
+     "dashed": true,
+     "label": "THE RUN IN: ON THE WATER",
+     "label_at": 0,
+     "delay": 1.0,
+     "secs": 2.0
+    }
+   ]
+  },
+  {
+   "line": "hl_b_lasers",
+   "title": "LASER-CLASS ON THE APRON - THEY SEE THE WATER",
+   "cam": {
+    "fit": [
+     [
+      1600,
+      3700
+     ],
+     [
+      0,
+      8100
+     ]
+    ],
+    "pad": 900
+   },
+   "do": [
+    {
+     "t": "area",
+     "id": "lasers",
+     "at": [
+      1600,
+      3700
+     ],
+     "r": 500,
+     "label": "LASER-CLASS",
+     "col": "laser",
+     "delay": 0.6,
+     "keep": true
+    }
+   ]
+  },
+  {
+   "line": "hl_b_beach",
+   "title": "CLEAR THE BLUFF - HOLD THE BEACHHEAD",
+   "cam": {
+    "fit": [
+     [
+      0,
+      8100
+     ],
+     [
+      0,
+      5650
+     ]
+    ],
+    "pad": 900
+   },
+   "do": [
+    {
+     "t": "area",
+     "id": "bluff",
+     "at": [
+      0,
+      6500
+     ],
+     "r": 1000,
+     "label": "BETA ON THE BLUFF",
+     "col": "red",
+     "delay": 0.6
+    },
+    {
+     "t": "route",
+     "id": "line",
+     "pts": [
+      [
+       -2700,
+       5760
+      ],
+      [
+       -1350,
+       5680
+      ],
+      [
+       0,
+       5650
+      ],
+      [
+       1350,
+       5680
+      ],
+      [
+       2700,
+       5760
+      ]
+     ],
+     "col": "cyan",
+     "label": "THE BEACHHEAD'S LINE",
+     "label_at": 2,
+     "delay": 1.4,
+     "secs": 1.5
+    }
+   ]
+  },
+  {
+   "line": "hl_b_supply",
+   "title": "THE FLEET RESTOCKS YOU ON THE BLUFF",
+   "cam": {
+    "fit": [
+     [
+      0,
+      6150
+     ],
+     [
+      0,
+      12600
+     ]
+    ],
+    "pad": 900
+   },
+   "params": [
+    "PROPELLANT"
+   ],
+   "do": [
+    {
+     "t": "mark",
+     "at": [
+      0,
+      6150
+     ],
+     "kind": "cp",
+     "label": "SUPPLY CANISTERS",
+     "delay": 0.6
+    }
+   ]
+  },
+  {
+   "line": "hl_b_gate",
+   "title": "THE DRIFT MOUTH - THE WAY IN",
+   "cam": {
+    "fit": [
+     [
+      1735,
+      2068
+     ],
+     [
+      0,
+      5650
+     ]
+    ],
+    "pad": 900
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": [
+      1735,
+      2068
+     ],
+     "kind": "x",
+     "col": "red",
+     "label": "DRIFT MOUTH (GATE)",
+     "keep": true
+    },
+    {
+     "t": "route",
+     "id": "push",
+     "pts": [
+      [
+       0,
+       5650
+      ],
+      [
+       1600,
+       3700
+      ],
+      [
+       1735,
+       2068
+      ]
+     ],
+     "col": "cyan",
+     "dashed": true,
+     "label": "THE PUSH",
+     "label_at": 1,
+     "delay": 1.0,
+     "secs": 2.0
+    }
+   ]
+  }
+ ],
+ "briefing_close": [
+  {
+   "line": "hl_b_close",
+   "title": "GO",
+   "params": [
+    "CHAFF"
+   ],
+   "secs": 5.0
+  }
+ ],
+ "director": {
+  "_doc": "THE WAVE DIRECTOR (scripts/wave_director.gd): the pool parked beyond the Hive, each wave down the plain (dir: the BETA's side is north): 'hold' at the beachhead's line, 'gate' at the drift mouth (the engineers' hold).",
+  "pool": 5,
+  "count": 180,
+  "destroyers": 0,
+  "rx": 160.0,
+  "rz": 100.0,
+  "mix": {
+   "tank": 0.818,
+   "warrior": 0.05,
+   "grappler": 0.132
+  },
+  "lasers_every": 2,
+  "lasers": [
+   2,
+   3
+  ],
+  "tiers": [
+   {
+    "pool": 4,
+    "count": 140,
+    "destroyers": 0,
+    "mix": {
+     "tank": 0.818,
+     "warrior": 0.05,
+     "grappler": 0.132
+    },
+    "rx": 420.0,
+    "rz": 240.0
+   },
+   {
+    "pool": 4,
+    "count": 220,
+    "destroyers": 1,
+    "mix": {
+     "tank": 0.798,
+     "warrior": 0.05,
+     "grappler": 0.152
+    },
+    "rx": 480.0,
+    "rz": 270.0
+   },
+   {
+    "pool": 3,
+    "count": 320,
+    "destroyers": 2,
+    "mix": {
+     "tank": 0.794,
+     "warrior": 0.05,
+     "grappler": 0.156
+    },
+    "rx": 540.0,
+    "rz": 300.0
+   },
+   {
+    "pool": 3,
+    "count": 420,
+    "destroyers": 4,
+    "mix": {
+     "tank": 0.79,
+     "warrior": 0.05,
+     "grappler": 0.16
+    },
+    "rx": 600.0,
+    "rz": 330.0
+   }
+  ],
+  "stream": {
+   "pool": 24,
+   "count": 40,
+   "destroyers": 1,
+   "mix": {
+    "tank": 0.786,
+    "warrior": 0.05,
+    "grappler": 0.164
+   },
+   "rx": 420.0,
+   "rz": 320.0,
+   "lasers_every": 4,
+   "lasers": [
+    1,
+    2
+   ]
+  },
+  "roll_on": 2500.0,
+  "packs": {
+   "types": {
+    "rampage": {
+     "pool": 4,
+     "count": 6,
+     "destroyers": 6,
+     "rx": 90.0,
+     "rz": 60.0,
+     "speed": 30.0,
+     "goal": "hunt",
+     "set_piece": true
+    }
+   },
+   "pace": {
+    "drift": {
+     "first": 40.0,
+     "every": 80.0,
+     "most": 3,
+     "order": [
+      "rampage"
+     ]
+    },
+    "beach": {
+     "first": 45.0,
+     "every": 60.0,
+     "most": 2,
+     "order": [
+      "rampage"
+     ]
+    },
+    "hold": {
+     "first": 30.0,
+     "every": 50.0,
+     "most": 2,
+     "order": [
+      "rampage"
+     ]
+    },
+    "drift_gate": {
+     "first": 30.0,
+     "every": 70.0,
+     "most": 2,
+     "order": [
+      "rampage"
+     ]
+    },
+    "counter": {
+     "first": 60.0,
+     "every": 90.0,
+     "most": 1,
+     "order": [
+      "rampage"
+     ]
+    }
+   }
+  },
+  "cap": 5,
+  "speed": 15.0,
+  "park": [
+   0,
+   -7500
+  ],
+  "dir": [
+   0.0,
+   -1.0
+  ],
+  "line": [
+   0,
+   5650
+  ],
+  "hold": [
+   1735,
+   2068
+  ],
+  "pace": {
+   "drift": {
+    "stream": {
+     "every": [
+      8.0,
+      14.0
+     ],
+     "max_alive": 800,
+     "max_total": 1500
+    },
+    "waves": 0,
+    "toward": "line",
+    "from": "tunnels",
+    "tunnels": [
+     [
+      -1300,
+      4672
+     ],
+     [
+      -200,
+      4322
+     ],
+     [
+      1100,
+      4672
+     ],
+     [
+      1050,
+      3322
+     ],
+     [
+      2200,
+      3522
+     ]
+    ]
+   },
+   "drift_gate": {
+    "stream": {
+     "every": [
+      12.0,
+      18.0
+     ],
+     "max_alive": 300,
+     "max_total": 1700
+    },
+    "waves": 0,
+    "toward": "hold",
+    "from": "tunnels",
+    "tunnels": [
+     [
+      1364,
+      2367
+     ],
+     [
+      2164,
+      2367
+     ],
+     [
+      1050,
+      3322
+     ],
+     [
+      2200,
+      3522
+     ]
+    ]
+   },
+   "gate_quiet": {
+    "waves": 0,
+    "toward": "hold",
+    "from": "tunnels",
+    "tunnels": [
+     [
+      1364,
+      2367
+     ],
+     [
+      2164,
+      2367
+     ],
+     [
+      1050,
+      3322
+     ],
+     [
+      2200,
+      3522
+     ]
+    ]
+   },
+   "gate_calm": {
+    "stream": {
+     "every": [
+      18.0,
+      28.0
+     ],
+     "max_alive": 150,
+     "max_total": 1700
+    },
+    "waves": 0,
+    "toward": "hold",
+    "from": "tunnels",
+    "tunnels": [
+     [
+      1364,
+      2367
+     ],
+     [
+      2164,
+      2367
+     ],
+     [
+      1050,
+      3322
+     ],
+     [
+      2200,
+      3522
+     ]
+    ]
+   },
+   "beach": {
+    "stream": {
+     "every": [
+      6.0,
+      11.0
+     ],
+     "max_alive": 900,
+     "max_total": 1500
+    },
+    "max_total": 1500,
+    "first": 25.0,
+    "every": 32.0,
+    "waves": 4,
+    "max_alive": 1300,
+    "toward": "line",
+    "from": "tunnels",
+    "tunnels": [
+     [
+      -1300,
+      4672
+     ],
+     [
+      -200,
+      4322
+     ],
+     [
+      1100,
+      4672
+     ],
+     [
+      1050,
+      3322
+     ],
+     [
+      2200,
+      3522
+     ]
+    ],
+    "arrive": [
+     1800.0,
+     2300.0
+    ],
+    "ramp": [
+     0,
+     1,
+     1,
+     2
+    ],
+    "charge": 22.0,
+    "charge_to": 500.0,
+    "calls": {}
+   },
+   "hold": {
+    "stream": {
+     "every": [
+      6.0,
+      11.0
+     ],
+     "max_alive": 900,
+     "max_total": 1500
+    },
+    "max_total": 1500,
+    "first": 14.0,
+    "every": 36.0,
+    "waves": 5,
+    "max_alive": 1000,
+    "toward": "line",
+    "from": "tunnels",
+    "tunnels": [
+     [
+      -1300,
+      4672
+     ],
+     [
+      -200,
+      4322
+     ],
+     [
+      1100,
+      4672
+     ],
+     [
+      1050,
+      3322
+     ],
+     [
+      2200,
+      3522
+     ]
+    ],
+    "arrive": [
+     2300.0,
+     2800.0
+    ],
+    "ramp": [
+     0,
+     0,
+     1,
+     1,
+     2
+    ],
+    "charge": 24.0,
+    "charge_to": 700.0,
+    "calls": {
+     "3": "st_hl_03_more"
+    }
+   },
+   "gate": {
+    "stream": {
+     "every": [
+      18.0,
+      28.0
+     ],
+     "max_alive": 150,
+     "max_total": 1700
+    },
+    "max_total": 1950,
+    "first": 8.0,
+    "every": 999.0,
+    "waves": 1,
+    "max_alive": 700,
+    "toward": "hold",
+    "from": "tunnels",
+    "tunnels": [
+     [
+      1364,
+      2367
+     ],
+     [
+      2164,
+      2367
+     ],
+     [
+      1050,
+      3322
+     ],
+     [
+      2200,
+      3522
+     ]
+    ],
+    "arrive": [
+     1800.0,
+     2300.0
+    ],
+    "ramp": [
+     1
+    ],
+    "charge": 22.0,
+    "charge_to": 600.0,
+    "calls": {
+     "1": "st_hl_cp_gate_wave"
+    }
+   },
+   "counter": {
+    "stream": {
+     "every": [
+      12.0,
+      18.0
+     ],
+     "max_alive": 300,
+     "max_total": 1700
+    },
+    "max_total": 1950,
+    "first": 40.0,
+    "every": 45.0,
+    "waves": 3,
+    "max_alive": 900,
+    "toward": "hold",
+    "from": "tunnels",
+    "tunnels": [
+     [
+      1364,
+      2367
+     ],
+     [
+      2164,
+      2367
+     ],
+     [
+      1050,
+      3322
+     ],
+     [
+      2200,
+      3522
+     ]
+    ],
+    "arrive": [
+     1800.0,
+     2300.0
+    ],
+    "ramp": [
+     2,
+     3,
+     3
+    ],
+    "charge": 24.0,
+    "charge_to": 600.0,
+    "calls": {
+     "1": "st_hl_cp_counter"
+    }
+   }
+  }
+ }
+}

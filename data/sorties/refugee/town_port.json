@@ -1,0 +1,413 @@
+{
+ "stage": "town",
+ "id": "port",
+ "name": "THE PORT",
+ "about": "Minato's port (the coast only; elsewhere the big town): two thousand four hundred people, and no road out: they go BY SEA, ship after ship from the quay (no buses: the Developer 2026-10-22, \"the refugee mission by the coast is nonsensical, there is a bus exporting people, but also the ship\"). The flight holds the streets down to the quay and the quay; the BETA come overland, along the headland and across the paddies (REFUGEE v3: never out of the bay behind the quay).",
+ "threat": 3,
+ "weight": {
+  "D": 1,
+  "C": 2,
+  "B": 3,
+  "A": 3,
+  "S": 3
+ },
+ "town": "port",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:town.hold"
+ },
+ "facts": [
+  {
+   "en": "TOWN: {town_name}",
+   "ja": "対象：{town_name_ja}",
+   "when": "brief"
+  },
+  {
+   "en": "CIVILIANS: ~2,400",
+   "ja": "避難民：約2400名",
+   "when": "brief"
+  },
+  {
+   "en": "EVACUATION: BY SEA - SHIPS FROM THE QUAY",
+   "ja": "避難：海路 - 岸壁から船で",
+   "when": "brief"
+  }
+ ],
+ "evac": {
+  "civilians": 2400,
+  "mix": [],
+  "waiting0": 0.22,
+  "duration": 470.0,
+  "port": "role:town.port",
+  "by": "sea",
+  "ships": 3,
+  "ship_cap": 420,
+  "grade_knobs": {
+   "C": {
+    "board_k": 0.9
+   },
+   "B": {
+    "waiting0": 0.2,
+    "release_k": 0.6,
+    "walk_k": 1.0,
+    "board_k": 0.7
+   },
+   "A": {
+    "waiting0": 0.12,
+    "release_k": 0.66,
+    "walk_k": 0.95,
+    "board_k": 0.55
+   },
+   "S": {
+    "waiting0": 0.06,
+    "release_k": 0.72,
+    "walk_k": 0.9,
+    "board_k": 0.45
+   }
+  }
+ },
+ "briefing": [
+  {
+   "line": "rf_b_town_port",
+   "title": "{town_name} - ~2,400 CIVILIANS - BY SEA",
+   "chip": 1,
+   "params": [
+    "CIVILIANS"
+   ],
+   "cam": {
+    "fit": [
+     "role:town.c",
+     "role:town.port.sail.0",
+     "role:town.axes.main.near"
+    ],
+    "pad": 600
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": "role:town.c",
+     "kind": "cp",
+     "label": "{town_name}: THE PEOPLE COME OUT",
+     "keep": true
+    },
+    {
+     "t": "route",
+     "id": "evac_quay",
+     "pts": [
+      "role:town.c",
+      "role:town.muster"
+     ],
+     "col": "cyan",
+     "label": "DOWN TO THE QUAY",
+     "label_at": 1,
+     "secs": 1.5,
+     "keep": true
+    },
+    {
+     "t": "mark",
+     "at": "role:town.muster",
+     "kind": "rally",
+     "label": "THE QUAY - EVAC POINT",
+     "keep": true
+    },
+    {
+     "t": "route",
+     "id": "evac_sea",
+     "pts": "role:town.port.sail",
+     "col": "cyan",
+     "dashed": true,
+     "label": "THE SHIPS' WAY OUT",
+     "label_at": 1,
+     "secs": 2.0,
+     "keep": true
+    }
+   ]
+  }
+ ],
+ "params": [
+  [
+   "CIVILIANS",
+   "~2,400 civilians walking down to the quay; ship after ship takes them off. No buses: the sea is the only way out. Every one counts"
+  ]
+ ],
+ "beats": [
+  {
+   "id": "town_arrive",
+   "objective": "ARRIVE OVER {town_name}",
+   "key": "FOLLOW TAKA-1 - OVER THE TOWN",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "role:town.c",
+   "lead": {
+    "mode": "route",
+    "to": "role:town.hold",
+    "via": [
+     "role:town.c"
+    ],
+    "speed": 60.0,
+    "agl": 30.0
+   },
+   "cues": [
+    [
+     0.0,
+     "evac_start"
+    ],
+    [
+     0.2,
+     "evac_cam",
+     "muster",
+     "EVAC CONTROL - {town_name}",
+     "EVACUATION IN PROGRESS"
+    ],
+    [
+     0.5,
+     "urgent",
+     "st_rf_ev_hello"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_cp_town"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_01_town"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_rf_03_crowd"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_02_quiet"
+    ]
+   ],
+   "until": {
+    "arrive": 260.0,
+    "t": 90.0
+   },
+   "next": "town_post"
+  },
+  {
+   "id": "town_post",
+   "objective": "TAKE POSITION - {axis_main}",
+   "key": "JUMP MODE - COVER THE WAY TO THE QUAY",
+   "waypoint": "role:town.hold",
+   "marker": "near",
+   "marker_r": 500.0,
+   "marker_label": "{hold_label}",
+   "pilot": "fight",
+   "start": "role:town.hold",
+   "start_heading": "role:town.axes.main.near",
+   "lead": {
+    "mode": "hold",
+    "to": "role:town.hold",
+    "give": {
+     "to": "role:town.c",
+     "standoff": 260.0
+    }
+   },
+   "cues": [
+    [
+     0.5,
+     "say",
+     "st_rf_01_posts"
+    ],
+    [
+     0.5,
+     "evac_alerts",
+     true
+    ],
+    [
+     18.0,
+     "evac_alerts",
+     true
+    ]
+   ],
+   "until": {
+    "cues": 4.0,
+    "t": 40.0
+   },
+   "next": "@next"
+  }
+ ],
+ "needs": "evac:port",
+ "else": "large",
+ "formations": [
+  {
+   "group": "q_street1",
+   "at": "role:town.axes.main.fire",
+   "rx": 140.0,
+   "rz": 90.0,
+   "count": 150,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.55,
+    "warrior": 0.35,
+    "grappler": 0.1
+   }
+  },
+  {
+   "group": "q_street2",
+   "at": "role:town.axes.flank.fire",
+   "rx": 150.0,
+   "rz": 100.0,
+   "count": 170,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.55,
+    "warrior": 0.35,
+    "grappler": 0.1
+   }
+  },
+  {
+   "group": "q_quay1",
+   "at": "role:town.axes.flank.near",
+   "rx": 140.0,
+   "rz": 90.0,
+   "count": 180,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.5,
+    "warrior": 0.35,
+    "grappler": 0.15
+   }
+  },
+  {
+   "group": "q_quay2",
+   "at": "role:town.axes.main.near",
+   "rx": 150.0,
+   "rz": 100.0,
+   "count": 200,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.5,
+    "warrior": 0.35,
+    "grappler": 0.15
+   }
+  },
+  {
+   "group": "q_bay",
+   "at": "role:town.axes.flank.from",
+   "rx": 160.0,
+   "rz": 90.0,
+   "count": 150,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "warrior": 0.3,
+    "grappler": 0.1
+   }
+  },
+  {
+   "group": "ev_lz",
+   "at": "role:town.high",
+   "rx": 120.0,
+   "rz": 100.0,
+   "count": 30,
+   "lasers": 4,
+   "laser_spread": 50.0,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "warrior": 0.4
+   }
+  },
+  {
+   "group": "ev_dd",
+   "at": "role:town.axes.flank.fire",
+   "rx": 60.0,
+   "rz": 40.0,
+   "count": 3,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "destroyer": 1.0
+   }
+  }
+ ],
+ "merge": {
+  "hold": [
+   [
+    12.0,
+    "wake",
+    "q_street1"
+   ],
+   [
+    12.0,
+    "advance",
+    "q_street1",
+    "role:town.strike.0",
+    18.0,
+    1200.0
+   ],
+   [
+    60.0,
+    "wake",
+    "q_street2"
+   ],
+   [
+    60.0,
+    "advance",
+    "q_street2",
+    "role:town.strike.1",
+    18.0,
+    1300.0
+   ]
+  ],
+  "hold2": [
+   [
+    15.0,
+    "wake",
+    "q_quay1"
+   ],
+   [
+    15.0,
+    "advance",
+    "q_quay1",
+    "role:town.muster",
+    19.0,
+    1200.0
+   ],
+   [
+    70.0,
+    "wake",
+    "q_quay2"
+   ],
+   [
+    70.0,
+    "advance",
+    "q_quay2",
+    "role:town.muster",
+    19.0,
+    1300.0
+   ],
+   [
+    40.0,
+    "wake",
+    "q_bay"
+   ],
+   [
+    40.0,
+    "advance",
+    "q_bay",
+    "role:town.muster",
+    16.0,
+    1300.0
+   ]
+  ]
+ }
+}

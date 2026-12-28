@@ -1,0 +1,89 @@
+{
+ "title": "TRAILER STILL hl_dies",
+ "about": "a Heavy Laser-class blown open",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "hl1",
+   "kind": "heavy_laser",
+   "mid": 14,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 1.6,
+   "do": "kill",
+   "actor": "hl1"
+  },
+  {
+   "t": 1.6,
+   "do": "boom",
+   "at": [
+    0,
+    18,
+    0
+   ],
+   "size": 20
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    -20,
+    8,
+    -36
+   ],
+   "look": [
+    0,
+    14,
+    0
+   ],
+   "fov": 44,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    -20,
+    8,
+    -36
+   ],
+   "look": [
+    0,
+    14,
+    0
+   ],
+   "fov": 44,
+   "roll": 0
+  }
+ ]
+}

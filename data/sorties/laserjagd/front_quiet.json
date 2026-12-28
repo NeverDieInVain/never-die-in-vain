@@ -1,0 +1,15 @@
+{
+ "stage": "front", "id": "quiet", "name": "QUIET LINE",
+ "about": "The line is digging in: seismic says the BETA are coming, not yet. Over the trenches and out into their country with the army watching you go.",
+ "threat": 1, "weight": {"hard": 3, "harder": 2, "brutal": 1},
+ "entry": {"mode": "noe"}, "exit": {"mode": "noe", "at": "role:front.cross"},
+ "facts": [{"en": "LINE QUIET", "ja": "防衛線：静穏", "when": "brief"}],
+ "briefing": [{"line": "sj_b_quiet", "title": "{front_name} - DIGGING IN", "chip": 1, "cam": {"fit": ["role:front.line", "role:front.assault"], "pad": 700}, "do": [{"t": "route", "id": "line", "pts": "role:front.line", "label": "{front_name}", "col": "amber", "secs": 2.0, "keep": true}, {"t": "area", "id": "seis", "at": "role:front.assault_far", "r": 900, "label": "SEISMIC: MOVEMENT", "col": "red", "delay": 1.2, "secs": 1.0}]}],
+ "beats": [
+  {"id": "front_quiet", "objective": "CROSS THE LINE", "key": "FOLLOW TAKA-1 - OVER THE TRENCHES", "waypoint": "lead", "pilot": "follow",
+   "start": "role:front.approach", "start_heading": "role:front.cross",
+   "lead": {"mode": "route", "to": "role:front.cross", "via": ["role:front.c"], "speed": 110.0, "agl": 16.0},
+   "cues": [[0.5, "say", "st_sj_ln_quiet"], [0.5, "say", "st_sj_01_line"], ["+0.5", "say", "st_sj_ln_luck"], ["+1.0", "say", "st_sj_03_trench"]],
+   "until": {"arrive": 300.0}, "next": "@next"}
+ ]
+}

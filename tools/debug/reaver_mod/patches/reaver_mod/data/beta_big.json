@@ -1,0 +1,25 @@
+{
+	"big": {
+		"reaver_light": {
+			"from": "reaver",
+			"name": "PALE REAVER",
+			"tint": "#3f8cff",
+			"hp": 300,
+			"whip": 0,
+			"chain": 0,
+			"lunge_dmg": 12
+		},
+		"reaver_blades": {
+			"from": "reaver",
+			"name": "BLADE REAVER",
+			"snare": 0,
+			"whip": 0,
+			"lunge": 0,
+			"chain": 0,
+			"cleave_dmg": 10,
+			"attack_cd": 0.5,
+			"evade_cd": 10,
+			"run_speed": 45
+		}
+	}
+}

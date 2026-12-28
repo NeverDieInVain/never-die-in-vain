@@ -1,0 +1,444 @@
+{
+	"_doc": "GAME OPERATIONS sheet for HAMANOURA COAST on HAMANOURA COAST, at seed 1 and grade B (see OPERATIONS.md). Ids are for \"seed\": 1.",
+	"base": "open_coast",
+	"beats": [
+		"deploy"
+	],
+	"changes": {
+		"active_cap": {
+			"max": 2000,
+			"min": 320
+		},
+		"insertion": [
+			"orbital"
+		],
+		"kill_goal": {
+			"max": 99,
+			"min": 1
+		},
+		"pvp": [
+			"teams",
+			"ffa"
+		],
+		"respawns": {
+			"max": 99,
+			"min": 1,
+			"unlimited": -1
+		},
+		"scale_players": {
+			"max": 8,
+			"min": 1
+		},
+		"squad_style": [
+			"close",
+			"mid",
+			"ranged"
+		],
+		"takeover": [
+			true,
+			false
+		],
+		"time_of_day": [
+			"dawn",
+			"day",
+			"dusk",
+			"night"
+		],
+		"weather": [
+			"clear",
+			"overcast",
+			"rain",
+			"storm",
+			"dusk",
+			"dusk_rain",
+			"fog"
+		]
+	},
+	"fight_beat": "deploy",
+	"flight_start": [
+		-5600,
+		3100
+	],
+	"front": {
+		"beta_come_from": "nowhere: an open map, with only the BETA you place or send in waves",
+		"home": [
+			-5600,
+			3100
+		]
+	},
+	"grade": "B",
+	"groups": [],
+	"pace_during": {},
+	"paces": [],
+	"places": [
+		{
+			"at": [
+				1800,
+				10150
+			],
+			"kind": "base",
+			"name": "HAMANOURA AIRSTRIP"
+		},
+		{
+			"at": [
+				5000,
+				-3150
+			],
+			"kind": "town",
+			"name": "MINATO",
+			"r": 380
+		},
+		{
+			"at": [
+				-3100,
+				-4500
+			],
+			"kind": "town",
+			"name": "HAMAMACHI",
+			"r": 360
+		},
+		{
+			"at": [
+				-6400,
+				-2700
+			],
+			"kind": "town",
+			"name": "NISHIHAMA",
+			"r": 220
+		},
+		{
+			"at": [
+				600,
+				-1700
+			],
+			"kind": "town",
+			"name": "SHIMODA",
+			"r": 240
+		},
+		{
+			"at": [
+				3300,
+				2200
+			],
+			"kind": "town",
+			"name": "KAWABE",
+			"r": 200
+		},
+		{
+			"at": [
+				1580,
+				9800
+			],
+			"kind": "waypoint",
+			"name": "pad"
+		},
+		{
+			"at": [
+				1950,
+				10150
+			],
+			"kind": "waypoint",
+			"name": "base"
+		},
+		{
+			"at": [
+				1580,
+				9800
+			],
+			"kind": "waypoint",
+			"name": "start_1"
+		},
+		{
+			"at": [
+				-5600,
+				3100
+			],
+			"kind": "waypoint",
+			"name": "start_2"
+		},
+		{
+			"at": [
+				-8000,
+				-1600
+			],
+			"kind": "waypoint",
+			"name": "front_1"
+		},
+		{
+			"at": [
+				-5000,
+				-1200
+			],
+			"kind": "waypoint",
+			"name": "front_2"
+		},
+		{
+			"at": [
+				-2000,
+				-800
+			],
+			"kind": "waypoint",
+			"name": "front_3"
+		},
+		{
+			"at": [
+				1200,
+				-900
+			],
+			"kind": "waypoint",
+			"name": "front_4"
+		},
+		{
+			"at": [
+				3600,
+				-1200
+			],
+			"kind": "waypoint",
+			"name": "front_5"
+		},
+		{
+			"at": [
+				-3100,
+				-4100
+			],
+			"kind": "waypoint",
+			"name": "help_1"
+		},
+		{
+			"at": [
+				4800,
+				-2700
+			],
+			"kind": "waypoint",
+			"name": "help_2"
+		},
+		{
+			"at": [
+				600,
+				-1700
+			],
+			"kind": "waypoint",
+			"name": "help_3"
+		},
+		{
+			"at": [
+				-6000,
+				-2600
+			],
+			"kind": "waypoint",
+			"name": "push_a_1"
+		},
+		{
+			"at": [
+				-6600,
+				-4300
+			],
+			"kind": "waypoint",
+			"name": "push_a_2"
+		},
+		{
+			"at": [
+				-5600,
+				-5600
+			],
+			"kind": "waypoint",
+			"name": "push_a_3"
+		},
+		{
+			"at": [
+				-1500,
+				-2400
+			],
+			"kind": "waypoint",
+			"name": "push_b_1"
+		},
+		{
+			"at": [
+				-2500,
+				-4300
+			],
+			"kind": "waypoint",
+			"name": "push_b_2"
+		},
+		{
+			"at": [
+				-1900,
+				-5800
+			],
+			"kind": "waypoint",
+			"name": "push_b_3"
+		},
+		{
+			"at": [
+				2200,
+				-2600
+			],
+			"kind": "waypoint",
+			"name": "push_c_1"
+		},
+		{
+			"at": [
+				1500,
+				-4300
+			],
+			"kind": "waypoint",
+			"name": "push_c_2"
+		},
+		{
+			"at": [
+				1100,
+				-5600
+			],
+			"kind": "waypoint",
+			"name": "push_c_3"
+		},
+		{
+			"at": [
+				-5600,
+				-5950
+			],
+			"kind": "waypoint",
+			"name": "laser_1"
+		},
+		{
+			"at": [
+				-2000,
+				-6100
+			],
+			"kind": "waypoint",
+			"name": "laser_2"
+		},
+		{
+			"at": [
+				1100,
+				-5950
+			],
+			"kind": "waypoint",
+			"name": "laser_3"
+		},
+		{
+			"at": [
+				-10500,
+				-5500
+			],
+			"kind": "waypoint",
+			"name": "laser_4"
+		},
+		{
+			"at": [
+				-5200,
+				-6400
+			],
+			"kind": "waypoint",
+			"name": "landing_1"
+		},
+		{
+			"at": [
+				-1800,
+				-6550
+			],
+			"kind": "waypoint",
+			"name": "landing_2"
+		},
+		{
+			"at": [
+				1300,
+				-6350
+			],
+			"kind": "waypoint",
+			"name": "landing_3"
+		},
+		{
+			"at": [
+				5100,
+				-6900
+			],
+			"kind": "waypoint",
+			"name": "landing_4"
+		},
+		{
+			"at": [
+				-3000,
+				-10500
+			],
+			"kind": "waypoint",
+			"name": "beta_1"
+		},
+		{
+			"at": [
+				-8800,
+				-5600
+			],
+			"kind": "waypoint",
+			"name": "beta_2"
+		},
+		{
+			"at": [
+				1580,
+				9800
+			],
+			"kind": "waypoint",
+			"name": "extract_1"
+		},
+		{
+			"at": [
+				-5600,
+				3100
+			],
+			"kind": "waypoint",
+			"name": "extract_2"
+		},
+		{
+			"at": [
+				3000,
+				5500
+			],
+			"kind": "waypoint",
+			"name": "extract_3"
+		},
+		{
+			"at": [
+				-2000,
+				-2300
+			],
+			"kind": "waypoint",
+			"name": "safe_1"
+		},
+		{
+			"at": [
+				-1900,
+				-6230
+			],
+			"kind": "waypoint",
+			"name": "test_dunes"
+		},
+		{
+			"at": [
+				-1700,
+				-8000
+			],
+			"kind": "waypoint",
+			"name": "test_deep"
+		},
+		{
+			"at": [
+				-13800,
+				-5600
+			],
+			"kind": "waypoint",
+			"name": "overwatch_1"
+		},
+		{
+			"at": [
+				11500,
+				-5900
+			],
+			"kind": "waypoint",
+			"name": "overwatch_2"
+		}
+	],
+	"seed": 1,
+	"units": [],
+	"voiced_lines": [],
+	"zone": "coast"
+}

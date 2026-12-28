@@ -1,0 +1,19 @@
+{
+ "stage": "quality",
+ "id": "elite",
+ "name": "ELITE",
+ "about": "Somebody's black-ops team: an ACE leading VETERANs.",
+ "threat": 4,
+ "tsf_fight": {
+  "classes": [
+   "ACE",
+   "VETERAN",
+   "VETERAN",
+   "VETERAN",
+   "ACE",
+   "VETERAN",
+   "VETERAN",
+   "VETERAN"
+  ]
+ }
+}

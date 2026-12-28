@@ -1,0 +1,161 @@
+diff --git a/modules/text_server_adv/text_server_adv.cpp b/modules/text_server_adv/text_server_adv.cpp
+index ed59f58..1766704 100644
+--- a/modules/text_server_adv/text_server_adv.cpp
++++ b/modules/text_server_adv/text_server_adv.cpp
+@@ -3399,7 +3399,7 @@ void TextServerAdvanced::_font_set_texture_image(const RID &p_font_rid, const Ve
+ 		img = p_image->duplicate();
+ 		img->generate_mipmaps();
+ 	}
+-	tex.texture = ImageTexture::create_from_image(img);
++	tex.texture = ImageTexture::create_from_image(img->duplicate()); // NDIV: its own copy for the render thread (godot#126109).
+ 	tex.dirty = false;
+ }
+ 
+@@ -3804,6 +3804,9 @@ RID TextServerAdvanced::_font_get_glyph_texture_rid(const RID &p_font_rid, const
+ 				img = tex.image->duplicate();
+ 				img->generate_mipmaps();
+ 			}
++			if (img == tex.image) {
++				img = img->duplicate(); // NDIV: a separate render thread reads it later, while new glyphs are drawn into tex.image (godot#122206, #126109).
++			}
+ 			if (tex.texture.is_null()) {
+ 				tex.texture = ImageTexture::create_from_image(img);
+ 			} else {
+@@ -3854,6 +3857,9 @@ Size2 TextServerAdvanced::_font_get_glyph_texture_size(const RID &p_font_rid, co
+ 				img = tex.image->duplicate();
+ 				img->generate_mipmaps();
+ 			}
++			if (img == tex.image) {
++				img = img->duplicate(); // NDIV: a separate render thread reads it later, while new glyphs are drawn into tex.image (godot#122206, #126109).
++			}
+ 			if (tex.texture.is_null()) {
+ 				tex.texture = ImageTexture::create_from_image(img);
+ 			} else {
+@@ -4330,6 +4336,9 @@ void TextServerAdvanced::_font_draw_glyph(const RID &p_font_rid, const RID &p_ca
+ 					img = tex.image->duplicate();
+ 					img->generate_mipmaps();
+ 				}
++				if (img == tex.image) {
++					img = img->duplicate(); // NDIV: a separate render thread reads it later, while new glyphs are drawn into tex.image (godot#122206, #126109).
++				}
+ 				if (tex.texture.is_null()) {
+ 					tex.texture = ImageTexture::create_from_image(img);
+ 				} else {
+@@ -4469,6 +4478,9 @@ void TextServerAdvanced::_font_draw_glyph_outline(const RID &p_font_rid, const R
+ 					img = tex.image->duplicate();
+ 					img->generate_mipmaps();
+ 				}
++				if (img == tex.image) {
++					img = img->duplicate(); // NDIV: a separate render thread reads it later, while new glyphs are drawn into tex.image (godot#122206, #126109).
++				}
+ 				if (tex.texture.is_null()) {
+ 					tex.texture = ImageTexture::create_from_image(img);
+ 				} else {
+diff --git a/modules/text_server_fb/text_server_fb.cpp b/modules/text_server_fb/text_server_fb.cpp
+index bcd838c..41ebf8a 100644
+--- a/modules/text_server_fb/text_server_fb.cpp
++++ b/modules/text_server_fb/text_server_fb.cpp
+@@ -2102,7 +2102,7 @@ void TextServerFallback::_font_set_texture_image(const RID &p_font_rid, const Ve
+ 		img = p_image->duplicate();
+ 		img->generate_mipmaps();
+ 	}
+-	tex.texture = ImageTexture::create_from_image(img);
++	tex.texture = ImageTexture::create_from_image(img->duplicate()); // NDIV: its own copy for the render thread (godot#126109).
+ 	tex.dirty = false;
+ }
+ 
+@@ -2493,6 +2493,9 @@ RID TextServerFallback::_font_get_glyph_texture_rid(const RID &p_font_rid, const
+ 				img = tex.image->duplicate();
+ 				img->generate_mipmaps();
+ 			}
++			if (img == tex.image) {
++				img = img->duplicate(); // NDIV: a separate render thread reads it later, while new glyphs are drawn into tex.image (godot#122206, #126109).
++			}
+ 			if (tex.texture.is_null()) {
+ 				tex.texture = ImageTexture::create_from_image(img);
+ 			} else {
+@@ -2543,6 +2546,9 @@ Size2 TextServerFallback::_font_get_glyph_texture_size(const RID &p_font_rid, co
+ 				img = tex.image->duplicate();
+ 				img->generate_mipmaps();
+ 			}
++			if (img == tex.image) {
++				img = img->duplicate(); // NDIV: a separate render thread reads it later, while new glyphs are drawn into tex.image (godot#122206, #126109).
++			}
+ 			if (tex.texture.is_null()) {
+ 				tex.texture = ImageTexture::create_from_image(img);
+ 			} else {
+@@ -2972,6 +2978,9 @@ void TextServerFallback::_font_draw_glyph(const RID &p_font_rid, const RID &p_ca
+ 					img = tex.image->duplicate();
+ 					img->generate_mipmaps();
+ 				}
++				if (img == tex.image) {
++					img = img->duplicate(); // NDIV: a separate render thread reads it later, while new glyphs are drawn into tex.image (godot#122206, #126109).
++				}
+ 				if (tex.texture.is_null()) {
+ 					tex.texture = ImageTexture::create_from_image(img);
+ 				} else {
+@@ -3111,6 +3120,9 @@ void TextServerFallback::_font_draw_glyph_outline(const RID &p_font_rid, const R
+ 					img = tex.image->duplicate();
+ 					img->generate_mipmaps();
+ 				}
++				if (img == tex.image) {
++					img = img->duplicate(); // NDIV: a separate render thread reads it later, while new glyphs are drawn into tex.image (godot#122206, #126109).
++				}
+ 				if (tex.texture.is_null()) {
+ 					tex.texture = ImageTexture::create_from_image(img);
+ 				} else {
+diff --git a/servers/rendering/rendering_server_default.cpp b/servers/rendering/rendering_server_default.cpp
+index 49b80b1..99490b8 100644
+--- a/servers/rendering/rendering_server_default.cpp
++++ b/servers/rendering/rendering_server_default.cpp
+@@ -31,6 +31,7 @@
+ #include "rendering_server_default.h"
+ 
+ #include "core/object/callable_mp.h"
++#include "core/object/message_queue.h"
+ #include "core/os/os.h"
+ #include "core/profiling/profiling.h"
+ #include "servers/display/display_server.h"
+@@ -122,6 +123,14 @@ void RenderingServerDefault::_draw(bool p_swap_buffers, double frame_step) {
+ 	}
+ #endif // XR_DISABLED
+ 
++	// NDIV: this thread may be in the middle of a background resource load (it picks them up while it yields), and a load
++	// has its own message queue, run on this thread. What's deferred from here is for the main thread, so it goes to the main queue.
++	CallQueue *load_queue = nullptr;
++	if (create_thread && MessageQueue::get_singleton() != MessageQueue::get_main_singleton()) {
++		load_queue = MessageQueue::get_singleton();
++		MessageQueue::set_thread_singleton_override(nullptr);
++	}
++
+ 	GodotProfileZoneGrouped(_profile_zone, "update_visibility_notifiers");
+ 	RSG::canvas->update_visibility_notifiers();
+ 	RSG::scene->update_visibility_notifiers();
+@@ -133,6 +142,10 @@ void RenderingServerDefault::_draw(bool p_swap_buffers, double frame_step) {
+ 		_run_post_draw_steps();
+ 	}
+ 
++	if (load_queue) {
++		MessageQueue::set_thread_singleton_override(load_queue);
++	}
++
+ 	if (RSG::utilities->get_captured_timestamps_count()) {
+ 		GodotProfileZoneGrouped(_profile_zone, "frame_profile");
+ 		Vector<RenderingServerTypes::FrameProfileArea> new_profile;
+diff --git a/servers/rendering/storage/utilities.cpp b/servers/rendering/storage/utilities.cpp
+index c607d77..3e8520c 100644
+--- a/servers/rendering/storage/utilities.cpp
++++ b/servers/rendering/storage/utilities.cpp
+@@ -54,9 +54,9 @@ Dependency::~Dependency() {
+ #ifdef DEBUG_ENABLED
+ 	if (instances.size()) {
+ 		WARN_PRINT("Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.");
+-		for (const KeyValue<DependencyTracker *, uint32_t> &E : instances) {
+-			E.key->dependencies.erase(this);
+-		}
+ 	}
+ #endif
++	for (const KeyValue<DependencyTracker *, uint32_t> &E : instances) { // NDIV: in release engines too (godot PR #125562, in 4.9): else a leaked instance writes into freed memory at exit.
++		E.key->dependencies.erase(this);
++	}
+ }

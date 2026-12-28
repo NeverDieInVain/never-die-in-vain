@@ -1,0 +1,502 @@
+{
+ "stage": "heavy",
+ "id": "trench",
+ "name": "THE HEAVY LASER-CLASS",
+ "about": "Two Heavy Laser-class come up on the crater rim (A1, A2) and fire on the fleet; a Fort-class by them, ordinary Laser-class guarding them. The run: the strand, the bluff, up the west trench, pop up between them. Kill them before they sink the fleet.",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": [
+   -922,
+   1468
+  ]
+ },
+ "points": {
+  "trench_mouth": [
+   -1820,
+   3900
+  ],
+  "trench_mid": [
+   -1162,
+   2490
+  ],
+  "trench_up": [
+   -812,
+   1740
+  ],
+  "hl_site": [
+   -922,
+   1468
+  ]
+ },
+ "facts": [
+  {
+   "en": "THEN: WHATEVER COMES OUT OF THE HIVE AT THE FLEET",
+   "ja": "次に：ハイヴから艦隊を狙うものに対処せよ",
+   "when": "brief"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hh_heavy_alarm",
+   "director": "hh_heavy",
+   "objective": "THE ARMY HAS THE LINE",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": [
+    300,
+    7840
+   ],
+   "pilot": "follow",
+   "start": [
+    300,
+    7840
+   ],
+   "start_heading": [
+    -1600,
+    7700
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     -600,
+     7600
+    ],
+    "speed": 110.0,
+    "agl": 12.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "heavy_raise",
+     [
+      {
+       "x": -1219,
+       "z": 1281,
+       "first": 14.0,
+       "fort": [
+        -1420,
+        1800
+       ],
+       "fort_wake": 900.0
+      },
+      {
+       "x": -625,
+       "z": 1656,
+       "first": 34.0
+      }
+     ]
+    ],
+    [
+     0.0,
+     "wake",
+     "hh_trench"
+    ],
+    [
+     0.0,
+     "music_out",
+     4.0
+    ],
+    [
+     2.0,
+     "fleet_forts",
+     [
+      600,
+      4800
+     ],
+     5200.0,
+     0.3
+    ],
+    [
+     16.0,
+     "urgent",
+     "st_hh_cf_ship_hit"
+    ],
+    [
+     17.0,
+     "objective",
+     "HEAVY LASER-CLASS ON THE FLEET",
+     "STAY LOW"
+    ],
+    [
+     "+0.4",
+     "urgent",
+     "st_hh_cp_heavy"
+    ]
+   ],
+   "until": {
+    "cues": 0.5,
+    "t": 45.0
+   },
+   "next": "hh_trench"
+  },
+  {
+   "id": "hh_trench",
+   "director": "hh_heavy",
+   "objective": "THE WEST TRENCH - STAY IN IT",
+   "key": "FOLLOW TAKA-1 - NOE - DON'T CLIMB",
+   "waypoint": "trench_up",
+   "plan_label": "THE WEST TRENCH",
+   "pilot": "follow",
+   "start": [
+    300,
+    7840
+   ],
+   "start_heading": [
+    -1820,
+    3900
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     -812,
+     1740
+    ],
+    "speed": 140.0,
+    "agl": 10.0,
+    "end": "through",
+    "via": [
+     [
+      -1600,
+      7700
+     ],
+     [
+      -1750,
+      6500
+     ],
+     [
+      -1850,
+      5000
+     ],
+     [
+      -1820,
+      3900
+     ],
+     [
+      -1162,
+      2490
+     ]
+    ]
+   },
+   "cues": [
+    [
+     0.0,
+     "music",
+     "res://audio/music/hl_dread.mp3",
+     0.0,
+     0.0,
+     111.0,
+     0.0,
+     5.0
+    ],
+    [
+     0.3,
+     "say",
+     "st_hh_cp_trench"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hh_01_trench"
+    ],
+    [
+     6.0,
+     "al_rounds",
+     [
+      -3500,
+      4100
+     ],
+     450.0,
+     3,
+     0.0
+    ],
+    [
+     6.0,
+     "al_rounds",
+     [
+      1600,
+      3700
+     ],
+     450.0,
+     3,
+     0.0
+    ],
+    [
+     7.0,
+     "say",
+     "st_hh_cf_al"
+    ],
+    [
+     40.0,
+     "say",
+     "st_hh_02_trench"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_hh_03_trench"
+    ],
+    [
+     75.0,
+     "urgent",
+     "st_hh_cf_sinking"
+    ],
+    [
+     76.0,
+     "objective",
+     "THE WEST TRENCH - HURRY",
+     "THE SHIPS ARE GOING DOWN"
+    ]
+   ],
+   "until": {
+    "arrive": 500.0,
+    "heavy_dead": [
+     -922,
+     1468
+    ],
+    "t": 160.0
+   },
+   "next": "hh_heavy_kill"
+  },
+  {
+   "id": "hh_heavy_kill",
+   "director": "hh_heavy",
+   "objective": "KILL BOTH HEAVY LASER-CLASS",
+   "key": "SHOOT THE EYE - WATCH THE GUARD",
+   "waypoint": "hl_site",
+   "marker": "near",
+   "marker_r": 450.0,
+   "marker_label": "HEAVY LASER-CLASS",
+   "pilot": "fight",
+   "start": "trench_up",
+   "start_heading": "hl_site",
+   "lead": {
+    "mode": "plan",
+    "to": [
+     -922,
+     1468
+    ],
+    "speed": 110.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "unlurk",
+     "hl_guard"
+    ],
+    [
+     0.0,
+     "wake",
+     "hl_guard"
+    ],
+    [
+     0.0,
+     "ally_order",
+     "a6_gate",
+     "go",
+     [
+      900,
+      4800
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "a6_e",
+     "go",
+     [
+      200,
+      5000
+     ]
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_hh_cp_guards"
+    ],
+    [
+     50.0,
+     "urgent",
+     "st_hh_cf_sinking2"
+    ],
+    [
+     51.0,
+     "objective",
+     "KILL THE HEAVY LASER-CLASS - NOW",
+     "THE SHIPS ARE GOING DOWN"
+    ],
+    [
+     120.0,
+     "urgent",
+     "st_hh_cp_hurry"
+    ],
+    [
+     121.0,
+     "objective",
+     "KILL THE HEAVY LASER-CLASS - NOW",
+     "THE FLEET CAN'T TAKE MUCH MORE"
+    ]
+   ],
+   "until": {
+    "heavy_dead": [
+     -922,
+     1468
+    ],
+    "t": 300.0
+   },
+   "next": "hh_heavy_done"
+  },
+  {
+   "id": "hh_heavy_done",
+   "lulls": {
+    "after": 6.0,
+    "soon": 6.0,
+    "calm": 350.0,
+    "roll": 900.0,
+    "say": [
+     {
+      "ids": [
+       "st_hl_bt_f_02",
+       "st_hl_bt_f_03"
+      ]
+     }
+    ]
+   },
+   "director": "hh_heavy",
+   "objective": "BOTH DOWN - BACK TO THE ARMY",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": [
+    0,
+    5650
+   ],
+   "pilot": "follow",
+   "start": [
+    -922,
+    1468
+   ],
+   "start_heading": [
+    1600,
+    3700
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     0,
+     4800
+    ],
+    "speed": 130.0,
+    "agl": 10.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "heavy_kill_rest",
+     ""
+    ],
+    [
+     0.0,
+     "ally_rearm",
+     "a10"
+    ],
+    [
+     0.0,
+     "ally_rearm",
+     "a6_w"
+    ],
+    [
+     0.0,
+     "ally_rearm",
+     "a6_e"
+    ],
+    [
+     0.0,
+     "ally_rearm",
+     "a6_gate"
+    ],
+    [
+     0.0,
+     "ally_order",
+     "lf_tanks_1",
+     "go",
+     [
+      1300,
+      4000
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "lf_ifv_1",
+     "go",
+     [
+      1450,
+      4150
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "lf_tanks_2",
+     "go",
+     [
+      1900,
+      4000
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "lf_ifv_2",
+     "go",
+     [
+      1750,
+      4150
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "lf_tanks_3",
+     "go",
+     [
+      700,
+      4300
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "a10",
+     "go",
+     [
+      1600,
+      4250
+     ]
+    ],
+    [
+     0.3,
+     "say_exit",
+     {
+      "t": "st_hh_cp_heavy_late",
+      "": "st_hh_cp_heavy_dead"
+     }
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hh_01_heavy_dead"
+    ]
+   ],
+   "until": {
+    "cues": 0.5,
+    "t": 30.0
+   },
+   "next": "@next"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "stage": "comp",
+ "id": "grapplers",
+ "name": "A GRAPPLER PACK IN THE STREETS",
+ "about": "A Grappler-class pack gets in among the houses and goes for the square: close quarters among the buildings.",
+ "threat": 3,
+ "weight": {
+  "D": 0,
+  "C": 1,
+  "B": 2,
+  "A": 3,
+  "S": 3
+ },
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:town.muster"
+ },
+ "facts": [
+  {
+   "en": "GRAPPLER-CLASS IN THE STREETS",
+   "ja": "要撃級、市街地に侵入",
+   "when": "beat:comp_gr"
+  }
+ ],
+ "formations": [
+  {
+   "group": "comp_gr",
+   "at": "role:town.axes.flank.from",
+   "rx": 120.0,
+   "rz": 90.0,
+   "count": 22,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "grappler": 0.7,
+    "tank": 0.3
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "comp_gr",
+   "objective": "GRAPPLER-CLASS IN THE STREETS - STOP THEM",
+   "key": "CLOSE QUARTERS - WATCH FOR THE REAR-UP",
+   "waypoint": "group:comp_gr",
+   "marker": "route",
+   "pilot": "fight",
+   "start": "role:town.hold",
+   "start_heading": "role:town.muster",
+   "lead": {
+    "mode": "fight",
+    "to": "role:town.muster",
+    "speed": 35.0
+   },
+   "cues": [
+    [
+     0.0,
+     "wake",
+     "comp_gr"
+    ],
+    [
+     0.0,
+     "advance",
+     "comp_gr",
+     "role:town.muster",
+     13.0,
+     800.0
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_rf_ev_grapplers"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_01_grapplers"
+    ]
+   ],
+   "until": {
+    "cleared": [
+     "comp_gr",
+     0.2
+    ],
+    "t": 170.0
+   },
+   "next": "@next"
+  }
+ ]
+}

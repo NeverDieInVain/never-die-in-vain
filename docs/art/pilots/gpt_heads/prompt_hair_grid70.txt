@@ -1,0 +1,12 @@
+Edit the FIRST image: it is a bald pilot's head on a pixel grid, in five views (FRONT, 3/4 FRONT, SIDE, 3/4 BACK, BACK; the turned views face screen LEFT). ADD A HAIRSTYLE to her head in every view. Keep everything else exactly: the canvas, background, grid, the blue and red lines, and every square of her face, ears, neck and head outline where the hair does not cover it.
+
+THE GRID (critical): every small square is ONE pixel. Fill whole squares only, one flat colour per square: no half squares, no pixels between the lines, no finer detail inside a square.
+
+THE HAIR: {HAIR}
+The hair sits ON the bald head: it covers the scalp completely (no skin showing through on top), its outline a few squares outside the skull all round (hair has volume), the fringe over the forehead down to about the eyebrows, the face itself (eyes, brows, nose, mouth, cheeks, jaw, chin) left uncovered and unchanged. The same hairstyle in all five views, consistent from angle to angle. Hair may hang below the chin behind the neck or over the shoulders, but never below the short RED line, and never above the top of the grid.
+
+STYLE: crisp pixel art at the grid's pixel size: a dark 1-pixel outline round the hair, 3-tone cel shading lit from the upper left, separate locks and strands, no gradients, no blur, no anti-aliasing, no dithering noise.
+
+COLOURS: hair only in these flat colours: #8a5a46 (shine), #644034 (base), #4a2e26 (shade), #2e1c18 (deepest); outline #141019.
+
+Do NOT draw: headsets, headbands, ear pieces, visors or any head gear, hair accessories (plain ties in the hair's darkest brown only), text, labels, shadows on the background, shoulders or clothes.

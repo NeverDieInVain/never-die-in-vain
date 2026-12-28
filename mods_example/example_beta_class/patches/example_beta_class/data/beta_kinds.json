@@ -1,0 +1,25 @@
+{
+	"classes": {
+		"example_runner": {
+			"base": "tank",
+			"name": "Runner-class",
+			"tint": "#c8a040",
+			"size": 0.8,
+			"hp": 1.2,
+			"speed": 30,
+			"damage": 0.7,
+			"role": "spearhead",
+			"flinch": false
+		},
+		"example_bulwark": {
+			"base": "grappler",
+			"name": "Bulwark-class",
+			"tint": "#5070a0",
+			"size": 1.25,
+			"hp": 14,
+			"speed": 22,
+			"damage": 1.5,
+			"armour": {"front": {"rifle": 0.4, "heavy": 1.0}, "back": {"rifle": 1.5}}
+		}
+	}
+}

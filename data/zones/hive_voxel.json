@@ -1,0 +1,44 @@
+{
+ "id": "hive_voxel",
+ "name": "THE HIVE: VOXEL TUNNELS",
+ "name_ja": "ハイヴ 内部 (ボクセル)",
+ "about": "PREVIEW, no mission: tunnel sections carved from one voxel distance field (the Developer 2026-12-10) instead of the Meshy kit: tools/gen_hive_voxel.py, scripts/voxel_tunnels.gd. Docs: docs/maps/hive_voxel.md.",
+ "heights": "res://data/zones/hive_tunnels_h.bin",
+ "map": "res://data/zones/hive_tunnels_map.bin",
+ "seed": 1617,
+ "chaff_allowed": false,
+ "road": [
+  0.0,
+  1.0,
+  0.0,
+  1.0,
+  0.0,
+  1000000.0
+ ],
+ "road_z": [
+  0.0,
+  0.0
+ ],
+ "terrain": {
+  "base": -1200.0
+ },
+ "cover": {
+  "farm": 0.0,
+  "forest": 0.0,
+  "treeline": 5000.0,
+  "farm_max": 0.0,
+  "trees": 0.0,
+  "tree_near": 0.0,
+  "tree_mid": 0.0,
+  "farm_items": 0.0,
+  "ground_detail": 0.0,
+  "lone_trees": 0.0
+ },
+ "farms": 0,
+ "front_band": false,
+ "no_front": true,
+ "tunnels": {
+  "layout": "res://data/zones/hive_voxel_layout.json",
+  "voxel": true
+ }
+}

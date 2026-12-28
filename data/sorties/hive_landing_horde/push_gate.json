@@ -1,0 +1,646 @@
+{
+ "stage": "push",
+ "id": "gate",
+ "name": "THE PUSH TO THE GATE",
+ "about": "BEACHHEAD's push up to the tunnel, as a breather: with the Heavy Laser-class down the battle is as good as won. The apron's last Laser-class, the ceiling up and straight to the drift mouth (gate g02) beside the army, its thin guard cleared with the tanks, the A-10s and the A-6s, then a short light hold while the army digs in.",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": [
+   1735,
+   2068
+  ]
+ },
+ "facts": [
+  {
+   "en": "THEN: SUPPORT THE ARMY'S PUSH TO THE DRIFT MOUTH",
+   "ja": "次に：陸軍の門への前進を支援せよ",
+   "when": "brief"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hh_push_lasers",
+   "lulls": {
+    "after": 6.0,
+    "soon": 6.0,
+    "calm": 350.0,
+    "roll": 900.0,
+    "say": [
+     {
+      "ids": [
+       "st_hl_bt_e_02",
+       "st_hl_bt_e_03"
+      ]
+     },
+     {
+      "ids": [
+       "st_hl_bt_c_02",
+       "st_hl_bt_c_03"
+      ]
+     }
+    ]
+   },
+   "director": "hh_push",
+   "objective": "KILL THE APRON'S LASER-CLASS",
+   "key": "STAY LOW - USE THE GROUND - CHAFF (Y)",
+   "waypoint": [
+    1600,
+    3700
+   ],
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "LASER-CLASS",
+   "pilot": "fight",
+   "start": [
+    0,
+    4800
+   ],
+   "start_heading": [
+    1600,
+    3700
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1600,
+     3700
+    ],
+    "speed": 110.0,
+    "agl": 10.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "wake",
+     "apron"
+    ],
+    [
+     0.0,
+     "wake",
+     "gate"
+    ],
+    [
+     0.0,
+     "music",
+     "res://audio/music/break_the_heavens.mp3",
+     0.0,
+     0.0,
+     237.4,
+     -2.0,
+     3.0
+    ],
+    [
+     0.0,
+     "fleet_aim",
+     [
+      [
+       1600,
+       3450
+      ],
+      [
+       1250,
+       3900
+      ],
+      [
+       1950,
+       3850
+      ],
+      [
+       -2300,
+       3150
+      ]
+     ]
+    ],
+    [
+     0.3,
+     "say",
+     "st_hh_cp_push"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hh_01_push"
+    ],
+    [
+     75.0,
+     "mop_up",
+     [
+      "apron",
+      "lz"
+     ],
+     10.0
+    ]
+   ],
+   "until": {
+    "lasers_dead": "apron",
+    "t": 95.0
+   },
+   "next": "hh_push_lift"
+  },
+  {
+   "id": "hh_push_lift",
+   "lulls": {
+    "after": 6.0,
+    "soon": 6.0,
+    "calm": 350.0,
+    "roll": 900.0,
+    "say": [
+     {
+      "ids": [
+       "st_hl_bt_h_02",
+       "st_hl_bt_h_01"
+      ]
+     }
+    ]
+   },
+   "director": "hh_push",
+   "objective": "BOOST TO THE DRIFT MOUTH",
+   "show_km": false,
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "DRIFT MOUTH",
+   "marker_goal": [
+    95.0,
+    1709,
+    2037
+   ],
+   "plan_label": "DRIFT MOUTH",
+   "pilot": "follow",
+   "start": [
+    1600,
+    3700
+   ],
+   "start_heading": [
+    1735,
+    2068
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1735,
+     2068
+    ],
+    "speed": 150.0,
+    "agl": 40.0,
+    "end": "through"
+   },
+   "cues": [
+    [
+     0.0,
+     "wake",
+     "gate"
+    ],
+    [
+     0.0,
+     "mop_up",
+     [
+      "apron",
+      "lz",
+      "hl_guard",
+      "beach_l"
+     ],
+     12.0
+    ],
+    [
+     0.0,
+     "fleet_forts",
+     [
+      1735,
+      2500
+     ],
+     4000.0,
+     0.85
+    ],
+    [
+     0.0,
+     "fleet_aim",
+     [
+      [
+       1700,
+       1350
+      ],
+      [
+       1150,
+       1600
+      ],
+      [
+       2300,
+       1600
+      ],
+      [
+       1735,
+       950
+      ]
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "lf_tanks_1",
+     "go",
+     [
+      1350,
+      2950
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "lf_tanks_2",
+     "go",
+     [
+      2120,
+      2950
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "lf_ifv_1",
+     "go",
+     [
+      1500,
+      3050
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "lf_ifv_2",
+     "go",
+     [
+      1970,
+      3050
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "lf_tanks_3",
+     "go",
+     [
+      1735,
+      3150
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "a10",
+     "go",
+     [
+      1735,
+      2850
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "a6_e",
+     "go",
+     [
+      1250,
+      3050
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "a6_gate",
+     "go",
+     [
+      2220,
+      3050
+     ]
+    ],
+    [
+     0.3,
+     "say",
+     "st_hl_cp_ceiling"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_hl_02_ceiling"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hl_01_jump"
+    ]
+   ],
+   "until": {
+    "arrive": 900.0,
+    "t": 60.0
+   },
+   "next": "hh_push_gate"
+  },
+  {
+   "id": "hh_push_gate",
+   "director": "hh_push",
+   "objective": "KILL THE BETA AT THE DRIFT MOUTH",
+   "show_km": false,
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "DRIFT MOUTH",
+   "marker_goal": [
+    95.0,
+    1709,
+    2037
+   ],
+   "plan_label": "DRIFT MOUTH",
+   "tally_cleared": true,
+   "pilot": "fight",
+   "start": [
+    1600,
+    3700
+   ],
+   "start_heading": [
+    1735,
+    2068
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 110.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "ally_order",
+     "lf_tanks_1",
+     "go",
+     [
+      1350,
+      2650
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "lf_tanks_2",
+     "go",
+     [
+      2120,
+      2650
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "lf_ifv_1",
+     "go",
+     [
+      1500,
+      2750
+     ]
+    ],
+    [
+     0.0,
+     "ally_order",
+     "lf_ifv_2",
+     "go",
+     [
+      1970,
+      2750
+     ]
+    ],
+    [
+     0.0,
+     "wake",
+     "gate"
+    ],
+    [
+     25.0,
+     "say",
+     "st_hh_cf_forts"
+    ]
+   ],
+   "until": {
+    "cleared": [
+     "gate",
+     0.35
+    ],
+    "t": 140.0
+   },
+   "next": "hh_gate_hold"
+  },
+  {
+   "id": "hh_gate_hold",
+   "lulls": {
+    "after": 6.0,
+    "soon": 6.0,
+    "calm": 350.0,
+    "roll": 900.0,
+    "say": [
+     {
+      "ids": [
+       "st_hl_bt_f_02",
+       "st_hl_bt_f_03"
+      ]
+     }
+    ]
+   },
+   "director": "hh_push",
+   "objective": "HOLD THE DRIFT MOUTH",
+   "show_km": false,
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "DRIFT MOUTH",
+   "marker_goal": [
+    95.0,
+    1709,
+    2037
+   ],
+   "plan_label": "DRIFT MOUTH",
+   "pilot": "fight",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    0,
+    0
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "timer": 150.0,
+   "timer_calls": {},
+   "cues": [
+    [
+     0.0,
+     "music",
+     "res://audio/music/were_going_under.mp3",
+     0.0,
+     0.0,
+     222.1,
+     -1.0,
+     2.0
+    ],
+    [
+     0.0,
+     "mop_up",
+     [
+      "gate"
+     ],
+     20.0
+    ],
+    [
+     0.3,
+     "say",
+     "st_hh_cp_gate_hold"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hh_01_gate"
+    ],
+    [
+     1.0,
+     "ally_order",
+     "lf_ifv_1",
+     "go",
+     [
+      1500,
+      2420
+     ]
+    ],
+    [
+     1.0,
+     "ally_order",
+     "lf_ifv_2",
+     "go",
+     [
+      1970,
+      2420
+     ]
+    ],
+    [
+     1.0,
+     "ally_order",
+     "lf_tanks_3",
+     "go",
+     [
+      1735,
+      2800
+     ]
+    ],
+    [
+     10.0,
+     "relief",
+     [
+      1735,
+      2068
+     ],
+     [
+      0,
+      5650
+     ],
+     "gate_hold"
+    ],
+    [
+     30.0,
+     "say",
+     "st_hl_02_gate_look"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_hl_03_gate_look"
+    ]
+   ],
+   "until": {
+    "timer": true
+   },
+   "next": "hh_done"
+  },
+  {
+   "id": "hh_done",
+   "objective": "THE DRIFT MOUTH IS OURS",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "pilot": "follow",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    0,
+    12600
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "hunt_done"
+    ],
+    [
+     0.0,
+     "mark_end",
+     "S"
+    ],
+    [
+     0.3,
+     "say",
+     "st_hh_cp_done"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hh_01_done"
+    ],
+    [
+     5.0,
+     "music_out",
+     8.0
+    ]
+   ],
+   "until": {
+    "cues": 0.5,
+    "t": 25.0
+   },
+   "next": "@next"
+  }
+ ]
+}

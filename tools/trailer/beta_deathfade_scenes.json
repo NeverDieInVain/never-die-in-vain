@@ -1,0 +1,194 @@
+{
+ "_doc": "BETA death captures (the dead colour's fade-in, the Tank-class's death pose variety): loaded only with -- --debug-scenes-file=res://tools/trailer/beta_deathfade_scenes.json --debug-scene=<id>, filmed with --shot-cam (tools/style/shot_cam.gd). On the flat at x 530, z 8060 facing north; each one killed where it stands at 4 s.",
+ "presets": [
+  {
+   "id": "df_small",
+   "name": "DEATH FADE: TANK, SOLDIER, LASER",
+   "about": "A Tank, Soldier and Laser-class in a row 40 m ahead, inert, all killed at 4 s.",
+   "start": {
+    "x": 530,
+    "z": 8060,
+    "yaw": 0
+   },
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "lineup": true,
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 1,
+     "at": [
+      -11,
+      40
+     ],
+     "spread": 10,
+     "prey": null,
+     "hold": true
+    },
+    {
+     "kind": "warrior",
+     "count": 1,
+     "at": [
+      0,
+      40
+     ],
+     "spread": 10,
+     "prey": null,
+     "hold": true
+    },
+    {
+     "kind": "laser",
+     "count": 1,
+     "at": [
+      11,
+      40
+     ],
+     "spread": 10,
+     "prey": null,
+     "hold": true
+    }
+   ],
+   "triggers": [
+    {
+     "t": 4,
+     "do": "kill",
+     "group": 0
+    },
+    {
+     "t": 4,
+     "do": "kill",
+     "group": 1
+    },
+    {
+     "t": 4,
+     "do": "kill",
+     "group": 2
+    }
+   ],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "chase"
+  },
+  {
+   "id": "df_big",
+   "name": "DEATH FADE: GRAPPLER",
+   "about": "A Grappler-class 90 m ahead, inert, killed at 4 s.",
+   "start": {
+    "x": 530,
+    "z": 8060,
+    "yaw": 0
+   },
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "lineup": true,
+   "beta": [
+    {
+     "kind": "grappler",
+     "count": 1,
+     "at": [
+      -24,
+      90
+     ],
+     "spread": 10,
+     "prey": null,
+     "hold": true
+    }
+   ],
+   "triggers": [
+    {
+     "t": 4,
+     "do": "kill",
+     "group": 0
+    }
+   ],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "chase"
+  },
+  {
+   "id": "df_dest",
+   "name": "DEATH FADE: DESTROYER",
+   "about": "A Destroyer-class 90 m ahead, inert, killed at 4 s.",
+   "start": {
+    "x": 530,
+    "z": 8060,
+    "yaw": 0
+   },
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "lineup": true,
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 1,
+     "at": [
+      0,
+      90
+     ],
+     "spread": 10,
+     "prey": null,
+     "hold": true
+    }
+   ],
+   "triggers": [
+    {
+     "t": 4,
+     "do": "kill",
+     "group": 0
+    }
+   ],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "chase"
+  },
+  {
+   "id": "df_tanks",
+   "name": "DEATH POSES: TWELVE TANK-CLASS",
+   "about": "Twelve Tank-class in a line 40 m ahead, 6 m apart, inert, all killed at 4 s.",
+   "start": {
+    "x": 530,
+    "z": 8060,
+    "yaw": 0
+   },
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "lineup": true,
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 12,
+     "at": [
+      -33,
+      40
+     ],
+     "layout": "line",
+     "step": [
+      6,
+      0
+     ],
+     "spread": 50,
+     "prey": null,
+     "hold": true
+    }
+   ],
+   "triggers": [
+    {
+     "t": 4,
+     "do": "kill",
+     "group": 0
+    }
+   ],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "chase"
+  }
+ ]
+}

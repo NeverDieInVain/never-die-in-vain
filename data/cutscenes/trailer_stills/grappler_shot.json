@@ -1,0 +1,149 @@
+{
+ "title": "TRAILER STILL grappler_shot",
+ "about": "a Grappler-class rearing as the rounds hit it",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "tsukikage",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "KAGEROU SLATE",
+   "number": 2,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      140
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      140
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g1",
+   "kind": "grappler",
+   "mid": 6,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 60,
+   "area": [
+    60,
+    25
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -40
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -34
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0.8,
+   "do": "fire",
+   "actor": "tsukikage",
+   "target": "g1",
+   "dur": 1.8,
+   "rate": 14,
+   "spread": 3
+  },
+  {
+   "t": 1.2,
+   "do": "slam",
+   "actor": "g1",
+   "miss": true
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    -20,
+    5,
+    22
+   ],
+   "look": [
+    0,
+    7,
+    0
+   ],
+   "fov": 42,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    -20,
+    5,
+    22
+   ],
+   "look": [
+    0,
+    7,
+    0
+   ],
+   "fov": 42,
+   "roll": 0
+  }
+ ]
+}

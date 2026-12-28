@@ -1,0 +1,24 @@
+{
+ "id": "open_kunihara",
+ "name": "KUNIHARA",
+ "description": "Start at FARP Togawa, south of the new towns. No BETA, no objectives.",
+ "category": "sortie",
+ "operation_only": true,
+ "open_map": true,
+ "order": 99,
+ "simulation": false,
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "sortie": "open_map",
+ "zone": "kunihara",
+ "zone_defences": false,
+ "front_lines": [],
+ "player_wing": "TAKA",
+ "params": [
+  [
+   "SECTOR",
+   "Midorigaoka to Okubo"
+  ]
+ ],
+ "board_art": "res://assets/board/open_kunihara.png"
+}

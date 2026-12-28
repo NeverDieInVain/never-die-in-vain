@@ -1,0 +1,89 @@
+{
+ "_doc": "Baked by tools/gen_zone.gd from coast.json (zone builder): the places its features export. Terrain.set_zone merges these under the JSON's own waypoints.",
+ "waypoints": {
+  "overwatch_takadai": {
+   "auto": true,
+   "role": "overwatch",
+   "x": -1500.0,
+   "yaw": 0.0,
+   "z": 1227.5
+  },
+  "resupply_farp": {
+   "auto": true,
+   "kind": "farp",
+   "r": 110.0,
+   "role": "resupply",
+   "x": -5600.0,
+   "z": 3100.0
+  },
+  "resupply_takadai": {
+   "auto": true,
+   "kind": "post",
+   "r": 55.0,
+   "role": "resupply",
+   "x": -1500.0,
+   "z": 1200.0
+  },
+  "start_farp": {
+   "auto": true,
+   "ground": true,
+   "role": "start",
+   "x": -5600.0,
+   "yaw": 0.0,
+   "z": 3100.0
+  },
+  "start_kawabe": {
+   "auto": true,
+   "ground": true,
+   "role": "start",
+   "x": 3300.0,
+   "yaw": 0.0,
+   "z": 1900.0
+  },
+  "town_hamamachi": {
+   "auto": true,
+   "name": "HAMAMACHI",
+   "r": 360.0,
+   "role": "town",
+   "style": "village",
+   "x": -3100.0,
+   "z": -4500.0
+  },
+  "town_kawabe": {
+   "auto": true,
+   "name": "KAWABE",
+   "r": 200.0,
+   "role": "town",
+   "style": "village",
+   "x": 3300.0,
+   "z": 2200.0
+  },
+  "town_minato": {
+   "auto": true,
+   "name": "MINATO",
+   "r": 380.0,
+   "role": "town",
+   "style": "port",
+   "x": 5000.0,
+   "z": -3150.0
+  },
+  "town_nishihama": {
+   "auto": true,
+   "name": "NISHIHAMA",
+   "r": 220.0,
+   "role": "town",
+   "style": "village",
+   "x": -6400.0,
+   "z": -2700.0
+  },
+  "town_shimoda": {
+   "auto": true,
+   "name": "SHIMODA",
+   "r": 240.0,
+   "role": "town",
+   "style": "village",
+   "x": 600.0,
+   "z": -1700.0
+  }
+ }
+}

@@ -1,0 +1,361 @@
+{
+ "room": "showers",
+ "variant": "hub",
+ "source": "scripts/lounge.gd @ bc723e4a (the original hub lobby)",
+ "tex": "res://assets/lounge/washroom.png",
+ "image": [
+  0,
+  0,
+  1536,
+  1024
+ ],
+ "floor": [
+  [
+   362,
+   312,
+   836,
+   450
+  ],
+  [
+   1180,
+   560,
+   106,
+   140
+  ]
+ ],
+ "props": [
+  {
+   "label": "bench",
+   "rect": [
+    648,
+    522,
+    230,
+    76
+   ],
+   "coll": [
+    648,
+    522,
+    230,
+    76
+   ]
+  },
+  {
+   "label": "basins",
+   "rect": [
+    1195,
+    296,
+    110,
+    272
+   ],
+   "coll": [
+    1195,
+    296,
+    110,
+    272
+   ]
+  },
+  {
+   "label": "plant",
+   "rect": [
+    1218,
+    705,
+    66,
+    112
+   ],
+   "coll": [
+    1218,
+    705,
+    66,
+    112
+   ]
+  },
+  {
+   "label": "SHOWER 1",
+   "rect": [
+    340.0,
+    95,
+    95,
+    205
+   ],
+   "coll": null
+  },
+  {
+   "label": "SHOWER 2",
+   "rect": [
+    440.0,
+    95,
+    95,
+    205
+   ],
+   "coll": null
+  },
+  {
+   "label": "SHOWER 3",
+   "rect": [
+    543.0,
+    95,
+    95,
+    205
+   ],
+   "coll": null
+  },
+  {
+   "label": "SHOWER 4",
+   "rect": [
+    643.0,
+    95,
+    95,
+    205
+   ],
+   "coll": null
+  },
+  {
+   "label": "STALL 1",
+   "rect": [
+    838,
+    150,
+    80,
+    146
+   ],
+   "coll": null
+  },
+  {
+   "label": "STALL 2",
+   "rect": [
+    964,
+    150,
+    80,
+    146
+   ],
+   "coll": null
+  },
+  {
+   "label": "STALL 3",
+   "rect": [
+    1083,
+    150,
+    80,
+    146
+   ],
+   "coll": null
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    705,
+    588
+   ],
+   "face": 3.141593,
+   "group": "seat",
+   "approach": null
+  },
+  {
+   "at": [
+    820,
+    588
+   ],
+   "face": 3.141593,
+   "group": "seat",
+   "approach": null
+  }
+ ],
+ "doors": [
+  {
+   "id": "quarters",
+   "label": "QUARTERS",
+   "kind": "side",
+   "dir": [
+    1,
+    0
+   ],
+   "face": [
+    1287,
+    586,
+    28,
+    116
+   ],
+   "gate": [
+    1255,
+    594,
+    75,
+    96
+   ],
+   "trigger": [
+    1255,
+    594,
+    75,
+    96
+   ],
+   "to": "quarters",
+   "to_door": "showers"
+  },
+  {
+   "id": "s1",
+   "label": "STALL 1",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    838,
+    150,
+    80,
+    146
+   ],
+   "manual": true
+  },
+  {
+   "id": "s2",
+   "label": "STALL 2",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    964,
+    150,
+    80,
+    146
+   ],
+   "manual": true
+  },
+  {
+   "id": "s3",
+   "label": "STALL 3",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    1083,
+    150,
+    80,
+    146
+   ],
+   "manual": true
+  }
+ ],
+ "uses": [
+  {
+   "label": "SHOWER 1",
+   "at": [
+    387.0,
+    335.0
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "SHOWER 2",
+   "at": [
+    487.0,
+    335.0
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "SHOWER 3",
+   "at": [
+    590.0,
+    335.0
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "SHOWER 4",
+   "at": [
+    690.0,
+    335.0
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "STALL 1",
+   "at": [
+    878.0,
+    335.0
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "STALL 2",
+   "at": [
+    1004.0,
+    335.0
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "STALL 3",
+   "at": [
+    1123.0,
+    335.0
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "BASIN 1",
+   "at": [
+    1172,
+    340
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "BASIN 2",
+   "at": [
+    1172,
+    412
+   ],
+   "kind": "use"
+  },
+  {
+   "label": "BASIN 3",
+   "at": [
+    1172,
+    486
+   ],
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   760,
+   450
+  ],
+  [
+   600,
+   400
+  ],
+  [
+   900,
+   400
+  ],
+  [
+   500,
+   650
+  ],
+  [
+   1000,
+   650
+  ],
+  [
+   760,
+   700
+  ],
+  [
+   1100,
+   450
+  ],
+  [
+   450,
+   450
+  ]
+ ],
+ "stands": [],
+ "plan_issues": [],
+ "name": "THE WASHROOM (showers, stalls, basins)"
+}

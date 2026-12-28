@@ -1,0 +1,6 @@
+{"edits": [
+  {"set": "set_cart_nw", "move": [-2.5, 0, 3.0], "about": "the red cart by the west gantry: 2.5 m west, 3 m south, out onto the yard floor"},
+  {"set": "set_cart_ne", "move": [2.0, 0, 3.0], "about": "the red cart by the east gantry: 2 m east, 3 m south"},
+  {"set": "set_tank_w", "move": [1.5, 0, 1.0], "about": "the west gas tank: 1.5 m east, 1 m south, off its pad"}
+ ],
+ "crops": [["cart_nw", [300, 360, 520, 560]], ["cart_ne", [1030, 360, 1250, 560]], ["tank_w", [190, 250, 380, 470]]]}

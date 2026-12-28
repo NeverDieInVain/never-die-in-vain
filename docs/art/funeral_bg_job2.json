@@ -1,0 +1,8 @@
+{
+ "_doc": "Second pass of the funeral background: the first render (docs/gpt/images/funeral-ground-20261008125753.png) had the right layout but came out photographic; this redraws that layout in the lounge backgrounds' pixel-art style (assets/lounge/hub.png, briefing.png are the authority).",
+ "items": [
+  {"name": "funeral-ground-px", "size": "1536x1024",
+   "refs": ["assets/lounge/hub.png", "assets/lounge/briefing.png", "docs/gpt/images/funeral-ground-20261008125753.png"],
+   "prompt": "Redraw the THIRD attached image (its layout: an outdoor parade ground on an airbase seen from above, the empty central paved lane running from top to bottom, the dais with a lectern and the flag at half mast at the top end of the lane, the two hangars, control tower and fence beyond, the grass strips with bare trees left and right, puddles) in EXACTLY the art style of the FIRST and SECOND attached images, which are the style authority: a 2D game background in detailed pixel art, crisp dark outlines on every object, flat cel-shaded colour with simple 2-3 tone shading, clean tiled floors drawn as pixel tiles, chunky readable shapes, the same top-down three-quarter camera and the same palette family (slate greys and blue-greys with warm yellow-amber painted markings). NOT photographic, NOT painterly, NOT realistic rendering: it must look like it belongs in the same game as the first two images. Overcast grey day, wet concrete with a few pixel puddles. Keep the central lane completely empty and about 300 px wide, centred. Absolutely no people, no vehicles, no coffins, no text, no letters, no UI. 1536x1024."}
+ ]
+}

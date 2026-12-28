@@ -1,0 +1,458 @@
+{
+ "stage": "threat",
+ "id": "sea",
+ "name": "ONE AXIS + FROM THE SEA",
+ "about": "Briefed as one axis inland; halfway through, sonar picks up a wave walking in along the seabed: it comes out of the surf behind the town (a town on the sea evacuated by road only; never where the ships load at the quay behind it, the coast by sea: two axes there, the Developer 2026-10-23 #7).",
+ "threat": 3,
+ "weight": {
+  "D": 1,
+  "C": 2,
+  "B": 3,
+  "A": 3,
+  "S": 3
+ },
+ "needs": "town:axes.sea&evac_road",
+ "else": "two",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:town.hold"
+ },
+ "facts": [
+  {
+   "en": "THREAT: {axis_main}",
+   "ja": "脅威：{axis_main_ja}",
+   "when": "brief"
+  },
+  {
+   "en": "SONAR: A WAVE COMING OUT OF THE SEA",
+   "ja": "ソナー：海中から上陸群",
+   "when": "beat:threat_sea_2"
+  }
+ ],
+ "formations": [
+  {
+   "group": "w_main1",
+   "at": "role:town.axes.main.from",
+   "rx": 300.0,
+   "rz": 200.0,
+   "count": 230,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.56,
+    "warrior": 0.32,
+    "grappler": 0.07,
+    "destroyer": 0.05
+   }
+  },
+  {
+   "group": "w_main2",
+   "at": "role:town.axes.main.from",
+   "rx": 300.0,
+   "rz": 200.0,
+   "count": 260,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.56,
+    "warrior": 0.32,
+    "grappler": 0.07,
+    "destroyer": 0.05
+   }
+  },
+  {
+   "group": "w_main3",
+   "at": "role:town.axes.main.from",
+   "rx": 300.0,
+   "rz": 200.0,
+   "count": 260,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.56,
+    "warrior": 0.32,
+    "grappler": 0.07,
+    "destroyer": 0.05
+   }
+  },
+  {
+   "group": "w_sea1",
+   "at": "role:town.axes.sea.from",
+   "rx": 320.0,
+   "rz": 200.0,
+   "count": 250,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.56,
+    "warrior": 0.32,
+    "grappler": 0.07,
+    "destroyer": 0.05
+   }
+  },
+  {
+   "group": "w_sea2",
+   "at": "role:town.axes.sea.from",
+   "rx": 320.0,
+   "rz": 200.0,
+   "count": 270,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.56,
+    "warrior": 0.32,
+    "grappler": 0.07,
+    "destroyer": 0.05
+   }
+  },
+  {
+   "group": "charge",
+   "at": "role:town.axes.main.from",
+   "rx": 220.0,
+   "rz": 120.0,
+   "count": 44,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "destroyer": 0.45,
+    "tank": 0.4,
+    "warrior": 0.15
+   }
+  },
+  {
+   "group": "w_probe",
+   "at": "role:town.axes.main.from",
+   "rx": 140.0,
+   "rz": 90.0,
+   "count": 45,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.55,
+    "warrior": 0.45
+   }
+  },
+  {
+   "group": "w_probe2",
+   "at": "role:town.axes.main.from",
+   "rx": 120.0,
+   "rz": 80.0,
+   "count": 30,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "warrior": 0.4
+   }
+  },
+  {
+   "group": "w_leak",
+   "at": "role:town.axes.flank.from",
+   "rx": 140.0,
+   "rz": 90.0,
+   "count": 40,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "warrior": 0.3,
+    "grappler": 0.1
+   }
+  }
+ ],
+ "briefing": [
+  {
+   "line": "rf_b_one",
+   "title": "THE THREAT - {axis_main}",
+   "chip": 2,
+   "params": [
+    "BETA"
+   ],
+   "cam": {
+    "fit": [
+     "role:town.c",
+     "role:town.axes.main.fire"
+    ],
+    "pad": 900
+   },
+   "do": [
+    {
+     "t": "beta",
+     "id": "wm",
+     "at": "role:town.axes.main.fire",
+     "rx": 300,
+     "rz": 200,
+     "to": "role:town.axes.main.to",
+     "label": "{axis_main}",
+     "delay": 0.5,
+     "secs": 2.0
+    }
+   ]
+  }
+ ],
+ "params": [
+  [
+   "BETA",
+   "Waves of ~300 down one axis, then a tide that won't stop; Destroyer-class charges go for the road"
+  ]
+ ],
+ "beats": [
+  {
+   "id": "threat_sea_1",
+   "objective": "{hold_obj}",
+   "key": "{evac_watch}",
+   "waypoint": "role:town.hold",
+   "marker": "near",
+   "marker_r": 700.0,
+   "marker_label": "{hold_label}",
+   "pilot": "fight",
+   "start": "role:town.hold",
+   "start_heading": "role:town.axes.main.near",
+   "merge": "hold",
+   "lead": {
+    "mode": "hold",
+    "to": "role:town.hold",
+    "give": {
+     "to": "role:town.c",
+     "standoff": 260.0
+    }
+   },
+   "cues": [
+    [
+     0.0,
+     "music",
+     "res://audio/lounge_music/NDIV-Battle3.mp3",
+     0.0,
+     0.0,
+     171.4,
+     -2.0,
+     6.0
+    ],
+    [
+     0.0,
+     "callouts",
+     "role:town.c",
+     1500.0,
+     {
+      "N": [
+       "st_rf_02_north",
+       "st_rf_03_north"
+      ],
+      "E": [
+       "st_rf_02_east",
+       "st_rf_03_east"
+      ],
+      "S": [
+       "st_rf_02_south",
+       "st_rf_03_south"
+      ],
+      "W": [
+       "st_rf_02_west",
+       "st_rf_03_west"
+      ]
+     }
+    ],
+    [
+     0.0,
+     "wake",
+     "w_probe"
+    ],
+    [
+     0.0,
+     "advance",
+     "w_probe",
+     "role:town.axes.main.to",
+     24.0,
+     1300.0
+    ],
+    [
+     25.0,
+     "wake",
+     "w_probe2"
+    ],
+    [
+     25.0,
+     "advance",
+     "w_probe2",
+     "role:town.axes.main.to",
+     24.0,
+     1000.0
+    ],
+    [
+     0.0,
+     "wake",
+     "w_main1"
+    ],
+    [
+     0.0,
+     "advance",
+     "w_main1",
+     "role:town.axes.main.to",
+     16.0,
+     2100.0
+    ],
+    [
+     0.4,
+     "urgent",
+     "st_rf_cp_contact"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_01_weapons"
+    ],
+    [
+     50.0,
+     "wake",
+     "w_main2"
+    ],
+    [
+     50.0,
+     "advance",
+     "w_main2",
+     "role:town.axes.main.to",
+     17.0,
+     2400.0
+    ],
+    [
+     65.0,
+     "wake",
+     "w_leak"
+    ],
+    [
+     65.0,
+     "advance",
+     "w_leak",
+     "role:town.muster",
+     19.0,
+     1200.0
+    ]
+   ],
+   "until": {
+    "evac_released": 0.4,
+    "t": 230.0
+   },
+   "next": "threat_sea_2"
+  },
+  {
+   "id": "threat_sea_2",
+   "objective": "{hold2_obj}",
+   "key": "{evac_guard}",
+   "waypoint": "evac_hot",
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "BREAKING IN",
+   "pilot": "fight",
+   "start": "role:town.hold",
+   "start_heading": "role:town.axes.main.near",
+   "merge": "hold2",
+   "lead": {
+    "mode": "hold",
+    "to": "role:town.hold",
+    "give": {
+     "to": "role:town.c",
+     "standoff": 260.0
+    }
+   },
+   "cues": [
+    [
+     0.0,
+     "wake",
+     "w_main3"
+    ],
+    [
+     0.0,
+     "advance",
+     "w_main3",
+     "role:town.axes.main.to",
+     17.0,
+     2000.0
+    ],
+    [
+     6.0,
+     "wake",
+     "w_sea1"
+    ],
+    [
+     6.0,
+     "advance",
+     "w_sea1",
+     "role:town.axes.sea.to",
+     15.0
+    ],
+    [
+     6.5,
+     "reveal",
+     "SONAR: A WAVE COMING OUT OF THE SEA"
+    ],
+    [
+     6.5,
+     "urgent",
+     "st_rf_cp_sea"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_03_sea"
+    ],
+    [
+     50.0,
+     "wake",
+     "w_sea2"
+    ],
+    [
+     50.0,
+     "advance",
+     "w_sea2",
+     "role:town.axes.sea.to",
+     16.0
+    ],
+    [
+     24.0,
+     "wake",
+     "charge"
+    ],
+    [
+     24.0,
+     "advance",
+     "charge",
+     "role:town.strike.1",
+     30.0,
+     1900.0
+    ],
+    [
+     25.0,
+     "spot_road"
+    ],
+    [
+     1.0,
+     "stream",
+     [
+      "w_main1",
+      "w_main2",
+      "w_main3",
+      "w_sea1",
+      "w_sea2"
+     ],
+     "role:town.c",
+     35.0,
+     17.0,
+     2000.0,
+     {
+      "low": 60,
+      "r": 1000.0,
+      "gap": 22.0
+     }
+    ]
+   ],
+   "until": {
+    "evac_released": 0.62,
+    "t": 200.0
+   },
+   "next": "@next"
+  }
+ ]
+}

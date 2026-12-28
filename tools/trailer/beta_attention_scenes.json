@@ -1,0 +1,46 @@
+{
+ "_doc": "The BETA attention budget's before/after captures (docs/beta_attention.md): loaded only with -- --debug-scenes-file=res://tools/trailer/beta_attention_scenes.json --debug-scene=<id>; before = the same run with --noattn. Filmed from straight above with --betacam=ptop:<height>.",
+ "presets": [
+  {
+   "id": "attn_destroyer_pass",
+   "name": "ATTENTION: A DESTROYER CHARGE PASSES A GROUNDED TSF",
+   "about": "Standing on the highway (invulnerable, holding fire): a 36-strong Destroyer-class stream, 180 m wide, rolls in from 450 m at 22 m/s and on past you, its near edge 20 m off your right. Budgeted: one or two break off for you, the rest run on with their herd (trampling what's in the way).",
+   "player": {"state": "ground", "invuln": true},
+   "beta": [{"kind": "destroyer", "count": 36, "at": [110, 450], "aim": [110, 0], "spread": 90, "column": 500, "roll": 22, "active": false}],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "chase"
+  },
+  {
+   "id": "attn_herd_wing",
+   "name": "ATTENTION: A HERD PASSES A HOVERING WING",
+   "about": "You hovering at 14 m with 01 and 02 beside you (invulnerable, holding fire) as a mixed herd (Tank and Grappler-class streams on your left, Soldier and Destroyer-class on your right, each 240 m wide, their near edges ~50 m off) rolls in from 600 m at 15 m/s and on past. Budgeted: a handful go for each machine, the rest carry on.",
+   "player": {"state": "hover", "alt": 14, "invuln": true},
+   "wing": [{"slot": 1, "at": [-70, -20], "scripted": true, "tough": true}, {"slot": 2, "at": [70, -20], "scripted": true, "tough": true}],
+   "beta": [
+    {"kind": "tank", "count": 260, "at": [-170, 600], "aim": [-170, 0], "spread": 120, "column": 600, "roll": 15, "active": false},
+    {"kind": "warrior", "count": 160, "at": [170, 640], "aim": [170, 0], "spread": 120, "column": 600, "roll": 15, "active": false},
+    {"kind": "grappler", "count": 16, "at": [-170, 700], "aim": [-170, 0], "spread": 100, "column": 400, "roll": 15, "active": false},
+    {"kind": "destroyer", "count": 8, "at": [170, 760], "aim": [170, 0], "spread": 100, "column": 250, "roll": 15, "active": false}
+   ],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "chase"
+  },
+  {
+   "id": "attn_herd_noe",
+   "name": "ATTENTION: A HERD UNDER A WING IN NOE",
+   "about": "You in NOE at 60 m/s (invulnerable, holding fire) flying north up the gap between two herd streams rolling south at 15 m/s (Tank and Grappler-class on your left, Soldier and Destroyer-class on your right). Budgeted: what can catch a fast machine is few; the herd rolls on.",
+   "player": {"state": "noe", "speed": 60, "invuln": true},
+   "beta": [
+    {"kind": "tank", "count": 260, "at": [-170, 1600], "aim": [-170, 0], "spread": 120, "column": 900, "roll": 15, "active": false},
+    {"kind": "warrior", "count": 160, "at": [170, 1640], "aim": [170, 0], "spread": 120, "column": 900, "roll": 15, "active": false},
+    {"kind": "grappler", "count": 16, "at": [-170, 1700], "aim": [-170, 0], "spread": 100, "column": 600, "roll": 15, "active": false},
+    {"kind": "destroyer", "count": 8, "at": [170, 1760], "aim": [170, 0], "spread": 100, "column": 300, "roll": 15, "active": false}
+   ],
+   "weapons": "hold",
+   "weapons_auto": false,
+   "view": "chase"
+  }
+ ]
+}

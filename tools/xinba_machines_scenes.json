@@ -1,0 +1,16 @@
+{"presets": [
+ {"id": "xb_empty", "base": "empty_field", "player": {"state": "ground"}},
+ {"id": "xb_empty_guns", "base": "empty_field", "player": {"state": "ground", "pylons": "t87"}},
+ {"id": "xb_empty_shield", "base": "empty_field", "player": {"state": "ground", "shield": true}},
+ {"id": "xb_laser", "base": "laser_tell_near", "player": {"state": "hover", "alt": 50}},
+ {"id": "xb_laser_shield", "base": "laser_tell_near", "player": {"state": "hover", "alt": 50, "shield": true}},
+ {"id": "xb_heavy", "base": "heavy_laser"},
+ {"id": "xb_fort", "base": "fort_duel", "player": {"state": "ground"}, "fort": {"at": [0, 90]}},
+ {"id": "xb_beta", "base": "gun_range_beta", "player": {"state": "ground", "invuln": true, "pylons": "t87"}},
+ {"id": "xb_beta_own", "base": "gun_range_beta", "player": {"state": "ground", "invuln": true}},
+ {"id": "xb_blades", "base": "empty_field", "player": {"state": "ground", "invuln": true, "pylons": "dualsword", "hand_sword": "both"},
+  "beta": [{"kind": "tank", "count": 60, "at": [0, 700], "layout": "line", "step": [0, 14], "hold": true, "face": "me"},
+           {"kind": "tank", "count": 6, "at": [-5, 9], "layout": "line", "step": [2, 0], "hold": true, "face": "me"}]},
+ {"id": "xb_wing", "base": "empty_field", "player": {"state": "ground", "invuln": true},
+  "wing": [{"slot": 2, "at": [-40, 60]}, {"slot": 3, "at": [40, 60]}, {"slot": 4, "at": [0, 120]}]}
+]}

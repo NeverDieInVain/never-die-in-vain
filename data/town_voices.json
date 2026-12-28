@@ -1,0 +1,467 @@
+{
+ "_doc": "REFUGEE EXTRACTION (NEW), Minato: the town's ambient voices on the quay (docs/missions/minato_evac_design.md). mp = military police / evacuation officers through megaphones (horn-speaker PA chain, outdoors; 3 voices); cv = townspeople in the crowd (outdoors, a little way off, no radio; 6 adult voices). ja = subtitle text, say = what the TTS read (kana for kanji it misreads), en = English subtitle, tags = ElevenLabs v3 direction. Each voice's lines were recorded as ONE continuous take, split, and checked by speech-to-text. The voices are ElevenLabs designed voices made for this set only ('Town MP (...)' / 'Town (...)'), used by no cast member. Audio: Ogg Vorbis, mono, 24 kHz; each group levelled to one speech loudness. Recorded by tools/voice/town_voices.mjs.",
+ "mp": [
+  {
+   "id": "tv_mp_01",
+   "voice": "Town MP (Goda)",
+   "tags": "[shouting] [urgent]",
+   "ja": "女性と子供が先だ！女性と子供から、岸壁へ進め！",
+   "say": "女性と子供が先だ！女性と子供から、がんぺきへ進め！",
+   "en": "Women and children first! Women and children, move to the quay!",
+   "file": "res://audio/town/tv_mp_01.ogg"
+  },
+  {
+   "id": "tv_mp_02",
+   "voice": "Town MP (Goda)",
+   "tags": "[shouting] [urgent]",
+   "ja": "荷物は置いていけ！船に載せる余裕はない！",
+   "en": "Leave your luggage! There's no room for it on the ship!",
+   "file": "res://audio/town/tv_mp_02.ogg"
+  },
+  {
+   "id": "tv_mp_03",
+   "voice": "Town MP (Goda)",
+   "tags": "[shouting] [urgent]",
+   "ja": "止まるな！立ち止まらず、そのまま前へ進め！",
+   "en": "Don't stop! Keep moving forward!",
+   "file": "res://audio/town/tv_mp_03.ogg"
+  },
+  {
+   "id": "tv_mp_04",
+   "voice": "Town MP (Goda)",
+   "tags": "[furious] [shouting]",
+   "ja": "線の後ろまで下がれ！下がれと言ってるんだ！",
+   "en": "Get back behind the line! I said get back!",
+   "file": "res://audio/town/tv_mp_04.ogg"
+  },
+  {
+   "id": "tv_mp_05",
+   "voice": "Town MP (Goda)",
+   "tags": "[shouting] [alarmed]",
+   "ja": "押すな！前の人が押し潰されるぞ！",
+   "en": "Don't push! You'll crush the people in front!",
+   "file": "res://audio/town/tv_mp_05.ogg"
+  },
+  {
+   "id": "tv_mp_06",
+   "voice": "Town MP (Goda)",
+   "tags": "[shouting] [urgent]",
+   "ja": "岸壁の端に近づくな！海に落ちても助けられんぞ！",
+   "say": "がんぺきの端に近づくな！海に落ちても助けられんぞ！",
+   "en": "Stay away from the edge of the quay! If you fall in, we can't get you out!",
+   "file": "res://audio/town/tv_mp_06.ogg"
+  },
+  {
+   "id": "tv_mp_07",
+   "voice": "Town MP (Goda)",
+   "tags": "[shouting] [strained]",
+   "ja": "この船はもう満員だ！タラップから離れろ！",
+   "say": "この船はもう満員だ！たらっぷから離れろ！",
+   "en": "This ship is already full! Stand back from the gangway!",
+   "file": "res://audio/town/tv_mp_07.ogg"
+  },
+  {
+   "id": "tv_mp_08",
+   "voice": "Town MP (Goda)",
+   "tags": "[shouting] [urgent]",
+   "ja": "次の船がもう入ってくる！列を崩さずに待っていろ！",
+   "en": "The next ship is already coming in! Stay in line and wait!",
+   "file": "res://audio/town/tv_mp_08.ogg"
+  },
+  {
+   "id": "tv_mp_09",
+   "voice": "Town MP (Goda)",
+   "tags": "[shouting] [urgent]",
+   "ja": "車は置いていけ！ここから先は歩いて行け！",
+   "en": "Leave your cars! It's on foot from here!",
+   "file": "res://audio/town/tv_mp_09.ogg"
+  },
+  {
+   "id": "tv_mp_10",
+   "voice": "Town MP (Goda)",
+   "tags": "[shouting] [desperate]",
+   "ja": "割り込むな！全員乗せる、必ず乗せる！だから順番を守れ！",
+   "en": "No cutting in! We'll get everyone aboard, all of you! So wait your turn!",
+   "file": "res://audio/town/tv_mp_10.ogg"
+  },
+  {
+   "id": "tv_mp_11",
+   "voice": "Town MP (Goda)",
+   "tags": "[shouting] [anguished]",
+   "ja": "ペットを連れて行けない！すまない、本当にすまない！",
+   "en": "You can't take your pets! I'm sorry, I'm truly sorry!",
+   "file": "res://audio/town/tv_mp_11.ogg"
+  },
+  {
+   "id": "tv_mp_12",
+   "voice": "Town MP (Goda)",
+   "tags": "[shouting] [urgent]",
+   "ja": "後ろの者は倉庫の陰に入れ！道の真ん中に立つな！",
+   "en": "Those at the back, take cover beside the warehouses! Don't stand in the middle of the road!",
+   "file": "res://audio/town/tv_mp_12.ogg"
+  },
+  {
+   "id": "tv_mp_13",
+   "voice": "Town MP (Kiriko)",
+   "tags": "[shouting] [panicked] [out of breath]",
+   "ja": "お怪我をされている方は、倉庫脇の救護所へ！担架はこちらです！",
+   "say": "お怪我をされている方は、倉庫わきの救護所へ！たんかはこちらです！",
+   "en": "Anyone injured, go to the first-aid post beside the warehouses! Stretchers are this way!",
+   "file": "res://audio/town/tv_mp_13.ogg"
+  },
+  {
+   "id": "tv_mp_14",
+   "voice": "Town MP (Kiriko)",
+   "tags": "[shouting] [panicked] [out of breath]",
+   "ja": "迷子のお子さんを保護しています！保護者の方は救護所まで来てください！",
+   "say": "まいごのお子さんを保護しています！保護者の方は救護所まで来てください！",
+   "en": "We have lost children in our care! Parents and guardians, please come to the first-aid post!",
+   "file": "res://audio/town/tv_mp_14.ogg"
+  },
+  {
+   "id": "tv_mp_15",
+   "voice": "Town MP (Kiriko)",
+   "tags": "[shouting] [panicked] [out of breath]",
+   "ja": "田中ユキコさん！田中ユキコさん！ご家族が三番の列で待っています！",
+   "say": "たなかユキコさん！たなかユキコさん！ご家族がさんばんの列で待っています！",
+   "en": "Yukiko Tanaka! Yukiko Tanaka! Your family is waiting in line three!",
+   "file": "res://audio/town/tv_mp_15.ogg"
+  },
+  {
+   "id": "tv_mp_16",
+   "voice": "Town MP (Kiriko)",
+   "tags": "[shouting] [panicked] [out of breath]",
+   "ja": "お年寄りと妊婦さんを先に通します！皆さん、道を空けてください！",
+   "say": "お年寄りと、にんぷさんを先に通します！皆さん、道を空けてください！",
+   "en": "Elderly people and pregnant women are coming through first! Everyone, please make way!",
+   "file": "res://audio/town/tv_mp_16.ogg"
+  },
+  {
+   "id": "tv_mp_17",
+   "voice": "Town MP (Kiriko)",
+   "tags": "[shouting] [panicked] [out of breath]",
+   "ja": "ご家族とはぐれた方も、まず船に乗ってください！名簿は避難先で照合します！",
+   "say": "ご家族とはぐれた方も、まず船に乗ってください！名簿はひなんさきでしょうごうします！",
+   "en": "If you've lost your family, please board the ship first! We'll check the lists at the evacuation point!",
+   "file": "res://audio/town/tv_mp_17.ogg"
+  },
+  {
+   "id": "tv_mp_18",
+   "voice": "Town MP (Kiriko)",
+   "tags": "[shouting] [panicked] [out of breath]",
+   "ja": "慌てないでください！船はまだ来ます、必ず来ます！",
+   "en": "Please don't panic! More ships are coming, they will come!",
+   "file": "res://audio/town/tv_mp_18.ogg"
+  },
+  {
+   "id": "tv_mp_19",
+   "voice": "Town MP (Kiriko)",
+   "tags": "[shouting] [panicked] [out of breath]",
+   "ja": "お子さんの手を離さないで！しっかり握っていてください！",
+   "en": "Don't let go of your children's hands! Hold on tight!",
+   "file": "res://audio/town/tv_mp_19.ogg"
+  },
+  {
+   "id": "tv_mp_20",
+   "voice": "Town MP (Kiriko)",
+   "tags": "[shouting] [panicked] [out of breath]",
+   "ja": "お子さんには、名前を書いた紙を持たせてください！はぐれても捜せます！",
+   "say": "お子さんには、名前を書いた紙を持たせてください！はぐれてもさがせます！",
+   "en": "Give your children a piece of paper with their name on it! Then we can find them if you get separated!",
+   "file": "res://audio/town/tv_mp_20.ogg"
+  },
+  {
+   "id": "tv_mp_21",
+   "voice": "Town MP (Kiriko)",
+   "tags": "[shouting] [panicked] [out of breath]",
+   "ja": "佐藤ケンジさん！漁協の佐藤ケンジさん！奥様が救護所で待っています！",
+   "say": "佐藤ケンジさん！ぎょきょうの佐藤ケンジさん！おくさまが、救護所で待っています！",
+   "en": "Kenji Sato! Kenji Sato from the fishermen's co-op! Your wife is waiting at the first-aid post!",
+   "file": "res://audio/town/tv_mp_21.ogg"
+  },
+  {
+   "id": "tv_mp_22",
+   "voice": "Town MP (Arima)",
+   "tags": "[shouting] [breathless]",
+   "ja": "三番の列、前へ進んでください！ゆっくりでいいですから、止まらないで！",
+   "en": "Line three, please move forward! Slowly is fine, just don't stop!",
+   "file": "res://audio/town/tv_mp_22.ogg"
+  },
+  {
+   "id": "tv_mp_23",
+   "voice": "Town MP (Arima)",
+   "tags": "[shouting] [panicked]",
+   "ja": "タラップでは走らないでください！一人ずつ、順番に乗ってください！",
+   "say": "たらっぷでは走らないでください！一人ずつ、順番に乗ってください！",
+   "en": "Don't run on the gangway! Board one at a time, in order!",
+   "file": "res://audio/town/tv_mp_23.ogg"
+  },
+  {
+   "id": "tv_mp_24",
+   "voice": "Town MP (Arima)",
+   "tags": "[shouting] [urgent]",
+   "ja": "船が着岸するまで下がっていてください！まだです、まだ乗れません！",
+   "say": "船がちゃくがんするまで下がっていてください！まだです、まだ乗れません！",
+   "en": "Please stay back until the ship is tied up! Not yet, you can't board yet!",
+   "file": "res://audio/town/tv_mp_24.ogg"
+  },
+  {
+   "id": "tv_mp_25",
+   "voice": "Town MP (Arima)",
+   "tags": "[shouting] [strained]",
+   "ja": "銃声が聞こえても止まらないでください！味方が撃っている音です、そのまま進んで！",
+   "en": "Don't stop if you hear gunfire! That's our side firing, so keep moving!",
+   "file": "res://audio/town/tv_mp_25.ogg"
+  },
+  {
+   "id": "tv_mp_26",
+   "voice": "Town MP (Arima)",
+   "tags": "[shouting] [desperate]",
+   "ja": "戦術機は味方です！怖がらなくて大丈夫です、あれが皆さんを守っています！",
+   "say": "せんじゅつきは味方です！怖がらなくて大丈夫です、あれが皆さんを守っています！",
+   "en": "The mechs are ours! Don't be afraid, they're protecting you!",
+   "file": "res://audio/town/tv_mp_26.ogg"
+  },
+  {
+   "id": "tv_mp_27",
+   "voice": "Town MP (Arima)",
+   "tags": "[shouting] [urgent]",
+   "ja": "道を空けてください！担架が通ります！",
+   "say": "道を空けてください！たんかが通ります！",
+   "en": "Clear the way, please! Stretcher coming through!",
+   "file": "res://audio/town/tv_mp_27.ogg"
+  },
+  {
+   "id": "tv_mp_28",
+   "voice": "Town MP (Arima)",
+   "tags": "[shouting] [breathless]",
+   "ja": "桟橋の上で立ち止まらないでください！後ろがつかえています！",
+   "say": "さんばしの上で立ち止まらないでください！後ろがつかえています！",
+   "en": "Don't stop on the pier! People are backing up behind you!",
+   "file": "res://audio/town/tv_mp_28.ogg"
+  },
+  {
+   "id": "tv_mp_29",
+   "voice": "Town MP (Arima)",
+   "tags": "[shouting] [desperate]",
+   "ja": "これが最後の船じゃありません！まだ次がありますから、押さないでください！",
+   "en": "This isn't the last ship! There's another one coming, so please don't push!",
+   "file": "res://audio/town/tv_mp_29.ogg"
+  },
+  {
+   "id": "tv_mp_30",
+   "voice": "Town MP (Arima)",
+   "tags": "[shouting] [strained]",
+   "ja": "静かにしてください！放送をよく聞いて、指示に従ってください！",
+   "en": "Please be quiet! Listen carefully to the announcements and follow the instructions!",
+   "file": "res://audio/town/tv_mp_30.ogg"
+  }
+ ],
+ "cv": [
+  {
+   "id": "tv_cv_01",
+   "voice": "Town (Tetsuji)",
+   "tags": "[yelling angrily] [furious]",
+   "ja": "わしは行かん！この町で生まれたんじゃ、死ぬときもここでええ！",
+   "en": "I'm not going! I was born in this town, and this is where I'll die!",
+   "file": "res://audio/town/tv_cv_01.ogg"
+  },
+  {
+   "id": "tv_cv_02",
+   "voice": "Town (Tetsuji)",
+   "tags": "[yelling] [anguished] [voice breaking]",
+   "ja": "船になんぞ乗らん……女房の墓を置いていけるか！",
+   "say": "船になんぞ乗らん……にょうぼうの墓を置いていけるか！",
+   "en": "I'm not getting on any ship... How could I leave my wife's grave behind?",
+   "file": "res://audio/town/tv_cv_02.ogg"
+  },
+  {
+   "id": "tv_cv_03",
+   "voice": "Town (Tetsuji)",
+   "tags": "[yelling desperately] [fast]",
+   "ja": "若いもんから先に乗せてやってくれ！わしはもう十分生きた！",
+   "en": "Put the young ones aboard first! I've lived long enough!",
+   "file": "res://audio/town/tv_cv_03.ogg"
+  },
+  {
+   "id": "tv_cv_04",
+   "voice": "Town (Tetsuji)",
+   "tags": "[panicked] [yelling] [fast]",
+   "ja": "道はもう全部やられとる！山道もトンネルも、みんな駄目じゃ！",
+   "say": "道はもう全部やられとる！やまみちもトンネルも、みんな駄目じゃ！",
+   "en": "The roads are all gone! The mountain road and the tunnel, all of them!",
+   "file": "res://audio/town/tv_cv_04.ogg"
+  },
+  {
+   "id": "tv_cv_05",
+   "voice": "Town (Michiko)",
+   "tags": "[breathless] [trembling] [desperate]",
+   "ja": "大丈夫、大丈夫よ……お母さんがいるからね。手を離しちゃ駄目よ！",
+   "en": "It's all right, it's all right... Mummy's here. Don't let go of my hand!",
+   "file": "res://audio/town/tv_cv_05.ogg"
+  },
+  {
+   "id": "tv_cv_06",
+   "voice": "Town (Michiko)",
+   "tags": "[screaming] [frantic]",
+   "ja": "ケンタ！ケンタ、どこにいるの！誰か、うちの子を見ませんでしたか！",
+   "en": "Kenta! Kenta, where are you? Has anyone seen my boy?",
+   "file": "res://audio/town/tv_cv_06.ogg"
+  },
+  {
+   "id": "tv_cv_07",
+   "voice": "Town (Michiko)",
+   "tags": "[crying] [desperate]",
+   "ja": "お願いします、この子だけでも乗せてください！お願いです！",
+   "en": "Please, at least take this child! Please!",
+   "file": "res://audio/town/tv_cv_07.ogg"
+  },
+  {
+   "id": "tv_cv_08",
+   "voice": "Town (Michiko)",
+   "tags": "[voice cracking] [desperate]",
+   "ja": "泣かないで、もうすぐ船に乗れるからね……大丈夫、もうすぐよ！",
+   "en": "Don't cry, we'll be on the ship soon... It's all right, it won't be long!",
+   "file": "res://audio/town/tv_cv_08.ogg"
+  },
+  {
+   "id": "tv_cv_09",
+   "voice": "Town (Shota)",
+   "tags": "[shouting] [panicked]",
+   "ja": "船がいっぱいだ！タラップを上げてる、もう出るぞ！",
+   "en": "The ship's full! They're raising the gangway, it's leaving!",
+   "file": "res://audio/town/tv_cv_09.ogg"
+  },
+  {
+   "id": "tv_cv_10",
+   "voice": "Town (Shota)",
+   "tags": "[furious] [shouting]",
+   "ja": "押すなって言ってるだろ！ここには子供もいるんだぞ！",
+   "en": "I said stop pushing! There are children here!",
+   "file": "res://audio/town/tv_cv_10.ogg"
+  },
+  {
+   "id": "tv_cv_11",
+   "voice": "Town (Shota)",
+   "tags": "[shouting] [desperate]",
+   "ja": "道路は全部塞がれた！もう船で逃げるしかないんだ！",
+   "say": "道路は全部ふさがれた！もう船で逃げるしかないんだ！",
+   "en": "Every road's been cut off! The ships are our only way out!",
+   "file": "res://audio/town/tv_cv_11.ogg"
+  },
+  {
+   "id": "tv_cv_12",
+   "voice": "Town (Shota)",
+   "tags": "[shouting] [frantic]",
+   "ja": "母さん！母さん、こっちだ！こっちに来てくれ！",
+   "en": "Mum! Mum, over here! Come this way!",
+   "file": "res://audio/town/tv_cv_12.ogg"
+  },
+  {
+   "id": "tv_cv_13",
+   "voice": "Town (Tome)",
+   "tags": "[trembling] [frantic] [crying]",
+   "ja": "南無阿弥陀仏、南無阿弥陀仏……どうか、どうかお守りください……",
+   "say": "なむあみだぶつ、なむあみだぶつ……どうか、どうかお守りください……",
+   "en": "Namu Amida Butsu, Namu Amida Butsu... Please, please protect us...",
+   "file": "res://audio/town/tv_cv_13.ogg"
+  },
+  {
+   "id": "tv_cv_14",
+   "voice": "Town (Tome)",
+   "tags": "[pleading] [crying]",
+   "ja": "この荷物だけは……主人の位牌が入っているんです。どうか、これだけは持たせてください！",
+   "say": "この荷物だけは……主人のいはいが入っているんです。どうか、これだけは持たせてください！",
+   "en": "Not this bag... My husband's memorial tablet is in it. Please let me keep just this!",
+   "file": "res://audio/town/tv_cv_14.ogg"
+  },
+  {
+   "id": "tv_cv_15",
+   "voice": "Town (Tome)",
+   "tags": "[frantic] [desperate]",
+   "ja": "孫が、孫がまだ家にいるかもしれないんです！お願い、誰か見に行ってください！",
+   "en": "My grandson might still be at the house! Please, someone go and look for him!",
+   "file": "res://audio/town/tv_cv_15.ogg"
+  },
+  {
+   "id": "tv_cv_16",
+   "voice": "Town (Tome)",
+   "tags": "[sobbing] [terrified]",
+   "ja": "足が……足が動かないんです！お願い、置いていかないで！",
+   "en": "My legs... I can't move my legs! Please don't leave me behind!",
+   "file": "res://audio/town/tv_cv_16.ogg"
+  },
+  {
+   "id": "tv_cv_17",
+   "voice": "Town (Haruka)",
+   "tags": "[screaming] [desperate]",
+   "ja": "お願い、乗せて！私も船に乗せてください！",
+   "en": "Please, let me aboard! Let me on the ship too!",
+   "file": "res://audio/town/tv_cv_17.ogg"
+  },
+  {
+   "id": "tv_cv_18",
+   "voice": "Town (Haruka)",
+   "tags": "[screaming] [crying]",
+   "ja": "お父さん、どこにいるの！お父さーん！",
+   "en": "Dad, where are you? Daaad!",
+   "file": "res://audio/town/tv_cv_18.ogg"
+  },
+  {
+   "id": "tv_cv_19",
+   "voice": "Town (Haruka)",
+   "tags": "[terrified] [breathless]",
+   "ja": "あれ見て、煙が……！もうすぐそこまで来てる！",
+   "en": "Look at that smoke...! They're almost here!",
+   "file": "res://audio/town/tv_cv_19.ogg"
+  },
+  {
+   "id": "tv_cv_20",
+   "voice": "Town (Haruka)",
+   "tags": "[sobbing] [hysterical]",
+   "ja": "嫌！こんなところで死にたくない！",
+   "en": "No! I don't want to die here!",
+   "file": "res://audio/town/tv_cv_20.ogg"
+  },
+  {
+   "id": "tv_cv_21",
+   "voice": "Town (Isamu)",
+   "tags": "[furious] [shouting]",
+   "ja": "荷物を捨てろだと？これは全財産なんだぞ、俺にはこれしかないんだ！",
+   "en": "Throw away my luggage? That's everything I own! It's all I've got!",
+   "file": "res://audio/town/tv_cv_21.ogg"
+  },
+  {
+   "id": "tv_cv_22",
+   "voice": "Town (Isamu)",
+   "tags": "[shouting] [desperate]",
+   "ja": "次の船はいつ来るんだ！本当に来るんだろうな、おい！",
+   "en": "When's the next ship coming? It really is coming, isn't it?",
+   "file": "res://audio/town/tv_cv_22.ogg"
+  },
+  {
+   "id": "tv_cv_23",
+   "voice": "Town (Isamu)",
+   "tags": "[shouting] [panicked]",
+   "ja": "どいてくれ、道を空けてくれ！女房が倒れたんだ！",
+   "say": "どいてくれ、道を空けてくれ！にょうぼうが倒れたんだ！",
+   "en": "Move, clear the way! My wife's collapsed!",
+   "file": "res://audio/town/tv_cv_23.ogg"
+  },
+  {
+   "id": "tv_cv_24",
+   "voice": "Town (Isamu)",
+   "tags": "[desperate] [shouting]",
+   "ja": "兵隊さん、頼む！あの化け物どもをここまで来させないでくれ！",
+   "en": "Soldiers, please! Don't let those monsters reach us!",
+   "file": "res://audio/town/tv_cv_24.ogg"
+  }
+ ],
+ "kuze": {
+  "id": "rf2_b_roads",
+  "speaker": "HQ",
+  "voice": "Kuze (Masafumi)",
+  "file": "res://audio/briefing/rf2_b_roads.wav",
+  "note": "Col. Kuze's briefing line: text in data/briefing_lines.json (id rf2_b_roads), recorded with tools/voice/briefing.mjs"
+ }
+}

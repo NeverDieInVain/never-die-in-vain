@@ -1,0 +1,48 @@
+{
+ "_doc": "The intro (scripts/intro.gd): chat_shigure. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "Shigure is curled in the corner of the sofa behind a tower of notebooks."
+  },
+  {
+   "who": "shigure",
+   "en": "Oh! Um. Hello. I'm just... revising. Laser-class engagement envelopes. It's fine. You don't have to talk to me. People usually don't.",
+   "ja": "あっ！　えっと、こんばんは。ちょっと、復習を……レーザー級の交戦範囲の。大丈夫です。話しかけなくていいですよ。みんな、だいたいそうなので。",
+   "vo": "in_chat_shigure_01"
+  },
+  {
+   "choice": [
+    {
+     "en": "Can I look at your notes?",
+     "ja": "ノート、見せてもらってもいい？",
+     "then": [
+      {
+       "who": "shigure",
+       "en": "R-really? Yes! Here. Red is for things that kill you, blue is for things that kill you slower, and green is for regulations.",
+       "ja": "ほ、本当ですか？　どうぞ！　赤は死ぬこと、青はゆっくり死ぬこと、緑は規則です。",
+       "vo": "in_chat_shigure_02"
+      },
+      {
+       "who": "shigure",
+       "en": "...Most of it is red.",
+       "ja": "……ほとんど赤です。",
+       "vo": "in_chat_shigure_03"
+      }
+     ]
+    },
+    {
+     "en": "You came top. That's impressive.",
+     "ja": "筆記一番なんでしょ。すごいね。",
+     "then": [
+      {
+       "who": "shigure",
+       "en": "It's only paper. In the simulator, when the alarms start, I... freeze. Everything I know goes white. Please don't tell anyone. Everyone knows. But please don't tell them.",
+       "ja": "紙の上だけです。シミュレーターで警報が鳴ると、私……固まっちゃうんです。知ってること全部、真っ白になって。誰にも言わないでください。みんな知ってますけど。でも、言わないでください。",
+       "vo": "in_chat_shigure_04"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

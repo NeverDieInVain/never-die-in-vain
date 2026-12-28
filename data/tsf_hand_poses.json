@@ -1,0 +1,13 @@
+{
+  "about": "The TSF hand poses, shared by every TSF with the five-finger, three-segment hand (tools/blender/tsf_hands.py, scripts/tsf_hands.gd). Per finger: curl, degrees at each joint from the knuckle out (0 straight on from the segment before, the first from the palm's line; positive toward the palm); the thumb's swing, degrees across the palm. A finger left out keeps the model's own rest. open: a free hand; gun: the Type 87's grip, the trigger finger on the trigger; reload: the same, the finger off the trigger along the frame; sword: the Type-79's grip, a full fist; knife: the Type-65 in the icepick grip; support: the two-handed gun's fore-end cupped in the left hand, palm up; point: a gesture; fist: a closed empty fist (the cockpit's free hand, FpArms), the fingers curled into the palm, the thumb across them.",
+  "poses": {
+    "open": {"thumb": {"curl": [-30, 15, 10]}, "index": {"curl": [12, 10, 6]}, "middle": {"curl": [14, 12, 8]}, "ring": {"curl": [16, 14, 10]}, "pinky": {"curl": [18, 16, 12]}},
+    "gun": {"thumb": {"curl": [-47, 52, 35]}, "index": {"curl": [15, 30, 40]}, "middle": {"curl": [35, 72, 48]}, "ring": {"curl": [35, 72, 48]}, "pinky": {"curl": [38, 72, 50]}},
+    "reload": {"thumb": {"curl": [-47, 52, 35]}, "index": {"curl": [5, 8, 8]}, "middle": {"curl": [35, 72, 48]}, "ring": {"curl": [35, 72, 48]}, "pinky": {"curl": [38, 72, 50]}},
+    "sword": {"thumb": {"curl": [-47, 55, 40]}, "index": {"curl": [35, 72, 48]}, "middle": {"curl": [35, 72, 48]}, "ring": {"curl": [35, 72, 48]}, "pinky": {"curl": [38, 72, 50]}},
+    "knife": {"thumb": {"curl": [-47, 55, 40]}, "index": {"curl": [38, 74, 50]}, "middle": {"curl": [38, 74, 50]}, "ring": {"curl": [38, 74, 50]}, "pinky": {"curl": [40, 74, 52]}},
+    "support": {"thumb": {"curl": [-35, 25, 15]}, "index": {"curl": [22, 38, 30]}, "middle": {"curl": [24, 40, 32]}, "ring": {"curl": [26, 42, 34]}, "pinky": {"curl": [28, 44, 36]}},
+    "fist": {"thumb": {"curl": [-30, 62, 50]}, "index": {"curl": [80, 100, 78]}, "middle": {"curl": [82, 100, 78]}, "ring": {"curl": [84, 100, 78]}, "pinky": {"curl": [86, 100, 78]}},
+    "point": {"thumb": {"curl": [-20, 40, 30]}, "index": {"curl": [0, 0, 0]}, "middle": {"curl": [80, 95, 60]}, "ring": {"curl": [80, 95, 60]}, "pinky": {"curl": [80, 95, 60]}}
+  }
+}

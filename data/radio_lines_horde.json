@@ -1,0 +1,252 @@
+{
+ "_doc": "HIVE BEACH: HORDE's radio (tools/sortie/gen_hive_horde.py writes this: edit there). Text only until recorded.",
+ "lines": {
+  "st_hh_cp_horde": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "タカ小隊、CP。君たちの担当区域、浜から平原の縁までにBETAがおよそ千。トンネルからまだ出てくる。数を減らせ。上陸は君たち次第だ。",
+   "en": "Taka Flight, CP. We estimate about a thousand BETA in your sector, from the strand to the edge of the plain, and more coming up out of the tunnels. Thin them out. The landing waits on you."
+  },
+  "st_hh_01_beach": {
+   "speaker": "01",
+   "tags": "[focused] [firm]",
+   "ja": "タカ全機、兵器使用自由。浜じゅうに散らばってるわ。真ん中に突っ込まないで。外側から削って、止まらずに動き続けなさい。",
+   "en": "All Taka units, weapons free. They're spread right across this beach, so don't go diving into the middle of them. Pick them off from the edges and keep moving."
+  },
+  "st_hh_02_columns": {
+   "speaker": "02",
+   "tags": "[tense] [fast]",
+   "ja": "平原からまだ降りてきます！縦隊がいくつも、こっちに向かって！",
+   "en": "There's more coming down off the plain! Columns of them, and they're all heading for us!"
+  },
+  "st_hh_03_columns": {
+   "speaker": "03",
+   "tags": "[tense] [determined]",
+   "ja": "なら斜面で迎え撃つ。海神のところに固まらせるな。",
+   "en": "Then we meet them on the slope. Don't let them bunch up on the Wadatsumi."
+  },
+  "st_hh_cf_a10": {
+   "speaker": "CF",
+   "tags": "[crisp]",
+   "ja": "タカ小隊、サンダーボルトが甲板を離れた。浜沿いに低く入ってくる。西側では射線に注意しろ。",
+   "en": "Taka Flight, the Thunderbolts are off their deck. They're coming in low along the strand, so watch your fire on the west side."
+  },
+  "st_hh_cp_surge": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "平原にまた大群。二波目がそちらに向かっている。崩されるな。",
+   "en": "Another mass coming down the plain. A second surge, heading straight for you. Don't let them break you."
+  },
+  "st_hh_cp_secure": {
+   "speaker": "CF",
+   "tags": "[relieved] [firm]",
+   "ja": "そこまでだ、タカ小隊。浜の数は十分に減った。上陸部隊が向かっている。海岸、確保。",
+   "en": "That's enough, Taka Flight. The beach is thinned out, and the landing force is on its way in. The beach is secure."
+  },
+  "st_hh_cp_secure_t": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "タカ小隊、これ以上は待てない。上陸艇を今出す。残りを浜に近づけるな。",
+   "en": "Taka Flight, we can't wait any longer. The landing craft are going in now. Keep whatever's left of them off the strand."
+  },
+  "st_hh_01_secure": {
+   "speaker": "01",
+   "tags": "[steady] [warm]",
+   "ja": "よくやったわ、みんな。一息つきなさい。ここからはボートを守るのよ。",
+   "en": "Good work, everyone. Take a breath. From here on, we keep them off the boats."
+  },
+  "st_hh_cp_deploy": {
+   "speaker": "CF",
+   "tags": "[measured]",
+   "ja": "全部隊へ、第一陣の上陸艇が接岸する。戦車、装甲車、その後に砲兵。タカ小隊、揚陸の間は線を守れ。",
+   "en": "All units, the first landing craft are running in. Tanks and IFVs first, then the guns. Taka Flight, hold the line while they come ashore."
+  },
+  "st_hh_02_tanks": {
+   "speaker": "02",
+   "tags": "[quiet] [hopeful]",
+   "ja": "見て…浜に戦車が上がってる。本当に、やれるかもしれないって思えてきました。",
+   "en": "Look at that... there are tanks on the beach. It actually feels like we might pull this off."
+  },
+  "st_hh_03_tanks": {
+   "speaker": "03",
+   "tags": "[dry] [low]",
+   "ja": "気を抜くな。ハイヴはまだ本気でこっちを見てもいない。",
+   "en": "Don't get comfortable. The Hive hasn't even properly noticed us yet."
+  },
+  "st_hh_cf_frames": {
+   "speaker": "CF",
+   "tags": "[crisp]",
+   "ja": "タカ小隊、FOBの補給フレームが浜の水際に立った。四ベイ、いつでも使える。",
+   "en": "Taka Flight, the FOB's reloading frames are up on the strand by the water line. Four bays, ready when you are."
+  },
+  "st_hh_cp_reload": {
+   "speaker": "CF",
+   "tags": "[measured]",
+   "ja": "タカ小隊、今なら少し時間がある。できるならFOBのフレームで再装備しろ。命令ではないが、私ならそうする。この静けさがいつまで続くかわからない。",
+   "en": "Taka Flight, you've got a window. Rearm at the FOB's frames if you can. It isn't an order, but I'd take it. Nobody knows how long this quiet will last."
+  },
+  "st_hh_01_reload": {
+   "speaker": "01",
+   "tags": "[firm]",
+   "ja": "聞いたわね。弾か推進剤が半分を切ってる者は、ベイに入りなさい。急いで。",
+   "en": "You heard her. Anyone under half on rounds or propellant, get into a bay. Quickly."
+  },
+  "st_hh_cf_ship_hit": {
+   "speaker": "CF",
+   "tags": "[shouting] [urgent]",
+   "ja": "CICより、護衛の列に被弾！内陸から、クレーターの縁からの照射だ！何か大きいのがいる！",
+   "en": "CIC reports a hit on the escort line! That beam came from inland, off the crater rim. Something big is up there!"
+  },
+  "st_hh_cp_heavy": {
+   "speaker": "CF",
+   "tags": "[urgent] [grim]",
+   "ja": "タカ小隊、重光線級だ。二体、ドリフトの入口の西、クレーターの縁にいる。艦隊を撃っている。誰かが止めなければ、沖の艦を全部沈められる。君たちが行け。",
+   "en": "Taka Flight, Heavy Laser-class, two of them, up on the crater rim west of the drift mouth. They're firing on the fleet, and they'll sink every ship out there if nobody stops them. That's you."
+  },
+  "st_hh_cp_trench": {
+   "speaker": "CF",
+   "tags": "[firm]",
+   "ja": "西の採掘溝から入れ。縁まで機体を隠せる深さがある。溝から出るな、低く飛べ。二体の間で上がれ。",
+   "en": "Go in by the west trench. It's deep enough to hide you all the way up to the rim. Stay in it, stay low, and come up between the two of them."
+  },
+  "st_hh_01_trench": {
+   "speaker": "01",
+   "tags": "[focused] [determined]",
+   "ja": "タカ、私に続け。浜沿いに西へ、崖の下を抜けて溝に入る。私が言うまで誰も上がらないこと。",
+   "en": "Taka, on me. West along the strand, under the bluff and into that trench. Nobody climbs until I say so."
+  },
+  "st_hh_cf_al": {
+   "speaker": "CF",
+   "tags": "[crisp]",
+   "ja": "艦隊が平原の光線級にAL弾を撃ち込む。溝の入口までの道を隠す。",
+   "en": "The fleet's putting AL rounds over the plain's Laser-class to cover your way to the trench mouth."
+  },
+  "st_hh_02_trench": {
+   "speaker": "02",
+   "tags": "[quiet] [awed]",
+   "ja": "壁がこんなに高い…まるで峡谷の中を飛んでるみたい。",
+   "en": "The walls are so high in here... it's like flying down a canyon."
+  },
+  "st_hh_03_trench": {
+   "speaker": "03",
+   "tags": "[low] [tense]",
+   "ja": "感心してる場合じゃない。上の連中に見つかったら終わりだ。",
+   "en": "Admire it later. If anything up top spots us in here, we're finished."
+  },
+  "st_hh_cf_sinking": {
+   "speaker": "CF",
+   "tags": "[shouting] [desperate]",
+   "ja": "また一隻やられた！艦首から沈んでいく！タカ小隊、急いでくれ！",
+   "en": "We've lost another one! She's going down by the bow! Taka Flight, hurry!"
+  },
+  "st_hh_cp_guards": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "気をつけろ、タカ。周りに普通の光線級もいる、それに縁の上に要塞級だ。上がった瞬間に見られるぞ。",
+   "en": "Careful, Taka. There are ordinary Laser-class round them as well, and a Fort-class on the rim. The moment you come up, they'll see you."
+  },
+  "st_hh_cf_sinking2": {
+   "speaker": "CF",
+   "tags": "[shouting] [desperate]",
+   "ja": "戦艦に直撃！火災、傾いている！タカ小隊、あれを止めてくれ！",
+   "v4_say": "戦艦に直撃！火災、傾いている！タカしょうたい、あれを止めてくれ！",
+   "en": "Direct hit on a battleship! She's on fire and listing! Taka Flight, stop those things!"
+  },
+  "st_hh_cp_hurry": {
+   "speaker": "CF",
+   "tags": "[shouting] [urgent]",
+   "ja": "タカ小隊、艦隊はもう持たない。今すぐ仕留めろ！",
+   "en": "Taka Flight, the fleet can't take much more of this. Kill them now!"
+  },
+  "st_hh_cp_heavy_dead": {
+   "speaker": "CF",
+   "tags": "[relieved] [urgent]",
+   "ja": "重光線級、二体とも撃破を確認！タカ小隊、艦隊から礼を言う。縁から離れろ。",
+   "en": "Both Heavy Laser-class confirmed down! Taka Flight, the fleet thanks you. Get clear of that rim."
+  },
+  "st_hh_cp_heavy_late": {
+   "speaker": "CF",
+   "tags": "[grim]",
+   "ja": "最後の一体は艦砲が仕留めた。タカ小隊、縁から離れて陸軍と合流しろ。",
+   "en": "The fleet's guns finished the last one. Taka Flight, get clear of that rim and join up with the army."
+  },
+  "st_hh_01_heavy_dead": {
+   "speaker": "01",
+   "tags": "[steady]",
+   "ja": "全機、私に続け。陸軍が門に向かって動き出す。そっちへ戻るわよ。",
+   "en": "All units, form on me. The army's moving up for the drift mouth, and we're going with them."
+  },
+  "st_hh_cp_push": {
+   "speaker": "CF",
+   "tags": "[firm]",
+   "ja": "全部隊へ、陸軍がドリフトの入口へ前進する。タカ小隊、エプロンに残る光線級を片付けろ。艦砲が仕事をできるように。",
+   "en": "All units, the army is moving up for the drift mouth. Taka Flight, clear out what's left of the Laser-class on the apron so the fleet's guns can work."
+  },
+  "st_hh_01_push": {
+   "speaker": "01",
+   "tags": "[focused]",
+   "ja": "タカ、ここからは陸軍の目と牙よ。戦車から離れないで、流れてくる連中を寄せつけないこと。",
+   "en": "Taka, we're the army's eyes and teeth now. Stay with the tanks and keep the streams off them."
+  },
+  "st_hh_cf_forts": {
+   "speaker": "CF",
+   "tags": "[crisp]",
+   "ja": "光線級が減った。戦艦は要塞級に目標を移す。外れも多いが、助けにはなる。",
+   "en": "With the Laser-class thinned out, the battleships are shifting fire onto the Fort-class. Expect a lot of misses, but it'll help."
+  },
+  "st_hh_cp_forts": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "ハイヴから要塞級が出てきた。陸軍の線に向かっている。タカ小隊、仕留めろ。",
+   "en": "Fort-class coming out of the Hive, heading for the army's line. Taka Flight, put them down."
+  },
+  "st_hh_03_laser": {
+   "speaker": "03",
+   "tags": "[shouting] [urgent]",
+   "ja": "光線級！まだ出てくるぞ、門のそばだ！低く！",
+   "en": "Laser-class! More of them coming up by the gate! Stay low!"
+  },
+  "st_hh_02_laser": {
+   "speaker": "02",
+   "tags": "[shouting] [scared]",
+   "ja": "また光線級です！トンネルから、すぐそこ！",
+   "en": "More Laser-class! Out of the tunnel, right there!"
+  },
+  "st_hh_cp_gate_hold": {
+   "speaker": "CF",
+   "tags": "[firm]",
+   "ja": "陸軍がドリフトの入口に着いた。タカ小隊、陸軍が陣地を固めるまで一緒に守れ。流れてくる連中を寄せつけるな。",
+   "en": "The army's at the drift mouth. Taka Flight, hold it with them until they've dug in. Keep those streams off them."
+  },
+  "st_hh_cp_gate_hold_t": {
+   "speaker": "CF",
+   "tags": "[firm]",
+   "ja": "要塞級はまだいるが、陸軍は入口に着いた。タカ小隊、陸軍と一緒に守れ。残りは艦砲に任せろ。",
+   "en": "There are still Fort-class out there, but the army's reached the drift mouth. Taka Flight, hold it with them. Leave the rest to the fleet's guns."
+  },
+  "st_hh_01_gate": {
+   "speaker": "01",
+   "tags": "[determined]",
+   "ja": "跳躍で入口の周りを回るわよ。陸軍の上に何も通さないこと。",
+   "en": "Jump mode, round the gate. Nothing gets onto the army."
+  },
+  "st_hh_cp_gate_wave": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "ハイヴの中から大きな集団。門に向かっている。来るぞ。",
+   "en": "A big mass coming up from inside the Hive, heading for the gate. Here they come."
+  },
+  "st_hh_cp_done": {
+   "speaker": "CF",
+   "tags": "[relieved]",
+   "ja": "そこまでだ、タカ小隊。陸軍はドリフトの入口に陣取った。よくやった。空母に戻れ。",
+   "en": "That's it, Taka Flight. The army's dug in at the drift mouth. Good work. Head back to the carrier."
+  },
+  "st_hh_01_done": {
+   "speaker": "01",
+   "tags": "[tired] [warm]",
+   "ja": "全機、私に続け。帰るわよ。",
+   "en": "All units, form on me. We're going home."
+  }
+ }
+}

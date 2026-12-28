@@ -1,0 +1,10 @@
+{
+	"_doc": "FARM FIELDS (GROUND PAINTERLY) comparison scenes: loaded only with -- --debug-scenes-file=res://tools/style/fields_scenes.json --debug-scene=<id>, grabbed with --mstyle-cmp=DIR:T,...:fields_off+fields_on (the same frozen moment in each), usually with a --zonecam relative to the player (7th value 1). Kitayama, clear, no BETA. tools/style/fields_shots.sh.",
+	"presets": [
+		{"id": "f_district", "name": "FIELDS: A FARMING DISTRICT", "about": "Kitayama: standing in the farmland north of Nakamura (for the high and NOE views over a district).", "zone": "kitayama", "start": {"x": 900, "z": 100, "yaw": 0}, "weather": "clear", "player": {"state": "ground", "invuln": true, "prey": false}, "view": "chase"},
+		{"id": "f_wild", "name": "FIELDS: THE OPEN COUNTRY", "about": "Kitayama: the hills west of the valley (no farming: meadow, scrub, forest).", "zone": "kitayama", "start": {"x": -4200, "z": -2500, "yaw": 0}, "weather": "clear", "player": {"state": "ground", "invuln": true, "prey": false}, "view": "chase"},
+		{"id": "f_farmstead", "name": "FIELDS: A FARMSTEAD", "about": "Kitayama: by the farmstead north of Nakamura, in its fields.", "zone": "kitayama", "start": {"x": 380, "z": 120, "yaw": 0}, "weather": "clear", "player": {"state": "ground", "invuln": true, "prey": false}, "view": "chase"},
+		{"id": "f_items", "name": "FIELDS: FARM ITEMS", "about": "Kitayama: the farmland by Okumura, the far south (hasa racks, a tractor, a shed, straw stacks).", "zone": "kitayama", "start": {"x": -300, "z": -13250, "yaw": 0}, "weather": "clear", "player": {"state": "ground", "invuln": true, "prey": false}, "view": "chase"},
+		{"id": "f_noe", "name": "FIELDS: NOE THROUGH THE FARMLAND", "about": "Kitayama: NOE north over the farming district by Okumura, the chase view.", "zone": "kitayama", "start": {"x": -450, "z": -14900, "yaw": 0}, "weather": "clear", "player": {"state": "noe", "speed": 60, "invuln": true, "prey": false}, "view": "chase"}
+	]
+}

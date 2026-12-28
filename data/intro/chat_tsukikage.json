@@ -1,0 +1,29 @@
+{
+ "_doc": "The intro (scripts/intro.gd): chat_tsukikage. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "Tsukikage is feeding coins into the Peepmaster, slowly, one at a time, glaring at it."
+  },
+  {
+   "who": "tsukikage",
+   "en": "It's eaten three. If it eats the fourth, I'm going to let Hayabusa kick it, and I'm going to watch.",
+   "ja": "三枚飲まれた。四枚目も飲んだら、はやぶさに蹴らせる。そして私はそれを見てる。",
+   "vo": "in_chat_tsukikage_01"
+  },
+  {
+   "stage": "The machine thinks about it, then drops a can of Croaka-Cola. Then a second one."
+  },
+  {
+   "who": "tsukikage",
+   "en": "...Huh. Here. Don't tell her. She'll think it works.",
+   "ja": "……へえ。はい、あげる。あの子には言わないで。効くと思われるから。",
+   "vo": "in_chat_tsukikage_02"
+  },
+  {
+   "who": "tsukikage",
+   "en": "Hotaru Flight should be back from their first patrol tomorrow night, after our exercise. Lieutenant Tachibana promised everyone curry if none of them got lost. Hayabusa's been planning to crash it.",
+   "ja": "蛍小隊、明日の夜、私たちの演習のあとには初哨戒から戻るはず。立花中尉、誰も迷子にならなかったらカレーをおごるって約束したんだって。はやぶさは乱入する気満々よ。",
+   "vo": "in_chat_tsukikage_03"
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "stage": "exit",
+ "id": "fallback",
+ "name": "HOLD, THEN FALL BACK",
+ "about": "Hold until the last convoys have gone, then fall back to the line and leave the town to them: whoever isn't out by then isn't getting out. (By road only; by sea: the last ships.)",
+ "threat": 1,
+ "weight": {
+  "all": 2
+ },
+ "needs": "evac_road",
+ "else": "ships",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:town.exit"
+ },
+ "facts": [
+  {
+   "en": "EXIT: HOLD, THEN FALL BACK TO THE LINE",
+   "ja": "撤収：時間まで死守し後退",
+   "when": "brief"
+  }
+ ],
+ "formations": [
+  {
+   "group": "fb_push",
+   "at": "role:town.axes.main.from",
+   "rx": 140.0,
+   "rz": 90.0,
+   "count": 50,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.5,
+    "warrior": 0.35,
+    "grappler": 0.15
+   }
+  }
+ ],
+ "briefing": [
+  {
+   "line": "rf_b_fallback",
+   "title": "THE WITHDRAWAL",
+   "chip": 4,
+   "cam": {
+    "fit": [
+     "role:town.c",
+     "role:town.exit"
+    ],
+    "pad": 700
+   },
+   "do": [
+    {
+     "t": "route",
+     "id": "fb",
+     "pts": [
+      "role:town.hold",
+      "role:town.exit"
+     ],
+     "col": "cyan",
+     "dashed": true,
+     "flight": 4,
+     "label": "FALL BACK ON THE ORDER",
+     "secs": 2.0
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "exit_fb_hold",
+   "objective": "HOLD UNTIL THE TOWN IS EMPTY",
+   "key": "THE LAST CONVOYS ARE LOADING",
+   "waypoint": "evac_hot",
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "HOLD",
+   "pilot": "fight",
+   "start": "role:town.hold",
+   "start_heading": "role:town.axes.main.near",
+   "lead": {
+    "mode": "hold",
+    "to": "role:town.hold",
+    "give": {
+     "to": "role:town.c",
+     "standoff": 260.0
+    }
+   },
+   "timer": 80.0,
+   "cues": [
+    [
+     0.0,
+     "evac_last"
+    ],
+    [
+     0.0,
+     "music",
+     "res://audio/music/running_out_of_time_2.mp3",
+     2.78,
+     23.427,
+     115.735,
+     -1.0,
+     2.0
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_rf_cp_fb_hold"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_01_last"
+    ],
+    [
+     0.0,
+     "music_swell",
+     3.0,
+     8.0
+    ],
+    [
+     12.0,
+     "wake",
+     "fb_push"
+    ],
+    [
+     12.0,
+     "advance",
+     "fb_push",
+     "role:town.muster",
+     20.0,
+     850.0
+    ],
+    [
+     50.0,
+     "evac_boarding_say",
+     "st_rf_ev_30s"
+    ]
+   ],
+   "until": {
+    "timer": true,
+    "town_empty": true,
+    "rolled_for": 15.0
+   },
+   "next": "exit_fb_go"
+  },
+  {
+   "id": "exit_fb_go",
+   "objective": "FALL BACK TO THE LINE",
+   "key": "FOLLOW TAKA-1 - THE TOWN IS LOST",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "role:town.hold",
+   "start_heading": "role:town.exit",
+   "lead": {
+    "mode": "route",
+    "to": "role:town.exit",
+    "via": [
+     "role:town.lot"
+    ],
+    "speed": 60.0,
+    "agl": 14.0
+   },
+   "cues": [
+    [
+     0.0,
+     "evac_close"
+    ],
+    [
+     0.0,
+     "hunt_done"
+    ],
+    [
+     0.0,
+     "mark_end",
+     "F"
+    ],
+    [
+     0.3,
+     "evac_left_say",
+     "st_rf_cp_fallback",
+     "st_sj_01_recall",
+     true
+    ],
+    [
+     "+0.3",
+     "evac_left_say",
+     "st_rf_ev_goodbye"
+    ],
+    [
+     "+0.4",
+     "evac_left_say",
+     "st_rf_03_leaving"
+    ],
+    [
+     0.0,
+     "stream",
+     [
+      "w_main1",
+      "w_main2",
+      "w_main3"
+     ],
+     "flight",
+     30.0,
+     22.0,
+     1500.0
+    ],
+    [
+     6.0,
+     "music_out",
+     10.0
+    ]
+   ],
+   "until": {
+    "arrive": 450.0,
+    "t": 110.0
+   },
+   "next": "@next"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "items": [
+  {
+   "name": "portrait5-base-f",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, head shape, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the character is completely BALD, a smooth bare scalp in the same light peach skin (#F6D2BC) with soft shading, no hair at all, no stubble, no hairline marks; the ears fully visible. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_fbob-20261102162834.png"
+   ]
+  },
+  {
+   "name": "portrait5-base-m",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, head shape, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the character is completely BALD, a smooth bare scalp in the same light peach skin (#F6D2BC) with soft shading, no hair at all, no stubble, no hairline marks; the ears fully visible. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s4_mcrewcut-20261102163654.png"
+   ]
+  }
+ ]
+}

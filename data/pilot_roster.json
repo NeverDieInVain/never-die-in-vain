@@ -1,0 +1,25 @@
+{
+  "_doc": "The base's generated-pilot roster rules (scripts/pilot_gen.gd, docs/pilot_gen.md). size: how many LIVING generated pilots the roster keeps (Zero wing and the story cast aren't counted). A larger roster is trimmed to it on load: the surplus are transferred to other units (never killed; not on the Hall of Heroes), keeping anyone the player has a romance or memory files with, then the most sorties / kills. When KIA drops it below size, recruits are generated who first appear seated in the briefing room and are welcomed at the next sortie briefing. female_share: the chance a NEW recruit is a woman (existing pilots never change). per_fallen_zero: extra generated pilots per fallen Zero wing pilot (0: the roster stays at size).",
+  "size": 3,
+  "female_share": 0.75,
+  "per_fallen_zero": 0,
+  "_player_leads": "THE FLIGHT LEAD (the Developer 2026-10-22: 'more fun to just be a random soldier rather than the leader'): false = slot 01 is always an AI pilot of credible seniority (the most senior available; a transfer-in veteran is recruited to lead when nobody living qualifies), the player never leads, the acting lead in a mission is the most senior living AI pilot. true = the rule is skipped (for later: the player acting from the wing leader's position). A base can override it in its server record ('player_leads'); tests: --player-leads.",
+  "player_leads": false,
+  "lead_transfer": {
+    "_doc": "The transfer-in veteran (PilotGen.make_lead): the unit they came from (1998: the BETA landed in Kyushu in the summer; its units were shattered and the survivors reassigned) and their line ({unit}). Fictional units.",
+    "units": [
+      {"en": "Western Army 8th TSF Battalion", "ja": "西部方面軍第8戦術機大隊"},
+      {"en": "12th TSF Battalion out of Kumamoto", "ja": "熊本の第12戦術機大隊"},
+      {"en": "21st TSF Battalion at Sasebo", "ja": "佐世保の第21戦術機大隊"},
+      {"en": "Western Army 4th TSF Regiment", "ja": "西部方面軍第4戦術機連隊"},
+      {"en": "33rd TSF Battalion at Kagoshima", "ja": "鹿児島の第33戦術機大隊"},
+      {"en": "Imperial Army 17th TSF Battalion at Fukuoka", "ja": "福岡の帝国陸軍第17戦術機大隊"}
+    ],
+    "lines": [
+      "Came north with what was left of the {unit} after Kyushu fell apart. Reassigned here to lead a flight.",
+      "One of a handful of flight leads the {unit} brought out of Kyushu. The unit was broken up; the survivors went wherever the line needed them.",
+      "The {unit} held the coast until it couldn't. Its last flight lead standing, sent here to take this one.",
+      "Pulled out of Kyushu when the {unit} was shattered, and posted straight to a flight short of a leader."
+    ]
+  }
+}

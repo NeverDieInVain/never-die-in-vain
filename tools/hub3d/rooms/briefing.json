@@ -1,0 +1,197 @@
+{
+ "room": "briefing",
+ "area": "briefing",
+ "about": "THE BRIEFING ROOM (the lounge area 'briefing' of the hub lobby): the big screen, the podium, the flag; the chairs are the lounge's 2D sprites. Painted without convergence: its camera is cam_parallel.py's. docs/hub3d_room_pipeline.md.",
+ "picture": "assets/lounge/briefing.png",
+ "original": "assets/lounge/briefing.png",
+ "layout_file": "assets/lounge/hub/briefing.json",
+ "out": "assets/lounge/rooms3d/briefing",
+ "layout_module": "rooms/briefing_layout.py",
+ "target_sprites": false,
+ "shell_protect": [],
+ "walk": {
+  "extra_2d": [],
+  "landing": []
+ },
+ "cam_parallel": {
+  "depth_m": 4000.0,
+  "cx": 768.0
+ },
+ "cam_solve": {
+  "tile_m": 2.6,
+  "row_pitch_guess": 73.0,
+  "row_min_rel": 0.35,
+  "row_min_cover": 0.15,
+  "floor_box": [
+   290,
+   410,
+   1250,
+   790
+  ],
+  "exclude": [
+   [
+    350,
+    360,
+    440,
+    420
+   ],
+   [
+    1070,
+    300,
+    1205,
+    465
+   ],
+   [
+    240,
+    690,
+    355,
+    852
+   ],
+   [
+    1180,
+    690,
+    1290,
+    852
+   ]
+  ],
+  "mats": [
+   [
+    470,
+    395,
+    1065,
+    805
+   ]
+  ],
+  "seam_runs": [
+   [
+    [
+     425,
+     470
+    ],
+    [
+     649,
+     729,
+     810,
+     889,
+     963,
+     1044
+    ]
+   ]
+  ]
+ },
+ "shell_room_words": "a military base's briefing room (a big wall screen, a light concrete floor with yellow markings)",
+ "shell_prompt_extra": {
+  "w00": "\n\nHere a lectern (a podium with two microphones) and a potted plant have been removed: behind them the foot of the north wall (plain grey wall panels with thin seams, the dark base of the big screen's frame on the left), the east wall's lit face, and in front the light concrete floor tiles with the yellow lane line continuing straight. NO podium, NO lectern, NO microphones, NO plant.",
+  "w01": "\n\nHere a flag on a pole with a round gold stand has been removed: behind it the plain grey wall panels of the north wall (thin vertical seams) between the wall's west corner and the big screen's dark frame, and below the light concrete floor. NO flag, NO pole, NO stand, NO banner.",
+  "w02": "\n\nHere a potted plant has been removed from the corner: the light concrete floor tiles with their thin seams, the yellow floor lines continuing straight as around the smudge, and the side wall's dark trim beside it. NO plant, NO pot, NO leaves.",
+  "w03": "\n\nHere a potted plant has been removed from the corner: the light concrete floor tiles with their thin seams, the yellow floor lines continuing straight as around the smudge, and the side wall's dark trim beside it. NO plant, NO pot, NO leaves."
+ },
+ "compare_crops": [
+  [
+   "flag",
+   [
+    300,
+    80,
+    520,
+    440
+   ]
+  ],
+  [
+   "screen",
+   [
+    430,
+    60,
+    1100,
+    400
+   ]
+  ],
+  [
+   "podium + plant NE",
+   [
+    1040,
+    260,
+    1310,
+    480
+   ]
+  ],
+  [
+   "plant SW",
+   [
+    220,
+    680,
+    400,
+    880
+   ]
+  ],
+  [
+   "plant SE",
+   [
+    1150,
+    680,
+    1330,
+    880
+   ]
+  ],
+  [
+   "emblem",
+   [
+    660,
+    400,
+    880,
+    540
+   ]
+  ],
+  [
+   "door",
+   [
+    600,
+    800,
+    940,
+    1024
+   ]
+  ]
+ ],
+ "plant_rule": false,
+ "camera_tool": "cam_parallel",
+ "depth_gaps": [
+  [
+   690,
+   826,
+   846,
+   1024
+  ]
+ ],
+ "picture_repairs": [
+  {
+   "name": "centre_floor",
+   "win": [
+    386,
+    340,
+    768,
+    512
+   ],
+   "scale": 2,
+   "smudge": false,
+   "keep_props": true,
+   "mask": [
+    [
+     446,
+     398,
+     1080,
+     836
+    ]
+   ],
+   "keep": [
+    [
+     680,
+     420,
+     856,
+     520
+    ]
+   ],
+   "ref": "none",
+   "what": "The middle of the briefing room's floor shows the leftovers of an earlier edit (rows of chairs were removed): faint ghost rectangles, blotchy lighter and darker patches, broken fragments of dark lines and of yellow lines, and the yellow lane lines are ragged and patchy with blotches beside them. Clean it up: the floor becomes plain, evenly lit floor tiles with their thin grid lines in a regular grid, and the yellow bracket-shaped lane lines (the two brackets either side and the line along the bottom) become crisp, continuous, even-width painted lines following exactly the same path. Keep the winged emblem with its two stars exactly. No chairs, no new objects, no text."
+  }
+ ],
+ "picture_marks": []
+}

@@ -1,0 +1,324 @@
+{
+ "_doc": "Baked by tools/gen_hive.gd from data/zones/hive_naval.json: the gates (role gate, mouth_y the ground round the mouth (the gate mesh's origin), r the mouth's radius, dist from the monument) and the assault's points (roles staging, artillery, firebase, ring, seal, entry: docs/maps/hive_plan.md section 4).",
+ "waypoints": {
+  "arty_b1": {
+   "guns": 6,
+   "role": "artillery",
+   "x": -3800.0,
+   "z": 6300.0
+  },
+  "arty_b2": {
+   "guns": 6,
+   "role": "artillery",
+   "x": 3800.0,
+   "z": 6300.0
+  },
+  "arty_w1": {
+   "guns": 6,
+   "role": "artillery",
+   "x": -13300.0,
+   "z": 9600.0
+  },
+  "arty_w2": {
+   "guns": 6,
+   "role": "artillery",
+   "x": -13400.0,
+   "z": 1200.0
+  },
+  "entry": {
+   "gate": "g05",
+   "role": "entry",
+   "x": -903.0,
+   "z": 5121.0
+  },
+  "entry_alt": {
+   "gate": "g02",
+   "role": "entry",
+   "x": 1735.0,
+   "z": 2068.0
+  },
+  "fb_b1": {
+   "r": 160.0,
+   "role": "firebase",
+   "x": -5400.0,
+   "z": 5700.0
+  },
+  "fb_b2": {
+   "r": 150.0,
+   "role": "firebase",
+   "x": 0.0,
+   "z": 6100.0
+  },
+  "fb_b3": {
+   "r": 160.0,
+   "role": "firebase",
+   "x": 5400.0,
+   "z": 5700.0
+  },
+  "fb_w1": {
+   "r": 150.0,
+   "role": "firebase",
+   "x": -11300.0,
+   "z": 7200.0
+  },
+  "fb_w2": {
+   "r": 150.0,
+   "role": "firebase",
+   "x": -11000.0,
+   "z": 1600.0
+  },
+  "gate_g01": {
+   "dist": 2400.0,
+   "mouth_y": 201.47,
+   "r": 110.0,
+   "role": "gate",
+   "x": 820.0,
+   "z": -2255.0
+  },
+  "gate_g02": {
+   "dist": 2700.0,
+   "mouth_y": 220.76,
+   "out": [
+    0.6427,
+    0.7661
+   ],
+   "r": 95.0,
+   "role": "gate",
+   "style": "drift",
+   "x": 1735.0,
+   "z": 2068.0
+  },
+  "gate_g03": {
+   "dist": 2300.0,
+   "mouth_y": 149.76,
+   "r": 120.0,
+   "role": "gate",
+   "x": -2222.0,
+   "z": 595.0
+  },
+  "gate_g04": {
+   "dist": 4300.0,
+   "mouth_y": 96.89,
+   "r": 80.0,
+   "role": "gate",
+   "x": 4153.0,
+   "z": -1113.0
+  },
+  "gate_g05": {
+   "dist": 5200.0,
+   "mouth_y": 100.24,
+   "r": 90.0,
+   "role": "gate",
+   "x": -903.0,
+   "z": 5121.0
+  },
+  "gate_g06": {
+   "dist": 4800.0,
+   "mouth_y": 95.43,
+   "r": 85.0,
+   "role": "gate",
+   "x": -3677.0,
+   "z": -3085.0
+  },
+  "gate_g07": {
+   "dist": 6100.0,
+   "mouth_y": 102.85,
+   "r": 70.0,
+   "role": "gate",
+   "x": -4997.0,
+   "z": 3499.0
+  },
+  "gate_g08": {
+   "dist": 5600.0,
+   "mouth_y": 100.4,
+   "r": 75.0,
+   "role": "gate",
+   "x": 5075.0,
+   "z": 2367.0
+  },
+  "gate_g09": {
+   "dist": 8200.0,
+   "mouth_y": 109.7,
+   "r": 65.0,
+   "role": "gate",
+   "x": -1424.0,
+   "z": -8075.0
+  },
+  "gate_g11": {
+   "dist": 7800.0,
+   "mouth_y": 110.41,
+   "r": 60.0,
+   "role": "gate",
+   "x": 5975.0,
+   "z": -5014.0
+  },
+  "gate_g12": {
+   "dist": 9800.0,
+   "mouth_y": 118.03,
+   "r": 65.0,
+   "role": "gate",
+   "x": -9800.0,
+   "z": 0.0
+  },
+  "ring_1": {
+   "r": 6300.0,
+   "role": "ring",
+   "x": -6300.0,
+   "z": 0.0
+  },
+  "ring_2": {
+   "r": 6300.0,
+   "role": "ring",
+   "x": -4455.0,
+   "z": 4455.0
+  },
+  "ring_3": {
+   "r": 6300.0,
+   "role": "ring",
+   "x": 0.0,
+   "z": 6300.0
+  },
+  "ring_4": {
+   "r": 6300.0,
+   "role": "ring",
+   "x": 4455.0,
+   "z": 4455.0
+  },
+  "ring_5": {
+   "r": 6300.0,
+   "role": "ring",
+   "x": 6300.0,
+   "z": 0.0
+  },
+  "seal_g05": {
+   "role": "seal",
+   "x": -903.0,
+   "z": 5121.0
+  },
+  "seal_g07": {
+   "role": "seal",
+   "x": -4997.0,
+   "z": 3499.0
+  },
+  "seal_g08": {
+   "role": "seal",
+   "x": 5075.0,
+   "z": 2367.0
+  },
+  "seal_g12": {
+   "role": "seal",
+   "x": -9800.0,
+   "z": 0.0
+  },
+  "stage_beach": {
+   "edge": "south",
+   "role": "staging",
+   "x": 0.0,
+   "z": 7100.0
+  },
+  "stage_w": {
+   "edge": "west",
+   "role": "staging",
+   "x": -14900.0,
+   "z": 6600.0
+  },
+  "tunnel_t1": {
+   "mouth_y": 100.45,
+   "out": [
+    0.0,
+    1.0
+   ],
+   "role": "burrow",
+   "spawn": [
+    -1300.0,
+    4672.0
+   ],
+   "x": -1300.0,
+   "z": 4650.0
+  },
+  "tunnel_t2": {
+   "mouth_y": 99.88,
+   "out": [
+    0.0,
+    1.0
+   ],
+   "role": "burrow",
+   "spawn": [
+    -200.0,
+    4322.0
+   ],
+   "x": -200.0,
+   "z": 4300.0
+  },
+  "tunnel_t3": {
+   "mouth_y": 112.76,
+   "out": [
+    0.0,
+    1.0
+   ],
+   "role": "burrow",
+   "spawn": [
+    1100.0,
+    4672.0
+   ],
+   "x": 1100.0,
+   "z": 4650.0
+  },
+  "tunnel_t4": {
+   "mouth_y": 128.29,
+   "out": [
+    0.0,
+    1.0
+   ],
+   "role": "burrow",
+   "spawn": [
+    1050.0,
+    3322.0
+   ],
+   "x": 1050.0,
+   "z": 3300.0
+  },
+  "tunnel_t5": {
+   "mouth_y": 102.24,
+   "out": [
+    0.0,
+    1.0
+   ],
+   "role": "burrow",
+   "spawn": [
+    2200.0,
+    3522.0
+   ],
+   "x": 2200.0,
+   "z": 3500.0
+  },
+  "tunnel_t6": {
+   "mouth_y": 208.9,
+   "out": [
+    0.6427,
+    0.7661
+   ],
+   "role": "burrow",
+   "spawn": [
+    1364.1,
+    2366.9
+   ],
+   "x": 1350.0,
+   "z": 2350.0
+  },
+  "tunnel_t7": {
+   "mouth_y": 171.91,
+   "out": [
+    0.6427,
+    0.7661
+   ],
+   "role": "burrow",
+   "spawn": [
+    2164.1,
+    2366.9
+   ],
+   "x": 2150.0,
+   "z": 2350.0
+  }
+ }
+}

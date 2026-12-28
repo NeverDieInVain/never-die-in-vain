@@ -1,0 +1,6 @@
+{"presets": [
+ {"id": "setup_shot", "category": "COCKPIT", "name": "QUICK SETUP'S PICTURES", "about": "tools/setup_shots.sh", "view": "cockpit", "mute_lasers": true, "mute_radio": true, "music": false,
+  "player": {"state": "hover", "alt": 30, "invuln": true, "prey": false, "pylons": "empty"},
+  "wing": [{"slot": 2, "at": [-42, 120], "park": true, "scripted": true}, {"slot": 3, "at": [46, 135], "park": true, "scripted": true}],
+  "beta": [{"kind": "tank", "count": 120, "at": [10, 330], "spread": 80, "prey": null, "hold": true}, {"kind": "grappler", "count": 12, "at": [-20, 360], "spread": 70, "prey": null, "hold": true}, {"kind": "destroyer", "count": 5, "at": [40, 480], "spread": 90, "prey": null, "hold": true}]}
+]}

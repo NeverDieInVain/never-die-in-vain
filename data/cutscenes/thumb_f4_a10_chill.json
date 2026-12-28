@@ -1,0 +1,101 @@
+{
+ "title": "Thumbnail: F-4J and A-10 chilling",
+ "about": "A still for the 1,500 BETA vs 3 A-10s Short's thumbnail (the Developer 2026-11-16: \"a thumbnail of the F4 and A10 chilling together\"): the F-4J and an A-10 TSA standing side by side at dusk on the Dustbowl, at ease, turned a little to each other. Rendered with --cs-res for a 9:16 crop.",
+ "zone": "dustbowl",
+ "origin": [
+  500,
+  4500
+ ],
+ "length": 2.0,
+ "fps": 30,
+ "filter": "clean",
+ "tod": "dusk",
+ "actors": [
+  {
+   "id": "f4",
+   "kind": "tsf",
+   "style": "f4",
+   "number": 4,
+   "keys": [
+    {
+     "t": 0.0,
+     "at": [
+      -8,
+      0,
+      0
+     ],
+     "mode": "ground",
+     "yaw": 195
+    },
+    {
+     "t": 2.0,
+     "at": [
+      -8,
+      0,
+      0
+     ],
+     "yaw": 195
+    }
+   ]
+  },
+  {
+   "id": "a10",
+   "kind": "tsf",
+   "style": "a10",
+   "number": 2,
+   "keys": [
+    {
+     "t": 0.0,
+     "at": [
+      8,
+      0,
+      -3
+     ],
+     "mode": "ground",
+     "yaw": 345
+    },
+    {
+     "t": 2.0,
+     "at": [
+      8,
+      0,
+      -3
+     ],
+     "yaw": 345
+    }
+   ]
+  }
+ ],
+ "events": [],
+ "camera": [
+  {
+   "t": 0.0,
+   "name": "TWO-SHOT",
+   "at": [
+    0,
+    2.5,
+    64
+   ],
+   "look": [
+    0,
+    13,
+    0
+   ],
+   "fov": 52
+  },
+  {
+   "t": 2.0,
+   "at": [
+    0,
+    2.5,
+    64
+   ],
+   "look": [
+    0,
+    13,
+    0
+   ],
+   "fov": 52
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "about": "THE ARTILLERY's tests (scripts/big_artillery.gd). Run: --debug-scenes-file=<this> --debug-scene=<id> --big=artillery,<m ahead> --biglog --quit=40 [--artnum=smoke:1,gas:0]",
+ "presets": [
+  {"id": "artillery_field", "category": "TESTS", "sub": "ARTILLERY", "name": "ARTILLERY: EMPTY FIELD", "about": "One of them, no wing.", "player": {"state": "ground"}, "beta": [], "weapons": "free"},
+  {"id": "artillery_wing", "category": "TESTS", "sub": "ARTILLERY", "name": "ARTILLERY: THE WING", "about": "You and two of the wing, one beside you and one well clear.", "player": {"state": "ground"}, "wing": [{"slot": 2, "at": [-25, 5], "park": true}, {"slot": 3, "at": [190, 0], "park": true}], "beta": [], "weapons": "free"},
+  {"id": "artillery_smoke", "category": "TESTS", "sub": "ARTILLERY", "name": "ARTILLERY: BETA IN SMOKE", "about": "A pack ahead of the wing, for the smoke to lie on.", "player": {"state": "ground"}, "wing": [{"slot": 2, "at": [-25, 5]}], "beta": [{"kind": "tank", "count": 24, "at": [0, 200], "spread": 20, "hold": true, "hp": 400}], "weapons": "free"},
+  {"id": "artillery_look", "category": "TESTS", "sub": "ARTILLERY", "name": "ARTILLERY: BESIDE THE REST", "about": "For a look at it: put it 160 m ahead, a Destroyer-class, a Grappler-class and Tank-class held to its right.", "player": {"state": "ground", "invuln": true}, "beta": [{"kind": "destroyer", "count": 1, "at": [30, 160], "spread": 1, "inert": true}, {"kind": "grappler", "count": 1, "at": [48, 160], "spread": 1, "inert": true}, {"kind": "tank", "count": 3, "at": [20, 142], "spread": 5, "inert": true}], "weapons": "free"}
+ ]
+}

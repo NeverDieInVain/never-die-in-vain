@@ -1,0 +1,327 @@
+{
+ "_doc": "ASAGIRI BASIN (data/zones/asagiri.json, the zone builder's; docs/maps/asagiri_plan.md): the role table is derived from the zone's role points (SortieGen.derive_roles: push routes, nest sites, the search sector); this partial table (extends_derived) gives what the points can't say: the three starts behind the Asagiri Line with their names, the ways home round the knolls, the line itself across the basin, the batteries, the exit and the labels.",
+ "zone": "asagiri",
+ "open": {"start": [-7600, 1600], "heading": [-7600, -4000], "name": "FARP MIZUHO", "map": "ASAGIRI BASIN"},
+ "extends_derived": true,
+ "names": {
+  "front_name": "THE ASAGIRI LINE", "front_name_ja": "朝霧防衛線",
+  "post_name": "HOZUMI POST", "farp_name": "FARP MIZUHO", "alt_name": "TAKASE",
+  "route_valley": "THE YURU-GAWA", "route_valley_ja": "由流川ルート",
+  "route_east": "THE HINO TERRACE", "route_east_ja": "日野段丘ルート",
+  "route_west": "THE WEST TERRACE", "route_west_ja": "西段丘ルート"
+ },
+ "start": {
+  "pad": {"x": -6250.0, "z": 8600.0, "yaw": 0.0, "ground": true, "home": "pad", "name": "ASAGIRI FORWARD AIRFIELD", "name_ja": "朝霧前進飛行場"},
+  "farp": {"x": -7600.0, "z": 1600.0, "yaw": 0.0, "ground": true, "home": "farp", "name": "FARP MIZUHO", "name_ja": "瑞穂前進補給点"},
+  "post": {"x": 8200.0, "z": 2600.0, "yaw": 300.0, "ground": true, "home": "post", "name": "HOZUMI POST", "name_ja": "保津見補給所"}
+ },
+ "rtb": {
+  "pad": [[-4600, -1200], [-5200, 4500]],
+  "farp": [[-6200, -1400]],
+  "post": [[5200, -1600], [6600, 1400]]
+ },
+ "front": {
+  "line": [[-7800, -4500], [-6400, -4000], [-5200, -3800], [-4100, -4100], [-3100, -4300], [-1500, -3900], [0, -3700], [1300, -3900], [2400, -4200], [3400, -4600], [4300, -5000]],
+  "front_dir": [0, -1],
+  "c": [-1500, -3300],
+  "cross": [-3200, -4900],
+  "approach": [-2600, -2500],
+  "hold": [1000, -3300],
+  "hold_watch": [1000, -4500],
+  "assault": [-2600, -6500],
+  "assault_far": [-2600, -8800],
+  "name": "THE ASAGIRI LINE", "name_ja": "朝霧防衛線"
+ },
+ "exit": {"safe_line": [-3000, -9200], "extract": [-3000, -8000], "extract_alt": [-8400, -7600], "extract_alt_name": "TAKASE", "divert_from": [-3000, -10400]},
+ "battery": {"guns": [-1500, 6600], "rockets": [-4300, 600]},
+ "snd": {
+  "_doc": "SEARCH AND DESTROY in the ASAGIRI BASIN (docs/maps/asagiri_plan.md): the Asagiri Line runs east-west across the basin (z ~ -4000), the BETA to the north; it has broken at Kameyama's gap, the Yuru-gawa bridges and Kawai, and the groups roam south through the paddies toward Kawakita, Asagiri, Nishidai and Mizuho, the national road's refugee columns, the gorge road's queue, the batteries and the FARP. Written by tools/sortie/gen_snd.py.",
+  "breaches": [
+   {
+    "id": "west",
+    "name": "THE KAMEYAMA GAP",
+    "at": [
+     -6400,
+     -4000
+    ],
+    "spawn": [
+     [
+      -6300,
+      -3100
+     ],
+     [
+      -6900,
+      -3200
+     ]
+    ]
+   },
+   {
+    "id": "centre",
+    "name": "THE YURU-GAWA BRIDGES",
+    "at": [
+     -3100,
+     -4300
+    ],
+    "spawn": [
+     [
+      -3300,
+      -3350
+     ],
+     [
+      -2500,
+      -3250
+     ]
+    ]
+   },
+   {
+    "id": "east",
+    "name": "KAWAI",
+    "at": [
+     2400,
+     -4200
+    ],
+    "spawn": [
+     [
+      2100,
+      -3250
+     ],
+     [
+      3100,
+      -3500
+     ]
+    ]
+   }
+  ],
+  "targets": [
+   {
+    "id": "kawakita",
+    "kind": "town",
+    "name": "KAWAKITA",
+    "name_ja": "川北",
+    "at": [
+     -2300,
+     -1500
+    ],
+    "r": 420,
+    "pop": 6500
+   },
+   {
+    "id": "asagiri",
+    "kind": "town",
+    "name": "ASAGIRI",
+    "name_ja": "朝霧",
+    "at": [
+     -450,
+     1800
+    ],
+    "r": 820,
+    "pop": 24000
+   },
+   {
+    "id": "nishidai",
+    "kind": "town",
+    "name": "NISHIDAI",
+    "name_ja": "西台",
+    "at": [
+     -2700,
+     3600
+    ],
+    "r": 360,
+    "pop": 3800
+   },
+   {
+    "id": "mizuho",
+    "kind": "town",
+    "name": "MIZUHO",
+    "name_ja": "瑞穂",
+    "at": [
+     -9600,
+     3600
+    ],
+    "r": 230,
+    "pop": 1400
+   },
+   {
+    "id": "road",
+    "kind": "road",
+    "name": "THE NATIONAL ROAD",
+    "name_ja": "国道",
+    "at": [
+     -661,
+     -200
+    ],
+    "r": 260,
+    "pop": 1200
+   },
+   {
+    "id": "westroad",
+    "kind": "road",
+    "name": "THE WEST ROAD",
+    "name_ja": "西街道",
+    "at": [
+     -4600,
+     1600
+    ],
+    "r": 240,
+    "pop": 700
+   },
+   {
+    "id": "gorge",
+    "kind": "road",
+    "name": "THE GORGE ROAD",
+    "name_ja": "保津見峡道路",
+    "at": [
+     4300,
+     1300
+    ],
+    "r": 260,
+    "pop": 1100
+   },
+   {
+    "id": "guns",
+    "kind": "guns",
+    "name": "THE OKA BATTERY",
+    "name_ja": "岡砲兵陣地",
+    "at": [
+     -5200,
+     -700
+    ],
+    "r": 220,
+    "pop": 120
+   },
+   {
+    "id": "guns2",
+    "kind": "guns",
+    "name": "THE KAWAI BATTERY",
+    "name_ja": "川合砲兵陣地",
+    "at": [
+     1500,
+     -1600
+    ],
+    "r": 220,
+    "pop": 120
+   },
+   {
+    "id": "farp",
+    "kind": "farp",
+    "name": "FARP MIZUHO",
+    "name_ja": "瑞穂前進補給点",
+    "at": [
+     -7600,
+     1600
+    ],
+    "r": 200,
+    "pop": 60
+   }
+  ],
+  "roads": [
+   {
+    "id": "national",
+    "name": "THE NATIONAL ROAD",
+    "name_ja": "国道",
+    "pts": [
+     [
+      -989,
+      -1500
+     ],
+     [
+      -712,
+      -400
+     ],
+     [
+      -440,
+      700
+     ],
+     [
+      -192,
+      1800
+     ],
+     [
+      20,
+      2900
+     ],
+     [
+      187,
+      4000
+     ],
+     [
+      298,
+      5000
+     ]
+    ],
+    "threat": [
+     2600,
+     1700
+    ]
+   }
+  ],
+  "sectors": [
+   {
+    "name": "WEST",
+    "c": [
+     -6400,
+     -1400
+    ],
+    "r": 1600
+   },
+   {
+    "name": "CENTRE",
+    "c": [
+     -3000,
+     -1300
+    ],
+    "r": 1500
+   },
+   {
+    "name": "EAST",
+    "c": [
+     1800,
+     -1400
+    ],
+    "r": 1600
+   },
+   {
+    "name": "THE TOWN",
+    "c": [
+     -1200,
+     2200
+    ],
+    "r": 1700
+   },
+   {
+    "name": "SOUTH-WEST",
+    "c": [
+     -6800,
+     2000
+    ],
+    "r": 1500
+   }
+  ],
+  "cutoffs": [
+   {
+    "name": "THE 4TH TANK PLATOON",
+    "name_ja": "戦車第四小隊",
+    "at": [
+     -6000,
+     -2400
+    ],
+    "from": [
+     -6600,
+     -3500
+    ]
+   },
+   {
+    "name": "THE KAWAI MORTAR SECTION",
+    "name_ja": "川合迫撃砲班",
+    "at": [
+     1000,
+     -2500
+    ],
+    "from": [
+     2000,
+     -3400
+    ]
+   }
+  ]
+ }
+}

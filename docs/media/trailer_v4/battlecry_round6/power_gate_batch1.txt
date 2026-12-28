@@ -1,0 +1,86 @@
+REF battlecry_final_untrimmed.wav  rush 2.20 hold 1.55 hold -2.8 dB words -6.8 dB
+cry6_avani_x_t1.wav          len 2.37  rush 1.42  ai_onset 1.46  hold 0.80  voice_end 2.31  words  -7.0 dB  hold  -2.2 dB  lead  4.7  dens  +0.5  gap 0.03  POWER
+cry6_avani_x_t2.wav          len 2.65  rush 1.50  ai_onset 1.55  hold 0.97  voice_end 2.58  words  -6.3 dB  hold  -3.6 dB  lead  2.7  dens  -0.9  gap 0.03  POWER
+cry6_avani_x_t3.wav          len 2.04  rush 1.28  ai_onset 1.32  hold 0.62  voice_end 2.03  words  -6.7 dB  hold  -3.5 dB  lead  3.3  dens  -0.7  gap 0.03  POWER
+cry6_avani_x_t4.wav          len 3.71  rush 2.58  ai_onset 2.62  hold 0.95  voice_end 3.71  words  -3.8 dB  hold  -1.9 dB  lead  1.9  dens  +0.8  gap 0.03  RUSH 2.58
+cry6_avani_x_t5.wav          len 4.44  rush 3.39  ai_onset 3.45  hold 0.87  voice_end 4.38  words  -4.4 dB  hold  -3.5 dB  lead  0.9  dens  -0.8  gap 0.04  RUSH 3.39
+cry6_avani_x_t6.wav          len 1.99  rush 1.20  ai_onset 1.24  hold 0.61  voice_end 1.98  words  -6.4 dB  hold  -3.0 dB  lead  3.4  dens  -0.2  gap 0.04  POWER
+cry6_avani_y_t1.wav          len 4.55  rush 4.14  ai_onset 4.18  hold 0.14  voice_end 4.35  words  -5.9 dB  hold  -4.8 dB  lead  1.2  dens  -2.0  gap 0.04  RUSH 4.14
+cry6_avani_y_t2.wav          len 4.26  rush 3.03  ai_onset 3.07  hold 1.07  voice_end 4.23  words  -3.9 dB  hold  -2.0 dB  lead  1.9  dens  +0.8  gap 0.03  RUSH 3.03
+cry6_avani_y_t3.wav          len 3.33  rush 2.97  ai_onset 3.01  hold 0.17  voice_end 3.22  words  -4.5 dB  hold  -5.3 dB  lead -0.8  dens  -2.6  gap 0.03  RUSH 2.97
+cry6_avani_y_t4.wav          len 4.10  rush 2.83  ai_onset 2.88  hold 1.02  voice_end 3.92  words  -6.2 dB  hold  -3.3 dB  lead  2.9  dens  -0.5  gap 0.04  RUSH 2.83
+cry6_avani_y_t5.wav          len 4.72  rush 3.09  ai_onset 3.13  hold 1.55  voice_end 4.72  words  -4.0 dB  hold  -4.0 dB  lead -0.0  dens  -1.3  gap 0.03  RUSH 3.09
+cry6_avani_y_t6.wav          len 3.74  rush 3.52  ai_onset 3.56  hold 0.12  voice_end 3.72  words  -5.1 dB  hold  -1.8 dB  lead  3.3  dens  +1.0  gap 0.04  RUSH 3.52
+cry6_heroine_x_t1.wav        len 4.16  rush 2.76  ai_onset 2.80  hold 1.34  voice_end 4.16  words  -4.8 dB  hold  -5.0 dB  lead -0.2  dens  -2.3  gap 0.03  RUSH 2.76
+cry6_heroine_x_t2.wav        len 4.66  rush 1.76  ai_onset 1.80  hold 2.68  voice_end 4.65  words  -4.0 dB  hold  -5.0 dB  lead -1.0  dens  -2.2  gap 0.03  RUSH 1.76
+cry6_heroine_x_t3.wav        len 6.79  rush 5.32  ai_onset 5.36  hold 1.26  voice_end 6.79  words  -5.5 dB  hold  -4.8 dB  lead  0.7  dens  -2.1  gap 0.05  RUSH 5.32
+cry6_heroine_x_t4.wav        len 5.14  rush 3.90  ai_onset 3.96  hold 1.00  voice_end 5.12  words  -4.7 dB  hold  -5.0 dB  lead -0.3  dens  -2.3  gap 0.04  RUSH 3.90
+cry6_heroine_x_t5.wav        len 3.36  rush 2.28  ai_onset 2.32  hold 0.77  voice_end 3.18  words  -7.3 dB  hold  -6.9 dB  lead  0.5  dens  -4.1  gap 0.04  RUSH 2.28
+cry6_heroine_x_t6.wav        len 4.31  rush 3.02  ai_onset 3.06  hold 0.90  voice_end 4.10  words  -3.8 dB  hold  -3.6 dB  lead  0.2  dens  -0.8  gap 0.03  RUSH 3.02
+cry6_heroine_y_t1.wav        len 3.05  rush 1.69  ai_onset 1.73  hold 1.05  voice_end 2.85  words  -5.2 dB  hold  -3.4 dB  lead  1.8  dens  -0.6  gap 0.04  POWER
+cry6_heroine_y_t2.wav        len 5.32  rush 1.55  ai_onset 1.59  hold 2.96  voice_end 4.65  words  -3.2 dB  hold  -3.7 dB  lead -0.5  dens  -1.0  gap 0.02  POWER
+cry6_heroine_y_t3.wav        len 6.25  rush 5.97  ai_onset 6.01  hold 0.18  voice_end 6.23  words  -6.0 dB  hold  -5.3 dB  lead  0.8  dens  -2.5  gap 0.03  RUSH 5.97
+cry6_heroine_y_t4.wav        len 5.24  rush 4.14  ai_onset 4.29  hold 0.45  voice_end 4.81  words  -5.6 dB  hold  -5.6 dB  lead -0.0  dens  -2.9  gap 0.05  RUSH 4.14
+cry6_heroine_y_t5.wav        len 4.05  rush 2.48  ai_onset 2.52  hold 1.45  voice_end 4.04  words  -4.4 dB  hold  -3.7 dB  lead  0.7  dens  -1.0  gap 0.04  RUSH 2.48
+cry6_heroine_y_t6.wav        len 5.37  rush 3.82  ai_onset 3.86  hold 1.39  voice_end 5.37  words  -5.2 dB  hold  -5.1 dB  lead  0.1  dens  -2.3  gap 0.04  RUSH 3.82
+cry6_itsuki_x_t1.wav         len 2.79  rush 1.23  ai_onset 1.27  hold 0.86  voice_end 2.23  words  -8.0 dB  hold  -3.8 dB  lead  4.2  dens  -1.1  gap 0.04  THIN
+cry6_itsuki_x_t2.wav         len 2.35  rush 1.26  ai_onset 1.30  hold 0.80  voice_end 2.17  words  -7.1 dB  hold  -2.5 dB  lead  4.7  dens  +0.3  gap 0.03  POWER
+cry6_itsuki_x_t3.wav         len 2.52  rush 1.42  ai_onset 1.46  hold 0.94  voice_end 2.51  words  -6.1 dB  hold  -2.9 dB  lead  3.2  dens  -0.1  gap 0.03  POWER
+cry6_itsuki_x_t4.wav         len 2.72  rush 1.02  ai_onset 1.06  hold 0.47  voice_end 1.63  words  -5.8 dB  hold  -3.2 dB  lead  2.6  dens  -0.4  gap 0.03  SHORT-HOLD
+cry6_itsuki_x_t5.wav         len 2.96  rush 1.97  ai_onset 2.01  hold 0.14  voice_end 2.22  words  -5.9 dB  hold  -3.9 dB  lead  2.0  dens  -1.1  gap 0.03  RUSH 1.97
+cry6_itsuki_x_t6.wav         len 2.67  rush 1.40  ai_onset 1.44  hold 0.99  voice_end 2.49  words  -6.4 dB  hold  -2.4 dB  lead  4.0  dens  +0.3  gap 0.03  POWER
+cry6_itsuki_y_t1.wav         len 2.62  rush 1.22  ai_onset 1.26  hold 1.12  voice_end 2.43  words  -6.4 dB  hold  -2.3 dB  lead  4.2  dens  +0.5  gap 0.03  POWER
+cry6_itsuki_y_t2.wav         len 2.68  rush 1.33  ai_onset 1.37  hold 1.12  voice_end 2.51  words  -7.0 dB  hold  -2.3 dB  lead  4.8  dens  +0.5  gap 0.03  POWER
+cry6_itsuki_y_t3.wav         len 3.84  rush 1.48  ai_onset 1.52  hold 1.10  voice_end 2.63  words  -5.8 dB  hold  -2.8 dB  lead  3.0  dens  -0.1  gap 0.03  POWER
+cry6_itsuki_y_t4.wav         len 2.45  rush 1.18  ai_onset 1.38  hold 0.97  voice_end 2.45  words  -5.6 dB  hold  -3.3 dB  lead  2.2  dens  -0.6  gap 0.02  POWER
+cry6_itsuki_y_t5.wav         len 3.33  rush 1.34  ai_onset 1.38  hold 0.92  voice_end 2.37  words  -7.0 dB  hold  -2.6 dB  lead  4.4  dens  +0.2  gap 0.03  POWER
+cry6_itsuki_y_t6.wav         len 2.35  rush 2.06  ai_onset 2.10  hold 0.17  voice_end 2.34  words  -4.5 dB  hold  -3.2 dB  lead  1.3  dens  -0.4  gap 0.04  RUSH 2.06
+cry6_officer_x_t1.wav        len 4.22  rush 2.72  ai_onset 2.76  hold 1.18  voice_end 4.03  words  -5.3 dB  hold  -6.3 dB  lead -1.0  dens  -3.5  gap 0.04  RUSH 2.72
+cry6_officer_x_t2.wav        len 3.80  rush 2.45  ai_onset 2.57  hold 1.23  voice_end 3.80  words  -4.1 dB  hold  -2.5 dB  lead  1.6  dens  +0.3  gap 0.03  RUSH 2.45
+cry6_officer_x_t3.wav        len 3.71  rush 2.50  ai_onset 2.54  hold 1.16  voice_end 3.70  words  -6.6 dB  hold  -6.1 dB  lead  0.5  dens  -3.3  gap 0.04  RUSH 2.50
+cry6_officer_x_t4.wav        len 6.92  rush 5.76  ai_onset 5.80  hold 0.03  voice_end 5.88  words  -4.3 dB  hold  -9.0 dB  lead -4.6  dens  -6.2  gap 0.03  RUSH 5.76
+cry6_officer_x_t5.wav        len 4.08  rush 2.34  ai_onset 2.38  hold 1.33  voice_end 3.88  words  -5.2 dB  hold  -4.0 dB  lead  1.2  dens  -1.2  gap 0.04  RUSH 2.34
+cry6_officer_x_t6.wav        len 3.04  rush 2.01  ai_onset 2.06  hold 0.98  voice_end 3.04  words  -5.0 dB  hold  -4.3 dB  lead  0.7  dens  -1.5  gap 0.04  RUSH 2.01
+cry6_officer_y_t1.wav        len 3.86  rush 0.00  ai_onset 0.04  hold 3.71  voice_end 3.86  words -99.0 dB  hold  -4.1 dB  lead 94.9  dens  -1.3  gap 0.00  RUSH 0.00
+cry6_officer_y_t2.wav        len 3.38  rush 3.18  ai_onset 3.22  hold 0.12  voice_end 3.37  words  -4.7 dB  hold  -3.7 dB  lead  1.0  dens  -0.9  gap 0.04  RUSH 3.18
+cry6_officer_y_t3.wav        len 3.91  rush 0.00  ai_onset 0.04  hold 3.04  voice_end 3.21  words -99.0 dB  hold  -5.7 dB  lead 93.3  dens  -2.9  gap 0.00  RUSH 0.00
+cry6_officer_y_t4.wav        len 4.00  rush 3.53  ai_onset 3.58  hold 0.30  voice_end 3.99  words  -4.2 dB  hold  -3.0 dB  lead  1.1  dens  -0.3  gap 0.04  RUSH 3.53
+cry6_officer_y_t5.wav        len 3.54  rush 2.91  ai_onset 2.95  hold 0.32  voice_end 3.33  words  -4.8 dB  hold  -6.5 dB  lead -1.7  dens  -3.7  gap 0.04  RUSH 2.91
+cry6_officer_y_t6.wav        len 3.52  rush 1.55  ai_onset 1.59  hold 1.57  voice_end 3.33  words  -5.6 dB  hold  -3.9 dB  lead  1.8  dens  -1.1  gap 0.03  THIN
+cry6_sergeant_x_t1.wav       len 3.27  rush 2.21  ai_onset 2.26  hold 0.78  voice_end 3.14  words  -6.7 dB  hold  -3.0 dB  lead  3.7  dens  -0.3  gap 0.03  RUSH 2.21
+cry6_sergeant_x_t2.wav       len 2.18  rush 1.15  ai_onset 1.19  hold 0.98  voice_end 2.17  words  -5.0 dB  hold  -2.7 dB  lead  2.3  dens  +0.0  gap 0.02  POWER
+cry6_sergeant_x_t3.wav       len 4.15  rush 3.62  ai_onset 3.66  hold 0.12  voice_end 3.89  words  -7.1 dB  hold  -5.7 dB  lead  1.4  dens  -3.0  gap 0.03  RUSH 3.62
+cry6_sergeant_x_t4.wav       len 3.12  rush 2.16  ai_onset 2.23  hold 0.62  voice_end 2.91  words  -6.7 dB  hold  -2.4 dB  lead  4.4  dens  +0.4  gap 0.04  RUSH 2.16
+cry6_sergeant_x_t5.wav       len 2.67  rush 1.46  ai_onset 1.50  hold 0.92  voice_end 2.49  words  -6.4 dB  hold  -3.0 dB  lead  3.4  dens  -0.2  gap 0.02  POWER
+cry6_sergeant_x_t6.wav       len 2.12  rush 1.01  ai_onset 1.06  hold 0.83  voice_end 1.95  words  -6.6 dB  hold  -3.4 dB  lead  3.3  dens  -0.6  gap 0.03  POWER
+cry6_sergeant_y_t1.wav       len 3.83  rush 2.54  ai_onset 2.61  hold 0.65  voice_end 3.30  words  -5.3 dB  hold  -4.2 dB  lead  1.1  dens  -1.4  gap 0.04  RUSH 2.54
+cry6_sergeant_y_t2.wav       len 2.57  rush 1.17  ai_onset 1.21  hold 1.29  voice_end 2.57  words  -8.2 dB  hold  -3.5 dB  lead  4.7  dens  -0.7  gap 0.02  POWER
+cry6_sergeant_y_t3.wav       len 3.86  rush 3.23  ai_onset 3.27  hold 0.30  voice_end 3.66  words  -6.7 dB  hold  -4.7 dB  lead  2.0  dens  -1.9  gap 0.04  RUSH 3.23
+cry6_sergeant_y_t4.wav       len 4.06  rush 2.89  ai_onset 2.93  hold 0.83  voice_end 3.87  words  -6.9 dB  hold  -4.8 dB  lead  2.2  dens  -2.0  gap 0.02  RUSH 2.89
+cry6_sergeant_y_t5.wav       len 5.58  rush 4.96  ai_onset 5.01  hold 0.27  voice_end 5.36  words  -6.7 dB  hold  -1.9 dB  lead  4.7  dens  +0.8  gap 0.03  RUSH 4.96
+cry6_sergeant_y_t6.wav       len 4.27  rush 2.99  ai_onset 3.13  hold 0.75  voice_end 4.03  words  -8.1 dB  hold  -6.3 dB  lead  1.9  dens  -3.5  gap 0.03  RUSH 2.99
+cry6_tachibana_x_t1.wav      len 3.67  rush 2.01  ai_onset 2.05  hold 1.14  voice_end 3.25  words  -4.3 dB  hold  -4.0 dB  lead  0.3  dens  -1.2  gap 0.04  RUSH 2.01
+cry6_tachibana_x_t2.wav      len 3.34  rush 1.00  ai_onset 1.04  hold 1.87  voice_end 2.97  words  -3.2 dB  hold  -3.4 dB  lead -0.2  dens  -0.6  gap 0.03  POWER
+cry6_tachibana_x_t3.wav      len 4.07  rush 2.82  ai_onset 2.86  hold 0.82  voice_end 4.07  words  -3.8 dB  hold  -2.4 dB  lead  1.3  dens  +0.3  gap 0.02  RUSH 2.82
+cry6_tachibana_x_t4.wav      len 3.91  rush 2.40  ai_onset 2.44  hold 1.22  voice_end 3.73  words  -6.3 dB  hold  -3.7 dB  lead  2.6  dens  -0.9  gap 0.04  RUSH 2.40
+cry6_tachibana_x_t5.wav      len 2.82  rush 1.88  ai_onset 1.92  hold 0.61  voice_end 2.65  words  -5.9 dB  hold  -3.7 dB  lead  2.2  dens  -0.9  gap 0.03  RUSH 1.88
+cry6_tachibana_x_t6.wav      len 3.83  rush 3.31  ai_onset 3.43  hold 0.18  voice_end 3.65  words  -4.2 dB  hold  -3.9 dB  lead  0.3  dens  -1.1  gap 0.03  RUSH 3.31
+cry6_tachibana_y_t1.wav      len 3.44  rush 2.05  ai_onset 2.09  hold 1.08  voice_end 3.27  words  -5.4 dB  hold  -4.3 dB  lead  1.1  dens  -1.5  gap 0.03  RUSH 2.05
+cry6_tachibana_y_t2.wav      len 3.95  rush 3.35  ai_onset 3.39  hold 0.49  voice_end 3.95  words  -4.9 dB  hold  -3.0 dB  lead  1.8  dens  -0.3  gap 0.05  RUSH 3.35
+cry6_tachibana_y_t3.wav      len 2.42  rush 1.24  ai_onset 1.28  hold 0.90  voice_end 2.24  words  -5.0 dB  hold  -2.8 dB  lead  2.2  dens  -0.1  gap 0.04  POWER
+cry6_tachibana_y_t4.wav      len 3.02  rush 2.29  ai_onset 2.34  hold 0.02  voice_end 2.40  words  -4.1 dB  hold  -8.1 dB  lead -4.0  dens  -5.3  gap 0.03  RUSH 2.29
+cry6_tachibana_y_t5.wav      len 3.42  rush 3.15  ai_onset 3.19  hold 0.13  voice_end 3.41  words  -4.7 dB  hold  -5.2 dB  lead -0.5  dens  -2.5  gap 0.04  RUSH 3.15
+cry6_tachibana_y_t6.wav      len 3.72  rush 3.20  ai_onset 3.24  hold 0.22  voice_end 3.55  words  -6.3 dB  hold  -4.7 dB  lead  1.6  dens  -1.9  gap 0.03  RUSH 3.20
+cry6_valkyrie_x_t1.wav       len 3.82  rush 2.55  ai_onset 2.60  hold 0.69  voice_end 3.41  words  -7.2 dB  hold  -5.1 dB  lead  2.1  dens  -2.3  gap 0.03  RUSH 2.55
+cry6_valkyrie_x_t2.wav       len 3.40  rush 2.17  ai_onset 2.21  hold 1.07  voice_end 3.39  words  -6.6 dB  hold  -2.6 dB  lead  4.0  dens  +0.1  gap 0.03  RUSH 2.17
+cry6_valkyrie_x_t3.wav       len 3.86  rush 2.65  ai_onset 2.69  hold 0.73  voice_end 3.47  words  -6.5 dB  hold  -2.3 dB  lead  4.2  dens  +0.5  gap 0.04  RUSH 2.65
+cry6_valkyrie_x_t4.wav       len 6.59  rush 4.82  ai_onset 4.86  hold 1.06  voice_end 6.02  words  -4.3 dB  hold  -2.1 dB  lead  2.2  dens  +0.6  gap 0.04  RUSH 4.82
+cry6_valkyrie_x_t5.wav       len 4.57  rush 3.80  ai_onset 3.85  hold 0.52  voice_end 4.49  words  -5.4 dB  hold  -2.6 dB  lead  2.8  dens  +0.2  gap 0.04  RUSH 3.80
+cry6_valkyrie_x_t6.wav       len 3.09  rush 1.54  ai_onset 1.59  hold 0.96  voice_end 2.67  words -10.5 dB  hold  -3.1 dB  lead  7.4  dens  -0.3  gap 0.04  SPOKEN-LEAD
+cry6_valkyrie_y_t1.wav       len 4.10  rush 2.61  ai_onset 2.65  hold 1.15  voice_end 3.91  words  -4.6 dB  hold  -2.9 dB  lead  1.7  dens  -0.1  gap 0.05  RUSH 2.61
+cry6_valkyrie_y_t2.wav       len 5.46  rush 3.98  ai_onset 4.18  hold 1.22  voice_end 5.46  words  -5.0 dB  hold  -2.5 dB  lead  2.5  dens  +0.2  gap 0.04  RUSH 3.98
+cry6_valkyrie_y_t3.wav       len 6.67  rush 6.09  ai_onset 6.14  hold 0.11  voice_end 6.27  words  -5.3 dB  hold  -6.7 dB  lead -1.4  dens  -3.9  gap 0.04  RUSH 6.09
+cry6_valkyrie_y_t4.wav       len 4.49  rush 3.21  ai_onset 3.25  hold 1.13  voice_end 4.47  words  -5.3 dB  hold  -1.9 dB  lead  3.4  dens  +0.9  gap 0.04  RUSH 3.21
+cry6_valkyrie_y_t5.wav       len 4.07  rush 3.61  ai_onset 3.71  hold 0.22  voice_end 3.96  words  -4.2 dB  hold  -3.9 dB  lead  0.3  dens  -1.1  gap 0.04  RUSH 3.61
+cry6_valkyrie_y_t6.wav       len 4.41  rush 3.56  ai_onset 3.60  hold 0.40  voice_end 4.07  words  -3.5 dB  hold  -3.4 dB  lead  0.1  dens  -0.7  gap 0.05  RUSH 3.56
+battlecry_natural_1.wav      len 5.40  rush 3.77  ai_onset 3.84  hold 0.48  voice_end 5.15  words  -4.3 dB  hold  -8.2 dB  lead -3.9  dens  -5.5  gap 0.10  RUSH 3.77

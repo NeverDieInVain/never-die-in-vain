@@ -1,0 +1,21 @@
+Edit the FIRST image (a turnaround template) into a head turnaround sheet. Keep the template's canvas, flat grey background, five panels and panel order exactly; draw one head in each panel: FRONT, 3/4 FRONT, SIDE, 3/4 BACK, BACK. All the turned views face screen LEFT.
+
+THE HEAD: redraw the chibi pilot head in the SECOND image (our current low-res sprite of her, shown front / 3/4 / side / 3/4 back / back) at a higher resolution. KEEP IT A CHIBI: the same big round head shape, the same proportions, the same hairstyle (a short brown bob with a straight fringe and the one small curled cowlick on top), the same colours, the same cute look. Change ONLY these, and only slightly:
+- the eyes: cleaner and a little more refined (a crisp upper lash line, a clear iris with a dark pupil and one small highlight, a hint of eye white), still big and cute;
+- a tiny nose hint (one or two shade pixels);
+- a small, soft mouth;
+- a little cleaner jaw line and cheeks.
+Nothing else changes: not the head size, not the hair, not the age, not the proportions. Do not make her older or realistic.
+
+STYLE: crisp pixel art like the SECOND image but with more pixels: chunky clean pixels, a dark 1-pixel outline, 3-tone cel shading lit from the upper left, no gradients, no blur, no anti-aliasing, no dithering noise.
+
+COLOURS: use only these flat colours:
+- outline and lashes: #141019
+- skin: #ffecde (light), #f2cdb4 (base), #d6a88c (shade)
+- hair: #8a5a46 (shine), #644034 (base), #4a2e26 (shade), #2e1c18 (deepest)
+- eyes: iris #2a5fd0 with #12285a dark top and #78a0f0 light bottom, eye white #f2eef4, one white #ffffff highlight
+- mouth: #6e2a22
+
+LAYOUT (critical): each head is centred in its panel between the dashed guides; the top of the hair (not counting the cowlick) touches the top guide line; the chin sits on the thin BLUE line; a short bare neck goes straight down from under the chin and is cut off flat at the short RED line. Head and neck only: no shoulders, no collar, no clothes. Same head size and height in all five panels.
+
+Do NOT draw: headsets, headbands, ear pieces or any head gear, hair accessories, text, labels, the guide lines themselves, shadows on the background.

@@ -1,0 +1,13 @@
+EDIT the FIRST image in place (1024x1536). It is a 4x nearest-neighbour enlargement of a top-down pixel-art game room: every 4x4 block is one game pixel. Output the SAME image, same size, same framing, changed ONLY inside the box x 250..560, y 300..840. Outside that box every pixel must be identical to the first image.
+
+Inside that box, paint a large sliding door through the thick west wall band (the dark-slate band at about x 264..448 running top to bottom between the dark void on the left and the light floor). Copy the construction of the SECOND image's "WEST WALL - CLOSED" panel closely, at the first image's scale:
+- the wall band continues above and below, but between y 400 and y 760 the door is cut through it: the two door LEAVES are clearly visible as long steel slabs seen from directly above (their narrow top edges and thickness), running north-south down the room side of the wall band, about 70 px wide each in this image, meeting at a dark centre seam at about y 580, with a worn amber stripe along them;
+- a raised stepped frame block across the wall band at each end of the leaves (y about 380..410 and 750..790);
+- a riveted metal threshold plate on the floor just east of the leaves (x about 450..520, y 410..750);
+- the yellow floor lane line (now running down at about x 470) jogs east around the threshold plate and comes back below it, as in the second image;
+- an amber status lamp set into the wall top just below the door at about y 800;
+- a horizontal dark steel sign plate reading "QUARTERS" in pale letters, about 250 px wide and 60 px tall, lying on the wall top above the door at about y 320..380, spanning from the wall band's left edge (x 264) out over the floor - NOT sticking out over the dark void.
+No door face, no emblem, no handles: strictly top-down.
+Also inside the box, any blurry smudge on the wall or floor becomes clean wall band and clean floor tiles like their neighbours.
+
+Do NOT change the alcove, bench, roster, lamp or plant at the top, the sofa, the lower plant, the floor outside the box, or the yellow lines outside the box. Match the first image's palette, lighting, outline weight and level of detail exactly, keeping its 4x4 pixel grid: it must look like the original game art, not like the second image's finer drawing.

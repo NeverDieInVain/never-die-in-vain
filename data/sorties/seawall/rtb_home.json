@@ -1,0 +1,241 @@
+{
+ "stage": "rtb",
+ "id": "home",
+ "name": "RTB",
+ "about": "South to the rear FARP down the expressway; the wind-down, then the debrief.",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any"
+ },
+ "beats": [
+  {
+   "id": "rtb_home",
+   "objective": "RTB - THE REAR FARP",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "home",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "plan",
+    "to": "home",
+    "speed": 140.0,
+    "agl": 12.0,
+    "end": "land",
+    "via": [
+     "role:rtb.this.back"
+    ]
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     1.0,
+     "evac_verdict"
+    ],
+    [
+     "+1.0",
+     "say",
+     "st_sw_01_grief"
+    ],
+    [
+     "+0.5",
+     "winddown",
+     30.0,
+     45.0
+    ]
+   ],
+   "until": {
+    "winddown": true,
+    "t": 120.0
+   },
+   "next": "rtb_end"
+  },
+  {
+   "id": "rtb_end",
+   "objective": "RTB - THE REAR FARP",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "home",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "plan",
+    "to": "home",
+    "speed": 140.0,
+    "agl": 12.0,
+    "end": "land",
+    "via": [
+     "role:rtb.this.back"
+    ]
+   },
+   "cues": [
+    [
+     0.0,
+     "end_sortie",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "rtb_abort",
+   "objective": "WITHDRAW - SHIOMI IS ABANDONED",
+   "key": "FOLLOW TAKA-1 - NOE, HOME",
+   "waypoint": "home",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "plan",
+    "to": "home",
+    "speed": 140.0,
+    "agl": 12.0,
+    "end": "land",
+    "via": [
+     "role:rtb.this.back"
+    ]
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "evac_follow",
+     false
+    ],
+    [
+     0.0,
+     "evac_abandon"
+    ],
+    [
+     0.0,
+     "mark_end",
+     "X"
+    ],
+    [
+     0.0,
+     "music_cut"
+    ],
+    [
+     "+0.4",
+     "urgent",
+     "st_rf_cp_abort"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_03_abort"
+    ],
+    [
+     "+0.6",
+     "say",
+     "st_rf_02_sorry"
+    ],
+    [
+     "+0.5",
+     "winddown",
+     30.0,
+     45.0
+    ]
+   ],
+   "until": {
+    "winddown": true,
+    "t": 130.0
+   },
+   "next": "rtb_end"
+  },
+  {
+   "id": "rtb_lost",
+   "objective": "FALL BACK - SHIOMI IS LOST",
+   "key": "FOLLOW TAKA-1 - NOE, HOME",
+   "waypoint": "home",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "plan",
+    "to": "home",
+    "speed": 140.0,
+    "agl": 12.0,
+    "end": "land",
+    "via": [
+     "role:rtb.this.back"
+    ]
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "evac_follow",
+     false
+    ],
+    [
+     0.0,
+     "evac_abandon"
+    ],
+    [
+     0.0,
+     "mark_end",
+     "X"
+    ],
+    [
+     0.0,
+     "music_cut"
+    ],
+    [
+     0.0,
+     "callouts",
+     "off"
+    ],
+    [
+     2.5,
+     "urgent",
+     "st_sw_ev_none"
+    ],
+    [
+     "+0.4",
+     "urgent",
+     "st_rf_cp_none"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_01_pullback"
+    ],
+    [
+     "+0.6",
+     "say",
+     "st_rf_03_burning"
+    ],
+    [
+     "+0.6",
+     "say",
+     "st_rf_02_sorry"
+    ],
+    [
+     "+0.5",
+     "winddown",
+     30.0,
+     45.0
+    ]
+   ],
+   "until": {
+    "winddown": true,
+    "t": 140.0
+   },
+   "next": "rtb_end"
+  }
+ ]
+}

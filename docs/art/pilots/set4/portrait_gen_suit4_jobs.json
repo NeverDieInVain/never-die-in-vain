@@ -1,0 +1,364 @@
+{
+ "items": [
+  {
+   "name": "portrait-g00",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g00-20261008112353.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g01",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g01-20261008112613.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g02",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g02-20261008112616.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g03",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g03-20261008112610.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g04",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g04-20261008112617.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g05",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g05-20261008112602.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g06",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g06-20261008112616.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g07",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g07-20261008112611.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g08",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g08-20261008112615.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g09",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g09-20261008112603.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g10",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g10-20261008112610.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g11",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g11-20261008112622.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g12",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g12-20261008112605.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g13",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g13-20261008112615.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g14",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g14-20261008112619.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g15",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g15-20261008113021.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g16",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g16-20261008112622.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g17",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g17-20261008112620.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g18",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g18-20261008112619.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g19",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g19-20261008112619.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g20",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g20-20261008112613.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g21",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g21-20261008112617.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g22",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g22-20261008112616.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g23",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g23-20261008112615.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g24",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g24-20261008121159.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g25",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g25-20261008121148.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g26",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g26-20261008121147.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g27",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g27-20261008121153.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g28",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g28-20261008121150.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g29",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g29-20261008121145.png",
+    "art-inbox/aaMeshy Masters/_Base Female/BaldHardsuit_Female_v2_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g30",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g30-20261008121151.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g31",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g31-20261008121152.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g32",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g32-20261008121151.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g33",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g33-20261008121216.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g34",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g34-20261008121205.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  },
+  {
+   "name": "portrait-g35",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical person, face, expression, hair and hairstyle, glasses, eyepatch, scars, framing and position, the same pure green hair key, cyan iris key and flat magenta #FF00FF background, the same line art. The ONLY change: the clothing. Replace the old navy flight suit, its harness straps, buckles and red patch with the NEW hardsuit of the third attached image (take only the suit from it): a glossy black form-fitting pilot bodysuit with a raised black neck ring with small blue-lit fittings, thin glowing orange piping lines down the chest and over the shoulders, and segmented gunmetal-grey armour plates on the shoulders and upper arms. No harness, no webbing, no headset. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-g35-20261008121153.png",
+    "art-inbox/aaMeshy Masters/_Base Male/BaldHardsuit_Male_front.png"
+   ]
+  }
+ ]
+}

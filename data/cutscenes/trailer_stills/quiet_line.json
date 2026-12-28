@@ -1,0 +1,173 @@
+{
+ "title": "TRAILER STILL quiet_line",
+ "about": "the three of them standing among the dead, smoke drifting",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "kagari",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "KAGEROU SLATE",
+   "number": 1,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      -14,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 10,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      -14,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hayabusa",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "KAGEROU SLATE",
+   "number": 3,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      6
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tsukikage",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "KAGEROU SLATE",
+   "number": 2,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      14,
+      0,
+      2
+     ],
+     "face": "yaw",
+     "yaw": -10,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      14,
+      0,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dead",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 70,
+   "area": [
+    90,
+    40
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -80
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -74
+     ]
+    }
+   ],
+   "attrition": [
+    [
+     0,
+     0.5,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "events": [],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    -22,
+    4,
+    -36
+   ],
+   "look": [
+    0,
+    11,
+    0
+   ],
+   "fov": 40,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    -22,
+    4,
+    -36
+   ],
+   "look": [
+    0,
+    11,
+    0
+   ],
+   "fov": 40,
+   "roll": 0
+  }
+ ]
+}

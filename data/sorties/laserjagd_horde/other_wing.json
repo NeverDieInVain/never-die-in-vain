@@ -1,0 +1,212 @@
+{
+ "_doc": "LASERJAGD - HORDE's second wing (the Developer 2026-11-18, \"use 8 TSF's as well not 4. the other 4 can fight further away from us though for FPS savings\"): LASERJAGD (NEW)'s other flight (scripts/other_wing.gd), always on, splitting off at the kill for the three groups farthest from the lead (split pick 'far', any size), deep up the valley, away from the player's fight. Otherwise as LASERJAGD (NEW)'s: LASERJAGD (NEW)'s second wing, THE PACKS (the Developer 2026-10-29, docs/laserjagd_v2.md): THE OTHER FLIGHT (scripts/other_wing.gd) in formation with the player's flight (always: chance 1) up the push; at the kill it splits off for its own two Laser-class packs on the right of the way in (formation.split.packs: OtherWing._split_pick), strikes each one (NOE runs round it, KillDoctrine's strike), then comes back abreast of the flight on the main wave. Its fight is real BETA, seen from the player's side of the valley. SHIDEN 1-4: two front liners (STORM VANGUARD), two rear (GUN SWEEPER).",
+ "chance": {
+  "C": 1.0,
+  "B": 1.0,
+  "A": 1.0,
+  "S": 1.0
+ },
+ "_callsigns_doc": "Its FLIGHT CALLSIGN: the first of these that isn't the player's flight (the board's pick). Both are callsigns.flights choices, so every pool voice has their to- / from- clips and CP has its to-clips; never ZERO (the Zero wing) or HOTARU (FIREFLIES). SHIDEN (紫電, violet lightning) matches the minimap's pale violet for another wing.",
+ "callsigns": [
+  "SHIDEN",
+  "OBORO"
+ ],
+ "slot0": 21,
+ "_classes_doc": "PILOT CLASS per slot (21..24) at each grade: a veteran lead and greener wingmen. Outmatched by design (the Developer: hard and punishing, never a power fantasy): it helps, it doesn't win the sortie.",
+ "classes": {
+  "C": [
+   "VETERAN",
+   "PILOT",
+   "PILOT",
+   "ROOKIE"
+  ],
+  "B": [
+   "VETERAN",
+   "PILOT",
+   "ROOKIE",
+   "ROOKIE"
+  ],
+  "A": [
+   "VETERAN",
+   "ROOKIE",
+   "ROOKIE",
+   "ROOKIE"
+  ],
+  "S": [
+   "VETERAN",
+   "ROOKIE",
+   "ROOKIE",
+   "ROOKIE"
+  ]
+ },
+ "slots": {
+  "0": [
+   0,
+   0,
+   0
+  ],
+  "1": [
+   69,
+   0,
+   0
+  ],
+  "2": [
+   -45,
+   0,
+   72
+  ],
+  "3": [
+   118,
+   0,
+   72
+  ]
+ },
+ "flanks": {
+  "0": [
+   0,
+   0,
+   0
+  ],
+  "1": [
+   69,
+   0,
+   0
+  ],
+  "2": [
+   -45,
+   0,
+   72
+  ],
+  "3": [
+   118,
+   0,
+   72
+  ]
+ },
+ "_park_doc": "Where it stands at the start: a second row behind the player's flight (the start's own frame, metres; +z behind).",
+ "park": [
+  [
+   152,
+   0
+  ],
+  [
+   221,
+   0
+  ],
+  [
+   107,
+   72
+  ],
+  [
+   270,
+   72
+  ]
+ ],
+ "livery": {
+  "main": "#5d6378",
+  "trim": "#1e2130",
+  "accent": "#9a82d8",
+  "pattern": "split",
+  "decals": {
+   "l_shoulder": "insignia",
+   "r_shoulder": "number"
+  }
+ },
+ "_waves_doc": "Its own push waves (the player's are the push pack's): per grade, each {at: push_waves.<its route>.<n>, count}. Asleep until it comes within wake_r, then they roll on it at wave_speed (re-aimed as it moves). Counts are before the grade's BETA count knob (the compile applies it, as to every formation).",
+ "waves": {},
+ "wave_mix": {
+  "tank": 0.69,
+  "grappler": 0.26,
+  "destroyer": 0.04,
+  "warrior": 0.01
+ },
+ "wave_rx": 330.0,
+ "wave_rz": 150.0,
+ "wake_r": 2300.0,
+ "wave_speed": 16.0,
+ "speed": {
+  "transit": 140.0,
+  "push": 140.0,
+  "search": 60.0,
+  "approach": 110.0,
+  "ring": 32.0,
+  "withdraw": 140.0
+ },
+ "agl": 28.0,
+ "launch_after": 1.5,
+ "ring": {
+  "standoff": 340.0,
+  "min": 120.0,
+  "press": 6.0,
+  "after": 12.0,
+  "noe_r": 750.0
+ },
+ "find_r": 1300.0,
+ "_hold_doc": "With guns in the roll (the arty pick has them) it holds hold_r short of its first group until the fire mission is called (+ fire_after s) or the player's flight is in the KILL stage, hold_max s at most.",
+ "hold": {
+  "r": 1500.0,
+  "max": 100.0,
+  "fire_after": 20.0
+ },
+ "_cover_doc": "A downed / pinned / swamped mate within r: the lead halts over it, in jump mode, up to max s (then it's left: 'we can't stay').",
+ "cover": {
+  "r": 600.0,
+  "max": 40.0,
+  "latched": 2
+ },
+ "_stall_doc": "Pinned: n or more BETA within r of the lead (fighting, not moving) for longer than max s in all: it's stalled and breaks off. broken: this many lost and it breaks off. bingo / dry: the flight's lowest tank, its mean rounds.",
+ "stall": {
+  "r": 380.0,
+  "n": 14,
+  "max": 150.0
+ },
+ "broken": 2,
+ "bingo": 18.0,
+ "dry": 0.12,
+ "surge": {
+  "r": 1300.0,
+  "speed": 7.0,
+  "stop": 600.0
+ },
+ "_retire_doc": "Withdrawn back over the line: once behind it by back m and no human within far m, it's taken out of the world (not drawn, not simulated).",
+ "retire": {
+  "back": 1500.0,
+  "far": 2500.0
+ },
+ "_radio_doc": "Sparse cross-talk (the Developer: don't crowd the channel): one chatter line at most every gap s, never while the player's flight has its own story lines on the air or waiting; kills, losses and the wipe-out are events (their own gaps). Generated pool voices (scripts/pilot_radio.gd's pick: no repeats) for the flight's pilots; CP's lines st_ow_cp_* (data/radio_lines_otherwing.json, a take per callsign).",
+ "radio": {
+  "gap": 28.0,
+  "kill_gap": 14.0,
+  "grief_max": 2,
+  "loss_calls": 1
+ },
+ "formation": {
+  "station": [
+   650.0,
+   0.0,
+   250.0
+  ],
+  "station_kill": [
+   650.0,
+   0.0,
+   250.0
+  ],
+  "split": {
+   "packs": 2,
+   "strike_max": 99,
+   "orbit_r": 500.0,
+   "hold_r": 1700.0,
+   "post": 450.0,
+   "pick": "far",
+   "grind": true
+  },
+  "_horde_doc": "LASERJAGD - HORDE (the Developer 2026-11-18: \"on horde everyone flies as a massive block of 7 instead of 2 wings\"): the station 650 m out and 250 m back off the lead (152 m abreast made one block); \"grind\": the split's groups fought by the grind (jump mode, thinning what's near), never the strike's NOE passes."
+ },
+ "_loadouts_doc": "The current kit only (the Developer 2026-11-02 #12, 'SHIDEN STILL has shields'): AC Type 87s in the hands, the 87-P on the pylons, the front pair with a Type-79 on the right pylon; no Type-92 shield, no mothballed guns.",
+ "loadouts": [
+  "kurenai_blade",
+  "kurenai_blade",
+  "gun_sweeper",
+  "gun_sweeper"
+ ]
+}

@@ -1,0 +1,255 @@
+{
+  "_doc": "Set 4 wardrobe. Jackets use the fitted casual and medium suit cuts for each human rig. The animal flight suits use reshaped male cuts. See scripts/wardrobe_fit.gd.",
+  "slots": [
+    "jacket",
+    "head",
+    "eyes",
+    "acc"
+  ],
+  "slot_names": {
+    "jacket": "JACKET",
+    "head": "HEADWEAR",
+    "eyes": "EYEWEAR",
+    "acc": "ACCESSORY"
+  },
+  "tiers": [
+    "starter",
+    "D",
+    "C",
+    "B",
+    "A",
+    "S",
+    "story"
+  ],
+  "rolls": {
+    "victory": 2,
+    "pyrrhic": 1,
+    "bump_chance": 0.0,
+    "_bump_doc": "0: a sortie rolls its own DIFFICULTY tier or lower, never above (LJ round 3 report #8, 2026-10-20: a B reward on a C sortie read as a bug). Every roll is a Beta-Bash card: clothing is bought at the COMMISSARY ('price', commissary credits; a starter item is issued), not rewarded (the Developer 2026-12-17)."
+  },
+  "story_rewards": {},
+  "items": [
+    {
+      "id": "hat_cowboy",
+      "name": "Cowboy Hat",
+      "slot": "head",
+      "tier": "B",
+      "price": 250,
+      "desc": "Wide brim, leather band. Nobody knows where it came from.",
+      "model": "res://assets/wardrobe/hats/hat_cowboy.glb"
+    },
+    {
+      "id": "hat_bucket",
+      "name": "Bucket Hat",
+      "slot": "head",
+      "tier": "starter",
+      "desc": "Khaki canvas, floppy brim, zero regrets.",
+      "model": "res://assets/wardrobe/hats/hat_bucket.glb"
+    },
+    {
+      "id": "hat_boonie",
+      "name": "Boonie Hat",
+      "slot": "head",
+      "tier": "B",
+      "price": 180,
+      "desc": "Field-issue camo with a wide brim. Smells of jungle.",
+      "model": "res://assets/wardrobe/hats/hat_boonie.glb"
+    },
+    {
+      "id": "eye_glasses",
+      "name": "Plain Glasses",
+      "slot": "eyes",
+      "tier": "starter",
+      "desc": "Thick black frames, clear lenses. The pattern every pair is cut from.",
+      "model": "res://assets/wardrobe/eyes/glasses_issue.glb"
+    },
+    {
+      "id": "eye_aviators",
+      "name": "Aviators",
+      "slot": "eyes",
+      "tier": "B",
+      "price": 200,
+      "desc": "Gold teardrop frames, black shades. Every pilot thinks they look like a recruiting poster in them.",
+      "model": "res://assets/wardrobe/eyes/glasses_aviators.glb"
+    },
+    {
+      "id": "eye_round_wire",
+      "name": "Round Wire Glasses",
+      "slot": "eyes",
+      "tier": "C",
+      "price": 120,
+      "desc": "Thin gunmetal circles. Makes anyone look like they've read the whole manual.",
+      "model": "res://assets/wardrobe/eyes/glasses_round_wire.glb"
+    },
+    {
+      "id": "eye_cateye",
+      "name": "Cat-Eye Glasses",
+      "slot": "eyes",
+      "tier": "C",
+      "price": 140,
+      "desc": "Cherry-red plastic with upswept wings. Glamour, issued by nobody.",
+      "model": "res://assets/wardrobe/eyes/glasses_cateye.glb"
+    },
+    {
+      "id": "eye_square_shades",
+      "name": "Square Shades",
+      "slot": "eyes",
+      "tier": "C",
+      "price": 120,
+      "desc": "Chunky matte-black squares. Nobody can tell if you're awake in the briefing.",
+      "model": "res://assets/wardrobe/eyes/glasses_square_shades.glb"
+    },
+    {
+      "id": "eye_browline",
+      "name": "Browline Glasses",
+      "slot": "eyes",
+      "tier": "C",
+      "price": 140,
+      "desc": "Heavy brown brows over thin silver. Looks like it signs off on your leave requests.",
+      "model": "res://assets/wardrobe/eyes/glasses_browline.glb"
+    },
+    {
+      "id": "eye_round_tinted",
+      "name": "Round Tinted Shades",
+      "slot": "eyes",
+      "tier": "B",
+      "price": 180,
+      "desc": "Small gold circles, orange glass. The whole base looks like a sunset through them.",
+      "model": "res://assets/wardrobe/eyes/glasses_round_tinted.glb"
+    },
+    {
+      "id": "jacket_bomber",
+      "name": "Bomber Jacket",
+      "slot": "jacket",
+      "tier": "B",
+      "price": 300,
+      "desc": "Olive MA-1 with a zipped sleeve pocket and ribbed cuffs.",
+      "cuts": {
+        "master_": "res://assets/pilots/set4/bm_apose_web.glb",
+        "msf_": "res://assets/pilots/set4/bm_hardsuit_hd.glb",
+        "m_": "res://assets/pilots/set4/mbm_male_casual.glb",
+        "msm_": "res://assets/pilots/set4/mbm_male_hardsuit.glb"
+      }
+    },
+    {
+      "id": "jacket_maverick",
+      "name": "Maverick Jacket",
+      "slot": "jacket",
+      "tier": "A",
+      "price": 400,
+      "desc": "Brown leather flight jacket with a shearling collar and deep pockets.",
+      "cuts": {
+        "master_": "res://assets/pilots/set4/jk2_apose_web.glb",
+        "msf_": "res://assets/pilots/set4/jk2_hardsuit_hd.glb",
+        "m_": "res://assets/pilots/set4/mjk_male_casual.glb",
+        "msm_": "res://assets/pilots/set4/mjk_male_hardsuit.glb"
+      }
+    },
+    {
+      "id": "jacket_puffa",
+      "name": "Puffa Jacket",
+      "slot": "jacket",
+      "tier": "B",
+      "price": 320,
+      "desc": "Quilted navy insulation for cold mornings on the flight line.",
+      "cuts": {
+        "master_": "res://assets/pilots/set4/pf_apose_web.glb",
+        "msf_": "res://assets/pilots/set4/pf_hardsuit_hd.glb",
+        "m_": "res://assets/pilots/set4/mpf_male_casual.glb",
+        "msm_": "res://assets/pilots/set4/mpf_male_hardsuit.glb"
+      }
+    },
+    {
+      "id": "jacket_sherpa",
+      "name": "Pink Sherpa Jacket",
+      "slot": "jacket",
+      "tier": "A",
+      "price": 350,
+      "desc": "A pink winter jacket with a soft fleece collar and cuffs.",
+      "cuts": {
+        "master_": "res://assets/pilots/set4/ct_apose_web.glb",
+        "msf_": "res://assets/pilots/set4/ct_hardsuit_hd.glb",
+        "m_": "res://assets/pilots/set4/mct_male_casual.glb",
+        "msm_": "res://assets/pilots/set4/mct_male_casual.glb"
+      }
+    },
+    {
+      "id": "hat_pit",
+      "name": "Pit Crew Cap",
+      "slot": "head",
+      "tier": "C",
+      "price": 160,
+      "desc": "A curved peak, six canvas panels and the colours of the pit crew.",
+      "model": "res://assets/wardrobe/hats/hat_pit.glb"
+    },
+    {
+      "id": "hat_watch",
+      "name": "Watch Cap",
+      "slot": "head",
+      "tier": "B",
+      "price": 180,
+      "desc": "Ribbed orange wool with a folded brim. Easy to spot in a whiteout.",
+      "model": "res://assets/wardrobe/hats/hat_watch.glb"
+    },
+    {
+      "id": "hat_beret",
+      "name": "Crimson Beret",
+      "slot": "head",
+      "tier": "B",
+      "price": 200,
+      "desc": "Soft felt, leather binding and a wing pin worn over the brow.",
+      "model": "res://assets/wardrobe/hats/hat_beret.glb"
+    },
+    {
+      "id": "hat_ace",
+      "name": "Barnstormer Cap",
+      "slot": "head",
+      "tier": "B",
+      "price": 280,
+      "desc": "A leather flying cap with padded ear cups and brass goggles parked up top.",
+      "model": "res://assets/wardrobe/hats/hat_ace.glb"
+    },
+    {
+      "id": "jacket_circuit",
+      "name": "Circuit Jacket",
+      "slot": "jacket",
+      "tier": "B",
+      "price": 340,
+      "desc": "Petrol blue with racing stripes, a chequered patch and a wing pin.",
+      "cuts": {
+        "master_": "res://assets/wardrobe/jackets/jacket_circuit_f.glb",
+        "msf_": "res://assets/wardrobe/jackets/jacket_circuit_f.glb",
+        "m_": "res://assets/wardrobe/jackets/jacket_circuit_m.glb",
+        "msm_": "res://assets/wardrobe/jackets/jacket_circuit_m.glb"
+      }
+    },
+    {
+      "id": "jacket_rescue",
+      "name": "Rescue Jacket",
+      "slot": "jacket",
+      "tier": "A",
+      "price": 380,
+      "desc": "Flare orange with reflective bands, twin cargo pockets and a folded hood.",
+      "cuts": {
+        "master_": "res://assets/wardrobe/jackets/jacket_rescue_f.glb",
+        "msf_": "res://assets/wardrobe/jackets/jacket_rescue_f.glb",
+        "m_": "res://assets/wardrobe/jackets/jacket_rescue_m.glb",
+        "msm_": "res://assets/wardrobe/jackets/jacket_rescue_m.glb"
+      }
+    },
+    {
+      "id": "jacket_varsity",
+      "name": "Varsity Jacket",
+      "slot": "jacket",
+      "tier": "B",
+      "price": 320,
+      "desc": "Oxblood wool, cream sleeves and a chenille V. The wings are on the back.",
+      "cuts": {
+        "master_": "res://assets/wardrobe/jackets/jacket_varsity_f.glb",
+        "msf_": "res://assets/wardrobe/jackets/jacket_varsity_f.glb",
+        "m_": "res://assets/wardrobe/jackets/jacket_varsity_m.glb",
+        "msm_": "res://assets/wardrobe/jackets/jacket_varsity_m.glb"
+      }
+    }
+  ]
+}

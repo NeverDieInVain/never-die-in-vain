@@ -1,0 +1,733 @@
+{
+ "id": "takane",
+ "name": "TAKANE",
+ "name_ja": "高根",
+ "about": "Countryside behind the BETA's lines (the Developer 2026-11-21: 'just countryside, some verticality with hills mountains but plenty of open ground, some forests but not super dense and heavy, and a couple of small already demolished towns built using the new city builder'). Written by tools/gen_takane.py: edit that and re-run it. The north wall of KITAYAMA-NE (~1,050 m), the west ridge (~620 m), the lone TAKANE-YAMA (~520 m) east of centre, rolling wooded uplands east, a broad open basin floor in the middle and south-west with the Hinogawa down its west side, low hills along the south edge. Two towns long since overrun and wrecked: KAMIOKA on the basin floor, NISHIHARA under the west ridge (city features with 'ruin'). Not in any mission yet (a behind-the-lines LASERJAGD to come). World coordinates as every zone: x east, z south, metres.",
+ "heights": "res://data/zones/takane_h.bin",
+ "map": "res://data/zones/takane_map.bin",
+ "seed": 6161,
+ "chaff_allowed": true,
+ "front_band": false,
+ "army_dressing": false,
+ "road": [
+  2200.0,
+  9000.0,
+  300.0,
+  2700.0,
+  0.3,
+  1500.0
+ ],
+ "road_z": [
+  -8000.0,
+  16000.0
+ ],
+ "terrain": {
+  "base": 90.0,
+  "roll": 9.0,
+  "rough": 4.0
+ },
+ "cover": {
+  "farm": 0.5,
+  "forest": 0.35,
+  "treeline": 950.0,
+  "hill_min": 0.25,
+  "farm_max": 200.0,
+  "trees": 0.55,
+  "tree_near": 90.0,
+  "tree_mid": 240.0,
+  "farm_items": 0.12,
+  "ground_detail": 0.5
+ },
+ "farms": 26,
+ "mountain": {
+  "alt0": 260.0,
+  "alt1": 820.0
+ },
+ "features": [
+  {
+   "type": "range",
+   "name": "KITAYAMA-NE",
+   "pts": [
+    [
+     -17500,
+     -13800
+    ],
+    [
+     -9000,
+     -12300
+    ],
+    [
+     -1500,
+     -13600
+    ],
+    [
+     6000,
+     -12400
+    ],
+    [
+     12000,
+     -13200
+    ],
+    [
+     17500,
+     -14200
+    ]
+   ],
+   "w": 4200.0,
+   "h": 1050.0,
+   "rough": 0.55,
+   "wild": true
+  },
+  {
+   "type": "range",
+   "name": "the west ridge",
+   "pts": [
+    [
+     -13800,
+     -9500
+    ],
+    [
+     -12600,
+     -3000
+    ],
+    [
+     -14200,
+     3500
+    ],
+    [
+     -12400,
+     10000
+    ],
+    [
+     -13500,
+     17500
+    ]
+   ],
+   "w": 3000.0,
+   "h": 620.0,
+   "rough": 0.5,
+   "wild": true
+  },
+  {
+   "type": "range",
+   "name": "TAKANE-YAMA",
+   "pts": [
+    [
+     4600,
+     -1300
+    ],
+    [
+     6300,
+     -3300
+    ]
+   ],
+   "w": 2300.0,
+   "h": 520.0,
+   "rough": 0.45,
+   "wild": true
+  },
+  {
+   "type": "hills",
+   "name": "the east uplands",
+   "rect": [
+    7500,
+    -10500,
+    17000,
+    9000
+   ],
+   "h": 260.0,
+   "edge": 2500.0,
+   "scale": 2100.0,
+   "wild": true
+  },
+  {
+   "type": "hills",
+   "name": "the south hills",
+   "rect": [
+    -17000,
+    11500,
+    17000,
+    17000
+   ],
+   "h": 140.0,
+   "edge": 2500.0,
+   "scale": 1600.0
+  },
+  {
+   "type": "hills",
+   "name": "the basin's swells",
+   "rect": [
+    -11500,
+    -9500,
+    6000,
+    11000
+   ],
+   "h": 38.0,
+   "edge": 2000.0,
+   "scale": 1500.0
+  },
+  {
+   "type": "hills",
+   "name": "the north foothills",
+   "rect": [
+    -11000,
+    -10500,
+    7000,
+    -7000
+   ],
+   "h": 110.0,
+   "edge": 1800.0,
+   "scale": 1300.0,
+   "wild": true
+  },
+  {
+   "type": "basin",
+   "name": "the basin floor",
+   "c": [
+    -3600,
+    2400
+   ],
+   "r": 7200.0,
+   "floor": 90.0,
+   "side": 3000.0
+  },
+  {
+   "type": "basin",
+   "name": "the south-east floor",
+   "c": [
+    5600,
+    9400
+   ],
+   "r": 3600.0,
+   "floor": 112.0,
+   "side": 2200.0
+  },
+  {
+   "type": "basin",
+   "name": "the north floor",
+   "c": [
+    -1500,
+    -7600
+   ],
+   "r": 2600.0,
+   "floor": 130.0,
+   "side": 1800.0
+  },
+  {
+   "type": "plateau",
+   "name": "knoll: SHIROYAMA",
+   "c": [
+    -6200,
+    -2600
+   ],
+   "r": 90.0,
+   "h": 175.0,
+   "edge": 750.0,
+   "wild": "all"
+  },
+  {
+   "type": "plateau",
+   "name": "knoll: ATAGO",
+   "c": [
+    -500,
+    -5400
+   ],
+   "r": 90.0,
+   "h": 190.0,
+   "edge": 800.0,
+   "wild": "all"
+  },
+  {
+   "type": "plateau",
+   "name": "knoll: KAMEYAMA",
+   "c": [
+    1200,
+    5200
+   ],
+   "r": 90.0,
+   "h": 160.0,
+   "edge": 700.0,
+   "wild": "all"
+  },
+  {
+   "type": "plateau",
+   "name": "knoll: HACHIMAN",
+   "c": [
+    -8200,
+    6800
+   ],
+   "r": 90.0,
+   "h": 165.0,
+   "edge": 700.0,
+   "wild": "all"
+  },
+  {
+   "type": "plateau",
+   "name": "knoll: TSUKA",
+   "c": [
+    3900,
+    9800
+   ],
+   "r": 90.0,
+   "h": 170.0,
+   "edge": 750.0,
+   "wild": "all"
+  },
+  {
+   "type": "plateau",
+   "name": "knoll: MATSUO",
+   "c": [
+    -3400,
+    9300
+   ],
+   "r": 90.0,
+   "h": 150.0,
+   "edge": 650.0,
+   "wild": "all"
+  },
+  {
+   "type": "city",
+   "id": "kamioka",
+   "name": "KAMIOKA",
+   "name_ja": "上岡",
+   "plan": "res://data/cities/takane_kamioka.json",
+   "c": [
+    -3600.0,
+    1900.0
+   ],
+   "r": 619.9,
+   "outline": [
+    [
+     -4195.0,
+     1726.1
+    ],
+    [
+     -4083.1,
+     1710.4
+    ],
+    [
+     -3971.2,
+     1694.7
+    ],
+    [
+     -3859.3,
+     1678.9
+    ],
+    [
+     -3747.4,
+     1663.2
+    ],
+    [
+     -3635.5,
+     1647.5
+    ],
+    [
+     -3523.6,
+     1631.8
+    ],
+    [
+     -3411.7,
+     1616.0
+    ],
+    [
+     -3299.8,
+     1600.3
+    ],
+    [
+     -3187.9,
+     1584.6
+    ],
+    [
+     -3076.0,
+     1568.8
+    ],
+    [
+     -3064.2,
+     1653.0
+    ],
+    [
+     -3052.3,
+     1737.2
+    ],
+    [
+     -3040.5,
+     1821.4
+    ],
+    [
+     -3028.7,
+     1905.5
+    ],
+    [
+     -3016.8,
+     1989.7
+    ],
+    [
+     -3005.0,
+     2073.9
+    ],
+    [
+     -3116.9,
+     2089.6
+    ],
+    [
+     -3228.8,
+     2105.3
+    ],
+    [
+     -3340.7,
+     2121.1
+    ],
+    [
+     -3452.6,
+     2136.8
+    ],
+    [
+     -3564.5,
+     2152.5
+    ],
+    [
+     -3676.4,
+     2168.2
+    ],
+    [
+     -3788.3,
+     2184.0
+    ],
+    [
+     -3900.2,
+     2199.7
+    ],
+    [
+     -4012.1,
+     2215.4
+    ],
+    [
+     -4124.0,
+     2231.2
+    ],
+    [
+     -4135.8,
+     2147.0
+    ],
+    [
+     -4147.7,
+     2062.8
+    ],
+    [
+     -4159.5,
+     1978.6
+    ],
+    [
+     -4171.3,
+     1894.5
+    ],
+    [
+     -4183.2,
+     1810.3
+    ]
+   ],
+   "traffic": false,
+   "cars": false,
+   "ruin": {
+    "houses": 0.85,
+    "big": 0.5,
+    "scarred": 0.9,
+    "core": 0.25,
+    "_doc": "THE RUINED TOWNS (CityBuild._ruin_pick): the share of small and of big (sturdy) buildings that start as wrecks, more near the middle (core); the big ones left standing mostly holed and scorched (scarred)"
+   }
+  },
+  {
+   "type": "city",
+   "id": "nishihara",
+   "name": "NISHIHARA",
+   "name_ja": "西原",
+   "plan": "res://data/cities/takane_nishihara.json",
+   "c": [
+    -9100.0,
+    -5600.0
+   ],
+   "r": 403.9,
+   "outline": [
+    [
+     -9382.7,
+     -5892.1
+    ],
+    [
+     -9315.8,
+     -5875.4
+    ],
+    [
+     -9248.8,
+     -5858.7
+    ],
+    [
+     -9181.9,
+     -5842.0
+    ],
+    [
+     -9114.9,
+     -5825.3
+    ],
+    [
+     -9048.0,
+     -5808.6
+    ],
+    [
+     -8981.0,
+     -5791.9
+    ],
+    [
+     -8914.1,
+     -5775.2
+    ],
+    [
+     -8847.1,
+     -5758.5
+    ],
+    [
+     -8780.2,
+     -5741.8
+    ],
+    [
+     -8713.2,
+     -5725.2
+    ],
+    [
+     -8730.2,
+     -5657.2
+    ],
+    [
+     -8747.1,
+     -5589.3
+    ],
+    [
+     -8764.0,
+     -5521.4
+    ],
+    [
+     -8781.0,
+     -5453.5
+    ],
+    [
+     -8797.9,
+     -5385.5
+    ],
+    [
+     -8814.8,
+     -5317.6
+    ],
+    [
+     -8881.8,
+     -5334.3
+    ],
+    [
+     -8948.7,
+     -5351.0
+    ],
+    [
+     -9015.7,
+     -5367.7
+    ],
+    [
+     -9082.6,
+     -5384.4
+    ],
+    [
+     -9149.6,
+     -5401.1
+    ],
+    [
+     -9216.5,
+     -5417.8
+    ],
+    [
+     -9283.5,
+     -5434.5
+    ],
+    [
+     -9350.4,
+     -5451.2
+    ],
+    [
+     -9417.4,
+     -5467.9
+    ],
+    [
+     -9484.3,
+     -5484.6
+    ],
+    [
+     -9467.4,
+     -5552.5
+    ],
+    [
+     -9450.5,
+     -5620.4
+    ],
+    [
+     -9433.5,
+     -5688.3
+    ],
+    [
+     -9416.6,
+     -5756.2
+    ],
+    [
+     -9399.7,
+     -5824.2
+    ]
+   ],
+   "traffic": false,
+   "cars": false,
+   "ruin": {
+    "houses": 0.85,
+    "big": 0.5,
+    "scarred": 0.9,
+    "core": 0.25,
+    "_doc": "THE RUINED TOWNS (CityBuild._ruin_pick): the share of small and of big (sturdy) buildings that start as wrecks, more near the middle (core); the big ones left standing mostly holed and scorched (scarred)"
+   }
+  },
+  {
+   "type": "road",
+   "name": "the Kamioka road",
+   "pts": [
+    [
+     2358.1,
+     2400
+    ],
+    [
+     -400,
+     2200
+    ],
+    [
+     -1800,
+     1900
+    ],
+    [
+     -3005.8,
+     1816.5
+    ]
+   ],
+   "w": 8.0
+  },
+  {
+   "type": "road",
+   "name": "the Nishihara road",
+   "pts": [
+    [
+     -4194.2,
+     1983.5
+    ],
+    [
+     -5200,
+     1200
+    ],
+    [
+     -6800,
+     -1500
+    ],
+    [
+     -8200,
+     -4200
+    ],
+    [
+     -8750.7,
+     -5512.9
+    ]
+   ],
+   "w": 7.0
+  },
+  {
+   "type": "river",
+   "name": "the Hinogawa",
+   "pts": [
+    [
+     -3200,
+     -12600
+    ],
+    [
+     -3800,
+     -9000
+    ],
+    [
+     -5300,
+     -6400
+    ],
+    [
+     -5600,
+     -2800
+    ],
+    [
+     -4700,
+     400
+    ],
+    [
+     -5100,
+     3600
+    ],
+    [
+     -4300,
+     7400
+    ],
+    [
+     -5600,
+     11500
+    ],
+    [
+     -4900,
+     17500
+    ]
+   ],
+   "hw": 22.0,
+   "depth": 5.0,
+   "bank": 160.0
+  }
+ ],
+ "waypoints": {
+  "start_1": {
+   "x": -1500.0,
+   "z": 15400.0,
+   "role": "start",
+   "yaw": 0.0,
+   "ground": false,
+   "note": "the way in: low over the south hills from friendly lines"
+  },
+  "overwatch_takane": {
+   "x": 5450.0,
+   "z": -2300.0,
+   "role": "overwatch",
+   "yaw": 300.0,
+   "note": "TAKANE-YAMA's summit"
+  },
+  "laser_1": {
+   "x": -500.0,
+   "z": -5400.0,
+   "role": "laser",
+   "note": "knoll: ATAGO"
+  },
+  "laser_2": {
+   "x": -6200.0,
+   "z": -2600.0,
+   "role": "laser",
+   "note": "knoll: SHIROYAMA"
+  },
+  "laser_3": {
+   "x": 2500.0,
+   "z": -8600.0,
+   "role": "laser",
+   "note": "the north foothills"
+  },
+  "laser_4": {
+   "x": -8000.0,
+   "z": -8300.0,
+   "role": "laser",
+   "note": "the north foothills, west"
+  },
+  "extract_1": {
+   "x": 3000.0,
+   "z": 15600.0,
+   "role": "extract",
+   "note": "back out over the south hills"
+  }
+ }
+}

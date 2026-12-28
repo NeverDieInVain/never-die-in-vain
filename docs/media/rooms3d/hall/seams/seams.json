@@ -1,0 +1,62 @@
+[
+ {
+  "room": "hall",
+  "n": 1,
+  "name": "east_alcove_floor_edge",
+  "box": [
+   1240,
+   530,
+   80,
+   240
+  ],
+  "kind": "not a seam",
+  "fix": "the alcove's floor border (a painted step line), the same on the west side (x 247)",
+  "before": "docs/media/rooms3d/hall/seams/seam_01_east_alcove_floor_edge.png (left half)",
+  "after": "docs/media/rooms3d/hall/seams/seam_01_east_alcove_floor_edge.png (right half)"
+ },
+ {
+  "room": "hall",
+  "n": 2,
+  "name": "floor_tile_variation",
+  "box": [
+   200,
+   530,
+   1140,
+   240
+  ],
+  "kind": "not a seam",
+  "fix": "the hall's worn dark floor tiles vary in tone by design; the grid lines are continuous",
+  "before": "docs/media/rooms3d/hall/seams/seam_02_floor_tile_variation.png (left half)",
+  "after": "docs/media/rooms3d/hall/seams/seam_02_floor_tile_variation.png (right half)"
+ },
+ {
+  "room": "hall",
+  "n": 3,
+  "name": "south_wall_corners",
+  "box": [
+   330,
+   760,
+   90,
+   140
+  ],
+  "kind": "not a seam",
+  "fix": "the stepped corner pieces of the south wall's cap are drawn so; the 3D matches them (100 % within 4)",
+  "before": "docs/media/rooms3d/hall/seams/seam_03_south_wall_corners.png (left half)",
+  "after": "docs/media/rooms3d/hall/seams/seam_03_south_wall_corners.png (right half)"
+ },
+ {
+  "room": "hall",
+  "n": 4,
+  "name": "candle_reflections",
+  "box": [
+   495,
+   546,
+   560,
+   66
+  ],
+  "kind": "not a seam",
+  "fix": "fixed earlier this round as glow decals (docs/media/rooms3d/hall/fixes/)",
+  "before": "docs/media/rooms3d/hall/seams/seam_04_candle_reflections.png (left half)",
+  "after": "docs/media/rooms3d/hall/seams/seam_04_candle_reflections.png (right half)"
+ }
+]

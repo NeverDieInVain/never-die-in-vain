@@ -1,0 +1,16 @@
+{
+	"name": "TYPE 87 SHOTGUN",
+	"about": "Eight pellets a shot for close work, no 120 mm",
+	"model": "res://assets/tsf/v3/v3_type87.glb",
+	"points": {
+		"muzzle": [0, 1.11, -5.39], "port": [0.39, 1.31, 1.02], "mag": [0, 3.66, -0.73],
+		"grip": [0, 0.82, -0.2], "rake": 0.24, "mag_size": [0.29, 1.28, 0.85], "wrist": 30.0,
+		"reload_pitch": 55.0, "reload_roll": -0.7
+	},
+	"stats": {
+		"pellets": 8, "dmg": 0.9, "rate": 2.5, "spread": 0.02, "speed": 900, "mag": 120, "spares": 2, "reload": 3.6,
+		"kick": 2.5, "bloom_rounds": 6, "bloom": 1.5
+	},
+	"modes": ["SEMI", "AUTO"],
+	"sounds": {"fire": "ac57", "reload": "mag_seat"}
+}

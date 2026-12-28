@@ -1,0 +1,7 @@
+{
+  "requires_tech": {
+    "a10k": "xb_tsf_a10k",
+    "f15": "xb_tsf_f15",
+    "t94": "xb_tsf_t94"
+  }
+}

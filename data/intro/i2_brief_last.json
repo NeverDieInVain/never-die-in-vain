@@ -1,0 +1,13 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_brief_last. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "kurenai",
+   "en": "Last through the door, cadet. I did warn you. The pods are yours tonight, whatever the score.",
+   "ja": "最後に来たのはお前だな、訓練生。言ったはずだ。今夜のポッド掃除はお前だ、勝っても負けてもな。",
+   "vo": "i2_brief_last_01",
+   "v4_tag": "[wry]",
+   "say": "最後に来たのはお前だな、くんれんせい。言ったはずだ。今夜のポッド掃除はお前だ、勝っても負けてもな。"
+  }
+ ]
+}

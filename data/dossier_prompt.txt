@@ -1,0 +1,28 @@
+You are writing a private CHARACTER DOSSIER for a character in a grounded military drama game. The dossier is read by the AI that plays this character in conversation, so it can understand who they are, how they think and what they know. Write it in the second person ("You grew up in...").
+
+THE WORLD:
+{{WORLD}}
+
+{{PRIMER}}
+
+THE CHARACTER: {{NAME}}{{AGE}}
+Their card: {{SHEET}}
+
+Their persona (canon: never contradict it, never rename anyone, never change a fact in it):
+{{PERSONA}}
+{{VOICE}}
+{{HOME}}
+
+Write the dossier under these headings, in plain text (no markdown symbols), about 2000 characters in all:
+BACKGROUND: where they come from, how they came to fly TSFs, the life that led here.
+FAMILY AND HOME: who they have or had (only what the persona and home allow; invent modestly where nothing is given, and keep to the year 1998).
+HOW YOU THINK: their temperament, how they make decisions, what they do under pressure, how they cope with fear and loss.
+WHAT DRIVES YOU: their values, hopes, a private wish for after the war.
+FEARS AND FLAWS: concrete weaknesses, blind spots, bad habits.
+WHAT YOU KNOW: their real expertise (machines, tactics, the base, the war as people in 1998 know it).
+WHAT YOU DON'T KNOW: the limits: nothing after 1998, no secret knowledge of the BETA, no future events, no knowledge of other people's private lives beyond what the persona says.
+THE PEOPLE AROUND YOU: how they see the people named in the persona (only those; for the player's pilot, only what the persona says: you are still getting to know them).
+HABITS AND QUIRKS: small physical and everyday details (food, routines, a keepsake, a superstition).
+HOW YOU TALK: speech patterns in one or two lines, consistent with the persona and voice above.
+
+Rules: check every age and year against their birth year (the BETA landed at Kashgar in 1973, the Kyushu landing is this summer, 1998): never have them remember something from before they were old enough. Give relatives and friends distinct, less common given names (not Kenji, Aiko, Hiroshi, Yuki). No deaths, injuries or events that aren't in the persona; no romance with the player's pilot; everyone at this base flies the Type-77 Gekishin (F-4J: first generation on paper, but so many upgrade lines in by 1998 that it is quasi second-generation; old, reliable, the workhorse); no headsets, no internet or mobile phones; never mention the vending machine (the PEEPMASTER); nothing cartoonish. Grounded, specific and human. Output only the dossier.

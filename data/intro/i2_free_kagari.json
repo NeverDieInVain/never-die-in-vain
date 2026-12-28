@@ -1,0 +1,51 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_free_kagari. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "kagari",
+   "en": "So you're what they've sent me. I lead this flight, which means your mistakes land on my desk. If something's going wrong, tell me before it becomes everybody's problem.",
+   "ja": "あなたが来てくれた新入りね。この小隊は私が率いてるから、あなたのミスは私の机に回ってくるの。何か困ったら、みんなの問題になる前に私に言って。",
+   "vo": "i2_free_kagari_01",
+   "say": "あなたが来てくれたしんいりね。この小隊は私が率いてるから、あなたのミスは私のつくえに回ってくるの。何か困ったら、みんなの問題になる前に私に言って。"
+  },
+  {
+   "who": "kagari",
+   "en": "Here's something for free this afternoon. Everyone watches the street in front of them, and everyone gets shot from the corners. Check your corners.",
+   "ja": "午後のために、これはタダで教えてあげる。みんな正面の通りばかり見て、角から撃たれるの。角を確認して。",
+   "vo": "i2_free_kagari_02",
+   "say": "ごごのために、これはタダで教えてあげる。みんな正面の通りばかり見て、かどから撃たれるの。かどを確認して。"
+  },
+  {
+   "choice": [
+    {
+     "en": "Understood.",
+     "then": [
+      {
+       "who": "kagari",
+       "en": "Good. That already puts you ahead of Hayabusa.",
+       "ja": "よろしい。それだけでもう隼より上だよ。",
+       "vo": "i2_free_kagari_r_01",
+       "say": "よろしい。それだけでもうはやぶさより上だよ。"
+      }
+     ],
+     "ja": "了解です。",
+     "vo": "i2_me_05"
+    },
+    {
+     "en": "Do they really listen to you?",
+     "then": [
+      {
+       "who": "kagari",
+       "en": "They do when it counts. Ask me again after the simulator.",
+       "ja": "肝心な時はね。シミュレーターのあとで、もう一度聞いてみて。",
+       "vo": "i2_free_kagari_r_02",
+       "say": "肝心な時はね。しみゅれーたーのあとで、もう一度聞いてみて。"
+      }
+     ],
+     "ja": "みんな、本当に言うこと聞くの？",
+     "vo": "i2_me_06"
+    }
+   ]
+  }
+ ]
+}

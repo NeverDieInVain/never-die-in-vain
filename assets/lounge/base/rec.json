@@ -1,0 +1,323 @@
+{
+ "room": "rec",
+ "name": "REC ROOM",
+ "plan": "base",
+ "floor": [
+  [
+   2180.0,
+   -760.0,
+   900.0,
+   700.0
+  ]
+ ],
+ "props": [
+  {
+   "label": "TV",
+   "rect": [
+    2180.0,
+    -560.0,
+    50.0,
+    220.0
+   ],
+   "coll": [
+    2186.0,
+    -554.0,
+    38.0,
+    208.0
+   ]
+  },
+  {
+   "label": "coffee table",
+   "rect": [
+    2320.0,
+    -510.0,
+    60.0,
+    120.0
+   ],
+   "coll": [
+    2326.0,
+    -504.0,
+    48.0,
+    108.0
+   ]
+  },
+  {
+   "label": "sofa",
+   "rect": [
+    2430.0,
+    -555.0,
+    80.0,
+    210.0
+   ],
+   "coll": [
+    2436.0,
+    -549.0,
+    68.0,
+    198.0
+   ]
+  },
+  {
+   "label": "sofa",
+   "rect": [
+    2560.0,
+    -555.0,
+    80.0,
+    210.0
+   ],
+   "coll": [
+    2566.0,
+    -549.0,
+    68.0,
+    198.0
+   ]
+  },
+  {
+   "label": "card table",
+   "rect": [
+    2820.0,
+    -640.0,
+    110.0,
+    110.0
+   ],
+   "coll": [
+    2826.0,
+    -634.0,
+    98.0,
+    98.0
+   ]
+  },
+  {
+   "label": "card table",
+   "rect": [
+    2820.0,
+    -340.0,
+    110.0,
+    110.0
+   ],
+   "coll": [
+    2826.0,
+    -334.0,
+    98.0,
+    98.0
+   ]
+  },
+  {
+   "label": "bookcase",
+   "rect": [
+    2280.0,
+    -760.0,
+    180.0,
+    50.0
+   ],
+   "coll": [
+    2286.0,
+    -754.0,
+    168.0,
+    38.0
+   ]
+  },
+  {
+   "label": "plant",
+   "rect": [
+    2200.0,
+    -130.0,
+    50.0,
+    50.0
+   ],
+   "coll": [
+    2206.0,
+    -124.0,
+    38.0,
+    38.0
+   ]
+  },
+  {
+   "label": "plant",
+   "rect": [
+    3010.0,
+    -740.0,
+    50.0,
+    50.0
+   ],
+   "coll": [
+    3016.0,
+    -734.0,
+    38.0,
+    38.0
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    2470,
+    -520
+   ],
+   "face": 1.570796,
+   "group": "sofa",
+   "approach": null
+  },
+  {
+   "at": [
+    2470,
+    -450
+   ],
+   "face": 1.570796,
+   "group": "sofa",
+   "approach": null
+  },
+  {
+   "at": [
+    2470,
+    -380
+   ],
+   "face": 1.570796,
+   "group": "sofa",
+   "approach": null
+  },
+  {
+   "at": [
+    2600,
+    -520
+   ],
+   "face": 1.570796,
+   "group": "sofa",
+   "approach": null
+  },
+  {
+   "at": [
+    2600,
+    -450
+   ],
+   "face": 1.570796,
+   "group": "sofa",
+   "approach": null
+  },
+  {
+   "at": [
+    2600,
+    -380
+   ],
+   "face": 1.570796,
+   "group": "sofa",
+   "approach": null
+  },
+  {
+   "at": [
+    2875,
+    -665
+   ],
+   "face": 3.141593,
+   "group": "cards",
+   "approach": null
+  },
+  {
+   "at": [
+    2875,
+    -505
+   ],
+   "face": 0.0,
+   "group": "cards",
+   "approach": null
+  },
+  {
+   "at": [
+    2795,
+    -585
+   ],
+   "face": -1.570796,
+   "group": "cards",
+   "approach": null
+  },
+  {
+   "at": [
+    2955,
+    -585
+   ],
+   "face": 1.570796,
+   "group": "cards",
+   "approach": null
+  },
+  {
+   "at": [
+    2875,
+    -365
+   ],
+   "face": 3.141593,
+   "group": "cards",
+   "approach": null
+  },
+  {
+   "at": [
+    2875,
+    -205
+   ],
+   "face": 0.0,
+   "group": "cards",
+   "approach": null
+  },
+  {
+   "at": [
+    2795,
+    -285
+   ],
+   "face": -1.570796,
+   "group": "cards",
+   "approach": null
+  },
+  {
+   "at": [
+    2955,
+    -285
+   ],
+   "face": 1.570796,
+   "group": "cards",
+   "approach": null
+  }
+ ],
+ "stands": [],
+ "uses": [],
+ "doors": [
+  {
+   "id": "offices",
+   "label": "CORRIDOR",
+   "side": "S",
+   "kind": "front",
+   "dir": [
+    0,
+    1
+   ],
+   "face": null,
+   "gate": [
+    2478.0,
+    -90.0,
+    184.0,
+    120.0
+   ],
+   "trigger": [
+    2438.0,
+    -130.0,
+    264.0,
+    200.0
+   ],
+   "heavy": false,
+   "to": "offices",
+   "to_door": "rec"
+  }
+ ],
+ "spawns": [
+  [
+   2570,
+   -140
+  ]
+ ],
+ "keep_clear": [],
+ "points": {},
+ "image": [
+  2140.0,
+  -1060.0,
+  980.0,
+  1040.0
+ ],
+ "tex": "res://assets/lounge/base/blank.png"
+}

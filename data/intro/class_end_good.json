@@ -1,0 +1,23 @@
+{
+ "_doc": "The intro (scripts/intro.gd): class_end_good. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "who": "yashiro",
+   "en": "Very good. Tsuiki did its job. Shigure, it looks like you have some competition.",
+   "ja": "とてもよくできました。築城はちゃんと仕事をしたみたいね。時雨さん、ライバルができたわよ。",
+   "vo": "in_class_end_good_01"
+  },
+  {
+   "who": "shigure",
+   "en": "...I-I'll study harder.",
+   "ja": "……も、もっと勉強します。",
+   "vo": "in_class_end_good_02"
+  },
+  {
+   "who": "yashiro",
+   "en": "Everyone else: what you know in this room is worth nothing if it isn't still there when you're scared. Boring pilots come home. Be boring tomorrow. Dismissed.",
+   "ja": "ほかのみんなも。この部屋で知っていることは、怖いときにも残っていなければ意味がない。退屈なパイロットほど帰ってくる。明日は退屈でいなさい。解散。",
+   "vo": "in_class_end_good_03"
+  }
+ ]
+}

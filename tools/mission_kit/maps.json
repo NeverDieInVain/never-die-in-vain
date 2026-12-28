@@ -1,0 +1,1315 @@
+{
+	"asagiri": {
+		"locations": {
+			"base": {
+				"m": [
+					-5800.0,
+					9000.0
+				],
+				"name": "base"
+			},
+			"beta_1": {
+				"m": [
+					-4000.0,
+					-15800.0
+				],
+				"name": "beta_1"
+			},
+			"beta_2": {
+				"m": [
+					-13500.0,
+					-15500.0
+				],
+				"name": "beta_2"
+			},
+			"extract_1": {
+				"m": [
+					-6250.0,
+					8600.0
+				],
+				"name": "extract_1"
+			},
+			"extract_2": {
+				"m": [
+					-7600.0,
+					1600.0
+				],
+				"name": "extract_2"
+			},
+			"extract_3": {
+				"m": [
+					12000.0,
+					1700.0
+				],
+				"name": "extract_3"
+			},
+			"front_1": {
+				"m": [
+					-12600.0,
+					-4000.0
+				],
+				"name": "front_1"
+			},
+			"front_2": {
+				"m": [
+					-7800.0,
+					-4500.0
+				],
+				"name": "front_2"
+			},
+			"front_3": {
+				"m": [
+					-3100.0,
+					-4300.0
+				],
+				"name": "front_3"
+			},
+			"front_4": {
+				"m": [
+					2400.0,
+					-4200.0
+				],
+				"name": "front_4"
+			},
+			"front_5": {
+				"m": [
+					4300.0,
+					-5000.0
+				],
+				"name": "front_5"
+			},
+			"help_1": {
+				"m": [
+					-2000.0,
+					-11400.0
+				],
+				"name": "help_1"
+			},
+			"help_2": {
+				"m": [
+					-500.0,
+					1500.0
+				],
+				"name": "help_2"
+			},
+			"help_3": {
+				"m": [
+					6900.0,
+					10900.0
+				],
+				"name": "help_3"
+			},
+			"help_4": {
+				"m": [
+					4300.0,
+					900.0
+				],
+				"name": "help_4"
+			},
+			"laser_1": {
+				"m": [
+					600.0,
+					-9600.0
+				],
+				"name": "laser_1"
+			},
+			"laser_2": {
+				"m": [
+					-11300.0,
+					-9300.0
+				],
+				"name": "laser_2"
+			},
+			"laser_3": {
+				"m": [
+					-4500.0,
+					-14500.0
+				],
+				"name": "laser_3"
+			},
+			"overwatch_1": {
+				"m": [
+					-7800.0,
+					-4900.0
+				],
+				"name": "overwatch_1"
+			},
+			"overwatch_2": {
+				"m": [
+					4300.0,
+					-5300.0
+				],
+				"name": "overwatch_2"
+			},
+			"pad": {
+				"m": [
+					-6250.0,
+					8600.0
+				],
+				"name": "pad"
+			},
+			"push_a_1": {
+				"m": [
+					-11300.0,
+					-7000.0
+				],
+				"name": "push_a_1"
+			},
+			"push_a_2": {
+				"m": [
+					-11300.0,
+					-9300.0
+				],
+				"name": "push_a_2"
+			},
+			"push_a_3": {
+				"m": [
+					-12500.0,
+					-13500.0
+				],
+				"name": "push_a_3"
+			},
+			"push_b_1": {
+				"m": [
+					-3300.0,
+					-6500.0
+				],
+				"name": "push_b_1"
+			},
+			"push_b_2": {
+				"m": [
+					-2600.0,
+					-9500.0
+				],
+				"name": "push_b_2"
+			},
+			"push_b_3": {
+				"m": [
+					-2000.0,
+					-12500.0
+				],
+				"name": "push_b_3"
+			},
+			"push_c_1": {
+				"m": [
+					4300.0,
+					-6200.0
+				],
+				"name": "push_c_1"
+			},
+			"push_c_2": {
+				"m": [
+					2400.0,
+					-8600.0
+				],
+				"name": "push_c_2"
+			},
+			"push_c_3": {
+				"m": [
+					600.0,
+					-9600.0
+				],
+				"name": "push_c_3"
+			},
+			"resupply_air": {
+				"m": [
+					-6250.0,
+					9300.0
+				],
+				"name": "resupply_air"
+			},
+			"safe_1": {
+				"m": [
+					-3000.0,
+					-2800.0
+				],
+				"name": "safe_1"
+			},
+			"start_1": {
+				"m": [
+					-6250.0,
+					8600.0
+				],
+				"name": "start_1"
+			}
+		},
+		"name": "Asagiri Basin"
+	},
+	"ashfall": {
+		"locations": {
+			"monument": {
+				"m": [
+					0.0,
+					0.0
+				],
+				"name": "monument"
+			},
+			"start_1": {
+				"m": [
+					0.0,
+					1320.0
+				],
+				"name": "start_1"
+			},
+			"start_2": {
+				"m": [
+					-2650.0,
+					0.0
+				],
+				"name": "start_2"
+			}
+		},
+		"name": "Ashfall"
+	},
+	"city_lab": {
+		"locations": {
+			"lab_start": {
+				"m": [
+					0.0,
+					-330.0
+				],
+				"name": "lab_start"
+			}
+		},
+		"name": "City Lab"
+	},
+	"coast": {
+		"locations": {
+			"base": {
+				"m": [
+					1950.0,
+					10150.0
+				],
+				"name": "base"
+			},
+			"beta_1": {
+				"m": [
+					-3000.0,
+					-10500.0
+				],
+				"name": "beta_1"
+			},
+			"beta_2": {
+				"m": [
+					-8800.0,
+					-5600.0
+				],
+				"name": "beta_2"
+			},
+			"extract_1": {
+				"m": [
+					1580.0,
+					9800.0
+				],
+				"name": "extract_1"
+			},
+			"extract_2": {
+				"m": [
+					-5600.0,
+					3100.0
+				],
+				"name": "extract_2"
+			},
+			"extract_3": {
+				"m": [
+					3000.0,
+					5500.0
+				],
+				"name": "extract_3"
+			},
+			"front_1": {
+				"m": [
+					-8000.0,
+					-1600.0
+				],
+				"name": "front_1"
+			},
+			"front_2": {
+				"m": [
+					-5000.0,
+					-1200.0
+				],
+				"name": "front_2"
+			},
+			"front_3": {
+				"m": [
+					-2000.0,
+					-800.0
+				],
+				"name": "front_3"
+			},
+			"front_4": {
+				"m": [
+					1200.0,
+					-900.0
+				],
+				"name": "front_4"
+			},
+			"front_5": {
+				"m": [
+					3600.0,
+					-1200.0
+				],
+				"name": "front_5"
+			},
+			"help_1": {
+				"m": [
+					-3100.0,
+					-4100.0
+				],
+				"name": "help_1"
+			},
+			"help_2": {
+				"m": [
+					4800.0,
+					-2700.0
+				],
+				"name": "help_2"
+			},
+			"help_3": {
+				"m": [
+					600.0,
+					-1700.0
+				],
+				"name": "help_3"
+			},
+			"landing_1": {
+				"m": [
+					-5200.0,
+					-6400.0
+				],
+				"name": "landing_1"
+			},
+			"landing_2": {
+				"m": [
+					-1800.0,
+					-6550.0
+				],
+				"name": "landing_2"
+			},
+			"landing_3": {
+				"m": [
+					1300.0,
+					-6350.0
+				],
+				"name": "landing_3"
+			},
+			"landing_4": {
+				"m": [
+					5100.0,
+					-6900.0
+				],
+				"name": "landing_4"
+			},
+			"laser_1": {
+				"m": [
+					-5600.0,
+					-5950.0
+				],
+				"name": "laser_1"
+			},
+			"laser_2": {
+				"m": [
+					-2000.0,
+					-6100.0
+				],
+				"name": "laser_2"
+			},
+			"laser_3": {
+				"m": [
+					1100.0,
+					-5950.0
+				],
+				"name": "laser_3"
+			},
+			"laser_4": {
+				"m": [
+					-10500.0,
+					-5500.0
+				],
+				"name": "laser_4"
+			},
+			"overwatch_1": {
+				"m": [
+					-13800.0,
+					-5600.0
+				],
+				"name": "overwatch_1"
+			},
+			"overwatch_2": {
+				"m": [
+					11500.0,
+					-5900.0
+				],
+				"name": "overwatch_2"
+			},
+			"pad": {
+				"m": [
+					1580.0,
+					9800.0
+				],
+				"name": "pad"
+			},
+			"push_a_1": {
+				"m": [
+					-6000.0,
+					-2600.0
+				],
+				"name": "push_a_1"
+			},
+			"push_a_2": {
+				"m": [
+					-6600.0,
+					-4300.0
+				],
+				"name": "push_a_2"
+			},
+			"push_a_3": {
+				"m": [
+					-5600.0,
+					-5600.0
+				],
+				"name": "push_a_3"
+			},
+			"push_b_1": {
+				"m": [
+					-1500.0,
+					-2400.0
+				],
+				"name": "push_b_1"
+			},
+			"push_b_2": {
+				"m": [
+					-2500.0,
+					-4300.0
+				],
+				"name": "push_b_2"
+			},
+			"push_b_3": {
+				"m": [
+					-1900.0,
+					-5800.0
+				],
+				"name": "push_b_3"
+			},
+			"push_c_1": {
+				"m": [
+					2200.0,
+					-2600.0
+				],
+				"name": "push_c_1"
+			},
+			"push_c_2": {
+				"m": [
+					1500.0,
+					-4300.0
+				],
+				"name": "push_c_2"
+			},
+			"push_c_3": {
+				"m": [
+					1100.0,
+					-5600.0
+				],
+				"name": "push_c_3"
+			},
+			"safe_1": {
+				"m": [
+					-2000.0,
+					-2300.0
+				],
+				"name": "safe_1"
+			},
+			"start_1": {
+				"m": [
+					1580.0,
+					9800.0
+				],
+				"name": "start_1"
+			},
+			"start_2": {
+				"m": [
+					-5600.0,
+					3100.0
+				],
+				"name": "start_2"
+			},
+			"test_deep": {
+				"m": [
+					-1700.0,
+					-8000.0
+				],
+				"name": "test_deep"
+			},
+			"test_dunes": {
+				"m": [
+					-1900.0,
+					-6230.0
+				],
+				"name": "test_dunes"
+			}
+		},
+		"name": "Hamanoura Coast"
+	},
+	"corridor": {
+		"locations": {},
+		"name": "Corridor"
+	},
+	"dustbowl": {
+		"locations": {},
+		"name": "Dustbowl"
+	},
+	"dustbowl_flat": {
+		"locations": {},
+		"name": "Dustbowl Flat"
+	},
+	"hive": {
+		"locations": {
+			"extract_1": {
+				"m": [
+					1500.0,
+					15200.0
+				],
+				"name": "extract_1"
+			},
+			"front_1": {
+				"m": [
+					-4000.0,
+					12600.0
+				],
+				"name": "front_1"
+			},
+			"front_2": {
+				"m": [
+					0.0,
+					12300.0
+				],
+				"name": "front_2"
+			},
+			"front_3": {
+				"m": [
+					4000.0,
+					12600.0
+				],
+				"name": "front_3"
+			},
+			"laser_1": {
+				"m": [
+					0.0,
+					-1900.0
+				],
+				"name": "laser_1"
+			},
+			"laser_2": {
+				"m": [
+					1650.0,
+					950.0
+				],
+				"name": "laser_2"
+			},
+			"laser_3": {
+				"m": [
+					-1650.0,
+					950.0
+				],
+				"name": "laser_3"
+			},
+			"laser_4": {
+				"m": [
+					3200.0,
+					3600.0
+				],
+				"name": "laser_4"
+			},
+			"laser_5": {
+				"m": [
+					-3400.0,
+					3300.0
+				],
+				"name": "laser_5"
+			},
+			"laser_6": {
+				"m": [
+					2600.0,
+					3900.0
+				],
+				"name": "laser_6"
+			},
+			"monument": {
+				"m": [
+					0.0,
+					0.0
+				],
+				"name": "monument"
+			},
+			"start_1": {
+				"m": [
+					0.0,
+					14600.0
+				],
+				"name": "start_1"
+			},
+			"start_2": {
+				"m": [
+					-14700.0,
+					5600.0
+				],
+				"name": "start_2"
+			}
+		},
+		"name": "Hive perimeter"
+	},
+	"hive_naval": {
+		"locations": {
+			"beach": {
+				"m": [
+					0.0,
+					8000.0
+				],
+				"name": "beach"
+			},
+			"extract_1": {
+				"m": [
+					1500.0,
+					14500.0
+				],
+				"name": "extract_1"
+			},
+			"fleet": {
+				"m": [
+					0.0,
+					12500.0
+				],
+				"name": "fleet"
+			},
+			"front_1": {
+				"m": [
+					-4000.0,
+					5300.0
+				],
+				"name": "front_1"
+			},
+			"front_2": {
+				"m": [
+					0.0,
+					5300.0
+				],
+				"name": "front_2"
+			},
+			"front_3": {
+				"m": [
+					4000.0,
+					5300.0
+				],
+				"name": "front_3"
+			},
+			"laser_1": {
+				"m": [
+					0.0,
+					-1900.0
+				],
+				"name": "laser_1"
+			},
+			"laser_2": {
+				"m": [
+					1650.0,
+					950.0
+				],
+				"name": "laser_2"
+			},
+			"laser_3": {
+				"m": [
+					-1650.0,
+					950.0
+				],
+				"name": "laser_3"
+			},
+			"laser_4": {
+				"m": [
+					3200.0,
+					3600.0
+				],
+				"name": "laser_4"
+			},
+			"laser_5": {
+				"m": [
+					-3400.0,
+					3300.0
+				],
+				"name": "laser_5"
+			},
+			"laser_6": {
+				"m": [
+					2600.0,
+					3900.0
+				],
+				"name": "laser_6"
+			},
+			"monument": {
+				"m": [
+					0.0,
+					0.0
+				],
+				"name": "monument"
+			},
+			"start_1": {
+				"m": [
+					0.0,
+					14000.0
+				],
+				"name": "start_1"
+			},
+			"start_2": {
+				"m": [
+					-14700.0,
+					5600.0
+				],
+				"name": "start_2"
+			}
+		},
+		"name": "Hive Coast"
+	},
+	"kitayama": {
+		"locations": {
+			"front.approach": {
+				"m": [
+					-600.0,
+					2700.0
+				],
+				"name": "Rear approach"
+			},
+			"front.assault": {
+				"m": [
+					-200.0,
+					-400.0
+				],
+				"name": "Near assault position"
+			},
+			"front.assault_far": {
+				"m": [
+					-300.0,
+					-2600.0
+				],
+				"name": "Far assault position"
+			},
+			"front.c": {
+				"m": [
+					-300.0,
+					1950.0
+				],
+				"name": "Nakamura Line"
+			},
+			"front.cross": {
+				"m": [
+					-500.0,
+					1100.0
+				],
+				"name": "Front crossing"
+			},
+			"front.hold": {
+				"m": [
+					700.0,
+					1900.0
+				],
+				"name": "Eastern hold position"
+			},
+			"push.east.0": {
+				"m": [
+					1400.0,
+					-2300.0
+				],
+				"name": "Eastern approach"
+			},
+			"push.valley.0": {
+				"m": [
+					-700.0,
+					-1600.0
+				],
+				"name": "Valley approach"
+			},
+			"push.west.0": {
+				"m": [
+					-2700.0,
+					-1900.0
+				],
+				"name": "Western approach"
+			},
+			"route.road_gap": {
+				"m": [
+					450.0,
+					2250.0
+				],
+				"name": "Valley road gap",
+				"source": "proposed"
+			},
+			"route.south_bend": {
+				"m": [
+					350.0,
+					2800.0
+				],
+				"name": "South of the rise",
+				"source": "proposed"
+			},
+			"start.farp": {
+				"m": [
+					-250.0,
+					3900.0
+				],
+				"name": "FARP Kamiyama"
+			},
+			"start.pad": {
+				"m": [
+					2000.0,
+					11800.0
+				],
+				"name": "Kitayama Forward Airfield"
+			},
+			"start.post": {
+				"m": [
+					-3950.0,
+					4400.0
+				],
+				"name": "Hill 512"
+			}
+		},
+		"name": "Kitayama Valley"
+	},
+	"kunihara": {
+		"locations": {
+			"extract_1": {
+				"m": [
+					1500.0,
+					15200.0
+				],
+				"name": "extract_1"
+			},
+			"overwatch_bench": {
+				"m": [
+					6100.0,
+					-300.0
+				],
+				"name": "overwatch_bench"
+			},
+			"overwatch_west": {
+				"m": [
+					-2980.0,
+					900.0
+				],
+				"name": "overwatch_west"
+			},
+			"pad": {
+				"m": [
+					-300.0,
+					14500.0
+				],
+				"name": "pad"
+			},
+			"start_1": {
+				"m": [
+					-300.0,
+					14500.0
+				],
+				"name": "start_1"
+			}
+		},
+		"name": "Kunihara"
+	},
+	"sakaigawa": {
+		"locations": {
+			"beta_1": {
+				"m": [
+					-13500.0,
+					0.0
+				],
+				"name": "beta_1"
+			},
+			"extract_1": {
+				"m": [
+					2700.0,
+					-900.0
+				],
+				"name": "extract_1"
+			},
+			"front_1": {
+				"m": [
+					450.0,
+					5000.0
+				],
+				"name": "front_1"
+			},
+			"front_2": {
+				"m": [
+					275.0,
+					0.0
+				],
+				"name": "front_2"
+			},
+			"front_3": {
+				"m": [
+					50.0,
+					-5000.0
+				],
+				"name": "front_3"
+			},
+			"laser_1": {
+				"m": [
+					-5200.0,
+					3300.0
+				],
+				"name": "laser_1"
+			},
+			"laser_2": {
+				"m": [
+					-7600.0,
+					-900.0
+				],
+				"name": "laser_2"
+			},
+			"laser_3": {
+				"m": [
+					-5400.0,
+					-3600.0
+				],
+				"name": "laser_3"
+			},
+			"laser_4": {
+				"m": [
+					-8600.0,
+					2900.0
+				],
+				"name": "laser_4"
+			},
+			"overwatch_radar": {
+				"m": [
+					2300.0,
+					2500.0
+				],
+				"name": "overwatch_radar"
+			},
+			"pad": {
+				"m": [
+					12400.0,
+					-2600.0
+				],
+				"name": "pad"
+			},
+			"start_1": {
+				"m": [
+					12400.0,
+					-2600.0
+				],
+				"name": "start_1"
+			}
+		},
+		"name": "Sakaigawa Line"
+	},
+	"sado": {
+		"locations": {
+			"east_link": {
+				"m": [
+					710.0,
+					610.0
+				],
+				"name": "EAST LINK"
+			},
+			"extract_1": {
+				"m": [
+					3850.0,
+					-4670.0
+				],
+				"name": "RYOTSU 1"
+			},
+			"extract_2": {
+				"m": [
+					4600.0,
+					-4670.0
+				],
+				"name": "RYOTSU 2"
+			},
+			"extract_3": {
+				"m": [
+					5350.0,
+					-4670.0
+				],
+				"name": "RYOTSU 3"
+			},
+			"fly_city": {
+				"m": [
+					-4828.0,
+					3321.0
+				],
+				"name": "MANO AVENUES"
+			},
+			"fly_port": {
+				"m": [
+					2840.0,
+					-4500.0
+				],
+				"name": "RYOTSU TOWN"
+			},
+			"fly_retreat": {
+				"m": [
+					-2210.0,
+					-230.0
+				],
+				"name": "SHELTER ROAD"
+			},
+			"fly_walls": {
+				"m": [
+					-6028.0,
+					4221.0
+				],
+				"name": "BAY OVERFLIGHT"
+			},
+			"front_1": {
+				"m": [
+					-6204.0,
+					3103.0
+				],
+				"name": "OUTER WALL 1 / DECK"
+			},
+			"front_2": {
+				"m": [
+					-5604.0,
+					3903.0
+				],
+				"name": "OUTER WALL 2 / DECK"
+			},
+			"front_3": {
+				"m": [
+					-5004.0,
+					4703.0
+				],
+				"name": "OUTER WALL 3 / DECK"
+			},
+			"front_4": {
+				"m": [
+					-5640.0,
+					2680.0
+				],
+				"name": "INNER WALL 1 / DECK"
+			},
+			"front_5": {
+				"m": [
+					-5040.0,
+					3480.0
+				],
+				"name": "INNER WALL 2 / DECK"
+			},
+			"front_6": {
+				"m": [
+					-4440.0,
+					4280.0
+				],
+				"name": "INNER WALL 3 / DECK"
+			},
+			"help_1": {
+				"m": [
+					-2200.0,
+					-700.0
+				],
+				"name": "KINPOKU SHELTER"
+			},
+			"help_2": {
+				"m": [
+					2500.0,
+					-2410.0
+				],
+				"name": "LAST LINE"
+			},
+			"landing_1": {
+				"m": [
+					-6888.0,
+					2741.0
+				],
+				"name": "MANO BEACH 1"
+			},
+			"landing_2": {
+				"m": [
+					-5868.0,
+					4101.0
+				],
+				"name": "MANO BEACH 2"
+			},
+			"landing_3": {
+				"m": [
+					-4848.0,
+					5461.0
+				],
+				"name": "MANO BEACH 3"
+			},
+			"mano_centre": {
+				"m": [
+					-3900.0,
+					2625.0
+				],
+				"name": "MANO CROSSROADS"
+			},
+			"mano_east": {
+				"m": [
+					-2000.0,
+					3075.0
+				],
+				"name": "KAMO EXIT"
+			},
+			"mano_main": {
+				"m": [
+					-2900.0,
+					1875.0
+				],
+				"name": "EXPRESSWAY EXIT"
+			},
+			"mano_west": {
+				"m": [
+					-3800.0,
+					675.0
+				],
+				"name": "SHELTER EXIT"
+			},
+			"orchard": {
+				"m": [
+					-1590.0,
+					-930.0
+				],
+				"name": "ORCHARD TURN"
+			},
+			"port_gate": {
+				"m": [
+					2500.0,
+					-3000.0
+				],
+				"name": "RYOTSU SOUTH GATE"
+			},
+			"quay_road": {
+				"m": [
+					3500.0,
+					-4500.0
+				],
+				"name": "FERRY APPROACH"
+			},
+			"recovery": {
+				"m": [
+					4030.0,
+					-4400.0
+				],
+				"name": "RECOVERY PAD"
+			},
+			"reserve_pad": {
+				"m": [
+					-35.0,
+					3350.0
+				],
+				"name": "RESERVE PAD"
+			},
+			"shore_turn": {
+				"m": [
+					4210.0,
+					830.0
+				],
+				"name": "LAKESHORE TURN"
+			}
+		},
+		"name": "Sado Island"
+	},
+	"seawall": {
+		"locations": {
+			"beach_c": {
+				"m": [
+					0.0,
+					-9400.0
+				],
+				"name": "beach_c"
+			},
+			"evac_watch": {
+				"m": [
+					260.0,
+					-7150.0
+				],
+				"name": "evac_watch"
+			},
+			"lift_pad": {
+				"m": [
+					7860.0,
+					-13125.0
+				],
+				"name": "lift_pad"
+			},
+			"start_1": {
+				"m": [
+					0.0,
+					-3000.0
+				],
+				"name": "start_1"
+			},
+			"start_tubes": {
+				"m": [
+					8340.0,
+					-13125.0
+				],
+				"name": "start_tubes"
+			},
+			"wall_top": {
+				"m": [
+					0.0,
+					-8800.0
+				],
+				"name": "wall_top"
+			}
+		},
+		"name": "The Seawall"
+	},
+	"takane": {
+		"locations": {
+			"extract_1": {
+				"m": [
+					3000.0,
+					15600.0
+				],
+				"name": "extract_1"
+			},
+			"laser_1": {
+				"m": [
+					-500.0,
+					-5400.0
+				],
+				"name": "laser_1"
+			},
+			"laser_2": {
+				"m": [
+					-6200.0,
+					-2600.0
+				],
+				"name": "laser_2"
+			},
+			"laser_3": {
+				"m": [
+					2500.0,
+					-8600.0
+				],
+				"name": "laser_3"
+			},
+			"laser_4": {
+				"m": [
+					-8000.0,
+					-8300.0
+				],
+				"name": "laser_4"
+			},
+			"overwatch_takane": {
+				"m": [
+					5450.0,
+					-2300.0
+				],
+				"name": "overwatch_takane"
+			},
+			"start_1": {
+				"m": [
+					-1500.0,
+					15400.0
+				],
+				"name": "start_1"
+			}
+		},
+		"name": "Takane"
+	}
+}

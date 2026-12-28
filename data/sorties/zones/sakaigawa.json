@@ -1,0 +1,698 @@
+{
+ "_doc": "Places by ROLE for the modular sorties on THE SAKAIGAWA LINE (data/zones/sakaigawa.json). Written by tools/gen_sakaigawa.py (edit that and re-run it). The front runs north-south and faces WEST (front_dir [-1, 0]); the BETA come from the west. Coordinates: world metres, x east, z south.",
+ "zone": "sakaigawa",
+ "open": {"start": [2700, -900], "heading": [350, 0], "name": "FARP MINOSE", "map": "THE SAKAIGAWA LINE"},
+ "chaff_allowed": true,
+ "names": {
+  "front_name": "THE SAKAIGAWA LINE",
+  "front_name_ja": "境川防衛線",
+  "post_name": "RADAR HILL",
+  "farp_name": "FARP MINOSE",
+  "alt_name": "SENGEN",
+  "route_valley": "THE OLD NATIONAL ROAD",
+  "route_valley_ja": "旧国道ルート",
+  "route_east": "THE SOUTH PLAIN",
+  "route_east_ja": "南平野ルート",
+  "route_west": "THE NORTH PLAIN",
+  "route_west_ja": "北平野ルート"
+ },
+ "start": {
+  "pad": {
+   "x": 12400.0,
+   "z": -2600.0,
+   "yaw": 90.0,
+   "ground": true,
+   "home": "pad",
+   "name": "MINOSE FORWARD AIRFIELD",
+   "name_ja": "箕瀬前進飛行場"
+  },
+  "farp": {
+   "x": 2700.0,
+   "z": -900.0,
+   "yaw": 90.0,
+   "ground": true,
+   "home": "farp",
+   "name": "FARP MINOSE",
+   "name_ja": "箕瀬前進補給点"
+  }
+ },
+ "front": {
+  "line": [
+   [
+    55.0,
+    3400
+   ],
+   [
+    -23.0,
+    2550
+   ],
+   [
+    -100.0,
+    1700
+   ],
+   [
+    -38.0,
+    850
+   ],
+   [
+    25.0,
+    0
+   ],
+   [
+    88.0,
+    -850
+   ],
+   [
+    150.0,
+    -1700
+   ],
+   [
+    60.0,
+    -2550
+   ],
+   [
+    -30.0,
+    -3400
+   ]
+  ],
+  "front_dir": [
+   -1,
+   0
+  ],
+  "c": [
+   350,
+   0
+  ],
+  "cross": [
+   -500,
+   0
+  ],
+  "approach": [
+   1100,
+   -300
+  ],
+  "hold": [
+   300,
+   900
+  ],
+  "hold_watch": [
+   -700,
+   900
+  ],
+  "assault": [
+   -2000,
+   400
+  ],
+  "assault_far": [
+   -3500,
+   1100
+  ],
+  "_positions_doc": "THE LINE'S FORTIFICATIONS (LASERJAGD - THE LINE's defences \"positions\": role:front.positions; scripts/defences.gd prefabs): strongpoints close behind the trench, mortar batteries, heavy gun batteries and rocket batteries deeper, the sector command post by the national road.",
+  "positions": [
+   {
+    "prefab": "strongpoint",
+    "at": [
+     306.0,
+     4300
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "strongpoint",
+    "at": [
+     111.0,
+     2150
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "strongpoint",
+    "at": [
+     177.0,
+     250
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "strongpoint",
+    "at": [
+     272.0,
+     -2150
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "strongpoint",
+    "at": [
+     44.0,
+     -4300
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "mortar_battery",
+    "at": [
+     551.0,
+     3800
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "mortar_battery",
+    "at": [
+     375.0,
+     1500
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "mortar_battery",
+    "at": [
+     551.0,
+     -900
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "mortar_battery",
+    "at": [
+     451.0,
+     -3200
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "heavy_battery",
+    "at": [
+     838.0,
+     3000
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "heavy_battery",
+    "at": [
+     794.0,
+     700
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "heavy_battery",
+    "at": [
+     949.0,
+     -1900
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "heavy_battery",
+    "at": [
+     726.0,
+     -4000
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "rockets",
+    "at": [
+     1473.0,
+     2500
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "rockets",
+    "at": [
+     1547.0,
+     -300
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "rockets",
+    "at": [
+     1544.0,
+     -2700
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   },
+   {
+    "prefab": "command",
+    "at": [
+     640,
+     -420
+    ],
+    "front": [
+     -1,
+     0
+    ]
+   }
+  ],
+  "wide": {
+   "_doc": "the core is the line above, fully manned and deep; the flanks carry it on north and south, thinly held",
+   "core": [
+    [
+     55.0,
+     3400
+    ],
+    [
+     -23.0,
+     2550
+    ],
+    [
+     -100.0,
+     1700
+    ],
+    [
+     -38.0,
+     850
+    ],
+    [
+     25.0,
+     0
+    ],
+    [
+     88.0,
+     -850
+    ],
+    [
+     150.0,
+     -1700
+    ],
+    [
+     60.0,
+     -2550
+    ],
+    [
+     -30.0,
+     -3400
+    ]
+   ],
+   "left": [
+    [
+     55.0,
+     3400
+    ],
+    [
+     164.0,
+     4600
+    ],
+    [
+     118.0,
+     5800
+    ],
+    [
+     -6.0,
+     7000
+    ]
+   ],
+   "right": [
+    [
+     -30.0,
+     -3400
+    ],
+    [
+     -158.0,
+     -4600
+    ],
+    [
+     -129.0,
+     -5800
+    ],
+    [
+     -24.0,
+     -7000
+    ]
+   ],
+   "all": [
+    [
+     -6.0,
+     7000
+    ],
+    [
+     118.0,
+     5800
+    ],
+    [
+     164.0,
+     4600
+    ],
+    [
+     55.0,
+     3400
+    ],
+    [
+     -23.0,
+     2550
+    ],
+    [
+     -100.0,
+     1700
+    ],
+    [
+     -38.0,
+     850
+    ],
+    [
+     25.0,
+     0
+    ],
+    [
+     88.0,
+     -850
+    ],
+    [
+     150.0,
+     -1700
+    ],
+    [
+     60.0,
+     -2550
+    ],
+    [
+     -30.0,
+     -3400
+    ],
+    [
+     -158.0,
+     -4600
+    ],
+    [
+     -129.0,
+     -5800
+    ],
+    [
+     -24.0,
+     -7000
+    ]
+   ]
+  },
+  "name": "THE SAKAIGAWA LINE",
+  "name_ja": "境川防衛線"
+ },
+ "push": {
+  "valley": [
+   [
+    -1600,
+    -200
+   ],
+   [
+    -3200,
+    800
+   ],
+   [
+    -4800,
+    400
+   ]
+  ],
+  "east": [
+   [
+    -1900,
+    2400
+   ],
+   [
+    -3600,
+    3900
+   ],
+   [
+    -5000,
+    2700
+   ]
+  ],
+  "west": [
+   [
+    -1900,
+    -2600
+   ],
+   [
+    -3600,
+    -4100
+   ],
+   [
+    -5000,
+    -2500
+   ]
+  ]
+ },
+ "push_waves": {
+  "valley": [
+   [
+    -2200,
+    -100
+   ],
+   [
+    -3600,
+    700
+   ],
+   [
+    -4700,
+    200
+   ]
+  ],
+  "east": [
+   [
+    -2300,
+    2500
+   ],
+   [
+    -3900,
+    3700
+   ],
+   [
+    -4800,
+    2600
+   ]
+  ],
+  "west": [
+   [
+    -2300,
+    -2500
+   ],
+   [
+    -3900,
+    -3900
+   ],
+   [
+    -4800,
+    -2400
+   ]
+  ]
+ },
+ "nest_sites": [
+  {
+   "id": "plain",
+   "name": "NO MAN'S PLAIN",
+   "c": [
+    -6000,
+    0
+   ],
+   "groups": [
+    [
+     -5600,
+     1700
+    ],
+    [
+     -6500,
+     -300
+    ],
+    [
+     -5700,
+     -2000
+    ]
+   ],
+   "search": [
+    -5300,
+    0
+   ]
+  }
+ ],
+ "_horde_doc": "LASERJAGD - HORDE's wall here (role nest.h0..h7): two rows of four across no man's plain, h0..h3 the back row ~6.2 km out, h4..h7 the front row ~5.2 km out, packed as Kitayama's (2026-12-05); rx the depth (toward the line), rz the width along it.",
+ "horde": [
+  {
+   "c": [
+    -6200,
+    1550
+   ],
+   "rx": 500,
+   "rz": 800
+  },
+  {
+   "c": [
+    -6200,
+    250
+   ],
+   "rx": 500,
+   "rz": 800
+  },
+  {
+   "c": [
+    -6200,
+    -1050
+   ],
+   "rx": 500,
+   "rz": 800
+  },
+  {
+   "c": [
+    -6200,
+    -2350
+   ],
+   "rx": 500,
+   "rz": 800
+  },
+  {
+   "c": [
+    -5200,
+    1950
+   ],
+   "rx": 500,
+   "rz": 800
+  },
+  {
+   "c": [
+    -5200,
+    650
+   ],
+   "rx": 500,
+   "rz": 800
+  },
+  {
+   "c": [
+    -5200,
+    -650
+   ],
+   "rx": 500,
+   "rz": 800
+  },
+  {
+   "c": [
+    -5200,
+    -1950
+   ],
+   "rx": 500,
+   "rz": 800
+  }
+ ],
+ "horde_clusters": [
+  [
+   -5700,
+   1750
+  ],
+  [
+   -5750,
+   350
+  ],
+  [
+   -5650,
+   -950
+  ],
+  [
+   -5750,
+   -2200
+  ]
+ ],
+ "search_sector": {
+  "c": [
+   -6000,
+   0
+  ],
+  "r": 2800.0
+ },
+ "exit": {
+  "safe_line": [
+   -2400,
+   0
+  ],
+  "extract": [
+   -1500,
+   -200
+  ],
+  "extract_alt": [
+   -2700,
+   -6000
+  ],
+  "extract_alt_name": "SENGEN",
+  "divert_from": [
+   -3600,
+   -900
+  ]
+ },
+ "battery": {
+  "guns": [
+   6200,
+   600
+  ],
+  "rockets": [
+   3100,
+   -3300
+  ]
+ },
+ "rtb": {
+  "pad": [
+   [
+    1500,
+    -700
+   ],
+   [
+    9000,
+    -1500
+   ]
+  ],
+  "farp": [
+   [
+    1500,
+    -800
+   ]
+  ]
+ },
+ "_rtb_doc": "The way home from the front side, home itself not in it (rtb.<start>.out is it reversed: the way out)."
+}

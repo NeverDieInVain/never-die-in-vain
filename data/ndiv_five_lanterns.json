@@ -1,0 +1,620 @@
+{
+  "format": "ndiv.plan.1",
+  "title": "Five Lanterns at Sakaigawa",
+  "map": "sakaigawa",
+  "seed": 516,
+  "briefing": "Lantern lost its recovery truck by the river. All eight crews are fitting tracks by hand. Hold two Wick tanks for 26 s, then escort Lantern east through the pincers to Lock. Lose half of Wick and Match scrambles. Keep at least five Lantern tanks alive through arrival and 24 s of loading. The last lift leaves at six minutes. Fly Kite or Match (F-15), Moth (F-4), or watch from command.",
+  "start": {
+    "view": "spectator",
+    "takeover": [
+      "kite",
+      "moth",
+      "match"
+    ]
+  },
+  "groups": {
+    "lantern": {
+      "unit": "mbt",
+      "count": 8,
+      "at": [
+        -550,
+        -350
+      ],
+      "heading_deg": 90,
+      "spacing_m": 22,
+      "formation": "column",
+      "orders": [
+        {
+          "do": "wait",
+          "seconds": 26
+        },
+        {
+          "do": "move",
+          "to": [
+            305,
+            -350
+          ]
+        },
+        {
+          "do": "move",
+          "to": [
+            1450,
+            -425
+          ]
+        },
+        {
+          "do": "move",
+          "to": [
+            2450,
+            -480
+          ]
+        },
+        {
+          "do": "move",
+          "to": "extract_1"
+        }
+      ]
+    },
+    "wick": {
+      "unit": "mbt",
+      "count": 6,
+      "at": [
+        -585,
+        -535
+      ],
+      "heading_deg": 0,
+      "spacing_m": 55,
+      "formation": "line",
+      "orders": [
+        {
+          "do": "hold"
+        }
+      ]
+    },
+    "kite": {
+      "unit": "f15",
+      "count": 2,
+      "at": [
+        -800,
+        -560
+      ],
+      "heading_deg": 0,
+      "spacing_m": 100,
+      "formation": "line",
+      "orders": [
+        {
+          "do": "hold"
+        }
+      ],
+      "slots": {
+        "0": {
+          "pilot": "Petrel",
+          "skill": "veteran",
+          "policy": "guard",
+          "loadout": "GUNNER",
+          "pylons": "t87"
+        },
+        "1": {
+          "pilot": "Tern",
+          "skill": "regular",
+          "policy": "guard",
+          "loadout": "VANGUARD",
+          "pylons": "t87sword"
+        }
+      }
+    },
+    "moth": {
+      "unit": "f4",
+      "count": 2,
+      "at": [
+        250,
+        -480
+      ],
+      "heading_deg": 0,
+      "spacing_m": 130,
+      "formation": "line",
+      "orders": [
+        {
+          "do": "hold"
+        }
+      ],
+      "slots": {
+        "0": {
+          "pilot": "Smoke",
+          "skill": "veteran",
+          "policy": "guard",
+          "loadout": "GUNNER",
+          "pylons": "t87"
+        },
+        "1": {
+          "pilot": "Ash",
+          "skill": "regular",
+          "policy": "guard",
+          "loadout": "VANGUARD",
+          "pylons": "t87sword"
+        }
+      }
+    },
+    "match": {
+      "unit": "f15",
+      "count": 2,
+      "at": [
+        100,
+        -190
+      ],
+      "heading_deg": 270,
+      "spacing_m": 85,
+      "formation": "line",
+      "orders": [
+        {
+          "do": "move",
+          "to": [
+            60,
+            -540
+          ]
+        }
+      ],
+      "reserve": true,
+      "slots": {
+        "0": {
+          "pilot": "Coal",
+          "skill": "veteran",
+          "policy": "guard",
+          "loadout": "GUNNER",
+          "pylons": "t87"
+        },
+        "1": {
+          "pilot": "Flint",
+          "skill": "regular",
+          "policy": "guard",
+          "loadout": "VANGUARD",
+          "pylons": "t87sword"
+        }
+      }
+    },
+    "lock": {
+      "unit": "mbt",
+      "count": 4,
+      "at": [
+        2630,
+        -990
+      ],
+      "heading_deg": 0,
+      "spacing_m": 70,
+      "formation": "line",
+      "orders": [
+        {
+          "do": "hold"
+        }
+      ]
+    },
+    "tide": {
+      "unit": "beta_mixed",
+      "count": 190,
+      "at": [
+        -560,
+        -1050
+      ],
+      "heading_deg": 180,
+      "width_m": 350,
+      "formation": "front",
+      "orders": [
+        {
+          "do": "advance",
+          "to": [
+            -550,
+            -350
+          ]
+        }
+      ],
+      "reserve": false
+    },
+    "pursuit": {
+      "unit": "beta_mixed",
+      "count": 100,
+      "at": [
+        -475,
+        740
+      ],
+      "heading_deg": 30,
+      "width_m": 350,
+      "formation": "front",
+      "orders": [
+        {
+          "do": "advance",
+          "to": [
+            140,
+            -350
+          ]
+        }
+      ],
+      "reserve": true
+    },
+    "hook": {
+      "unit": "beta_mixed",
+      "count": 135,
+      "at": [
+        620,
+        -1720
+      ],
+      "heading_deg": 180,
+      "width_m": 350,
+      "formation": "front",
+      "orders": [
+        {
+          "do": "advance",
+          "to": [
+            680,
+            -385
+          ]
+        }
+      ],
+      "reserve": true
+    },
+    "spill": {
+      "unit": "beta_mixed",
+      "count": 135,
+      "at": [
+        1760,
+        740
+      ],
+      "heading_deg": 0,
+      "width_m": 350,
+      "formation": "front",
+      "orders": [
+        {
+          "do": "advance",
+          "to": [
+            1800,
+            -450
+          ]
+        }
+      ],
+      "reserve": true
+    },
+    "flood": {
+      "unit": "beta_mixed",
+      "count": 168,
+      "at": [
+        2650,
+        -2040
+      ],
+      "heading_deg": 180,
+      "width_m": 480,
+      "formation": "front",
+      "orders": [
+        {
+          "do": "advance",
+          "to": "extract_1"
+        }
+      ],
+      "reserve": true
+    },
+    "undertow": {
+      "unit": "beta_mixed",
+      "count": 48,
+      "at": [
+        3150,
+        -350
+      ],
+      "heading_deg": 326,
+      "width_m": 240,
+      "formation": "front",
+      "orders": [
+        {
+          "do": "advance",
+          "to": "extract_1"
+        }
+      ],
+      "reserve": true
+    }
+  },
+  "objectives": [
+    {
+      "id": "protect_wick",
+      "type": "protect",
+      "group": "wick",
+      "min_alive": 2,
+      "seconds": 26
+    }
+  ],
+  "events": [
+    {
+      "id": "stand",
+      "action": "stage",
+      "when": "time",
+      "text": "1  |  Repair stop. Keep two Wick tanks alive for 26 s while Lantern fits new tracks.",
+      "to": [
+        -585,
+        -535
+      ],
+      "cue": "defend",
+      "value": 0
+    },
+    {
+      "id": "broken",
+      "action": "lose",
+      "when": "loss",
+      "source": "lantern",
+      "value": 50,
+      "cue": "failure_line"
+    },
+    {
+      "id": "mayday",
+      "action": "spawn",
+      "when": "loss",
+      "source": "wick",
+      "value": 50,
+      "target": "match",
+      "cue": "reserve"
+    },
+    {
+      "id": "help",
+      "action": "move",
+      "when": "time",
+      "target": "match",
+      "to": [
+        1470,
+        -330
+      ],
+      "after": "mayday",
+      "value": 29
+    },
+    {
+      "id": "escort_home",
+      "action": "move",
+      "when": "time",
+      "value": 118,
+      "after": "help",
+      "target": "match",
+      "to": [
+        2690,
+        -670
+      ]
+    },
+    {
+      "id": "hits",
+      "action": "signal",
+      "when": "loss",
+      "source": "lantern",
+      "value": 12,
+      "cue": "convoy_hit"
+    },
+    {
+      "id": "ford",
+      "action": "stage",
+      "when": "protected",
+      "source": "wick",
+      "text": "2  |  Lantern rolls east. Repel the pincer from the south and keep five tanks on the road.",
+      "to": [
+        300,
+        -350
+      ],
+      "cue": "convoy_move"
+    },
+    {
+      "id": "deploy_pursuit",
+      "action": "spawn",
+      "when": "time",
+      "after": "ford",
+      "target": "pursuit",
+      "value": 0
+    },
+    {
+      "id": "pull_back",
+      "action": "withdraw",
+      "when": "time",
+      "target": "wick",
+      "to": [
+        70,
+        -475
+      ],
+      "after": "ford",
+      "value": 4
+    },
+    {
+      "id": "escort",
+      "action": "withdraw",
+      "when": "time",
+      "target": "kite",
+      "to": [
+        120,
+        -100
+      ],
+      "after": "ford",
+      "value": 8
+    },
+    {
+      "id": "cut",
+      "action": "stage",
+      "when": "enter",
+      "source": "lantern",
+      "point": [
+        300,
+        -350
+      ],
+      "radius": 165,
+      "after": "ford",
+      "text": "3  |  North flank. Moth, intercept the herd before it cuts the road.",
+      "cue": "north",
+      "to": [
+        620,
+        -825
+      ]
+    },
+    {
+      "id": "deploy_hook",
+      "action": "spawn",
+      "when": "time",
+      "after": "cut",
+      "target": "hook",
+      "value": 0
+    },
+    {
+      "id": "intercept",
+      "action": "move",
+      "when": "time",
+      "target": "moth",
+      "to": [
+        690,
+        -710
+      ],
+      "after": "cut",
+      "value": 0
+    },
+    {
+      "id": "follow",
+      "action": "move",
+      "when": "time",
+      "target": "kite",
+      "to": [
+        690,
+        -225
+      ],
+      "after": "cut",
+      "value": 0
+    },
+    {
+      "id": "switch",
+      "action": "stage",
+      "when": "enter",
+      "source": "lantern",
+      "point": [
+        1060,
+        -400
+      ],
+      "radius": 190,
+      "after": "cut",
+      "text": "4  |  South flank. Clear the turnoff. Get Lantern to the marked extraction point.",
+      "cue": "south",
+      "to": "extract_1"
+    },
+    {
+      "id": "deploy_spill",
+      "action": "spawn",
+      "when": "time",
+      "after": "switch",
+      "target": "spill",
+      "value": 0
+    },
+    {
+      "id": "sweep",
+      "action": "move",
+      "when": "time",
+      "target": "kite",
+      "to": [
+        1690,
+        -235
+      ],
+      "after": "switch",
+      "value": 0
+    },
+    {
+      "id": "cover",
+      "action": "move",
+      "when": "time",
+      "target": "moth",
+      "to": [
+        1870,
+        -770
+      ],
+      "after": "switch",
+      "value": 8
+    },
+    {
+      "id": "gate",
+      "action": "stage",
+      "when": "enter",
+      "source": "lantern",
+      "point": [
+        2180,
+        -460
+      ],
+      "radius": 210,
+      "after": "switch",
+      "text": "5  |  Reinforce Lock. Get five Lantern tanks to extraction and prepare for loading.",
+      "cue": "last_line",
+      "to": "extract_1"
+    },
+    {
+      "id": "deploy_flood",
+      "action": "spawn",
+      "when": "time",
+      "after": "gate",
+      "target": "flood",
+      "value": 0
+    },
+    {
+      "id": "close",
+      "action": "move",
+      "when": "time",
+      "target": "moth",
+      "to": [
+        2460,
+        -1100
+      ],
+      "after": "gate",
+      "value": 0
+    },
+    {
+      "id": "back",
+      "action": "move",
+      "when": "time",
+      "target": "kite",
+      "to": [
+        2750,
+        -900
+      ],
+      "after": "gate",
+      "value": 0
+    },
+    {
+      "id": "loading",
+      "action": "stage",
+      "when": "route",
+      "after": "gate",
+      "source": "lantern",
+      "to": "extract_1",
+      "text": "6  |  Loading. Stop the last herd coming from the southeast. Keep five Lantern tanks for 24 s.",
+      "cue": "evacuate"
+    },
+    {
+      "id": "last_push",
+      "action": "spawn",
+      "when": "time",
+      "value": 0,
+      "after": "loading",
+      "target": "undertow"
+    },
+    {
+      "id": "watch_east",
+      "action": "signal",
+      "when": "time",
+      "value": 4,
+      "after": "loading",
+      "cue": "east"
+    },
+    {
+      "id": "clear",
+      "action": "win",
+      "when": "time",
+      "after": "loading",
+      "value": 24,
+      "cue": "success_evac"
+    },
+    {
+      "id": "late",
+      "action": "signal",
+      "when": "time",
+      "value": 330,
+      "cue": "thirty"
+    },
+    {
+      "id": "missed",
+      "action": "lose",
+      "when": "time",
+      "value": 360,
+      "cue": "failure_time"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "format": "ndiv.variant.1", "title": "TAKANE: NOBODY GETS THROUGH", "author": "NDIV", "base": "open_takane", "zone": "takane", "grade": "B", "seed": 1,
+ "briefing": "Four unknown TSFs are coming down the basin, low and fast.\nThey don't answer on any channel. Stop them before they reach Kamioka.\nIf two of them get past you, we've lost.",
+ "_note": "Enemy TSFs (enemy_tsf). The first four fly a route and are gone at its end, so letting half of them get there loses (arrive with tsf:op_raiders). Two better ones wait as a reserve and come for the flight when two are down (tsf_spawn). The HUD counts how many are down (show), and shooting all six down wins (of: tsf is every group together). See OPERATIONS.md.",
+ "changes": {
+  "place": {"add": {
+    "line": {"kind": "start", "at": [-2600, 1200], "face": 0},
+    "raiders": {"kind": "enemy_tsf", "at": [1500, -9500], "count": 4, "class": "PILOT", "orders": "route", "route": [[-500, -5400], [-2600, -1200], [-3600, 3500]], "runs": false},
+    "escort": {"kind": "enemy_tsf", "at": [2500, -8600], "count": 2, "class": "VETERAN", "orders": "attack", "runs": false, "reserve": true},
+    "box": {"kind": "supply", "at": [-2450, 1300], "load": "rifles", "refill_s": 180}
+  }},
+  "events": [
+   {"id": "challenge", "when": {"reached": "deploy", "t": 5}, "do": [["objective", "STOP THE UNKNOWN TSFs"], ["mark", [-2600, -1200], "INTERCEPT", 600], ["say", "st_ic_cp_challenge"]]},
+   {"id": "weapons", "after": ["challenge"], "when": {"t": 20}, "do": [["urgent", "st_ic_cp_weapons"]]},
+   {"id": "second", "when": {"loss": {"of": "tsf:op_raiders", "pct": 50}}, "do": [["tsf_spawn", "op_escort"], ["say", "cp_op_second_group"]]},
+   {"id": "all_down", "show": "TSFs DOWN", "when": {"loss": {"of": "tsf", "pct": 100}}, "do": [["say", "st_ic_cp_clear"], ["win"]]},
+   {"id": "through", "when": {"arrive": {"of": "tsf:op_raiders", "pct": 50}}, "do": [["lose"]]}
+  ]
+ }}

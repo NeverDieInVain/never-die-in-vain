@@ -1,0 +1,35 @@
+{
+  "format": "ndiv.plan.1",
+  "scope": "Planning example for Godot Kitayama v3. Named sortie locations plus two proposed route marks. Unit options and orders are proposals.",
+  "map": "kitayama",
+  "terrain_version": 3,
+  "terrain_brief": "nakamura-terrain.json",
+  "coordinates": "Metres [east, south] in the local Godot map frame. Positive heading turns clockwise from north.",
+  "locations": {
+    "start.pad": {"name": "Kitayama Forward Airfield", "m": [2000, 11800]},
+    "start.farp": {"name": "FARP Kamiyama", "m": [-250, 3900]},
+    "start.post": {"name": "Hill 512", "m": [-3950, 4400]},
+    "front.approach": {"name": "Rear approach", "m": [-600, 2700]},
+    "route.south_bend": {"name": "South of the rise", "m": [350, 2800], "source": "proposed"},
+    "route.road_gap": {"name": "Valley road gap", "m": [450, 2250], "source": "proposed"},
+    "front.c": {"name": "Nakamura Line", "m": [-300, 1950]},
+    "front.hold": {"name": "Eastern hold position", "m": [700, 1900]},
+    "front.cross": {"name": "Front crossing", "m": [-500, 1100]},
+    "front.assault": {"name": "Near assault position", "m": [-200, -400]},
+    "front.assault_far": {"name": "Far assault position", "m": [-300, -2600]},
+    "push.valley.0": {"name": "Valley approach", "m": [-700, -1600]},
+    "push.east.0": {"name": "Eastern approach", "m": [1400, -2300]},
+    "push.west.0": {"name": "Western approach", "m": [-2700, -1900]}
+  },
+  "units": {
+    "mbt": {"name": "Type 9X main battle tank", "side": "allied", "class": "vehicle"},
+    "a10": {"name": "A-10 TSA", "side": "allied", "class": "walker"},
+    "f4": {"name": "F-4 TSF", "side": "allied", "class": "tsf"},
+    "f15": {"name": "F-15 TSF", "side": "allied", "class": "tsf"},
+    "beta_mixed": {"name": "Mixed BETA herd", "side": "beta", "class": "herd"}
+  },
+  "rules": {
+    "allied": {"formations": ["line", "column", "wedge"], "orders": ["move", "wait", "withdraw", "hold"]},
+    "beta": {"formations": ["cluster", "front", "column"], "orders": ["advance", "wait"]}
+  }
+}

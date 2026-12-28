@@ -1,0 +1,39 @@
+{
+ "format": "ndiv.variant.1",
+ "title": "Sado placement test",
+ "base": "sado_island",
+ "zone": "sado",
+ "grade": "B",
+ "seed": 42,
+ "changes": {
+  "weather": "clear",
+  "place": {
+   "add": {
+    "guard": {
+     "kind": "ally",
+     "type": "mbt",
+     "at": [
+      2500,
+      -2410
+     ],
+     "count": 2,
+     "orders": "hold"
+    }
+   }
+  },
+  "events": [
+   {
+    "id": "support",
+    "when": {
+     "t": 1
+    },
+    "do": [
+     [
+      "objective",
+      "COVER THE RYOTSU APPROACH"
+     ]
+    ]
+   }
+  ]
+ }
+}

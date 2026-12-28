@@ -1,0 +1,26 @@
+Trailer v4 battle cry, round 3 (2026-10-18). The Developer: no gaps, screamed very fast, the end hanging on the "AIIII".
+  ja 人間侮っていけないッ！   say (one breath, no commas / ellipsis): にんげんあなどっていけなァァァ…ァいッ！
+  tags [screaming] [fast] [in one breath] [defiant battle cry] [sustained / holding the final scream]
+  eleven_v3, stability 0, clean. record.mjs squeezes every inner silence to <= 0.05 s ("pace" [tempo, max_gap]).
+  Pass A (cry3_*): 7 voices x 6 takes, tempo 1.08 (Jessica, Tachibana, Laura, Morishita (Kurea), Sarah, Lily, Matilda).
+  Pass B (cry3b_*): the 5 best voices x 6 takes, no tempo change (the held vowel keeps its length), a longer written hold.
+  Script: tools/trailer/battlecry_v3.json; measuring: python tools/trailer/cry_gaps.py <takes>.
+
+Automatic gate first (tools/trailer/cry_gaps.py, a 10 ms loudness envelope; numbers in seconds):
+  rush = first sound to the start of the held vowel; hold = the closing vowel held within 10 dB of the take's peak;
+  gap = the longest silence (< -30 dB) before the hold. Rejected: gap > 0.12 (2 takes); hold < 1.3 (most takes:
+  v3 tends to clip the held vowel to ~1 s). 17 of 72 went to Gemini (labelled reel; gemini_scores.txt, reel_key.txt):
+  scored for speed / no gaps, the held "ai", pronunciation and conviction. 7 PASS, 10 REJECT.
+
+  file                        take                 len    rush   hold   gap    clip  Gemini (speed / ai / pron. / conviction)
+  1_tachibana_ja.wav          Tachibana, B take 2  3.78   1.35   2.13   0.04   0     10 / 10 / 9 / 10  "ideal shape: unbroken rush into an explosive, raw, desperate scream"
+  2_tachibana_ja_b.wav        Tachibana, A take 2  3.73   1.52   1.93   0.03   0     9 / 9 / 9 / 9     "deep chest voice, gritty defiant break"
+  3_tachibana_ja_c.wav        Tachibana, A take 6  3.51   1.34   1.72   0.03   0     9 / 9 / 9 / 9     "full-throated sustained scream with gravel"
+  4_cp-lily_ja.wav            Lily (CP), A take 6  2.99   1.45   1.38   0.03   0     8 / 8 / 9 / 8     "classic anime heroine, good sustain" (cleaner)
+  5_sarah_ja.wav              Sarah, B take 5      3.70   1.96   1.43   0.02   0     7 / 7 / 8 / 7     "aggressive; the tail goes into a wheeze a bit early"
+  6_tsukikage-jessica_ja.wav  Jessica, B take 5    3.78   1.93   1.47   0.04   0     7 / 7 / 9 / 7     "clean diction, a micro-pause before ikena"
+
+#1-3 meet the brief (rush ~1.3-1.5 s, hold 1.7-2.1 s). #4-6 are the best of the rest: their holds fall short of 1.5 s and
+#5-6 rush slower (1.9 s). Laura (Hayabusa) and Morishita didn't make it this round (slurred "mingen", or whiny).
+Every take is gap-free by construction (the squeeze), so the gap numbers are all under 0.05 s; no clipping anywhere.
+For the cut: #1 ends on the drop if it starts at 75.39 - 3.7 = ~71.7 s. The Developer picks the final take.

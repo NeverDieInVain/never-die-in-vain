@@ -1,0 +1,105 @@
+{
+ "title": "TRAILER STILL tank_face",
+ "about": "a Tank-class's face filling the frame, crawling at us",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "t1",
+   "kind": "tank",
+   "mid": 3,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 180,
+     "gait": "walk"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 60,
+   "area": [
+    80,
+    30
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -40
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -34
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    1.5,
+    2.2,
+    7
+   ],
+   "look": [
+    0,
+    2.4,
+    0
+   ],
+   "fov": 34,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    1.5,
+    2.2,
+    7
+   ],
+   "look": [
+    0,
+    2.4,
+    0
+   ],
+   "fov": 34,
+   "roll": 0
+  }
+ ]
+}

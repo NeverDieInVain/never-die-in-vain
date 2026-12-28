@@ -1,0 +1,26 @@
+{
+ "_doc": "The intro (scripts/intro.gd): wake_radio. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "Morning light through the curtains. The alarm clock has given up. On the desk, the radio murmurs."
+  },
+  {
+   "who": "radio",
+   "en": "...The government reports that the Kyushu defensive line continues to hold. Residents of Yamaguchi Prefecture are advised to stay alert for further evacuation notices.",
+   "ja": "……政府発表によりますと、九州防衛線は現在も維持されています。山口県内の住民の皆さんは、引き続き避難情報に注意してください。",
+   "vo": "in_wake_radio_01"
+  },
+  {
+   "who": "radio",
+   "en": "In other news, the army has announced that this year's autumn training courses will finish ahead of schedule. Cadets in their final term will be posted to frontline bases to complete their qualification.",
+   "ja": "続いて、陸軍は今年度の秋季訓練課程について、修了時期を繰り上げると発表しました。最終学期の訓練生は、前線基地に配属されたうえで課程を修了する予定です。",
+   "vo": "in_wake_radio_02"
+  },
+  {
+   "who": "mum",
+   "en": "Are you awake? Breakfast is ready! That bus isn't going to wait for you, you know!",
+   "ja": "起きてる？　ごはんできてるわよ！　バス、待ってくれないんだからね！",
+   "vo": "in_wake_radio_03"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "format": "ndiv.variant.1",
+ "title": "RESPAWN DARK TEST, A PROPER END",
+ "base": "open_coast",
+ "zone": "coast",
+ "grade": "B",
+ "seed": 1,
+ "changes": {
+  "respawns": 3,
+  "place": {
+   "add": {
+    "herd": {
+     "kind": "herd",
+     "at": [
+      2500,
+      -3000
+     ],
+     "count": 300
+    }
+   }
+  },
+  "events": [
+   {
+    "id": "orders",
+    "when": {
+     "reached": "deploy",
+     "t": 3
+    },
+    "do": [
+     [
+      "objective",
+      "TEST"
+     ]
+    ]
+   },
+   {
+    "id": "won",
+    "when": {
+     "reached": "deploy",
+     "t": 20
+    },
+    "do": [
+     [
+      "win"
+     ]
+    ]
+   }
+  ]
+ }
+}

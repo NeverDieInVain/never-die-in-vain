@@ -1,0 +1,1237 @@
+{
+ "_doc": "Trailer v16 cut (docs/trailer_plan_v16.md): v15's, with the street crowd and the briefing-room sit replaced by Hangar Four (PROLOGUE II): the bays, a machine walking out; the Fort-class death's music faded to -7 dB.",
+ "v5": [
+  "fleet",
+  "brief",
+  "lounge",
+  "carelev",
+  "cardeck",
+  "fleetbar",
+  "fleetnight",
+  "boot",
+  "hands",
+  "carlift",
+  "carchase",
+  "trdolly",
+  "trtele",
+  "trcrane",
+  "noetop",
+  "noechase",
+  "noedolly",
+  "noefp",
+  "stream4",
+  "sndhtele2",
+  "sndhunt",
+  "bladeside",
+  "bladeace",
+  "bladeorder",
+  "brwhip",
+  "brshld",
+  "brlow",
+  "dfront",
+  "woods"
+ ],
+ "mix": "v4",
+ "grid": {
+  "b0": 3.261,
+  "bar": 2.7742
+ },
+ "music_src": {
+  "ov": [
+   "music-inbox/01 - Overpowered.mp3",
+   "../../../music-inbox/01 - Overpowered.mp3"
+  ],
+  "nd": [
+   "audio/music/neverdieinvain2.mp3"
+  ]
+ },
+ "music": [
+  {
+   "src": "ov",
+   "from": 0.0,
+   "len": 121.89,
+   "fadein": 0.0,
+   "fadeout": 2.6,
+   "fadecurve": 1.0,
+   "fadeat": 117.24,
+   "floor": -7.0
+  },
+  {
+   "from": null,
+   "len": 3.0
+  },
+  {
+   "src": "nd",
+   "from": 14.0,
+   "len": 14.95,
+   "fadein": 0.9,
+   "fadeout": 2.6,
+   "fadecurve": 1.5,
+   "gain": 3.0
+  }
+ ],
+ "music_gain": -1.5,
+ "game_gain": -11.0,
+ "bg_gain": -3.0,
+ "fg_gain": -3.0,
+ "fg_duck": 0.0,
+ "bg_duck": -9.0,
+ "grade": "eq=contrast=1.07:saturation=0.9:gamma=0.97,colorbalance=rs=-0.03:gs=-0.01:bs=0.035:rh=0.045:gh=0.01:bh=-0.035",
+ "vignette": true,
+ "duck": [],
+ "cuts": [
+  [
+   "card",
+   "JAPAN  1998",
+   3.261,
+   {
+    "size": 72,
+    "fadein": 1.2,
+    "fadeout": 0.4,
+    "sub": "The BETA have reached the home islands."
+   }
+  ],
+  [
+   "shot",
+   "fleet",
+   0.6,
+   "@b1",
+   {
+    "fadein": 0.5
+   }
+  ],
+  [
+   "shot",
+   "brief",
+   29.6,
+   "@b1.5",
+   {
+    "zoom": 1.4,
+    "zx": 0.0,
+    "zy": 0.0,
+    "grade": "",
+    "vignette": false
+   }
+  ],
+  [
+   "shot",
+   "hgtour",
+   6.4,
+   "@b2.25",
+   {
+    "gain": -8.0
+   }
+  ],
+  [
+   "shot",
+   "boardpad",
+   4.29,
+   "@b3",
+   {}
+  ],
+  [
+   "shot",
+   "cardeck",
+   9.6,
+   "@b4",
+   {}
+  ],
+  [
+   "shot",
+   "minquay",
+   15.0,
+   "@b5",
+   {}
+  ],
+  [
+   "shot",
+   "hgdoor",
+   46.6,
+   "@b5.5",
+   {
+    "zoom": 1.12,
+    "zx": 0.4,
+    "zy": 0.5,
+    "gain": -6.0
+   }
+  ],
+  [
+   "shot",
+   "ljtrenchguns",
+   17.5,
+   "@b6",
+   {
+    "zoom": 1.2,
+    "zx": 0.4,
+    "zy": 0.85
+   }
+  ],
+  [
+   "shot",
+   "refbus",
+   11.0,
+   "@b6.5",
+   {}
+  ],
+  [
+   "shot",
+   "fleet",
+   3.9,
+   "@b7",
+   {}
+  ],
+  [
+   "shot",
+   "boot",
+   1.4,
+   "@b9",
+   {
+    "grade": ""
+   }
+  ],
+  [
+   "shot",
+   "carlift",
+   13.2,
+   "@b10",
+   {}
+  ],
+  [
+   "shot",
+   "carchase",
+   15.6,
+   "@b11",
+   {}
+  ],
+  [
+   "shot",
+   "stream4",
+   14.0,
+   "@b11.5",
+   {
+    "gain": -6.0,
+    "zoom": 1.25,
+    "zx": 0.6,
+    "zy": 0.25
+   }
+  ],
+  [
+   "shot",
+   "carpet",
+   14.0,
+   "@b12",
+   {
+    "gain": -6.0
+   }
+  ],
+  [
+   "shot",
+   "asatele",
+   8.5,
+   "@b13",
+   {}
+  ],
+  [
+   "shot",
+   "kitachase",
+   4.4,
+   "@b14",
+   {}
+  ],
+  [
+   "shot",
+   "kitalow",
+   4.2,
+   "@b15",
+   {}
+  ],
+  [
+   "shot",
+   "kitatop",
+   3.0,
+   "@b16",
+   {}
+  ],
+  [
+   "shot",
+   "lkblast2",
+   10.0,
+   "@b17",
+   {}
+  ],
+  [
+   "shot",
+   "allymlrs",
+   17.2,
+   "@b18",
+   {
+    "zoom": 1.5,
+    "zx": 0.55,
+    "zy": 0.55,
+    "gain": 2.0
+   }
+  ],
+  [
+   "shot",
+   "allyhow",
+   3.9,
+   "@b18.5",
+   {
+    "zoom": 1.5,
+    "zx": 0.55,
+    "zy": 0.6,
+    "gain": 2.0
+   }
+  ],
+  [
+   "shot",
+   "fleetbar",
+   6.15,
+   "@b19",
+   {
+    "gain": 2.0
+   }
+  ],
+  [
+   "shot",
+   "fleetshore",
+   13.6,
+   "@b19.5",
+   {
+    "gain": 1.0
+   }
+  ],
+  [
+   "shot",
+   "kitacrane",
+   3.2,
+   "@b20",
+   {}
+  ],
+  [
+   "shot",
+   "asachase",
+   6.0,
+   "@b20.5",
+   {}
+  ],
+  [
+   "shot",
+   "allygal",
+   22.0,
+   "@b21",
+   {}
+  ],
+  [
+   "shot",
+   "minhl3",
+   71.9,
+   "@b21.5",
+   {}
+  ],
+  [
+   "shot",
+   "kitafp",
+   3.0,
+   "@b22",
+   {}
+  ],
+  [
+   "shot",
+   "asashld",
+   5.2,
+   "@b23",
+   {}
+  ],
+  [
+   "shot",
+   "asashiden",
+   3.0,
+   "@b23.5",
+   {}
+  ],
+  [
+   "shot",
+   "lased1",
+   14.0,
+   "@b24",
+   {}
+  ],
+  [
+   "shot",
+   "kitatele",
+   3.0,
+   "@b24.5",
+   {}
+  ],
+  [
+   "shot",
+   "asalow",
+   6.0,
+   "@b25",
+   {}
+  ],
+  [
+   "portraits",
+   "@b26",
+   {
+    "bg": [
+     "weavefp",
+     3.0
+    ],
+    "faces": [
+     [
+      "02",
+      "",
+      "TSUKIKAGE",
+      "fear"
+     ],
+     [
+      "03",
+      "",
+      "HAYABUSA",
+      "grim"
+     ],
+     [
+      "s8",
+      "",
+      "ASAKURA",
+      "fear"
+     ],
+     [
+      "pilot/kirishima",
+      "pilot/kirishima_talk",
+      "KIRISHIMA",
+      "yell"
+     ],
+     [
+      "s1",
+      "s1_talk",
+      "1LT. TACHIBANA",
+      "yell"
+     ],
+     [
+      "pilot/frog",
+      "pilot/frog_talk",
+      "ACE",
+      "yell"
+     ],
+     [
+      "01",
+      "",
+      "KAGARI",
+      "grim"
+     ],
+     [
+      "kurenai",
+      "kurenai_talk",
+      "CAPT. KURENAI",
+      "yell"
+     ]
+    ]
+   }
+  ],
+  [
+   "shot",
+   "weavechase",
+   6.0,
+   "@b26.5",
+   {
+    "flash": true,
+    "gain": 4.0
+   }
+  ],
+  [
+   "shot",
+   "flipchase",
+   4.3,
+   "@b26.75",
+   {}
+  ],
+  [
+   "shot",
+   "bntfp",
+   1.3,
+   "@b27",
+   {}
+  ],
+  [
+   "shot",
+   "flipfront",
+   2.4,
+   "@b27.25",
+   {}
+  ],
+  [
+   "shot",
+   "guns4fp",
+   2.2,
+   "@b27.5",
+   {}
+  ],
+  [
+   "shot",
+   "flipside",
+   3.0,
+   "@b27.75",
+   {}
+  ],
+  [
+   "shot",
+   "bladeside",
+   9.4,
+   "@b28",
+   {}
+  ],
+  [
+   "shot",
+   "frzshld",
+   10.8,
+   "@b28.25",
+   {}
+  ],
+  [
+   "shot",
+   "guns4front",
+   8.6,
+   "@b28.5",
+   {
+    "flash": true
+   }
+  ],
+  [
+   "shot",
+   "mixstorm",
+   10.8,
+   "@b28.75",
+   {}
+  ],
+  [
+   "shot",
+   "fliptop",
+   4.6,
+   "@b29",
+   {}
+  ],
+  [
+   "shot",
+   "ddfp",
+   2.9,
+   "@b29.5",
+   {}
+  ],
+  [
+   "shot",
+   "ddcrush",
+   7.0,
+   "@b29.75",
+   {}
+  ],
+  [
+   "shot",
+   "weavelow",
+   6.0,
+   "@b29.875",
+   {}
+  ],
+  [
+   "shot",
+   "loneside",
+   9.7,
+   "@b30",
+   {}
+  ],
+  [
+   "shot",
+   "frzwhip",
+   9.6,
+   "@b30.25",
+   {}
+  ],
+  [
+   "shot",
+   "swordfp",
+   1.4,
+   "@b30.5",
+   {}
+  ],
+  [
+   "shot",
+   "mixwhip",
+   12.0,
+   "@b30.75",
+   {}
+  ],
+  [
+   "shot",
+   "frzlow",
+   9.6,
+   "@b31",
+   {}
+  ],
+  [
+   "shot",
+   "fortimpale",
+   4.0,
+   "@b31.5",
+   {}
+  ],
+  [
+   "shot",
+   "fortfp",
+   2.2,
+   "@b31.75",
+   {
+    "zoom": 1.08,
+    "zy": 0.9
+   }
+  ],
+  [
+   "shot",
+   "dashside",
+   9.7,
+   "@b32.25",
+   {}
+  ],
+  [
+   "shot",
+   "guns4side",
+   6.0,
+   "@b32.5",
+   {}
+  ],
+  [
+   "shot",
+   "heavy57",
+   7.3,
+   "@b32.75",
+   {}
+  ],
+  [
+   "shot",
+   "noefp",
+   5.0,
+   "@b33",
+   {
+    "zoom": 1.08,
+    "zy": 0.9
+   }
+  ],
+  [
+   "shot",
+   "lineshld",
+   12.3,
+   "@b33.25",
+   {}
+  ],
+  [
+   "shot",
+   "lased1",
+   12.7,
+   "@b33.5",
+   {}
+  ],
+  [
+   "shot",
+   "ddchase",
+   7.0,
+   "@b33.75",
+   {}
+  ],
+  [
+   "shot",
+   "bladeace",
+   6.3,
+   "@b34",
+   {}
+  ],
+  [
+   "shot",
+   "ejectside2",
+   4.9,
+   "@b34.25",
+   {
+    "flash": true,
+    "zoom": 1.35,
+    "zx": 0.05,
+    "zy": 1.0
+   }
+  ],
+  [
+   "shot",
+   "frzside",
+   9.0,
+   "@b34.5",
+   {}
+  ],
+  [
+   "shot",
+   "guns4shld",
+   7.3,
+   "@b34.75",
+   {}
+  ],
+  [
+   "shot",
+   "noechase",
+   4.0,
+   "@b35",
+   {}
+  ],
+  [
+   "shot",
+   "grcrush",
+   1.5,
+   "@b35.25",
+   {}
+  ],
+  [
+   "shot",
+   "brguard",
+   11.0,
+   "@b35.5",
+   {}
+  ],
+  [
+   "shot",
+   "mixheavy",
+   10.8,
+   "@b35.75",
+   {}
+  ],
+  [
+   "shot",
+   "noetop",
+   4.4,
+   "@b36",
+   {}
+  ],
+  [
+   "shot",
+   "ringlow",
+   14.5,
+   "@b36.25",
+   {
+    "flash": true
+   }
+  ],
+  [
+   "shot",
+   "ddtownlow",
+   9.2,
+   "@b36.75",
+   {}
+  ],
+  [
+   "shot",
+   "aceshld",
+   3.5,
+   "@b37",
+   {}
+  ],
+  [
+   "shot",
+   "sndhunt",
+   20.3,
+   "@b37.25",
+   {}
+  ],
+  [
+   "shot",
+   "ddtown",
+   8.8,
+   "@b37.5",
+   {}
+  ],
+  [
+   "shot",
+   "weavechase",
+   10.4,
+   "@b37.625",
+   {}
+  ],
+  [
+   "shot",
+   "bntfp",
+   10.2,
+   "@b37.75",
+   {}
+  ],
+  [
+   "shot",
+   "bladeside",
+   12.0,
+   "@b38",
+   {}
+  ],
+  [
+   "shot",
+   "dfront",
+   4.6,
+   "@b38.25",
+   {}
+  ],
+  [
+   "shot",
+   "fortimpale",
+   6.9,
+   "@b38.5",
+   {}
+  ],
+  [
+   "shot",
+   "fortsword2",
+   1.7,
+   "@b38.75",
+   {}
+  ],
+  [
+   "shot",
+   "bladeorder",
+   10.4,
+   "@b39",
+   {}
+  ],
+  [
+   "shot",
+   "ejectfar2",
+   7.5,
+   "@b39.25",
+   {
+    "zoom": 1.6,
+    "zx": 0.5,
+    "zy": 0.6
+   }
+  ],
+  [
+   "shot",
+   "spin360",
+   1.75,
+   "@b39.75",
+   {}
+  ],
+  [
+   "shot",
+   "ringorbit",
+   16.6,
+   "@b40",
+   {}
+  ],
+  [
+   "shot",
+   "flipside",
+   1.6,
+   "@b40.125",
+   {}
+  ],
+  [
+   "shot",
+   "bntfp",
+   3.0,
+   "@b40.25",
+   {}
+  ],
+  [
+   "shot",
+   "frzwhip",
+   11.0,
+   "@b40.375",
+   {}
+  ],
+  [
+   "shot",
+   "flipchase",
+   11.2,
+   "@b40.5",
+   {}
+  ],
+  [
+   "shot",
+   "weavelow",
+   11.0,
+   "@116.620",
+   {}
+  ],
+  [
+   "shot",
+   "fortdeath2",
+   0.42,
+   5.27,
+   {
+    "gain": 9.0,
+    "grade": ""
+   }
+  ],
+  [
+   "titleseq",
+   17.95,
+   {
+    "events": [
+     [
+      3.97,
+      "word",
+      "NEVER"
+     ],
+     [
+      4.39,
+      "word",
+      "DIE",
+      "red"
+     ],
+     [
+      4.81,
+      "word",
+      "IN"
+     ],
+     [
+      5.22,
+      "word",
+      "VAIN"
+     ],
+     [
+      5.64,
+      "slam"
+     ],
+     [
+      7.48,
+      "punch"
+     ],
+     [
+      9.15,
+      "punch"
+     ],
+     [
+      10.83,
+      "punch"
+     ],
+     [
+      12.51,
+      "punch"
+     ]
+    ],
+    "legal_at": 7.13,
+    "fadeout": 2.6,
+    "legal": [
+     "© 2026 Cigar-Frog Games - an unofficial free fan game - never send money",
+     "Not affiliated with or endorsed by the Muv-Luv rights holders. Muv-Luv and related names belong to their respective owners."
+    ],
+    "art_scale": 1.0,
+    "art_dy": 100
+   }
+  ]
+ ],
+ "radio": [
+  {
+   "at": 3.4,
+   "file": "audio/trailer/radio/bg_pa_stations.wav",
+   "gain": -13,
+   "pan": -0.3
+  },
+  {
+   "at": 6.6,
+   "file": "audio/trailer/radio/bg_cp_syscheck.wav",
+   "gain": -15,
+   "pan": 0.35
+  },
+  {
+   "at": 9.0,
+   "file": "audio/radio/tu2_s2_dinner.wav",
+   "fg": true,
+   "gain": -6
+  },
+  {
+   "at": 14.6,
+   "file": "audio/trailer/radio/bg_pa_elev3.wav",
+   "gain": -15,
+   "pan": -0.4
+  },
+  {
+   "at": 16.2,
+   "file": "audio/trailer/radio/bg_hq_objective.wav",
+   "gain": -13,
+   "pan": 0.0
+  },
+  {
+   "at": 18.4,
+   "file": "audio/trailer/radio/bg_ob_positions.wav",
+   "gain": -13,
+   "pan": 0.4
+  },
+  {
+   "at": 20.4,
+   "file": "audio/trailer/radio/bg_hq_noretreat.wav",
+   "gain": -14,
+   "pan": -0.1
+  },
+  {
+   "at": 22.7,
+   "file": "audio/trailer/radio/bg_ar_tsf.wav",
+   "gain": -14,
+   "pan": 0.35
+  },
+  {
+   "at": 24.6,
+   "file": "audio/trailer/radio/bg_lc_elev4.wav",
+   "gain": -14,
+   "pan": -0.3
+  },
+  {
+   "at": 26.4,
+   "file": "audio/trailer/radio/bg_cp_launch.wav",
+   "gain": -14,
+   "pan": 0.3
+  },
+  {
+   "at": 28.4,
+   "file": "audio/radio/st_sj_01_launch.wav",
+   "fg": true,
+   "gain": -2
+  },
+  {
+   "at": 34.2,
+   "file": "audio/trailer/radio/bg_pa_jetwash.wav",
+   "gain": -17,
+   "pan": 0.5
+  },
+  {
+   "at": 35.6,
+   "file": "audio/trailer/radio/bg_aw_contact.wav",
+   "gain": -15,
+   "pan": 0.45
+  },
+  {
+   "at": 37.4,
+   "file": "audio/trailer/radio/bg_cp_weather.wav",
+   "gain": -16,
+   "pan": -0.35
+  },
+  {
+   "at": 39.6,
+   "file": "audio/trailer/radio/bg_aw_fivemin.wav",
+   "gain": -15,
+   "pan": 0.45
+  },
+  {
+   "at": 41.6,
+   "file": "audio/trailer/radio/bg_hq_landfall.wav",
+   "gain": -14,
+   "pan": 0.0
+  },
+  {
+   "at": 43.6,
+   "file": "audio/trailer/radio/bg_cp_formation.wav",
+   "gain": -15,
+   "pan": -0.3
+  },
+  {
+   "at": 45.6,
+   "file": "audio/trailer/radio/bg_aw_laser.wav",
+   "gain": -13,
+   "pan": 0.3
+  },
+  {
+   "at": 47.4,
+   "file": "audio/radio/st_sd_01_lasers.wav",
+   "fg": true,
+   "gain": -3
+  },
+  {
+   "at": 50.6,
+   "file": "audio/trailer/radio/bg_fl_fire.wav",
+   "gain": -12,
+   "pan": -0.4
+  },
+  {
+   "at": 53.4,
+   "file": "audio/trailer/radio/bg_cp_laserwarn.wav",
+   "gain": -14,
+   "pan": 0.2
+  },
+  {
+   "at": 55.0,
+   "file": "audio/trailer/radio/bg_fl_salvo.wav",
+   "gain": -13,
+   "pan": 0.35
+  },
+  {
+   "at": 60.0,
+   "file": "audio/trailer/radio/bg_fd_thirty.wav",
+   "gain": -13,
+   "pan": -0.3
+  },
+  {
+   "at": 62.0,
+   "file": "audio/trailer/radio/bg_n1_ammo.wav",
+   "gain": -13,
+   "pan": 0.3
+  },
+  {
+   "at": 64.2,
+   "file": "audio/trailer/radio/bg_ob_fire.wav",
+   "gain": -14,
+   "pan": -0.4
+  },
+  {
+   "at": 66.2,
+   "file": "audio/trailer/radio/bg_pa_ten.wav",
+   "gain": -14,
+   "pan": 0.2
+  },
+  {
+   "at": 69.9,
+   "file": "audio/radio/st_cw_ku_intercept.wav",
+   "fg": true,
+   "gain": -1
+  },
+  {
+   "at": 79.6,
+   "file": "audio/trailer/radio/bg_aw_third.wav",
+   "gain": -12,
+   "pan": 0.4
+  },
+  {
+   "at": 81.4,
+   "file": "audio/trailer/radio/bg_aw_grappler.wav",
+   "gain": -13,
+   "pan": -0.45
+  },
+  {
+   "at": 83.4,
+   "file": "audio/trailer/radio/bg_as_destroyer.wav",
+   "gain": -12,
+   "pan": 0.45
+  },
+  {
+   "at": 85.4,
+   "file": "audio/trailer/radio/bg_cp_gap.wav",
+   "gain": -12,
+   "pan": -0.35
+  },
+  {
+   "at": 87.6,
+   "file": "audio/radio/an_sgt.wav",
+   "fg": true,
+   "gain": -5
+  },
+  {
+   "at": 93.8,
+   "file": "audio/trailer/radio/bg_ar_charge.wav",
+   "gain": -12,
+   "pan": -0.4
+  },
+  {
+   "at": 95.6,
+   "file": "audio/trailer/radio/bg_n1_medic.wav",
+   "gain": -12,
+   "pan": 0.45
+  },
+  {
+   "at": 97.6,
+   "file": "audio/radio/an_cmd_wire.wav",
+   "fg": true,
+   "gain": -4
+  },
+  {
+   "at": 104.6,
+   "file": "audio/trailer/radio/bg_at_noreply.wav",
+   "gain": -12,
+   "pan": -0.3
+  },
+  {
+   "at": 106.4,
+   "file": "audio/trailer/radio/bg_as_nocome.wav",
+   "gain": -11,
+   "pan": 0.35
+  },
+  {
+   "at": 108.6,
+   "file": "audio/radio/onme_02__b.wav",
+   "fg": true,
+   "gain": -2
+  },
+  {
+   "at": 111.8,
+   "file": "audio/trailer/radio/bg_at_overrun.wav",
+   "gain": -11,
+   "pan": -0.45
+  },
+  {
+   "at": 113.6,
+   "file": "audio/trailer/radio/bg_hq_hold.wav",
+   "gain": -12,
+   "pan": 0.3
+  },
+  {
+   "at": 115.4,
+   "file": "audio/trailer/radio/bg_cp_respond.wav",
+   "gain": -10,
+   "pan": -0.2
+  }
+ ],
+ "sfx": [],
+ "subs": [
+  [
+   9.1,
+   4.6,
+   "\"Dinner's on me tonight. All of us, together!\""
+  ],
+  [
+   28.5,
+   5.3,
+   "\"All units, on me. Low and fast. Stay out of the lasers' line of fire.\""
+  ],
+  [
+   47.5,
+   4.2,
+   "\"Laser-class! All units, get down! Hug the ground!\""
+  ],
+  [
+   70.0,
+   5.0,
+   "\"Here they come! All units, on me!\""
+  ],
+  [
+   87.7,
+   5.2,
+   "\"Hold the line, you bastards! Keep firing! KEEP FIRING!\""
+  ],
+  [
+   97.7,
+   6.2,
+   "\"They're through the wire! Fix bayonets! Not one step back, stop them HERE!\""
+  ],
+  [
+   108.7,
+   2.8,
+   "\"They're on me! Shoot, shoot them NOW!\""
+  ]
+ ],
+ "fg_eq": [
+  [
+   "hp",
+   160,
+   0.707
+  ],
+  [
+   "peak",
+   3000,
+   2.5,
+   0.9
+  ]
+ ],
+ "silence": [
+  [
+   121.89,
+   124.89
+  ]
+ ],
+ "loudness": [
+  -14.0,
+  -1.2
+ ],
+ "loudness_static": true,
+ "v16": [
+  "hgtour",
+  "hgdoor"
+ ]
+}

@@ -1,0 +1,753 @@
+{
+ "name": "rec",
+ "size": [
+  12,
+  8
+ ],
+ "kit": "_cool",
+ "vary": 0.07,
+ "pieces": [
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    10.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    10.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    10.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    10.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    12.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    12.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    12.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    12.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    1,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    2,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    3,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    4,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    5,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    6,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    7,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    8,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    9,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    10,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    11,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "door_2_cool",
+   "at": [
+    0,
+    4
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    1
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    2
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    5
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    6
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    7
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    8
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "corner_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  }
+ ],
+ "props": [
+  {
+   "p": "tv",
+   "at": [
+    9.4,
+    0.45
+   ],
+   "yaw": 0,
+   "use": "tv"
+  },
+  {
+   "p": "coffee_table",
+   "at": [
+    9.8,
+    2.6
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "lsofa",
+   "at": [
+    9.35,
+    3.7
+   ],
+   "yaw": 180,
+   "seats": [
+    [
+     -0.9,
+     -0.44,
+     0
+    ],
+    [
+     -0.25,
+     -0.44,
+     0
+    ],
+    [
+     0.4,
+     -0.44,
+     0
+    ],
+    [
+     0.66,
+     0.32,
+     -90
+    ]
+   ],
+   "block": [
+    [
+     -1.37,
+     -1.09,
+     1.37,
+     -0.14
+    ],
+    [
+     0.34,
+     -0.14,
+     1.37,
+     1.09
+    ]
+   ]
+  },
+  {
+   "p": "bookshelf",
+   "at": [
+    5.15,
+    0.3
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "pool_table",
+   "at": [
+    6.9,
+    5.9
+   ],
+   "yaw": 0,
+   "use": "pool"
+  },
+  {
+   "p": "jukebox",
+   "at": [
+    6.6,
+    0.45
+   ],
+   "yaw": 0,
+   "use": "jukebox"
+  },
+  {
+   "p": "peepmaster",
+   "at": [
+    0.55,
+    5.95
+   ],
+   "yaw": 90,
+   "use": "peep"
+  },
+  {
+   "p": "watercooler",
+   "at": [
+    0.4,
+    6.95
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "square_table",
+   "at": [
+    2.85,
+    6.25
+   ],
+   "yaw": 0,
+   "use": "cards"
+  },
+  {
+   "p": "mess_chair",
+   "at": [
+    2.51,
+    5.27
+   ],
+   "yaw": 0,
+   "seat": true
+  },
+  {
+   "p": "mess_chair",
+   "at": [
+    2.51,
+    7.23
+   ],
+   "yaw": 180,
+   "seat": true
+  },
+  {
+   "p": "mess_chair",
+   "at": [
+    1.87,
+    5.91
+   ],
+   "yaw": 90,
+   "seat": true
+  },
+  {
+   "p": "mess_chair",
+   "at": [
+    3.83,
+    5.91
+   ],
+   "yaw": 270,
+   "seat": true
+  },
+  {
+   "p": "mess_chair",
+   "at": [
+    3.19,
+    5.27
+   ],
+   "yaw": 0,
+   "seat": true
+  },
+  {
+   "p": "mess_chair",
+   "at": [
+    3.19,
+    7.23
+   ],
+   "yaw": 180,
+   "seat": true
+  },
+  {
+   "p": "mess_chair",
+   "at": [
+    1.87,
+    6.59
+   ],
+   "yaw": 90,
+   "seat": true
+  },
+  {
+   "p": "mess_chair",
+   "at": [
+    3.83,
+    6.59
+   ],
+   "yaw": 270,
+   "seat": true
+  },
+  {
+   "p": "plant",
+   "at": [
+    0.5,
+    7.5
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "plant",
+   "at": [
+    11.4,
+    0.6
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "bin",
+   "at": [
+    11.5,
+    1.8
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "desk",
+   "at": [
+    1.25,
+    0.74
+   ],
+   "yaw": 0,
+   "src": "res://assets/lounge/bedroom/items/desk.glb",
+   "use": "crt"
+  },
+  {
+   "p": "office_chair",
+   "at": [
+    1.55,
+    1.49
+   ],
+   "yaw": 180,
+   "seat": true
+  }
+ ],
+ "decals": [
+  {
+   "tex": "lamp",
+   "on": "north",
+   "at": [
+    1.0,
+    1.75
+   ],
+   "glow": true
+  },
+  {
+   "tex": "lamp",
+   "on": "north",
+   "at": [
+    6.6,
+    1.75
+   ],
+   "glow": true
+  },
+  {
+   "tex": "lamp",
+   "on": "north",
+   "at": [
+    9.4,
+    1.75
+   ],
+   "glow": true
+  },
+  {
+   "tex": "dartboard",
+   "on": "north",
+   "at": [
+    3.45,
+    1.55
+   ]
+  },
+  {
+   "tex": "squad_photo",
+   "on": "north",
+   "at": [
+    7.6,
+    1.65
+   ]
+  },
+  {
+   "tex": "poster",
+   "on": "north",
+   "at": [
+    10.9,
+    1.5
+   ]
+  },
+  {
+   "tex": "clock",
+   "on": "north",
+   "at": [
+    9.4,
+    2.3
+   ]
+  },
+  {
+   "tex": "vent",
+   "on": "north",
+   "at": [
+    9.0,
+    0.35
+   ]
+  },
+  {
+   "tex": "rug",
+   "on": "floor",
+   "at": [
+    9.3,
+    2.5
+   ]
+  },
+  {
+   "tex": "stain",
+   "on": "floor",
+   "at": [
+    3.4,
+    5.3
+   ],
+   "yaw": 40
+  },
+  {
+   "tex": "scuffs",
+   "on": "floor",
+   "at": [
+    11.0,
+    2.0
+   ],
+   "yaw": 10
+  },
+  {
+   "tex": "grate",
+   "on": "floor",
+   "at": [
+    11.3,
+    7.4
+   ]
+  },
+  {
+   "tex": "lamp",
+   "on": "west",
+   "at": [
+    1.0,
+    1.75
+   ],
+   "glow": true
+  },
+  {
+   "tex": "noticeboard",
+   "on": "west",
+   "at": [
+    4.9,
+    1.6
+   ]
+  },
+  {
+   "tex": "menuboard",
+   "on": "west",
+   "at": [
+    7.0,
+    1.75
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "at": [
+    0,
+    4
+   ],
+   "yaw": 90,
+   "centre": [
+    0.0,
+    3.0
+   ],
+   "locked": false
+  }
+ ],
+ "spawn": [
+  6.0,
+  3.0
+ ],
+ "spots": [
+  {
+   "use": "darts",
+   "at": [
+    3.45,
+    2.15
+   ],
+   "aim": [
+    3.45,
+    1.55,
+    0.03
+   ]
+  }
+ ]
+}

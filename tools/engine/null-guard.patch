@@ -1,0 +1,143 @@
+diff --git a/modules/gdscript/gdscript_byte_codegen.cpp b/modules/gdscript/gdscript_byte_codegen.cpp
+index 1b5da0e..c6aa5b0 100644
+--- a/modules/gdscript/gdscript_byte_codegen.cpp
++++ b/modules/gdscript/gdscript_byte_codegen.cpp
+@@ -1237,6 +1237,7 @@ void GDScriptByteCodeGenerator::write_call_builtin_type(const Address &p_target,
+ 	append(ct.target);
+ 	append(p_arguments.size());
+ 	append(Variant::get_validated_builtin_method(p_type, p_method));
++	append(p_is_static ? Variant::VARIANT_MAX : p_type); // NDIV: the base's type, checked when it runs.
+ 	ct.cleanup();
+ 
+ #ifdef DEBUG_ENABLED
+diff --git a/modules/gdscript/gdscript_disassembler.cpp b/modules/gdscript/gdscript_disassembler.cpp
+index 80e02ac..b6263ba 100644
+--- a/modules/gdscript/gdscript_disassembler.cpp
++++ b/modules/gdscript/gdscript_disassembler.cpp
+@@ -899,7 +899,7 @@ void GDScriptFunction::disassemble(const Vector<String> &p_code_lines) const {
+ 				}
+ 				text += ")";
+ 
+-				incr = 5 + argc;
++				incr = 6 + argc;
+ 			} break;
+ 			case OPCODE_CALL_UTILITY: {
+ 				int instr_var_args = _code_ptr[++ip];
+diff --git a/modules/gdscript/gdscript_vm.cpp b/modules/gdscript/gdscript_vm.cpp
+index 6019897..067b891 100644
+--- a/modules/gdscript/gdscript_vm.cpp
++++ b/modules/gdscript/gdscript_vm.cpp
+@@ -496,6 +496,19 @@ void (*type_init_function_table[])(Variant *) = {
+ #define METHOD_CALL_ON_NULL_VALUE_ERROR(method_pointer) "Cannot call method '" + (method_pointer)->get_name() + "' on a null value."
+ #define METHOD_CALL_ON_FREED_INSTANCE_ERROR(method_pointer) "Cannot call method '" + (method_pointer)->get_name() + "' on a previously freed instance."
+ 
++// NDIV: a release engine doesn't stop at a script error, so a typed value can hold null (a missing key, a property of an
++// object that's gone), and a validated call or a loop on it read a null pointer. It's taken as an empty value of its type
++// instead, and said in the log (the first few): which function, so the script can be put right.
++static void _ndiv_type_mismatch(const StringName &p_function, const String &p_path, int p_line, Variant::Type p_got, Variant::Type p_want) {
++	static SafeNumeric<uint32_t> said;
++	if (said.increment() > 40) {
++		return;
++	}
++	ERR_PRINT(vformat("NDIV: a %s where a script needs a %s, taken as empty: %s() at %s:%d.", Variant::get_type_name(p_got), Variant::get_type_name(p_want), p_function, p_path, p_line));
++}
++
++#define NDIV_MISMATCH(m_got, m_want) _ndiv_type_mismatch(name, _script ? _script->get_script_path() : String(source), line > 0 ? line : _initial_line, m_got, m_want)
++
+ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_args, int p_argcount, Callable::CallError &r_err, CallState *p_state) {
+ 	GodotProfileZoneScript(this, source, name, name, _initial_line);
+ 
+@@ -1436,6 +1449,12 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
+ #endif // DEBUG_ENABLED
+ 						Callable::CallError ce;
+ 						Variant::construct(var_type, *dst, const_cast<const Variant **>(&src), 1, ce);
++#ifndef DEBUG_ENABLED
++						if (unlikely(ce.error != Callable::CallError::CALL_OK)) {
++							NDIV_MISMATCH(src->get_type(), var_type);
++							Variant::construct(var_type, *dst, nullptr, 0, ce);
++						}
++#endif // DEBUG_ENABLED
+ 					} else {
+ #ifdef DEBUG_ENABLED
+ 						err_text = "Trying to assign value of type '" + Variant::get_type_name(src->get_type()) +
+@@ -1647,6 +1666,11 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
+ 					err_text = "Invalid cast: could not convert value to '" + Variant::get_type_name(to_type) + "'.";
+ 					OPCODE_BREAK;
+ 				}
++#else
++				if (unlikely(err.error != Callable::CallError::CALL_OK)) {
++					NDIV_MISMATCH(src->get_type(), to_type);
++					Variant::construct(to_type, *dst, nullptr, 0, err);
++				}
+ #endif
+ 
+ 				ip += 4;
+@@ -2379,7 +2403,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
+ 			OPCODE(OPCODE_CALL_BUILTIN_TYPE_VALIDATED) {
+ 				LOAD_INSTRUCTION_ARGS
+ 
+-				CHECK_SPACE(3 + instr_arg_count);
++				CHECK_SPACE(4 + instr_arg_count);
+ 
+ 				ip += instr_arg_count;
+ 
+@@ -2393,9 +2417,18 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
+ 				Variant **argptrs = instruction_args;
+ 
+ 				GET_INSTRUCTION_ARG(ret, argc + 1);
+-				method(base, (const Variant **)argptrs, argc, ret);
++				const Variant::Type base_type = (Variant::Type)_code_ptr[ip + 3];
++				if (unlikely(base_type != Variant::VARIANT_MAX && base->get_type() != base_type)) {
++					NDIV_MISMATCH(base->get_type(), base_type);
++					Variant empty;
++					Callable::CallError ce;
++					Variant::construct(base_type, empty, nullptr, 0, ce);
++					method(&empty, (const Variant **)argptrs, argc, ret);
++				} else {
++					method(base, (const Variant **)argptrs, argc, ret);
++				}
+ 
+-				ip += 3;
++				ip += 4;
+ 			}
+ 			DISPATCH_OPCODE;
+ 
+@@ -3267,6 +3300,12 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
+ 				GET_VARIANT_PTR(counter, 0);
+ 				GET_VARIANT_PTR(container, 1);
+ 
++				Variant empty; // NDIV: as for an array, below.
++				if (unlikely(container->get_type() != Variant::DICTIONARY)) {
++					NDIV_MISMATCH(container->get_type(), Variant::DICTIONARY);
++					empty = Dictionary();
++					container = &empty;
++				}
+ 				Dictionary *dict = VariantInternal::get_dictionary(container);
+ 				const Variant *next = dict->next(nullptr);
+ 
+@@ -3292,6 +3331,12 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
+ 				GET_VARIANT_PTR(counter, 0);
+ 				GET_VARIANT_PTR(container, 1);
+ 
++				Variant empty; // NDIV: a null where the array should be: nothing to go through.
++				if (unlikely(container->get_type() != Variant::ARRAY)) {
++					NDIV_MISMATCH(container->get_type(), Variant::ARRAY);
++					empty = Array();
++					container = &empty;
++				}
+ 				Array *array = VariantInternal::get_array(container);
+ 
+ 				VariantInternal::initialize(counter, Variant::INT);
+@@ -3317,6 +3362,12 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
+ 		CHECK_SPACE(8); \
+ 		GET_VARIANT_PTR(counter, 0); \
+ 		GET_VARIANT_PTR(container, 1); \
++		Variant empty; \
++		if (unlikely(container->get_type() != Variant::PACKED_##m_var_type##_ARRAY)) { \
++			NDIV_MISMATCH(container->get_type(), Variant::PACKED_##m_var_type##_ARRAY); \
++			empty = Vector<m_elem_type>(); \
++			container = &empty; \
++		} \
+ 		Vector<m_elem_type> *array = VariantInternal::m_get_func(container); \
+ 		VariantInternal::initialize(counter, Variant::INT); \
+ 		*VariantInternal::get_int(counter) = 0; \

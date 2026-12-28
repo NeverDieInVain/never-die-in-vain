@@ -1,0 +1,141 @@
+{
+ "stage": "rtb",
+ "id": "home",
+ "name": "RTB",
+ "about": "Home on the deck, flown (the Developer, 2026-10-10: 'let us do part of the flight / RTB, have maybe 30 seconds of banter'): the lead takes the flight home (the formation lock there to take), the exit clear behind it, while the flight talks it down for the outcome (StorySortie's wind-down: relief and a joke after a clean win; quiet and a name after a loss; bitterness after a withdrawal; CP's word on it last); 30-45 s, then the debrief fades in (Backspace skips). rtb_abort is the bingo / no-ammo / ordered-out path from any stage before the Laser-class fell.",
+ "threat": 0,
+ "weight": {
+  "all": 1
+ },
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any"
+ },
+ "beats": [
+  {
+   "id": "rtb_home",
+   "objective": "RTB",
+   "key": "FOLLOW TAKA-1 - F: FORMATION LOCK - BACKSPACE: SKIP TO THE DEBRIEF",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "route",
+    "to": "home",
+    "via": [
+     "role:rtb.this.back"
+    ],
+    "speed": 140.0,
+    "agl": 12.0,
+    "pick_up": true,
+    "land": true
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "winddown",
+     30.0,
+     45.0
+    ],
+    [
+     1.0,
+     "say",
+     "st_sj_01_rtb"
+    ]
+   ],
+   "until": {
+    "winddown": true,
+    "t": 90.0
+   },
+   "next": "rtb_end"
+  },
+  {
+   "id": "rtb_end",
+   "objective": "RTB",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "route",
+    "to": "home",
+    "via": [
+     "role:rtb.this.back"
+    ],
+    "speed": 140.0,
+    "agl": 12.0,
+    "pick_up": true,
+    "land": true
+   },
+   "cues": [
+    [
+     0.0,
+     "end_sortie",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "rtb_abort",
+   "objective": "ABORT - RTB",
+   "key": "FOLLOW TAKA-1 - NOE, HOME - BACKSPACE: SKIP TO THE DEBRIEF",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "route",
+    "to": "home",
+    "via": [
+     "role:rtb.this.back"
+    ],
+    "speed": 140.0,
+    "agl": 12.0,
+    "pick_up": true,
+    "land": true
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "mark_end",
+     "X"
+    ],
+    [
+     0.0,
+     "winddown",
+     30.0,
+     45.0
+    ],
+    [
+     0.5,
+     "urgent",
+     "st_sj_cp_abort"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_sj_03_abort"
+    ]
+   ],
+   "until": {
+    "winddown": true,
+    "t": 90.0
+   },
+   "next": "rtb_end"
+  }
+ ]
+}

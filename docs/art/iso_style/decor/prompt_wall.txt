@@ -1,0 +1,15 @@
+A sprite sheet of WALL FITTINGS for a military base briefing room in a pixel-art video game, each item drawn flat, straight-on (as seen face-on on a wall, no perspective), on a plain flat pure magenta #FF00FF background, the items well apart from each other (at least 40 px of magenta between any two), nothing touching the image edges, no shadows on the background.
+
+Draw these 10 items, in this order in two rows of five, each centred in its own fifth of the row:
+1. a warm wall lamp: a small vertical steel box sconce with a glowing warm amber-white panel (like the lamps on the side walls in the SECOND image)
+2. the same warm wall lamp, identical
+3. a square steel air vent grille with horizontal slats
+4. a cork notice board in a steel frame with pinned papers, a map scrap and memos (no readable text, just scribbles)
+5. a round analogue wall clock, white face, black hands
+6. a red fire extinguisher in a small steel wall bracket
+7. an intercom / door control panel: a small dark steel box with a speaker grille and two small coloured buttons
+8. a military unit crest plaque: a dark steel shield with a gold winged emblem
+9. a framed poster of a large humanoid combat mecha in a heroic pose (simple, no text)
+10. a horizontal run of two thin grey pipes with clamps, a short length (wide and thin)
+
+Style: match the FIRST image's room (an isometric pixel-art briefing room in dark steel greys): crisp pixel art, chunky clean pixels, a thin dark outline round each item, hard cel shading in 3-4 flat tones per material, lit softly from above. No text, no letters, no logos other than the plain winged emblem, no gradients, no blur.

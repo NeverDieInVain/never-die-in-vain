@@ -1,0 +1,200 @@
+{
+ "stage": "deploy",
+ "id": "frames",
+ "name": "THE BEACH FILLS UP",
+ "about": "The landing craft run in: tanks and IFVs, then the guns and the trucks; the FOB's craft with the reloading frames' rig trucks, up to their stands on the strand. A light trickle off the plain at the line meanwhile.",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": [
+   0,
+   5650
+  ]
+ },
+ "facts": [
+  {
+   "en": "THEN: COVER THE LANDING FORCE COMING ASHORE",
+   "ja": "次に：上陸部隊の揚陸を援護せよ",
+   "when": "brief"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hh_deploy",
+   "lulls": {
+    "after": 6.0,
+    "soon": 6.0,
+    "calm": 350.0,
+    "roll": 900.0,
+    "say": [
+     {
+      "ids": [
+       "st_hl_bt_a_02",
+       "st_hl_bt_a_03"
+      ]
+     },
+     {
+      "ids": [
+       "st_hl_bt_b_02",
+       "st_hl_bt_b_01"
+      ]
+     }
+    ]
+   },
+   "director": "hh_trickle",
+   "objective": "COVER THE LANDING",
+   "key": "HOLD THE LINE - KILL WHAT COMES DOWN",
+   "waypoint": "near:*",
+   "near_c": [
+    0,
+    5650
+   ],
+   "near_r": 2200.0,
+   "plan_label": "NEAREST PACK",
+   "pilot": "fight",
+   "start": [
+    0,
+    6500
+   ],
+   "start_heading": [
+    0,
+    5650
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": "@waypoint",
+    "speed": 110.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "music",
+     "res://audio/music/decisive_final_hit.mp3",
+     0.0,
+     0.0,
+     177.0,
+     -2.4,
+     6.0
+    ],
+    [
+     0.0,
+     "front_life",
+     true
+    ],
+    [
+     0.0,
+     "ally_order",
+     "a10",
+     "go",
+     [
+      -300,
+      6100
+     ]
+    ],
+    [
+     0.3,
+     "say",
+     "st_hh_cp_deploy"
+    ],
+    [
+     0.5,
+     "craft_run",
+     "hh_wave1"
+    ],
+    [
+     1.0,
+     "craft_run",
+     "fob"
+    ],
+    [
+     1.5,
+     "craft_run",
+     "hh_wave2"
+    ],
+    [
+     2.0,
+     "craft_run",
+     "hh_wave3"
+    ],
+    [
+     8.0,
+     "ally_order",
+     "a6_w",
+     "go",
+     [
+      150,
+      7580
+     ]
+    ],
+    [
+     8.0,
+     "ally_order",
+     "a6_e",
+     "go",
+     [
+      1250,
+      3050
+     ]
+    ],
+    [
+     8.0,
+     "ally_order",
+     "a6_gate",
+     "go",
+     [
+      700,
+      5900
+     ]
+    ],
+    [
+     48.0,
+     "convoy_call"
+    ],
+    [
+     70.0,
+     "say",
+     "st_hh_02_tanks"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_hh_03_tanks"
+    ],
+    [
+     90.0,
+     "ally_order",
+     "a6_far_w",
+     "go",
+     [
+      -2000,
+      6050
+     ]
+    ],
+    [
+     90.0,
+     "ally_order",
+     "a6_far_e",
+     "go",
+     [
+      2400,
+      6050
+     ]
+    ],
+    [
+     125.0,
+     "say",
+     "st_hh_cf_frames"
+    ]
+   ],
+   "until": {
+    "cues": 1.0,
+    "t": 150.0
+   },
+   "next": "@next"
+  }
+ ]
+}

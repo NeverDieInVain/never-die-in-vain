@@ -1,0 +1,93 @@
+{
+ "_retired": "RETIRED 2026-10-25 (the Developer: the satellites track the area, the guns always fire AL and HE): never rolled; a roll naming it flies arty_al (sortie.json \"retired\"). Kept for reference.",
+ "stage": "arty",
+ "id": "none",
+ "name": "NO ARTILLERY",
+ "about": "The corps guns have been pulled to another sector: no fire mission, no laser window. The flight goes in on its own.",
+ "threat": 3,
+ "guns": false,
+ "_guns_doc": "No guns this sortie (SortieGen._check_guns: nothing may fire, brief or mention supply canisters; EXIT resupply's \"with\" arty:none is the convoy alone).",
+ "weight": {"all": 0},
+ "entry": {
+  "mode": "noe"
+ },
+ "exit": {
+  "mode": "noe",
+  "at": "role:nest.approach"
+ },
+ "facts": [
+  {
+   "en": "NO ARTILLERY",
+   "ja": "砲兵支援なし",
+   "when": "brief"
+  }
+ ],
+ "briefing": [
+  {
+   "line": "sj_b_noguns",
+   "title": "FIRE SUPPORT: NONE",
+   "params": [
+    "ARTILLERY"
+   ],
+   "cam": {
+    "fit": [
+     "role:battery.guns",
+     "role:nest.sector"
+    ],
+    "pad": 900
+   },
+   "do": [
+    {
+     "t": "note",
+     "id": "n_guns",
+     "at": "role:battery.guns",
+     "text": "CORPS GUNS REDEPLOYED\nNO FIRE MISSION",
+     "dx": 40,
+     "dy": -40,
+     "col": "red"
+    }
+   ]
+  }
+ ],
+ "params": [
+  [
+   "ARTILLERY",
+   "None: the corps guns are redeployed. No laser window"
+  ]
+ ],
+ "beats": [
+  {
+   "id": "arty_none",
+   "objective": "CLOSING ON THE LASER-CLASS",
+   "key": "FOLLOW TAKA-1 - NO FIRE SUPPORT",
+   "waypoint": "group:nest",
+   "marker": "route",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "role:nest.c",
+   "lead": {
+    "mode": "route",
+    "to": "role:nest.c",
+    "speed": 120.0,
+    "agl": 9.0
+   },
+   "cues": [
+    [
+     0.5,
+     "say",
+     "st_sj_01_noguns"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_03_noguns"
+    ]
+   ],
+   "until": {
+    "cues": 0.5,
+    "t": 20.0
+   },
+   "next": "@next"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+	"_doc": "GROUND WASH / SPEED FX comparison scenes (scripts/ground_wash.gd): loaded only with -- --debug-scenes-file=res://tools/style/wash_scenes.json --debug-scene=<id>, grabbed with --mstyle-cmp=DIR:T,...:gwash_off+gwash_on (the same frozen moment in each). Kitayama, clear, no BETA. The hover scenes step the hover height 3 m (0-7 s), 8 m (7-14 s), 15 m (14 s on). tools/style/wash_shots.sh.",
+	"presets": [
+		{"id": "w_earth", "name": "WASH: HOVER OVER PLOUGHED EARTH", "about": "Kitayama: hovering over a ploughed field west of the river, cockpit view, 3 / 8 / 15 m.", "zone": "kitayama", "start": {"x": 600, "z": 9830, "yaw": 0}, "weather": "clear", "player": {"state": "hover", "alt": 3.0, "invuln": true, "prey": false},
+			"triggers": [{"t": 7.0, "do": "alt", "m": 8.0, "reset": true}, {"t": 14.0, "do": "alt", "m": 15.0, "reset": true}]},
+		{"id": "w_grass", "name": "WASH: HOVER OVER MEADOW", "about": "Kitayama: hovering over the meadow east of the river, cockpit view, 3 / 8 / 15 m.", "zone": "kitayama", "start": {"x": 1900, "z": 9200, "yaw": 0}, "weather": "clear", "player": {"state": "hover", "alt": 3.0, "invuln": true, "prey": false},
+			"triggers": [{"t": 7.0, "do": "alt", "m": 8.0, "reset": true}, {"t": 14.0, "do": "alt", "m": 15.0, "reset": true}]},
+		{"id": "w_river", "name": "WASH: HOVER OVER THE RIVER", "about": "Kitayama: hovering over the river, facing up it, cockpit view, 3 / 8 / 15 m.", "zone": "kitayama", "start": {"x": 962, "z": 9500, "yaw": 0}, "weather": "clear", "player": {"state": "hover", "alt": 3.0, "invuln": true, "prey": false},
+			"triggers": [{"t": 7.0, "do": "alt", "m": 8.0, "reset": true}, {"t": 14.0, "do": "alt", "m": 15.0, "reset": true}]},
+		{"id": "w_river_chase", "name": "WASH: HOVER OVER THE RIVER (CHASE)", "about": "As w_river, the chase view.", "zone": "kitayama", "start": {"x": 962, "z": 9500, "yaw": 0}, "weather": "clear", "player": {"state": "hover", "alt": 3.0, "invuln": true, "prey": false}, "view": "chase",
+			"triggers": [{"t": 7.0, "do": "alt", "m": 8.0, "reset": true}, {"t": 14.0, "do": "alt", "m": 15.0, "reset": true}]},
+		{"id": "w_earth_chase", "name": "WASH: HOVER OVER EARTH (CHASE)", "about": "As w_earth, the chase view, a wingman standing by.", "zone": "kitayama", "start": {"x": 600, "z": 9830, "yaw": 0}, "weather": "clear", "player": {"state": "hover", "alt": 3.0, "invuln": true, "prey": false}, "view": "chase",
+			"wing": [{"slot": 2, "at": [-40, 30], "park": true}],
+			"triggers": [{"t": 7.0, "do": "alt", "m": 8.0, "reset": true}, {"t": 14.0, "do": "alt", "m": 15.0, "reset": true}]},
+		{"id": "wb_hover", "name": "WASH BENCH: HOVER 3 M (COCKPIT)", "about": "Bench: hovering 3 m over the river's bank, cockpit view, held there.", "zone": "kitayama", "start": {"x": 945, "z": 9500, "yaw": 0}, "weather": "clear", "player": {"state": "hover", "alt": 3.0, "invuln": true, "prey": false}},
+		{"id": "wb_hover_chase", "name": "WASH BENCH: HOVER 3 M (CHASE)", "about": "Bench: as wb_hover, the chase view, a wingman standing by.", "zone": "kitayama", "start": {"x": 945, "z": 9500, "yaw": 0}, "weather": "clear", "player": {"state": "hover", "alt": 3.0, "invuln": true, "prey": false}, "view": "chase", "wing": [{"slot": 2, "at": [-40, 30], "park": true}]},
+		{"id": "c_strafe", "name": "COCKPIT: A / D TAPS HOVERING", "about": "COCKPIT MOTION: hovering 4 m over the meadow, cockpit view, A / D tapped 0.5 s each from 3 s to 5 s.", "zone": "kitayama", "start": {"x": 1900, "z": 9200, "yaw": 0}, "weather": "clear", "player": {"state": "hover", "alt": 4.0, "invuln": true, "prey": false},
+			"triggers": [{"t": 3.0, "do": "auto", "set": {"d": 1.0}}, {"t": 3.5, "do": "auto", "set": {"d": -1.0}}, {"t": 4.0, "do": "auto", "set": {"d": 1.0}}, {"t": 4.5, "do": "auto", "set": {"d": -1.0}}, {"t": 5.0, "do": "auto", "clear": ["d"]}]},
+		{"id": "c_mode", "name": "COCKPIT: NOE / JUMP MODE CHANGES", "about": "COCKPIT MOTION: NOE at ~220 km/h, cockpit view; jump mode at 3 s, NOE again at 6 s.", "zone": "kitayama", "start": {"x": -500, "z": 10500, "yaw": 0}, "weather": "clear", "player": {"state": "noe", "speed": 60.0, "invuln": true, "prey": false},
+			"triggers": [{"t": 3.0, "do": "auto", "set": {"noe": false}}, {"t": 6.0, "do": "auto", "set": {"noe": true}}]},
+		{"id": "w_noe", "name": "WASH: NOE AT 700 KM/H", "about": "Up the Kitayama valley at ~700 km/h on boost, low, cockpit view, the wing along.", "zone": "kitayama", "start": {"x": -500, "z": 10500, "yaw": 0}, "weather": "clear", "player": {"state": "noe", "speed": 194.0, "invuln": true, "prey": false, "boost": true},
+			"wing": [{"slot": 2, "at": [-40, -30]}, {"slot": 3, "at": [40, -30]}]},
+		{"id": "w_noe_chase", "name": "WASH: NOE AT 700 KM/H (CHASE)", "about": "As w_noe, the chase view.", "zone": "kitayama", "start": {"x": -500, "z": 10500, "yaw": 0}, "weather": "clear", "player": {"state": "noe", "speed": 194.0, "invuln": true, "prey": false, "boost": true}, "view": "chase",
+			"wing": [{"slot": 2, "at": [-40, -30]}, {"slot": 3, "at": [40, -30]}]}
+	]
+}

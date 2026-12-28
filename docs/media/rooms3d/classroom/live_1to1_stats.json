@@ -1,0 +1,53 @@
+{
+ "pixels": 1572864,
+ "mean_abs": 0.0017636617024739583,
+ "exact_pct": 99.54535166422525,
+ "within4_pct": 99.99993642171225,
+ "max": 94,
+ "worst_blocks": [
+  {
+   "x": 1088,
+   "y": 256,
+   "mean_abs": 0.022,
+   "pct_over4": 0.02
+  },
+  {
+   "x": 256,
+   "y": 64,
+   "mean_abs": 0.016,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 1088,
+   "y": 128,
+   "mean_abs": 0.013,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 256,
+   "y": 128,
+   "mean_abs": 0.013,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 256,
+   "y": 512,
+   "mean_abs": 0.013,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 1216,
+   "y": 448,
+   "mean_abs": 0.012,
+   "pct_over4": 0.0
+  }
+ ],
+ "render": "classroom3d_room_1to1.png",
+ "against": "target",
+ "window": [
+  0,
+  0,
+  1536,
+  1024
+ ]
+}

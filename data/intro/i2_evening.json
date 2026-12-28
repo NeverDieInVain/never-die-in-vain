@@ -1,0 +1,72 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_evening. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "ibuki",
+   "en": "There you are! Sit down, I saved you half a rice ball. Well, I saved you some of half a rice ball.",
+   "ja": "いたいた！ 座って、おにぎり半分取っておいたよ。まあ、半分のうちの、ちょっとだけど。",
+   "vo": "i2_evening_01"
+  },
+  {
+   "who": "hayabusa",
+   "en": "Did you see the look on Kogarashi's face when the round ended? I want that painted on the wall.",
+   "ja": "試合が終わった時の小枯の顔、見た？ あれ、壁に描いて飾りたいんだけど。",
+   "vo": "i2_evening_02",
+   "say": "試合が終わった時のこがらしの顔、見た？ あれ、壁に描いて飾りたいんだけど。"
+  },
+  {
+   "who": "kogarashi",
+   "en": "That simulator pulls to the left! I've told them and told them! Nobody ever listens to me about the wiring!",
+   "ja": "あのシミュレーター、左に流れるんだって！ 何度も言ってるのに！ 配線の話、誰も聞いてくれないんだから！",
+   "vo": "i2_evening_03",
+   "say": "あのしみゅれーたー、左に流れるんだって！ 何度も言ってるのに！ 配線の話、誰も聞いてくれないんだから！"
+  },
+  {
+   "who": "kagari",
+   "en": "You did all right today, for someone who slept through the morning.",
+   "ja": "今日はよくやったよ。午前中ずっと寝てた人にしてはね。",
+   "vo": "i2_evening_04"
+  },
+  {
+   "choice": [
+    {
+     "en": "Thanks. So did you.",
+     "then": [
+      {
+       "who": "kagari",
+       "en": "I know. But thank you.",
+       "ja": "知ってる。でも、ありがとう。",
+       "vo": "i2_evening_r_01"
+      }
+     ],
+     "ja": "ありがとう。そっちもね。",
+     "vo": "i2_me_11"
+    },
+    {
+     "en": "Next time I'll carry the lot of you.",
+     "then": [
+      {
+       "who": "tsukikage",
+       "en": "I'll make a note of that one.",
+       "ja": "それ、ちゃんと記録しておくね。",
+       "vo": "i2_evening_r_02"
+      }
+     ],
+     "ja": "次は全員、引っ張っていくから。",
+     "vo": "i2_me_12"
+    },
+    {
+     "en": "(Eat the rice ball.)",
+     "then": [
+      {
+       "who": "ibuki",
+       "en": "See? Some people understand what matters.",
+       "ja": "ほらね。大事なことが分かってる人もいるんだよ。",
+       "vo": "i2_evening_r_03"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

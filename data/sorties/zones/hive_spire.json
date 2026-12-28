@@ -1,0 +1,16 @@
+{
+ "_doc": "Only the start: the rest of the map is underground (scripts/op_tunnels.gd puts the flight on the rim).",
+ "zone": "hive_spire",
+ "open": {
+  "start": [
+   0,
+   1510
+  ],
+  "heading": [
+   0,
+   0
+  ],
+  "name": "THE RIM",
+  "map": "BLACK MARROW"
+ }
+}

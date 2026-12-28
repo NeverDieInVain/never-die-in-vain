@@ -1,0 +1,15 @@
+{
+ "format": "ndiv.variant.1", "title": "ASHFALL: THEY COME AGAIN", "base": "ashfall_city", "zone": "ashfall", "grade": "B", "seed": 1,
+ "_note": "Respawn points, and big ones that come again: a Laser-class group and a Heavy Laser-class that stand again 2 minutes after they're killed (once no pilot is near their spot), and a Fort-class pair that arrives at 3:00. Supply containers land by the flight every 3:30. See OPERATIONS.md, the kinds table (laser, heavy, fort, respawn) and the raise action.",
+ "changes": {
+  "respawns": 5,
+  "place": {"add": {
+    "south_rp": {"kind": "respawn", "at": [0, 2000], "face": 0},
+    "east_rp": {"kind": "respawn", "at": [2500, 0], "face": 270},
+    "ridge_lasers": {"kind": "laser", "at": [1500, -1500], "count": 6, "repeat_s": 120},
+    "west_heavy": {"kind": "heavy", "at": [-1500, -1500], "face": 180, "repeat_s": 120},
+    "late_forts": {"kind": "fort", "at": [-2500, 1500], "count": 2, "awake": true, "reserve": true}
+  }},
+  "events": [{"id": "arrive_late_forts", "when": {"t": 180}, "do": [["raise", "op_late_forts"]]},
+   {"id": "supplies", "when": {"reached": "deploy", "t": 210}, "every": 210, "do": [["supply_drop"], ["say", "cp_op_supply_inbound"]]}]
+ }}

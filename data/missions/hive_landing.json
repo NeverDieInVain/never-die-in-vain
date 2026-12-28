@@ -1,0 +1,35 @@
+{
+ "id": "hive_landing",
+ "name": "OPERATION: BEACHHEAD",
+ "board_art": "res://assets/board/beachhead.png",
+ "name_ja": "橋頭堡確保作戦",
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "simulation": false,
+ "order": 6,
+ "category": "sortie",
+ "obsolete": true,
+ "_obsolete_doc": "Off the board (the Developer 2026-12-11: \"remmove the beachhead non-horde version as thats now obsolete\"). Kept in place, not archived: HIVE BEACH: HORDE builds on its sortie (base), and --mission=hive_landing and its debug scenes still fly it.",
+ "_doc": "OPERATION: BEACHHEAD (docs/missions/hive_landing_design.md): the naval Hive landing, phase 1 (the Hive assault proper is phase 2, not built). Its grade is rolled and hidden, like LASERJAGD. Written by tools/sortie/gen_hive_landing.py.",
+ "sortie": "hive_landing",
+ "zone": "hive_naval",
+ "zones": {
+  "hive_naval": 1
+ },
+ "player_wing": "TAKA",
+ "idle_banter": false,
+ "radio_alias": {
+  "cp_down_four": [
+   "cp_down_four_{flight}",
+   "cp_down_four_taka"
+  ],
+  "signal_lost_04": [
+   "signal_lost_04_{flight}",
+   "signal_lost_04_taka"
+  ],
+  "grief_01a": [
+   "grief_01b"
+  ]
+ },
+ "description": "Launch from the carrier and go in low over the water under the battleships' guns. Clear the bluff over the beach, hold it while the landing force comes ashore, restock from the fleet's canisters, then push inland, kill the Laser-class and take a drift mouth: the way into the Hive for the assault to come."
+}

@@ -1,0 +1,13 @@
+{
+ "format": "ndiv.variant.1", "title": "LOST PILOT CAMERA TEST", "base": "open_coast", "zone": "coast", "grade": "B", "seed": 1,
+ "changes": {
+  "takeover": true,
+  "place": {"add": {
+   "herd": {"kind": "herd", "at": [2500, -3000], "count": 300},
+   "wing2": {"kind": "flight", "at": [-5400, 2700], "count": 3}
+  }},
+  "events": [
+   {"id": "orders", "when": {"reached": "deploy", "t": 3}, "do": [["objective", "TEST"]]}
+  ]
+ }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "AIM-54CPP",
+  "about": "Integral launcher",
+  "order": 23,
+  "model": "res://xinba/mod_assets/ndiv_racks/xb_bmpt54.tscn",
+  "issued": false,
+  "missiles": 2,
+  "salvo": 1,
+  "salvo_gap": 0.3,
+  "muzzle": [
+    2.098475,
+    7.256974,
+    -0.339914
+  ],
+  "lock": {
+    "time_s": 0.4,
+    "max_locks": 4,
+    "per_target": 1,
+    "drop_s": 0.5,
+    "tones": true,
+    "priority": [
+      "laser",
+      "destroyer",
+      "grappler",
+      "tank",
+      "tsf",
+      "warrior"
+    ]
+  },
+  "projectile": {
+    "kind": "missile",
+    "speed": 575,
+    "accel": 200,
+    "launch_speed": 40,
+    "turn": 120,
+    "fuel": 9,
+    "arm": 30,
+    "lock_range": 3000,
+    "lock_cone": 5,
+    "radius": 60,
+    "damage": 240,
+    "falloff": 0.0,
+    "smoke": true
+  }
+}

@@ -1,0 +1,151 @@
+{
+ "title": "TRAILER STILL wing_watch",
+ "about": "Kagari and Tsukikage holding the line, looking his way",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "kagari",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "KAGEROU SLATE",
+   "number": 1,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      -8,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": -20,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      -8,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tsukikage",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": "KAGEROU SLATE",
+   "number": 2,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      8,
+      0,
+      4
+     ],
+     "face": "yaw",
+     "yaw": -10,
+     "mode": "ground"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      8,
+      0,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 120,
+   "area": [
+    260,
+    90
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -200
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -194
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 1.2,
+   "do": "fire",
+   "actor": "tsukikage",
+   "target": [
+    40,
+    0,
+    -200
+   ],
+   "dur": 1.4,
+   "rate": 14,
+   "spread": 20
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    -16,
+    6,
+    -22
+   ],
+   "look": [
+    0,
+    11,
+    0
+   ],
+   "fov": 46,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    -16,
+    6,
+    -22
+   ],
+   "look": [
+    0,
+    11,
+    0
+   ],
+   "fov": 46,
+   "roll": 0
+  }
+ ]
+}

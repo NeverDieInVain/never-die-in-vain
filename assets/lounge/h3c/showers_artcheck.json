@@ -1,0 +1,105 @@
+{
+ "disagree": [],
+ "props": [
+  {
+   "prop": "SHOWER 1",
+   "rect": [
+    100,
+    240,
+    90,
+    110
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "SHOWER 2",
+   "rect": [
+    190,
+    240,
+    90,
+    110
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "SHOWER 3",
+   "rect": [
+    280,
+    240,
+    90,
+    110
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "SHOWER 4",
+   "rect": [
+    370,
+    240,
+    90,
+    110
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "STALL 1",
+   "rect": [
+    550,
+    240,
+    90,
+    120
+   ],
+   "coll_covered_by_art": 0.926
+  },
+  {
+   "prop": "STALL 2",
+   "rect": [
+    640,
+    240,
+    90,
+    120
+   ],
+   "coll_covered_by_art": 0.926
+  },
+  {
+   "prop": "STALL 3",
+   "rect": [
+    730,
+    240,
+    90,
+    120
+   ],
+   "coll_covered_by_art": 0.926
+  },
+  {
+   "prop": "BASIN COUNTER",
+   "rect": [
+    910,
+    240,
+    390,
+    60
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "furn",
+   "rect": [
+    560,
+    560,
+    190,
+    40
+   ],
+   "coll_covered_by_art": 0.958
+  },
+  {
+   "prop": "towels",
+   "rect": [
+    100,
+    450,
+    40,
+    160
+   ],
+   "coll_covered_by_art": 0.992
+  }
+ ]
+}

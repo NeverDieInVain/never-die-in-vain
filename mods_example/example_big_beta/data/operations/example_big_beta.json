@@ -1,0 +1,10 @@
+{
+ "format": "ndiv.variant.1", "title": "EXAMPLE: BIG BETA", "base": "ashfall_city", "zone": "ashfall", "grade": "B", "seed": 1,
+ "_note": "The three big BETA of this mod. The burrower sleeps under the ground until a pilot is within 1.2 km.",
+ "changes": {
+  "place": {"add": {
+    "burrower": {"kind": "big", "at": [0, 0], "beta": "example_burrower", "asleep": true},
+    "whipper": {"kind": "big", "at": [500, -400], "beta": "example_whipper"},
+    "fogger": {"kind": "big", "at": [-400, -1800], "beta": "example_fogger"}
+  }}
+ }}

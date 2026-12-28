@@ -1,0 +1,686 @@
+{
+ "name": "lobby",
+ "size": [
+  13,
+  10
+ ],
+ "kit": "_cool",
+ "vary": 0.0,
+ "floor_tex": "floor_granite",
+ "wall_tex": "wall_bulkhead",
+ "floor_m": 4.0,
+ "wall_m": [
+  2.0,
+  2.8
+ ],
+ "floor_rough": 0.3,
+ "ceiling_cool": true,
+ "_note": "The hub's lobby (the Developer 2026-10-30). The north-west corner: the statue's feature corner (2026-11-02: the Hall of Heroes wall out, a new hall elsewhere, place yet to be decided).",
+ "pieces": [
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    8.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    8.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    8.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    8.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    10.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    10.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    10.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    10.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    10.0,
+    8.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    12.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    12.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    12.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    12.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    12.0,
+    8.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    13.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    13.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    13.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    13.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    13.0,
+    8.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "door_2_cool",
+   "at": [
+    5,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "door_2_cool",
+   "at": [
+    10,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    1,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    2,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    3,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    4,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    7,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    8,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    9,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    12,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "door_2_cool",
+   "at": [
+    0,
+    6
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "door_2_cool",
+   "at": [
+    0,
+    10
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    1
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    2
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    4
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    7
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    8
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "corner_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "emblem",
+   "at": [
+    5.5,
+    4.6
+   ],
+   "yaw": 0
+  }
+ ],
+ "doors": [
+  {
+   "at": [
+    5,
+    0
+   ],
+   "yaw": 0,
+   "centre": [
+    6.0,
+    0.0
+   ],
+   "locked": false
+  },
+  {
+   "at": [
+    10,
+    0
+   ],
+   "yaw": 0,
+   "centre": [
+    11.0,
+    0.0
+   ],
+   "locked": false
+  },
+  {
+   "at": [
+    0,
+    6
+   ],
+   "yaw": 90,
+   "centre": [
+    0.0,
+    5.0
+   ],
+   "locked": false
+  },
+  {
+   "at": [
+    0,
+    10
+   ],
+   "yaw": 90,
+   "centre": [
+    0.0,
+    9.0
+   ],
+   "locked": false
+  },
+  {
+   "at": [
+    5.0,
+    10
+   ],
+   "yaw": 0,
+   "centre": [
+    6.0,
+    10.0
+   ],
+   "locked": false,
+   "side": "s"
+  }
+ ],
+ "props": [
+  {
+   "p": "flag",
+   "at": [
+    0.4,
+    2.62
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "flag_red",
+   "at": [
+    2.62,
+    0.4
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "plant",
+   "at": [
+    0.45,
+    3.95
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "plant",
+   "at": [
+    3.95,
+    0.45
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "statue",
+   "at": [
+    0.78,
+    0.78
+   ],
+   "yaw": 45
+  }
+ ],
+ "decals": [
+  {
+   "tex": "clock",
+   "on": "north",
+   "at": [
+    12.5,
+    2.25
+   ]
+  },
+  {
+   "tex": "art_fuji",
+   "on": "north",
+   "at": [
+    8.5,
+    1.65
+   ]
+  },
+  {
+   "tex": "art_poster_a",
+   "on": "west",
+   "at": [
+    6.5,
+    1.5
+   ]
+  },
+  {
+   "tex": "art_poster_b",
+   "on": "west",
+   "at": [
+    7.5,
+    1.5
+   ]
+  },
+  {
+   "tex": "rug",
+   "on": "floor",
+   "at": [
+    2.05,
+    2.05
+   ],
+   "yaw": 45
+  },
+  {
+   "tex": "art_hist_tomoe",
+   "on": "north",
+   "at": [
+    1.78,
+    1.75
+   ]
+  },
+  {
+   "tex": "art_hist_kamikaze",
+   "on": "north",
+   "at": [
+    3.75,
+    1.75
+   ]
+  },
+  {
+   "tex": "art_hist_himeji",
+   "on": "west",
+   "at": [
+    1.78,
+    1.75
+   ]
+  },
+  {
+   "tex": "art_hist_sengoku",
+   "on": "west",
+   "at": [
+    3.42,
+    1.75
+   ]
+  }
+ ],
+ "ceiling_lights": [
+  [
+   3.3,
+   3.0
+  ],
+  [
+   9.7,
+   3.0
+  ],
+  [
+   3.3,
+   7.4
+  ],
+  [
+   9.7,
+   7.4
+  ]
+ ],
+ "spawn": [
+  6.5,
+  6.5
+ ],
+ "sun": {
+  "color": [
+   0.82,
+   0.9,
+   1.0
+  ],
+  "energy": 0.6
+ },
+ "ambient": 0.45,
+ "spot_lights": [
+  [
+   1.35,
+   1.35
+  ]
+ ]
+}

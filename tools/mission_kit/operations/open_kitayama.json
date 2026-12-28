@@ -1,0 +1,413 @@
+{
+	"_doc": "GAME OPERATIONS sheet for KITAYAMA VALLEY on KITAYAMA VALLEY, at seed 1 and grade B (see OPERATIONS.md). Ids are for \"seed\": 1.",
+	"base": "open_kitayama",
+	"beats": [
+		"deploy"
+	],
+	"changes": {
+		"active_cap": {
+			"max": 2000,
+			"min": 320
+		},
+		"insertion": [
+			"orbital"
+		],
+		"kill_goal": {
+			"max": 99,
+			"min": 1
+		},
+		"pvp": [
+			"teams",
+			"ffa"
+		],
+		"respawns": {
+			"max": 99,
+			"min": 1,
+			"unlimited": -1
+		},
+		"scale_players": {
+			"max": 8,
+			"min": 1
+		},
+		"squad_style": [
+			"close",
+			"mid",
+			"ranged"
+		],
+		"takeover": [
+			true,
+			false
+		],
+		"time_of_day": [
+			"dawn",
+			"day",
+			"dusk",
+			"night"
+		],
+		"weather": [
+			"clear",
+			"overcast",
+			"rain",
+			"storm",
+			"dusk",
+			"dusk_rain",
+			"fog"
+		]
+	},
+	"fight_beat": "deploy",
+	"flight_start": [
+		-250,
+		3900
+	],
+	"front": {
+		"beta_come_from": "nowhere: an open map, with only the BETA you place or send in waves",
+		"home": [
+			-250,
+			3900
+		]
+	},
+	"grade": "B",
+	"groups": [],
+	"pace_during": {},
+	"paces": [],
+	"places": [
+		{
+			"at": [
+				-1500,
+				11500
+			],
+			"kind": "base",
+			"name": "KITAYAMA FORWARD AIRFIELD"
+		},
+		{
+			"at": [
+				470,
+				9000
+			],
+			"kind": "town",
+			"name": "MINAMIDA",
+			"r": 260
+		},
+		{
+			"at": [
+				640,
+				4000
+			],
+			"kind": "town",
+			"name": "KAMIYAMA",
+			"r": 230
+		},
+		{
+			"at": [
+				-300,
+				-1000
+			],
+			"kind": "town",
+			"name": "NAKAMURA",
+			"r": 340
+		},
+		{
+			"at": [
+				2300,
+				-4200
+			],
+			"kind": "town",
+			"name": "ISHIDA",
+			"r": 200
+		},
+		{
+			"at": [
+				-1540,
+				-8000
+			],
+			"kind": "town",
+			"name": "KITANO",
+			"r": 260
+		},
+		{
+			"at": [
+				-3900,
+				-12300
+			],
+			"kind": "town",
+			"name": "OKUMURA",
+			"r": 160
+		},
+		{
+			"at": [
+				-1650,
+				11300
+			],
+			"kind": "waypoint",
+			"name": "pad"
+		},
+		{
+			"at": [
+				-1500,
+				11500
+			],
+			"kind": "waypoint",
+			"name": "base"
+		},
+		{
+			"at": [
+				-1500,
+				10600
+			],
+			"kind": "waypoint",
+			"name": "runway_n"
+		},
+		{
+			"at": [
+				1700,
+				5600
+			],
+			"kind": "waypoint",
+			"name": "alpha"
+		},
+		{
+			"at": [
+				500,
+				1200
+			],
+			"kind": "waypoint",
+			"name": "bravo"
+		},
+		{
+			"at": [
+				900,
+				-3800
+			],
+			"kind": "waypoint",
+			"name": "charlie"
+		},
+		{
+			"at": [
+				-1200,
+				-9200
+			],
+			"kind": "waypoint",
+			"name": "delta"
+		},
+		{
+			"at": [
+				-3500,
+				-2000
+			],
+			"kind": "waypoint",
+			"name": "echo"
+		},
+		{
+			"at": [
+				-1650,
+				11300
+			],
+			"kind": "waypoint",
+			"name": "start_1"
+		},
+		{
+			"at": [
+				1700,
+				5600
+			],
+			"kind": "waypoint",
+			"name": "start_2"
+		},
+		{
+			"at": [
+				-700,
+				3300
+			],
+			"kind": "waypoint",
+			"name": "front_1"
+		},
+		{
+			"at": [
+				600,
+				3100
+			],
+			"kind": "waypoint",
+			"name": "front_2"
+		},
+		{
+			"at": [
+				1900,
+				3300
+			],
+			"kind": "waypoint",
+			"name": "front_3"
+		},
+		{
+			"at": [
+				640,
+				4000
+			],
+			"kind": "waypoint",
+			"name": "help_1"
+		},
+		{
+			"at": [
+				-300,
+				-1000
+			],
+			"kind": "waypoint",
+			"name": "help_2"
+		},
+		{
+			"at": [
+				500,
+				1200
+			],
+			"kind": "waypoint",
+			"name": "push_a_1"
+		},
+		{
+			"at": [
+				-300,
+				-1600
+			],
+			"kind": "waypoint",
+			"name": "push_a_2"
+		},
+		{
+			"at": [
+				-800,
+				-4200
+			],
+			"kind": "waypoint",
+			"name": "push_a_3"
+		},
+		{
+			"at": [
+				-2600,
+				600
+			],
+			"kind": "waypoint",
+			"name": "push_b_1"
+		},
+		{
+			"at": [
+				-3500,
+				-2000
+			],
+			"kind": "waypoint",
+			"name": "push_b_2"
+		},
+		{
+			"at": [
+				-2800,
+				-4700
+			],
+			"kind": "waypoint",
+			"name": "push_b_3"
+		},
+		{
+			"at": [
+				900,
+				-3800
+			],
+			"kind": "waypoint",
+			"name": "push_c_1"
+		},
+		{
+			"at": [
+				2300,
+				-5600
+			],
+			"kind": "waypoint",
+			"name": "push_c_2"
+		},
+		{
+			"at": [
+				3200,
+				-7900
+			],
+			"kind": "waypoint",
+			"name": "push_c_3"
+		},
+		{
+			"at": [
+				-1430,
+				-5200
+			],
+			"kind": "waypoint",
+			"name": "laser_1"
+		},
+		{
+			"at": [
+				3600,
+				-8600
+			],
+			"kind": "waypoint",
+			"name": "laser_2"
+		},
+		{
+			"at": [
+				-1200,
+				-9200
+			],
+			"kind": "waypoint",
+			"name": "laser_3"
+		},
+		{
+			"at": [
+				-1500,
+				-12500
+			],
+			"kind": "waypoint",
+			"name": "beta_1"
+		},
+		{
+			"at": [
+				-3900,
+				-12300
+			],
+			"kind": "waypoint",
+			"name": "beta_2"
+		},
+		{
+			"at": [
+				-1650,
+				11300
+			],
+			"kind": "waypoint",
+			"name": "extract_1"
+		},
+		{
+			"at": [
+				1200,
+				7200
+			],
+			"kind": "waypoint",
+			"name": "extract_2"
+		},
+		{
+			"at": [
+				0,
+				2000
+			],
+			"kind": "waypoint",
+			"name": "safe_1"
+		},
+		{
+			"at": [
+				-1700,
+				10900
+			],
+			"kind": "waypoint",
+			"name": "resupply_1"
+		},
+		{
+			"at": [
+				-3500,
+				-2000
+			],
+			"kind": "waypoint",
+			"name": "overwatch_1"
+		}
+	],
+	"seed": 1,
+	"units": [],
+	"voiced_lines": [],
+	"zone": "kitayama"
+}

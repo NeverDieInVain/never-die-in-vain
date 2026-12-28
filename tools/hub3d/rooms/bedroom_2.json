@@ -1,0 +1,253 @@
+{
+ "room": "bedroom_2",
+ "area": "bedroom:2",
+ "about": "Bedroom 2 (idol; family B: mirrored: locker west, bed east). docs/hub3d_room_pipeline.md; the camera: rooms/bedroom_camera.py; the blockout: rooms/bedroom_layout.py.",
+ "picture": "assets/lounge/hub_bedrooms/bedroom_02.png",
+ "original": "assets/lounge/orig/bedroom_orig.png",
+ "layout_file": "assets/lounge/hub/bedroom.json",
+ "variant": 2,
+ "family": "B",
+ "family_base": null,
+ "out": "assets/lounge/rooms3d/bedroom_2",
+ "layout_module": "rooms/bedroom_layout.py",
+ "target_sprites": false,
+ "shell_protect": [],
+ "walk": {
+  "extra_2d": [],
+  "landing": [],
+  "no_block": [],
+  "block_solids": [
+   "alcove wing"
+  ]
+ },
+ "props": [
+  [
+   "locker",
+   "locker",
+   475,
+   557,
+   557,
+   355,
+   290
+  ],
+  [
+   "locker_crate",
+   "locker",
+   485,
+   549,
+   335,
+   300,
+   278,
+   {
+    "on": "locker"
+   }
+  ],
+  [
+   "desk",
+   "desk",
+   587,
+   808,
+   547,
+   470,
+   410
+  ],
+  [
+   "desk_lamp",
+   "desk",
+   595,
+   648,
+   442,
+   380,
+   378,
+   {
+    "on": "desk"
+   }
+  ],
+  [
+   "chair",
+   "desk",
+   632,
+   722,
+   575,
+   525,
+   460
+  ],
+  [
+   "bed",
+   "bed",
+   897,
+   1043,
+   688,
+   652,
+   357
+  ],
+  [
+   "chest",
+   "bed",
+   932,
+   1043,
+   748,
+   693,
+   670
+  ],
+  [
+   "frog",
+   "bed",
+   887,
+   928,
+   562,
+   548,
+   520,
+   {
+    "on": "bed"
+   }
+  ],
+  [
+   "rug_oval",
+   "rug_oval",
+   680,
+   870,
+   729,
+   730.6,
+   610
+  ]
+ ],
+ "wall": [
+  [
+   "poster",
+   930,
+   1020,
+   235,
+   352
+  ],
+  [
+   "shelves",
+   745,
+   882,
+   265,
+   367
+  ],
+  [
+   "cork_board",
+   575,
+   713,
+   262,
+   372
+  ]
+ ],
+ "gpt_windows": [
+  [
+   440,
+   100,
+   384,
+   256,
+   4
+  ],
+  [
+   700,
+   100,
+   384,
+   256,
+   4
+  ],
+  [
+   400,
+   268,
+   768,
+   512,
+   2
+  ]
+ ],
+ "crops": [
+  [
+   "bed + chest",
+   [
+    460,
+    320,
+    660,
+    780
+   ]
+  ],
+  [
+   "desk",
+   [
+    690,
+    300,
+    960,
+    600
+   ]
+  ],
+  [
+   "locker",
+   [
+    450,
+    250,
+    600,
+    600
+   ]
+  ],
+  [
+   "north wall",
+   [
+    470,
+    200,
+    1060,
+    400
+   ]
+  ],
+  [
+   "floor + door",
+   [
+    560,
+    560,
+    1000,
+    940
+   ]
+  ]
+ ],
+ "camera_tool": "rooms/bedroom_camera.py",
+ "see_through_props": true,
+ "repairs": [
+  [
+   "upper wall W",
+   470,
+   200,
+   384,
+   256,
+   [
+    478,
+    296,
+    770,
+    396
+   ],
+   "This is the bedroom's north wall above the desk and the bed, seen from above at an angle: plain light-grey wall panels with thin vertical seams continuing exactly as they look above the smudge, evenly lit, the soft warm glow of the small ceiling lamp spreading down the wall, down to the dark-grey skirting band and the yellow stripe below. There is NOTHING on this wall: NO rail, NO step, NO ledge, NO shelf, NO pipe, NO poster, NO board (those are separate pieces hung on it later). Bare wall only, no vertical streaks."
+  ],
+  [
+   "upper wall E",
+   690,
+   200,
+   384,
+   256,
+   [
+    770,
+    296,
+    1052,
+    396
+   ],
+   "This is the bedroom's north wall above the desk and the bed, seen from above at an angle: plain light-grey wall panels with thin vertical seams continuing exactly as they look above the smudge, evenly lit, the soft warm glow of the small ceiling lamp spreading down the wall, down to the dark-grey skirting band and the yellow stripe below. There is NOTHING on this wall: NO rail, NO step, NO ledge, NO shelf, NO pipe, NO poster, NO board (those are separate pieces hung on it later). Bare wall only, no vertical streaks."
+  ]
+ ],
+ "tilefill_done": [
+  {
+   "rect": [
+    470,
+    300,
+    1052,
+    392
+   ],
+   "mode": "vfill"
+  }
+ ],
+ "shape": true,
+ "picture_box": "assets/lounge/hub_bedrooms/bedroom_02_box.png"
+}

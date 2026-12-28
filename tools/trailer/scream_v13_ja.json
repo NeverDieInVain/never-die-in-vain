@@ -1,0 +1,146 @@
+{
+ "_doc": "Trailer v13 drop scream, a female voice, in Japanese (scream_v12_build.py; docs/trailer_plan_v13.md).",
+ "voices": {},
+ "lines": [
+  {
+   "id": "scream13_ku_k",
+   "who": "Capt. Kurenai",
+   "voice": "Matilda",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [commanding]",
+   "say": "ぜんきっ！ うてぇぇぇぇーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇーーっ！"
+  },
+  {
+   "id": "scream13_ku_f",
+   "who": "Capt. Kurenai",
+   "voice": "Matilda",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "ぜんきっ！ うてぇぇぇぇぇーーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇぇーーーっ！"
+  },
+  {
+   "id": "scream13_s1_k",
+   "who": "1st Lt. Tachibana (Hotaru-1)",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [commanding]",
+   "say": "ぜんきっ！ うてぇぇぇぇーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇーーっ！"
+  },
+  {
+   "id": "scream13_s1_f",
+   "who": "1st Lt. Tachibana (Hotaru-1)",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "ぜんきっ！ うてぇぇぇぇぇーーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇぇーーーっ！"
+  },
+  {
+   "id": "scream13_z1_k",
+   "who": "Kagari (Zero-1)",
+   "voice": "Bella",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [commanding]",
+   "say": "ぜんきっ！ うてぇぇぇぇーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇーーっ！"
+  },
+  {
+   "id": "scream13_z1_f",
+   "who": "Kagari (Zero-1)",
+   "voice": "Bella",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "ぜんきっ！ うてぇぇぇぇぇーーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇぇーーーっ！"
+  },
+  {
+   "id": "scream13_z2_k",
+   "who": "Tsukikage (Zero-2)",
+   "voice": "Jessica",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [commanding]",
+   "say": "ぜんきっ！ うてぇぇぇぇーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇーーっ！"
+  },
+  {
+   "id": "scream13_z2_f",
+   "who": "Tsukikage (Zero-2)",
+   "voice": "Jessica",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "ぜんきっ！ うてぇぇぇぇぇーーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇぇーーーっ！"
+  },
+  {
+   "id": "scream13_z3_k",
+   "who": "Hayabusa (Zero-3)",
+   "voice": "Laura",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [commanding]",
+   "say": "ぜんきっ！ うてぇぇぇぇーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇーーっ！"
+  },
+  {
+   "id": "scream13_z3_f",
+   "who": "Hayabusa (Zero-3)",
+   "voice": "Laura",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "ぜんきっ！ うてぇぇぇぇぇーーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇぇーーーっ！"
+  }
+ ]
+}

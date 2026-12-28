@@ -1,0 +1,10165 @@
+{
+"_doc": "The trailer's battle sounds for the offline mix (gen_trailer.py writes it; mix_trailer_r5.py reads it). name: audio/sfx/<name>[_N], or vo:<id> (assets/cutscenes/trailer/vo/<id>.ogg, barks/ for bark_*).",
+"fb": [
+65.6,
+93.0
+],
+"sfx": [
+{
+"t": 1.0,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-470,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 1.2,
+"name": "cannon_far",
+"db": -2,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 2.37,
+"name": "ar_shot",
+"db": -2,
+"at": "kagari",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 2.4,
+"name": "vo:bark_01",
+"db": -2,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 2.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 2.6,
+"name": "cannon_far",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 2.74,
+"name": "ar_shot",
+"db": -2,
+"at": "tsukikage",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 3.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 3.11,
+"name": "ar_shot",
+"db": -2,
+"at": "hayabusa",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 3.48,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 3.85,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 4.22,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 4.59,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 4.96,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 6.6,
+"name": "vo:bark_02",
+"db": -2,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 6.67,
+"name": "ar_shot",
+"db": -2,
+"at": "kagari",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 7.04,
+"name": "ar_shot",
+"db": -2,
+"at": "tsukikage",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 7.4,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-190,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 7.41,
+"name": "ar_shot",
+"db": -2,
+"at": "hayabusa",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 7.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 7.78,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 8.15,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 8.52,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 8.89,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 9.05,
+"name": "ar_shot",
+"db": -2,
+"at": "hayabusa",
+"dur": 5,
+"n": 6,
+"radio": false
+},
+{
+"t": 9.26,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 11.34,
+"name": "ar_shot",
+"db": -2,
+"at": "tsukikage",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 11.6,
+"name": "vo:bark_03",
+"db": -2,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 11.71,
+"name": "ar_shot",
+"db": -2,
+"at": "hayabusa",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 12.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 12.0,
+"name": "shell_blast",
+"db": -0.5,
+"at": [
+-80,
+4,
+-560
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 12.08,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 12.45,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 12.45,
+"name": "shell_blast",
+"db": -0.5,
+"at": [
+-50,
+4,
+-540
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 12.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 12.82,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 12.9,
+"name": "shell_blast",
+"db": -0.5,
+"at": [
+-70,
+4,
+-520
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 13.19,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 13.35,
+"name": "shell_blast",
+"db": -0.5,
+"at": [
+-40,
+4,
+-500
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 13.56,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 13.8,
+"name": "ar_shot",
+"db": -2,
+"at": [
+90,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 14.0,
+"name": "ar_shot",
+"db": -2,
+"at": "kagari",
+"dur": 3.8,
+"n": 6,
+"radio": false
+},
+{
+"t": 15.64,
+"name": "ar_shot",
+"db": -2,
+"at": "tsukikage",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 16.01,
+"name": "ar_shot",
+"db": -2,
+"at": "hayabusa",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 16.38,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 16.75,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 16.8,
+"name": "rf_scream",
+"db": -10,
+"at": null,
+"dur": null,
+"n": 12,
+"radio": true
+},
+{
+"t": 17.12,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 17.49,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 17.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 17.86,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 18.1,
+"name": "ar_shot",
+"db": -2,
+"at": "kagari",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 18.55,
+"name": "vo:r5_kagari_cry",
+"db": 2.0,
+"at": null,
+"dur": null,
+"n": null,
+"radio": false
+},
+{
+"t": 19.94,
+"name": "ar_shot",
+"db": -2,
+"at": "tsukikage",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 20.2,
+"name": "ar_shot",
+"db": -2,
+"at": [
+370,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 20.31,
+"name": "ar_shot",
+"db": -2,
+"at": "hayabusa",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 20.68,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 21.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 21.05,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 21.42,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 21.5,
+"name": "beta_death",
+"db": 0,
+"at": "d_k1",
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 21.79,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 22.0,
+"name": "vo:r5_kagari_death",
+"db": 1.0,
+"at": null,
+"dur": 0.75,
+"n": null,
+"radio": true
+},
+{
+"t": 22.16,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 22.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 22.6,
+"name": "crash_impact",
+"db": 6,
+"at": [
+-118,
+6,
+-253
+],
+"dur": null,
+"n": 1,
+"radio": false
+},
+{
+"t": 22.62,
+"name": "crush_metal",
+"db": 4,
+"at": [
+-118,
+6,
+-253
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 22.65,
+"name": "shell_blast",
+"db": -1.5,
+"at": [
+-118,
+6,
+-253
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 22.75,
+"name": "static",
+"db": -6.0,
+"at": null,
+"dur": 1.6,
+"n": null,
+"radio": false
+},
+{
+"t": 23.5,
+"name": "shell_blast",
+"db": -2.0,
+"at": [
+-146,
+3,
+-241
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 24.24,
+"name": "ar_shot",
+"db": -2,
+"at": "tsukikage",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 24.61,
+"name": "ar_shot",
+"db": -2,
+"at": "hayabusa",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 24.98,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 25.35,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 25.72,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 26.09,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 26.4,
+"name": "vo:bark_05",
+"db": 0,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 26.46,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 26.6,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-470,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 27.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 28.54,
+"name": "ar_shot",
+"db": -2,
+"at": "tsukikage",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 29.28,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 29.65,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 30.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 30.02,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 30.39,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 30.65,
+"name": "vo:r5_hayabusa_cry",
+"db": 2.0,
+"at": null,
+"dur": null,
+"n": null,
+"radio": false
+},
+{
+"t": 30.7,
+"name": "g_slam_hit",
+"db": 4,
+"at": [
+-62,
+2,
+-306
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 30.76,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 31.0,
+"name": "vo:bark_14",
+"db": 0,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 32.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 32.84,
+"name": "ar_shot",
+"db": -2,
+"at": "tsukikage",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 33.0,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-190,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 33.58,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 33.95,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 34.2,
+"name": "ar_shot",
+"db": -2,
+"at": "hayabusa",
+"dur": 4.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 34.32,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 34.6,
+"name": "metal_twist",
+"db": 2,
+"at": [
+-62,
+2,
+-305
+],
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 34.69,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 35.06,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 36.2,
+"name": "vo:bark_13",
+"db": -2,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 37.14,
+"name": "ar_shot",
+"db": -2,
+"at": "tsukikage",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 37.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 37.88,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 38.25,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 38.5,
+"name": "g_swipe_hit",
+"db": 4,
+"at": [
+-55,
+6,
+-301
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 38.62,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 38.7,
+"name": "ar_shot",
+"db": -2,
+"at": "hayabusa",
+"dur": 4.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 38.99,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 39.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 39.36,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 39.4,
+"name": "ar_shot",
+"db": -2,
+"at": [
+90,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 39.5,
+"name": "metal_grind_loop",
+"db": -2,
+"at": [
+-55,
+6,
+-302
+],
+"dur": 3.6,
+"n": null,
+"radio": false
+},
+{
+"t": 40.2,
+"name": "vo:r5_hayabusa_death",
+"db": 1.0,
+"at": null,
+"dur": 3.0,
+"n": null,
+"radio": true
+},
+{
+"t": 41.44,
+"name": "ar_shot",
+"db": -2,
+"at": "tsukikage",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 42.18,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 42.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 42.55,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 42.92,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 43.1,
+"name": "crush_metal",
+"db": 6,
+"at": [
+-55,
+6,
+-302
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 43.15,
+"name": "shell_blast",
+"db": -2.5,
+"at": [
+-55,
+7,
+-303
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 43.2,
+"name": "static",
+"db": -6.0,
+"at": null,
+"dur": 1.6,
+"n": null,
+"radio": false
+},
+{
+"t": 43.29,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 43.66,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 45.2,
+"name": "rf_scream",
+"db": -10,
+"at": null,
+"dur": null,
+"n": 12,
+"radio": true
+},
+{
+"t": 45.74,
+"name": "ar_shot",
+"db": -2,
+"at": "tsukikage",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 45.8,
+"name": "ar_shot",
+"db": -2,
+"at": [
+370,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 46.48,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 46.85,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 47.2,
+"name": "laser_beam_far",
+"db": 4,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 47.22,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 47.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 47.59,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 47.7,
+"name": "expl_distant",
+"db": 4,
+"at": {
+"actor": "bb1",
+"offset": [
+0,
+18,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 47.8,
+"name": "expl_distant",
+"db": 6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 47.96,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 48.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 48.4,
+"name": "vo:bark_12",
+"db": 0,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 48.6,
+"name": "carrier_klaxon",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 1,
+"radio": false
+},
+{
+"t": 50.78,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 51.1,
+"name": "ar_shot",
+"db": -2,
+"at": "tsukikage",
+"dur": 4.2,
+"n": 6,
+"radio": false
+},
+{
+"t": 51.15,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 51.4,
+"name": "vo:bark_06",
+"db": 0,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 51.52,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 51.89,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 52.2,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-470,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 52.26,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 52.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 53.0,
+"name": "rf_scream",
+"db": -10,
+"at": null,
+"dur": null,
+"n": 12,
+"radio": true
+},
+{
+"t": 53.8,
+"name": "vo:bark_07",
+"db": -2,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 55.08,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 55.45,
+"name": "laser_crack",
+"db": 6,
+"at": [
+133,
+3,
+-222
+],
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 55.45,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 55.6,
+"name": "crush_metal",
+"db": 2,
+"at": [
+133,
+3,
+-222
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 55.6,
+"name": "shell_blast",
+"db": -2.75,
+"at": [
+133,
+3,
+-222
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 55.82,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 56.19,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 56.56,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 57.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 57.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 58.0,
+"name": "ar_shot",
+"db": -2,
+"at": "tsukikage",
+"dur": 2.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 58.35,
+"name": "vo:r5_tsukikage_cry",
+"db": 2.0,
+"at": null,
+"dur": null,
+"n": null,
+"radio": false
+},
+{
+"t": 58.6,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-190,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 59.38,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 59.75,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 60.12,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 60.45,
+"name": "ar_stop",
+"db": 0,
+"at": [
+130,
+6,
+-221
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 60.49,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 60.86,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 61.0,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+130,
+0,
+-232
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 61.3,
+"name": "metal_chomp",
+"db": 2,
+"at": [
+130,
+4,
+-221
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 61.4,
+"name": "vo:r5_tsukikage_death",
+"db": 1.0,
+"at": null,
+"dur": 2.5,
+"n": null,
+"radio": true
+},
+{
+"t": 62.4,
+"name": "metal_chomp",
+"db": 0,
+"at": [
+130,
+4,
+-221
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 62.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 63.68,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 63.9,
+"name": "static",
+"db": -6.0,
+"at": null,
+"dur": 1.6,
+"n": null,
+"radio": false
+},
+{
+"t": 64.05,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 64.42,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 64.79,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 65.0,
+"name": "ar_shot",
+"db": -2,
+"at": [
+90,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 65.16,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 66.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 66.2,
+"name": "shell_blast",
+"db": -3.0,
+"at": [
+-152,
+3,
+-240
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 67.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 67.98,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 68.35,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 68.72,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 69.09,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 69.46,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 71.4,
+"name": "ar_shot",
+"db": -2,
+"at": [
+370,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 72.28,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 72.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 72.65,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 73.02,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 73.39,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 73.76,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 75.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 75.3,
+"name": "shell_blast",
+"db": -3.0,
+"at": [
+-55,
+6,
+-300
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 76.58,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 76.95,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 77.32,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 77.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 77.69,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 77.8,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-470,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 78.06,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 80.88,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 81.25,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 81.62,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 81.99,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 82.36,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 82.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 84.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 84.2,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-190,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 84.2,
+"name": "shell_blast",
+"db": -3.0,
+"at": [
+128,
+3,
+-222
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 85.18,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 85.55,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 85.92,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 86.29,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 86.66,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 87.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 89.48,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 89.85,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 90.22,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 90.59,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 90.6,
+"name": "ar_shot",
+"db": -2,
+"at": [
+90,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 90.96,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 92.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 93.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 93.2,
+"name": "shell_blast",
+"db": -2.0,
+"at": [
+-84,
+3,
+-292
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 93.6,
+"name": "vo:bark_04",
+"db": 0,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 93.78,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 94.15,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 94.52,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 94.89,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 95.26,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 95.6,
+"name": "rf_scream",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 12,
+"radio": true
+},
+{
+"t": 96.833,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 97.0,
+"name": "ar_shot",
+"db": -2,
+"at": [
+370,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 97.113,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 97.2,
+"name": "cannon_near",
+"db": 4.0,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 97.245,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 97.288,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 97.304,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 97.52,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 97.58,
+"name": "cannon_near",
+"db": 3.5,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 97.666,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 97.724,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 97.852,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 97.875,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 97.88,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 97.96,
+"name": "cannon_near",
+"db": 3.0,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 97.983,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.0,
+"name": "laser_beam_far",
+"db": 0,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.08,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 98.174,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.264,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.317,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.34,
+"name": "cannon_near",
+"db": 2.5,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.4,
+"name": "expl_distant",
+"db": 2,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.4,
+"name": "shell_blast",
+"db": 1.0,
+"at": {
+"actor": "other2",
+"offset": [
+0,
+10,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.419,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.45,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 98.555,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.601,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.632,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.72,
+"name": "cannon_near",
+"db": 2.0,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.806,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.808,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.82,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 98.835,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.93,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 98.955,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.0,
+"name": "vo:bark_12",
+"db": -2,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 99.035,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.082,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.1,
+"name": "cannon_far",
+"db": 1.5,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.133,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.145,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 99.19,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 99.254,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.266,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.272,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.3,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.315,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 99.341,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.445,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.445,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+247.6,
+252.5,
+-536.2
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.48,
+"name": "cannon_far",
+"db": 1.0,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.499,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-56.4,
+309.4,
+-312.2
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.515,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 99.56,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 99.58,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.58,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-139.9,
+233.8,
+-880.6
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.581,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.582,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.615,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-402.2,
+327.5,
+-654.8
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.684,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.684,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-581.7,
+170.0,
+-848.7
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.695,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.794,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 99.815,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.815,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-322.1,
+225.6,
+-706.0
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.82,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+147.9,
+181.3,
+-810.7
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.836,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.86,
+"name": "cannon_far",
+"db": 0.5,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.887,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-15.5,
+326.5,
+-628.1
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.893,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.959,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.959,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-517.2,
+224.8,
+-772.6
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 99.986,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 100.094,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+21.2,
+202.8,
+-312.1
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.115,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.115,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+56.1,
+174.3,
+-596.2
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.188,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.211,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 100.24,
+"name": "cannon_far",
+"db": 0.0,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.244,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.261,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+255.1,
+211.8,
+-704.3
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.286,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.286,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-360.4,
+256.7,
+-613.2
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.308,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.321,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.323,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.336,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.347,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+405.0,
+327.6,
+-378.7
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.424,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.424,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-129.1,
+298.5,
+-816.1
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.428,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.447,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 100.473,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.479,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.511,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-612.3,
+174.5,
+-762.8
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.518,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.569,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.569,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+136.7,
+225.1,
+-408.3
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.62,
+"name": "cannon_far",
+"db": -0.5,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.641,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.642,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.673,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 100.724,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+591.5,
+228.3,
+-802.3
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.747,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.747,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-210.9,
+247.2,
+-289.9
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.819,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.821,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.859,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-26.7,
+274.5,
+-414.2
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.897,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 100.911,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.933,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.933,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-494.1,
+232.2,
+-473.3
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.971,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.973,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-417.9,
+296.3,
+-727.2
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 100.974,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.095,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.095,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+288.4,
+244.1,
+-452.0
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.118,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 101.147,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-429.0,
+190.3,
+-848.7
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.165,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.197,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.197,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+202.6,
+267.9,
+-550.8
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.21,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.291,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-194.5,
+257.8,
+-862.2
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.292,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.307,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.366,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 101.38,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.38,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+294.3,
+186.4,
+-447.8
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.386,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.418,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+483.3,
+302.2,
+-808.6
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.471,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.471,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+1.5,
+292.2,
+-731.6
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.496,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.555,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.567,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-479.6,
+315.6,
+-713.0
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.572,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 101.666,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.666,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+409.6,
+252.7,
+-395.8
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.669,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.725,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+41.4,
+253.8,
+-937.5
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.727,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.753,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 101.792,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.828,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.828,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+141.1,
+294.2,
+-849.6
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.865,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.872,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+292.8,
+259.0,
+-731.6
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.914,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.953,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.953,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-22.8,
+294.2,
+-358.2
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 101.974,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 102.0,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-290.0,
+293.6,
+-609.8
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.001,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 102.053,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.053,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+512.2,
+180.1,
+-731.8
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.084,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.186,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-390.8,
+214.3,
+-609.5
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.208,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.211,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.237,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.248,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.248,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+574.0,
+281.9,
+-362.7
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.271,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.294,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 102.301,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+77.4,
+320.9,
+-387.2
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.371,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.38,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 102.392,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.392,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-139.9,
+220.6,
+-500.3
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.4,
+"name": "rf_scream",
+"db": -10,
+"at": null,
+"dur": null,
+"n": 12,
+"radio": true
+},
+{
+"t": 102.432,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+220.3,
+295.4,
+-349.0
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.465,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 102.494,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.506,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.536,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.552,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.594,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.594,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+186.5,
+228.6,
+-780.4
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.645,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.645,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.666,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.666,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+218.2,
+205.8,
+-476.8
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.672,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-364.5,
+322.4,
+-683.2
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.698,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.729,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 102.75,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 102.765,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-102.3,
+227.1,
+-888.2
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.802,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.802,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+70.3,
+240.5,
+-937.9
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.822,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.894,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.906,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 102.926,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 102.927,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-265.9,
+323.7,
+-874.4
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.029,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.029,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+613.2,
+186.8,
+-772.1
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.116,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-414.0,
+290.9,
+-400.7
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.12,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 103.178,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.186,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 103.191,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.191,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+414.7,
+211.4,
+-849.9
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.216,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.226,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-7.0,
+222.3,
+-763.0
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.285,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.319,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.319,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-97.1,
+181.6,
+-321.3
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.334,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-311.3,
+267.3,
+-801.0
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.356,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 103.374,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.4,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-470,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 103.456,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.486,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.486,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-60.1,
+224.3,
+-579.4
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.49,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 103.512,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.567,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+158.2,
+176.9,
+-474.6
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.599,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.639,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 103.647,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.647,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-309.5,
+199.0,
+-325.4
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.656,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+382.9,
+181.6,
+-1213.6
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.666,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.725,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.725,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+356.6,
+197.0,
+-896.9
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.786,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+414.6,
+239.1,
+-618.3
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.788,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.795,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.837,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.86,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 103.862,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 103.882,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.939,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.939,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+391.5,
+163.8,
+-929.3
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 103.998,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+551.8,
+141.7,
+-987.1
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.003,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.028,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 104.088,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.088,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-90.0,
+178.9,
+-504.3
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.162,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+395.8,
+195.1,
+-1136.9
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.195,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.195,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+485.1,
+169.3,
+-872.0
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.256,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-186.4,
+170.2,
+-694.3
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.258,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 104.328,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.328,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+325.1,
+238.0,
+-1173.6
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.434,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+367.0,
+254.9,
+-903.4
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.466,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.466,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+510.6,
+295.4,
+-550.3
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.521,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 104.558,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+489.8,
+145.3,
+-913.6
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.689,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.689,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+376.6,
+202.9,
+-1067.5
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.741,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 104.758,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+396.1,
+302.2,
+-558.7
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.821,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.821,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+323.4,
+216.5,
+-874.2
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.863,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+496.1,
+169.3,
+-1127.7
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.933,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 104.946,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 104.946,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-558.9,
+319.2,
+-348.4
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.041,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+363.8,
+171.9,
+-946.7
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.071,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.071,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+440.4,
+197.5,
+-998.7
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.202,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+152.1,
+272.8,
+-898.1
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.219,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 105.233,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.233,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+374.7,
+197.9,
+-1074.0
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.372,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+528.8,
+174.3,
+-1028.9
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.387,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 105.427,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.427,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+641.3,
+257.9,
+-741.2
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.519,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+635.8,
+193.9,
+-1126.0
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.521,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.521,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+341.4,
+202.9,
+-890.5
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.588,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+416.3,
+251.4,
+-355.8
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.665,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 105.687,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.687,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+368.9,
+254.0,
+-999.4
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.766,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+322.7,
+179.8,
+-1092.4
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.834,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.834,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-132.3,
+320.4,
+-818.9
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.879,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 105.965,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+621.6,
+210.7,
+-1065.8
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.993,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 105.993,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+577.1,
+174.3,
+-882.5
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 106.05,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+-304.6,
+251.8,
+-822.8
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 106.059,
+"name": "laser_crack",
+"db": -4,
+"at": null,
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 106.179,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 106.179,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+424.0,
+245.1,
+-1030.0
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 106.195,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+536.8,
+156.6,
+-897.7
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 106.299,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 106.299,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+535.5,
+258.0,
+-835.6
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 106.359,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+367.3,
+218.7,
+-1100.7
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 106.456,
+"name": "shell_blast",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 106.456,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+398.5,
+248.7,
+-1070.0
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 106.497,
+"name": "shell_blast",
+"db": -1.0,
+"at": [
+528.1,
+329.4,
+-648.5
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 106.5,
+"name": "laser_beam_far",
+"db": 0,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 106.68,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 106.8,
+"name": "d_herd_far_loop",
+"db": -2,
+"at": null,
+"dur": 5.0,
+"n": null,
+"radio": false
+},
+{
+"t": 106.9,
+"name": "expl_distant",
+"db": 2,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 106.9,
+"name": "shell_blast",
+"db": 1.0,
+"at": {
+"actor": "other0",
+"offset": [
+0,
+10,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 107.05,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 107.42,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 107.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 107.79,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 108.16,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 109.8,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-190,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 110.0,
+"name": "laser_beam_far",
+"db": 0,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 110.4,
+"name": "expl_distant",
+"db": 2,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 110.4,
+"name": "expl_distant",
+"db": 4,
+"at": {
+"actor": "bb0",
+"offset": [
+0,
+20,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 110.98,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 111.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 111.35,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 111.72,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 112.09,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 112.46,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 112.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 112.6,
+"name": "vo:bark_06",
+"db": -2,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 114.0,
+"name": "laser_beam_far",
+"db": 0,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 114.4,
+"name": "expl_distant",
+"db": 2,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 114.4,
+"name": "shell_blast",
+"db": 1.0,
+"at": {
+"actor": "other3",
+"offset": [
+0,
+10,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 115.0,
+"name": "rf_scream",
+"db": -10,
+"at": null,
+"dur": null,
+"n": 12,
+"radio": true
+},
+{
+"t": 115.28,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 115.65,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 116.02,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 116.2,
+"name": "ar_shot",
+"db": -2,
+"at": [
+90,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 116.39,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 116.76,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 117.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 118.0,
+"name": "laser_beam_far",
+"db": 0,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 118.4,
+"name": "expl_distant",
+"db": 2,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 118.4,
+"name": "expl_distant",
+"db": 4,
+"at": {
+"actor": "bb2",
+"offset": [
+0,
+20,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 119.95,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 120.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 120.32,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 120.69,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 121.06,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 122.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 122.6,
+"name": "ar_shot",
+"db": -2,
+"at": [
+370,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 124.25,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 124.62,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 124.9,
+"name": "rs_clamp",
+"db": 2,
+"at": null,
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 124.99,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 125.36,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 125.4,
+"name": "sword_clang",
+"db": -2,
+"at": null,
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 125.6,
+"name": "rs_clamp",
+"db": 2,
+"at": null,
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 126.1,
+"name": "sword_clang",
+"db": -2,
+"at": null,
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 127.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 128.55,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 128.92,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 129.0,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-470,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 129.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 129.1,
+"name": "jet_burst",
+"db": 6,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 129.29,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 129.66,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 130.0,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.2,
+"n": 6,
+"radio": false
+},
+{
+"t": 130.5,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-20,
+0,
+-560
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 131.717,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 131.8,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.2,
+"n": 6,
+"radio": false
+},
+{
+"t": 132.2,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 132.217,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 132.3,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60,
+0,
+-700
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 132.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 132.8,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.2,
+"n": 6,
+"radio": false
+},
+{
+"t": 132.85,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 132.9,
+"name": "whoosh",
+"db": 2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 132.9,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-50.0,
+0,
+-755.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 132.9,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-50.0,
+0,
+-755.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 133.04,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-11.1,
+0,
+-738.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 133.04,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-11.1,
+0,
+-738.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 133.18,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+5.0,
+0,
+-700.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 133.18,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+5.0,
+0,
+-700.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 133.2,
+"name": "sword_swing",
+"db": 2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 133.22,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 133.32,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-11.1,
+0,
+-661.2
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 133.32,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-11.1,
+0,
+-661.2
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 133.46,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-49.9,
+0,
+-645.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 133.46,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-49.9,
+0,
+-645.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 133.59,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 133.6,
+"name": "rf_scream",
+"db": -10,
+"at": null,
+"dur": null,
+"n": 12,
+"radio": true
+},
+{
+"t": 133.6,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-88.8,
+0,
+-661.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 133.6,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-88.8,
+0,
+-661.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 133.74,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-105.0,
+0,
+-699.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 133.74,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-105.0,
+0,
+-699.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 133.88,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-89.0,
+0,
+-738.8
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 133.88,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-89.0,
+0,
+-738.8
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 133.96,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 134.2,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.2,
+"n": 6,
+"radio": false
+},
+{
+"t": 134.6,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 134.7,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-120,
+0,
+-900
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 134.817,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 135.317,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 135.4,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-190,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 136.0,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 137.15,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 137.4,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 137.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 137.52,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 137.532,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 137.6,
+"name": "sword_cut",
+"db": 6,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 137.6,
+"name": "vo:bark_03",
+"db": -2,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 137.65,
+"name": "flesh_kill",
+"db": 4,
+"at": {
+"actor": "fort_a",
+"offset": [
+0,
+10,
+0
+]
+},
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 137.89,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 138.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 138.1,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.2,
+"n": 6,
+"radio": false
+},
+{
+"t": 138.2,
+"name": "whoosh",
+"db": 2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 138.2,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60.0,
+0,
+-1259.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 138.2,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60.0,
+0,
+-1259.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 138.26,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 138.34,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-43.0,
+0,
+-1252.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 138.34,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-43.0,
+0,
+-1252.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 138.48,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-36.0,
+0,
+-1235.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 138.48,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-36.0,
+0,
+-1235.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 138.5,
+"name": "sword_swing",
+"db": 2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 138.62,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-43.0,
+0,
+-1218.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 138.62,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-43.0,
+0,
+-1218.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 138.76,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60.0,
+0,
+-1211.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 138.76,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60.0,
+0,
+-1211.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 138.9,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-76.9,
+0,
+-1218.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 138.9,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-76.9,
+0,
+-1218.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 139.04,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-84.0,
+0,
+-1234.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 139.04,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-84.0,
+0,
+-1234.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 139.18,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-77.0,
+0,
+-1251.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 139.18,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-77.0,
+0,
+-1251.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 139.2,
+"name": "ground_hit",
+"db": 8,
+"at": {
+"actor": "fort_a",
+"offset": [
+0,
+0,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 139.25,
+"name": "expl_distant",
+"db": -2,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 139.6,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 139.733,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 139.8,
+"name": "sword_cut",
+"db": 6,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 139.85,
+"name": "flesh_kill",
+"db": 4,
+"at": {
+"actor": "fort_b",
+"offset": [
+0,
+10,
+0
+]
+},
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 140.6,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 140.8,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60,
+0,
+-1380
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 141.05,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60,
+0,
+-1400
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 141.3,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60,
+0,
+-1420
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 141.4,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 141.4,
+"name": "ground_hit",
+"db": 8,
+"at": {
+"actor": "fort_b",
+"offset": [
+0,
+0,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 141.4,
+"name": "sword_swing",
+"db": 2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 141.45,
+"name": "expl_distant",
+"db": -2,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 141.45,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 141.6,
+"name": "sword_cut",
+"db": 6,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 141.65,
+"name": "flesh_kill",
+"db": 4,
+"at": {
+"actor": "fort_c",
+"offset": [
+0,
+10,
+0
+]
+},
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 141.8,
+"name": "ar_shot",
+"db": -2,
+"at": [
+90,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 141.82,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 142.1,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.2,
+"n": 6,
+"radio": false
+},
+{
+"t": 142.19,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 142.2,
+"name": "whoosh",
+"db": 2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 142.2,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60.0,
+0,
+-1499.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 142.2,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60.0,
+0,
+-1499.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 142.34,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-43.0,
+0,
+-1492.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 142.34,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-43.0,
+0,
+-1492.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 142.48,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-36.0,
+0,
+-1475.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 142.48,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-36.0,
+0,
+-1475.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 142.5,
+"name": "sword_swing",
+"db": 2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 142.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 142.56,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 142.62,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-43.0,
+0,
+-1458.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 142.62,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-43.0,
+0,
+-1458.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 142.76,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60.0,
+0,
+-1451.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 142.76,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60.0,
+0,
+-1451.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 142.9,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-76.9,
+0,
+-1458.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 142.9,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-76.9,
+0,
+-1458.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 143.04,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-84.0,
+0,
+-1474.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 143.04,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-84.0,
+0,
+-1474.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 143.18,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-77.0,
+0,
+-1491.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 143.18,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-77.0,
+0,
+-1491.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 143.2,
+"name": "ground_hit",
+"db": 8,
+"at": {
+"actor": "fort_c",
+"offset": [
+0,
+0,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 143.25,
+"name": "expl_distant",
+"db": -2,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 143.9,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 144.0,
+"name": "sword_clang",
+"db": 8,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 144.02,
+"name": "spark_burst",
+"db": 4,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 144.417,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 145.2,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 145.333,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 145.4,
+"name": "sword_cut",
+"db": 6,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 145.45,
+"name": "flesh_kill",
+"db": 4,
+"at": {
+"actor": "fort_e",
+"offset": [
+0,
+10,
+0
+]
+},
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 145.75,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 146.0,
+"name": "rf_scream",
+"db": -10,
+"at": null,
+"dur": null,
+"n": 12,
+"radio": true
+},
+{
+"t": 146.12,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 146.2,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 146.333,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 146.4,
+"name": "sword_cut",
+"db": 6,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 146.45,
+"name": "flesh_kill",
+"db": 4,
+"at": {
+"actor": "fort_f",
+"offset": [
+0,
+10,
+0
+]
+},
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 146.49,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 146.86,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 147.0,
+"name": "ground_hit",
+"db": 8,
+"at": {
+"actor": "fort_e",
+"offset": [
+0,
+0,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 147.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 147.05,
+"name": "expl_distant",
+"db": -2,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 147.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 147.6,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 148.0,
+"name": "ground_hit",
+"db": 8,
+"at": {
+"actor": "fort_f",
+"offset": [
+0,
+0,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 148.05,
+"name": "expl_distant",
+"db": -2,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 148.2,
+"name": "ar_shot",
+"db": -2,
+"at": [
+370,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 149.6,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 150.05,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 150.28,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 150.33,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 150.4,
+"name": "vo:bark_11",
+"db": -2,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 150.42,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 150.5,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-70,
+0,
+-1966
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 150.55,
+"name": "shell_blast",
+"db": 0.0,
+"at": [
+-88,
+6,
+-1966
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 150.55,
+"name": "shell_blast",
+"db": 0.0,
+"at": [
+-70,
+6,
+-1966
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 150.55,
+"name": "shell_blast",
+"db": 0.0,
+"at": [
+-52,
+6,
+-1966
+],
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 150.79,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 151.16,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 151.3,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.2,
+"n": 6,
+"radio": false
+},
+{
+"t": 151.4,
+"name": "whoosh",
+"db": 2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 151.4,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-75.0,
+0,
+-2130.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 151.4,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-75.0,
+0,
+-2130.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 151.54,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-43.2,
+0,
+-2116.8
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 151.54,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-43.2,
+0,
+-2116.8
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 151.68,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-30.0,
+0,
+-2085.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 151.68,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-30.0,
+0,
+-2085.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 151.7,
+"name": "sword_swing",
+"db": 2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 151.82,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-43.1,
+0,
+-2053.2
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 151.82,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-43.1,
+0,
+-2053.2
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 151.96,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-74.9,
+0,
+-2040.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 151.96,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-74.9,
+0,
+-2040.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 152.1,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-106.8,
+0,
+-2053.1
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 152.1,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-106.8,
+0,
+-2053.1
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 152.24,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-120.0,
+0,
+-2084.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 152.24,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-120.0,
+0,
+-2084.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 152.38,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-106.9,
+0,
+-2116.7
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 152.38,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-106.9,
+0,
+-2116.7
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 152.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 153.2,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 153.617,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 154.35,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 154.6,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-470,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 154.617,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 154.72,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 155.09,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 155.4,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 155.4,
+"name": "sword_swing",
+"db": 2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 155.46,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 155.6,
+"name": "sword_cut",
+"db": 6,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 155.65,
+"name": "flesh_kill",
+"db": 4,
+"at": {
+"actor": "fort_g",
+"offset": [
+0,
+10,
+0
+]
+},
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 156.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 157.2,
+"name": "ground_hit",
+"db": 8,
+"at": {
+"actor": "fort_g",
+"offset": [
+0,
+0,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 157.25,
+"name": "expl_distant",
+"db": -2,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 157.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 157.8,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.3,
+"n": 6,
+"radio": false
+},
+{
+"t": 158.1,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-180,
+0,
+-2350
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 158.2,
+"name": "vo:bark_01",
+"db": -2,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 158.4,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-160,
+0,
+-2350
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 158.65,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 158.7,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-140,
+0,
+-2350
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 159.0,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.3,
+"n": 6,
+"radio": false
+},
+{
+"t": 159.02,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 159.3,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-80,
+0,
+-2360
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 159.39,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 159.6,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60,
+0,
+-2360
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 159.76,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 159.9,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-40,
+0,
+-2360
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 160.6,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 161.0,
+"name": "flesh_hit",
+"db": -2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+3,
+0
+]
+},
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 161.0,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-190,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 161.2,
+"name": "flesh_hit",
+"db": -2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+3,
+0
+]
+},
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 161.4,
+"name": "flesh_hit",
+"db": -2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+3,
+0
+]
+},
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 161.6,
+"name": "flesh_hit",
+"db": -2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+3,
+0
+]
+},
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 161.8,
+"name": "flesh_hit",
+"db": -2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+3,
+0
+]
+},
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 162.0,
+"name": "flesh_hit",
+"db": -2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+3,
+0
+]
+},
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 162.2,
+"name": "flesh_hit",
+"db": -2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+3,
+0
+]
+},
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 162.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 162.95,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 163.32,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 163.4,
+"name": "rf_scream",
+"db": -10,
+"at": null,
+"dur": null,
+"n": 12,
+"radio": true
+},
+{
+"t": 163.69,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 163.9,
+"name": "sword_clang",
+"db": 6,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 164.06,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 164.217,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 164.26,
+"name": "sword_cut",
+"db": 4,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 164.767,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 164.81,
+"name": "sword_cut",
+"db": 4,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 165.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 165.117,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 165.16,
+"name": "sword_cut",
+"db": 4,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 165.3,
+"name": "beta_death",
+"db": 4,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+4,
+-8
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 165.3,
+"name": "beta_death",
+"db": 0,
+"at": "ace_grap",
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 165.817,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 166.217,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 166.617,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 167.203,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 167.25,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 167.4,
+"name": "ar_shot",
+"db": -2,
+"at": [
+90,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 167.4,
+"name": "flesh_hit",
+"db": -6,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+0,
+-12
+]
+},
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 167.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 167.62,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 167.99,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 168.36,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 168.6,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 169.017,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 169.3,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 169.417,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 169.817,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 170.1,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.2,
+"n": 6,
+"radio": false
+},
+{
+"t": 170.2,
+"name": "whoosh",
+"db": 2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 170.2,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60.0,
+0,
+-2547.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 170.2,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60.0,
+0,
+-2547.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 170.34,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-28.2,
+0,
+-2533.8
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 170.34,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-28.2,
+0,
+-2533.8
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 170.48,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-15.0,
+0,
+-2502.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 170.48,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-15.0,
+0,
+-2502.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 170.5,
+"name": "sword_swing",
+"db": 2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 170.62,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-28.1,
+0,
+-2470.2
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 170.62,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-28.1,
+0,
+-2470.2
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 170.76,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-59.9,
+0,
+-2457.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 170.76,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-59.9,
+0,
+-2457.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 170.9,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-91.8,
+0,
+-2470.1
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 170.9,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-91.8,
+0,
+-2470.1
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 171.04,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-105.0,
+0,
+-2501.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 171.04,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-105.0,
+0,
+-2501.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 171.18,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-91.9,
+0,
+-2533.7
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 171.18,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-91.9,
+0,
+-2533.7
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 171.55,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 171.617,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 171.8,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 171.917,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 171.92,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 172.29,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 172.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 172.66,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 173.8,
+"name": "ar_shot",
+"db": -2,
+"at": [
+370,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 174.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 175.6,
+"name": "ac120",
+"db": 6,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+10,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 175.85,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 175.9,
+"name": "expl_distant",
+"db": 6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 175.9,
+"name": "flesh_kill",
+"db": 6,
+"at": {
+"actor": "hl_1",
+"offset": [
+0,
+10,
+0
+]
+},
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 176.22,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 176.59,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 176.8,
+"name": "ac120",
+"db": 6,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+10,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 176.96,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 177.1,
+"name": "expl_distant",
+"db": 6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 177.1,
+"name": "flesh_kill",
+"db": 6,
+"at": {
+"actor": "hl_3",
+"offset": [
+0,
+10,
+0
+]
+},
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 177.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 178.0,
+"name": "jet_burst",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 178.015,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 178.035,
+"name": "sword_swing",
+"db": 0,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 178.078,
+"name": "sword_cut",
+"db": 4,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 178.3,
+"name": "flesh_kill",
+"db": 8,
+"at": {
+"actor": "hl_2",
+"offset": [
+0,
+10,
+0
+]
+},
+"dur": null,
+"n": 4,
+"radio": false
+},
+{
+"t": 178.7,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.2,
+"n": 6,
+"radio": false
+},
+{
+"t": 178.8,
+"name": "whoosh",
+"db": 2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 2,
+"radio": false
+},
+{
+"t": 178.8,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60.0,
+0,
+-2644.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 178.8,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-60.0,
+0,
+-2644.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 178.94,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-31.7,
+0,
+-2632.3
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 178.94,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-31.7,
+0,
+-2632.3
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 179.08,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-20.0,
+0,
+-2604.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 179.08,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-20.0,
+0,
+-2604.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 179.1,
+"name": "sword_swing",
+"db": 2,
+"at": {
+"actor": "ace",
+"offset": [
+0,
+8,
+0
+]
+},
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 179.22,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-31.7,
+0,
+-2575.7
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 179.22,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-31.7,
+0,
+-2575.7
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 179.36,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-59.9,
+0,
+-2564.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 179.36,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-59.9,
+0,
+-2564.0
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 179.5,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-88.2,
+0,
+-2575.7
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 179.5,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-88.2,
+0,
+-2575.7
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 179.64,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-100.0,
+0,
+-2603.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 179.64,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-100.0,
+0,
+-2603.9
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 179.78,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-88.4,
+0,
+-2632.2
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 179.78,
+"name": "flesh_hit",
+"db": -6,
+"at": [
+-88.4,
+0,
+-2632.2
+],
+"dur": null,
+"n": 8,
+"radio": false
+},
+{
+"t": 180.15,
+"name": "ar_shot",
+"db": -2,
+"at": "shirasagi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 180.2,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-470,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 180.52,
+"name": "ac36_shot",
+"db": 0,
+"at": "kogarashi",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 180.89,
+"name": "ar_shot",
+"db": -2,
+"at": "ibuki",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 181.26,
+"name": "ar_shot",
+"db": -2,
+"at": "shigure",
+"dur": 3.4,
+"n": 6,
+"radio": false
+},
+{
+"t": 182.2,
+"name": "vo:bark_08",
+"db": 2,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 182.2,
+"name": "cannon_far",
+"db": 2.0,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 182.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 182.8,
+"name": "cannon_far",
+"db": 1.6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 183.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 183.4,
+"name": "cannon_far",
+"db": 1.2,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 183.6,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.6,
+"n": 6,
+"radio": false
+},
+{
+"t": 184.0,
+"name": "cannon_far",
+"db": 0.7999999999999998,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 184.6,
+"name": "cannon_far",
+"db": 0.3999999999999999,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 185.2,
+"name": "cannon_far",
+"db": 0.0,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 185.8,
+"name": "cannon_far",
+"db": -0.40000000000000036,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 186.4,
+"name": "cannon_far",
+"db": -0.8000000000000003,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 186.6,
+"name": "ar_shot",
+"db": -2,
+"at": [
+-190,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 186.8,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.6,
+"n": 6,
+"radio": false
+},
+{
+"t": 187.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 188.6,
+"name": "vo:bark_09",
+"db": 0,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 189.2,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.6,
+"n": 6,
+"radio": false
+},
+{
+"t": 192.0,
+"name": "ac36_shot",
+"db": -4,
+"at": "a10",
+"dur": 5.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 192.0,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.6,
+"n": 6,
+"radio": false
+},
+{
+"t": 192.4,
+"name": "vo:bark_10",
+"db": 0,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 192.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 193.0,
+"name": "ar_shot",
+"db": -2,
+"at": [
+90,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+},
+{
+"t": 195.0,
+"name": "ac36_shot",
+"db": 0,
+"at": "ace",
+"dur": 1.6,
+"n": 6,
+"radio": false
+},
+{
+"t": 195.4,
+"name": "vo:bark_07",
+"db": -2,
+"at": null,
+"dur": null,
+"n": null,
+"radio": true
+},
+{
+"t": 197.5,
+"name": "cannon_far",
+"db": -6,
+"at": null,
+"dur": null,
+"n": 3,
+"radio": false
+},
+{
+"t": 199.4,
+"name": "ar_shot",
+"db": -2,
+"at": [
+370,
+9,
+40
+],
+"dur": 3.0,
+"n": 6,
+"radio": false
+}
+]
+}

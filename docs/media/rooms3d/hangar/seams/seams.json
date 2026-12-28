@@ -1,0 +1,167 @@
+[
+ {
+  "room": "hangar",
+  "n": 1,
+  "name": "west_partition_strip",
+  "box": [
+   190,
+   720,
+   140,
+   220
+  ],
+  "kind": "paint-out join / flat patch: the old partition's strip left as a flat blurred panel with straight-down lane lines that jog against the slanting lanes north of it",
+  "fix": "GPT repaint of the painting (picture_gpt.py w_strip + w_strip_foot, registered, drift 3.5 / 5.0), Poisson-matched at the edge; the lanes run on at their slant",
+  "before": "docs/media/rooms3d/hangar/seams/seam_01_west_partition_strip.png (left half)",
+  "after": "docs/media/rooms3d/hangar/seams/seam_01_west_partition_strip.png (right half)"
+ },
+ {
+  "room": "hangar",
+  "n": 2,
+  "name": "east_partition_strip",
+  "box": [
+   1225,
+   700,
+   140,
+   240
+  ],
+  "kind": "paint-out join / flat patch with a dark side panel and a vertical dark stripe",
+  "fix": "GPT repaint (e_strip + e_strip_edge, drift 3.2 / 3.9), Poisson-matched",
+  "before": "docs/media/rooms3d/hangar/seams/seam_02_east_partition_strip.png (left half)",
+  "after": "docs/media/rooms3d/hangar/seams/seam_02_east_partition_strip.png (right half)"
+ },
+ {
+  "room": "hangar",
+  "n": 3,
+  "name": "bay_floor_patch",
+  "box": [
+   596,
+   290,
+   344,
+   270
+  ],
+  "kind": "brightness step: a blocky, staircase-edged lighter patch in the TSF bay floor",
+  "fix": "GPT clean-up of the bay floor (bay_floor, drift 8.9), emblem, stars and centre line kept exactly",
+  "before": "docs/media/rooms3d/hangar/seams/seam_03_bay_floor_patch.png (left half)",
+  "after": "docs/media/rooms3d/hangar/seams/seam_03_bay_floor_patch.png (right half)"
+ },
+ {
+  "room": "hangar",
+  "n": 4,
+  "name": "west_crate_row_halo",
+  "box": [
+   264,
+   790,
+   384,
+   170
+  ],
+  "kind": "ghost edges / halo: a translucent dark band and ghost crate tops above the row, a hard rectangle of shadow round it",
+  "fix": "GPT clean-up (w_row, drift 5.2; the first two takes brightened the floor and were rejected)",
+  "before": "docs/media/rooms3d/hangar/seams/seam_04_west_crate_row_halo.png (left half)",
+  "after": "docs/media/rooms3d/hangar/seams/seam_04_west_crate_row_halo.png (right half)"
+ },
+ {
+  "room": "hangar",
+  "n": 5,
+  "name": "workbench_halo",
+  "box": [
+   884,
+   790,
+   384,
+   170
+  ],
+  "kind": "ghost edges / halo: a translucent frame round the workbench and its cases, a hard-edged shadow rectangle",
+  "fix": "GPT clean-up (e_row, drift 9.2)",
+  "before": "docs/media/rooms3d/hangar/seams/seam_05_workbench_halo.png (left half)",
+  "after": "docs/media/rooms3d/hangar/seams/seam_05_workbench_halo.png (right half)"
+ },
+ {
+  "room": "hangar",
+  "n": 6,
+  "name": "faded_cases_w",
+  "box": [
+   370,
+   670,
+   140,
+   90
+  ],
+  "kind": "ghost prop: a case group drawn half-transparent (the floor shows through)",
+  "fix": "GPT repaint as solid cases (w_mid, drift 3.0)",
+  "before": "docs/media/rooms3d/hangar/seams/seam_06_faded_cases_w.png (left half)",
+  "after": "docs/media/rooms3d/hangar/seams/seam_06_faded_cases_w.png (right half)"
+ },
+ {
+  "room": "hangar",
+  "n": 7,
+  "name": "faded_cases_e",
+  "box": [
+   1020,
+   670,
+   120,
+   90
+  ],
+  "kind": "ghost prop: a case group drawn half-transparent",
+  "fix": "GPT repaint as solid cases (e_mid, drift 4.5)",
+  "before": "docs/media/rooms3d/hangar/seams/seam_07_faded_cases_e.png (left half)",
+  "after": "docs/media/rooms3d/hangar/seams/seam_07_faded_cases_e.png (right half)"
+ },
+ {
+  "room": "hangar",
+  "n": 8,
+  "name": "faded_crates_sw",
+  "box": [
+   150,
+   930,
+   140,
+   94
+  ],
+  "kind": "ghost prop: the foreground crates at the bottom edge drawn faded",
+  "fix": "GPT repaint as solid crates (ghost_sw, drift 3.9)",
+  "before": "docs/media/rooms3d/hangar/seams/seam_08_faded_crates_sw.png (left half)",
+  "after": "docs/media/rooms3d/hangar/seams/seam_08_faded_crates_sw.png (right half)"
+ },
+ {
+  "room": "hangar",
+  "n": 9,
+  "name": "faded_crates_se",
+  "box": [
+   1245,
+   930,
+   140,
+   94
+  ],
+  "kind": "ghost prop: the foreground crates at the bottom edge drawn faded",
+  "fix": "GPT repaint as solid crates (ghost_se, drift 3.5)",
+  "before": "docs/media/rooms3d/hangar/seams/seam_09_faded_crates_se.png (left half)",
+  "after": "docs/media/rooms3d/hangar/seams/seam_09_faded_crates_se.png (right half)"
+ },
+ {
+  "room": "hangar",
+  "n": 10,
+  "name": "gantry_service_lanes",
+  "box": [
+   398,
+   330,
+   70,
+   270
+  ],
+  "kind": "not a seam",
+  "fix": "the dark service lanes beside the gantries are painted so (restored in the shell this round)",
+  "before": "docs/media/rooms3d/hangar/seams/seam_10_gantry_service_lanes.png (left half)",
+  "after": "docs/media/rooms3d/hangar/seams/seam_10_gantry_service_lanes.png (right half)"
+ },
+ {
+  "room": "hangar",
+  "n": 11,
+  "name": "a12_floor_letters",
+  "box": [
+   1150,
+   640,
+   130,
+   120
+  ],
+  "kind": "not a seam",
+  "fix": "a stencil marking, consistent with the room",
+  "before": "docs/media/rooms3d/hangar/seams/seam_11_a12_floor_letters.png (left half)",
+  "after": "docs/media/rooms3d/hangar/seams/seam_11_a12_floor_letters.png (right half)"
+ }
+]

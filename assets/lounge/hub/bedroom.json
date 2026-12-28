@@ -1,0 +1,550 @@
+{
+ "room": "bedroom",
+ "variant": "hub",
+ "source": "scripts/lounge.gd @ bc723e4a (the original hub lobby)",
+ "tex": "res://assets/lounge/bedroom.png",
+ "image": [
+  0,
+  0,
+  921.5999999999999,
+  614.4
+ ],
+ "floor": [
+  [
+   360,
+   240,
+   273,
+   216
+  ]
+ ],
+ "props": [
+  {
+   "label": "DESK",
+   "rect": [
+    429,
+    243,
+    138,
+    102
+   ],
+   "coll": [
+    429,
+    243,
+    138,
+    102
+   ]
+  },
+  {
+   "label": "LOCKER",
+   "rect": [
+    576,
+    168,
+    57,
+    171
+   ],
+   "coll": [
+    576,
+    168,
+    57,
+    171
+   ]
+  }
+ ],
+ "seats": [],
+ "doors": [
+  {
+   "id": "door",
+   "label": "DOOR",
+   "kind": "front",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    423.0,
+    459.0,
+    70.2,
+    81.0
+   ],
+   "gate": [
+    430,
+    452,
+    58,
+    98
+   ],
+   "trigger": [
+    430,
+    452,
+    58,
+    98
+   ],
+   "to": "quarters",
+   "to_door": ""
+  }
+ ],
+ "uses": [
+  {
+   "label": "DESK",
+   "at": [
+    498,
+    360
+   ],
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   459,
+   420
+  ]
+ ],
+ "stands": [],
+ "plan_issues": [],
+ "name": "A BEDROOM",
+ "scale": 0.6,
+ "camera": [
+  459.0,
+  324.0
+ ],
+ "variants": [
+  {
+   "room": 1,
+   "kind": "issue",
+   "mirror": false,
+   "tex": "res://assets/lounge/hub_bedrooms/bedroom_01.png",
+   "floor": [
+    [
+     360,
+     240,
+     273,
+     216
+    ]
+   ],
+   "props": [
+    {
+     "label": "DESK",
+     "rect": [
+      429,
+      243,
+      138,
+      102
+     ],
+     "coll": [
+      429,
+      243,
+      138,
+      102
+     ]
+    },
+    {
+     "label": "LOCKER",
+     "rect": [
+      576,
+      168,
+      57,
+      171
+     ],
+     "coll": [
+      576,
+      168,
+      57,
+      171
+     ]
+    }
+   ],
+   "chair": [
+    546,
+    313
+   ],
+   "desk": [
+    560.1,
+    376.4
+   ],
+   "walk_mask": "res://assets/lounge/rooms3d/bedroom_1/walk_mask.png"
+  },
+  {
+   "room": 2,
+   "kind": "idol",
+   "mirror": true,
+   "tex": "res://assets/lounge/hub_bedrooms/bedroom_02.png",
+   "floor": [
+    [
+     283.2,
+     240,
+     273,
+     216
+    ]
+   ],
+   "props": [
+    {
+     "label": "DESK",
+     "rect": [
+      349.2,
+      243,
+      138,
+      102
+     ],
+     "coll": [
+      349.2,
+      243,
+      138,
+      102
+     ]
+    },
+    {
+     "label": "LOCKER",
+     "rect": [
+      283.2,
+      168,
+      57,
+      171
+     ],
+     "coll": [
+      283.2,
+      168,
+      57,
+      171
+     ]
+    }
+   ],
+   "chair": [
+    399,
+    304
+   ],
+   "desk": [
+    418.2,
+    360
+   ],
+   "walk_mask": "res://assets/lounge/rooms3d/bedroom_2/walk_mask.png"
+  },
+  {
+   "room": 3,
+   "kind": "gym",
+   "mirror": false,
+   "tex": "res://assets/lounge/hub_bedrooms/bedroom_03.png",
+   "floor": [
+    [
+     360,
+     240,
+     273,
+     216
+    ]
+   ],
+   "props": [
+    {
+     "label": "DESK",
+     "rect": [
+      429,
+      243,
+      138,
+      102
+     ],
+     "coll": [
+      429,
+      243,
+      138,
+      102
+     ]
+    },
+    {
+     "label": "LOCKER",
+     "rect": [
+      576,
+      168,
+      57,
+      171
+     ],
+     "coll": [
+      576,
+      168,
+      57,
+      171
+     ]
+    }
+   ],
+   "chair": [
+    506,
+    304
+   ],
+   "desk": [
+    498,
+    360
+   ],
+   "walk_mask": "res://assets/lounge/rooms3d/bedroom_3/walk_mask.png"
+  },
+  {
+   "room": 4,
+   "kind": "music",
+   "mirror": true,
+   "tex": "res://assets/lounge/hub_bedrooms/bedroom_04.png",
+   "floor": [
+    [
+     283.2,
+     240,
+     273,
+     216
+    ]
+   ],
+   "props": [
+    {
+     "label": "DESK",
+     "rect": [
+      349.2,
+      243,
+      138,
+      102
+     ],
+     "coll": [
+      349.2,
+      243,
+      138,
+      102
+     ]
+    },
+    {
+     "label": "LOCKER",
+     "rect": [
+      283.2,
+      168,
+      57,
+      171
+     ],
+     "coll": [
+      283.2,
+      168,
+      57,
+      171
+     ]
+    }
+   ],
+   "chair": [
+    399,
+    304
+   ],
+   "desk": [
+    418.2,
+    360
+   ],
+   "walk_mask": "res://assets/lounge/rooms3d/bedroom_4/walk_mask.png"
+  },
+  {
+   "room": 5,
+   "kind": "home",
+   "mirror": false,
+   "tex": "res://assets/lounge/hub_bedrooms/bedroom_05.png",
+   "floor": [
+    [
+     360,
+     240,
+     273,
+     216
+    ]
+   ],
+   "props": [
+    {
+     "label": "DESK",
+     "rect": [
+      429,
+      243,
+      138,
+      102
+     ],
+     "coll": [
+      429,
+      243,
+      138,
+      102
+     ]
+    },
+    {
+     "label": "LOCKER",
+     "rect": [
+      576,
+      168,
+      57,
+      171
+     ],
+     "coll": [
+      576,
+      168,
+      57,
+      171
+     ]
+    }
+   ],
+   "chair": [
+    506,
+    297
+   ],
+   "desk": [
+    498,
+    360
+   ],
+   "walk_mask": "res://assets/lounge/rooms3d/bedroom_5/walk_mask.png"
+  },
+  {
+   "room": 6,
+   "kind": "tsf",
+   "mirror": true,
+   "tex": "res://assets/lounge/hub_bedrooms/bedroom_06.png",
+   "floor": [
+    [
+     283.2,
+     240,
+     273,
+     216
+    ]
+   ],
+   "props": [
+    {
+     "label": "DESK",
+     "rect": [
+      349.2,
+      243,
+      138,
+      102
+     ],
+     "coll": [
+      349.2,
+      243,
+      138,
+      102
+     ]
+    },
+    {
+     "label": "LOCKER",
+     "rect": [
+      283.2,
+      168,
+      57,
+      171
+     ],
+     "coll": [
+      283.2,
+      168,
+      57,
+      171
+     ]
+    }
+   ],
+   "chair": [
+    392,
+    251
+   ],
+   "desk": [
+    357.5,
+    376.4
+   ],
+   "walk_mask": "res://assets/lounge/rooms3d/bedroom_6/walk_mask.png"
+  },
+  {
+   "room": 7,
+   "kind": "picker",
+   "mirror": false,
+   "tex": "res://assets/lounge/hub_bedrooms/bedroom_07.png",
+   "floor": [
+    [
+     360,
+     240,
+     273,
+     216
+    ]
+   ],
+   "props": [
+    {
+     "label": "DESK",
+     "rect": [
+      429,
+      243,
+      138,
+      102
+     ],
+     "coll": [
+      429,
+      243,
+      138,
+      102
+     ]
+    },
+    {
+     "label": "LOCKER",
+     "rect": [
+      576,
+      168,
+      57,
+      171
+     ],
+     "coll": [
+      576,
+      168,
+      57,
+      171
+     ]
+    }
+   ],
+   "chair": [
+    506,
+    297
+   ],
+   "desk": [
+    498,
+    360
+   ],
+   "walk_mask": "res://assets/lounge/rooms3d/bedroom_7/walk_mask.png"
+  },
+  {
+   "room": 8,
+   "kind": "fit",
+   "mirror": true,
+   "tex": "res://assets/lounge/hub_bedrooms/bedroom_08.png",
+   "floor": [
+    [
+     283.2,
+     240,
+     273,
+     216
+    ]
+   ],
+   "props": [
+    {
+     "label": "DESK",
+     "rect": [
+      349.2,
+      243,
+      138,
+      102
+     ],
+     "coll": [
+      349.2,
+      243,
+      138,
+      102
+     ]
+    },
+    {
+     "label": "LOCKER",
+     "rect": [
+      283.2,
+      168,
+      57,
+      171
+     ],
+     "coll": [
+      283.2,
+      168,
+      57,
+      171
+     ]
+    }
+   ],
+   "chair": [
+    399,
+    297
+   ],
+   "desk": [
+    418.2,
+    360
+   ],
+   "walk_mask": "res://assets/lounge/rooms3d/bedroom_8/walk_mask.png"
+  }
+ ]
+}

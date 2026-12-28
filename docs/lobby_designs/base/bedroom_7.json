@@ -1,0 +1,102 @@
+{
+ "room": "bedroom_7",
+ "name": "BEDROOM 07",
+ "plan": "base",
+ "face_h": 300,
+ "floor": [
+  [
+   -1220,
+   300,
+   380,
+   300
+  ]
+ ],
+ "props": [
+  {
+   "label": "bed",
+   "kind": "furn",
+   "rect": [
+    -1220.0,
+    360.0,
+    90.0,
+    180.0
+   ],
+   "facing": "E",
+   "height": 40
+  },
+  {
+   "label": "LOCKER",
+   "kind": "furn",
+   "rect": [
+    -1070.0,
+    306.0,
+    90.0,
+    56.0
+   ],
+   "facing": "S",
+   "height": 160
+  },
+  {
+   "label": "DESK",
+   "kind": "use",
+   "rect": [
+    -1110.0,
+    540.0,
+    120.0,
+    60.0
+   ],
+   "facing": "N",
+   "height": 60
+  }
+ ],
+ "decor": [],
+ "zones": [],
+ "keep_clear": [],
+ "signs": [],
+ "doors": [
+  {
+   "id": "door",
+   "label": "QUARTERS",
+   "leads": "Quarters",
+   "side": "E",
+   "c": 450.0,
+   "w": 120,
+   "line": -840,
+   "h": 230,
+   "heavy": false,
+   "to": "quarters",
+   "to_door": "r7",
+   "room": 7
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    -1050,
+    505
+   ],
+   "face": 3.141593,
+   "group": "desk"
+  }
+ ],
+ "stands": [],
+ "uses": [
+  {
+   "at": [
+    -1050,
+    460
+   ],
+   "label": "DESK",
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   -1030.0,
+   450.0
+  ]
+ ],
+ "plants": [],
+ "lamps": [],
+ "floor_marks": []
+}

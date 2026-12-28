@@ -1,0 +1,37 @@
+{
+ "_doc": "Captain Tokiko Yashiro's lecture voice samples (docs/characters/yashiro.md). Drafted by Claude, GPT human-speech pass 2026-10-24 adopted. Read in JAPANESE ('text'; 'en' = the subtitles) as ONE continuous take: node tools/voice/news_take.mjs docs/characters/yashiro_lecture_samples.json <seed> sound-inbox/lecture/yashiro, split with python tools/voice/news_split.py sound-inbox/lecture/yashiro/take<seed> --out audio/lecture/yashiro --clean.",
+ "voice": "Yashiro (Kinako)",
+ "stability": 0.5,
+ "segments": [
+  {
+   "id": "yashiro_l1_laser",
+   "tag": "[warm, bright, lively and engaged teacher, lightly teasing, reassuring]",
+   "text": "おはようございます、皆さん。席についてください。後ろの列、ちゃんと起きていますか？　はい、結構です。今日はレーザー級について話します。厳しい話は、先に済ませておきましょう。この戦争が始まって二十五年、レーザー級が狙いを外すのを見た人は、誰もいません。一度もです。ですから今日は、レーザーをよける方法は教えません。教えるのは、最初から見つからないための方法です。それなら、必ず身につけられます。約束します。",
+   "en": "Good morning, everyone. Please take your seats. Back row, are you awake? Good. Today we're going to talk about the Laser-class. Let's get the hard part out of the way first. In twenty-five years of this war, no one has ever seen a Laser-class miss. Not once. So today, I won't teach you how to dodge a laser. I'll teach you how to avoid being seen in the first place. That is something you can learn. I promise."
+  },
+  {
+   "id": "yashiro_l2_noe",
+   "tag": "[warm, animated, gently humorous, smiling]",
+   "text": "怖くなると、手は勝手に機体を上げようとします。私が教えてきたパイロットは、みんなそうでした。私も初めてのときは同じです。人間として、ごく当たり前の反応です。でも、戦場ではそれが命取りになります。ですから、上がりたいと思っていたことを手が忘れるまで、低く飛ぶ練習を続けます。ええ、退屈ですよ。でも、退屈は素晴らしいことです。退屈なパイロットは、ちゃんと帰ってきますから。",
+   "en": "When you're frightened, your hands will try to make the machine climb. Every pilot I've ever taught has felt it. So did I, the first time. It's a perfectly natural human response, but on the battlefield, it will get you killed. So we'll practise flying low until your hands forget they ever wanted to climb. Yes, it's boring. But boring is wonderful. Boring pilots come home."
+  },
+  {
+   "id": "yashiro_l3_tank",
+   "tag": "[kind but firm, earnest, calm urgency]",
+   "text": "戦車級が僚機に取りついたら、撃ち落としてください。……わかっています。仲間に当ててしまうのが怖いんですよね。機体の腕を一本、吹き飛ばすかもしれません。でも、腕なら明日の朝までに格納庫で交換できます。あなたの仲間は、交換できません。ですから、よく狙って、息を吐いて――撃ってください。",
+   "en": "If a Tank-class gets onto your wingmate's machine, shoot it off. I know. You're afraid of hitting your friend. You may even blow off one of the machine's arms. But an arm can be replaced in the hangar by tomorrow morning. Your friend cannot. So aim carefully, breathe out, and shoot."
+  },
+  {
+   "id": "yashiro_l4_company",
+   "tag": "[quiet, sincere, emotional, voice catching slightly, restrained]",
+   "text": "半島にいた頃、私の中隊には十二人いました。帰ってこられたのは私一人です。あの日のことは、今でもうまく話せません。同情してほしくて話しているのではありません。あの人たちは全員、私が今週皆さんに教えることを、すでに知っていました。でも、知っているだけでは足りないんです。疲れていても、怖くても、雨が降っていても、毎回、必ず実行しなければならない。だから……お願いします。やってください。来週もこの部屋で、皆さん全員の顔を見たいんです。",
+   "en": "There were twelve of us in my company on the peninsula. I'm the only one who came home. I still can't really talk about that day. I'm not telling you this because I want your sympathy. Every one of them already knew everything I'll teach you this week. But knowing isn't enough. You have to do it every single time, even when you're tired, frightened, and flying in the rain. So... please, do it. I want to see every one of your faces in this room again next week."
+  },
+  {
+   "id": "yashiro_l5_close",
+   "tag": "[warm, bright, encouraging, smiling, gentle humour]",
+   "text": "今日はここまでです。わからなかったところがあれば、あとで遠慮なく私のところへ来てください。部屋のドアはいつでも開いていますし、お茶もあります。この教室に、くだらない質問なんてありません。くだらないのは、疑問を抱えたまま出撃することだけです。",
+   "en": "That's all for today. If anything didn't make sense, please come and see me afterwards. My door is always open, and there's tea. There are no stupid questions in this classroom. The only stupid thing is taking an unanswered question into battle with you."
+  }
+ ]
+}

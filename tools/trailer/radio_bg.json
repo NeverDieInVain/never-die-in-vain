@@ -1,0 +1,463 @@
+{
+ "_doc": "Trailer v4 background radio (trailer-only, never in the game's bark system): mission control, HQ, the carrier's deck PA, launch control, AWACS, the fleet, the artillery and the army nets, layered under the music and the foreground lines. Recorded by tools/trailer/record.mjs into audio/trailer/radio/<id>.wav. chain: radio (the game's radio chain, vox), pa (the deck loudspeaker: paScene), far (radio, then the army-net's further-off band: narrower, dirtier), clean (trimmed and levelled only). bed: gunfire (shots under the voice before the chain, as lines.mjs). pace / max_gap as lines.mjs. section: where the cut uses it (build, rise, fast, drop, death).",
+ "voices": {
+  "CP": "Lily",
+  "HQ": "Kuze (Masafumi)",
+  "PA": "Army (Ryusei)",
+  "LC": "Army (Ryu)",
+  "AW": "Tachibana (Ayame)",
+  "FL": "Kuze (Jun)",
+  "FD": "Army (Takamasa)",
+  "OB": "Army (Oba)",
+  "AS": "Army (Kanda)",
+  "AR": "Army (Ryusei)",
+  "AT": "Army (Takamasa)",
+  "N1": "Army (Ryu)"
+ },
+ "settings": {
+  "HQ": {
+   "stability": 0.5
+  },
+  "FL": {
+   "stability": 0.4
+  }
+ },
+ "pace": {
+  "CP": [
+   1.15,
+   0.1
+  ],
+  "AW": [
+   1.15,
+   0.1
+  ],
+  "OB": [
+   1.15,
+   0.12
+  ],
+  "AS": [
+   1.15,
+   0.12
+  ],
+  "AR": [
+   1.15,
+   0.12
+  ],
+  "AT": [
+   1.15,
+   0.12
+  ],
+  "N1": [
+   1.15,
+   0.12
+  ],
+  "FD": [
+   1.1,
+   0.12
+  ],
+  "LC": [
+   1.1,
+   0.15
+  ],
+  "PA": [
+   1.05,
+   0.25
+  ]
+ },
+ "lines": [
+  {
+   "id": "bg_pa_stations",
+   "sp": "PA",
+   "chain": "pa",
+   "section": "build",
+   "tags": "[loud] [commanding] [announcing]",
+   "ja": "甲板要員、配置につけ！戦術機、発艦用意！",
+   "en": "Deck crews, to your stations! TSF, prepare to launch!"
+  },
+  {
+   "id": "bg_pa_elev3",
+   "sp": "PA",
+   "chain": "pa",
+   "section": "build",
+   "tags": "[loud] [commanding]",
+   "ja": "第三エレベーター、上げ！",
+   "en": "Elevator three, up!"
+  },
+  {
+   "id": "bg_pa_jetwash",
+   "sp": "PA",
+   "chain": "pa",
+   "section": "build",
+   "tags": "[loud] [urgent]",
+   "ja": "戦術機が甲板に出る！噴射炎に注意しろ！",
+   "en": "TSF coming onto the deck! Mind the jet wash!"
+  },
+  {
+   "id": "bg_pa_ten",
+   "sp": "PA",
+   "chain": "pa",
+   "section": "build",
+   "tags": "[loud] [stern]",
+   "ja": "発艦まで十分。全機、最終点検。",
+   "en": "Ten minutes to launch. All machines, final checks."
+  },
+  {
+   "id": "bg_lc_elev1",
+   "sp": "LC",
+   "chain": "radio",
+   "section": "build",
+   "tags": "[crisp] [fast]",
+   "ja": "一番エレベーター、ロック確認。甲板クリア。",
+   "en": "Elevator one, locked. Deck is clear."
+  },
+  {
+   "id": "bg_lc_elev4",
+   "sp": "LC",
+   "chain": "radio",
+   "section": "build",
+   "tags": "[crisp] [fast]",
+   "ja": "四番、上昇中。拘束具、解除用意。",
+   "en": "Number four rising. Stand by to release the clamps."
+  },
+  {
+   "id": "bg_cp_syscheck",
+   "sp": "CP",
+   "chain": "radio",
+   "section": "build",
+   "tags": "[crisp] [stern]",
+   "ja": "CPより全機。システムチェック、報告せよ。",
+   "en": "CP to all units. Report system check.",
+   "take": 3
+  },
+  {
+   "id": "bg_cp_weather",
+   "sp": "CP",
+   "chain": "radio",
+   "section": "build",
+   "tags": "[crisp] [measured]",
+   "ja": "気象、晴れ。レーザー照射危険高度、三十メートル。高く飛ぶな。",
+   "en": "Weather clear. Laser danger height, thirty metres. Do not fly high.",
+   "take": 1
+  },
+  {
+   "id": "bg_hq_objective",
+   "sp": "HQ",
+   "chain": "radio",
+   "section": "build",
+   "tags": "[stern] [cold] [authoritative]",
+   "ja": "本作戦の目的は一つ。防衛線の死守だ。",
+   "en": "This operation has one objective. The line holds."
+  },
+  {
+   "id": "bg_hq_noretreat",
+   "sp": "HQ",
+   "chain": "radio",
+   "section": "build",
+   "tags": "[stern] [cold]",
+   "ja": "後退は許可しない。以上だ。",
+   "en": "Retreat is not authorised. That is all."
+  },
+  {
+   "id": "bg_aw_contact",
+   "sp": "AW",
+   "chain": "radio",
+   "section": "build",
+   "tags": "[calm] [professional] [crisp]",
+   "ja": "こちらハゴロモ。BETA先頭集団、海岸線まで四十キロ。",
+   "en": "Hagoromo here. BETA lead elements, forty kilometres from the coast.",
+   "take": 3
+  },
+  {
+   "id": "bg_fl_load",
+   "sp": "FL",
+   "chain": "radio",
+   "section": "build",
+   "tags": "[stern] [commanding]",
+   "ja": "艦隊、砲撃準備。全門、装填完了。",
+   "en": "Fleet, prepare to fire. All guns loaded."
+  },
+  {
+   "id": "bg_cp_launch",
+   "sp": "CP",
+   "chain": "radio",
+   "section": "rise",
+   "tags": "[crisp] [stern] [urgent]",
+   "ja": "発艦を許可する。全機、NOEで前線へ。",
+   "en": "Launch approved. All units, NOE to the line.",
+   "take": 3
+  },
+  {
+   "id": "bg_aw_fivemin",
+   "sp": "AW",
+   "chain": "radio",
+   "section": "rise",
+   "tags": "[crisp] [tense]",
+   "ja": "BETA群、第一防衛線に接触まで五分。",
+   "en": "BETA swarm, five minutes to the first line.",
+   "take": 3
+  },
+  {
+   "id": "bg_fd_thirty",
+   "sp": "FD",
+   "chain": "radio",
+   "section": "rise",
+   "tags": "[shouting] [fast] [urgent]",
+   "ja": "砲兵大隊、効力射開始まで三十秒！",
+   "en": "Artillery battalion, thirty seconds to fire for effect!"
+  },
+  {
+   "id": "bg_ob_positions",
+   "sp": "OB",
+   "chain": "radio",
+   "section": "rise",
+   "bed": "gunfire",
+   "tags": "[shouting over gunfire] [barking orders] [fast]",
+   "ja": "各中隊、射撃位置につけ！戦術機が来るまで持たせろ！",
+   "en": "All companies, firing positions! Hold until the TSF get here!"
+  },
+  {
+   "id": "bg_fl_fire",
+   "sp": "FL",
+   "chain": "radio",
+   "section": "rise",
+   "tags": "[shouting] [commanding]",
+   "ja": "艦砲射撃、開始！撃てェ！",
+   "en": "Naval bombardment, commence! Fire!"
+  },
+  {
+   "id": "bg_aw_laser",
+   "sp": "AW",
+   "chain": "radio",
+   "section": "rise",
+   "tags": "[urgent] [tense] [fast]",
+   "ja": "レーザー照射を確認！砲弾が落とされてる！",
+   "en": "Laser irradiation confirmed! They're shooting down the shells!",
+   "take": 2
+  },
+  {
+   "id": "bg_hq_landfall",
+   "sp": "HQ",
+   "chain": "radio",
+   "section": "rise",
+   "tags": "[stern] [grim]",
+   "ja": "全部隊へ。BETA上陸。これより迎撃戦を開始する。",
+   "en": "All units. The BETA have made landfall. The interception begins now."
+  },
+  {
+   "id": "bg_cp_formation",
+   "sp": "CP",
+   "chain": "radio",
+   "section": "rise",
+   "tags": "[crisp] [urgent]",
+   "ja": "全機、編隊を維持。高度を上げるな。",
+   "en": "All units, hold formation. Do not climb.",
+   "take": 3
+  },
+  {
+   "id": "bg_as_destroyer",
+   "sp": "AS",
+   "chain": "radio",
+   "section": "fast",
+   "bed": "gunfire",
+   "tags": "[shouting over gunfire] [panicked] [fast]",
+   "ja": "突撃級だ！正面から来るぞ！",
+   "en": "Destroyer-class! Coming straight at us!"
+  },
+  {
+   "id": "bg_n1_ammo",
+   "sp": "N1",
+   "chain": "far",
+   "section": "fast",
+   "bed": "gunfire",
+   "tags": "[shouting over gunfire] [panicked] [out of breath]",
+   "ja": "弾をくれ！もう弾が無い！",
+   "en": "Ammo! We're out of ammo!"
+  },
+  {
+   "id": "bg_at_noreply",
+   "sp": "AT",
+   "chain": "radio",
+   "section": "fast",
+   "bed": "gunfire",
+   "tags": "[panicked] [fast] [shouting]",
+   "ja": "第二小隊、応答なし！第二小隊！",
+   "en": "Second platoon, no response! Second platoon!"
+  },
+  {
+   "id": "bg_ar_tsf",
+   "sp": "AR",
+   "chain": "radio",
+   "section": "fast",
+   "bed": "gunfire",
+   "tags": "[shouting over gunfire] [elated] [fast]",
+   "ja": "戦術機だ！戦術機が来たぞォ！",
+   "en": "TSF! The TSF are here!"
+  },
+  {
+   "id": "bg_fd_splash",
+   "sp": "FD",
+   "chain": "radio",
+   "section": "fast",
+   "tags": "[shouting] [fast]",
+   "ja": "弾着、今！",
+   "en": "Splash, now!"
+  },
+  {
+   "id": "bg_aw_grappler",
+   "sp": "AW",
+   "chain": "radio",
+   "section": "fast",
+   "tags": "[urgent] [fast] [strained]",
+   "ja": "要撃級、多数！第二防衛線に浸透中！",
+   "en": "Grappler-class, many! Breaking through the second line!",
+   "take": 3
+  },
+  {
+   "id": "bg_cp_gap",
+   "sp": "CP",
+   "chain": "radio",
+   "section": "fast",
+   "tags": "[urgent] [commanding] [fast]",
+   "ja": "全機、北東の穴を塞げ！急げ！",
+   "en": "All units, plug the gap to the northeast! Hurry!",
+   "take": 3
+  },
+  {
+   "id": "bg_hq_bombers",
+   "sp": "HQ",
+   "chain": "radio",
+   "section": "fast",
+   "tags": "[stern] [cold] [curt]",
+   "ja": "爆撃隊を出せ。今すぐだ。",
+   "en": "Send in the bombers. Now."
+  },
+  {
+   "id": "bg_aw_bombers",
+   "sp": "AW",
+   "chain": "radio",
+   "section": "fast",
+   "tags": "[crisp] [urgent]",
+   "ja": "爆撃隊、進入開始。投下まで二十秒。",
+   "en": "Bombers inbound. Twenty seconds to release.",
+   "take": 2
+  },
+  {
+   "id": "bg_ob_hold",
+   "sp": "OB",
+   "chain": "radio",
+   "section": "fast",
+   "bed": "gunfire",
+   "tags": "[shouting over gunfire] [furious] [hoarse]",
+   "ja": "下がるな！一歩も下がるなァ！",
+   "en": "Don't fall back! Not one step!"
+  },
+  {
+   "id": "bg_as_nocome",
+   "sp": "AS",
+   "chain": "far",
+   "section": "drop",
+   "bed": "gunfire",
+   "tags": "[screaming] [terrified] [panicked]",
+   "ja": "来るな…来るな、来るなァァ！",
+   "en": "Stay back... stay back, STAY BACK!"
+  },
+  {
+   "id": "bg_ob_fire",
+   "sp": "OB",
+   "chain": "radio",
+   "section": "drop",
+   "bed": "gunfire",
+   "tags": "[shouting over gunfire] [roaring] [fast]",
+   "ja": "撃て！撃ち続けろォ！",
+   "en": "Fire! Keep firing!"
+  },
+  {
+   "id": "bg_cp_laserwarn",
+   "sp": "CP",
+   "chain": "radio",
+   "section": "drop",
+   "tags": "[urgent] [sharp] [fast]",
+   "ja": "照射警報！高度を下げろ、今すぐ！",
+   "en": "Irradiation warning! Get down, now!",
+   "take": 2
+  },
+  {
+   "id": "bg_aw_third",
+   "sp": "AW",
+   "chain": "radio",
+   "section": "drop",
+   "tags": "[urgent] [strained] [voice shaking]",
+   "ja": "第三防衛線、突破されました！",
+   "en": "The third line has been breached!",
+   "take": 3
+  },
+  {
+   "id": "bg_n1_medic",
+   "sp": "N1",
+   "chain": "far",
+   "section": "drop",
+   "bed": "gunfire",
+   "tags": "[screaming] [desperate]",
+   "ja": "衛生兵！衛生兵ーっ！",
+   "en": "Medic! MEDIC!"
+  },
+  {
+   "id": "bg_fl_salvo",
+   "sp": "FL",
+   "chain": "radio",
+   "section": "drop",
+   "tags": "[shouting] [furious] [commanding]",
+   "ja": "第二斉射、撃てェ！",
+   "en": "Second salvo, FIRE!"
+  },
+  {
+   "id": "bg_cp_respond",
+   "sp": "CP",
+   "chain": "radio",
+   "section": "drop",
+   "tags": "[strained] [desperate] [urgent]",
+   "ja": "応答せよ…誰か、応答して！",
+   "en": "Respond... somebody, respond!",
+   "take": 2
+  },
+  {
+   "id": "bg_hq_hold",
+   "sp": "HQ",
+   "chain": "radio",
+   "section": "drop",
+   "tags": "[stern] [grim] [low]",
+   "ja": "持ちこたえろ。援軍は来る。",
+   "en": "Hold on. Reinforcements are coming."
+  },
+  {
+   "id": "bg_at_overrun",
+   "sp": "AT",
+   "chain": "far",
+   "section": "drop",
+   "bed": "gunfire",
+   "tags": "[screaming] [panicked] [fast]",
+   "ja": "陣地が…陣地が呑まれる！",
+   "en": "The position... the position's being swallowed!"
+  },
+  {
+   "id": "bg_ar_charge",
+   "sp": "AR",
+   "chain": "radio",
+   "section": "drop",
+   "bed": "gunfire",
+   "tags": "[roaring] [furious] [shouting over gunfire]",
+   "ja": "全員、着剣！ここで止めるぞォ！",
+   "en": "Everyone, fix bayonets! We stop them here!"
+  },
+  {
+   "id": "bg_cp_lost",
+   "sp": "CP",
+   "chain": "radio",
+   "section": "death",
+   "tags": "[shaken] [quiet] [voice breaking]",
+   "ja": "…シグナル、ロスト。",
+   "en": "...Signal lost.",
+   "take": 2
+  }
+ ]
+}

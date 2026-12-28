@@ -1,0 +1,187 @@
+diff --git a/scripts/weapons.gd b/scripts/weapons.gd
+index e0467fa..07db311 100644
+--- a/scripts/weapons.gd
++++ b/scripts/weapons.gd
+@@ -78,9 +78,35 @@ const COSMETIC_TRACE_R := 1000.0  # remote rounds further off than this don't lo
+ ## over a short exposure (the views all ride the player, so: velocity minus the player's), so it
+ ## reads as motion and lies along the path on screen; it grows out of the muzzle (never longer
+ ## than the round's age), fades in over its first moments and out at the end of its life.
+-const EXPOSURE := 0.042  # s: a 36 mm streak ~45 m at 1100 m/s
+-const SHELL_EXPOSURE := 0.02  # s: a 120 mm shell is a short, fat, glowing slug
+-const SLUG_EXPOSURE := 0.018  # s: the AP slug: shorter still, a dense white-hot dart
++## The look (widths, floors, exposures, glow) is one of TRACER_OPTIONS: TRACER_OPTION picks it,
++## --tracer=<0..4> overrides it for a run (A/B shots). Per option:
++##   w / sw / aw      glow half-width (m) of a rifle round / a cannon shell / the 120 mm AP slug
++##   px / spx / apx   the half-width floor (px at 480 lines, scaled to the view's resolution): how
++##                    thick a far round still draws; cap: the ceiling, a multiple of the floor
++##   (all of those x the round's calibre scale sc: rifle 1.0, 57 mm 1.32, 120 mm 1.56)
++##   exp / sexp / aexp  exposure (s): the streak's length (x the round's speed past the camera)
++##   k / sk / ak      brightness; core: x the tint's core width; glow / fall: the glow's
++##   brightness and falloff (lower: wider, softer); tail: the tail's width (x the head's);
++##   far: brightness of a round drawn at the floor; hot: the core's heat
++## 0 is the look before the projection fix (every streak on a 3 px floor, dimmed): A/B only.
++const TRACER_OPTION := 3
++const TRACER_OPTIONS := [
++	{"w": 0.0, "sw": 0.0, "aw": 0.0, "px": 3.0, "spx": 2.27, "apx": 1.92, "cap": 1.0, "exp": 0.042, "sexp": 0.02, "aexp": 0.018,
++		"k": 1.15, "sk": 1.8, "ak": 3.0, "core": 1.0, "glow": 1.3, "fall": 2.2, "tail": 0.3, "far": 0.6, "hot": 1.3},
++	# 1: subtle, but thicker: a firm amber line, the slug a clear dart.
++	{"w": 0.5, "sw": 0.9, "aw": 0.9, "px": 3.0, "spx": 3.5, "apx": 3.5, "cap": 3.0, "exp": 0.05, "sexp": 0.03, "aexp": 0.03,
++		"k": 1.15, "sk": 1.8, "ak": 3.0, "core": 1.0, "glow": 1.3, "fall": 1.8, "tail": 0.35, "far": 0.75, "hot": 1.3},
++	# 2: thick: rounds read at a glance, the slug a fat white-hot bolt.
++	{"w": 0.7, "sw": 1.2, "aw": 1.3, "px": 4.0, "spx": 4.5, "apx": 5.0, "cap": 3.0, "exp": 0.06, "sexp": 0.04, "aexp": 0.045,
++		"k": 1.3, "sk": 2.0, "ak": 3.4, "core": 1.15, "glow": 1.5, "fall": 1.5, "tail": 0.4, "far": 0.8, "hot": 1.45},
++	# 3: bold: long, glowing streams; the slug a heavy burning bar.
++	{"w": 0.95, "sw": 1.6, "aw": 1.8, "px": 5.0, "spx": 6.0, "apx": 6.5, "cap": 3.5, "exp": 0.065, "sexp": 0.05, "aexp": 0.06,
++		"k": 1.45, "sk": 2.3, "ak": 3.8, "core": 1.3, "glow": 1.7, "fall": 1.25, "tail": 0.45, "far": 0.85, "hot": 1.6},
++	# 4: very bold: thick beams of fire, the slug a blazing lance.
++	{"w": 1.3, "sw": 2.2, "aw": 2.5, "px": 6.5, "spx": 8.0, "apx": 8.5, "cap": 4.0, "exp": 0.08, "sexp": 0.065, "aexp": 0.08,
++		"k": 1.7, "sk": 2.6, "ak": 4.4, "core": 1.45, "glow": 2.0, "fall": 1.0, "tail": 0.5, "far": 0.9, "hot": 1.8},
++]
++static var TP: Dictionary = TRACER_OPTIONS[clampi(int(_arg_f("--tracer=", TRACER_OPTION)), 0, TRACER_OPTIONS.size() - 1)]
+ const SPARK_EXPOSURE := 0.03
+ const FADE_IN := 0.06  # s: dim at the muzzle, full brightness after this
+ const FADE_OUT := 0.3  # s: dims away over the end of its life
+@@ -155,6 +181,10 @@ func _ready() -> void:
+ 	_tracer_mesh = _streak_mesh()
+ 	_tracer_mat = ShaderMaterial.new()
+ 	_tracer_mat.shader = preload("res://shaders/tracer.gdshader")
++	for u in [["cap", "cap"], ["core_hot", "hot"], ["glow_gain", "glow"], ["glow_fall", "fall"], ["tail_w", "tail"], ["far_dim", "far"]]:
++		_tracer_mat.set_shader_parameter(u[0], float(TP[u[1]]))
++	# The quad reaches to where the glow has faded to ~5% (option 0: the old square-edged quad).
++	_tracer_mat.set_shader_parameter("quad_m", 1.0 if float(TP["w"]) <= 0.0 else clampf(sqrt(3.0 / float(TP["fall"])), 1.0, 1.8))
+ 	_puff_mesh = QuadMesh.new()
+ 	_puff_mat = _unshaded(Color(0.5, 0.44, 0.36, 0.55))
+ 	_puff_mat.vertex_color_use_as_albedo = true  # (per-puff fade in the instance colour's alpha)
+@@ -740,6 +770,7 @@ func _spawn(start: Vector3, vel: Vector3, dmg: float, splash: float, cal: float,
+ 	if slot >= 0:
+ 		if tint.a <= 0.0:
+ 			tint = TINT_SLUG if pen > 0.0 else (TINT_SHELL if heavy else (TINT_OWN if mine else TINT_WING))
++		tint.a = minf(tint.a * float(TP["core"]), 0.65)  # (wider: a flat white slab up close)
+ 		(pool.mm as MultiMesh).set_instance_color(slot, tint)
+ 	# pen: energy left; s0 / s1: the last two BETA it went through (not hit again); n: how many;
+ 	# passed: its crack past the pilot already played (another machine's slug).
+@@ -1237,7 +1268,7 @@ func _move_tracers(dt: float) -> void:
+ ## the tail back along its motion relative to the camera over the exposure (no longer than its
+ ## age: it grows out of the muzzle), width and brightness in the basis' lengths.
+ ## `slug`: the AP dart: a short, bright, tight streak (no fade-in: it leaves the muzzle hot).
+-## Tests: --tracerw=<k> scales every streak's width (the A/B shots for the Developer).
++## Tests: --tracerw=<k> scales every streak's width and floor (on top of the option, --tracer=N).
+ static var tracer_w := _arg_f("--tracerw=", 1.0)
+ 
+ 
+@@ -1249,14 +1280,16 @@ static func _arg_f(key: String, d: float) -> float:
+ 
+ 
+ func _place_streak(mm: MultiMesh, slot: int, at: Vector3, v: Vector3, age: float, life: float, sc: float, shell: bool, slug := false) -> void:
+-	var tail := (view_vel - v) * minf(age, SLUG_EXPOSURE if slug else (SHELL_EXPOSURE if shell else EXPOSURE))
+-	var k := sc * (3.0 if slug else (1.8 if shell else 1.15))
++	var kind := "a" if slug else ("s" if shell else "")  # TP's keys: "w" rifle, "sw" shell, "aw" slug ...
++	var tail := (view_vel - v) * minf(age, float(TP[kind + "exp"]))
++	var k := sc * float(TP[kind + "k"])
+ 	if age < FADE_IN and not slug:
+ 		k *= 0.3 + 0.7 * age / FADE_IN
+ 	if life < FADE_OUT:
+ 		k *= maxf(life, 0.0) / FADE_OUT
+-	var w := (2.6 if slug else (2.4 if shell else 1.7)) * sc * tracer_w  # (the Developer: "WAY too small", esp. the 120 mm)
+-	mm.set_instance_transform(slot, Transform3D(Basis(Vector3(w, 0, 0), Vector3(0, maxf(k, 0.003), 0), tail), at))
++	var w := float(TP[kind + "w"]) * sc * tracer_w  # (the Developer: "WAY too small", esp. the 120 mm)
++	var floor_px := float(TP[kind + "px"]) * sc * tracer_w
++	mm.set_instance_transform(slot, Transform3D(Basis(Vector3(w, floor_px, 0), Vector3(0, maxf(k, 0.003), 0), tail), at))
+ 
+ 
+ ## A rifle round's end on something hard: a couple of short-lived sparks burning out where it
+@@ -1295,7 +1328,7 @@ func _move_sparks(dt: float) -> void:
+ 		s["pos"] = (s["pos"] as Vector3) + v * dt
+ 		var k := float(s["life"]) / float(s["max"])
+ 		var w: float = s["sc"]
+-		mm.set_instance_transform(int(s["slot"]), Transform3D(Basis(Vector3(w, 0, 0), Vector3(0, 0.4 + 1.4 * k, 0), (view_vel - v) * SPARK_EXPOSURE), s["pos"]))
++		mm.set_instance_transform(int(s["slot"]), Transform3D(Basis(Vector3(w, float(TP["px"]) * 0.5, 0), Vector3(0, 0.4 + 1.4 * k, 0), (view_vel - v) * SPARK_EXPOSURE), s["pos"]))
+ 		i += 1
+ 
+ 
+diff --git a/shaders/tracer.gdshader b/shaders/tracer.gdshader
+index 05e5738..0ef8bd0 100644
+--- a/shaders/tracer.gdshader
++++ b/shaders/tracer.gdshader
+@@ -5,15 +5,23 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, blend_p
+ // instance transform carries the round, not a shape:
+ //   origin    = the round itself (the streak's hot head),
+ //   basis z   = head -> tail: the round's motion relative to the camera over a short exposure,
+-//   |basis x| = glow half-width (m),  |basis y| = brightness (0: an unused slot, not drawn),
++//   basis x   = (glow half-width in metres, half-width floor in px at 480 lines, 0),
++//   |basis y| = brightness (0: an unused slot, not drawn),
+ //   colour    = glow colour, alpha = the white core's width (fraction of the glow).
++// (The parent nodes only translate, so basis x's components arrive as set.)
+ // The quad is laid out in screen space between the projected head and tail, so the streak lies
+ // exactly along the round's path on screen in every view (main sensor, side/chin feeds, the zoom
+ // inset), and seen end-on it closes up into a round spark instead of a sideways slab.
++// The look's knobs (and the per-round widths) come from Weapons' TRACER_OPTIONS (--tracer=N).
+ 
+-uniform float min_px = 3.0;    // half-width floor in pixels: a far round is still a thin line
++uniform float cap = 3.0;       // half-width ceiling, a multiple of the floor (a round passing the camera)
+ uniform float near_w = 0.4;    // (m) clip the streak to this far in front of the camera
+ uniform float core_hot = 1.3;
++uniform float glow_gain = 1.3; // the glow's brightness
++uniform float glow_fall = 2.2; // the glow's falloff across the streak (lower: a wider, softer glow)
++uniform float tail_w = 0.3;    // the tail's width, a fraction of the head's
++uniform float far_dim = 0.6;   // brightness of a round drawn wider than it is (at the floor)
++uniform float quad_m = 1.0;    // the quad's half-width, x the glow's (room for a soft glow to fade out)
+ 
+ varying vec2 v_q;              // x: across (-1..1 of the glow), y: along (px from the head)
+ varying flat vec4 v_seg;       // length px, head half-width px, tail half-width px, brightness
+@@ -40,19 +48,26 @@ void vertex() {
+ 		float len = length(dv);
+ 		vec2 dir = len > 0.001 ? dv / len : vec2(1.0, 0.0);
+ 		vec2 perp = vec2(-dir.y, dir.x);
+-		float px_m = length(MODEL_MATRIX[0].xyz) * PROJECTION_MATRIX[1][1] * half_px.y;  // half-width (px) x depth
++		// abs(): the renderer's projection flips y (its [1][1] is negative). Without it every
++		// streak sat on the floor whatever its width (the "WAY too small" tracers).
++		float px_m = abs(MODEL_MATRIX[0].x) * abs(PROJECTION_MATRIX[1][1]) * half_px.y;  // half-width (px) x depth
++		float lo = MODEL_MATRIX[0].y * VIEWPORT_SIZE.y / 480.0;  // the floor: the same on screen at any resolution
++		float hi = lo * cap;
+ 		float hwh_true = px_m / ch.w;
+-		float hwh = max(hwh_true, min_px);
+-		float hwt = max(px_m / ct.w, min_px);
++		float hwh = clamp(hwh_true, lo, hi);
++		float hwt = clamp(px_m / ct.w, lo, hi);
+ 		// Thinner than the floor: dimmer instead (but a tracer is meant to be seen far off).
+-		float energy = clamp(hwh_true / hwh, 0.6, 1.0);
++		float energy = clamp(hwh_true / hwh, far_dim, 1.0);
+ 		// Brightness flicker: per round, stepped (a burning trace compound, not a smooth glow).
+ 		float fl = 0.78 + 0.4 * fract(sin(float(INSTANCE_ID) * 12.9898 + floor(TIME * 24.0) * 78.233) * 43758.5453);
+ 		float e = UV.y;  // 0 head, 1 tail
+-		float along = mix(-hwh, len + hwt, e);  // (caps past both ends: end-on it's a round dot)
+-		vec2 p = sh + dir * along + perp * UV.x * mix(hwh, hwt, e);
++		// The quad reaches past the glow (m x its half-width) so a soft glow fades out instead of
++		// being cut off square at the quad edge.
++		float m = quad_m;
++		float along = mix(-hwh * m, len + hwt * m, e);  // (caps past both ends: end-on it's a round dot)
++		vec2 p = sh + dir * along + perp * UV.x * m * mix(hwh, hwt, e);
+ 		POSITION = vec4(p / half_px, mix(ch.z / ch.w, ct.z / ct.w, e), 1.0);
+-		v_q = vec2(UV.x, along);
++		v_q = vec2(UV.x * m, along);
+ 		v_seg = vec4(len, hwh, hwt, k * fl * energy);
+ 		v_col = COLOR;
+ 	}
+@@ -62,17 +77,17 @@ void fragment() {
+ 	float a = v_q.y;
+ 	float len = max(v_seg.x, 0.001);
+ 	float t = clamp(a / len, 0.0, 1.0);
+-	float tw = mix(1.0, 0.3, t);  // tapers from the head to the tail
++	float tw = mix(1.0, tail_w, t);  // tapers from the head to the tail
+ 	float dx = abs(v_q.x) / tw;
+-	float dh = a < 0.0 ? -a / v_seg.y : (a > len ? (a - len) / (v_seg.z * 0.3) : 0.0);
++	float dh = a < 0.0 ? -a / v_seg.y : (a > len ? (a - len) / (v_seg.z * tail_w) : 0.0);
+ 	float d2 = dx * dx + dh * dh;
+-	float glow = exp(-d2 * 2.2) * (1.0 - 0.6 * t);
++	float glow = exp(-d2 * glow_fall) * (1.0 - 0.6 * t);
+ 	float core = clamp(1.0 - sqrt(d2) / max(v_col.a, 0.05), 0.0, 1.0);
+ 	core = core * core * (1.0 - 0.55 * t);
+ 	// Premultiplied: the glow covers what's behind it a little (it stays orange against a bright
+ 	// sky or dry grass), the hot core (the glow colour burned toward white) adds on top of that.
+ 	float b = v_seg.w;
+ 	vec3 hot = mix(v_col.rgb, vec3(1.0, 0.96, 0.85), 0.6) * core_hot;
+-	ALBEDO = (v_col.rgb * glow * 1.3 + hot * core) * b;
++	ALBEDO = (v_col.rgb * glow * glow_gain + hot * core) * b;
+ 	ALPHA = clamp((glow + core) * b, 0.0, 0.95);
+ }

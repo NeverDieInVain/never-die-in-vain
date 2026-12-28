@@ -1,0 +1,35 @@
+{
+ "_doc": "Civilian radio portraits (the Developer 2026-10-19, report #3: 'civilian has a military portrait'): civ_old (CV2, the old farmer), civ_m (CV3, a father), police (PO, the prefectural police), driver (DR, the convoy's bus driver), civ_kid (KD, the boy on the convoy's bus). Rendered with: node tools/gpt-room/art.mjs portrait_<name> 1024x1024 <prompt file> docs/art/portraits/portrait_cp.png docs/art/portraits/portrait_army.png docs/art/portraits/portrait_civ_f.png; masters in docs/art/portraits/portrait_<name>.png, 256x256 (Lanczos) into assets/portraits/<name>.png.",
+ "references": [
+  "docs/art/portraits/portrait_cp.png",
+  "docs/art/portraits/portrait_army.png",
+  "docs/art/portraits/portrait_civ_f.png"
+ ],
+ "items": [
+  {
+   "name": "portrait_civ_old",
+   "size": "1024x1024",
+   "prompt": "Original character, a frightened elderly Japanese farmer in his seventies caught behind the broken front line, shouting into a farmhouse telephone handset, head-and-shoulders radio portrait, facing viewer at a slight angle, in exactly the same art style, framing and colouring as the reference portraits (a matching set of radio portraits; the last reference is the civilian woman this one sits beside). Clean flat dark-olive background. Square composition, face large and readable at HUD size. High-quality late-2000s Japanese visual-novel anime art in the age/Muv-Luv convention: clean precise lineart, cel shading with restrained soft gradients, serious tone, polished character rendering. Setting: rural Japan, 1998. No text, letters, border, HUD, scenery, weapons, or existing franchise characters. Clearly an old man: thin grey cropped hair, deep lines, stubble, mud on his cheek, wide desperate eyes, mouth open mid-plea. Plain civilian work clothes: a faded indigo work jacket over a grey undershirt, a small towel round his neck; no helmet, no uniform."
+  },
+  {
+   "name": "portrait_civ_m",
+   "size": "1024x1024",
+   "prompt": "Original character, a frightened Japanese civilian man in his early forties, a father caught in an evacuation, shouting into a borrowed field radio handset, head-and-shoulders radio portrait, facing viewer at a slight angle, in exactly the same art style, framing and colouring as the reference portraits (a matching set of radio portraits; the last reference is the civilian woman this one sits beside). Clean flat dark-olive background. Square composition, face large and readable at HUD size. High-quality late-2000s Japanese visual-novel anime art in the age/Muv-Luv convention: clean precise lineart, cel shading with restrained soft gradients, serious tone, polished character rendering. Setting: rural Japan, 1998. No text, letters, border, HUD, scenery, weapons, or existing franchise characters. Clearly male: short untidy black hair, dust and sweat on his face, wide frightened eyes, mouth open mid-shout. Plain civilian clothes: a dusty navy windbreaker over a white shirt, a backpack strap on one shoulder; no helmet, no uniform."
+  },
+  {
+   "name": "portrait_police",
+   "size": "1024x1024",
+   "prompt": "Original character, a Japanese prefectural police officer in his forties out of his depth behind the broken front line, shouting into a police radio handset, head-and-shoulders radio portrait, facing viewer at a slight angle, in exactly the same art style, framing and colouring as the reference portraits (a matching set of radio portraits; the last reference is the civilian woman this one sits beside). Clean flat dark-olive background. Square composition, face large and readable at HUD size. High-quality late-2000s Japanese visual-novel anime art in the age/Muv-Luv convention: clean precise lineart, cel shading with restrained soft gradients, serious tone, polished character rendering. Setting: rural Japan, 1998. No text, letters, border, HUD, scenery, weapons, or existing franchise characters. Clearly male: tired lined face, a little stubble, sweat and dust, urgent frightened eyes, mouth open mid-shout. A 1990s Japanese police uniform: dark navy peaked police cap (no lettering, no badge detail readable), dark navy jacket, a reflective rain cape over the shoulders; not a soldier, no helmet, no combat gear."
+  },
+  {
+   "name": "portrait_driver",
+   "size": "1024x1024",
+   "prompt": "Original character, a Japanese bus driver in his fifties driving an evacuation bus, shouting into the bus's two-way radio handset, head-and-shoulders radio portrait, facing viewer at a slight angle, in exactly the same art style, framing and colouring as the reference portraits (a matching set of radio portraits; the last reference is the civilian woman this one sits beside). Clean flat dark-olive background. Square composition, face large and readable at HUD size. High-quality late-2000s Japanese visual-novel anime art in the age/Muv-Luv convention: clean precise lineart, cel shading with restrained soft gradients, serious tone, polished character rendering. Setting: rural Japan, 1998. No text, letters, border, HUD, scenery, weapons, or existing franchise characters. Clearly male: greying short hair, a stocky weathered face, sweat on his brow, gritted teeth and frightened eyes, mouth open mid-shout. Civilian bus company uniform: a pale grey-blue driver's jacket with a plain cap pushed back on his head, white gloves; no helmet, no military gear."
+  },
+  {
+   "name": "portrait_civ_kid",
+   "size": "1024x1024",
+   "prompt": "Original character, a Japanese boy about eight years old on an evacuation bus, pressed to the window looking up in awe at giant robots flying overhead, head-and-shoulders portrait, facing viewer at a slight angle, in exactly the same art style, framing and colouring as the reference portraits (a matching set of radio portraits; the last reference is the civilian woman this one sits beside). Clean flat dark-olive background. Square composition, face large and readable at HUD size. High-quality late-2000s Japanese visual-novel anime art in the age/Muv-Luv convention: clean precise lineart, cel shading with restrained soft gradients, serious tone, polished character rendering. Setting: rural Japan, 1998. No text, letters, border, HUD, scenery, weapons, or existing franchise characters. Clearly a young child: round face, messy black hair, a smudge of dust on his cheek, eyes wide with wonder, mouth open in amazement, a little fear underneath. Plain 1998 child's clothes: a yellow rain hat pushed back, a red jacket over a striped shirt, a school backpack strap; no uniform."
+  }
+ ]
+}

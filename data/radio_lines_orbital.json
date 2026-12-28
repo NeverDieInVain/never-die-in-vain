@@ -1,0 +1,40 @@
+{
+ "_doc": "THE ORBITAL DIVERS' radio (scripts/orbital_divers.gd, data/orbital_divers.json \"lines\"). Words passed by the Developer 2026-12-13 (GPT's rewrite, Halberd 1 a bit cocky; the \"coming in hot\" line is the Developer's own). Halberd 1 speaks English: v4_say is what's voiced, ja only the meaning. CP's v4_tag is GPT's pick; Halberd's three are all shouted, key words in capitals (the Developer: more urgent, not flat). \"Halberd, keep up\" was cut from the split (the Developer: \"makes no sense\").",
+ "lines": {
+  "st_od_cp_call": {
+   "speaker": "CF",
+   "tags": "[urgent] [strained]",
+   "ja": "増援だ。国連軍の軌道降下部隊、四機がまもなくそちらへ直接降下する。持ちこたえろ。",
+   "en": "Reinforcements are coming. Four UN orbital divers are about to drop onto your position. Hold on.",
+   "v4_tag": "[grim]",
+   "salt": "3"
+  },
+  "st_od_1_drop": {
+   "speaker": "OD",
+   "tags": "[shouting] [confident]",
+   "ja": "ハルバード1より作戦区域の全部隊へ、高速で突入する！降下地点を空けろ！",
+   "en": "Halberd-1 to all units in the AO, we're coming in hot - clear the LZ!",
+   "v4_tag": "[shouting]",
+   "v4_say": "Halberd One to ALL units in the A.O.! We're coming in HOT! CLEAR the L.Z.!",
+   "v4_loud": true
+  },
+  "st_od_1_split": {
+   "speaker": "OD",
+   "tags": "[shouting] [confident]",
+   "ja": "外殻分離！",
+   "en": "Shells away!",
+   "v4_tag": "[shouting]",
+   "v4_say": "SHELLS AWAY!",
+   "v4_loud": true
+  },
+  "st_od_1_down": {
+   "speaker": "OD",
+   "tags": "[calm] [confident]",
+   "ja": "ハルバード1、着地した。よく持ちこたえたな。ここからは任せてもらおう。",
+   "en": "Halberd One, we're down. Good work holding them. We'll take it from here.",
+   "v4_tag": "[shouting]",
+   "v4_say": "Halberd One, we're DOWN! GOOD work holding them! We'll take it from here!",
+   "v4_loud": true
+  }
+ }
+}

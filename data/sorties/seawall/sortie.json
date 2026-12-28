@@ -1,0 +1,2614 @@
+{
+ "_doc": "THE SEAWALL (docs/missions/seawall_design.md): hold the wall over Shiomi while its people go south down the expressway; it always falls. Built on REFUGEE EXTRACTION (\"base\": its evacuation, story and lines). Written by tools/sortie/gen_seawall.py: edit that and re-run it.",
+ "id": "seawall",
+ "base": "refugee",
+ "stages": [
+  {
+   "id": "start",
+   "name": "THE LAUNCH",
+   "variants": [
+    "hangar",
+    "farp"
+   ]
+  },
+  {
+   "id": "town",
+   "name": "THE WALL",
+   "variants": [
+    "large"
+   ]
+  },
+  {
+   "id": "exit",
+   "name": "THE WITHDRAWAL",
+   "variants": [
+    "fallback"
+   ]
+  },
+  {
+   "id": "rtb",
+   "name": "RTB",
+   "variants": [
+    "home"
+   ]
+  }
+ ],
+ "abort_stages": [
+  "start",
+  "town",
+  "exit"
+ ],
+ "story": {
+  "plan_labels": {
+   "@front": "THE WALL",
+   "sw_city": "SHIOMI",
+   "sw_breach": "THE BREACH"
+  },
+  "flightplan": false,
+  "strain_marks": false,
+  "sortie_park": {
+   "1": [
+    -15.0,
+    0.0
+   ],
+   "2": [
+    -45.0,
+    0.0
+   ],
+   "3": [
+    15.0,
+    0.0
+   ],
+   "4": [
+    45.0,
+    0.0
+   ],
+   "5": [
+    -15.0,
+    35.0
+   ],
+   "6": [
+    -45.0,
+    35.0
+   ],
+   "7": [
+    15.0,
+    35.0
+   ],
+   "8": [
+    45.0,
+    35.0
+   ]
+  },
+  "ceiling_fall": {
+   "group": "lz",
+   "c": [
+    0,
+    -8800
+   ],
+   "far": 4000.0,
+   "near": 900.0,
+   "top": 100.0,
+   "low": 30.0
+  }
+ },
+ "grades": {
+  "order": [
+   "C",
+   "B",
+   "A",
+   "S"
+  ],
+  "default": "B",
+  "C": {
+   "allowed": true,
+   "tier": "harder",
+   "desc": "THE SEAWALL: hold the wall while Shiomi empties down the expressway.",
+   "weights": {
+    "start": {
+     "hangar": 1
+    },
+    "town": {
+     "large": 1
+    },
+    "exit": {
+     "fallback": 1
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "beta": {
+    "count": 1.0,
+    "speed": 1.0,
+    "assault": 1.0
+   },
+   "evac": {
+    "civ_k": 1.0,
+    "time_k": 1.0,
+    "bus_hp": 1.0,
+    "escort_ambush": 0.0,
+    "escort_stall": false,
+    "lull_every": 1000000000.0,
+    "lull_s": 28.0,
+    "lull_first": 1000000000.0,
+    "lull_board": 1.8,
+    "relief": [
+     [
+      "mbt",
+      1
+     ],
+     [
+      "ifv",
+      2
+     ],
+     [
+      "jeep",
+      1
+     ]
+    ],
+    "events": {
+     "n": [
+      0,
+      0
+     ],
+     "w": {}
+    },
+    "walk_k": 1.6
+   },
+   "director": {
+    "tiers": [
+     {
+      "pool": 3,
+      "count": 168,
+      "destroyers": 2,
+      "mix": {
+       "tank": 0.9,
+       "warrior": 0.06,
+       "grappler": 0.04
+      },
+      "rx": 240.0,
+      "rz": 240.0
+     },
+     {
+      "pool": 3,
+      "count": 240,
+      "destroyers": 3,
+      "mix": {
+       "tank": 0.905,
+       "warrior": 0.06,
+       "grappler": 0.035
+      },
+      "rx": 240.0,
+      "rz": 270.0
+     },
+     {
+      "pool": 3,
+      "count": 288,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.91,
+       "warrior": 0.06,
+       "grappler": 0.03
+      },
+      "rx": 240.0,
+      "rz": 300.0
+     },
+     {
+      "pool": 3,
+      "count": 384,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.915,
+       "warrior": 0.06,
+       "grappler": 0.025
+      },
+      "rx": 240.0,
+      "rz": 330.0,
+      "lasers_every": 2,
+      "lasers": [
+       2,
+       3
+      ]
+     },
+     {
+      "pool": 2,
+      "count": 312,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.62,
+       "warrior": 0.22,
+       "grappler": 0.16
+      },
+      "rx": 280.0,
+      "rz": 240.0,
+      "lasers_every": 2,
+      "lasers": [
+       2,
+       3
+      ]
+     },
+     {
+      "pool": 3,
+      "count": 360,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.61,
+       "warrior": 0.22,
+       "grappler": 0.17
+      },
+      "rx": 280.0,
+      "rz": 240.0,
+      "lasers_every": 2,
+      "lasers": [
+       2,
+       3
+      ]
+     },
+     {
+      "pool": 3,
+      "count": 132,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.94,
+       "warrior": 0.06,
+       "grappler": 0.0
+      },
+      "rx": 150.0,
+      "rz": 90.0
+     }
+    ],
+    "setpiece": {
+     "pace": "town",
+     "after": 3.0,
+     "toward": "ring",
+     "line": "",
+     "count": 14,
+     "destroyers": 14,
+     "rx": 260.0,
+     "rz": 45.0,
+     "gap": 240.0,
+     "resolved_k": 0.3
+    }
+   },
+   "walls": {
+    "1": 60,
+    "2": 40
+   },
+   "wall_lost": 6,
+   "lz": 1.0,
+   "resupply": {
+    "convoy": {
+     "stock_k": 0.8
+    }
+   }
+  },
+  "B": {
+   "allowed": true,
+   "tier": "harder",
+   "desc": "THE SEAWALL: hold the wall while Shiomi empties down the expressway.",
+   "weights": {
+    "start": {
+     "hangar": 1
+    },
+    "town": {
+     "large": 1
+    },
+    "exit": {
+     "fallback": 1
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "beta": {
+    "count": 1.0,
+    "speed": 1.0,
+    "assault": 1.0
+   },
+   "evac": {
+    "civ_k": 1.0,
+    "time_k": 1.0,
+    "bus_hp": 1.0,
+    "escort_ambush": 0.0,
+    "escort_stall": false,
+    "lull_every": 1000000000.0,
+    "lull_s": 28.0,
+    "lull_first": 1000000000.0,
+    "lull_board": 1.8,
+    "relief": [
+     [
+      "mbt",
+      1
+     ],
+     [
+      "ifv",
+      2
+     ],
+     [
+      "jeep",
+      1
+     ]
+    ],
+    "events": {
+     "n": [
+      0,
+      0
+     ],
+     "w": {}
+    },
+    "walk_k": 1.6
+   },
+   "director": {
+    "tiers": [
+     {
+      "pool": 3,
+      "count": 168,
+      "destroyers": 2,
+      "mix": {
+       "tank": 0.9,
+       "warrior": 0.06,
+       "grappler": 0.04
+      },
+      "rx": 240.0,
+      "rz": 240.0
+     },
+     {
+      "pool": 3,
+      "count": 240,
+      "destroyers": 3,
+      "mix": {
+       "tank": 0.905,
+       "warrior": 0.06,
+       "grappler": 0.035
+      },
+      "rx": 240.0,
+      "rz": 270.0
+     },
+     {
+      "pool": 3,
+      "count": 288,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.91,
+       "warrior": 0.06,
+       "grappler": 0.03
+      },
+      "rx": 240.0,
+      "rz": 300.0
+     },
+     {
+      "pool": 3,
+      "count": 384,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.915,
+       "warrior": 0.06,
+       "grappler": 0.025
+      },
+      "rx": 240.0,
+      "rz": 330.0,
+      "lasers_every": 2,
+      "lasers": [
+       2,
+       3
+      ]
+     },
+     {
+      "pool": 2,
+      "count": 312,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.62,
+       "warrior": 0.22,
+       "grappler": 0.16
+      },
+      "rx": 280.0,
+      "rz": 240.0,
+      "lasers_every": 2,
+      "lasers": [
+       2,
+       3
+      ]
+     },
+     {
+      "pool": 3,
+      "count": 360,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.61,
+       "warrior": 0.22,
+       "grappler": 0.17
+      },
+      "rx": 280.0,
+      "rz": 240.0,
+      "lasers_every": 2,
+      "lasers": [
+       2,
+       3
+      ]
+     },
+     {
+      "pool": 3,
+      "count": 132,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.94,
+       "warrior": 0.06,
+       "grappler": 0.0
+      },
+      "rx": 150.0,
+      "rz": 90.0
+     }
+    ],
+    "setpiece": {
+     "pace": "town",
+     "after": 3.0,
+     "toward": "ring",
+     "line": "",
+     "count": 14,
+     "destroyers": 14,
+     "rx": 260.0,
+     "rz": 45.0,
+     "gap": 240.0,
+     "resolved_k": 0.3
+    }
+   },
+   "walls": {
+    "1": 60,
+    "2": 40
+   },
+   "wall_lost": 6,
+   "lz": 1.0,
+   "resupply": {
+    "convoy": {
+     "stock_k": 0.8
+    }
+   }
+  },
+  "A": {
+   "allowed": true,
+   "tier": "harder",
+   "desc": "THE SEAWALL: hold the wall while Shiomi empties down the expressway.",
+   "weights": {
+    "start": {
+     "hangar": 1
+    },
+    "town": {
+     "large": 1
+    },
+    "exit": {
+     "fallback": 1
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "beta": {
+    "count": 1.0,
+    "speed": 1.0,
+    "assault": 1.0
+   },
+   "evac": {
+    "civ_k": 1.0,
+    "time_k": 1.0,
+    "bus_hp": 1.0,
+    "escort_ambush": 0.0,
+    "escort_stall": false,
+    "lull_every": 1000000000.0,
+    "lull_s": 28.0,
+    "lull_first": 1000000000.0,
+    "lull_board": 1.8,
+    "relief": [
+     [
+      "mbt",
+      1
+     ],
+     [
+      "ifv",
+      2
+     ],
+     [
+      "jeep",
+      1
+     ]
+    ],
+    "events": {
+     "n": [
+      0,
+      0
+     ],
+     "w": {}
+    },
+    "walk_k": 1.6
+   },
+   "director": {
+    "tiers": [
+     {
+      "pool": 3,
+      "count": 168,
+      "destroyers": 2,
+      "mix": {
+       "tank": 0.9,
+       "warrior": 0.06,
+       "grappler": 0.04
+      },
+      "rx": 240.0,
+      "rz": 240.0
+     },
+     {
+      "pool": 3,
+      "count": 240,
+      "destroyers": 3,
+      "mix": {
+       "tank": 0.905,
+       "warrior": 0.06,
+       "grappler": 0.035
+      },
+      "rx": 240.0,
+      "rz": 270.0
+     },
+     {
+      "pool": 3,
+      "count": 288,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.91,
+       "warrior": 0.06,
+       "grappler": 0.03
+      },
+      "rx": 240.0,
+      "rz": 300.0
+     },
+     {
+      "pool": 3,
+      "count": 384,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.915,
+       "warrior": 0.06,
+       "grappler": 0.025
+      },
+      "rx": 240.0,
+      "rz": 330.0,
+      "lasers_every": 2,
+      "lasers": [
+       2,
+       3
+      ]
+     },
+     {
+      "pool": 2,
+      "count": 312,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.62,
+       "warrior": 0.22,
+       "grappler": 0.16
+      },
+      "rx": 280.0,
+      "rz": 240.0,
+      "lasers_every": 2,
+      "lasers": [
+       2,
+       3
+      ]
+     },
+     {
+      "pool": 3,
+      "count": 360,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.61,
+       "warrior": 0.22,
+       "grappler": 0.17
+      },
+      "rx": 280.0,
+      "rz": 240.0,
+      "lasers_every": 2,
+      "lasers": [
+       2,
+       3
+      ]
+     },
+     {
+      "pool": 3,
+      "count": 132,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.94,
+       "warrior": 0.06,
+       "grappler": 0.0
+      },
+      "rx": 150.0,
+      "rz": 90.0
+     }
+    ],
+    "setpiece": {
+     "pace": "town",
+     "after": 3.0,
+     "toward": "ring",
+     "line": "",
+     "count": 14,
+     "destroyers": 14,
+     "rx": 260.0,
+     "rz": 45.0,
+     "gap": 240.0,
+     "resolved_k": 0.3
+    }
+   },
+   "walls": {
+    "1": 60,
+    "2": 40
+   },
+   "wall_lost": 6,
+   "lz": 1.0,
+   "resupply": {
+    "convoy": {
+     "stock_k": 0.8
+    }
+   }
+  },
+  "S": {
+   "allowed": true,
+   "tier": "harder",
+   "desc": "THE SEAWALL: hold the wall while Shiomi empties down the expressway.",
+   "weights": {
+    "start": {
+     "hangar": 1
+    },
+    "town": {
+     "large": 1
+    },
+    "exit": {
+     "fallback": 1
+    },
+    "rtb": {
+     "home": 1
+    }
+   },
+   "beta": {
+    "count": 1.0,
+    "speed": 1.0,
+    "assault": 1.0
+   },
+   "evac": {
+    "civ_k": 1.0,
+    "time_k": 1.0,
+    "bus_hp": 1.0,
+    "escort_ambush": 0.0,
+    "escort_stall": false,
+    "lull_every": 1000000000.0,
+    "lull_s": 28.0,
+    "lull_first": 1000000000.0,
+    "lull_board": 1.8,
+    "relief": [
+     [
+      "mbt",
+      1
+     ],
+     [
+      "ifv",
+      2
+     ],
+     [
+      "jeep",
+      1
+     ]
+    ],
+    "events": {
+     "n": [
+      0,
+      0
+     ],
+     "w": {}
+    },
+    "walk_k": 1.6
+   },
+   "director": {
+    "tiers": [
+     {
+      "pool": 3,
+      "count": 168,
+      "destroyers": 2,
+      "mix": {
+       "tank": 0.9,
+       "warrior": 0.06,
+       "grappler": 0.04
+      },
+      "rx": 240.0,
+      "rz": 240.0
+     },
+     {
+      "pool": 3,
+      "count": 240,
+      "destroyers": 3,
+      "mix": {
+       "tank": 0.905,
+       "warrior": 0.06,
+       "grappler": 0.035
+      },
+      "rx": 240.0,
+      "rz": 270.0
+     },
+     {
+      "pool": 3,
+      "count": 288,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.91,
+       "warrior": 0.06,
+       "grappler": 0.03
+      },
+      "rx": 240.0,
+      "rz": 300.0
+     },
+     {
+      "pool": 3,
+      "count": 384,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.915,
+       "warrior": 0.06,
+       "grappler": 0.025
+      },
+      "rx": 240.0,
+      "rz": 330.0,
+      "lasers_every": 2,
+      "lasers": [
+       2,
+       3
+      ]
+     },
+     {
+      "pool": 2,
+      "count": 312,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.62,
+       "warrior": 0.22,
+       "grappler": 0.16
+      },
+      "rx": 280.0,
+      "rz": 240.0,
+      "lasers_every": 2,
+      "lasers": [
+       2,
+       3
+      ]
+     },
+     {
+      "pool": 3,
+      "count": 360,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.61,
+       "warrior": 0.22,
+       "grappler": 0.17
+      },
+      "rx": 280.0,
+      "rz": 240.0,
+      "lasers_every": 2,
+      "lasers": [
+       2,
+       3
+      ]
+     },
+     {
+      "pool": 3,
+      "count": 132,
+      "destroyers": 5,
+      "mix": {
+       "tank": 0.94,
+       "warrior": 0.06,
+       "grappler": 0.0
+      },
+      "rx": 150.0,
+      "rz": 90.0
+     }
+    ],
+    "setpiece": {
+     "pace": "town",
+     "after": 3.0,
+     "toward": "ring",
+     "line": "",
+     "count": 14,
+     "destroyers": 14,
+     "rx": 260.0,
+     "rz": 45.0,
+     "gap": 240.0,
+     "resolved_k": 0.3
+    }
+   },
+   "walls": {
+    "1": 60,
+    "2": 40
+   },
+   "wall_lost": 6,
+   "lz": 1.0,
+   "resupply": {
+    "convoy": {
+     "stock_k": 0.8
+    }
+   }
+  }
+ },
+ "grade_roll": {
+  "_doc": "THE ROLLED GRADE (the Developer 2026-10-26: \"if it's 4 rookies there is almost no chance of an S tier roll\"; scripts/sortie_grade.gd, docs/laserjagd_v2.md): the board offers no DIFFICULTY for this sortie; the leader's prime rolls it from the flight's experience. Each pilot in the sortie (the humans' own pilots, the AI wing) scores class_pts[class] + sorties_pts x min(sorties / sorties_full, 1) + kills_pts x min(kills / kills_full, 1); the flight's score is the average of its mean and its median over score_full (0 = four fresh rookies, 1 = four aces), so one ace among three rookies lifts it a bit, not to the top. The weights are interpolated between the 'curve' rows by that score, then the guardrails multiply them: 'streak' (this sortie's last flight was A / S: a downweight, not a ban), 'loss' (the base's last sortie lost someone), 'new' (a pilot in their first sorties: by the share of the flight that is new). Never D (not in the curve). --sortie-grade= still forces one.",
+  "class_pts": {
+   "ROOKIE": 0.0,
+   "PILOT": 1.0,
+   "VETERAN": 2.0,
+   "ACE": 3.0,
+   "KENSEI": 3.5
+  },
+  "sorties_pts": 0.5,
+  "sorties_full": 20,
+  "kills_pts": 0.25,
+  "kills_full": 600,
+  "score_full": 3.0,
+  "curve": [
+   [
+    0.0,
+    {
+     "C": 0.55,
+     "B": 0.385,
+     "A": 0.06,
+     "S": 0.005
+    }
+   ],
+   [
+    0.33,
+    {
+     "C": 0.36,
+     "B": 0.45,
+     "A": 0.17,
+     "S": 0.02
+    }
+   ],
+   [
+    0.67,
+    {
+     "C": 0.15,
+     "B": 0.42,
+     "A": 0.33,
+     "S": 0.1
+    }
+   ],
+   [
+    1.0,
+    {
+     "C": 0.08,
+     "B": 0.32,
+     "A": 0.4,
+     "S": 0.2
+    }
+   ]
+  ],
+  "streak": {
+   "after": [
+    "A",
+    "S"
+   ],
+   "k": {
+    "A": 0.6,
+    "S": 0.4
+   }
+  },
+  "loss": {
+   "k": {
+    "C": 1.3,
+    "A": 0.7,
+    "S": 0.5
+   }
+  },
+  "new": {
+   "sorties": 3,
+   "k": {
+    "A": 0.5,
+    "S": 0.2
+   }
+  }
+ },
+ "mission": {
+  "zone": "seawall",
+  "weather": "overcast",
+  "player_wing": "TAKA",
+  "generated_wing": true,
+  "propellant_capacity": 100.0,
+  "steps": [
+   "THE LAUNCH",
+   "THE WALL",
+   "THE SURGE",
+   "THE BREACH",
+   "THE WITHDRAWAL",
+   "HOME"
+  ],
+  "briefer": {
+   "name": "COL. KUZE",
+   "portrait": "hq"
+  },
+  "params": [
+   [
+    "FLIGHT",
+    "Taka Flight: four TSF"
+   ],
+   [
+    "CHAFF",
+    "1 load per pilot (Y)"
+   ],
+   [
+    "RESUPPLY",
+    "Rig trucks on the wall road behind the wall's east stretch: magazines, pintle rounds and propellant while the stock lasts. It won't last"
+   ]
+  ],
+  "_formations_doc": "A rear guard far up the main axis: three Laser-class whose sight lines put a ceiling over the town (fly high over the streets and they'll see you); every stage's own BETA come from its pack.",
+  "formations": [
+   {
+    "group": "lz",
+    "roll": "lz",
+    "at": [
+     0,
+     -15500
+    ],
+    "rx": 90.0,
+    "rz": 70.0,
+    "count": 60,
+    "lasers": 5,
+    "laser_spread": 50.0,
+    "asleep": true,
+    "drift": 0.0,
+    "mix": {
+     "tank": 0.7,
+     "warrior": 0.3
+    }
+   }
+  ],
+  "allies": [
+   {
+    "name": "wall_0",
+    "type": "mbt",
+    "count": 1,
+    "at": [
+     -4800,
+     -10050
+    ],
+    "face": 0.0,
+    "offset": [
+     -18.0,
+     0.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -6,
+      -5600
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      -2400,
+      -9205
+     ]
+    ]
+   },
+   {
+    "name": "wall_0_ifv",
+    "type": "ifv",
+    "count": 1,
+    "at": [
+     -4800,
+     -9850
+    ],
+    "face": 0.0,
+    "offset": [
+     18.0,
+     10.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -7,
+      -5530
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      -2400,
+      -9205
+     ]
+    ]
+   },
+   {
+    "name": "wall_1",
+    "type": "mbt",
+    "count": 1,
+    "at": [
+     -3600,
+     -9449
+    ],
+    "face": 0.0,
+    "offset": [
+     -18.0,
+     0.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -8,
+      -5460
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      -1800,
+      -8913
+     ]
+    ]
+   },
+   {
+    "name": "wall_1_ifv",
+    "type": "ifv",
+    "count": 1,
+    "at": [
+     -3600,
+     -9265
+    ],
+    "face": 0.0,
+    "offset": [
+     18.0,
+     10.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -8,
+      -5390
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      -1800,
+      -8913
+     ]
+    ]
+   },
+   {
+    "name": "wall_2",
+    "type": "mbt",
+    "count": 1,
+    "at": [
+     -2400,
+     -9089
+    ],
+    "face": 0.0,
+    "offset": [
+     -18.0,
+     0.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -9,
+      -5320
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      -1200,
+      -8731
+     ]
+    ]
+   },
+   {
+    "name": "wall_2_ifv",
+    "type": "ifv",
+    "count": 1,
+    "at": [
+     -2400,
+     -8901
+    ],
+    "face": 0.0,
+    "offset": [
+     18.0,
+     10.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -9,
+      -5250
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      -1200,
+      -8731
+     ]
+    ]
+   },
+   {
+    "name": "wall_3",
+    "type": "mbt",
+    "count": 1,
+    "at": [
+     -1200,
+     -8884
+    ],
+    "face": 0.0,
+    "offset": [
+     -18.0,
+     0.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -9,
+      -5180
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      -600,
+      -8628
+     ]
+    ]
+   },
+   {
+    "name": "wall_3_ifv",
+    "type": "ifv",
+    "count": 1,
+    "at": [
+     -1200,
+     -8696
+    ],
+    "face": 0.0,
+    "offset": [
+     18.0,
+     10.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -9,
+      -5110
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      -600,
+      -8628
+     ]
+    ]
+   },
+   {
+    "name": "wall_4",
+    "type": "mbt",
+    "count": 1,
+    "at": [
+     0,
+     -8812
+    ],
+    "face": 0.0,
+    "offset": [
+     -18.0,
+     0.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -9,
+      -5040
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      0,
+      -8595
+     ]
+    ]
+   },
+   {
+    "name": "wall_4_ifv",
+    "type": "ifv",
+    "count": 1,
+    "at": [
+     0,
+     -8630
+    ],
+    "face": 0.0,
+    "offset": [
+     18.0,
+     10.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -9,
+      -4970
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      0,
+      -8595
+     ]
+    ]
+   },
+   {
+    "name": "wall_5",
+    "type": "mbt",
+    "count": 1,
+    "at": [
+     1200,
+     -8884
+    ],
+    "face": 0.0,
+    "offset": [
+     -18.0,
+     0.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -9,
+      -4900
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      600,
+      -8628
+     ]
+    ]
+   },
+   {
+    "name": "wall_5_ifv",
+    "type": "ifv",
+    "count": 1,
+    "at": [
+     1200,
+     -8696
+    ],
+    "face": 0.0,
+    "offset": [
+     18.0,
+     10.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -8,
+      -4830
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      600,
+      -8628
+     ]
+    ]
+   },
+   {
+    "name": "wall_6",
+    "type": "mbt",
+    "count": 1,
+    "at": [
+     2400,
+     -9089
+    ],
+    "face": 0.0,
+    "offset": [
+     -18.0,
+     0.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -8,
+      -4760
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      1200,
+      -8731
+     ]
+    ]
+   },
+   {
+    "name": "wall_6_ifv",
+    "type": "ifv",
+    "count": 1,
+    "at": [
+     2400,
+     -8901
+    ],
+    "face": 0.0,
+    "offset": [
+     18.0,
+     10.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -7,
+      -4690
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      1200,
+      -8731
+     ]
+    ]
+   },
+   {
+    "name": "wall_7",
+    "type": "mbt",
+    "count": 1,
+    "at": [
+     3600,
+     -9449
+    ],
+    "face": 0.0,
+    "offset": [
+     -18.0,
+     0.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -6,
+      -4620
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      1800,
+      -8913
+     ]
+    ]
+   },
+   {
+    "name": "wall_7_ifv",
+    "type": "ifv",
+    "count": 1,
+    "at": [
+     3600,
+     -9265
+    ],
+    "face": 0.0,
+    "offset": [
+     18.0,
+     10.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -5,
+      -4550
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      1800,
+      -8913
+     ]
+    ]
+   },
+   {
+    "name": "wall_8",
+    "type": "mbt",
+    "count": 1,
+    "at": [
+     4800,
+     -10050
+    ],
+    "face": 0.0,
+    "offset": [
+     -18.0,
+     0.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -4,
+      -4480
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      2400,
+      -9205
+     ]
+    ]
+   },
+   {
+    "name": "wall_8_ifv",
+    "type": "ifv",
+    "count": 1,
+    "at": [
+     4800,
+     -9850
+    ],
+    "face": 0.0,
+    "offset": [
+     18.0,
+     10.0
+    ],
+    "orders": "hold",
+    "route": [
+     [
+      -2,
+      -4410
+     ],
+     [
+      35,
+      -7000
+     ],
+     [
+      106,
+      -8560
+     ],
+     [
+      2400,
+      -9205
+     ]
+    ]
+   },
+   {
+    "name": "police_0",
+    "type": "civ_qc_police",
+    "count": 1,
+    "at": [
+     104,
+     -8141
+    ],
+    "face": 90.0,
+    "orders": "hold"
+   },
+   {
+    "name": "police_1",
+    "type": "civ_qc_police",
+    "count": 1,
+    "at": [
+     43,
+     -7561
+    ],
+    "face": 270.0,
+    "orders": "hold"
+   },
+   {
+    "name": "police_2",
+    "type": "civ_qc_police",
+    "count": 1,
+    "at": [
+     51,
+     -6981
+    ],
+    "face": 90.0,
+    "orders": "hold"
+   },
+   {
+    "name": "police_3",
+    "type": "civ_qc_police",
+    "count": 1,
+    "at": [
+     -4,
+     -6401
+    ],
+    "face": 270.0,
+    "orders": "hold"
+   },
+   {
+    "name": "muster_jeeps",
+    "type": "jeep",
+    "count": 2,
+    "at": [
+     1205,
+     -6290
+    ],
+    "face": 200.0,
+    "formation": "line",
+    "spacing": 14.0,
+    "orders": "hold"
+   }
+  ],
+  "defences": {
+   "_doc": "THE SEAWALL: the wall's line (the flight's posts on the walkway; a few gun pits on it) and the headlands' bunkers and casemates (the zone's positions).",
+   "seed": 73,
+   "garrison": "half",
+   "lines": [
+    {
+     "line": [
+      [
+       -5800,
+       -11000
+      ],
+      [
+       -5075,
+       -10203
+      ],
+      [
+       -4350,
+       -9767
+      ],
+      [
+       -3625,
+       -9445
+      ],
+      [
+       -2900,
+       -9201
+      ],
+      [
+       -2175,
+       -9021
+      ],
+      [
+       -1450,
+       -8897
+      ],
+      [
+       -725,
+       -8824
+      ],
+      [
+       0,
+       -8800
+      ],
+      [
+       725,
+       -8824
+      ],
+      [
+       1450,
+       -8897
+      ],
+      [
+       2175,
+       -9021
+      ],
+      [
+       2900,
+       -9201
+      ],
+      [
+       3625,
+       -9445
+      ],
+      [
+       4350,
+       -9767
+      ],
+      [
+       5075,
+       -10203
+      ],
+      [
+       5800,
+       -11000
+      ]
+     ],
+     "front": [
+      0.0,
+      -1.0
+     ],
+     "hasty": true,
+     "every": 400.0,
+     "pits": [
+      "hmg"
+     ]
+    }
+   ],
+   "positions": [
+    {
+     "prefab": "strongpoint",
+     "at": [
+      -5500,
+      -11200
+     ],
+     "facing": 100
+    },
+    {
+     "prefab": "heavy",
+     "at": [
+      -5700,
+      -11400
+     ],
+     "facing": 102
+    },
+    {
+     "prefab": "bunker",
+     "at": [
+      -5900,
+      -11200
+     ],
+     "facing": 100
+    },
+    {
+     "prefab": "pillbox",
+     "at": [
+      -5900,
+      -11600
+     ],
+     "facing": 103
+    },
+    {
+     "prefab": "autocannon",
+     "at": [
+      -6100,
+      -11400
+     ],
+     "facing": 101
+    },
+    {
+     "prefab": "heavy_battery",
+     "at": [
+      -6300,
+      -11200
+     ],
+     "facing": 99
+    },
+    {
+     "prefab": "bunker",
+     "at": [
+      -6000,
+      -11900
+     ],
+     "facing": 106
+    },
+    {
+     "prefab": "pillbox",
+     "at": [
+      -6200,
+      -11700
+     ],
+     "facing": 104
+    },
+    {
+     "prefab": "strongpoint",
+     "at": [
+      -6400,
+      -11500
+     ],
+     "facing": 101
+    },
+    {
+     "prefab": "heavy",
+     "at": [
+      -6600,
+      -11200
+     ],
+     "facing": 99
+    },
+    {
+     "prefab": "autocannon",
+     "at": [
+      -6200,
+      -12100
+     ],
+     "facing": 107
+    },
+    {
+     "prefab": "bunker",
+     "at": [
+      -6400,
+      -11900
+     ],
+     "facing": 105
+    },
+    {
+     "prefab": "pillbox",
+     "at": [
+      -6600,
+      -11700
+     ],
+     "facing": 103
+    },
+    {
+     "prefab": "heavy",
+     "at": [
+      -6800,
+      -11400
+     ],
+     "facing": 100
+    },
+    {
+     "prefab": "rockets",
+     "at": [
+      -8600,
+      -9300
+     ],
+     "facing": 84
+    },
+    {
+     "prefab": "mortar_battery",
+     "at": [
+      -8000,
+      -8700
+     ],
+     "facing": 79
+    },
+    {
+     "prefab": "strongpoint",
+     "at": [
+      5500,
+      -11200
+     ],
+     "facing": 260
+    },
+    {
+     "prefab": "heavy",
+     "at": [
+      5700,
+      -11400
+     ],
+     "facing": 258
+    },
+    {
+     "prefab": "bunker",
+     "at": [
+      5900,
+      -11200
+     ],
+     "facing": 260
+    },
+    {
+     "prefab": "pillbox",
+     "at": [
+      5900,
+      -11600
+     ],
+     "facing": 257
+    },
+    {
+     "prefab": "autocannon",
+     "at": [
+      6100,
+      -11400
+     ],
+     "facing": 259
+    },
+    {
+     "prefab": "heavy_battery",
+     "at": [
+      6300,
+      -11200
+     ],
+     "facing": 261
+    },
+    {
+     "prefab": "bunker",
+     "at": [
+      6000,
+      -11900
+     ],
+     "facing": 254
+    },
+    {
+     "prefab": "pillbox",
+     "at": [
+      6200,
+      -11700
+     ],
+     "facing": 256
+    },
+    {
+     "prefab": "strongpoint",
+     "at": [
+      6400,
+      -11500
+     ],
+     "facing": 259
+    },
+    {
+     "prefab": "heavy",
+     "at": [
+      6600,
+      -11200
+     ],
+     "facing": 261
+    },
+    {
+     "prefab": "autocannon",
+     "at": [
+      6400,
+      -11900
+     ],
+     "facing": 255
+    },
+    {
+     "prefab": "bunker",
+     "at": [
+      6900,
+      -13400
+     ],
+     "facing": 245
+    },
+    {
+     "prefab": "rockets",
+     "at": [
+      8600,
+      -9300
+     ],
+     "facing": 276
+    },
+    {
+     "prefab": "mortar_battery",
+     "at": [
+      8000,
+      -8700
+     ],
+     "facing": 281
+    }
+   ],
+   "aim": {
+    "near": 300.0,
+    "far": 1100.0,
+    "far_hit": 0.45
+   }
+  },
+  "heavy_ship": {
+   "cool": 40.0,
+   "hits": 1
+  },
+  "lift_rearm": true,
+  "hl_spot_charge": true,
+  "fleet": {
+   "battleships": [
+    [
+     -2600,
+     -15800,
+     90,
+     11
+    ],
+    [
+     2800,
+     -16100,
+     90,
+     12
+    ]
+   ],
+   "escorts": [
+    [
+     -5200,
+     -14900,
+     80,
+     11
+    ],
+    [
+     5300,
+     -15100,
+     100,
+     12
+    ],
+    [
+     0,
+     -17300,
+     90,
+     13
+    ],
+    [
+     -1200,
+     -18200,
+     95,
+     14
+    ]
+   ],
+   "bombard": {
+    "ships": [
+     0,
+     1
+    ],
+    "at": [
+     [
+      -900,
+      -9500
+     ],
+     [
+      0,
+      -9620
+     ],
+     [
+      900,
+      -9500
+     ],
+     [
+      -1900,
+      -9760
+     ],
+     [
+      1900,
+      -9760
+     ],
+     [
+      0,
+      -9880
+     ]
+    ],
+    "gap": 9.0
+   },
+   "damage": {
+    "protect": [],
+    "seed": 79
+   }
+  },
+  "resupply": {
+   "convoy": {
+    "frame": [
+     1250,
+     -8795
+    ],
+    "yaw": 0.0,
+    "bays": 4,
+    "rigs": true,
+    "clear": 48.0,
+    "route": [
+     [
+      50,
+      -7350
+     ],
+     [
+      66,
+      -7700
+     ],
+     [
+      94,
+      -8300
+     ],
+     [
+      112,
+      -8660
+     ],
+     [
+      1090,
+      -8745
+     ],
+     [
+      1190,
+      -8745
+     ]
+    ],
+    "trucks": [
+     "frame",
+     "ammo",
+     "fuel",
+     "fuel"
+    ],
+    "park": [
+     null,
+     [
+      1320,
+      -8745
+     ],
+     [
+      1345,
+      -8745
+     ],
+     [
+      1370,
+      -8745
+     ]
+    ],
+    "speed": 14.0,
+    "stock_k": 1.0,
+    "ai_reach": 16000.0,
+    "other_wing": true,
+    "ai_max_flight": 1,
+    "allies": [
+     "a10_0",
+     "a10_1",
+     "a10_2"
+    ]
+   }
+  },
+  "allies_later": {
+   "a10": [
+    {
+     "name": "a10_0",
+     "type": "a10",
+     "count": 1,
+     "at": [
+      -380,
+      -8839
+     ],
+     "face": 0.0,
+     "orders": "hold",
+     "ammo_k": 2.2,
+     "route": [
+      [
+       -168.0,
+       -7250
+      ],
+      [
+       -380,
+       -8450
+      ]
+     ]
+    },
+    {
+     "name": "a10_1",
+     "type": "a10",
+     "count": 1,
+     "at": [
+      0,
+      -8826
+     ],
+     "face": 0.0,
+     "orders": "hold",
+     "ammo_k": 2.2,
+     "route": [
+      [
+       60.0,
+       -7370
+      ],
+      [
+       0,
+       -8450
+      ]
+     ]
+    },
+    {
+     "name": "a10_2",
+     "type": "a10",
+     "count": 1,
+     "at": [
+      380,
+      -8839
+     ],
+     "face": 0.0,
+     "orders": "hold",
+     "ammo_k": 2.2,
+     "route": [
+      [
+       288.0,
+       -7490
+      ],
+      [
+       380,
+       -8450
+      ]
+     ]
+    }
+   ]
+  },
+  "ally_aim": {
+   "near": 500.0,
+   "far": 2200.0,
+   "spread_x": 3.5,
+   "shell_scatter": 0.025
+  }
+ },
+ "director": {
+  "_doc": "THE WAVE DIRECTOR: out of the sea at a random point on the bay (ring: the sea side only), straight at the wall.",
+  "pool": 5,
+  "count": 120,
+  "destroyers": 0,
+  "rx": 160.0,
+  "rz": 100.0,
+  "mix": {
+   "tank": 0.94,
+   "warrior": 0.06,
+   "grappler": 0.0
+  },
+  "tiers": [
+   {
+    "pool": 3,
+    "count": 140,
+    "destroyers": 2,
+    "mix": {
+     "tank": 0.9,
+     "warrior": 0.06,
+     "grappler": 0.04
+    },
+    "rx": 240.0,
+    "rz": 240.0
+   },
+   {
+    "pool": 3,
+    "count": 200,
+    "destroyers": 3,
+    "mix": {
+     "tank": 0.905,
+     "warrior": 0.06,
+     "grappler": 0.035
+    },
+    "rx": 240.0,
+    "rz": 270.0
+   },
+   {
+    "pool": 3,
+    "count": 240,
+    "destroyers": 4,
+    "mix": {
+     "tank": 0.91,
+     "warrior": 0.06,
+     "grappler": 0.03
+    },
+    "rx": 240.0,
+    "rz": 300.0
+   },
+   {
+    "pool": 3,
+    "count": 320,
+    "destroyers": 5,
+    "mix": {
+     "tank": 0.915,
+     "warrior": 0.06,
+     "grappler": 0.025
+    },
+    "rx": 240.0,
+    "rz": 330.0,
+    "lasers_every": 2,
+    "lasers": [
+     2,
+     3
+    ]
+   },
+   {
+    "pool": 2,
+    "count": 260,
+    "destroyers": 4,
+    "mix": {
+     "tank": 0.62,
+     "warrior": 0.22,
+     "grappler": 0.16
+    },
+    "rx": 280.0,
+    "rz": 240.0,
+    "lasers_every": 2,
+    "lasers": [
+     2,
+     3
+    ]
+   },
+   {
+    "pool": 3,
+    "count": 300,
+    "destroyers": 5,
+    "mix": {
+     "tank": 0.61,
+     "warrior": 0.22,
+     "grappler": 0.17
+    },
+    "rx": 280.0,
+    "rz": 240.0,
+    "lasers_every": 2,
+    "lasers": [
+     2,
+     3
+    ]
+   },
+   {
+    "pool": 3,
+    "count": 110,
+    "destroyers": 5,
+    "mix": {
+     "tank": 0.94,
+     "warrior": 0.06,
+     "grappler": 0.0
+    },
+    "rx": 150.0,
+    "rz": 90.0
+   }
+  ],
+  "cap": 5,
+  "speed": 16.0,
+  "line": "role:town.wall",
+  "hold": "role:town.wall",
+  "dir": [
+   0.0,
+   -1.0
+  ],
+  "park": [
+   -3150,
+   -14800
+  ],
+  "park_gap": 450.0,
+  "ring": {
+   "c": [
+    0,
+    -55
+   ],
+   "r": 8790.0,
+   "arc": [
+    246.0,
+    294.0
+   ],
+   "rest": [
+    0,
+    -8650
+   ],
+   "focus": 0.5,
+   "focus_w": 0.01,
+   "focus_grow": 0.002,
+   "focus_max": 0.022,
+   "line": [
+    [
+     -5800,
+     -11000
+    ],
+    [
+     -5075,
+     -10203
+    ],
+    [
+     -4350,
+     -9767
+    ],
+    [
+     -3625,
+     -9445
+    ],
+    [
+     -2900,
+     -9201
+    ],
+    [
+     -2175,
+     -9021
+    ],
+    [
+     -1450,
+     -8897
+    ],
+    [
+     -725,
+     -8824
+    ],
+    [
+     0,
+     -8800
+    ],
+    [
+     725,
+     -8824
+    ],
+    [
+     1450,
+     -8897
+    ],
+    [
+     2175,
+     -9021
+    ],
+    [
+     2900,
+     -9201
+    ],
+    [
+     3625,
+     -9445
+    ],
+    [
+     4350,
+     -9767
+    ],
+    [
+     5075,
+     -10203
+    ],
+    [
+     5800,
+     -11000
+    ]
+   ],
+   "sea": [
+    0,
+    -15000
+   ],
+   "span": [
+    0.12,
+    0.88
+   ],
+   "off": 40.0,
+   "sea_ok": true
+  },
+  "stream": {
+   "pool": 10,
+   "count": 16,
+   "destroyers": 0,
+   "mix": {
+    "tank": 0.75,
+    "warrior": 0.25
+   },
+   "rx": 45.0,
+   "rz": 45.0
+  },
+  "pace": {
+   "town": {
+    "first": 8.0,
+    "every": 25.0,
+    "waves": 40,
+    "max_alive": 1300,
+    "max_total": 700,
+    "wave_room": 150,
+    "toward": "ring",
+    "active_cap": 200,
+    "arrive": [
+     1150.0,
+     1350.0
+    ],
+    "ramp": [
+     0,
+     1,
+     0,
+     1,
+     6,
+     1,
+     2,
+     2,
+     6,
+     2,
+     2,
+     3,
+     6,
+     2,
+     3
+    ],
+    "every_ramp": [
+     6.0,
+     8.0,
+     26.0,
+     26.0,
+     25.0,
+     24.0,
+     24.0,
+     23.0,
+     22.0
+    ],
+    "charge": 22.0,
+    "charge_to": 150.0,
+    "stream": {
+     "every": [
+      9.0,
+      15.0
+     ],
+     "strays": [
+      0.1,
+      0.9
+     ],
+     "keep_off": 0.05,
+     "max_alive": 1400
+    }
+   },
+   "lull": {
+    "first": 30.0,
+    "every": 75.0,
+    "waves": 4,
+    "max_alive": 500,
+    "max_total": 600,
+    "toward": "ring",
+    "arrive": [
+     1150.0,
+     1350.0
+    ],
+    "ramp": [
+     0
+    ],
+    "charge": 22.0,
+    "charge_to": 150.0,
+    "stream": {
+     "every": [
+      9.0,
+      15.0
+     ],
+     "strays": [
+      0.1,
+      0.9
+     ],
+     "keep_off": 0.05,
+     "max_alive": 1400
+    }
+   },
+   "surge": {
+    "active_cap": 200,
+    "first": 6.0,
+    "every": 30.0,
+    "waves": 20,
+    "max_alive": 1100,
+    "max_total": 600,
+    "wave_room": 150,
+    "toward": "ring",
+    "held_tiers": [
+     4,
+     5
+    ],
+    "arrive": [
+     1150.0,
+     1350.0
+    ],
+    "ramp": [
+     2,
+     3,
+     6,
+     3,
+     3,
+     6,
+     3,
+     3,
+     6,
+     3
+    ],
+    "every_ramp": [
+     30.0,
+     27.0,
+     25.0,
+     23.0,
+     22.0
+    ],
+    "charge": 24.0,
+    "charge_to": 150.0,
+    "stream": {
+     "every": [
+      9.0,
+      15.0
+     ],
+     "strays": [
+      0.1,
+      0.9
+     ],
+     "keep_off": 0.05,
+     "max_alive": 1400
+    }
+   },
+   "city": {
+    "active_cap": 200,
+    "first": 6.0,
+    "every": 22.0,
+    "waves": 14,
+    "max_alive": 1100,
+    "max_total": 420,
+    "wave_room": 150,
+    "toward": "ring",
+    "focus_wide": 0.14,
+    "arrive": [
+     1150.0,
+     1350.0
+    ],
+    "ramp": [
+     4,
+     5
+    ],
+    "charge": 24.0,
+    "charge_to": 150.0,
+    "stream": {
+     "every": [
+      9.0,
+      15.0
+     ],
+     "strays": [
+      0.25,
+      0.75
+     ],
+     "keep_off": 0.05,
+     "max_alive": 1400
+    }
+   },
+   "last": {
+    "active_cap": 200,
+    "first": 5.0,
+    "every": 22.0,
+    "waves": 8,
+    "max_alive": 1100,
+    "max_total": 370,
+    "wave_room": 150,
+    "toward": "ring",
+    "focus_wide": 0.14,
+    "arrive": [
+     1150.0,
+     1350.0
+    ],
+    "ramp": [
+     5
+    ],
+    "charge": 24.0,
+    "charge_to": 150.0
+   }
+  }
+ }
+}

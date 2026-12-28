@@ -1,0 +1,105 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20260722
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+10:56:53 | INFO: Data are loaded, start creating Blender stuff
+10:56:53 | INFO: Blender create Mesh node output_unwrapped
+10:56:53 | INFO: glTF import finished in 0.07s
+10:56:53 | INFO: Data are loaded, start creating Blender stuff
+10:56:53 | INFO: Blender create Mesh node output_unwrapped
+10:56:54 | INFO: glTF import finished in 0.21s
+RIG transform: scale 1.6708, prepped box z 0.000..1.100 -> rigged -0.000..1.838
+FIT head: 1966 bald-head points, scale 1.6305 (box fit 1.6708), mean gap 0.0087 m
+10:56:54 | INFO: Data are loaded, start creating Blender stuff
+10:56:54 | INFO: Blender create Mesh node output_unwrapped
+10:56:54 | INFO: glTF import finished in 0.06s
+FIT body: 4000 points, scale 1.0110, move (0.000, 0.026, -0.000), mean gap 0.0057 m
+10:56:55 | INFO: Data are loaded, start creating Blender stuff
+10:56:55 | INFO: Blender create Mesh node model_part0
+10:56:55 | INFO: Blender create Mesh node model_part1
+10:56:55 | INFO: Blender create Mesh node model_part2
+10:56:55 | INFO: Blender create Mesh node model_part3
+10:56:55 | INFO: Blender create Mesh node model_part4
+10:56:55 | INFO: glTF import finished in 0.35s
+SPLIT parts 5 [('model_part0', 15189), ('model_part1', 156979), ('model_part2', 77956), ('model_part3', 7843), ('model_part4', 15232)] hair part {2}
+TUCK scalp vertices pulled under the hair: 586
+HAIR tris 4643
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+10:56:57 | INFO: Starting glTF 2.0 export
+10:56:57 | INFO: Extracting primitive: hair_mesh
+10:56:57 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:56:57 | INFO: Primitives created: 1
+10:56:57 | INFO: Extracting primitive: output_unwrapped.001
+10:56:57 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:56:58 | INFO: Primitives created: 1
+10:56:58 | INFO: Finished glTF 2.0 export in 0.6776168346405029 s
+
+saved assets/pilots/set4/src/hs_ponytail_raw.glb
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20260722
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+10:57:02 | INFO: Data are loaded, start creating Blender stuff
+10:57:02 | INFO: Blender create Mesh node hair_mesh
+10:57:02 | INFO: Blender create Mesh node output_unwrapped.001
+10:57:02 | INFO: glTF import finished in 0.22s
+C:\Claude Code\Fourth Project\tools\blender\pilot_texture_pad.py:47: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if mat is None or not mat.use_nodes:
+Info: Baking map saved to internal image, save it externally or pack it
+BAKED hair_mesh / texture_0 -> texture_0_pad.001 (2048x2048)
+Info: Baking map saved to internal image, save it externally or pack it
+BAKED hair_mesh / texture_0_metallic_roughness -> texture_0_metallic_roughness_pad (2048x2048)
+Info: Baking map saved to internal image, save it externally or pack it
+BAKED hair_mesh / normal -> normal_pad.001 (2048x2048)
+Info: Baking map saved to internal image, save it externally or pack it
+BAKED output_unwrapped / texture_0_pad -> texture_0_pad_pad (2048x2048)
+Info: Baking map saved to internal image, save it externally or pack it
+BAKED output_unwrapped / texture_0_metallic-texture_0_roughness_pad -> texture_0_metallic-texture_0_roughness_pad_pad (2048x2048)
+Info: Baking map saved to internal image, save it externally or pack it
+BAKED output_unwrapped / normal_pad -> normal_pad_pad (2048x2048)
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+10:57:14 | INFO: Starting glTF 2.0 export
+10:57:14 | INFO: Extracting primitive: hair_mesh
+10:57:14 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:57:14 | INFO: Primitives created: 1
+10:57:14 | INFO: Extracting primitive: output_unwrapped.001
+10:57:14 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:57:14 | INFO: Primitives created: 1
+10:57:14 | INFO: Finished glTF 2.0 export in 0.39954185485839844 s
+
+saved assets/pilots/set4/src/hs_ponytail_before_scalp.glb
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20260722
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+10:57:18 | INFO: Data are loaded, start creating Blender stuff
+10:57:18 | INFO: Blender create Mesh node hair_mesh
+10:57:18 | INFO: Blender create Mesh node output_unwrapped.001
+10:57:19 | INFO: glTF import finished in 0.28s
+C:\Claude Code\Fourth Project\tools\blender\pilot_scalp_under_hair.py:91: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+HAIR colour (linear) [0.02  0.02  0.019]
+SCALP faces painted under the hair: 930 of 2129 head faces
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+10:57:20 | INFO: Starting glTF 2.0 export
+10:57:20 | INFO: Extracting primitive: hair_mesh
+10:57:20 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:57:20 | INFO: Primitives created: 1
+10:57:20 | INFO: Extracting primitive: output_unwrapped.001
+10:57:21 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:57:21 | INFO: Primitives created: 2
+10:57:21 | INFO: Finished glTF 2.0 export in 0.6299238204956055 s
+
+saved assets/pilots/set4/hs_ponytail.glb
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

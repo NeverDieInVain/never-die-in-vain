@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3c8d50"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="600" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#222">Proposed: one native BETA store, BETA referred to by id</text>
+
+  <!-- GDScript band -->
+  <rect x="20" y="56" width="960" height="210" rx="10" fill="#eef4fb" stroke="#9db8d8"/>
+  <text x="36" y="80" font-size="14" font-weight="700" fill="#2c5a8a">GDScript: decisions and rare events, by id</text>
+  <g font-size="12" fill="#222">
+    <rect x="36" y="94" width="176" height="56" rx="6" fill="#fff" stroke="#888"/>
+    <text x="124" y="116" text-anchor="middle" font-weight="700">Weapons</text>
+    <text x="124" y="134" text-anchor="middle">apply a hit batch</text>
+    <rect x="224" y="94" width="176" height="56" rx="6" fill="#fff" stroke="#888"/>
+    <text x="312" y="116" text-anchor="middle" font-weight="700">Wingmen AI</text>
+    <text x="312" y="134" text-anchor="middle">choose from native picks</text>
+    <rect x="412" y="94" width="176" height="56" rx="6" fill="#fff" stroke="#888"/>
+    <text x="500" y="116" text-anchor="middle" font-weight="700">Missions, SEAWALL</text>
+    <text x="500" y="134" text-anchor="middle">orders by id</text>
+    <rect x="600" y="94" width="176" height="56" rx="6" fill="#fff" stroke="#888"/>
+    <text x="688" y="116" text-anchor="middle" font-weight="700">Evacuation</text>
+    <text x="688" y="134" text-anchor="middle">native BETA-near scan</text>
+    <rect x="788" y="94" width="176" height="56" rx="6" fill="#fff" stroke="#888"/>
+    <text x="876" y="116" text-anchor="middle" font-weight="700">Deaths, network</text>
+    <text x="876" y="134" text-anchor="middle">events carry ids</text>
+  </g>
+  <rect x="200" y="172" width="600" height="72" rx="8" fill="#fff" stroke="#2c5a8a" stroke-width="2"/>
+  <text x="500" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#222">Swarm (GDScript): thin API over the store</text>
+  <text x="500" y="216" text-anchor="middle" font-size="12" fill="#333">store.pos(id), store.alive(id), store.hit(id, dmg) ... ; rare data in a small side table by id</text>
+  <text x="500" y="234" text-anchor="middle" font-size="12" fill="#333">(latch, swing, Destroyer-class charge, story tags)</text>
+  <g stroke="#555" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="124" y1="150" x2="290" y2="172"/>
+    <line x1="312" y1="150" x2="380" y2="172"/>
+    <line x1="500" y1="150" x2="500" y2="170"/>
+    <line x1="688" y1="150" x2="620" y2="172"/>
+    <line x1="876" y1="150" x2="710" y2="172"/>
+  </g>
+
+  <!-- C++ band -->
+  <rect x="20" y="284" width="960" height="296" rx="10" fill="#f4f0fb" stroke="#a594cf"/>
+  <text x="36" y="308" font-size="14" font-weight="700" fill="#5a3d99">C++: the data and every loop over many BETA</text>
+  <rect x="290" y="322" width="420" height="120" rx="8" fill="#eaf6ec" stroke="#3c8d50" stroke-width="2"/>
+  <text x="500" y="346" text-anchor="middle" font-size="16" font-weight="700" fill="#2d6b3c">BetaStore (structure of arrays, by id)</text>
+  <text x="500" y="370" text-anchor="middle" font-size="12" fill="#2d6b3c">pos x/y/z, vel, yaw, hp, kind, formation, flags, state, timers</text>
+  <text x="500" y="390" text-anchor="middle" font-size="12" fill="#2d6b3c">the ~40 packed arrays of today, merged in</text>
+  <text x="500" y="410" text-anchor="middle" font-size="12" fill="#2d6b3c">free list for ids; one generation counter for safe references</text>
+  <text x="500" y="430" text-anchor="middle" font-size="12" fill="#2d6b3c">no Dictionary, no Variant per BETA</text>
+  <g font-size="12" fill="#222">
+    <rect x="36" y="460" width="170" height="56" rx="6" fill="#fff" stroke="#5a3d99" stroke-width="2"/>
+    <text x="121" y="482" text-anchor="middle" font-weight="700">SwarmCore</text>
+    <text x="121" y="500" text-anchor="middle">step, separation, push</text>
+    <rect x="216" y="460" width="170" height="56" rx="6" fill="#fff" stroke="#5a3d99"/>
+    <text x="301" y="482" text-anchor="middle" font-weight="700">HitBatch (new)</text>
+    <text x="301" y="500" text-anchor="middle">rounds into BETA, damage</text>
+    <rect x="396" y="460" width="170" height="56" rx="6" fill="#fff" stroke="#5a3d99"/>
+    <text x="481" y="482" text-anchor="middle" font-weight="700">WingPick (new)</text>
+    <text x="481" y="500" text-anchor="middle">targets, sight, scoring</text>
+    <rect x="576" y="460" width="170" height="56" rx="6" fill="#fff" stroke="#5a3d99"/>
+    <text x="661" y="482" text-anchor="middle" font-weight="700">AreaScan (new)</text>
+    <text x="661" y="500" text-anchor="middle">wall, evac, near-queries</text>
+    <rect x="756" y="460" width="208" height="56" rx="6" fill="#fff" stroke="#5a3d99"/>
+    <text x="860" y="482" text-anchor="middle" font-weight="700">DrawFill (new)</text>
+    <text x="860" y="500" text-anchor="middle">MultiMesh from the store</text>
+  </g>
+  <g stroke="#3c8d50" stroke-width="2" marker-end="url(#g)">
+    <line x1="121" y1="458" x2="330" y2="444"/>
+    <line x1="301" y1="458" x2="400" y2="444"/>
+    <line x1="481" y1="458" x2="490" y2="444"/>
+    <line x1="661" y1="458" x2="590" y2="444"/>
+    <line x1="860" y1="458" x2="680" y2="444"/>
+  </g>
+  <g stroke="#555" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="500" y1="244" x2="500" y2="320"/>
+  </g>
+  <text x="512" y="262" font-size="12" fill="#444">small calls, by id</text>
+  <text x="500" y="548" text-anchor="middle" font-size="13" fill="#2d6b3c" font-weight="700">Loops over hundreds of BETA run on flat memory in C++;</text>
+  <text x="500" y="566" text-anchor="middle" font-size="13" fill="#2d6b3c" font-weight="700">GDScript only makes decisions and handles the rare events.</text>
+</svg>

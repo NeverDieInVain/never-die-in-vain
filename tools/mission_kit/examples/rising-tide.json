@@ -1,0 +1,117 @@
+{
+  "format": "ndiv.plan.1",
+  "title": "Rising Tide",
+  "map": "kitayama",
+  "seed": 79,
+  "briefing": "Defend Steel for five minutes. A new wave checks in every 30 seconds. Laser-class join from wave 4 and Fort-class from wave 8. Watch the pass or take over Raven.",
+  "start": {
+    "view": "spectator",
+    "takeover": [
+      "raven"
+    ]
+  },
+  "groups": {
+    "steel": {
+      "unit": "mbt",
+      "at": [
+        -300,
+        1950
+      ],
+      "count": 12,
+      "heading_deg": 0,
+      "formation": "line",
+      "spacing_m": 36,
+      "orders": [
+        {
+          "do": "hold"
+        }
+      ]
+    },
+    "raven": {
+      "unit": "f15",
+      "at": [
+        -575,
+        2100
+      ],
+      "count": 4,
+      "formation": "wedge",
+      "spacing_m": 70,
+      "heading_deg": 0,
+      "orders": [
+        {
+          "do": "move",
+          "to": [
+            -290,
+            1660
+          ]
+        }
+      ]
+    },
+    "assault": {
+      "unit": "beta_mixed",
+      "count": 24,
+      "at": [
+        -300,
+        450
+      ],
+      "heading_deg": 180,
+      "formation": "front",
+      "width_m": 240,
+      "repeat_s": 30,
+      "orders": [
+        {
+          "do": "advance",
+          "to": [
+            -300,
+            1950
+          ]
+        }
+      ],
+      "ramp": {
+        "max_alive": 120,
+        "add": 12,
+        "every": 2,
+        "mix": "mixed",
+        "lasers": 2,
+        "laser_from": 4,
+        "forts": 1,
+        "fort_from": 8
+      }
+    }
+  },
+  "objectives": [
+    {
+      "id": "hold",
+      "type": "protect",
+      "group": "steel",
+      "seconds": 300,
+      "min_alive": 1
+    }
+  ],
+  "events": [
+    {
+      "id": "brief",
+      "when": "time",
+      "value": 0,
+      "action": "stage",
+      "text": "Keep Steel alive for five minutes.",
+      "cue": "defend"
+    },
+    {
+      "id": "incoming",
+      "when": "time",
+      "value": 30,
+      "action": "signal",
+      "cue": "wave"
+    },
+    {
+      "id": "final",
+      "when": "time",
+      "value": 240,
+      "action": "stage",
+      "text": "One minute until relief. Keep at least one tank alive.",
+      "cue": "survive"
+    }
+  ],
+  "beta_cap": 120
+}

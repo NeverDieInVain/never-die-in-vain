@@ -1,0 +1,189 @@
+{
+ "room": "hall",
+ "name": "THE HALL OF HEROES",
+ "plan": "HALL",
+ "image": [
+  120,
+  105,
+  1300,
+  780
+ ],
+ "floor": [
+  [
+   200,
+   525,
+   1140,
+   250
+  ]
+ ],
+ "art_floor": [
+  [
+   200,
+   525,
+   1140,
+   250
+  ]
+ ],
+ "face_h": 380,
+ "walk_poly": [],
+ "south_rim": 775,
+ "props": [
+  {
+   "label": "BENCH",
+   "kind": "furn",
+   "rect": [
+    609,
+    559,
+    322,
+    82
+   ],
+   "coll": [
+    615,
+    565,
+    310,
+    70
+   ]
+  }
+ ],
+ "decor": [
+  {
+   "label": "banner navy",
+   "rect": [
+    214,
+    190,
+    90,
+    190
+   ]
+  },
+  {
+   "label": "banner red",
+   "rect": [
+    1236,
+    190,
+    90,
+    190
+   ]
+  },
+  {
+   "label": "memorial shelf",
+   "rect": [
+    400,
+    420,
+    740,
+    90
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    700,
+    613
+   ],
+   "face": 0.0,
+   "group": "bench",
+   "approach": [
+    700.0,
+    659.0
+   ]
+  },
+  {
+   "at": [
+    770,
+    613
+   ],
+   "face": 0.0,
+   "group": "bench",
+   "approach": [
+    770.0,
+    659.0
+   ]
+  },
+  {
+   "at": [
+    840,
+    613
+   ],
+   "face": 0.0,
+   "group": "bench",
+   "approach": [
+    840.0,
+    659.0
+   ]
+  }
+ ],
+ "stands": [],
+ "uses": [
+  {
+   "at": [
+    770,
+    540
+   ],
+   "label": "WALL OF NAMES",
+   "kind": "use"
+  }
+ ],
+ "doors": [
+  {
+   "id": "lounge",
+   "label": "LOBBY",
+   "leads": "the lobby",
+   "side": "S",
+   "c": 772,
+   "w": 150,
+   "line": 775,
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    697.0,
+    771,
+    150,
+    22
+   ],
+   "gate": [
+    705,
+    770,
+    135,
+    140
+   ],
+   "trigger": [
+    672.0,
+    705,
+    200,
+    70
+   ],
+   "heavy": false,
+   "to": "lounge",
+   "to_door": "hall"
+  }
+ ],
+ "signs": [
+  {
+   "rect": [
+    620,
+    128,
+    300,
+    30
+   ],
+   "text": "HALL OF HEROES",
+   "colour": "#f2e6c4",
+   "kind": "plate"
+  }
+ ],
+ "zones": [],
+ "floor_marks": [],
+ "plants": [],
+ "lamps": [],
+ "spawns": [
+  [
+   772,
+   740
+  ]
+ ],
+ "keep_clear": [],
+ "tv_at": null,
+ "plan_issues": []
+}

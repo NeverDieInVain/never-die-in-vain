@@ -1,0 +1,15 @@
+Edit the FIRST image (a turnaround template with three panels: FRONT, SIDE, BACK) into a full-body character turnaround. Keep the canvas, the flat grey background and the panel order exactly. The SIDE view faces screen LEFT.
+
+WHO: the same adult woman whose head is in the SECOND image (use that exact head, face and brown bob with the cowlick, at that look): an adult anime pilot in her early twenties, about 6.5 heads tall, athletic and slim, realistic adult proportions (not chibi, not a child, not exaggerated: a modest, natural figure, no fanservice).
+
+OUTFIT: the pilot hardsuit from the THIRD image (our in-game render): a skin-tight near-black navy flight suit, thin red piping lines (two down the front of the torso, two down the back, one down the outside of each arm and each leg), a small round grey shoulder cap on each shoulder (round and subdued, not blocky or large), grey cuffs at the wrists, black gloves, a short grey band at the top of each boot, black FLAT-soled boots (no heels at all), a high collar. No knee plates, no shin plates, no harness, no belts, no weapons.
+
+POSE (critical, it is a measuring sheet): standing perfectly straight and symmetric, a neutral A-pose: arms hanging down and held slightly away from the body so there is a clear gap of background between each arm and the torso and hips, palms facing the thighs; feet a little apart (hip width), toes forward; head level, looking straight ahead.
+
+LAYOUT (critical): the figure is centred on the dashed centre line of its panel; the top of the hair (not counting the cowlick) touches the grey top line; the chin is on the thin BLUE line; the soles of the boots stand exactly on the RED floor line. Same size and height in all three panels.
+
+STYLE: like the SECOND image: crisp anime pixel art, clean 1-pixel dark outline, flat 3-tone cel shading lit from the upper left, flat colours, no gradients, no blur, no texture noise.
+
+COLOURS: suit #1d2233 (shade #12151f, light #2c3448), piping #c8322e, grey plates #b9bec9, gloves and boots #16151b, skin #f2cdb4, hair #644034.
+
+Do NOT draw: headsets, headbands or any head gear, text, labels, the guide lines themselves, shadows on the ground, a floor.

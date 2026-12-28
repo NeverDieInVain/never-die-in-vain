@@ -1,0 +1,1720 @@
+{
+ "name": "hangar",
+ "size": [
+  18,
+  14
+ ],
+ "kit": "_cool",
+ "vary": 0.07,
+ "pieces": [
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    0.0,
+    2.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    0.0,
+    4.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    2.0,
+    6.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    2.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    0.0,
+    8.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    0.0,
+    10.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    2.0,
+    12.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    4.0,
+    2.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    2.0,
+    4.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    2.0,
+    6.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    4.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    4.0,
+    8.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    4.0,
+    10.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    2.0,
+    14.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    4.0,
+    2.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    4.0,
+    4.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    6.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    4.0,
+    6.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    4.0,
+    8.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    4.0,
+    12.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    4.0,
+    12.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    8.0,
+    2.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    6.0,
+    2.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    8.0,
+    6.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    8.0,
+    6.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    8.0,
+    8.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    8.0,
+    10.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    8.0,
+    12.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    10.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    8.0,
+    4.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    10.0,
+    6.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    8.0,
+    6.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    8.0,
+    8.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    8.0,
+    12.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    10.0,
+    12.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    10.0,
+    2.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    12.0,
+    4.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    12.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    12.0,
+    8.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    12.0,
+    8.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    12.0,
+    10.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    12.0,
+    14.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    14.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    12.0,
+    4.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    14.0,
+    6.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    12.0,
+    6.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    14.0,
+    10.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    12.0,
+    12.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    14.0,
+    14.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    14.0,
+    0.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    14.0,
+    4.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    16.0,
+    6.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    16.0,
+    8.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    14.0,
+    8.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    14.0,
+    10.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    16.0,
+    12.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    18.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    16.0,
+    2.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    18.0,
+    6.0
+   ],
+   "yaw": 180
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    16.0,
+    6.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    18.0,
+    8.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    16.0,
+    12.0
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "floor_hangar_cool",
+   "at": [
+    16.0,
+    12.0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    1,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    2,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    3,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    4,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    5,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    6,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    7,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    8,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    9,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    10,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    11,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    12,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    13,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    14,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    15,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    16,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    17,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    0,
+    1
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    0,
+    2
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    0,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    0,
+    4
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    0,
+    5
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    0,
+    6
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    0,
+    7
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    0,
+    8
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    0,
+    9
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    0,
+    10
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    0,
+    11
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    0,
+    12
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    0,
+    13
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_hangar_cool",
+   "at": [
+    0,
+    14
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "corner_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "column",
+   "at": [
+    2,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "column",
+   "at": [
+    6,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "column",
+   "at": [
+    10,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "column",
+   "at": [
+    14,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "column",
+   "at": [
+    0,
+    4
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "column",
+   "at": [
+    0,
+    8
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "column",
+   "at": [
+    0,
+    12
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "rail",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    1,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    2,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    3,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    4,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    5,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    6,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    7,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    8,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    9,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    10,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    11,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    12,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    13,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    14,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    15,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    16,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    17,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "rail",
+   "at": [
+    0,
+    1
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "rail",
+   "at": [
+    0,
+    2
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "rail",
+   "at": [
+    0,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "rail",
+   "at": [
+    0,
+    4
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "rail",
+   "at": [
+    0,
+    5
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "rail",
+   "at": [
+    0,
+    6
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "rail",
+   "at": [
+    0,
+    7
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "rail",
+   "at": [
+    0,
+    8
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "rail",
+   "at": [
+    0,
+    9
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "rail",
+   "at": [
+    0,
+    10
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "rail",
+   "at": [
+    0,
+    11
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "rail",
+   "at": [
+    0,
+    12
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "rail",
+   "at": [
+    0,
+    13
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "rail",
+   "at": [
+    0,
+    14
+   ],
+   "yaw": 90
+  }
+ ],
+ "props": [
+  {
+   "p": "gantry",
+   "at": [
+    11.0,
+    3.6
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "hangar_terminal",
+   "at": [
+    5.2,
+    4.6
+   ],
+   "yaw": 90,
+   "use": "tsf"
+  },
+  {
+   "p": "workbench",
+   "at": [
+    5.4,
+    0.5
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "toolchest",
+   "at": [
+    7.0,
+    0.5
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "hangar_machine",
+   "at": [
+    15.8,
+    0.6
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "drums",
+   "at": [
+    17.2,
+    2.4
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "clutter_a",
+   "at": [
+    16.9,
+    3.6
+   ],
+   "yaw": -90
+  },
+  {
+   "p": "crates",
+   "at": [
+    16.6,
+    8.4
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "forklift",
+   "at": [
+    3.0,
+    4.6
+   ],
+   "yaw": -60
+  },
+  {
+   "p": "simpod",
+   "at": [
+    1.3,
+    8.4
+   ],
+   "yaw": 90,
+   "use": "sim"
+  },
+  {
+   "p": "simpod",
+   "at": [
+    1.3,
+    10.6
+   ],
+   "yaw": 90,
+   "use": "sim"
+  },
+  {
+   "p": "terminal_desk",
+   "at": [
+    4.4,
+    10.6
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "office_chair",
+   "at": [
+    5.1,
+    10.6
+   ],
+   "yaw": 270,
+   "seat": true
+  },
+  {
+   "p": "clutter_b",
+   "at": [
+    16.9,
+    5.6
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "simpod",
+   "at": [
+    1.3,
+    12.8
+   ],
+   "yaw": 90,
+   "use": "sim"
+  },
+  {
+   "p": "pipes_tall",
+   "at": [
+    1.2,
+    0.01
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "pipes_tall",
+   "at": [
+    0.01,
+    12.6
+   ],
+   "yaw": 90
+  }
+ ],
+ "decals": [
+  {
+   "tex": "shutter",
+   "on": "north",
+   "at": [
+    11.0,
+    3.3
+   ]
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    8.0,
+    7.0
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    9.0,
+    7.0
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    10.0,
+    7.0
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    11.0,
+    7.0
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    12.0,
+    7.0
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    13.0,
+    7.0
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    14.0,
+    7.0
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    7.6,
+    1.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    14.4,
+    1.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    7.6,
+    2.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    14.4,
+    2.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    7.6,
+    3.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    14.4,
+    3.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    7.6,
+    4.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    14.4,
+    4.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    7.6,
+    5.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    14.4,
+    5.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    7.6,
+    6.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    14.4,
+    6.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "chevron",
+   "on": "floor",
+   "at": [
+    11.0,
+    8.6
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "chevron",
+   "on": "floor",
+   "at": [
+    11.0,
+    11.0
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "number_03",
+   "on": "west",
+   "at": [
+    9.0,
+    5.4
+   ]
+  },
+  {
+   "tex": "pegboard",
+   "on": "north",
+   "at": [
+    5.4,
+    2.0
+   ]
+  },
+  {
+   "tex": "fusebox",
+   "on": "north",
+   "at": [
+    3.8,
+    1.6
+   ]
+  },
+  {
+   "tex": "hazard_band",
+   "on": "north",
+   "at": [
+    16.0,
+    1.2
+   ]
+  },
+  {
+   "tex": "radar_screen",
+   "on": "west",
+   "at": [
+    4.2,
+    1.8
+   ]
+  },
+  {
+   "tex": "floodlight",
+   "on": "north",
+   "at": [
+    3.0,
+    6.2
+   ],
+   "glow": true,
+   "range": 9.0
+  },
+  {
+   "tex": "floodlight",
+   "on": "north",
+   "at": [
+    8.2,
+    6.2
+   ],
+   "glow": true,
+   "range": 9.0
+  },
+  {
+   "tex": "floodlight",
+   "on": "north",
+   "at": [
+    13.8,
+    6.2
+   ],
+   "glow": true,
+   "range": 9.0
+  },
+  {
+   "tex": "floodlight",
+   "on": "north",
+   "at": [
+    17.0,
+    6.2
+   ],
+   "glow": true,
+   "range": 9.0
+  },
+  {
+   "tex": "floodlight",
+   "on": "west",
+   "at": [
+    3.0,
+    6.2
+   ],
+   "glow": true,
+   "range": 9.0
+  },
+  {
+   "tex": "floodlight",
+   "on": "west",
+   "at": [
+    8.0,
+    6.2
+   ],
+   "glow": true,
+   "range": 9.0
+  },
+  {
+   "tex": "floodlight",
+   "on": "west",
+   "at": [
+    12.4,
+    6.2
+   ],
+   "glow": true,
+   "range": 9.0
+  },
+  {
+   "tex": "lamp",
+   "on": "west",
+   "at": [
+    4.2,
+    2.6
+   ],
+   "glow": true
+  },
+  {
+   "tex": "oil",
+   "on": "floor",
+   "at": [
+    12.4,
+    8.0
+   ],
+   "yaw": 30
+  },
+  {
+   "tex": "oil",
+   "on": "floor",
+   "at": [
+    5.4,
+    9.6
+   ],
+   "yaw": -20
+  },
+  {
+   "tex": "cables",
+   "on": "floor",
+   "at": [
+    8.4,
+    5.2
+   ],
+   "yaw": 60
+  },
+  {
+   "tex": "grate_long",
+   "on": "floor",
+   "at": [
+    4.0,
+    12.6
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "scuffs",
+   "on": "floor",
+   "at": [
+    9.0,
+    10.8
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    0.7,
+    7.0
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    1.7,
+    7.0
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    2.7,
+    7.0
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    3.7,
+    7.0
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    4.7,
+    7.0
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    5.7,
+    7.0
+   ],
+   "yaw": 0
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    6.2,
+    7.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    6.2,
+    8.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    6.2,
+    9.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    6.2,
+    10.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    6.2,
+    11.5
+   ],
+   "yaw": 90
+  },
+  {
+   "tex": "hazard_tape",
+   "on": "floor",
+   "at": [
+    6.2,
+    12.5
+   ],
+   "yaw": 90
+  }
+ ],
+ "doors": [],
+ "spawn": [
+  9.0,
+  12.5
+ ],
+ "tsf": {
+  "at": [
+   11.0,
+   3.6
+  ],
+  "yaw": 0,
+  "scale": 0.42
+ },
+ "zoom": 11.0,
+ "floor_turned": true
+}

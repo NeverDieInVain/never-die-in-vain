@@ -1,0 +1,1966 @@
+{
+	"$defs": {
+		"ally": {
+			"additionalProperties": false,
+			"description": "Allied vehicles",
+			"properties": {
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"count": {
+					"maximum": 12,
+					"minimum": 1,
+					"type": "integer"
+				},
+				"face": {
+					"description": "degrees, 0 north, 90 east",
+					"type": "number"
+				},
+				"from": {
+					"$ref": "#/$defs/at",
+					"description": "it comes on here and moves to \"at\""
+				},
+				"kind": {
+					"const": "ally"
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				},
+				"orders": {
+					"enum": [
+						"hold",
+						"advance",
+						"patrol",
+						"convoy"
+					]
+				},
+				"reserve": {
+					"description": "not there until an event brings it on (ally_spawn, release, raise or tsf_spawn)",
+					"type": "boolean"
+				},
+				"route": {
+					"description": "the points it goes through in order after \"at\"",
+					"items": {
+						"$ref": "#/$defs/at"
+					},
+					"maxItems": 8,
+					"minItems": 1,
+					"type": "array"
+				},
+				"type": {
+					"enum": [
+						"mbt",
+						"ifv",
+						"spg",
+						"howitzer",
+						"mlrs",
+						"truck",
+						"jeep",
+						"a10"
+					]
+				},
+				"waits": {
+					"description": "a convoy: parked at \"at\" until an event's [\"ally_order\", \"op_<id>\", \"drive\"]",
+					"type": "boolean"
+				}
+			},
+			"required": [
+				"kind",
+				"type",
+				"at"
+			],
+			"type": "object"
+		},
+		"at": {
+			"maxItems": 2,
+			"minItems": 2,
+			"prefixItems": [
+				{
+					"description": "x, metres, east",
+					"maximum": 13000,
+					"minimum": -13000,
+					"type": "number"
+				},
+				{
+					"description": "z, metres, south (north is negative)",
+					"maximum": 13000,
+					"minimum": -13000,
+					"type": "number"
+				}
+			],
+			"type": "array"
+		},
+		"big": {
+			"additionalProperties": false,
+			"description": "A big BETA: a prototype for modders to build on, not a finished enemy",
+			"properties": {
+				"asleep": {
+					"type": "boolean"
+				},
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"beta": {
+					"description": "which one: tunneler, spitter, artillery, fort_laser, aberrant_alpha, aberrant_brute, reaver, or the id of one a mod adds. The mod must be on",
+					"type": "string"
+				},
+				"face": {
+					"description": "degrees, 0 north, 90 east",
+					"type": "number"
+				},
+				"kind": {
+					"const": "big"
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				}
+			},
+			"required": [
+				"kind",
+				"beta",
+				"at"
+			],
+			"type": "object"
+		},
+		"defence": {
+			"additionalProperties": false,
+			"description": "A defence work",
+			"properties": {
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"facing": {
+					"description": "degrees, 0 north, 90 east",
+					"type": "number"
+				},
+				"kind": {
+					"const": "defence"
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				},
+				"prefab": {
+					"enum": [
+						"strongpoint",
+						"bunker",
+						"pillbox",
+						"hmg",
+						"autocannon",
+						"heavy",
+						"mortar",
+						"rockets",
+						"mortar_battery",
+						"heavy_battery",
+						"command",
+						"ammo"
+					]
+				}
+			},
+			"required": [
+				"kind",
+				"prefab",
+				"at"
+			],
+			"type": "object"
+		},
+		"enemy_tsf": {
+			"additionalProperties": false,
+			"description": "A group of enemy TSFs, INTERCEPT's own. They fight your flight, TSF flights of yours and BETA that come at them, not tanks or trucks",
+			"properties": {
+				"armour": {
+					"description": "how much they take: 2 is half the damage from every hit, 1 as usual",
+					"type": "number",
+					"minimum": 0.25,
+					"maximum": 10
+				},
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"class": {
+					"description": "how good they are, PILOT if left out",
+					"enum": [
+						"ROOKIE",
+						"PILOT",
+						"VETERAN",
+						"ACE",
+						"KENSEI"
+					]
+				},
+				"count": {
+					"maximum": 12,
+					"minimum": 1,
+					"type": "integer"
+				},
+				"essential": {
+					"description": "true: they can be hurt and knocked down, never lost",
+					"type": "boolean"
+				},
+				"face": {
+					"description": "degrees, 0 north, 90 east",
+					"type": "number"
+				},
+				"kind": {
+					"const": "enemy_tsf"
+				},
+				"loadout": {
+					"description": "a loadout's name, or the weapon fields of a hangar fit; left out: the usual",
+					"anyOf": [
+						{
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 60
+						},
+						{
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"pintle": {},
+								"shield": {},
+								"shield_side": {},
+								"shield_kind": {},
+								"hand_sword": {},
+								"hand_empty": {},
+								"rifle": {},
+								"rifle_l": {},
+								"pylon_guns": {},
+								"rack": {},
+								"aux_pylons": {}
+							}
+						}
+					]
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				},
+				"orders": {
+					"enum": [
+						"hold",
+						"patrol",
+						"route",
+						"attack"
+					]
+				},
+				"reserve": {
+					"description": "not there until an event brings it on (ally_spawn, release, raise or tsf_spawn)",
+					"type": "boolean"
+				},
+				"route": {
+					"description": "the points it goes through in order after \"at\"",
+					"items": {
+						"$ref": "#/$defs/at"
+					},
+					"maxItems": 8,
+					"minItems": 1,
+					"type": "array"
+				},
+				"runs": {
+					"description": "true (the default): half of them or their leader down, the rest run for it",
+					"type": "boolean"
+				}
+			},
+			"required": [
+				"kind",
+				"at"
+			],
+			"type": "object"
+		},
+		"event": {
+			"additionalProperties": false,
+			"properties": {
+				"after": {
+					"description": "ids of events listed earlier: it waits for all of them",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				},
+				"chance": {
+					"description": "how likely it is to happen, in 100, when its moment comes. Not with one_of",
+					"maximum": 99,
+					"minimum": 1,
+					"type": "integer"
+				},
+				"do": {
+					"description": "actions in order, each a list: its name, then what it needs (OPERATIONS.md, Events)",
+					"items": {
+						"anyOf": [
+							{
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "say"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "urgent"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"description": "its words, then [x, z] and a ring in metres to move the marker and the AI flight lead there too",
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "objective"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "wake"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "advance"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "release"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "ally_spawn"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 3,
+								"prefixItems": [
+									{
+										"const": "ally_order"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 1,
+								"prefixItems": [
+									{
+										"const": "supply_drop"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 1,
+								"prefixItems": [
+									{
+										"const": "barrage"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 1,
+								"prefixItems": [
+									{
+										"const": "bombers"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 1,
+								"prefixItems": [
+									{
+										"const": "alarm"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "music"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 1,
+								"prefixItems": [
+									{
+										"const": "music_out"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 1,
+								"prefixItems": [
+									{
+										"const": "win"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 1,
+								"prefixItems": [
+									{
+										"const": "lose"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 3,
+								"prefixItems": [
+									{
+										"const": "packsay"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "sound"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 3,
+								"prefixItems": [
+									{
+										"const": "waves"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "raise"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "mark"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 1,
+								"prefixItems": [
+									{
+										"const": "unmark"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "tsf_spawn"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"description": "op_<id> of a herd or Laser-class group of yours, [x, z], then the height it falls from (20 to 2000 m; left out: on the ground)",
+								"minItems": 3,
+								"prefixItems": [
+									{
+										"const": "teleport"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"minItems": 1,
+								"prefixItems": [
+									{
+										"const": "surge"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"description": "the id of one of \"objectives\"",
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "obj_add"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"description": "the id of one of \"objectives\"",
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "obj_done"
+									}
+								],
+								"type": "array"
+							},
+							{
+								"description": "the id of one of \"objectives\"",
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "obj_fail"
+									}
+								],
+								"type": "array"
+							}
+						]
+					},
+					"minItems": 1,
+					"type": "array"
+				},
+				"every": {
+					"description": "fire again this many seconds later",
+					"minimum": 5,
+					"type": "number"
+				},
+				"id": {
+					"type": "string"
+				},
+				"one_of": {
+					"description": "a group's name: only one of the events that name it happens, picked anew each flight",
+					"maxLength": 24,
+					"minLength": 1,
+					"type": "string"
+				},
+				"show": {
+					"description": "words for the HUD: with them, the time left or the count this event waits for, until it fires",
+					"maxLength": 24,
+					"minLength": 1,
+					"type": "string"
+				},
+				"times": {
+					"minimum": 1,
+					"type": "integer"
+				},
+				"when": {
+					"additionalProperties": false,
+					"description": "every one of these must hold",
+					"properties": {
+						"arrive": {
+							"additionalProperties": false,
+							"description": "this much of a convoy is at the end of its route, or of a group of enemy TSFs got away",
+							"properties": {
+								"of": {
+									"pattern": "^(ally:op_.+|tsf|tsf:op_.+)$",
+									"type": "string"
+								},
+								"pct": {
+									"maximum": 100,
+									"minimum": 1,
+									"type": "number"
+								}
+							},
+							"required": [
+								"of"
+							],
+							"type": "object"
+						},
+						"beat": {
+							"type": "string"
+						},
+						"civ_dead": {
+							"minimum": 0,
+							"type": "integer"
+						},
+						"depth": {
+							"description": "metres below the rim",
+							"minimum": 0,
+							"type": "number"
+						},
+						"enter": {
+							"additionalProperties": false,
+							"properties": {
+								"at": {
+									"$ref": "#/$defs/at"
+								},
+								"r": {
+									"exclusiveMinimum": 0,
+									"type": "number"
+								},
+								"who": {
+									"pattern": "^(player|flight|beta|ally:.+|tsf:op_.+)$",
+									"type": "string"
+								}
+							},
+							"required": [
+								"at"
+							],
+							"type": "object"
+						},
+						"gates": {
+							"minimum": 0,
+							"type": "integer"
+						},
+						"kills": {
+							"minimum": 0,
+							"type": "integer"
+						},
+						"loss": {
+							"additionalProperties": false,
+							"properties": {
+								"of": {
+									"pattern": "^(flight|ally:.+|group:.+|post:op_.+|fort:op_.+|heavy:op_.+|tsf|tsf:op_.+)$",
+									"type": "string"
+								},
+								"pct": {
+									"maximum": 100,
+									"minimum": 0,
+									"type": "number"
+								}
+							},
+							"required": [
+								"of"
+							],
+							"type": "object"
+						},
+						"objectives": {
+							"const": "done"
+						},
+						"reached": {
+							"type": "string"
+						},
+						"saved": {
+							"minimum": 0,
+							"type": "integer"
+						},
+						"superior": {
+							"const": "dead"
+						},
+						"t": {
+							"description": "seconds since the mission started, the \"reached\" beat, or the last of \"after\"",
+							"minimum": 0,
+							"type": "number"
+						}
+					},
+					"type": "object"
+				}
+			},
+			"required": [
+				"id",
+				"do"
+			],
+			"type": "object"
+		},
+		"farp": {
+			"additionalProperties": false,
+			"description": "A FARP: refits a TSF standing in its bay as an fcp does, but no lost pilot comes out there. BETA attack its ammunition dump and can destroy it",
+			"properties": {
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"face": {
+					"description": "degrees, 0 north, 90 east",
+					"type": "number"
+				},
+				"kind": {
+					"const": "farp"
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				},
+				"service": {
+					"description": "full (the default): refuel, repair, rearm and change loadout. none: it only stands there",
+					"enum": [
+						"full",
+						"none"
+					]
+				}
+			},
+			"required": [
+				"kind",
+				"at"
+			],
+			"type": "object"
+		},
+		"fcp": {
+			"additionalProperties": false,
+			"description": "A forward command post: refits a TSF standing in its bay, and with respawns a lost pilot's fresh TSF comes out there. BETA attack it and can destroy it",
+			"properties": {
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"face": {
+					"description": "degrees, 0 north, 90 east",
+					"type": "number"
+				},
+				"kind": {
+					"const": "fcp"
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				}
+			},
+			"required": [
+				"kind",
+				"at"
+			],
+			"type": "object"
+		},
+		"flight": {
+			"additionalProperties": false,
+			"description": "A friendly AI TSF flight",
+			"properties": {
+				"armour": {
+					"description": "how much they take: 2 is half the damage from every hit, 1 as usual",
+					"type": "number",
+					"minimum": 0.25,
+					"maximum": 10
+				},
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"callsign": {
+					"description": "the flight's name; left out: one of the game's",
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 12
+				},
+				"class": {
+					"description": "how good they are; left out: a VETERAN, two PILOTs and a ROOKIE",
+					"enum": [
+						"ROOKIE",
+						"PILOT",
+						"VETERAN",
+						"ACE",
+						"KENSEI"
+					]
+				},
+				"count": {
+					"maximum": 4,
+					"minimum": 2,
+					"type": "integer"
+				},
+				"essential": {
+					"description": "true: they can be hurt and knocked down, never lost",
+					"type": "boolean"
+				},
+				"face": {
+					"description": "degrees, 0 north, 90 east",
+					"type": "number"
+				},
+				"kind": {
+					"const": "flight"
+				},
+				"loadout": {
+					"description": "a loadout's name, or the weapon fields of a hangar fit; left out: the usual",
+					"anyOf": [
+						{
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 60
+						},
+						{
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"pintle": {},
+								"shield": {},
+								"shield_side": {},
+								"shield_kind": {},
+								"hand_sword": {},
+								"hand_empty": {},
+								"rifle": {},
+								"rifle_l": {},
+								"pylon_guns": {},
+								"rack": {},
+								"aux_pylons": {}
+							}
+						}
+					]
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				},
+				"orders": {
+					"enum": [
+						"hold",
+						"patrol",
+						"escort",
+						"attack"
+					]
+				},
+				"route": {
+					"description": "the points it goes through in order after \"at\"",
+					"items": {
+						"$ref": "#/$defs/at"
+					},
+					"maxItems": 8,
+					"minItems": 1,
+					"type": "array"
+				},
+				"target": {
+					"description": "the id of a herd of yours",
+					"type": "string"
+				}
+			},
+			"required": [
+				"kind",
+				"at"
+			],
+			"type": "object"
+		},
+		"fort": {
+			"additionalProperties": false,
+			"description": "Fort-class, 140 m apart",
+			"properties": {
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"awake": {
+					"default": false,
+					"description": "true: it hunts from the start, or as soon as it arrives. Left out or false: asleep until a pilot is within 1200 m, one that arrives on an event too",
+					"type": "boolean"
+				},
+				"count": {
+					"maximum": 3,
+					"minimum": 1,
+					"type": "integer"
+				},
+				"face": {
+					"description": "degrees, 0 north, 90 east",
+					"type": "number"
+				},
+				"kind": {
+					"const": "fort"
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				},
+				"repeat_s": {
+					"description": "seconds until it comes again",
+					"maximum": 1800,
+					"minimum": 60,
+					"type": "number"
+				},
+				"reserve": {
+					"description": "not there until an event brings it on (ally_spawn, release, raise or tsf_spawn)",
+					"type": "boolean"
+				}
+			},
+			"required": [
+				"kind",
+				"at"
+			],
+			"type": "object"
+		},
+		"generator": {
+			"additionalProperties": false,
+			"description": "A hole that keeps a herd round it: as they are killed, more come up out of it one at a time, at \"rate\". All Tank-class unless you give shares",
+			"properties": {
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"classes": {
+					"additionalProperties": {
+						"maximum": 1,
+						"minimum": 0,
+						"type": "number"
+					},
+					"description": "a mod's own BETA classes: each one's id and its share of the herd's BETA of the class it's based on. The mod must be on",
+					"type": "object"
+				},
+				"count": {
+					"maximum": 300,
+					"minimum": 10,
+					"type": "integer"
+				},
+				"destroyer": {
+					"description": "share of the whole",
+					"maximum": 0.6,
+					"minimum": 0,
+					"type": "number"
+				},
+				"grappler": {
+					"description": "share of the whole",
+					"maximum": 0.6,
+					"minimum": 0,
+					"type": "number"
+				},
+				"hole": {
+					"default": true,
+					"description": "false: no hole is drawn, for a place with an opening of its own",
+					"type": "boolean"
+				},
+				"kind": {
+					"const": "generator"
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				},
+				"off": {
+					"description": "true: nothing there until an event's [\"waves\", \"op_<id>\", \"on\"]",
+					"type": "boolean"
+				},
+				"rate": {
+					"description": "BETA a minute that come up while there are fewer than \"count\" round it",
+					"maximum": 600,
+					"minimum": 6,
+					"type": "number"
+				},
+				"tank": {
+					"description": "Tank-class share, 0 for none",
+					"maximum": 1,
+					"minimum": 0,
+					"type": "number"
+				},
+				"total": {
+					"description": "how many come up in all after the first herd; left out: no end",
+					"maximum": 20000,
+					"minimum": 10,
+					"type": "integer"
+				},
+				"warrior": {
+					"description": "share of the whole",
+					"maximum": 0.6,
+					"minimum": 0,
+					"type": "number"
+				}
+			},
+			"required": [
+				"kind",
+				"at",
+				"count",
+				"rate"
+			],
+			"type": "object"
+		},
+		"heavy": {
+			"additionalProperties": false,
+			"description": "One Heavy Laser-class",
+			"properties": {
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"face": {
+					"description": "degrees, 0 north, 90 east",
+					"type": "number"
+				},
+				"kind": {
+					"const": "heavy"
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				},
+				"repeat_s": {
+					"description": "seconds until it comes again",
+					"maximum": 1800,
+					"minimum": 60,
+					"type": "number"
+				},
+				"reserve": {
+					"description": "not there until an event brings it on (ally_spawn, release, raise or tsf_spawn)",
+					"type": "boolean"
+				}
+			},
+			"required": [
+				"kind",
+				"at"
+			],
+			"type": "object"
+		},
+		"herd": {
+			"additionalProperties": false,
+			"description": "A BETA herd",
+			"properties": {
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"classes": {
+					"additionalProperties": {
+						"maximum": 1,
+						"minimum": 0,
+						"type": "number"
+					},
+					"description": "a mod's own BETA classes: each one's id and its share of the herd's BETA of the class it's based on. The mod must be on",
+					"type": "object"
+				},
+				"count": {
+					"maximum": 2000,
+					"minimum": 10,
+					"type": "integer"
+				},
+				"destroyer": {
+					"description": "share of the whole",
+					"maximum": 0.6,
+					"minimum": 0,
+					"type": "number"
+				},
+				"grappler": {
+					"description": "share of the whole",
+					"maximum": 0.6,
+					"minimum": 0,
+					"type": "number"
+				},
+				"height": {
+					"description": "it falls onto \"at\" from this many metres above the ground; left out: it comes on the ground",
+					"maximum": 2000.0,
+					"minimum": 20.0,
+					"type": "number"
+				},
+				"kind": {
+					"const": "herd"
+				},
+				"lasers": {
+					"description": "Laser-class with it, on top of count",
+					"maximum": 32,
+					"minimum": 0,
+					"type": "integer"
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				},
+				"mix": {
+					"default": "mixed",
+					"enum": [
+						"light",
+						"mixed",
+						"heavy"
+					]
+				},
+				"orders": {
+					"enum": [
+						"wait",
+						"hold",
+						"advance"
+					]
+				},
+				"ramp": {
+					"additionalProperties": false,
+					"properties": {
+						"add": {
+							"maximum": 500,
+							"minimum": 10,
+							"type": "number"
+						},
+						"every": {
+							"description": "seconds",
+							"maximum": 600,
+							"minimum": 15,
+							"type": "number"
+						},
+						"max": {
+							"maximum": 2000,
+							"minimum": 1,
+							"type": "number"
+						}
+					},
+					"required": [
+						"add",
+						"every",
+						"max"
+					],
+					"type": "object"
+				},
+				"repeat_s": {
+					"description": "seconds until it comes again",
+					"maximum": 1800,
+					"minimum": 60,
+					"type": "number"
+				},
+				"reserve": {
+					"description": "not there until an event brings it on (ally_spawn, release, raise or tsf_spawn)",
+					"type": "boolean"
+				},
+				"route": {
+					"description": "the points it goes through in order after \"at\"",
+					"items": {
+						"$ref": "#/$defs/at"
+					},
+					"maxItems": 8,
+					"minItems": 1,
+					"type": "array"
+				},
+				"spread": {
+					"description": "its footprint, 1 is the usual",
+					"maximum": 3.0,
+					"minimum": 0.4,
+					"type": "number"
+				},
+				"tank": {
+					"description": "Tank-class share, 0 for none",
+					"maximum": 1,
+					"minimum": 0,
+					"type": "number"
+				},
+				"warrior": {
+					"description": "share of the whole",
+					"maximum": 0.6,
+					"minimum": 0,
+					"type": "number"
+				}
+			},
+			"required": [
+				"kind",
+				"at",
+				"count"
+			],
+			"type": "object"
+		},
+		"laser": {
+			"additionalProperties": false,
+			"description": "A Laser-class group",
+			"properties": {
+				"asleep": {
+					"type": "boolean"
+				},
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"count": {
+					"maximum": 32,
+					"minimum": 1,
+					"type": "integer"
+				},
+				"height": {
+					"description": "it falls onto \"at\" from this many metres above the ground; left out: it comes on the ground",
+					"maximum": 2000.0,
+					"minimum": 20.0,
+					"type": "number"
+				},
+				"kind": {
+					"const": "laser"
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				},
+				"repeat_s": {
+					"description": "seconds until it comes again",
+					"maximum": 1800,
+					"minimum": 60,
+					"type": "number"
+				}
+			},
+			"required": [
+				"kind",
+				"at",
+				"count"
+			],
+			"type": "object"
+		},
+		"pod_drop": {
+			"additionalProperties": false,
+			"description": "Where AI pilots set down ejected pilots' pods",
+			"properties": {
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"kind": {
+					"const": "pod_drop"
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				}
+			},
+			"required": [
+				"kind",
+				"at"
+			],
+			"type": "object"
+		},
+		"respawn": {
+			"additionalProperties": false,
+			"description": "Where a lost pilot's fresh TSF comes out (needs respawns or pvp)",
+			"properties": {
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"face": {
+					"description": "degrees, 0 north, 90 east",
+					"type": "number"
+				},
+				"kind": {
+					"const": "respawn"
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				}
+			},
+			"required": [
+				"kind",
+				"at"
+			],
+			"type": "object"
+		},
+		"spawn": {
+			"additionalProperties": false,
+			"description": "Where BETA waves form up",
+			"properties": {
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"kind": {
+					"const": "spawn"
+				},
+				"pace": {
+					"description": "one of your wave sets, or one of the sheet's paces; left out: every wave",
+					"type": "string"
+				}
+			},
+			"required": [
+				"kind",
+				"at"
+			],
+			"type": "object"
+		},
+		"start": {
+			"additionalProperties": false,
+			"description": "Where the flight starts, in place of the mission's own start; with \"insertion\": \"orbital\" the drop lands here. One at most",
+			"properties": {
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"face": {
+					"description": "degrees, 0 north, 90 east",
+					"type": "number"
+				},
+				"kind": {
+					"const": "start"
+				}
+			},
+			"required": [
+				"kind",
+				"at"
+			],
+			"type": "object"
+		},
+		"supply": {
+			"additionalProperties": false,
+			"description": "A supply container or fuel tank on the ground from the start. With refill_s it is full again that long after it is first used, as often as you like; without, it is used once",
+			"properties": {
+				"at": {
+					"$ref": "#/$defs/at"
+				},
+				"face": {
+					"description": "degrees, 0 north, 90 east",
+					"type": "number"
+				},
+				"kind": {
+					"const": "supply"
+				},
+				"load": {
+					"description": "rifles (the default) or melee: that gear, 4 magazines, pylon rounds and three quarters of a tank. fuel: a fuel tank, two and a half fills",
+					"enum": [
+						"rifles",
+						"melee",
+						"fuel"
+					]
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				},
+				"refill_s": {
+					"description": "seconds after it is first used until it is full again; left out: used once",
+					"maximum": 1800,
+					"minimum": 30,
+					"type": "number"
+				}
+			},
+			"required": [
+				"kind",
+				"at"
+			],
+			"type": "object"
+		},
+		"wave_set": {
+			"additionalProperties": false,
+			"properties": {
+				"classes": {
+					"additionalProperties": {
+						"maximum": 1,
+						"minimum": 0,
+						"type": "number"
+					},
+					"description": "a mod's own BETA classes: each one's id and its share of the herd's BETA of the class it's based on. The mod must be on",
+					"type": "object"
+				},
+				"destroyer": {
+					"description": "share of the whole",
+					"maximum": 0.6,
+					"minimum": 0,
+					"type": "number"
+				},
+				"every": {
+					"default": 60,
+					"maximum": 900,
+					"minimum": 10,
+					"type": "number"
+				},
+				"first": {
+					"default": 20,
+					"maximum": 900,
+					"minimum": 0,
+					"type": "number"
+				},
+				"grappler": {
+					"description": "share of the whole",
+					"maximum": 0.6,
+					"minimum": 0,
+					"type": "number"
+				},
+				"label": {
+					"maxLength": 24,
+					"type": "string"
+				},
+				"lasers": {
+					"maximum": 4,
+					"minimum": 0,
+					"type": "number"
+				},
+				"max_alive": {
+					"default": 600,
+					"maximum": 3000,
+					"minimum": 50,
+					"type": "number"
+				},
+				"max_total": {
+					"maximum": 6000,
+					"minimum": 0,
+					"type": "number"
+				},
+				"min_players": {
+					"description": "it's only there when at least this many players launched; left out: always",
+					"maximum": 8,
+					"minimum": 2,
+					"type": "integer"
+				},
+				"mix": {
+					"default": "mixed",
+					"enum": [
+						"light",
+						"mixed",
+						"heavy"
+					]
+				},
+				"size": {
+					"default": 300,
+					"maximum": 800,
+					"minimum": 10,
+					"type": "number"
+				},
+				"speed": {
+					"default": 15,
+					"maximum": 40,
+					"minimum": 6,
+					"type": "number"
+				},
+				"spread": {
+					"maximum": 3.0,
+					"minimum": 0.4,
+					"type": "number"
+				},
+				"start": {
+					"default": true,
+					"type": "boolean"
+				},
+				"tank": {
+					"description": "Tank-class share, 0 for none",
+					"maximum": 1,
+					"minimum": 0,
+					"type": "number"
+				},
+				"toward": {
+					"anyOf": [
+						{
+							"enum": [
+								"flight",
+								"line",
+								"hold"
+							]
+						},
+						{
+							"$ref": "#/$defs/at"
+						}
+					],
+					"default": "flight"
+				},
+				"warrior": {
+					"description": "share of the whole",
+					"maximum": 0.6,
+					"minimum": 0,
+					"type": "number"
+				},
+				"waves": {
+					"default": 0,
+					"maximum": 200,
+					"minimum": 0,
+					"type": "number"
+				}
+			},
+			"type": "object"
+		}
+	},
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"additionalProperties": false,
+	"description": "The shape of the file. What a mission offers and the ids it has are in operations/<base>.json; check-operation.cmd checks both.",
+	"patternProperties": {
+		"^_": {}
+	},
+	"properties": {
+		"author": {
+			"description": "the maker's name, shown with the mission",
+			"maxLength": 32,
+			"type": "string"
+		},
+		"base": {
+			"enum": [
+				"incursion",
+				"hunt_laser_horde",
+				"hive_landing_horde",
+				"seawall",
+				"black_marrow",
+				"line_cull",
+				"sado_island",
+				"open_takane",
+				"open_seawall",
+				"open_sakaigawa",
+				"open_kunihara",
+				"open_kitayama",
+				"open_hive_naval",
+				"open_dustbowl",
+				"open_coast",
+				"open_asagiri",
+				"ashfall_city"
+			]
+		},
+		"briefing": {
+			"description": "the maker's own briefing, 8 lines at most (\\n between them)",
+			"maxLength": 600,
+			"type": "string"
+		},
+		"changes": {
+			"additionalProperties": false,
+			"properties": {
+				"active_cap": {
+					"maximum": 2000,
+					"minimum": 320,
+					"type": "integer"
+				},
+				"breach": {
+					"type": "boolean"
+				},
+				"director": {
+					"additionalProperties": false,
+					"properties": {
+						"mission_waves": {
+							"type": "boolean"
+						},
+						"sets": {
+							"additionalProperties": {
+								"$ref": "#/$defs/wave_set"
+							},
+							"maxProperties": 6,
+							"propertyNames": {
+								"not": {
+									"enum": [
+										"mission",
+										"off",
+										"on",
+										""
+									]
+								},
+								"pattern": "^[a-z0-9_]{1,24}$"
+							},
+							"type": "object"
+						}
+					},
+					"type": "object"
+				},
+				"endless": {
+					"type": "boolean"
+				},
+				"evac_all": {
+					"type": "boolean"
+				},
+				"events": {
+					"items": {
+						"$ref": "#/$defs/event"
+					},
+					"maxItems": 128,
+					"type": "array"
+				},
+				"forts": {
+					"type": "boolean"
+				},
+				"heavy_lasers": {
+					"type": "boolean"
+				},
+				"hold_s": {
+					"description": "seconds; the mission's own range is in its sheet",
+					"maximum": 3600.0,
+					"minimum": 300.0,
+					"type": "number"
+				},
+				"insertion": {
+					"enum": [
+						"orbital"
+					]
+				},
+				"kill_goal": {
+					"maximum": 99,
+					"minimum": 0,
+					"type": "integer"
+				},
+				"lasers": {
+					"type": "boolean"
+				},
+				"no_end": {
+					"type": "boolean"
+				},
+				"objectives": {
+					"additionalProperties": false,
+					"description": "several objectives at once (OPERATIONS.md, Several objectives)",
+					"properties": {
+						"fail": {
+							"description": "lose (the default): lost when one that counts fails. go_on: the rest still count",
+							"enum": [
+								"lose",
+								"go_on"
+							]
+						},
+						"list": {
+							"items": {
+								"additionalProperties": false,
+								"properties": {
+									"at": {
+										"anyOf": [
+											{
+												"$ref": "#/$defs/at"
+											},
+											{
+												"description": "ally:op_<id>, post:op_<id>, fort:op_<id>, heavy:op_<id> or one of the sheet's places",
+												"type": "string"
+											}
+										],
+										"description": "its marker; left out: none"
+									},
+									"id": {
+										"pattern": "^[A-Za-z_][A-Za-z0-9_]{0,31}$",
+										"type": "string"
+									},
+									"optional": {
+										"description": "true: never needed to win",
+										"type": "boolean"
+									},
+									"ring": {
+										"description": "the marker's ring in metres, 300 if left out",
+										"maximum": 3000.0,
+										"minimum": 50.0,
+										"type": "number"
+									},
+									"start": {
+										"default": true,
+										"description": "false: an event's [\"obj_add\", id] adds it",
+										"type": "boolean"
+									},
+									"words": {
+										"description": "what to do, shown in capitals",
+										"maxLength": 40,
+										"minLength": 1,
+										"type": "string"
+									}
+								},
+								"required": [
+									"id",
+									"words"
+								],
+								"type": "object"
+							},
+							"maxItems": 12,
+							"minItems": 1,
+							"type": "array"
+						},
+						"win": {
+							"description": "all (the default): won when every one that counts is done. events: only by a [\"win\"]",
+							"enum": [
+								"all",
+								"events"
+							]
+						}
+					},
+					"required": [
+						"list"
+					],
+					"type": "object"
+				},
+				"place": {
+					"additionalProperties": false,
+					"properties": {
+						"add": {
+							"additionalProperties": {
+								"oneOf": [
+									{
+										"$ref": "#/$defs/ally"
+									},
+									{
+										"$ref": "#/$defs/herd"
+									},
+									{
+										"$ref": "#/$defs/defence"
+									},
+									{
+										"$ref": "#/$defs/spawn"
+									},
+									{
+										"$ref": "#/$defs/laser"
+									},
+									{
+										"$ref": "#/$defs/heavy"
+									},
+									{
+										"$ref": "#/$defs/fort"
+									},
+									{
+										"$ref": "#/$defs/fcp"
+									},
+									{
+										"$ref": "#/$defs/flight"
+									},
+									{
+										"$ref": "#/$defs/respawn"
+									},
+									{
+										"$ref": "#/$defs/pod_drop"
+									},
+									{
+										"$ref": "#/$defs/start"
+									},
+									{
+										"$ref": "#/$defs/farp"
+									},
+									{
+										"$ref": "#/$defs/supply"
+									},
+									{
+										"$ref": "#/$defs/enemy_tsf"
+									},
+									{
+										"$ref": "#/$defs/big"
+									},
+									{
+										"$ref": "#/$defs/generator"
+									}
+								]
+							},
+							"maxProperties": 64,
+							"propertyNames": {
+								"pattern": "^[^:]+$"
+							},
+							"type": "object"
+						},
+						"remove": {
+							"description": "the mission's own units' sheet ids",
+							"items": {
+								"type": "string"
+							},
+							"type": "array"
+						},
+						"update": {
+							"additionalProperties": {
+								"type": "object"
+							},
+							"description": "the mission's own units by their sheet ids: only the fields that change",
+							"type": "object"
+						}
+					},
+					"type": "object"
+				},
+				"pvp": {
+					"enum": [
+						"teams",
+						"ffa"
+					]
+				},
+				"radio": {
+					"additionalProperties": false,
+					"properties": {
+						"cp": {
+							"description": "the speaker who is this mission's CP (left out: the game's)",
+							"type": "string"
+						},
+						"cp_lines": {
+							"additionalProperties": {
+								"pattern": "^[0-9a-f]{32}$",
+								"type": "string"
+							},
+							"description": "a CP line's id -> one of the mission's sounds",
+							"type": "object"
+						},
+						"speakers": {
+							"additionalProperties": {
+								"additionalProperties": false,
+								"properties": {
+									"face": {
+										"enum": [
+											"",
+											"cp",
+											"cp_fleet",
+											"bd",
+											"sc",
+											"army",
+											"army_f",
+											"police",
+											"driver",
+											"civ_m",
+											"civ_f",
+											"civ_old",
+											"civ_kid",
+											"unknown"
+										]
+									},
+									"name": {
+										"maxLength": 20,
+										"minLength": 1,
+										"type": "string"
+									},
+									"role": {
+										"enum": [
+											"cp",
+											"officer",
+											"civilian",
+											"military"
+										]
+									}
+								},
+								"required": [
+									"name",
+									"role"
+								],
+								"type": "object"
+							},
+							"maxProperties": 12,
+							"type": "object"
+						}
+					},
+					"type": "object"
+				},
+				"respawns": {
+					"description": "-1: unlimited",
+					"maximum": 99,
+					"minimum": -1,
+					"type": "integer"
+				},
+				"scale_players": {
+					"description": "how many players it's built for: fewer get smaller herds and waves, more get bigger ones; left out: it's the same for everyone",
+					"maximum": 8,
+					"minimum": 1,
+					"type": "integer"
+				},
+				"squad_style": {
+					"enum": [
+						"close",
+						"mid",
+						"ranged"
+					]
+				},
+				"takeover": {
+					"type": "boolean"
+				},
+				"time_of_day": {
+					"enum": [
+						"dawn",
+						"day",
+						"dusk",
+						"night"
+					]
+				},
+				"tunnel_beta": {
+					"description": "BLACK MARROW: 0 none, 1 the mission's own",
+					"maximum": 2.0,
+					"minimum": 0,
+					"type": "number"
+				},
+				"tunnel_start": {
+					"enum": [
+						"rim",
+						"tunnel"
+					]
+				},
+				"tunnel_win": {
+					"enum": [
+						"superior",
+						"events"
+					]
+				},
+				"wave_destroyer": {
+					"maximum": 0.6,
+					"minimum": 0.0,
+					"type": "number"
+				},
+				"wave_gap": {
+					"maximum": 2.0,
+					"minimum": 0.5,
+					"type": "number"
+				},
+				"wave_grappler": {
+					"maximum": 0.6,
+					"minimum": 0.0,
+					"type": "number"
+				},
+				"wave_size": {
+					"maximum": 2.0,
+					"minimum": 0.5,
+					"type": "number"
+				},
+				"wave_spread": {
+					"maximum": 3.0,
+					"minimum": 0.4,
+					"type": "number"
+				},
+				"wave_tank": {
+					"maximum": 1.0,
+					"minimum": 0.0,
+					"type": "number"
+				},
+				"wave_warrior": {
+					"maximum": 0.6,
+					"minimum": 0.0,
+					"type": "number"
+				},
+				"weather": {
+					"enum": [
+						"clear",
+						"overcast",
+						"rain",
+						"storm",
+						"dusk",
+						"dusk_rain",
+						"fog"
+					]
+				}
+			},
+			"type": "object"
+		},
+		"format": {
+			"const": "ndiv.variant.1"
+		},
+		"grade": {
+			"enum": [
+				"",
+				"C",
+				"B",
+				"A",
+				"S"
+			]
+		},
+		"seed": {
+			"anyOf": [
+				{
+					"const": "fresh"
+				},
+				{
+					"type": "integer"
+				}
+			]
+		},
+		"sounds": {
+			"additionalProperties": {
+				"type": "object"
+			},
+			"description": "the maker's own sounds: the MISSION BUILDER writes them, leave them as they are",
+			"maxProperties": 40,
+			"propertyNames": {
+				"pattern": "^[0-9a-f]{32}$"
+			},
+			"type": "object"
+		},
+		"title": {
+			"maxLength": 60,
+			"minLength": 1,
+			"type": "string"
+		},
+		"zone": {
+			"type": "string"
+		}
+	},
+	"required": [
+		"format",
+		"title",
+		"base",
+		"zone"
+	],
+	"title": "NDIV game operation (custom mission)",
+	"type": "object"
+}

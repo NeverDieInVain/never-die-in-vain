@@ -1,0 +1,426 @@
+{
+ "_doc": "Audition 2026-11-07: overnight host of an international English radio show, sultry and silky. Same GPT-passed script for every voice. host2_*: re-rolls with Kobe spelled Ko-bay (hostA3 said Ko-bee, hostA1 added a stray word). honey_*: Veronica + Zoey with less vocal fry, honey tags; a/b stability 0.5/1.0, c lower similarity. Library voices can't be remixed.",
+ "voices": {},
+ "lines": [
+  {
+   "id": "host_Zoey",
+   "who": "Radio (Zoey)",
+   "voice": "Radio (Zoey)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_Glinda",
+   "who": "Radio (Glinda)",
+   "voice": "Radio (Glinda)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_Natasha",
+   "who": "Radio (Natasha)",
+   "voice": "Radio (Natasha)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_Alexis",
+   "who": "Radio (Alexis)",
+   "voice": "Radio (Alexis)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_Jess",
+   "who": "Radio (Jess)",
+   "voice": "Radio (Jess)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_Tatiana",
+   "who": "Radio (Tatiana)",
+   "voice": "Radio (Tatiana)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_Valory",
+   "who": "Radio (Valory)",
+   "voice": "Radio (Valory)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_Sloane",
+   "who": "Radio (Sloane)",
+   "voice": "Radio (Sloane)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_Veronica",
+   "who": "Radio (Veronica)",
+   "voice": "Radio (Veronica)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_Gigi",
+   "who": "Radio (Gigi)",
+   "voice": "Radio (Gigi)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_Noir",
+   "who": "Radio (Noir)",
+   "voice": "Radio (Noir)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_Betty",
+   "who": "Radio (Betty)",
+   "voice": "Radio (Betty)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_hostA1",
+   "who": "Radio (hostA1)",
+   "voice": "Radio (hostA1)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_hostA2",
+   "who": "Radio (hostA2)",
+   "voice": "Radio (hostA2)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_hostA3",
+   "who": "Radio (hostA3)",
+   "voice": "Radio (hostA3)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_hostB1",
+   "who": "Radio (hostB1)",
+   "voice": "Radio (hostB1)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_hostB2",
+   "who": "Radio (hostB2)",
+   "voice": "Radio (hostB2)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host_hostB3",
+   "who": "Radio (hostB3)",
+   "voice": "Radio (hostB3)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host2_hostA3",
+   "who": "Radio (hostA3)",
+   "voice": "Radio (hostA3)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Ko-bay whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Ko-bay whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "host2_hostA1",
+   "who": "Radio (hostA1)",
+   "voice": "Radio (hostA1)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[low, silky voice] [close to the microphone] [dry, amused]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Ko-bay whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me, though I'm flattered. I've got a caller from Ko-bay whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "honey_Veronica_a",
+   "who": "Radio (Veronica)",
+   "voice": "Radio (Veronica)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[warm, smooth, honeyed voice] [full chest resonance] [relaxed and intimate]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "honey_Veronica_b",
+   "who": "Radio (Veronica)",
+   "voice": "Radio (Veronica)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 1.0,
+    "similarity_boost": 0.75
+   },
+   "tags": "[warm, smooth, honeyed voice] [full chest resonance] [relaxed and intimate]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "honey_Veronica_c",
+   "who": "Radio (Veronica)",
+   "voice": "Radio (Veronica)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.5
+   },
+   "tags": "[smooth, velvety late-night radio voice] [rich, sustained tone through the ends of sentences] [sexy, slow smile]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "honey_Zoey_a",
+   "who": "Radio (Zoey)",
+   "voice": "Radio (Zoey)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "tags": "[warm, smooth, honeyed voice] [full chest resonance] [relaxed and intimate]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "honey_Zoey_b",
+   "who": "Radio (Zoey)",
+   "voice": "Radio (Zoey)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 1.0,
+    "similarity_boost": 0.75
+   },
+   "tags": "[warm, smooth, honeyed voice] [full chest resonance] [relaxed and intimate]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "honey_Zoey_c",
+   "who": "Radio (Zoey)",
+   "voice": "Radio (Zoey)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.5
+   },
+   "tags": "[smooth, velvety late-night radio voice] [rich, sustained tone through the ends of sentences] [sexy, slow smile]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "honey_Veronica_d",
+   "who": "Radio (Veronica)",
+   "voice": "Radio (Veronica)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.25
+   },
+   "tags": "[smooth, velvety late-night radio voice] [rich, sustained tone through the ends of sentences] [sexy, slow smile]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "honey_Veronica_e",
+   "who": "Radio (Veronica)",
+   "voice": "Radio (Veronica)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.25
+   },
+   "tags": "[speaking in her warm mid range, a touch higher than usual] [full, supported voice, keeping the tone going to the very end of each sentence] [sexy, slow smile]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "honey_Zoey_d",
+   "who": "Radio (Zoey)",
+   "voice": "Radio (Zoey)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.25
+   },
+   "tags": "[smooth, velvety late-night radio voice] [rich, sustained tone through the ends of sentences] [sexy, slow smile]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  },
+  {
+   "id": "honey_Zoey_e",
+   "who": "Radio (Zoey)",
+   "voice": "Radio (Zoey)",
+   "chain": "clean",
+   "lang": "en",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.25
+   },
+   "tags": "[speaking in her warm mid range, a touch higher than usual] [full, supported voice, keeping the tone going to the very end of each sentence] [sexy, slow smile]",
+   "say": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?",
+   "ja": "It's ten past three in the morning here. Somewhere it's noon; I honestly can't keep track of where this signal lands anymore. Hello to anyone on night watch. If you're in a cockpit, you really shouldn't be listening to me... though I'm flattered. I've got a caller from Kobe whose dog has spent three days digging at the cellar floor and now won't come back upstairs. Sir... before we go any further, have you told anyone who isn't me?"
+  }
+ ]
+}

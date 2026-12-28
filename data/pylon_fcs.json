@@ -1,0 +1,25 @@
+{
+	"about": "PYLON FCS PROFILES (scripts/pylon_fcs.gd, docs/MODDING.md 'Pylon FCS'): how well a gun pylon's auto fire control picks, lays and fires (PINTLE AUTO on the shoulder pylons, an extra arm on AUTO). 'standard' is the game's own. A machine picks one with \"pylon_fcs\" in its data/tsf_stats/<id>.json (one id, or [left, right]); an extra arm with its mount's \"fcs\". A profile a mod adds takes standard's value for any key it leaves out.",
+	"profiles": {
+		"standard": {
+			"scan_s": 0.25,
+			"los_tries": 6,
+			"slew_deg_s": 120,
+			"fire_deg": 8,
+			"settle_s": 0,
+			"spread": 0.004,
+			"grace_s": 0.6,
+			"keep": 1.5,
+			"split": 0.5,
+			"flank_deg": 60,
+			"close_m": 200,
+			"close_bonus": 30,
+			"charge_bonus": 100,
+			"ahead": 0.5,
+			"ahead_from_kmh": 72,
+			"ahead_full_kmh": 360,
+			"score": {"laser": 100, "grappler": 60, "tank": 30, "destroyer": 20},
+			"range": {"laser": 1500, "grappler": 700, "tank": 600, "destroyer": 700}
+		}
+	}
+}

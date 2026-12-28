@@ -1,0 +1,118 @@
+{
+ "stage": "comp",
+ "id": "trapped",
+ "name": "CIVILIANS TRAPPED",
+ "about": "A street of people cut off by a pack between them and the square: they won't move till the street's clear.",
+ "threat": 2,
+ "weight": {
+  "all": 2
+ },
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:town.trapped"
+ },
+ "facts": [
+  {
+   "en": "CIVILIANS TRAPPED IN A STREET",
+   "ja": "市街地に避難民が孤立",
+   "when": "beat:comp_tr"
+  }
+ ],
+ "formations": [
+  {
+   "group": "tr_pack",
+   "at": "role:town.axes.main.from",
+   "rx": 160.0,
+   "rz": 120.0,
+   "count": 110,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.55,
+    "warrior": 0.4,
+    "grappler": 0.05
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "comp_tr",
+   "objective": "CIVILIANS TRAPPED - CLEAR THEIR STREET",
+   "key": "{trapped_key}",
+   "waypoint": "role:town.trapped",
+   "marker": "near",
+   "marker_r": 200.0,
+   "marker_label": "TRAPPED",
+   "pilot": "fight",
+   "start": "role:town.hold",
+   "start_heading": "role:town.trapped",
+   "lead": {
+    "mode": "fight",
+    "to": "role:town.trapped",
+    "speed": 35.0
+   },
+   "cues": [
+    [
+     0.0,
+     "evac_trapped"
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_rf_ev_trapped"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_01_trapped"
+    ],
+    [
+     1.0,
+     "wake",
+     "tr_pack"
+    ],
+    [
+     1.0,
+     "advance",
+     "tr_pack",
+     "role:town.trapped",
+     15.0,
+     900.0
+    ]
+   ],
+   "until": {
+    "trapped_done": true,
+    "t": 170.0
+   },
+   "next": "comp_tr_out"
+  },
+  {
+   "id": "comp_tr_out",
+   "objective": "BACK TO THE TOWN",
+   "key": "",
+   "waypoint": "role:town.hold",
+   "pilot": "fight",
+   "start": "role:town.trapped",
+   "start_heading": "role:town.hold",
+   "lead": {
+    "mode": "fight",
+    "to": "role:town.hold",
+    "speed": 35.0
+   },
+   "cues": [
+    [
+     0.3,
+     "evac_verdict_tr"
+    ]
+   ],
+   "until": {
+    "cues": 1.0,
+    "t": 15.0
+   },
+   "next": "@next"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+Edit the FIRST image (a pixel grid template with three panels) into a head sheet. Keep the template's canvas, flat grey background, three panels, panel order, the grid's position and its square size exactly; draw one head in each panel: FRONT, 3/4 FRONT, SIDE. The turned views face screen LEFT.
+
+THE GRID (critical): every small square of the grid is ONE pixel of the head. Fill whole squares only, one flat colour per square: no half squares, no pixels between the lines, no finer detail inside a square. Keep the grid's squares exactly as they are (do not redraw the grid coarser or finer): every square counts.
+
+SIZE AND PLACE: the SECOND image is the same grid with a bald head at exactly the right size and place: match its skull (about 54 squares wide, 59 squares from the crown to the chin), its face size and eye line, the chin resting exactly on the thin BLUE line in every view, the short bare neck under it. The faint outline in the FIRST image is that head's silhouette. Use it ONLY for size and place: draw a NEW face of your own, not a copy of its features.
+
+THE HEAD: {HEAD}
+
+THE FACE: use the fine grid for real detail: shaped upper and lower eyelids, separate lashes, the iris with its dark top, light bottom and a white highlight, slim eyebrows, a small nose with a little shadow, a small mouth (2-3 squares of #a87460), a defined jaw and chin, the ear's inner curve where the hair shows it. In the SIDE view: a clear profile with a small pointed nose, lips and chin. The same face and hair in every view, consistent from angle to angle. No blush.
+
+STYLE: crisp clean pixel art on that grid: a dark 1-pixel outline, 3-tone cel shading lit from the upper left, separate locks and strands in the hair, no gradients, no blur, no anti-aliasing, no dithering noise.
+
+COLOURS: use only these flat colours:
+- outline and lashes: #141019
+- skin: #ffecde (light), #f2cdb4 (base), #d6a88c (shade)
+- hair: #8a5a46 (shine), #644034 (base), #4a2e26 (shade), #2e1c18 (deepest)
+- eyes: iris #2a5fd0 with #12285a dark top and #78a0f0 light bottom, eye white #f2eef4, one white #ffffff highlight
+- mouth: #a87460
+
+LAYOUT: hair may hang below the chin behind the neck but never below the short RED line. Head, neck and hair only: no shoulders, no collar, no clothes.
+
+Do NOT draw: headsets, headbands, ear pieces, visors or any head gear, hair accessories (plain ties in the hair's darkest brown only), text, labels, shadows on the background. Leave the grid lines, the blue line and the red line as they are.

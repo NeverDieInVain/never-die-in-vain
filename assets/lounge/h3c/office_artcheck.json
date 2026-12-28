@@ -1,0 +1,115 @@
+{
+ "disagree": [],
+ "props": [
+  {
+   "prop": "bookcase",
+   "rect": [
+    194,
+    194,
+    117,
+    302
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "cabinets",
+   "rect": [
+    169,
+    384,
+    82,
+    422
+   ],
+   "coll_covered_by_art": 1.0
+  },
+  {
+   "prop": "flag",
+   "rect": [
+    309,
+    134,
+    82,
+    162
+   ],
+   "coll_covered_by_art": 0.677
+  },
+  {
+   "prop": "plant",
+   "rect": [
+    1144,
+    189,
+    72,
+    112
+   ],
+   "coll_covered_by_art": 0.757
+  },
+  {
+   "prop": "chair",
+   "rect": [
+    439,
+    284,
+    72,
+    72
+   ],
+   "coll_covered_by_art": 0.742
+  },
+  {
+   "prop": "chair",
+   "rect": [
+    954,
+    284,
+    72,
+    72
+   ],
+   "coll_covered_by_art": 0.742
+  },
+  {
+   "prop": "DESK",
+   "rect": [
+    549,
+    304,
+    374,
+    202
+   ],
+   "coll_covered_by_art": 0.938
+  },
+  {
+   "prop": "her chair",
+   "rect": [
+    694,
+    214,
+    117,
+    102
+   ],
+   "coll_covered_by_art": 0.971
+  },
+  {
+   "prop": "map table",
+   "rect": [
+    1204,
+    304,
+    162,
+    352
+   ],
+   "coll_covered_by_art": 0.975
+  },
+  {
+   "prop": "coffee table",
+   "rect": [
+    994,
+    612,
+    87,
+    167
+   ],
+   "coll_covered_by_art": 0.994
+  },
+  {
+   "prop": "sofa",
+   "rect": [
+    1119,
+    574,
+    127,
+    237
+   ],
+   "coll_covered_by_art": 1.0
+  }
+ ]
+}

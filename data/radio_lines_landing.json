@@ -1,0 +1,980 @@
+{
+ "_doc": "OPERATION: BEACHHEAD's radio (tools/sortie/gen_hive_landing.py writes this: edit there). Text only until recorded.",
+ "lines": {
+  "st_hl_cp_launch": {
+   "speaker": "CF",
+   "tags": "[crisp] [urgent]",
+   "ja": "タカ小隊、発艦を確認。戦艦が崖への砲撃を始めた。",
+   "en": "Taka Flight, you're clear of the deck. The battleships have opened up on the bluff.",
+   "say": "タカ小隊、はっかんを確認。戦艦ががけへの砲撃を始めた。"
+  },
+  "st_hl_01_launch": {
+   "speaker": "01",
+   "tags": "[focused] [determined]",
+   "ja": "全機、私に続け。海面すれすれ、全速で行く。上陸艇が来る前に、あの崖を取るわよ。",
+   "en": "All units, on me. Right down on the water, full boost. We take that bluff before the landing craft get there.",
+   "say": "全機、私に続け。海面すれすれ、全速で行く。じょうりく艇が来る前に、あのがけを取るわよ。"
+  },
+  "st_hl_02_water": {
+   "speaker": "02",
+   "tags": "[quiet] [awed]",
+   "ja": "あれがハイヴ…ここからでも見える。なんて大きさ…",
+   "en": "That's the Hive... you can see it all the way out here. It's enormous."
+  },
+  "st_hl_03_water": {
+   "speaker": "03",
+   "tags": "[tense] [fast] [urgent]",
+   "ja": "見るな、浜を見ろ。あたしたちが取るのはあっちだ。",
+   "en": "Don't look at it. Look at the beach. That's the part we actually have to take."
+  },
+  "st_hl_sc_hangar": {
+   "speaker": "SC",
+   "tags": "[commanding] [tense]",
+   "v4_tag": "[commanding]",
+   "ja": "艦長より達する。総員配置につけ。飛行甲板員、戦術機の揚げ降ろしに備えよ。",
+   "en": "This is the captain. All hands to battle stations. Flight deck crews, stand by to bring the TSFs up.",
+   "say": "艦長よりたっする。総員配置につけ。飛行かんぱんいん、戦術機のあげおろしに備えよ。"
+  },
+  "st_hl_cp_hangar_hold": {
+   "speaker": "CF",
+   "tags": "[calm] [tense]",
+   "ja": "タカ小隊、格納庫で待機。まず艦隊が浜を叩く。海神がその後に続く。お前たちの出番はその次だ。",
+   "en": "Taka Flight, hold in the hangar. The fleet goes to work on the beach first, and the Wadatsumi go in behind the shells. You're after them.",
+   "say": "タカ小隊、かくのうこで待機。まず艦隊が浜を叩く。わだつみがその後に続く。お前たちの出番はその次だ。"
+  },
+  "st_hl_w1_going": {
+   "speaker": "W1",
+   "tags": "[tense] [urgent]",
+   "ja": "海神一番より全機。潜航、潜航。海底を歩いて行く。浮上するまで撃つな。",
+   "en": "Wadatsumi One to all units. Dive, dive. We walk it in along the bottom. Weapons tight until we surface.",
+   "say": "わだつみいちばんより全機。せんこう、せんこう。海底を歩いて行く。浮上するまで撃つな。"
+  },
+  "st_hl_cp_feed": {
+   "speaker": "CF",
+   "tags": "[measured]",
+   "ja": "浜の映像をそちらの画面に回す。よく見ておけ。あれがお前たちの戦場だ。",
+   "en": "I'm putting the beach feed on your screens. Take a good look. That's the ground you're going to be fighting on."
+  },
+  "st_hl_02_hangar": {
+   "speaker": "02",
+   "tags": "[quiet] [scared]",
+   "ja": "あんなに…浜がBETAで埋まってる。あそこに降りるんですか…？",
+   "en": "There's so many... the whole beach is covered in them. We're really landing in that...?",
+   "say": "あんなに…浜がベータで埋まってる。あそこに降りるんですか…？"
+  },
+  "st_hl_03_hangar": {
+   "speaker": "03",
+   "tags": "[tense] [low]",
+   "ja": "降りるさ。海神が先に行ってくれてる。あいつらを見殺しにはできない。",
+   "en": "We are. The Wadatsumi are already going in ahead of us. We're not leaving them out there alone.",
+   "say": "降りるさ。わだつみが先に行ってくれてる。あいつらを見殺しにはできない。"
+  },
+  "st_hl_01_hangar": {
+   "speaker": "01",
+   "tags": "[steady] [firm]",
+   "ja": "地形を今のうちに頭に叩き込んでおきなさい。向こうに着いたら、見てる暇なんてないわよ。",
+   "en": "Learn the ground now, while you can. Once we're over there, you won't have time to look."
+  },
+  "st_hl_sc_elevators": {
+   "speaker": "SC",
+   "tags": "[commanding]",
+   "v4_tag": "[tense]",
+   "ja": "タカ小隊、エレベーター上げ。格納庫甲板、退避せよ。",
+   "en": "Taka Flight, elevators coming up. Hangar deck, clear the lifts.",
+   "say": "タカ小隊、エレベーターあげ。かくのうこかんぱん、たいひせよ。"
+  },
+  "st_hl_w1_up": {
+   "speaker": "W1",
+   "tags": "[shouting] [urgent]",
+   "ja": "海神一番、浮上！撃ち方始め！浜を掃除しろ、ボートの道を開けるんだ！",
+   "en": "Wadatsumi One, surfacing! Weapons free, weapons free! Sweep that beach, clear a way for the boats!",
+   "say": "わだつみいちばん、浮上！撃ち方はじめ！浜を掃除しろ、ボートの道を開けるんだ！"
+  },
+  "st_hl_w1_ashore": {
+   "speaker": "W1",
+   "tags": "[shouting] [desperate]",
+   "ja": "海神、浜に上がった！数が多すぎる、囲まれてる！戦術機はまだか！",
+   "en": "Wadatsumi's on the strand! There's too many of them, they're all over us! Where are the TSFs?!",
+   "say": "わだつみ、浜に上がった！数が多すぎる、囲まれてる！戦術機はまだか！"
+  },
+  "st_hl_03_gravity": {
+   "speaker": "03",
+   "tags": "[quiet] [grim]",
+   "ja": "この浜が落ちたら、次の上陸なんてねえぞ。分かってんだろ、みんな。",
+   "en": "If this beach doesn't hold, there won't be another landing. Everyone knows that, right?",
+   "say": "この浜が落ちたら、次の上陸なんてねえぞ。分かってんだろ、みんな。"
+  },
+  "st_hl_01_gravity": {
+   "speaker": "01",
+   "tags": "[firm] [quiet]",
+   "ja": "分かってる。だから、落とさせない。",
+   "en": "We know. So we don't let it fall."
+  },
+  "st_hl_sc_launch": {
+   "speaker": "SC",
+   "tags": "[shouting] [urgent]",
+   "ja": "タカ小隊、発艦せよ、発艦せよ！海神がやられている、今すぐ出ろ！",
+   "en": "Taka Flight, launch, launch, launch! The Wadatsumi are getting torn apart out there, go now!",
+   "say": "タカ小隊、はっかんせよ、はっかんせよ！わだつみがやられている、今すぐ出ろ！",
+   "v4_say": "タカ小隊、発艦せよ、発艦せよ！わだつみがやられている、今すぐ出ろ！",
+   "v4_loud": true
+  },
+  "st_hl_cp_beach_wave": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "平原から新手！ハイヴが浜に群れを送り込んでくる！",
+   "v4_say": "へいげんから、あらて！ハイヴが浜に群れを送り込んでくる！",
+   "en": "More coming down off the plain! The Hive's sending everything it has at the beach!"
+  },
+  "st_hl_cp_supply_skip": {
+   "speaker": "CF",
+   "tags": "[measured]",
+   "ja": "補給は後に回す。弾も推進剤もまだ足りている。",
+   "en": "We'll hold the canisters back for now. Your rounds and fuel still look good.",
+   "say": "補給は後に回す。弾も推進剤もまだ足りている。"
+  },
+  "st_hl_cp_supply_gate": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "門の後ろに補給コンテナを撃ち込む！",
+   "en": "Supply canisters are coming in behind the gate!",
+   "say": "もんの後ろに補給コンテナを撃ち込む！"
+  },
+  "st_hl_01_apron_gap": {
+   "speaker": "01",
+   "tags": "[urgent] [commanding]",
+   "ja": "奴らは砲弾を狙ってる。今が隙よ！行って、行って！",
+   "en": "They're going for the shells. That's our gap! Go, go!"
+  },
+  "st_hl_01_push_order": {
+   "speaker": "01",
+   "tags": "[firm] [commanding]",
+   "ja": "タカ一から四、私に続け。エプロンの光線級を叩く。五から八、西の群れは任せたわよ。全機、低く、速く。",
+   "en": "Taka One to Four, on me. We take the Laser-class on the apron. Five to Eight, the western group is yours. Everyone, low and fast.",
+   "say": "タカ、いちからよん、私に続け。エプロンのこうせんきゅうを叩く。ごからはち、西の群れは任せたわよ。全機、低く、速く。"
+  },
+  "st_hl_01_supply_gate": {
+   "speaker": "01",
+   "tags": "[urgent] [commanding]",
+   "ja": "一機ずつ下がって補給。残りは援護！門を空けるな！",
+   "en": "Fall back one at a time and restock. Everyone else, cover them! Don't leave the gate open!",
+   "say": "いっきずつ下がって補給。残りは援護！もんを空けるな！"
+  },
+  "st_hl_cp_redrop": {
+   "speaker": "CF",
+   "tags": "[urgent] [tense]",
+   "ja": "一斉射が全部焼かれた。艦隊がもう一度撃つ。今度は煙幕の下だ。",
+   "en": "They burned the whole salvo. The fleet's firing again, under smoke this time.",
+   "say": "いっせいしゃが全部焼かれた。艦隊がもう一度撃つ。今度は煙幕の下だ。"
+  },
+  "st_hl_cp_drop_failed": {
+   "speaker": "CF",
+   "tags": "[grim] [tense]",
+   "ja": "一発も届かなかった。今ある分でやるしかない。",
+   "en": "Nothing got through. You'll have to go on with what you've got."
+  },
+  "st_hl_01_drop_failed": {
+   "speaker": "01",
+   "tags": "[firm] [steady]",
+   "ja": "聞いたわね。弾は分け合って、一発も無駄にしないこと。",
+   "en": "You heard her. Share out what you've got, and make every round count."
+  },
+  "st_hl_02_hive1": {
+   "speaker": "02",
+   "tags": "[quiet] [scared]",
+   "ja": "…ハイヴに入って、生きて帰ってきた人って、いるんですか。",
+   "en": "...Has anyone ever gone into a Hive and come back out?"
+  },
+  "st_hl_03_hive1": {
+   "speaker": "03",
+   "tags": "[low] [grim]",
+   "ja": "少なくとも、俺たちは聞いたことがない。",
+   "en": "Not that anyone's ever told us."
+  },
+  "st_hl_01_hive1": {
+   "speaker": "01",
+   "tags": "[steady] [warm]",
+   "ja": "今日は入らない。私たちは、入る人たちのために扉を開けるだけ。",
+   "en": "We're not going in today. We're opening the door for the people who will."
+  },
+  "st_hl_bt_a_02": {
+   "speaker": "02",
+   "tags": "[quiet] [shaky]",
+   "ja": "出撃前に、遺書を書き直したんです。これで三回目です。",
+   "en": "I rewrote my will before we launched. That's the third time now.",
+   "say": "しゅつげきまえに、いしょをかきなおしたんです。これでさんかいめです。"
+  },
+  "st_hl_bt_a_03": {
+   "speaker": "03",
+   "tags": "[low] [grim]",
+   "ja": "三回も書くことが残ってるだけ、まだましだろ。あたしはもう書くのをやめたよ。",
+   "en": "At least you've still got something left to say. I stopped writing mine.",
+   "say": "さんかいもかくことがのこってるだけ、まだましだろ。あたしはもうかくのをやめたよ。"
+  },
+  "st_hl_bt_b_02": {
+   "speaker": "02",
+   "tags": "[quiet] [scared]",
+   "ja": "隊長は、怖くないんですか。",
+   "en": "Lead... aren't you scared?",
+   "say": "たいちょうは、こわくないんですか。"
+  },
+  "st_hl_bt_b_01": {
+   "speaker": "01",
+   "tags": "[steady] [tense]",
+   "ja": "怖いわよ。怖いと思わなくなったら、その時は私に言いなさい。そっちのほうが危ないから。",
+   "en": "Of course I'm scared. If you ever stop feeling it, come and tell me, because that's when you're in danger.",
+   "say": "こわいわよ。こわいとおもわなくなったら、そのときはわたしにいいなさい。そっちのほうがあぶないから。"
+  },
+  "st_hl_bt_c_02": {
+   "speaker": "02",
+   "tags": "[quiet] [nervous]",
+   "ja": "静かになると、余計に怖いです。",
+   "en": "It's even scarier when it goes quiet.",
+   "say": "しずかになると、よけいにこわいです。"
+  },
+  "st_hl_bt_c_03": {
+   "speaker": "03",
+   "tags": "[tense] [low]",
+   "ja": "分かるが、気を抜くなよ。あいつらが静かな時は、次に来る前触れだ。",
+   "en": "I know, but don't drop your guard. When they go quiet, it means there's more on the way.",
+   "say": "わかるが、きをぬくなよ。あいつらがしずかなときは、つぎにくるまえぶれだ。"
+  },
+  "st_hl_bt_d_03": {
+   "speaker": "03",
+   "tags": "[tense] [grim]",
+   "ja": "ハイヴの奥まで攻め込むなんて、正気の沙汰じゃねえぞ。それを、あたしたちがやるのか。",
+   "en": "Pushing this far up to a Hive is insane. And we're the ones doing it?",
+   "say": "はいぶのおくまでせめこむなんて、しょうきのさたじゃねえぞ。それを、あたしたちがやるのか。"
+  },
+  "st_hl_bt_d_01": {
+   "speaker": "01",
+   "tags": "[firm] [tense]",
+   "ja": "誰かが先へ進まなければ、何も変わらないでしょう。今は目の前のことに集中しなさい。",
+   "en": "Nothing changes unless somebody goes first. Now keep your mind on what's in front of you.",
+   "say": "だれかがさきへすすまなければ、なにもかわらないでしょう。いまはめのまえのことにしゅうちゅうしなさい。"
+  },
+  "st_hl_bt_e_02": {
+   "speaker": "02",
+   "tags": "[scared] [shaky]",
+   "ja": "光線級の下を飛ぶたびに、今度こそ終わりだって思ってしまうんです。",
+   "en": "Every time we fly under the Laser-class, I think this is the one that ends it.",
+   "say": "こうせんきゅうのしたをとぶたびに、こんどこそおわりだっておもってしまうんです。"
+  },
+  "st_hl_bt_e_03": {
+   "speaker": "03",
+   "tags": "[tense] [low]",
+   "ja": "みんなそう思ってるよ。それでも飛ぶしかねえんだ。",
+   "en": "We all think that. We fly anyway, there's nothing else for it.",
+   "say": "みんなそうおもってるよ。それでもとぶしかねえんだ。"
+  },
+  "st_hl_bt_f_02": {
+   "speaker": "02",
+   "tags": "[quiet] [shaken]",
+   "ja": "あのボートに乗ってた人たち、今朝、食堂で隣に座ってたんです。",
+   "en": "The people on that boat were sitting next to me in the mess this morning.",
+   "say": "あのぼーとにのってたひとたち、けさ、しょくどうでとなりにすわってたんです。"
+  },
+  "st_hl_bt_f_03": {
+   "speaker": "03",
+   "tags": "[low] [grim]",
+   "ja": "……名前は聞くな。知ってると、あとがきついぞ。",
+   "en": "...Don't go asking their names. It's harder afterwards if you know them.",
+   "say": "……なまえはきくな。しってると、あとがきついぞ。"
+  },
+  "st_hl_bt_g_03": {
+   "speaker": "03",
+   "tags": "[tense] [low]",
+   "ja": "整備の連中、今日は何機戻ってくるか賭けてたぞ。",
+   "en": "The ground crews were betting on how many of us come back today.",
+   "say": "せいびのれんちゅう、きょうはなんきもどってくるかかけてたぞ。"
+  },
+  "st_hl_bt_g_02": {
+   "speaker": "02",
+   "tags": "[scared] [nervous]",
+   "ja": "そんな……何機って言ってたんですか。",
+   "en": "They were...? How many did they say?",
+   "say": "そんな……なんきっていってたんですか。"
+  },
+  "st_hl_bt_g_03b": {
+   "speaker": "03",
+   "tags": "[grim] [low]",
+   "ja": "聞かなかったよ。あたしだって、そんなことは聞きたくねえ。",
+   "en": "I didn't ask. I don't want to hear that any more than you do.",
+   "say": "きかなかったよ。あたしだって、そんなことはききたくねえ。"
+  },
+  "st_hl_bt_h_02": {
+   "speaker": "02",
+   "tags": "[quiet] [scared]",
+   "ja": "あんな相手に、本当に勝てるんでしょうか。",
+   "en": "Can we really beat something like that?",
+   "say": "あんなあいてに、ほんとうにかてるんでしょうか。"
+  },
+  "st_hl_bt_h_01": {
+   "speaker": "01",
+   "tags": "[steady] [firm]",
+   "ja": "今日は今日を切り抜ければいいのよ。明日の心配は、生きて帰ってからにしなさい。",
+   "en": "We only have to get through today. Worry about tomorrow once you're back alive.",
+   "say": "きょうはきょうをきりぬければいいのよ。あしたのしんぱいは、いきてかえってからにしなさい。"
+  },
+  "st_hl_02_hive2": {
+   "speaker": "02",
+   "tags": "[quiet] [shaky]",
+   "ja": "あの下に何がいるのか、ずっと考えちゃうんです…",
+   "en": "I keep thinking about what's down there, under all of that..."
+  },
+  "st_hl_02_hive3": {
+   "speaker": "02",
+   "tags": "[awed] [scared]",
+   "ja": "大きすぎる…あんなのが、生きてるなんて…",
+   "en": "It's so big... how can something that big be alive?"
+  },
+  "st_hl_03_hive4": {
+   "speaker": "03",
+   "tags": "[tense] [low]",
+   "ja": "殺しても殺しても、あれがまた産むんだろ。",
+   "en": "Every one we kill, that thing just makes more. Doesn't it."
+  },
+  "st_hl_01_hive4": {
+   "speaker": "01",
+   "tags": "[firm]",
+   "ja": "なら、産むより速く殺すだけよ。",
+   "en": "Then we kill them faster than it makes them."
+  },
+  "st_hl_02_gate_look": {
+   "speaker": "02",
+   "tags": "[scared] [whisper]",
+   "ja": "地面が…中で何か、息をしてる…",
+   "en": "The ground... something in there is breathing..."
+  },
+  "st_hl_03_gate_look": {
+   "speaker": "03",
+   "tags": "[tense] [urgent]",
+   "ja": "中を見るな。自分の担当だけ見てろ！",
+   "en": "Don't look in there. Watch your own sector!"
+  },
+  "st_hl_cp_deck_hold": {
+   "speaker": "CF",
+   "tags": "[calm] [tense]",
+   "ja": "タカ小隊、発艦位置でそのまま待機。まず戦艦が崖を叩く。群れを削ってから、お前たちを出す。",
+   "en": "Taka Flight, hold on the pads. The battleships are going to work over the bluff first. We'll thin out the herd before we send you in.",
+   "say": "タカ小隊、はっかん位置でそのまま待機。まず戦艦ががけを叩く。群れを削ってから、お前たちを出す。"
+  },
+  "st_hl_cp_deck_a6": {
+   "speaker": "CF",
+   "tags": "[measured] [tense]",
+   "ja": "海神大隊、潜航開始。A-6が海底を歩いて浜へ向かう。お前たちのすぐ後ろから上がってくるぞ。",
+   "en": "The Wadatsumi battalion is going under. The A-6s are walking in along the seabed, and they'll come up onto the strand right behind you.",
+   "say": "わだつみ大隊、せんこう開始。エーシックスが海底を歩いて浜へ向かう。お前たちのすぐ後ろから上がってくるぞ。"
+  },
+  "st_hl_02_deck": {
+   "speaker": "02",
+   "tags": "[quiet] [nervous] [shaky]",
+   "ja": "…手の震えが止まらない。",
+   "en": "...My hands won't stop shaking."
+  },
+  "st_hl_01_deck": {
+   "speaker": "01",
+   "tags": "[steady] [warm] [firm]",
+   "ja": "震えててもいい。今は砲撃だけ見てなさい。出る時は一気に行くわよ。",
+   "en": "That's all right, let them shake. Just watch the guns. When we go, we go fast.",
+   "say": "ふるえててもいい。今は砲撃だけ見てなさい。出る時は一気に行くわよ。"
+  },
+  "st_hl_cp_deck_30": {
+   "speaker": "CF",
+   "tags": "[crisp] [urgent]",
+   "ja": "発艦まで三十秒。甲板要員、パッドから退避しろ。",
+   "en": "Thirty seconds to launch. Deck crews, clear the pads.",
+   "say": "はっかんまで三十秒。かんぱんよういん、パッドからたいひしろ。"
+  },
+  "st_hl_cp_a6_up": {
+   "speaker": "CF",
+   "tags": "[urgent] [relieved]",
+   "ja": "海神が浮上した！A-6が浜に上がってくる。上陸艇が着くまで、海神が浜を守るぞ！",
+   "en": "The Wadatsumi are surfacing! The A-6s are coming up onto the strand, and they'll hold it until the landing craft get in!",
+   "say": "わだつみが浮上した！エーシックスが浜に上がってくる。じょうりく艇が着くまで、わだつみが浜を守るぞ！"
+  },
+  "st_hl_cp_a6_posts": {
+   "speaker": "CF",
+   "tags": "[firm]",
+   "ja": "A-6、浜に展開した。これで海岸は押さえた。",
+   "en": "The A-6s have dug in on the strand. The beach is ours now.",
+   "say": "エーシックス、浜にてんかいした。これで海岸は押さえた。"
+  },
+  "st_hl_01_ceiling": {
+   "speaker": "01",
+   "tags": "[firm] [urgent]",
+   "ja": "光線級が平原から海を見てる。上がったら終わりよ。波をかすめて飛びなさい。",
+   "en": "The Laser-class out on the plain can see the water. Climb and you're dead. Skim the waves.",
+   "say": "こうせんきゅうが平原から海を見てる。上がったら終わりよ。波をかすめて飛びなさい。"
+  },
+  "st_hl_cp_beach": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "浜と崖の上にBETAを確認。上陸艇の第一波は数分後に着く。",
+   "en": "BETA on the strand and up on the bluff. The first landing craft are a few minutes out.",
+   "say": "浜とがけの上にベータを確認。じょうりく艇の第一波は数分後に着く。"
+  },
+  "st_hl_01_clear": {
+   "speaker": "01",
+   "tags": "[commanding] [urgent]",
+   "ja": "崖の上を制圧する！浜にいる奴も、ボートが来る前に片付けて！",
+   "en": "Clear the bluff top! Anything still on the beach, burn it off before the boats come in!",
+   "say": "がけの上を制圧する！浜にいる奴も、ボートが来る前に片付けて！"
+  },
+  "st_hl_cp_cleared": {
+   "speaker": "CF",
+   "tags": "[crisp]",
+   "ja": "崖の上は制圧した。艦隊は砲撃を前方の平原へ移す。上陸部隊が上がってくるぞ。",
+   "en": "The bluff top's clear. The fleet's lifting its fire onto the plain ahead of you, and the landing force is coming in now.",
+   "say": "がけの上は制圧した。艦隊は砲撃を前方の平原へ移す。じょうりく部隊が上がってくるぞ。"
+  },
+  "st_hl_cp_fob": {
+   "speaker": "CF",
+   "tags": "[crisp] [urgent]",
+   "ja": "タカ小隊、浜の前線基地で補給トラックが動いている。いったん戻って補給しろ。それから進撃だ。",
+   "en": "Taka Flight, the rig trucks are running at the FOB on the strand. Get back down there, rearm and refuel, and then we push.",
+   "say": "タカ小隊、はまのぜんせん基地でほきゅうトラックが動いている。いったん戻ってほきゅうしろ。それからしんげきだ。"
+  },
+  "st_hl_01_fob": {
+   "speaker": "01",
+   "tags": "[commanding] [urgent]",
+   "ja": "全機、前線基地へ戻って！順番に補給して、弾倉も燃料も満タンに。終わったらすぐ平原へ戻るわよ！",
+   "en": "Everyone back to the FOB! One at a time through the bays, full magazines and full tanks, then straight back up the plain!",
+   "say": "全機、ぜんせん基地へ戻って！順番にほきゅうして、だんそうも燃料も満タンに。終わったらすぐ平原へ戻るわよ！"
+  },
+  "st_hl_cp_fob_lost": {
+   "speaker": "CF",
+   "tags": "[urgent] [grim]",
+   "ja": "前線基地の補給トラックがやられた！代わりに艦隊が崖の上へキャニスターを撃ち込む。そっちで補給しろ！",
+   "en": "We've lost the FOB's rig trucks! The fleet's firing canisters onto the bluff instead, so restock from those!",
+   "say": "ぜんせん基地のほきゅうトラックがやられた！代わりにかんたいががけの上へキャニスターを撃ち込む。そっちでほきゅうしろ！"
+  },
+  "st_hl_cp_thinned": {
+   "speaker": "CF",
+   "tags": "[crisp] [relieved]",
+   "ja": "浜の敵はかなり減った、よくやった！艦隊は砲撃を前方の平原へ移す。上陸部隊が上がってくるぞ。",
+   "en": "That's thinned the beach out, good work! The fleet's lifting its fire onto the plain ahead of you, and the landing force is coming in now.",
+   "say": "浜のてきはかなり減った、よくやった！艦隊は砲撃を前方の平原へ移す。じょうりく部隊が上がってくるぞ。"
+  },
+  "st_hl_cp_sending": {
+   "speaker": "CF",
+   "tags": "[urgent] [tense]",
+   "ja": "もう待てない、上陸部隊を今送り込む！浜はまだ片付いていない。ボートを援護して、一緒に浜を確保しろ！",
+   "en": "We can't wait any longer, we're sending the landing force in now! The beach isn't clear yet, so cover the boats and secure it with them!",
+   "say": "もう待てない、じょうりく部隊を今送り込む！浜はまだ片付いていない。ボートをえんごして、一緒に浜を確保しろ！"
+  },
+  "st_hl_cp_fleet_apron": {
+   "speaker": "CF",
+   "tags": "[crisp] [urgent]",
+   "ja": "戦艦が砲撃をエプロンへ移す。光線級は砲弾を狙うはずだ。",
+   "en": "The battleships are shifting their fire onto the apron. The Laser-class will turn on the shells.",
+   "say": "戦艦が砲撃をエプロンへ移す。こうせんきゅうは砲弾を狙うはずだ。"
+  },
+  "st_hl_cp_fleet_lased": {
+   "speaker": "CF",
+   "tags": "[urgent] [tense]",
+   "ja": "艦隊がレーザー照射を受けている！沖の艦が焼かれている！各艦でダメコン中だ。お前たちは戦闘を続けろ！",
+   "en": "Laser fire on the fleet! They're burning the ships offshore! Damage control's on it, so you keep fighting!",
+   "say": "かんたいがレーザーしょうしゃを受けている！おきの艦が焼かれている！かくかんでダメコン中だ。お前たちは戦闘を続けろ！"
+  },
+  "st_hl_cp_fleet_crippled": {
+   "speaker": "CF",
+   "tags": "[urgent] [shaken]",
+   "ja": "艦が一隻やられた！艦首から艦尾まで燃えている…残りの艦隊はまだ撃ち続けている、止まるな！",
+   "en": "We've lost a ship out there, she's burning from bow to stern... The rest of the fleet is still firing, so don't stop!",
+   "say": "艦がいっせきやられた！かんしゅからかんびまで燃えている…残りのかんたいはまだ撃ち続けている、止まるな！"
+  },
+  "st_hl_cp_fleet_sunk": {
+   "speaker": "CF",
+   "tags": "[shaken] [urgent]",
+   "ja": "沈んでいく……くそ、沈んでいくぞ！全機、次の艦がやられる前に、あの重光線級を仕留めろ！",
+   "en": "She's going down... God, she's going down! All flights, kill that Heavy Laser-class before it takes another one!",
+   "say": "沈んでいく……くそ、沈んでいくぞ！全機、次の艦がやられる前に、あのじゅうこうせんきゅうを仕留めろ！"
+  },
+  "st_hl_cp_hl_fleet": {
+   "speaker": "CF",
+   "tags": "[urgent] [commanding]",
+   "ja": "西の高台に重光線級！艦隊を撃っている！タカ小隊、一番近いのはお前たちだ。射線の下にもぐって、戦艦がやられる前に潰せ！",
+   "en": "Heavy Laser-class on the high ground to the west, and it's firing on the fleet! Taka Flight, you're the closest. Get in under its line and kill it before it takes the battleships!",
+   "say": "西の高台にじゅうこうせんきゅう！かんたいを撃っている！タカ小隊、一番近いのはお前たちだ。しゃせんの下にもぐって、せんかんがやられる前に潰せ！"
+  },
+  "st_hl_01_posts": {
+   "speaker": "01",
+   "tags": "[commanding] [urgent]",
+   "ja": "防衛線に沿って散開！西、中央、東に分かれて！奴らはハイヴから平原をまっすぐ下りてくるわ。上陸艇には一匹も近づけないで！",
+   "en": "Spread out along the line! West, centre, east! They'll come straight down the plain from the Hive. Nothing gets through to the boats!",
+   "say": "防衛線に沿って散開！西、中央、東に分かれて！奴らはハイヴから平原をまっすぐ下りてくるわ。じょうりく艇には一匹も近づけないで！"
+  },
+  "st_hl_cp_wave1": {
+   "speaker": "CF",
+   "tags": "[crisp]",
+   "ja": "第一波、着岸。戦車小隊と装甲車が崖を上がる。",
+   "en": "First wave's on the beach. A tank platoon and the IFVs are coming up the bluff.",
+   "say": "第一波、着岸。戦車小隊と装甲車ががけを上がる。"
+  },
+  "st_hl_cp_craft_hit": {
+   "speaker": "CF",
+   "tags": "[urgent] [grim]",
+   "ja": "上陸艇が一隻やられた！浜で戦車が燃えている。第一波の戦力は半減した。",
+   "en": "We've lost a landing craft! Tanks burning on the strand. The first wave's down by half.",
+   "say": "じょうりく艇が一隻やられた！浜で戦車が燃えている。第一波の戦力は半減した。"
+  },
+  "st_hl_02_craft": {
+   "speaker": "02",
+   "tags": "[shaken]",
+   "ja": "あの人たち…上陸する前に…",
+   "en": "Those crews... they didn't even make it off the boat...",
+   "say": "あの人たち…じょうりくする前に…"
+  },
+  "st_hl_cp_wave2": {
+   "speaker": "CF",
+   "tags": "[crisp]",
+   "ja": "第二波、着岸。機甲部隊、崖の上へ。",
+   "en": "Second wave's ashore. More armour coming up onto the bluff.",
+   "say": "第二波、着岸。きこう部隊、がけの上へ。"
+  },
+  "st_hl_cp_wave3": {
+   "speaker": "CF",
+   "tags": "[crisp]",
+   "ja": "第三波、着岸。砲兵と補給車両が揚がる。もう少しだ。",
+   "en": "Third wave. The guns and the supply trucks are coming ashore. Nearly there.",
+   "say": "第三波、着岸。砲兵と補給車両があがる。もう少しだ。"
+  },
+  "st_hl_cp_guns": {
+   "speaker": "CF",
+   "tags": "[crisp] [pleased]",
+   "ja": "第三波が着岸した。ロケット砲と自走砲も揚がった。前進するときは、あれが援護する。",
+   "en": "Third wave, and they've brought rockets and self-propelled guns. They'll cover you when you push.",
+   "say": "第三波が着岸した。ロケット砲とじそうほうもあがった。前進するときは、あれが援護する。"
+  },
+  "st_hl_cp_contact": {
+   "speaker": "CF",
+   "tags": "[urgent] [shouting]",
+   "ja": "ハイヴ方向に動きあり。大きな群れが平原を下って橋頭堡に向かっている。",
+   "en": "Movement from the Hive. A big group's coming down the plain, heading for the beachhead.",
+   "say": "ハイヴ方向に動きあり。大きな群れが平原を下ってきょうとうほに向かっている。"
+  },
+  "st_hl_03_more": {
+   "speaker": "03",
+   "tags": "[strained] [shouting]",
+   "ja": "まだ来る…地面から次々に湧いてきやがる！",
+   "en": "There's more of them. They just keep pouring out of the ground!"
+  },
+  "st_hl_cp_dd": {
+   "speaker": "CF",
+   "tags": "[urgent] [shouting]",
+   "ja": "突撃級の横隊！砂煙の中から橋頭堡に突っ込んでくる！上陸艇が狙われるぞ！",
+   "en": "A line of Destroyer-class coming out of the dust, straight at the beachhead! They're going for the landing craft!",
+   "say": "突撃級のおうたい！砂煙の中からきょうとうほに突っ込んでくる！じょうりく艇が狙われるぞ！"
+  },
+  "st_hl_01_dd": {
+   "speaker": "01",
+   "tags": "[commanding] [shouting]",
+   "ja": "正面から受けるな！横に回って、脚と背中を撃ちなさい！ボートに届かせないで！",
+   "en": "Don't take them head-on! Get round their flanks and hit them in the legs and the back! Don't let them reach the boats!"
+  },
+  "st_hl_cp_hold30": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "あと三十秒。最後の車両が崖を上がっている。",
+   "en": "Thirty seconds. The last of the vehicles are coming up the bluff.",
+   "say": "あと三十秒。最後の車両ががけを上がっている。"
+  },
+  "st_hl_cp_ashore": {
+   "speaker": "CF",
+   "tags": "[tired] [relieved]",
+   "ja": "揚陸完了。機甲部隊が陣地を固めた。防衛線は陸軍が引き継ぐ。",
+   "en": "That's everything ashore. The armour's dug in, and the army has the line now.",
+   "say": "ようりく完了。きこう部隊が陣地を固めた。防衛線は陸軍が引き継ぐ。"
+  },
+  "st_hl_01_ashore": {
+   "speaker": "01",
+   "tags": "[breathing hard] [relieved]",
+   "ja": "…いい仕事だったわ、みんな。でも、まだ終わりじゃない。",
+   "en": "...Good work, everyone. But we're not done yet."
+  },
+  "st_hl_cp_supply": {
+   "speaker": "CF",
+   "tags": "[crisp]",
+   "ja": "艦隊が補給コンテナを撃ち込む。崖の上、線の後ろだ。光線級に気をつけろ、何発かは焼かれるぞ。",
+   "en": "The fleet's firing supply canisters in, onto the bluff top behind the line. Watch the Laser-class, they'll burn some of them on the way in.",
+   "say": "艦隊が補給コンテナを撃ち込む。がけの上、線の後ろだ。こうせんきゅうに気をつけろ、何発かは焼かれるぞ。"
+  },
+  "st_hl_01_supply": {
+   "speaker": "01",
+   "tags": "[calm]",
+   "ja": "一人ずつ補給して。弾倉と推進剤、満タンにしておきなさい。この先は長いわよ。",
+   "en": "Take turns at the canisters. Full magazines, full tanks. It's a long way in from here."
+  },
+  "st_hl_01_push": {
+   "speaker": "01",
+   "tags": "[determined]",
+   "ja": "全機、補給は済んだわね。次は奥へ進む。門まで一気に行くわよ。",
+   "en": "Everyone restocked? Good. Now we go in. All the way to the gate.",
+   "say": "全機、補給は済んだわね。次は奥へ進む。もんまで一気に行くわよ。"
+  },
+  "st_hl_03_push": {
+   "speaker": "03",
+   "tags": "[grim humour]",
+   "ja": "門ねえ…あの化け物の玄関口か。",
+   "en": "The gate, huh... the front door to that thing.",
+   "say": "もんねえ…あの化け物の玄関口か。"
+  },
+  "st_hl_cp_push": {
+   "speaker": "CF",
+   "tags": "[crisp] [urgent]",
+   "ja": "陸軍が後ろから上がってくる。エプロンの光線級はまだ生きている。天井は低いままだ。",
+   "en": "The army's moving up behind you. The Laser-class on the apron are still up, so the ceiling's still right on the floor.",
+   "say": "陸軍が後ろから上がってくる。エプロンのこうせんきゅうはまだ生きている。天井は低いままだ。"
+  },
+  "st_hl_01_lasers": {
+   "speaker": "01",
+   "tags": "[focused]",
+   "ja": "地形を使って。低く、回り込んで、撃つ時だけ顔を出すの。チャフも惜しまないで。",
+   "en": "Use the ground. Stay low, come round them, and only show yourself when you're shooting. Don't be stingy with the chaff."
+  },
+  "st_hl_cp_lz": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "西の平原に、もう一群の光線級を確認！左を警戒しろ！",
+   "en": "A second Laser-class group out west on the apron! Watch your left!",
+   "say": "西の平原に、もう一群のこうせんきゅうを確認！左を警戒しろ！"
+  },
+  "st_hl_cp_flank": {
+   "speaker": "CF",
+   "tags": "[urgent] [shouting]",
+   "ja": "西に戦車級の大群！陸軍の線の脇に回り込んでいる！",
+   "en": "A big mass of Tank-class out west! They're working round the side of the army's line!",
+   "say": "西にせんしゃきゅうの大群！陸軍の線の脇に回り込んでいる！"
+  },
+  "st_hl_02_flank": {
+   "speaker": "02",
+   "tags": "[urgent]",
+   "ja": "隊長、陸軍がやられます！戻りますか！？",
+   "en": "Lead, the army's going to get hit! Do we go back for them?!"
+  },
+  "st_hl_cp_ceiling": {
+   "speaker": "CF",
+   "tags": "[relieved]",
+   "ja": "光線級の全滅を確認した。これで高度を取れる。今のうちだ。",
+   "en": "Laser-class confirmed down. The ceiling's up. Use it while you've got it.",
+   "say": "こうせんきゅうの全滅を確認した。これで高度を取れる。今のうちだ。"
+  },
+  "st_hl_02_ceiling": {
+   "speaker": "02",
+   "tags": "[breathless] [excited]",
+   "ja": "空が…こんなに広かったんだ…！",
+   "en": "The sky... I'd forgotten how big it is!"
+  },
+  "st_hl_01_jump": {
+   "speaker": "01",
+   "tags": "[exhilarated] [commanding]",
+   "ja": "全機、跳ぶわよ！門まで一気に！",
+   "en": "All units, jump! Straight to the gate, all in one go!",
+   "say": "全機、とぶわよ！もんまで一気に！"
+  },
+  "st_hl_01_gate": {
+   "speaker": "01",
+   "tags": "[commanding] [urgent]",
+   "ja": "門の周りを片付ける！工兵が来るまで、ここを空けておくのよ！",
+   "en": "Clear round the gate! Keep it open until the engineers get here!",
+   "say": "もんの周りを片付ける！こうへいが来るまで、ここを空けておくのよ！"
+  },
+  "st_hl_cp_gate_front": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "門の周りに要撃級が固まっている。正面は守りが厚いぞ。",
+   "en": "Grappler-class packed round the gate. It's thick from the front.",
+   "say": "もんの周りにようげききゅうが固まっている。正面は守りが厚いぞ。"
+  },
+  "st_hl_cp_eng_coming": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "工兵はまだ戦車の後ろを移動中だ。到着するまで門を空けておけ！",
+   "en": "The engineers are still coming up behind the armour. Keep that gate open until they get there!",
+   "say": "こうへいはまだ戦車の後ろを移動中だ。とうちゃくするまでもんを空けておけ！"
+  },
+  "st_hl_cp_eng_lost": {
+   "speaker": "CF",
+   "tags": "[urgent] [grim]",
+   "ja": "工兵がやられた！第二班を前線から上げる。門を空けておけ！",
+   "en": "We've lost the engineer team! Another team is moving up from the line, so keep that gate open until they arrive!",
+   "say": "こうへいがやられた！第二班を前線から上げる。もんを空けておけ！"
+  },
+  "st_hl_cp_eng_second": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "第二班が門に着いた！最初からやり直しだ、持ちこたえろ！",
+   "en": "The second team has reached the gate! They have to start the whole job again, so hold on!",
+   "say": "第二班がもんに着いた！最初からやり直しだ、持ちこたえろ！"
+  },
+  "st_hl_cp_eng_none": {
+   "speaker": "CF",
+   "tags": "[urgent] [grim]",
+   "ja": "工兵は全滅だ！陸軍の工兵が徒歩で向かう。門を守り抜け！",
+   "en": "We've lost the last engineer team! Army sappers are going in on foot, so hold that gate until they get there!",
+   "say": "こうへいは全滅だ！陸軍のこうへいが徒歩で向かう。もんを守り抜け！"
+  },
+  "st_hl_cp_engineers": {
+   "speaker": "CF",
+   "tags": "[crisp] [urgent]",
+   "ja": "工兵が門に到着した。二分もらえれば突入路を標示できる。",
+   "en": "The engineers have reached the gate. Give them two minutes, and they'll mark a way inside!",
+   "say": "こうへいがもんにとうちゃくした。二分もらえればとつにゅうろをひょうじできる。"
+  },
+  "st_hl_01_engineers": {
+   "speaker": "01",
+   "tags": "[firm]",
+   "ja": "工兵には指一本触れさせない。全機、門の周りに！",
+   "en": "Nobody touches those engineers. All units, round the gate!",
+   "say": "こうへいには指一本触れさせない。全機、もんの周りに！"
+  },
+  "st_hl_cp_gate_contact": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "ハイヴから増援！門に向かってくる！",
+   "en": "More of them out of the Hive, heading for the gate!",
+   "say": "ハイヴから増援！もんに向かってくる！"
+  },
+  "st_hl_cp_counter": {
+   "speaker": "CF",
+   "tags": "[urgent] [shouting]",
+   "ja": "反撃だ！ハイヴが全力で押し返してくる！",
+   "en": "Counterattack! The Hive's throwing everything it has at you!"
+  },
+  "st_hl_03_counter": {
+   "speaker": "03",
+   "tags": "[shouting]",
+   "ja": "冗談じゃねえ…これ全部、あの穴から出てきたのかよ！",
+   "en": "You've got to be kidding me... all of that came out of that one hole?!"
+  },
+  "st_hl_cp_gate30": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "工兵、あと三十秒！",
+   "en": "Thirty seconds and the engineers are done!",
+   "say": "こうへい、あと三十秒！"
+  },
+  "st_hl_cp_done": {
+   "speaker": "CF",
+   "tags": "[relieved] [proud]",
+   "ja": "突入路、確保。門は陸軍が押さえた。タカ小隊、よくやった。第二段階はここから始まる。",
+   "en": "The way in is marked and the army has the gate. Well done, Taka Flight. Phase two starts from here.",
+   "say": "とつにゅうろ、確保。もんは陸軍が押さえた。タカ小隊、よくやった。第二段階はここから始まる。"
+  },
+  "st_hl_01_done": {
+   "speaker": "01",
+   "tags": "[tired] [quiet]",
+   "ja": "……ハイヴの入り口に、今、人間が立ってる。それだけで今日は十分よ。",
+   "en": "...People are standing at the mouth of a Hive. For today, that's enough."
+  },
+  "st_hl_02_done": {
+   "speaker": "02",
+   "tags": "[quiet] [uneasy]",
+   "ja": "…いつか、あの中に入るんですよね。",
+   "en": "...And someday someone's going to have to go down there, aren't they."
+  },
+  "st_hl_sh1_going_in": {
+   "speaker": "SH1",
+   "tags": "[calm] [professional]",
+   "ja": "CP、こちら紫電1。坑道入口に到達。紫電小隊、降下経路の偵察に入る。",
+   "v4_say": "CP、こちらしでんワン。坑道入口に到達。紫電小隊、降下経路の偵察に入る。",
+   "en": "CP, Shiden-1. We're at the drift mouth. Shiden Flight going in to scout the way down.",
+   "say": "シーピー、こちらしでんいち。こうどう入口にとうたつ。しでん小隊、こうかけいろのていさつに入る。"
+  },
+  "st_hl_sh1_lamps": {
+   "speaker": "SH1",
+   "tags": "[calm] [low]",
+   "ja": "ライト点灯。縦列を詰めろ。天井に注意。",
+   "en": "Lamps on. Tight column. Watch the roof.",
+   "say": "ライトてんとう。じゅうれつを詰めろ。てんじょうに注意。"
+  },
+  "st_hl_sh2_chamber": {
+   "speaker": "SH2",
+   "tags": "[quiet] [focused]",
+   "ja": "大空洞だ……支柱だらけ。動きなし。",
+   "en": "Big chamber... pillars everywhere. No movement.",
+   "say": "だいくうどうだ……しちゅうだらけ。うごきなし。"
+  },
+  "st_hl_sh3_moved": {
+   "speaker": "SH3",
+   "tags": "[uneasy] [whispering]",
+   "ja": "待て……何か動いた。天井か……？",
+   "en": "Wait... something moved. Up on the roof?",
+   "say": "待て……何か動いた。てんじょうか……？"
+  },
+  "st_hl_sh1_four": {
+   "speaker": "SH1",
+   "tags": "[alarmed] [shouting]",
+   "ja": "紫電4？　紫電4、応答しろ！　……4番機が消えた！",
+   "v4_say": "しでんフォー？　しでんフォー、応答しろ！　……4番機が消えた！",
+   "en": "Shiden-4? Shiden-4, respond! ...Four's gone!",
+   "say": "しでんよん？　しでんよん、おうとうしろ！　……よんばんきが消えた！"
+  },
+  "st_hl_sh2_where": {
+   "speaker": "SH2",
+   "tags": "[panicked] [screaming]",
+   "ja": "どこだ！？　どこにいる！？　見えない！",
+   "en": "Where is it?! Where is it?! I can't see it!",
+   "bed": "gunfire"
+  },
+  "st_hl_sh3_tank": {
+   "speaker": "SH3",
+   "tags": "[shouting over gunfire] [panicked] [fast] [out of breath] [screaming]",
+   "ja": "なんだあれっ！？　せ、戦車級――！？　でかすぎ――！",
+   "en": "What the hell is that?! Is that a Tank-class?! It's huge—",
+   "say": "なんだあれっ！？　せ、せんしゃきゅう――！？　でかすぎ――！",
+   "bed": "gunfire",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "salt": "5"
+  },
+  "st_hl_sh2_lost": {
+   "speaker": "SH2",
+   "tags": "[gasping] [panicked] [sobbing]",
+   "ja": "くそっ……見失った……速すぎる……嫌、嫌、来ないで――！ [screaming] [choking]",
+   "en": "Shit... I lost it... it's so fast... no, no, no—",
+   "bed": "gunfire"
+  },
+  "st_hl_sh1_cp": {
+   "speaker": "SH1",
+   "tags": "[shouting over gunfire] [panicked] [fast] [out of breath] [screaming]",
+   "ja": "CP！　CP！　紫電1！　全滅だ！　来る、来るっ――うわあああっ――",
+   "v4_say": "CP！　CP！　しでんワン！　全滅だ！　来る、来るっ――うわあああっ――",
+   "en": "CP! CP! Shiden-1! We're being wiped out! It's coming, it's coming—",
+   "say": "シーピー！　シーピー！　しでんいち！　ぜんめつだ！　来る、来るっ――うわあああっ――",
+   "bed": "gunfire",
+   "pace": 1.15,
+   "max_gap": 0.12,
+   "salt": "7"
+  },
+  "st_hl_cp_shiden": {
+   "speaker": "CF",
+   "tags": "[urgent] [tense]",
+   "ja": "紫電小隊、状況を報告！　紫電小隊！　……紫電1、応答しろ！",
+   "v4_say": "紫電小隊、状況を報告！　紫電小隊！　……しでんワン、応答しろ！",
+   "en": "Shiden Flight, report! Shiden Flight! ...Shiden-1, respond!",
+   "say": "しでん小隊、状況を報告！　しでん小隊！　……しでんいち、おうとうしろ！"
+  },
+  "st_hl_cp_taka_in": {
+   "speaker": "CF",
+   "tags": "[grim] [firm]",
+   "ja": "タカ小隊、紫電小隊が坑道内で通信途絶。進入して状況を確認しろ。ライト点灯。",
+   "en": "Taka Flight, Shiden's gone silent in the drift. Get in there and find out what happened. Lamps on.",
+   "say": "タカ小隊、しでん小隊がこうどう内でつうしんとぜつ。しんにゅうして状況を確認しろ。ライトてんとう。"
+  },
+  "st_hl_01_taka_in": {
+   "speaker": "01",
+   "tags": "[firm] [tense]",
+   "ja": "了解。タカ小隊、私に続け。坑道へ入る。",
+   "en": "Copy. Taka Flight, with me. Into the drift.",
+   "say": "了解。タカ小隊、私に続け。こうどうへ入る。"
+  },
+  "st_hl_03_what": {
+   "speaker": "03",
+   "tags": "[shaken] [quiet]",
+   "ja": "なんだよ、これ……何にやられたんだ？",
+   "en": "What the hell... what did this?"
+  },
+  "st_hl_02_bodies": {
+   "speaker": "02",
+   "tags": "[quiet] [uneasy]",
+   "ja": "死骸がない……BETAの。ひとつも。",
+   "en": "There's no bodies... of them, I mean. Not a single BETA.",
+   "say": "しがいがない……ベータの。ひとつも。"
+  },
+  "st_hl_01_tight": {
+   "speaker": "01",
+   "tags": "[low] [firm]",
+   "ja": "隊形を崩すな。ライトを全周に向けろ。",
+   "en": "Stay tight. Lamps on everything.",
+   "say": "たいけいを崩すな。ライトをぜんしゅうに向けろ。"
+  },
+  "st_hl_03_hear": {
+   "speaker": "03",
+   "tags": "[whispering] [scared]",
+   "ja": "今……何か聞こえなかった？",
+   "en": "Did you hear something...?"
+  },
+  "st_hl_02_not_soldier": {
+   "speaker": "02",
+   "tags": "[whispering] [tense]",
+   "ja": "……兵士級じゃない。",
+   "en": "...That's no Soldier-class.",
+   "say": "……へいしきゅうじゃない。"
+  },
+  "st_hl_02_on_four": {
+   "speaker": "02",
+   "tags": "[shouting] [panicked]",
+   "ja": "4番機に取りついた！　タカ4に取りついた！",
+   "en": "It's on Four! It's on Four!",
+   "say": "よんばんきに取りついた！　タカよんに取りついた！"
+  },
+  "st_hl_01_dead": {
+   "speaker": "01",
+   "tags": "[gasping] [shaken]",
+   "ja": "……死んだの？　……CP、こちらタカ1。紫電小隊は全滅。全四機。ここにいた何かにやられた……あんなBETA、見たことがない。",
+   "en": "...Is it dead? ...CP, Taka-1. Shiden Flight is gone. All four. Whatever was in here killed them... and it's nothing we've seen before.",
+   "say": "……死んだの？　……シーピー、こちらタカいち。しでん小隊はぜんめつ。ぜんよんき。ここにいた何かにやられた……あんなベータ、見たことがない。"
+  },
+  "st_hl_01_gone_deeper": {
+   "speaker": "01",
+   "tags": "[gasping]",
+   "ja": "奥へ逃げた……追うな！　誰も追うな！",
+   "en": "It's gone... deeper in. Nobody follow it!"
+  },
+  "st_hl_cp_pull_back": {
+   "speaker": "CF",
+   "tags": "[grim]",
+   "ja": "……了解、タカ1。門まで後退しろ。",
+   "en": "...Understood, Taka-1. Pull back to the gate.",
+   "say": "……了解、タカいち。もんまで後退しろ。"
+  },
+  "st_hl_01_rtb": {
+   "speaker": "01",
+   "tags": "[tired] [quiet]",
+   "ja": "全機、艦に戻るわよ。足場はできた。…それだけの価値があればいいけど。",
+   "en": "All units, back to the ship. We've given them a foothold. Let's hope it turns out to be worth it."
+  },
+  "st_hl_02_rtb": {
+   "speaker": "02",
+   "tags": "[quiet]",
+   "ja": "空母が見えた…帰れるんですね。",
+   "en": "I can see the carrier... we're actually going home."
+  },
+  "st_hl_cp_abort": {
+   "speaker": "CF",
+   "tags": "[stern] [grim]",
+   "ja": "タカ小隊、撤退を許可する。海へ出ろ。母艦へ戻れ。",
+   "en": "Taka Flight, you're cleared to withdraw. Get out over the water and back to the carrier."
+  },
+  "st_hl_cp_gate_wave": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "坑道に大きな動き！ハイヴから大群が上がってくる、門へまっすぐ向かってるぞ！",
+   "en": "Big movement in the drift! A whole wave's coming up out of the Hive, straight for the gate!",
+   "say": "こうどうに大きな動き！ハイヴから大群があがってくる、もんへまっすぐ向かってるぞ！"
+  },
+  "st_hl_cp_fort_gate": {
+   "speaker": "CF",
+   "tags": "[urgent]",
+   "ja": "タカ、ハイヴの東側から要塞級が出てきた！工兵に向かってまっすぐ進んでいる、止めろ！",
+   "en": "Taka, a Fort-class has come out of the east side of the Hive, and it's heading straight for the engineers! Stop it!",
+   "say": "タカ、ハイヴの東側からようさいきゅうが出てきた！こうへいに向かってまっすぐ進んでいる、止めろ！"
+  },
+  "st_hl_01_fort_gate": {
+   "speaker": "01",
+   "tags": "[firm]",
+   "ja": "タカ各機、続け！門に近づく前に仕留めるぞ！",
+   "en": "Taka, on me! We put it down before it gets anywhere near the gate!",
+   "say": "タカ各機、続け！もんに近づく前にしとめるぞ！"
+  },
+  "st_hl_cp_fort_down": {
+   "speaker": "CF",
+   "tags": "[crisp]",
+   "ja": "要塞級が倒れた！よくやった、門に戻れ！",
+   "en": "The Fort-class is down! Good work, now get back to that gate!",
+   "say": "ようさいきゅうが倒れた！よくやった、もんに戻れ！"
+  }
+ }
+}

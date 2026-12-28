@@ -1,0 +1,86 @@
+{
+ "models": "rooms/bedroom_dress_models.py",
+ "scale": 1.3,
+ "style_ref": [
+  470,
+  330,
+  384,
+  256
+ ],
+ "picture": "assets/lounge/hub_bedrooms/bedroom_04_dressed.png",
+ "about": "Bedroom 04 (music: talented but untidy - a practice corner, cables everywhere). tools/hub3d/dress.py.",
+ "new": [
+  {
+   "name": "amp",
+   "model": "amp",
+   "at": [
+    858,
+    742
+   ],
+   "rot": -10,
+   "prompt": "a small black guitar practice amp with a cloth grille and cream control panel, a coiled black instrument cable and two effects pedals (orange and green) on the floor, cables tangled"
+  },
+  {
+   "name": "music_stand",
+   "model": "music_stand",
+   "at": [
+    752,
+    606
+   ],
+   "rot": 10,
+   "prompt": "a black wire music stand standing on the floor in front of the desk, its solid black desk holding opaque white handwritten sheet music that hides what is behind it"
+  },
+  {
+   "name": "stool_music",
+   "model": "stool",
+   "at": [
+    706,
+    668
+   ],
+   "rot": 0,
+   "prompt": "a dented steel stool with a worn canvas pad, in front of the music stand"
+  },
+  {
+   "name": "blanket_bed",
+   "model": "draped_blanket",
+   "at": [
+    960,
+    560
+   ],
+   "over": true,
+   "params": {
+    "side": "w",
+    "w": 0.75,
+    "d": 0.8
+   },
+   "prompt": "a rumpled dusky-red blanket thrown back carelessly across the bed, hanging over its west side",
+   "on": [
+    962,
+    600,
+    0.5
+   ]
+  },
+  {
+   "name": "flyers",
+   "model": "flyers",
+   "on_wall": [
+    780,
+    405
+   ],
+   "wall": true,
+   "over": true,
+   "prompt": "concert flyers and a set list taped to the wall, overlapping, colourful"
+  },
+  {
+   "name": "headphones_desk",
+   "model": "headphones_desk",
+   "on_prop": "desk",
+   "at": [
+    690,
+    444
+   ],
+   "over": true,
+   "prompt": "big black studio headphones, a small portable recorder, a page of scribbled lyrics and a red mug full of guitar picks on the desk. The desk lamp casts a warm amber pool of light across the desk top: keep that warm glow on the desk and on these objects."
+  }
+ ]
+}

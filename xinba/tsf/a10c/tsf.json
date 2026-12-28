@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "id": "a10c",
+  "name": "A-10C Thunderbolt II",
+  "base": "f4",
+  "requires_tech": "xb_tsf_a10c",
+  "cockpit": "hide"
+}

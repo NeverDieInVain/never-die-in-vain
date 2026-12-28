@@ -1,0 +1,13 @@
+{
+	"_doc": "PROPS STYLE (graphics layer 3) comparison scenes: loaded only with -- --debug-scenes-file=res://tools/style/props_scenes.json --debug-scene=<id>, grabbed with --mstyle-cmp=DIR:T,...:props_classic+props_painterly (the same frozen moment in each), usually with a fixed --zonecam. Clear weather, no BETA. tools/style/props_shots.sh.",
+	"presets": [
+		{"id": "p_village", "name": "PROPS: NAKAMURA VILLAGE", "about": "Kitayama: standing in Nakamura (farmhouses, kura, sheds, the hall).", "zone": "kitayama", "start": "nakamura", "weather": "clear", "player": {"state": "ground", "invuln": true, "prey": false}, "view": "chase"},
+		{"id": "p_village_noe", "name": "PROPS: NOE INTO MINAMIDA", "about": "Kitayama: NOE toward Minamida village from the south, the chase view.", "zone": "kitayama", "start": {"x": 470, "z": 9900, "yaw": 0}, "weather": "clear", "player": {"state": "noe", "speed": 60, "invuln": true, "prey": false}, "view": "chase"},
+		{"id": "p_airfield", "name": "PROPS: THE AIRFIELD", "about": "Kitayama: the airfield's launch pad, the hangars, tower and huts.", "zone": "kitayama", "start": "pad", "weather": "clear", "player": {"state": "ground", "invuln": true, "prey": false}, "view": "chase"},
+		{"id": "p_corridor", "name": "PROPS: THE CORRIDOR'S WORKS", "about": "The corridor: beside the highway south of the industrial district (chimneys, warehouses, tanks, the telegraph line).", "start": {"road_z": 6900, "off": 60, "yaw": 0}, "weather": "clear", "player": {"state": "ground", "invuln": true, "prey": false}, "view": "chase"},
+		{"id": "p_shrine", "name": "PROPS: THE SHRINE ABOVE KAMIYAMA", "about": "Kitayama: the shrine and its torii at the forest edge above Kamiyama.", "zone": "kitayama", "start": {"x": 1300, "z": 4200, "yaw": 0}, "weather": "clear", "player": {"state": "ground", "invuln": true, "prey": false}, "view": "chase"},
+		{"id": "p_bridge", "name": "PROPS: THE KITAGAWA BRIDGE", "about": "Kitayama: the road bridge over the Kitagawa south of Kamiyama.", "zone": "kitayama", "start": {"x": 950, "z": 5700, "yaw": 0}, "weather": "clear", "player": {"state": "ground", "invuln": true, "prey": false}, "view": "chase"},
+		{"id": "p_pylons", "name": "PROPS: THE POWER LINE", "about": "Kitayama: the pylon line east of the river.", "zone": "kitayama", "start": {"x": 2050, "z": 5200, "yaw": 0}, "weather": "clear", "player": {"state": "ground", "invuln": true, "prey": false}, "view": "chase"},
+		{"id": "p_still", "name": "PROPS: KITAYAMA (FIXED CAMERAS)", "about": "Kitayama: standing on the main road: for --zonecam views.", "zone": "kitayama", "start": {"x": 3650, "z": 13700, "yaw": 0}, "weather": "clear", "player": {"state": "ground", "invuln": true, "prey": false}, "view": "chase"}
+	]
+}

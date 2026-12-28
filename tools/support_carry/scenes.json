@@ -1,0 +1,3469 @@
+{
+ "presets": [
+  {
+   "id": "support_carry_two",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: TWO",
+   "about": "Two carriers, one jump unit gone.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_one",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: ONE",
+   "about": "One carrier.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_flat",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: FLAT",
+   "about": "Two carriers, tanks dry.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 1.0,
+     "do": "support_carry_fuel",
+     "v": 0
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_flat_one",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: FLAT_ONE",
+   "about": "One carrier, tanks dry.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 1.0,
+     "do": "support_carry_fuel",
+     "v": 0
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_lost",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: LOST",
+   "about": "A carrier loses a jump unit at 20 s.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "break",
+     "who": "wing:2",
+     "part": "l_jump"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_letgo",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: LETGO",
+   "about": "Let go at 20 s.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_go"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_waveoff",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: WAVEOFF",
+   "about": "Waved off while they come.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 3,
+     "do": "support_carry_go"
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_home",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: HOME",
+   "about": "Home 900 m off.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      900
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_swarm",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: SWARM",
+   "about": "Tank-class all round on the way.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 120,
+     "at": [
+      0,
+      450
+     ],
+     "spread": 120
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_laser",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: LASER",
+   "about": "Laser-class 700 m off the route: the carry stays under their ceiling.",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [
+    {
+     "kind": "laser",
+     "count": 6,
+     "at": [
+      700,
+      2000
+     ],
+     "spread": 60
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_doomed",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: DOOMED",
+   "about": "The second jump unit goes at 12 s.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 12,
+     "do": "break",
+     "who": "me",
+     "part": "r_jump"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_guest",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: GUEST",
+   "about": "Co-op (tools/mp_test.sh): the host sends them for its first guest.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 2,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 14,
+     "do": "support_carry",
+     "who": "guest",
+     "home": [
+      0,
+      3000
+     ]
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_latch",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: LATCH",
+   "about": "Three Tank-class get onto a carrier at 12 s.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 120,
+     "at": [
+      0,
+      450
+     ],
+     "spread": 120
+    }
+   ],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 12,
+     "do": "latch",
+     "who": "wing:2",
+     "n": 3
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_sd",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: SD",
+   "about": "You self-destruct at 14 s, hauled.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 14,
+     "do": "sd",
+     "who": "me"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_killed",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: KILLED",
+   "about": "You die at 14 s, hauled.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 14,
+     "do": "support_carry_do",
+     "what": "kill",
+     "who": "me"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_wingdies",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: WINGDIES",
+   "about": "A carrier dies at 14 s.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 14,
+     "do": "support_carry_do",
+     "what": "kill",
+     "who": "wing:2"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 24,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "fire_l"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 27,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "fire_r"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_busy",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: BUSY",
+   "about": "01 on a supply trip, 02 rescuing: only 03 comes.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 2,
+     "at": [
+      -90,
+      -40
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      120,
+      -80
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 1.5,
+     "do": "support_carry_do",
+     "what": "rearm",
+     "who": "wing:1"
+    },
+    {
+     "t": 1.5,
+     "do": "support_carry_do",
+     "what": "rescue",
+     "who": "wing:2"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_follow",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: FOLLOW",
+   "about": "The lead's order follow, then a carry, let go at 20 s: the order's taken up again.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 2,
+     "at": [
+      -90,
+      -40
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      120,
+      -80
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 1.5,
+     "do": "support_carry_do",
+     "what": "order",
+     "order": "follow"
+    },
+    {
+     "t": 7,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 8.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 12,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 16,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_go"
+    },
+    {
+     "t": 22,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 24,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "fire_l"
+    },
+    {
+     "t": 26,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 27,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "fire_r"
+    },
+    {
+     "t": 32,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 36,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_defend",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: DEFEND",
+   "about": "The lead's order defend, then a carry, let go at 20 s: the order's taken up again.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 2,
+     "at": [
+      -90,
+      -40
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      120,
+      -80
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 1.5,
+     "do": "support_carry_do",
+     "what": "order",
+     "order": "defend"
+    },
+    {
+     "t": 7,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 8.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 12,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 16,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_go"
+    },
+    {
+     "t": 22,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 24,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "fire_l"
+    },
+    {
+     "t": 26,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 27,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "fire_r"
+    },
+    {
+     "t": 32,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 36,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_fire",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: FIRE",
+   "about": "One carrier on the right: the left gun fires, the right doesn't, H and 5 do nothing.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "fire_l"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 12,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "fire_r"
+    },
+    {
+     "t": 14,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "sword"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 16,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "fire_r"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_go"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 24,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "fire_l"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 27,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "fire_r"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_city",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: CITY",
+   "about": "KUNIHARA's avenue, home 2.5 km through the city: over or round every building.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      2500
+     ]
+    },
+    {
+     "t": 5,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 55,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase",
+   "zone": "kunihara",
+   "weather": "clear",
+   "mute_lasers": true,
+   "start": {
+    "x": 190.0,
+    "z": 1740.0,
+    "yaw": 9.0
+   }
+  },
+  {
+   "id": "support_carry_city_low",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: CITY_LOW",
+   "about": "The same with the wing held under 12 m, as under a laser's sight: by the streets.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 1,
+     "do": "wingcap",
+     "m": 12
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      300,
+      1500
+     ]
+    },
+    {
+     "t": 5,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 55,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase",
+   "zone": "kunihara",
+   "weather": "clear",
+   "mute_lasers": true,
+   "start": {
+    "x": 190.0,
+    "z": 1740.0,
+    "yaw": 9.0
+   }
+  },
+  {
+   "id": "support_carry_city_lab",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: CITY_LAB",
+   "about": "CITY LAB, home through downtown, under 12 m.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 1,
+     "do": "wingcap",
+     "m": 12
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      660
+     ]
+    },
+    {
+     "t": 5,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 55,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase",
+   "zone": "city_lab",
+   "weather": "clear",
+   "mute_lasers": true,
+   "start": {
+    "x": 330,
+    "z": 65,
+    "yaw": 90
+   }
+  },
+  {
+   "id": "support_carry_look2",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: LOOK2",
+   "about": "The pose written to a .glb (tools/blender/carry_look.py).",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false,
+    "pylons": "bare"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ],
+     "pylons": "bare"
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ],
+     "pylons": "bare"
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 14.0,
+     "do": "support_carry_glb",
+     "name": "look2"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_look1",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: LOOK1",
+   "about": "The pose written to a .glb (tools/blender/carry_look.py).",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false,
+    "pylons": "bare"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ],
+     "pylons": "bare"
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 14.0,
+     "do": "support_carry_glb",
+     "name": "look1"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_look_hurt",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: LOOK_HURT",
+   "about": "The pose written to a .glb (tools/blender/carry_look.py).",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false,
+    "pylons": "bare"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ],
+     "pylons": "bare"
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ],
+     "pylons": "bare"
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 1.0,
+     "do": "break",
+     "who": "me",
+     "part": "r_arm"
+    },
+    {
+     "t": 1.0,
+     "do": "break",
+     "who": "me",
+     "part": "l_leg"
+    },
+    {
+     "t": 14,
+     "do": "support_carry_glb",
+     "name": "look_hurt"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_look_down",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: LOOK_DOWN",
+   "about": "The pose written to a .glb (tools/blender/carry_look.py).",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false,
+    "pylons": "bare"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ],
+     "pylons": "bare"
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ],
+     "pylons": "bare"
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      500
+     ]
+    },
+    {
+     "t": 8,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 9,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 11,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 12,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 13,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 14,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 16,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 17,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 18,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 19,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 21,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 22,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 23,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 24,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 26,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 27,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 28,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 29,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 31,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 9.0,
+     "do": "support_carry_glb",
+     "name": "look_down_up"
+    },
+    {
+     "t": 24.0,
+     "do": "support_carry_glb",
+     "name": "look_down"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_shots_two",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: PICTURES, TWO",
+   "about": "From behind, the front, the side and three quarters. --carry-pose=old: the poses before 2026-12-22.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false,
+    "pylons": "bare"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ],
+     "pylons": "bare"
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ],
+     "pylons": "bare"
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 14.0,
+     "do": "support_carry_shot",
+     "name": "two_back",
+     "from": [
+      -3,
+      14,
+      34
+     ],
+     "look": [
+      0,
+      9,
+      0
+     ],
+     "fov": 42
+    },
+    {
+     "t": 15.0,
+     "do": "support_carry_shot",
+     "name": "two_front",
+     "from": [
+      3,
+      11,
+      -36
+     ],
+     "look": [
+      0,
+      9,
+      0
+     ],
+     "fov": 42
+    },
+    {
+     "t": 16.0,
+     "do": "support_carry_shot",
+     "name": "two_side",
+     "from": [
+      38,
+      11,
+      -2
+     ],
+     "look": [
+      0,
+      9,
+      0
+     ],
+     "fov": 42
+    },
+    {
+     "t": 17.0,
+     "do": "support_carry_shot",
+     "name": "two_quarter",
+     "from": [
+      -26,
+      15,
+      -26
+     ],
+     "look": [
+      0,
+      9,
+      0
+     ],
+     "fov": 42
+    },
+    {
+     "t": 18.0,
+     "do": "support_carry_shot",
+     "name": "two_backq",
+     "from": [
+      24,
+      17,
+      26
+     ],
+     "look": [
+      0,
+      9,
+      0
+     ],
+     "fov": 42
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_shots_one",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: PICTURES, ONE",
+   "about": "From behind, the front, the side and three quarters. --carry-pose=old: the poses before 2026-12-22.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false,
+    "pylons": "bare"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ],
+     "pylons": "bare"
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 14.0,
+     "do": "support_carry_shot",
+     "name": "one_back",
+     "from": [
+      -3,
+      14,
+      34
+     ],
+     "look": [
+      0,
+      9,
+      0
+     ],
+     "fov": 42
+    },
+    {
+     "t": 15.0,
+     "do": "support_carry_shot",
+     "name": "one_front",
+     "from": [
+      3,
+      11,
+      -36
+     ],
+     "look": [
+      0,
+      9,
+      0
+     ],
+     "fov": 42
+    },
+    {
+     "t": 16.0,
+     "do": "support_carry_shot",
+     "name": "one_side",
+     "from": [
+      38,
+      11,
+      -2
+     ],
+     "look": [
+      0,
+      9,
+      0
+     ],
+     "fov": 42
+    },
+    {
+     "t": 17.0,
+     "do": "support_carry_shot",
+     "name": "one_quarter",
+     "from": [
+      -26,
+      15,
+      -26
+     ],
+     "look": [
+      0,
+      9,
+      0
+     ],
+     "fov": 42
+    },
+    {
+     "t": 18.0,
+     "do": "support_carry_shot",
+     "name": "one_backq",
+     "from": [
+      24,
+      17,
+      26
+     ],
+     "look": [
+      0,
+      9,
+      0
+     ],
+     "fov": 42
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_eject",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: EJECT",
+   "about": "You eject at 14 s, hauled.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 13,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 14,
+     "do": "sd",
+     "who": "me"
+    },
+    {
+     "t": 16,
+     "do": "eject",
+     "who": "me"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 17,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_eject_legs",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: EJECT LEGS",
+   "about": "You eject at 14 s, hauled.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 13,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 13,
+     "do": "break",
+     "who": "me",
+     "part": "l_leg"
+    },
+    {
+     "t": 13,
+     "do": "break",
+     "who": "me",
+     "part": "r_leg"
+    },
+    {
+     "t": 16,
+     "do": "eject",
+     "who": "me"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 17,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_busy_rescue",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: BUSY RESCUE",
+   "about": "01 on a supply trip, 02 rescuing: only 03 comes.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 2,
+     "at": [
+      -90,
+      -40
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      120,
+      -80
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 1.0,
+     "do": "down",
+     "who": "wing:1",
+     "no_panic": true
+    },
+    {
+     "t": 1.2,
+     "do": "support_carry_do",
+     "what": "ask_when",
+     "role": "rescue"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 28,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 36,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_busy_pod",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: BUSY POD",
+   "about": "01 on a supply trip, 02 rescuing: only 03 comes.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 2,
+     "at": [
+      -90,
+      -40
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      120,
+      -80
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 1.5,
+     "do": "eject",
+     "who": "wing:2"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry_do",
+     "what": "ask_when",
+     "role": "pod"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 28,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 36,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 7.5,
+     "do": "pod_grab",
+     "who": "wing:3",
+     "pod": "wing:2"
+    },
+    {
+     "t": 8.2,
+     "do": "pod_grab",
+     "who": "wing:3",
+     "pod": "wing:2"
+    },
+    {
+     "t": 9.0,
+     "do": "pod_grab",
+     "who": "wing:3",
+     "pod": "wing:2"
+    },
+    {
+     "t": 9.6,
+     "do": "pod_grab",
+     "who": "wing:3",
+     "pod": "wing:2"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_none",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: NONE (THE COST WITHOUT ONE)",
+   "about": "Two carriers, one jump unit gone.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 6,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 10,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 15,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 20,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 25,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 30,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 35,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 40,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 45,
+     "do": "support_carry_log"
+    },
+    {
+     "t": 50,
+     "do": "support_carry_log"
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_guest_wheel",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: A GUEST FROM ITS OWN WHEEL",
+   "about": "Co-op (tools/mp_test.sh): the host sends them for its first guest.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false
+   },
+   "wing": [
+    {
+     "slot": 1,
+     "at": [
+      60,
+      -60
+     ]
+    },
+    {
+     "slot": 2,
+     "at": [
+      -90,
+      -40
+     ]
+    }
+   ],
+   "beta": [],
+   "triggers": [],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_shots_down",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: THE HOVER AND THE SET-DOWN",
+   "about": "From behind, the front, the side and three quarters. --carry-pose=old: the poses before 2026-12-22.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false,
+    "pylons": "bare"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ],
+     "pylons": "bare"
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ],
+     "pylons": "bare"
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      500
+     ]
+    },
+    {
+     "t": 10.5,
+     "do": "support_carry_shot",
+     "name": "hover_front",
+     "from": [
+      8,
+      11,
+      -36
+     ],
+     "look": [
+      0,
+      8,
+      0
+     ],
+     "fov": 42
+    },
+    {
+     "t": 22.0,
+     "do": "support_carry_shot",
+     "name": "down_1",
+     "from": [
+      14,
+      9,
+      -34
+     ],
+     "look": [
+      0,
+      8,
+      0
+     ],
+     "fov": 42
+    },
+    {
+     "t": 23.2,
+     "do": "support_carry_shot",
+     "name": "down_2",
+     "from": [
+      14,
+      9,
+      -34
+     ],
+     "look": [
+      0,
+      8,
+      0
+     ],
+     "fov": 42
+    },
+    {
+     "t": 24.3,
+     "do": "support_carry_shot",
+     "name": "down_3",
+     "from": [
+      14,
+      9,
+      -34
+     ],
+     "look": [
+      0,
+      8,
+      0
+     ],
+     "fov": 42
+    },
+    {
+     "t": 25.4,
+     "do": "support_carry_shot",
+     "name": "down_4_apart",
+     "from": [
+      14,
+      9,
+      -34
+     ],
+     "look": [
+      0,
+      8,
+      0
+     ],
+     "fov": 42
+    }
+   ],
+   "view": "chase"
+  },
+  {
+   "id": "support_carry_fp_two",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: FROM THE COCKPIT, TWO",
+   "about": "From behind, the front, the side and three quarters. --carry-pose=old: the poses before 2026-12-22.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false,
+    "pylons": "bare"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ],
+     "pylons": "bare"
+    },
+    {
+     "slot": 3,
+     "at": [
+      -90,
+      -40
+     ],
+     "pylons": "bare"
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 12,
+     "do": "support_carry_do",
+     "what": "look",
+     "yaw": 0,
+     "pitch": 0
+    },
+    {
+     "t": 14,
+     "do": "shot",
+     "name": "fp_two_ahead"
+    },
+    {
+     "t": 14.2,
+     "do": "support_carry_do",
+     "what": "look",
+     "yaw": -55,
+     "pitch": 0
+    },
+    {
+     "t": 15.4,
+     "do": "shot",
+     "name": "fp_two_right"
+    },
+    {
+     "t": 15.6,
+     "do": "support_carry_do",
+     "what": "look",
+     "yaw": 55,
+     "pitch": 0
+    },
+    {
+     "t": 16.8,
+     "do": "shot",
+     "name": "fp_two_left"
+    },
+    {
+     "t": 17,
+     "do": "support_carry_do",
+     "what": "look",
+     "yaw": 0,
+     "pitch": 0
+    },
+    {
+     "t": 18,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "fire_l",
+     "s": 1.6
+    },
+    {
+     "t": 19,
+     "do": "shot",
+     "name": "fp_two_fire_l"
+    },
+    {
+     "t": 20.5,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "fire_r",
+     "s": 1.0
+    },
+    {
+     "t": 21,
+     "do": "shot",
+     "name": "fp_two_fire_r"
+    },
+    {
+     "t": 22,
+     "do": "support_carry_do",
+     "what": "look",
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "view": "cockpit"
+  },
+  {
+   "id": "support_carry_fp_one",
+   "category": "WINGMATES",
+   "sub": "PODS & RESCUE",
+   "name": "SUPPORT CARRY: FROM THE COCKPIT, ONE",
+   "about": "From behind, the front, the side and three quarters. --carry-pose=old: the poses before 2026-12-22.",
+   "player": {
+    "state": "ground",
+    "invuln": false,
+    "prey": false,
+    "pylons": "bare"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      60,
+      -60
+     ],
+     "pylons": "bare"
+    }
+   ],
+   "beta": [],
+   "triggers": [
+    {
+     "t": 0.5,
+     "do": "break",
+     "who": "me",
+     "part": "l_jump"
+    },
+    {
+     "t": 2.0,
+     "do": "support_carry",
+     "home": [
+      0,
+      3000
+     ]
+    },
+    {
+     "t": 12,
+     "do": "support_carry_do",
+     "what": "look",
+     "yaw": 0,
+     "pitch": 0
+    },
+    {
+     "t": 14,
+     "do": "shot",
+     "name": "fp_one_ahead"
+    },
+    {
+     "t": 14.2,
+     "do": "support_carry_do",
+     "what": "look",
+     "yaw": -55,
+     "pitch": 0
+    },
+    {
+     "t": 15.4,
+     "do": "shot",
+     "name": "fp_one_right"
+    },
+    {
+     "t": 15.6,
+     "do": "support_carry_do",
+     "what": "look",
+     "yaw": 55,
+     "pitch": 0
+    },
+    {
+     "t": 16.8,
+     "do": "shot",
+     "name": "fp_one_left"
+    },
+    {
+     "t": 17,
+     "do": "support_carry_do",
+     "what": "look",
+     "yaw": 0,
+     "pitch": 0
+    },
+    {
+     "t": 18,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "fire_l",
+     "s": 1.6
+    },
+    {
+     "t": 19,
+     "do": "shot",
+     "name": "fp_one_fire_l"
+    },
+    {
+     "t": 20.5,
+     "do": "support_carry_do",
+     "what": "press",
+     "key": "fire_r",
+     "s": 1.0
+    },
+    {
+     "t": 21,
+     "do": "shot",
+     "name": "fp_one_fire_r"
+    },
+    {
+     "t": 22,
+     "do": "support_carry_do",
+     "what": "look",
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "view": "cockpit"
+  }
+ ]
+}

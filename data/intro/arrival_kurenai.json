@@ -1,0 +1,43 @@
+{
+ "_doc": "The intro (scripts/intro.gd): arrival_kurenai. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "The officer waiting in the corridor is younger than you expected, in a pilot's hardsuit with a captain's bars. She has been watching you since the door opened."
+  },
+  {
+   "who": "kurenai",
+   "en": "You must be the transfer from Tsuiki. You're late. That's the bus's fault, not yours, so I'll let it go. Papers.",
+   "ja": "築城からの転属ね。遅刻よ。バスのせいであなたのせいじゃないから、今回は見逃してあげる。書類を。",
+   "vo": "in_arrival_kurenai_01",
+   "v4_tag": "[wry]"
+  },
+  {
+   "choice": [
+    {
+     "en": "(Salute, then hand them over.)",
+     "ja": "（敬礼してから渡す）",
+     "then": [
+      {
+       "who": "kurenai",
+       "en": "Good salute. Someone in Kyushu taught you properly. Let's see.",
+       "ja": "いい敬礼ね。九州の教官はちゃんと教えたみたい。見せて。",
+       "vo": "in_arrival_kurenai_02"
+      }
+     ]
+    },
+    {
+     "en": "(Hand them over.)",
+     "ja": "（書類を渡す）",
+     "then": [
+      {
+       "who": "kurenai",
+       "en": "Thank you. Next time, a salute first. You're on a frontline base now; we like the little things done right here.",
+       "ja": "ありがとう。次からは先に敬礼。ここは前線基地よ。小さなことほど、ちゃんとやるの。",
+       "vo": "in_arrival_kurenai_03"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

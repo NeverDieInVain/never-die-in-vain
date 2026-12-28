@@ -1,0 +1,15 @@
+{
+	"format": "ndiv.variant.1",
+	"title": "THE SEAWALL: HOLD OUT 15:00",
+	"base": "seawall",
+	"zone": "seawall",
+	"grade": "B",
+	"seed": "fresh",
+	"changes": {
+		"breach": false,
+		"hold_s": 900.0,
+		"endless": true,
+		"lasers": false,
+		"forts": false
+	}
+}

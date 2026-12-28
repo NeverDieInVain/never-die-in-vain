@@ -1,0 +1,522 @@
+{
+ "stage": "exit",
+ "id": "delayed",
+ "name": "BOMBERS DELAYED - HOLD THE LINE",
+ "about": "Briefed as the bombing run. The hunt done, CP: the strike package is held up (refuelling): back to the line and hold it, three more minutes, while the BETA keep coming (the corps guns firing on each wave as it comes, where the roll has guns). With 40 s on the clock the package may slip once more (a seeded even chance: two more minutes, a third wave). Then the bombers, at last: the same payoff as on time (the whole valley carpeted, the waves on the line swept but what's fighting you). Dry on the line: recalled, the bombers come all the same. A relief flight is on its way (relief.json's timed_hold) and the guns put two supply canisters onto the flight early in the hold where the roll has guns (the Developer's LASERJAGD report 2026-10-25 #9).",
+ "threat": 2,
+ "weight": {
+  "hard": 1,
+  "harder": 3,
+  "brutal": 2
+ },
+ "excludes": [
+  "extra:help"
+ ],
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:front.hold"
+ },
+ "facts": [
+  {
+   "en": "EXIT: BOMBING RUN",
+   "ja": "離脱：爆撃",
+   "when": "brief"
+  },
+  {
+   "en": "BOMBERS DELAYED - HOLD THE LINE",
+   "ja": "爆撃隊遅延：防衛線を維持",
+   "when": "beat:exit_dl"
+  },
+  {
+   "en": "THE BOMBERS SLIPPED AGAIN",
+   "ja": "爆撃隊、再遅延",
+   "when": "beat:exit_dl_slip"
+  }
+ ],
+ "formations": [
+  {
+   "group": "hold_wave",
+   "at": "role:front.assault_far",
+   "rx": 420.0,
+   "rz": 160.0,
+   "count": 420,
+   "asleep": true,
+   "drift": 0.0,
+   "assault": true,
+   "assault_speed": 16.0,
+   "mix": {
+    "tank": 0.55,
+    "warrior": 0.28,
+    "grappler": 0.1,
+    "destroyer": 0.07
+   }
+  },
+  {
+   "group": "hold_wave2",
+   "at": "role:front.assault",
+   "rx": 380.0,
+   "rz": 150.0,
+   "count": 320,
+   "asleep": true,
+   "drift": 0.0,
+   "assault": true,
+   "assault_speed": 18.0,
+   "mix": {
+    "tank": 0.5,
+    "warrior": 0.3,
+    "grappler": 0.12,
+    "destroyer": 0.08
+   }
+  },
+  {
+   "group": "hold_wave3",
+   "at": "role:front.assault_far",
+   "rx": 400.0,
+   "rz": 150.0,
+   "count": 300,
+   "asleep": true,
+   "drift": 0.0,
+   "assault": true,
+   "assault_speed": 18.0,
+   "mix": {
+    "tank": 0.5,
+    "warrior": 0.3,
+    "grappler": 0.12,
+    "destroyer": 0.08
+   }
+  }
+ ],
+ "carpet_sweep": [
+  "hold_wave",
+  "hold_wave2",
+  "hold_wave3"
+ ],
+ "with": {
+  "arty:none": {
+   "strip_cues": [
+    "line_guns",
+    "say:st_sj_fd_line",
+    "supply_drop"
+   ]
+  }
+ },
+ "briefing": [
+  {
+   "line": "sj_b_bomb",
+   "title": "EXIT - THE BOMBING RUN",
+   "chip": 5,
+   "cam": {
+    "fit": [
+     "role:nest.sector",
+     "role:exit.safe_line"
+    ],
+    "pad": 1500
+   },
+   "do": [
+    {
+     "t": "route",
+     "id": "out",
+     "pts": [
+      "role:nest.sector",
+      "role:exit.extract"
+     ],
+     "col": "cyan",
+     "dashed": true,
+     "flight": 4,
+     "label": "SOUTH OF THE SAFE LINE",
+     "secs": 2.0
+    },
+    {
+     "t": "mark",
+     "at": "role:exit.extract",
+     "kind": "rally",
+     "label": "SAFE LINE"
+    },
+    {
+     "t": "bombers",
+     "from": "role:battery.guns",
+     "to": "role:nest.sector",
+     "delay": 1.5
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "exit_dl",
+   "objective": "FALL BACK TO {front_name}",
+   "key": "BOMBERS DELAYED - FOLLOW TAKA-1",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "role:nest.c",
+   "start_heading": "role:front.hold",
+   "lead": {
+    "mode": "route",
+    "to": "role:front.hold",
+    "via": [
+     "role:exit.extract"
+    ],
+    "speed": 140.0,
+    "agl": 12.0
+   },
+   "cues": [
+    [
+     0.3,
+     "urgent",
+     "st_sj_cp_late"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_ln_late"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_01_late"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_sj_03_late"
+    ]
+   ],
+   "until": {
+    "arrive": 350.0,
+    "all_cues": true
+   },
+   "next": "exit_dl_hold"
+  },
+  {
+   "id": "exit_dl_hold",
+   "objective": "HOLD THE LINE - BOMBERS DELAYED",
+   "key": "JUMP MODE - ON THE LINE",
+   "waypoint": "role:front.hold",
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "HOLD",
+   "pilot": "fight",
+   "start": "role:front.hold",
+   "start_heading": "role:front.hold_watch",
+   "timer": 180.0,
+   "lead": {
+    "mode": "hold",
+    "to": "role:front.hold"
+   },
+   "cues": [
+    [
+     0.0,
+     "wake",
+     "hold_wave"
+    ],
+    [
+     0.0,
+     "advance",
+     "hold_wave",
+     "role:front.hold",
+     0.0,
+     1000.0,
+     1100.0
+    ],
+    [
+     0.0,
+     "supply_watch",
+     true
+    ],
+    [
+     0.0,
+     "relief",
+     "role:front.hold",
+     "role:front.approach",
+     "timed_hold"
+    ],
+    [
+     1.0,
+     "urgent",
+     "st_sj_ln_here"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_01_hold"
+    ],
+    [
+     8.0,
+     "line_guns",
+     "hold_wave",
+     60.0
+    ],
+    [
+     8.2,
+     "say",
+     "st_sj_fd_line"
+    ],
+    [
+     10.0,
+     "supply_drop",
+     "flight",
+     2,
+     {
+      "rounds": 2,
+      "delay": 35.0,
+      "sigma": 60.0,
+      "wild": 0.18,
+      "fail": 0.06,
+      "torn": 0.1,
+      "chute_agl": 300.0,
+      "battery": "role:battery.guns",
+      "pack": ""
+     }
+    ],
+    [
+     70.0,
+     "wake",
+     "hold_wave2"
+    ],
+    [
+     70.0,
+     "advance",
+     "hold_wave2",
+     "role:front.hold",
+     0.0,
+     1300.0,
+     1400.0
+    ],
+    [
+     71.0,
+     "urgent",
+     "st_sj_ln_more"
+    ],
+    [
+     76.0,
+     "line_guns",
+     "hold_wave2",
+     60.0
+    ]
+   ],
+   "until": {
+    "timer": true,
+    "recalled": "exit_dl_recall",
+    "slip": {
+     "p": 0.5,
+     "at": 40.0,
+     "to": "exit_dl_slip"
+    }
+   },
+   "next": "exit_dl_final"
+  },
+  {
+   "id": "exit_dl_slip",
+   "objective": "HOLD THE LINE - BOMBERS LATE AGAIN",
+   "key": "JUMP MODE - ON THE LINE",
+   "waypoint": "role:front.hold",
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "HOLD",
+   "pilot": "fight",
+   "start": "role:front.hold",
+   "start_heading": "role:front.hold_watch",
+   "timer": 120.0,
+   "awake": [
+    "hold_wave",
+    "hold_wave2"
+   ],
+   "lead": {
+    "mode": "hold",
+    "to": "role:front.hold"
+   },
+   "cues": [
+    [
+     0.0,
+     "urgent",
+     "st_sj_cp_slip"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_sj_03_slip"
+    ],
+    [
+     20.0,
+     "wake",
+     "hold_wave3"
+    ],
+    [
+     20.0,
+     "advance",
+     "hold_wave3",
+     "role:front.hold",
+     0.0,
+     1100.0,
+     1200.0
+    ],
+    [
+     26.0,
+     "line_guns",
+     "hold_wave3",
+     60.0
+    ],
+    [
+     26.2,
+     "say",
+     "st_sj_fd_line"
+    ]
+   ],
+   "until": {
+    "timer": true,
+    "recalled": "exit_dl_recall"
+   },
+   "next": "exit_dl_final"
+  },
+  {
+   "id": "exit_dl_final",
+   "objective": "HOLD THE LINE - BOMBERS ON FINAL",
+   "key": "STAY ON THE LINE - THE CARPET IS COMING",
+   "waypoint": "role:front.hold",
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "HOLD",
+   "pilot": "fight",
+   "start": "role:front.hold",
+   "start_heading": "role:front.hold_watch",
+   "awake": [
+    "hold_wave",
+    "hold_wave2"
+   ],
+   "_doc": "The replacement bombers at last: the payoff as on time (the check-in, CP clearing the run, the line taking cover), the carpet up the whole valley and the waves on the line swept (carpet_sweep), bar what's fighting a pilot.",
+   "lead": {
+    "mode": "hold",
+    "to": "role:front.hold"
+   },
+   "cues": [
+    [
+     0.0,
+     "bombers",
+     "nest",
+     40.0
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_sj_bl_checkin"
+    ],
+    [
+     "+0.2",
+     "say",
+     "st_sj_cp_cleared"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_sj_ln_final"
+    ]
+   ],
+   "until": {
+    "bombs_done": true,
+    "t": 150.0,
+    "recalled": "exit_dl_recall"
+   },
+   "next": "exit_dl_after"
+  },
+  {
+   "id": "exit_dl_after",
+   "objective": "HOLD AT {front_name}",
+   "key": "THE VALLEY IS GONE - HOLD ON TAKA-1",
+   "waypoint": "role:front.hold",
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "HOLD: {front_name}",
+   "pilot": "follow",
+   "start": "role:front.hold",
+   "start_heading": "role:front.c",
+   "lead": {
+    "mode": "hold",
+    "to": "role:front.hold"
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "mark_end",
+     "B"
+    ],
+    [
+     1.0,
+     "say",
+     "st_sj_cp_payoff"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_sj_01_payoff"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_sj_02_bled"
+    ],
+    [
+     "+0.5",
+     "say",
+     "st_sj_03_gone"
+    ]
+   ],
+   "until": {
+    "cues": 1.0,
+    "t": 40.0
+   },
+   "next": "@next"
+  },
+  {
+   "id": "exit_dl_recall",
+   "objective": "RECALLED - OUT OF THE FIGHT",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "role:front.hold",
+   "start_heading": "role:front.c",
+   "_doc": "Dry on the line: the SL pulls the flight out (pointless with no ammo); the bombers still come for the valley behind them.",
+   "lead": {
+    "mode": "route",
+    "to": "role:front.c",
+    "speed": 60.0,
+    "agl": 14.0
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "mark_end",
+     "R"
+    ],
+    [
+     0.5,
+     "say",
+     "st_sj_ln_dry"
+    ],
+    [
+     1.0,
+     "bombers",
+     "nest",
+     60.0
+    ]
+   ],
+   "until": {
+    "cues": 0.8,
+    "t": 20.0
+   },
+   "next": "@next"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "about": "THE PILOT'S SIDEARM (list item 33): scripts/sidearm.gd. 'default' is every pilot's issued gun (price 0); the rest are bought at the COMMISSARY (EQUIPMENT tab) and carried by choice. Per gun: model (assets/sidearms/<model>.res, tools/sidearm_meshes.gd), muzzle (the model's metres), dmg (one round into a Soldier-class; its health is 0.55 to 1.4, 1.0 on average; Tank-class and bigger take nothing), stun (s its AI is held after a round that doesn't kill), mag (rounds), spares (magazines carried), cool (s between shots), reload (s), spread (degrees), climb (degrees the aim kicks up), kick (the gun's jump in view), range (m), sound / pitch / db (audio/sfx). 9 mm: 27 rounds x 0.015 can't kill one.",
+ "default": "p9",
+ "items": [
+  {"id": "p9", "name": "9 mm PISTOL", "price": 0, "desc": "Issued. Nine rounds, two spare magazines. Staggers a Soldier-class. Won't kill one.",
+   "model": "pistol2", "muzzle": [0.0, 0.102, 0.187], "dmg": 0.015, "stun": 1.4, "mag": 9, "spares": 2, "cool": 0.22, "reload": 1.6,
+   "spread": 1.2, "climb": 0.6, "kick": 0.8, "range": 60.0, "sound": "ar_single", "pitch": 1.35, "db": -5.0},
+  {"id": "r357", "name": ".357 REVOLVER", "price": 800, "desc": "Six rounds, two speedloaders. Kills a Soldier-class in three or four hits.",
+   "model": "pistol4", "muzzle": [0.0, 0.072, 0.240], "dmg": 0.36, "stun": 0.9, "mag": 6, "spares": 2, "cool": 0.38, "reload": 2.4,
+   "spread": 1.0, "climb": 1.4, "kick": 1.3, "range": 60.0, "sound": "ar_single", "pitch": 1.1, "db": -2.0},
+  {"id": "r44", "name": ".44 MAGNUM", "price": 1400, "desc": "Six rounds, two speedloaders. Kills a Soldier-class in two or three hits. Heavy kick.",
+   "model": "pistol5", "muzzle": [0.0, 0.081, 0.329], "dmg": 0.55, "stun": 1.0, "mag": 6, "spares": 2, "cool": 0.5, "reload": 2.6,
+   "spread": 0.9, "climb": 2.2, "kick": 1.8, "range": 70.0, "sound": "ar_single", "pitch": 0.95, "db": 0.0},
+  {"id": "a50", "name": ".50 AUTO", "price": 2000, "desc": "Seven rounds, two spare magazines. Kills a Soldier-class in two or three hits. Heavy kick.",
+   "model": "pistol1", "muzzle": [0.0, 0.124, 0.263], "dmg": 0.56, "stun": 1.0, "mag": 7, "spares": 2, "cool": 0.45, "reload": 1.9,
+   "spread": 1.3, "climb": 2.6, "kick": 2.0, "range": 70.0, "sound": "ar_single", "pitch": 0.9, "db": 1.0}
+ ]
+}

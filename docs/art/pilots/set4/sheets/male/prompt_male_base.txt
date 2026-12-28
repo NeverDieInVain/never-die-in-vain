@@ -1,0 +1,7 @@
+Redraw the reference character sheet as a MALE version of the same chibi pilot. Change ONLY what makes the body male:
+- A young man's face in the same anime style: the same large amber eyes and expression but a slightly firmer, squarer jaw and a slightly thicker brow line; no eyelashes flick, no lipstick. Still completely bald, the same head size and the same round skull shape.
+- A male build: clearly WIDER, squarer shoulders and a broader chest, a flat chest, a straighter waist with less curve, NARROWER hips and less rounded buttocks and thighs, slightly thicker neck, arms and forearms, slightly bigger hands. Lean and athletic, not bulky.
+- The SAME total height, the same head size, the same chin, shoulder, hip and knee heights, the same leg length and the same boot size as the reference: only the widths change. Do not make him taller or longer-legged.
+- The same clothing adapted to him: a black sleeveless turtleneck, blue jeans (straight cut, not skinny), the same black boots.
+
+Keep EVERYTHING else exactly as in the reference: the same relaxed A-pose with each arm hanging out about 40 degrees from the body and a clear gap of background between the arms and hands and the body, the same three views (front, side facing left, back) in the same positions, the same camera, the same anime render look and the same flat dark grey background. No hair, no headset, no headband. Invent nothing else.

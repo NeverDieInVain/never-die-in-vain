@@ -1,0 +1,50 @@
+{
+ "about": "The hub's new-standard props (the Developer: 'redo any crap assets (like the TV and pool table) to the new standard'): the TV, the pool table and the jukebox remodelled in Blender (rooms/hub_dress_models.py), rendered from the hub's painting camera and painted over by GPT; tools/hub3d/dress.py. The jukebox stays the game's y-sorted sprite (assets/lounge/hub_props/jukebox.png): its new pixels are cut from the dressed picture (tools/hub3d/rooms/hub_sprites.py).",
+ "models": "rooms/hub_dress_models.py",
+ "picture": "assets/lounge/hub_dressed.png",
+ "scale": 1.0,
+ "remove": [
+  "tv",
+  "pool_table",
+  "jukebox"
+ ],
+ "new": [
+  {
+   "name": "tv",
+   "model": "tv",
+   "at": [
+    105.07,
+    708.3
+   ],
+   "rot": 91.74,
+   "set": "tv",
+   "prompt": "a large modern flat-screen TV on a black articulating wall arm, swung a little out from the leaning west wall and turned toward the room: a slim black bezel with a small silver logo and a red standby light, the screen switched on showing a dim blue-lit news picture with a soft cool glow; a black soundbar on the wall under it; its black cable running down the wall to a small grey wall box at the skirting",
+   "params": {
+    "swivel": -20,
+    "arm": 0.48
+   }
+  },
+  {
+   "name": "pool_table",
+   "model": "pool_table",
+   "at": [
+    1196.09,
+    655.1
+   ],
+   "rot": 0,
+   "set": "pool_table",
+   "prompt": "a full-size pool table in polished dark mahogany: green baize felt with a soft lamp-lit sheen and worn chalk marks, cushioned green rails with pearl sight diamonds on the wooden rail tops, six black leather pockets with brass corner caps, a moulded wooden apron and turned wooden legs on a stretcher; the fifteen coloured balls racked in a triangle at the east end, the white cue ball at the west end, a wooden cue lying along the south rail, a blue chalk cube on the rail; a soft dark shadow on the floor under it"
+  },
+  {
+   "name": "jukebox",
+   "model": "jukebox",
+   "at": [
+    1402.99,
+    756.58
+   ],
+   "rot": -65,
+   "set": "jukebox",
+   "prompt": "a classic 1950s arched jukebox in warm walnut and chrome, standing angled into the room by the east wall: glowing amber and red bubble-tube light bands round its arched hood and down its front corners, a glass window over the record mechanism showing a black record, a cream strip of song title cards above a row of chrome selector keys, a chrome-barred speaker grille below; a warm glow and a soft shadow on the floor"
+  }
+ ]
+}

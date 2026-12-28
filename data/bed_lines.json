@@ -1,0 +1,118 @@
+{
+ "_doc": "BedScene's voiced lines (scripts/bed_scene.gd): one plays in the black before the silhouette, in Japanese with its English subtitle, as every voiced line in the game (the Developer 2026-11-01: 'romance lines are all in english'). Each line {say: '[v3 tags] Japanese' as voiced, ja: the Japanese subtitle where the voiced text is spelt for the reader (鍵 as かぎ: v3 read it かべ), en: subtitle}; the English approved 2026-10-31, the Japanese through GPT's natural-speech pass 2026-11-01. Recorded soft and close (no radio filter) by tools/voice/bed_lines.mjs: one take per voice, split, STT-checked (Japanese), to audio/lounge/bed/<voice>_<n>.wav. Zero wing's three have their own; every active pool voice reads 'pool'.",
+ "zero": {
+  "kagari": [
+   {
+    "say": "[softly] かぎ、かけて……うん、それでいい。",
+    "en": "Lock the door... Good.",
+    "ja": "[softly] 鍵、かけて……うん、それでいい。"
+   },
+   {
+    "say": "[softly] 一日中、ずっとこうしたかったの。",
+    "en": "I've wanted this all day."
+   },
+   {
+    "say": "[whispers] 今夜は隊長じゃない。ただの……私でいさせて。",
+    "en": "Tonight, I'm not your leader. I'm just... me."
+   },
+   {
+    "say": "[softly] ゆっくりでいい……今夜は、ずっと一緒だから。",
+    "en": "Easy... we've got all night."
+   },
+   {
+    "say": "[whispers] ここにいて。明日のことは考えないで。",
+    "en": "Stay. Don't think about tomorrow."
+   },
+   {
+    "say": "[exhales] もう……待てない。",
+    "en": "I can't wait anymore."
+   }
+  ],
+  "tsukikage": [
+   {
+    "say": "[softly] 明日で全部終わるなら……今夜くらい、二人だけで。",
+    "en": "If tomorrow's the end... tonight's ours."
+   },
+   {
+    "say": "[dry, quiet] かぎ、かけて。ハヤブサはノックしないから。",
+    "en": "Lock it. Hayabusa never knocks.",
+    "ja": "[dry, quiet] 鍵、かけて。ハヤブサはノックしないから。"
+   },
+   {
+    "say": "[whispers] 何も言わないで。……こっち来て。",
+    "en": "Don't talk. Just... come here."
+   },
+   {
+    "say": "[softly] 優しくして……最初は、ね。",
+    "en": "Be gentle... at first."
+   },
+   {
+    "say": "[exhales] もう……欲しくないふりは、やめる。",
+    "en": "I'm done pretending I don't want this."
+   },
+   {
+    "say": "[whispers] 朝までいて……約束して？",
+    "en": "Stay till morning... Promise?"
+   }
+  ],
+  "hayabusa": [
+   {
+    "say": "[laughs nervously] だ、大丈夫……緊張してないって。してるの、そっちでしょ？",
+    "en": "Okay, okay... I'm not nervous. You are."
+   },
+   {
+    "say": "[whispers] ツキカゲにバレたら、全部しらばっくれるからね。",
+    "en": "If Tsukikage finds out, I'm denying everything."
+   },
+   {
+    "say": "[softly] 変なこと言っちゃう前に……キスして。",
+    "en": "Kiss me before I say something stupid."
+   },
+   {
+    "say": "[quietly] 優しくしてよ……コックピットの中でしか強がれないんだから。",
+    "en": "Be gentle... I'm only brave in the cockpit."
+   },
+   {
+    "say": "[laughs softly] やっと。もう、誘ってくれないのかと思った。",
+    "en": "Finally. Thought you'd never ask."
+   },
+   {
+    "say": "[whispers] かぎ、かけた？ よし……こっち来て。",
+    "en": "Door's locked? Good... C'mere.",
+    "ja": "[whispers] 鍵、かけた？ よし……こっち来て。"
+   }
+  ]
+ },
+ "pool": [
+  {
+   "say": "[exhales] もう……待てない。",
+   "en": "I can't wait anymore."
+  },
+  {
+   "say": "[whispers] お願い……優しくして。",
+   "en": "Please... be gentle."
+  },
+  {
+   "say": "[softly] かぎ……かけてくれる？",
+   "en": "Lock the door... please.",
+   "ja": "[softly] 鍵……かけてくれる？"
+  },
+  {
+   "say": "[whispers] こっち来て……今夜は、そばにいて。",
+   "en": "Come here... Stay with me tonight."
+  },
+  {
+   "say": "[softly] 少しのあいだ、戦争のことは忘れよう。",
+   "en": "Let's forget the war for a while."
+  },
+  {
+   "say": "[softly] 一日中、ずっとこのこと考えてた。",
+   "en": "I've been thinking about this all day."
+  }
+ ],
+ "cast": {
+  "kagari": "Bella",
+  "tsukikage": "Jessica",
+  "hayabusa": "Laura"
+ }
+}

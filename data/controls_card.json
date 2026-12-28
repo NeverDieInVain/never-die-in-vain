@@ -1,0 +1,153 @@
+{
+	"_doc": "THE CONTROLS CARD's words and keyboard (the Developer 2026-12-12), shared by the F1 card (scripts/controls_card.gd: the player's own keys) and the printed A4 sheet (tools/controls_sheet/make.py: the default keys). Which key does what is never written here: that's scripts/key_binds.gd.",
+	"_caps": "action -> the lines on its key cap ([]: not drawn on one; R's second use is in the foot)",
+	"caps": {
+		"fwd": ["FORWARD /", "THRUST"],
+		"back": ["BACK /", "BRAKE"],
+		"left": ["LEFT"],
+		"right": ["RIGHT"],
+		"jump": ["CLIMB / JUMP"],
+		"descend": ["DESCEND /", "CUT UNITS"],
+		"boost": ["BOOST (HOLD)"],
+		"dodge": ["HARD DASH", "(+ DIRECTION)"],
+		"stance": ["NOE"],
+		"assist": ["JUMP MODE +", "TERRAIN", "ASSIST"],
+		"haf": ["HIGH", "ALTITUDE", "FLIGHT"],
+		"roll_left": ["ROLL / HOP", "LEFT"],
+		"roll_right": ["ROLL / HOP", "RIGHT"],
+		"walk_toggle": ["WALK / RUN"],
+		"cruise_up": ["NOE", "THROTTLE"],
+		"cruise_down": ["NOE", "THROTTLE"],
+		"formation": ["FORMATION"],
+		"jump_style": ["JUMP MODE", "STYLE"],
+		"fire_l": ["FIRE LEFT /", "LEFT HAND"],
+		"fire_r": ["FIRE RIGHT /", "RIGHT HAND"],
+		"reload": ["RELOAD"],
+		"weapon_toggle": ["SHOULDER", "PINTLES"],
+		"pintle_auto": ["PINTLE", "AUTO"],
+		"aux_auto": ["EXTRA", "PYLONS"],
+		"safety_arms": ["SAFETY:", "ARM", "WEAPONS"],
+		"safety_pintles": ["SAFETY:", "PINTLES"],
+		"fire_mode": ["FIRE", "SELECTOR"],
+		"alt_weapon": ["120 MM", "BARREL"],
+		"holster": ["HOLSTER /", "DROP (HOLD", "+ CLICK)"],
+		"sword": ["TYPE-79", "SWORD"],
+		"grip": ["SWORD GRIP /", "SHIELD BASH"],
+		"chaff": ["CHAFF"],
+		"rack_fire": ["RACKS", "SALVO"],
+		"gear_shield": ["SUPPLY:", "OPEN THE", "RACK"],
+		"freelook": ["FREE LOOK", "(HOLD)"],
+		"chase_view": ["CHASE", "CAMERA"],
+		"high_view": ["HIGH CHASE", "CAMERA"],
+		"shoulder_swap": ["CAMERA", "SHOULDER"],
+		"zoom": ["OPTICAL", "ZOOM"],
+		"tactical_map": ["TACTICAL MAP", "(HOLD)"],
+		"laser_cam": ["LASER-CLASS", "CAMERA"],
+		"feed": ["SENSOR", "FEED", "OFF / ON"],
+		"radar_zoom": ["RADAR", "RANGE"],
+		"flashlight": ["FLASH-", "LIGHT"],
+		"controls": ["CONTROLS", "CARD"],
+		"low_res": ["GRAPHICS", "PRESET"],
+		"screen_look": ["SCREEN", "LOOK"],
+		"hud_style": ["HUD", "STYLE"],
+		"counters": ["KILL / BETA /", "FPS COUNT"],
+		"chat": ["CHAT"],
+		"radio_wheel": ["RADIO", "WHEEL"],
+		"weapons_order": ["WEAPONS", "HOLD / FREE", "(LEAD)"],
+		"sys_voice": ["SYSTEM", "VOICE", "ON / OFF"],
+		"net_panel": ["MULTIPLAYER", "PANEL"],
+		"music_channel": ["MUSIC", "CHANNEL"],
+		"music_next": ["NEXT", "SONG"],
+		"embark": ["GET OUT /", "BACK IN"],
+		"self_destruct": ["SELF-", "DESTRUCT"],
+		"eject": ["EJECT"],
+		"os_terminal": ["TSF OS", "TERMINAL"],
+		"replay": ["FLIGHT", "RECORDER"],
+		"pause": ["PAUSE", "(SOLO)"],
+		"skip_debrief": ["SKIP TO DEBRIEF", "(HOST)"],
+		"restart": []
+	},
+	"_fixed": "keys no action can have (KeyBinds.RESERVED)",
+	"fixed": {
+		"ESCAPE": ["MENU"],
+		"F12": ["SCREENSHOT"],
+		"DELETE": ["BUG", "REPORT"]
+	},
+	"_rows": "[how far down, [[KEY_ name, what's printed on it, width] or a gap's width, ...]], in key widths. UK; rows_us: the rows a US keyboard has otherwise",
+	"rows": [
+		[0, [["ESCAPE", "Esc", 1], 1, ["F1", "F1", 1], ["F2", "F2", 1], ["F3", "F3", 1], ["F4", "F4", 1], 0.5, ["F5", "F5", 1], ["F6", "F6", 1], ["F7", "F7", 1], ["F8", "F8", 1], 0.5, ["F9", "F9", 1], ["F10", "F10", 1], ["F11", "F11", 1], ["F12", "F12", 1]]],
+		[1.25, [["QUOTELEFT", "`", 1], ["1", "1", 1], ["2", "2", 1], ["3", "3", 1], ["4", "4", 1], ["5", "5", 1], ["6", "6", 1], ["7", "7", 1], ["8", "8", 1], ["9", "9", 1], ["0", "0", 1], ["MINUS", "-", 1], ["EQUAL", "=", 1], ["BACKSPACE", "Backspace", 2], 0.25, ["INSERT", "Ins", 1], ["HOME", "Home", 1], ["PAGEUP", "PgUp", 1]]],
+		[2.25, [["TAB", "Tab", 1.5], ["Q", "Q", 1], ["W", "W", 1], ["E", "E", 1], ["R", "R", 1], ["T", "T", 1], ["Y", "Y", 1], ["U", "U", 1], ["I", "I", 1], ["O", "O", 1], ["P", "P", 1], ["BRACKETLEFT", "[", 1], ["BRACKETRIGHT", "]", 1], ["ENTER", "Enter", 1.5], 0.25, ["DELETE", "Del", 1], ["END", "End", 1], ["PAGEDOWN", "PgDn", 1]]],
+		[3.25, [["CAPSLOCK", "Caps Lock", 1.75], ["A", "A", 1], ["S", "S", 1], ["D", "D", 1], ["F", "F", 1], ["G", "G", 1], ["H", "H", 1], ["J", "J", 1], ["K", "K", 1], ["L", "L", 1], ["SEMICOLON", ";", 1], ["APOSTROPHE", "'", 1], ["BACKSLASH", "#", 1]]],
+		[4.25, [["SHIFT", "Shift", 1.25], ["SECTION", "\\", 1], ["Z", "Z", 1], ["X", "X", 1], ["C", "C", 1], ["V", "V", 1], ["B", "B", 1], ["N", "N", 1], ["M", "M", 1], ["COMMA", ",", 1], ["PERIOD", ".", 1], ["SLASH", "/", 1], ["SHIFT", "Shift", 2.75]]],
+		[5.25, [["CTRL", "Ctrl", 1.25], ["META", "Win", 1.25], ["ALT", "Left Alt", 1.25], ["SPACE", "Space", 6.25], ["ALTGR", "AltGr", 1.25], ["META", "Win", 1.25], ["MENU", "Menu", 1.25], ["CTRL", "Ctrl", 1.25]]]
+	],
+	"rows_us": {
+		"2": [2.25, [["TAB", "Tab", 1.5], ["Q", "Q", 1], ["W", "W", 1], ["E", "E", 1], ["R", "R", 1], ["T", "T", 1], ["Y", "Y", 1], ["U", "U", 1], ["I", "I", 1], ["O", "O", 1], ["P", "P", 1], ["BRACKETLEFT", "[", 1], ["BRACKETRIGHT", "]", 1], ["BACKSLASH", "\\", 1.5], 0.25, ["DELETE", "Del", 1], ["END", "End", 1], ["PAGEDOWN", "PgDn", 1]]],
+		"3": [3.25, [["CAPSLOCK", "Caps Lock", 1.75], ["A", "A", 1], ["S", "S", 1], ["D", "D", 1], ["F", "F", 1], ["G", "G", 1], ["H", "H", 1], ["J", "J", 1], ["K", "K", 1], ["L", "L", 1], ["SEMICOLON", ";", 1], ["APOSTROPHE", "'", 1], ["ENTER", "Enter", 2.25]]],
+		"4": [4.25, [["SHIFT", "Shift", 2.25], ["Z", "Z", 1], ["X", "X", 1], ["C", "C", 1], ["V", "V", 1], ["B", "B", 1], ["N", "N", 1], ["M", "M", 1], ["COMMA", ",", 1], ["PERIOD", ".", 1], ["SLASH", "/", 1], ["SHIFT", "Shift", 2.75]]]
+	},
+	"_combos": "columns of sections; {action}: its key, =x: a plain key cap, null rows: the radio wheel's WHAT list",
+	"combos": [
+		[
+			{"group": "movement", "title": "JUMP MODE", "rows": [
+				["{jump} {jump}", "jump mode, from the legs"],
+				["{descend} {descend}", "in the air: units cut, freefall"],
+				["{descend}", "in freefall: relit, retro-burn"],
+				["{jump} {jump}", "already flying: dash up"]
+			]},
+			{"group": "movement", "title": "HARD DASH", "rows": [
+				["{dodge} + {fwd} {left} {back} {right}", "dash that way"],
+				["{dodge} + {jump} / {descend}", "dash up / down"],
+				["{dodge} + {jump}", "on the legs: big jump"]
+			]}
+		],
+		[
+			{"group": "movement", "title": "NOE", "rows": [
+				["{stance}", "into NOE / back to jump mode"],
+				["{roll_left} {roll_left} / {roll_right} {roll_right}", "barrel roll"],
+				["{back}", "tap: retro kick"]
+			]},
+			{"group": "movement", "title": "TURNS", "rows": [
+				["{roll_left} + {right} / {left} + {roll_right}", "180 pivot"],
+				["{roll_left} + {roll_right}", "360 spin, throws clingers"]
+			]}
+		],
+		[
+			{"group": "weapons", "title": "HANDS", "rows": [
+				["{holster} + {fire_l}", "left rifle: put away / take back"],
+				["{holster} + {fire_r}", "right rifle: put away / take back"],
+				["{holster} + {fire_l} / {fire_r}", "keep holding: drop what's in that hand"],
+				["{fire_l} / {fire_r}", "empty hand: punch, hold: grab"],
+				["{embark}", "by a landed pod: hold to pick up / set down"],
+				["{fire_r}", "shield on the right arm: hold to block"]
+			]},
+			{"group": "other", "title": "EMERGENCY", "rows": [
+				["{self_destruct} {self_destruct}", "self-destruct (8 s)"],
+				["{embark}", "while it counts: abort"],
+				["{eject}", "eject (while it counts, or crippled)"]
+			]}
+		],
+		[
+			{"group": "weapons", "title": "TYPE-79 SWORD", "rows": [
+				["{sword}", "draw / sheathe (gun to hip and back)"],
+				["{sword} + {fire_l} / {fire_r}", "two fitted: left / right one"],
+				["{fire_l}", "two hands: hold, drag, let go to cut"],
+				["{fire_r}", "two hands: parry, hold to guard"],
+				["{grip}", "one hand / two"],
+				["{fwd} {fwd} + {fire_l}", "lunge (any direction)"],
+				["{roll_left} + {roll_right} + {fire_l}", "spinning cut"]
+			]}
+		],
+		[
+			{"group": "comms", "title": "RADIO WHEEL", "rows": [
+				["{radio_wheel}", "open / close, then WHO:"],
+				["=0", "the whole flight"],
+				["=1 - =4", "a flight slot"],
+				["=9", "CP (then =0 request supply)"]
+			]},
+			{"group": "comms", "title": "THEN WHAT", "rows": null}
+		]
+	],
+	"what": [["1", "catchphrase"], ["2", "battle cry"], ["3", "rage"], ["4", "thanks / nice kill"], ["5", "covering you"], ["7", "I'm hit"], ["8", "steady"], ["9", "grief"]]
+}

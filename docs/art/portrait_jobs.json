@@ -1,0 +1,25 @@
+{
+ "items": [
+  {
+   "name": "portrait_cp",
+   "prompt": "Original character, stern Japanese woman in her early 40s, head-and-shoulders radio portrait, facing viewer at a slight angle. Tied-back black hair, cold sharp dark eyes, controlled severe expression. Dark military uniform jacket with crisp collar and rank insignia, professional communications headset with boom microphone. Clean flat dark-navy background. Square composition, face large and readable at HUD size. High-quality late-2000s Japanese visual-novel anime art in the âge/Muv-Luv convention: clean precise lineart, cel shading with restrained soft gradients, expressive eyes, serious military tone, polished character rendering. No text, border, HUD, scenery, weapons, or existing franchise characters.",
+   "size": "1024x1024"
+  },
+  {
+   "name": "portrait_02",
+   "prompt": "Original character, 19-year-old female mech pilot, head-and-shoulders radio portrait, facing viewer at a slight angle. Long silver-white hair framing her face, vivid red eyes, calm focused expression. Form-fitting fortified pilot suit with white-and-blue trim, hard shoulder and high-collar armour plates, sleek neural-link sensor band across her head. Clean flat dark-navy background. Square composition, face large and readable at HUD size. High-quality late-2000s Japanese visual-novel anime art in the âge/Muv-Luv convention: clean precise lineart, cel shading with restrained soft gradients, expressive eyes, serious military tone, polished character rendering. No text, border, HUD, scenery, weapons, or existing franchise characters.",
+   "size": "1024x1024"
+  },
+  {
+   "name": "portrait_03",
+   "prompt": "Original character, 18-year-old female mech pilot, head-and-shoulders radio portrait, facing viewer at a slight angle. Short messy dark hair with an uneven fringe, bright amber eyes, slightly anxious cocky grin masking nerves. Form-fitting fortified pilot suit with orange trim, hard shoulder and high-collar armour plates, sleek neural-link sensor band across her head. Clean flat dark-navy background. Square composition, face large and readable at HUD size. High-quality late-2000s Japanese visual-novel anime art in the âge/Muv-Luv convention: clean precise lineart, cel shading with restrained soft gradients, expressive eyes, serious military tone, polished character rendering. No text, border, HUD, scenery, weapons, or existing franchise characters.",
+   "size": "1024x1024"
+  },
+  {
+   "name": "portrait_04",
+   "prompt": "Original character, 20-year-old female mech pilot, head-and-shoulders radio portrait, facing viewer at a slight angle. Black hair gathered in a low ponytail, loose side strands, tired grey eyes, quiet fatalistic expression with subtle exhaustion. Form-fitting fortified pilot suit with green trim, hard shoulder and high-collar armour plates, sleek neural-link sensor band across her head. Clean flat dark-navy background. Square composition, face large and readable at HUD size. High-quality late-2000s Japanese visual-novel anime art in the âge/Muv-Luv convention: clean precise lineart, cel shading with restrained soft gradients, expressive eyes, serious military tone, polished character rendering. No text, border, HUD, scenery, weapons, or existing franchise characters.",
+   "size": "1024x1024"
+  }
+ ],
+ "references": []
+}

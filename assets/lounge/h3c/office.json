@@ -1,0 +1,323 @@
+{
+ "room": "office",
+ "name": "THE C.O.'S OFFICE",
+ "plan": "OFFICE",
+ "image": [
+  90,
+  80,
+  1350,
+  830
+ ],
+ "floor": [
+  [
+   240,
+   280,
+   1120,
+   520
+  ]
+ ],
+ "art_floor": [
+  [
+   170,
+   280,
+   1190,
+   520
+  ]
+ ],
+ "face_h": 160,
+ "walk_poly": [],
+ "south_rim": 800,
+ "props": [
+  {
+   "label": "bookcase",
+   "kind": "furn",
+   "rect": [
+    194,
+    194,
+    117,
+    302
+   ],
+   "coll": [
+    200,
+    200,
+    105,
+    290
+   ]
+  },
+  {
+   "label": "cabinets",
+   "kind": "furn",
+   "rect": [
+    169,
+    384,
+    82,
+    422
+   ],
+   "coll": [
+    175,
+    390,
+    70,
+    410
+   ]
+  },
+  {
+   "label": "flag",
+   "kind": "furn",
+   "rect": [
+    309,
+    134,
+    82,
+    162
+   ],
+   "coll": [
+    315,
+    140,
+    70,
+    150
+   ]
+  },
+  {
+   "label": "plant",
+   "kind": "furn",
+   "rect": [
+    1144,
+    189,
+    72,
+    112
+   ],
+   "coll": [
+    1150,
+    195,
+    60,
+    100
+   ]
+  },
+  {
+   "label": "chair",
+   "kind": "furn",
+   "rect": [
+    439,
+    284,
+    72,
+    72
+   ],
+   "coll": [
+    445,
+    290,
+    60,
+    60
+   ]
+  },
+  {
+   "label": "chair",
+   "kind": "furn",
+   "rect": [
+    954,
+    284,
+    72,
+    72
+   ],
+   "coll": [
+    960,
+    290,
+    60,
+    60
+   ]
+  },
+  {
+   "label": "DESK",
+   "kind": "furn",
+   "rect": [
+    549,
+    304,
+    374,
+    202
+   ],
+   "coll": [
+    555,
+    310,
+    362,
+    190
+   ]
+  },
+  {
+   "label": "her chair",
+   "kind": "furn",
+   "rect": [
+    694,
+    214,
+    117,
+    102
+   ],
+   "coll": [
+    700,
+    220,
+    105,
+    90
+   ]
+  },
+  {
+   "label": "map table",
+   "kind": "furn",
+   "rect": [
+    1204,
+    304,
+    162,
+    352
+   ],
+   "coll": [
+    1210,
+    310,
+    150,
+    340
+   ]
+  },
+  {
+   "label": "coffee table",
+   "kind": "furn",
+   "rect": [
+    994,
+    612,
+    87,
+    167
+   ],
+   "coll": [
+    1000,
+    618,
+    75,
+    155
+   ]
+  },
+  {
+   "label": "sofa",
+   "kind": "furn",
+   "rect": [
+    1119,
+    574,
+    127,
+    237
+   ],
+   "coll": [
+    1125,
+    580,
+    115,
+    225
+   ]
+  },
+  {
+   "label": "dead floor",
+   "kind": "furn",
+   "rect": [
+    1234,
+    644,
+    132,
+    167
+   ],
+   "coll": [
+    1240,
+    650,
+    120,
+    155
+   ]
+  }
+ ],
+ "decor": [
+  {
+   "label": "rug",
+   "rect": [
+    540,
+    540,
+    390,
+    190
+   ]
+  },
+  {
+   "label": "window strip",
+   "rect": [
+    470,
+    120,
+    560,
+    90
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    1158,
+    670
+   ],
+   "face": 1.570796,
+   "group": "sofa",
+   "approach": [
+    1106.0,
+    670.0
+   ]
+  },
+  {
+   "at": [
+    1158,
+    740
+   ],
+   "face": 1.570796,
+   "group": "sofa",
+   "approach": [
+    1106.0,
+    740.0
+   ]
+  }
+ ],
+ "stands": [],
+ "uses": [],
+ "doors": [
+  {
+   "id": "lounge",
+   "label": "LOBBY",
+   "leads": "the lobby",
+   "side": "S",
+   "c": 736,
+   "w": 108,
+   "line": 800,
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    682.0,
+    796,
+    108,
+    22
+   ],
+   "gate": [
+    692,
+    770,
+    88,
+    110
+   ],
+   "trigger": [
+    657.0,
+    730,
+    158,
+    70
+   ],
+   "heavy": false,
+   "to": "lounge",
+   "to_door": "office"
+  }
+ ],
+ "signs": [],
+ "zones": [],
+ "floor_marks": [],
+ "plants": [],
+ "lamps": [],
+ "spawns": [
+  [
+   736,
+   760
+  ]
+ ],
+ "keep_clear": [],
+ "tv_at": null,
+ "plan_issues": []
+}

@@ -1,0 +1,143 @@
+{
+  "_doc": "Keyless chat topics (CharChat, the Developer 2026-10-21: 'a pool of generic dialogue options in case people aren't using LLM api'). For the datable pilots (Zero wing and the generated ones), the chat's quick buttons are picked from these by where you stand (group: friend | together | ex); with an AI key they're just prompts the model answers, without one the answer comes from here. answers.<group>.<who>: who = Zero wing's id, else the pilot's temper (hothead|steady|joker|nervous|grim), else 'any'; each a list of variants, a variant a [mood, text] line. Group 'all' is the fallback for every group. 'mood_first': a pilot in a mood (grieving, hurt...) answers from their mood's lines instead (PilotMood.canned_line). {you} = the player's callsign.",
+  "topics": [
+    {"id": "holding_up", "say": "How are you holding up?", "groups": ["friend", "together", "ex"], "mood_first": true,
+      "answers": {
+        "all": {
+          "kagari": [["serious", "Fine. The wing's fine, so I'm fine. That's how it works."], ["neutral", "Tired. Everyone's tired. Ask me after we've pushed them back."]],
+          "tsukikage": [["neutral", "Still here. That's the metric."], ["serious", "Altitude's good, fuel's good. I'm good."]],
+          "hayabusa": [["annoyed", "Holding up? I'm held up by COFEFE and spite, mostly."], ["happy", "Better now someone asked! Nobody asks."]],
+          "hothead": [["annoyed", "I'm fine. Point me at the next one."]],
+          "steady": [["neutral", "Well enough. One sortie at a time."]],
+          "joker": [["happy", "Never better! Don't check."]],
+          "nervous": [["shy", "Okay. Mostly. Ask me again after the next sortie?"]],
+          "grim": [["serious", "Still breathing. That's enough these days."]],
+          "any": [["neutral", "Holding. That's all any of us can say."]]
+        },
+        "together": {
+          "kagari": [["shy", "Better when you're here. Don't tell the others I said that."]],
+          "tsukikage": [["shy", "...Better, since you started sitting here."]],
+          "hayabusa": [["happy", "Good! Weirdly good. Suspiciously good. It's you, isn't it."]],
+          "hothead": [["shy", "...Better with you around. Don't make a big deal."]],
+          "steady": [["happy", "Better than I've been in a long time. You know why."]],
+          "joker": [["shy", "Honestly? Pretty great. Don't let it go to your head."]],
+          "nervous": [["happy", "Good. Really good, actually. That's new."]],
+          "grim": [["shy", "...Better. I didn't think that was still possible."]]
+        },
+        "ex": {
+          "any": [["neutral", "I'm fine, {you}. We fly. That's what matters."]],
+          "hayabusa": [["annoyed", "Fine. I'm fine. Why does everyone keep asking."]]
+        }
+      }},
+    {"id": "home", "say": "Tell me about home.", "groups": ["friend", "together"],
+      "answers": {
+        "all": {
+          "kagari": [["neutral", "A little town by the sea. The kind of place you leave to protect, and hope it's still there."]],
+          "tsukikage": [["serious", "Shimane. Quiet. Rice fields, my mother's garden. The front's getting closer to it every week."]],
+          "hayabusa": [["happy", "Osaka! Loud, greasy, best food in Japan. Don't argue, you'll lose."]],
+          "hothead": [["neutral", "A dockside town. Dad fixed engines. That's where I learned to hit things until they worked."]],
+          "steady": [["neutral", "Farmland. Big skies. I used to think nothing ever happened there. I'd give a lot for nothing to happen."]],
+          "joker": [["happy", "A tiny place with one bus and three hundred aunties. Every one of them thinks I'm a disgrace. Love them."]],
+          "nervous": [["shy", "A small apartment, a cat, my little brother. I write to them. I don't tell them much."]],
+          "grim": [["sad", "There isn't one any more. The evacuation took the town. Let's leave it there."]],
+          "any": [["neutral", "Somewhere I hope is still standing when this is over."]]
+        },
+        "together": {
+          "any": [["shy", "...I'd like to take you there, one day. If there's a day."]]
+        }
+      }},
+    {"id": "last_sortie", "say": "That last sortie...", "groups": ["friend", "together", "ex"], "mood_first": true,
+      "answers": {
+        "all": {
+          "kagari": [["serious", "We came home. We'll talk about what went wrong in the debrief, not here."]],
+          "tsukikage": [["serious", "Too many Laser-class. Not enough sky. We were lucky. Don't count on lucky."]],
+          "hayabusa": [["annoyed", "Don't. I'm still shaking. Who PLANS these things?"]],
+          "hothead": [["happy", "Felt good. Felt like we hit them back for once."]],
+          "steady": [["serious", "We did our job. Let's not pick at it tonight."]],
+          "joker": [["annoyed", "I'm going to need you to never mention that sortie again. Ever. Thanks."]],
+          "nervous": [["sad", "I keep hearing the warnings in my sleep. Is that normal? Don't answer."]],
+          "grim": [["serious", "Same as the one before. They come, we kill them, they keep coming."]],
+          "any": [["serious", "We came back. That's the debrief."]]
+        },
+        "together": {
+          "any": [["shy", "I kept checking where you were on the map. The whole time. ...Don't laugh."]]
+        }
+      }},
+    {"id": "advice", "say": "Any advice for the next sortie?", "groups": ["friend", "ex"],
+      "answers": {
+        "all": {
+          "kagari": [["serious", "Form on me, fly low, keep your speed up. Nobody gets left behind."]],
+          "tsukikage": [["serious", "The sky belongs to the lasers. Don't forget it."]],
+          "hayabusa": [["happy", "Run away faster than me. That's my whole strategy and I'm still here."]],
+          "hothead": [["happy", "Hit them first. Hit them hardest. Reload before you need to."]],
+          "steady": [["neutral", "Watch your fuel. Everyone watches the BETA; nobody watches the fuel."]],
+          "joker": [["happy", "Never volunteer. Never stand still. Never eat the mess hall curry before a launch."]],
+          "nervous": [["shy", "Check your chaff twice. I check it three times. ...{you}."]],
+          "grim": [["serious", "Expect the worst. You'll be right more often than not."]],
+          "any": [["serious", "Stay low. Stay together."]]
+        }
+      }},
+    {"id": "worried", "say": "I was worried about you out there.", "groups": ["together"],
+      "answers": {
+        "together": {
+          "kagari": [["shy", "...I know. I could hear it in your voice on the radio. I worry too. I'm just better at hiding it."]],
+          "tsukikage": [["shy", "I noticed. You checked my altitude more than I did. ...Thank you."]],
+          "hayabusa": [["shy", "You were? Like, actually? ...Okay, that's- I'm gonna need a minute."]],
+          "hothead": [["annoyed", "Worried? About me? ...Yeah, okay. Me too. About you."]],
+          "steady": [["happy", "I know. I felt it. It's nice, having someone to come home to."]],
+          "joker": [["shy", "Aww. ...No, really. That means a lot. Don't tell anyone."]],
+          "nervous": [["sad", "I was terrified the whole time. Knowing you were there helped."]],
+          "grim": [["serious", "Don't waste worry on me. ...But I'm glad you did."]],
+          "any": [["shy", "...I worried about you too."]]
+        }
+      }},
+    {"id": "flirt", "say": "You look good today.", "groups": ["together"],
+      "answers": {
+        "together": {
+          "kagari": [["shy", "Flattery while I'm on duty, {you}? ...Keep going."]],
+          "tsukikage": [["shy", "I look exactly the same as yesterday. ...But you can keep saying it."]],
+          "hayabusa": [["shy", "W-what? Shut up. ...Say it again."]],
+          "hothead": [["happy", "I always look good. Nice of you to finally notice."]],
+          "steady": [["shy", "...You're sweet. You know that, right?"]],
+          "joker": [["happy", "Only today? I'm wounded. Mortally."]],
+          "nervous": [["shy", "Oh! I- thank you. You too. I mean. Yes."]],
+          "grim": [["shy", "...You're the only one who'd say that about me."]],
+          "any": [["shy", "...Thanks."]]
+        }
+      }},
+    {"id": "after_war", "say": "What'll you do when the war's over?", "groups": ["together", "friend"],
+      "answers": {
+        "all": {
+          "kagari": [["neutral", "I don't plan that far. Plans get people killed."]],
+          "tsukikage": [["neutral", "Sleep. For about a year."]],
+          "hayabusa": [["happy", "Open a food stall. No COFEFE. Real coffee, real food. You can work the till."]],
+          "hothead": [["neutral", "Fly something that doesn't get shot at. Air races, maybe."]],
+          "steady": [["neutral", "Go home. Fix the house. Grow old on purpose."]],
+          "joker": [["happy", "Comedy tour. Material's going to be very dark."]],
+          "nervous": [["shy", "Teach. Little kids. Something with no alarms in it."]],
+          "grim": [["serious", "I'll believe it's over when I see it."]],
+          "any": [["neutral", "Ask me when it is."]]
+        },
+        "together": {
+          "kagari": [["shy", "...Somewhere quiet. With you, if you'll have me. There. I planned something."]],
+          "tsukikage": [["shy", "Sleep for a year. You can be there when I wake up."]],
+          "hayabusa": [["happy", "Food stall. You're on the till. That's not a joke, that's a proposal. A business one! Shut up."]],
+          "any": [["shy", "...Something with you in it. That's all I've got so far."]]
+        }
+      }},
+    {"id": "okay", "say": "Are we... okay?", "groups": ["ex"],
+      "answers": {
+        "ex": {
+          "kagari": [["serious", "We're wingmates, {you}. We're okay where it counts."]],
+          "tsukikage": [["neutral", "We're fine. Fly well and we'll stay fine."]],
+          "hayabusa": [["annoyed", "We're... fine. Ask me in a month. No, ask me never."]],
+          "hothead": [["annoyed", "We're squadmates. Leave it at that."]],
+          "steady": [["neutral", "We're alright. It'll get easier."]],
+          "joker": [["neutral", "We're good. I'm good. Everyone's good. Next question."]],
+          "nervous": [["sad", "I think so. I'm trying. Give me time?"]],
+          "grim": [["serious", "We're alive. That's okay enough."]],
+          "any": [["neutral", "We're okay. We fly."]]
+        }
+      }}
+  ]
+}

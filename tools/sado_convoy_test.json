@@ -1,0 +1,124 @@
+{
+  "format": "ndiv.plan.1",
+  "map": "sado",
+  "title": "Sado route check",
+  "briefing": "Follow Steel north from the Kinpoku shelter to the orchard turn. Check the separate port column heading for berth two.",
+  "seed": 42,
+  "groups": {
+    "raven": {
+      "unit": "f15",
+      "count": 4,
+      "at": [
+        -2570,
+        -610
+      ],
+      "formation": "wedge",
+      "heading_deg": 0,
+      "spacing_m": 55,
+      "orders": [
+        {
+          "do": "move",
+          "to": "orchard"
+        }
+      ]
+    },
+    "steel": {
+      "unit": "mbt",
+      "count": 4,
+      "at": "help_1",
+      "formation": "column",
+      "heading_deg": 0,
+      "spacing_m": 40,
+      "orders": [
+        {
+          "do": "move",
+          "via": [
+            [
+              -2200,
+              -890
+            ],
+            [
+              -2110,
+              -1050
+            ]
+          ],
+          "to": "orchard"
+        }
+      ]
+    },
+    "dock": {
+      "unit": "mbt",
+      "count": 3,
+      "at": [
+        3650,
+        -4500
+      ],
+      "formation": "column",
+      "heading_deg": 90,
+      "spacing_m": 40,
+      "orders": [
+        {
+          "do": "move",
+          "via": [
+            [
+              4600,
+              -4500
+            ]
+          ],
+          "to": "extract_2"
+        }
+      ]
+    },
+    "beach": {
+      "unit": "beta_mixed",
+      "count": 32,
+      "at": "landing_2",
+      "width_m": 200,
+      "formation": "front",
+      "heading_deg": 53,
+      "orders": [
+        {
+          "do": "advance",
+          "to": "front_2"
+        }
+      ]
+    }
+  },
+  "start": {
+    "view": "spectator",
+    "takeover": [
+      "raven"
+    ]
+  },
+  "objectives": [],
+  "events": [
+    {
+      "id": "brief",
+      "when": "time",
+      "value": 0,
+      "action": "stage",
+      "text": "Cover Steel to the orchard turn.",
+      "cue": "escort",
+      "to": "orchard"
+    },
+    {
+      "id": "docks",
+      "when": "enter",
+      "source": "dock",
+      "point": "extract_2",
+      "radius": 85,
+      "action": "signal",
+      "cue": "convoy_safe"
+    },
+    {
+      "id": "safe",
+      "after": "docks",
+      "when": "enter",
+      "source": "steel",
+      "point": "orchard",
+      "radius": 100,
+      "action": "win",
+      "cue": "convoy_safe"
+    }
+  ]
+}

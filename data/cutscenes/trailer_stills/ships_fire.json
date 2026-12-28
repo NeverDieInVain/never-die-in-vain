@@ -1,0 +1,142 @@
+{
+ "title": "TRAILER STILL ships_fire",
+ "about": "a battleship's broadside",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "bb",
+   "kind": "model",
+   "scene": "res://assets/naval/battleship/battleship.glb",
+   "abs": true,
+   "mid": 20,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 90
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 2.2,
+   "do": "fire",
+   "from": [
+    30,
+    22,
+    -6
+   ],
+   "target": [
+    -200,
+    0,
+    -3000
+   ],
+   "dur": 0.1,
+   "rate": 5,
+   "spread": 5,
+   "speed": 300,
+   "len": 40,
+   "col": "#ffcf80",
+   "flash": 9.0,
+   "hit": false
+  },
+  {
+   "t": 2.3200000000000003,
+   "do": "fire",
+   "from": [
+    10,
+    22,
+    -6
+   ],
+   "target": [
+    -200,
+    0,
+    -3000
+   ],
+   "dur": 0.1,
+   "rate": 5,
+   "spread": 5,
+   "speed": 300,
+   "len": 40,
+   "col": "#ffcf80",
+   "flash": 9.0,
+   "hit": false
+  },
+  {
+   "t": 2.4400000000000004,
+   "do": "fire",
+   "from": [
+    -10,
+    22,
+    -6
+   ],
+   "target": [
+    -200,
+    0,
+    -3000
+   ],
+   "dur": 0.1,
+   "rate": 5,
+   "spread": 5,
+   "speed": 300,
+   "len": 40,
+   "col": "#ffcf80",
+   "flash": 9.0,
+   "hit": false
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    -60,
+    6,
+    -130
+   ],
+   "look": [
+    0,
+    18,
+    0
+   ],
+   "fov": 46,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    -60,
+    6,
+    -130
+   ],
+   "look": [
+    0,
+    18,
+    0
+   ],
+   "fov": 46,
+   "roll": 0
+  }
+ ]
+}

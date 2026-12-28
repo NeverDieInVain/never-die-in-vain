@@ -1,0 +1,25 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_walk. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "ibuki",
+   "en": "Everyone ends up in the lobby sooner or later. The rec room's just off it, with the cards, the jukebox and a sofa that's mostly springs.",
+   "ja": "みんな、結局はこのロビーに集まるんだよ。休憩室はすぐそこ。カードにジュークボックスに、ほとんどバネだけのソファがあるの。",
+   "vo": "i2_walk_01"
+  },
+  {
+   "who": "ibuki",
+   "en": "The mission board's in the ready room, on the way to the hangar. There's nothing on it for cadets yet, and that suits me fine.",
+   "ja": "作戦ボードは待機室にあるよ、格納庫に行く途中ね。訓練生の分はまだ何も出てないけど、私はそれで全然いいかな。",
+   "vo": "i2_walk_02",
+   "say": "作戦ボードは待機室にあるよ、格納庫に行く途中ね。くんれんせいの分はまだ何も出てないけど、私はそれで全然いいかな。"
+  },
+  {
+   "who": "ibuki",
+   "en": "If you hear someone shouting about jump units in the middle of the night, that's Kogarashi. You stop noticing after a while.",
+   "ja": "夜中に跳躍ユニットの話を叫んでる声がしたら、それは小枯だから。そのうち気にならなくなるよ。",
+   "vo": "i2_walk_03",
+   "say": "夜中に跳躍ユニットの話を叫んでる声がしたら、それはこがらしだから。そのうち気にならなくなるよ。"
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "_doc": "INCURSION: KUNIHARA's lines (written by tools/sortie/gen_incursion.py: edit that and re-run it). CP's are recorded on eleven_v4 (its V4 table: v4_tag, v4_say, salt; audio/radio/<id>.wav). \"unvoiced\": written, not recorded yet (the flight's 01-03: the Developer decides those).",
+ "lines": {
+  "st_in_cp_launch": {
+   "speaker": "CP",
+   "tags": "[firm]",
+   "ja": "タカ小隊、発進を許可する。南の街道に沿って国原へ向かえ。市街に着くまで、途中にBETAはいない。",
+   "en": "Taka Flight, you're cleared to launch. Follow the south road up to Kunihara. There's nothing in your way until you reach the city.",
+   "v4_tag": "[calm]",
+   "v4_say": "タカ小隊、発進を許可する。南の街道に沿ってくにはらへ向かえ。市街に着くまで、途中にベータはいない。"
+  },
+  "st_in_01_launch": {
+   "speaker": "01",
+   "tags": "[firm]",
+   "ja": "タカ全機、街道沿いについてきて。第二小隊も一緒に行くよ。",
+   "en": "All Taka, follow me up the road. The second flight is coming with us.",
+   "unvoiced": true
+  },
+  "st_in_02_city": {
+   "speaker": "02",
+   "tags": "[quiet]",
+   "ja": "国原って、写真で見たことある。街ができあがったばっかりだったのに。",
+   "en": "I've seen photos of Kunihara. They'd only just finished building it.",
+   "unvoiced": true
+  },
+  "st_in_03_city": {
+   "speaker": "03",
+   "tags": "[wry]",
+   "ja": "じゃあ、なるべく壊さないようにしようぜ。",
+   "en": "Then let's try not to knock too much of it down.",
+   "unvoiced": true
+  },
+  "st_in_01_ceiling": {
+   "speaker": "01",
+   "tags": "[firm]",
+   "ja": "突破してきた中にレーザー級はいない。でも高く上がれば前線のレーザー級から見える。百メートルより下にいて。",
+   "en": "No Laser-class got through the gap. The ones at the front can still see you if you climb, so stay under a hundred metres.",
+   "unvoiced": true
+  },
+  "st_in_01_in": {
+   "speaker": "01",
+   "tags": "[focused] [firm]",
+   "ja": "いたよ、街中に入り込んでる。タカ全機、射撃自由。広い道を使って、足を止めないで。",
+   "en": "There they are, all through the streets. Taka, weapons free. Use the wide roads and keep moving.",
+   "unvoiced": true
+  },
+  "st_in_cp_north": {
+   "speaker": "CP",
+   "tags": "[firm]",
+   "ja": "CPよりタカ。BETAの主力は北の街道を下って、まっすぐ市街へ向かっている。入ってきたところを叩け。",
+   "en": "CP to Taka. The main stream is coming down the north road, straight at the city. Kill them as they come in.",
+   "v4_tag": "[firm]",
+   "v4_say": "CPよりタカ。ベータの主力は北の街道を下って、まっすぐ市街へ向かっている。入ってきたところを叩け。",
+   "salt": "2"
+  },
+  "st_in_cp_east": {
+   "speaker": "CP",
+   "tags": "[urgent]",
+   "ja": "CPより全機。東台街道を第二の群れが下りてくる。東から市街に入るぞ。",
+   "en": "CP to all flights. There's a second stream coming down the Higashidai road. They'll reach the city from the east.",
+   "v4_tag": "[tense]",
+   "v4_say": "CPより全機。ひがしだい街道を第二の群れが下りてくる。東から市街に入るぞ。"
+  },
+  "st_in_cp_west": {
+   "speaker": "CP",
+   "tags": "[urgent]",
+   "ja": "CPより全機。第二の群れが沢野街道で川を渡っている。西から市街に入るぞ。",
+   "en": "CP to all flights. There's a second stream crossing the river on the Sawano road. They'll reach the city from the west.",
+   "v4_tag": "[tense]",
+   "v4_say": "CPより全機。第二の群れがさわの街道で川を渡っている。西から市街に入るぞ。"
+  },
+  "st_in_01_two": {
+   "speaker": "01",
+   "tags": "[firm]",
+   "ja": "これで二方向だ。近い群れから片づけて。後ろに回り込まれないように。",
+   "en": "Two sides now. Go for whichever group is closest, and don't let them get behind you.",
+   "unvoiced": true
+  },
+  "st_in_cp_third": {
+   "speaker": "CP",
+   "tags": "[urgent]",
+   "ja": "CPより全機。第三の群れだ。川を渡って、西から来る。",
+   "en": "CP to all flights. We've got a third stream. They've crossed the river and they're coming in from the west.",
+   "v4_tag": "[tense]",
+   "salt": "2"
+  },
+  "st_in_02_three": {
+   "speaker": "02",
+   "tags": "[strained]",
+   "ja": "三方向から？ いったい何体抜けてきたの？",
+   "en": "Three sides? How many of them got through?",
+   "unvoiced": true
+  },
+  "st_in_01_three": {
+   "speaker": "01",
+   "tags": "[firm]",
+   "ja": "多いのは分かってたでしょ。離れすぎないで、撃ち続けて。",
+   "en": "We knew there'd be a lot of them. Stay close to each other and keep shooting.",
+   "unvoiced": true
+  },
+  "st_in_cp_closed": {
+   "speaker": "CP",
+   "tags": "[relieved] [firm]",
+   "ja": "CPより全機。前線が突破口を塞いだ。もう後続は来ない。残りは今この谷にいる分だけだ。",
+   "en": "CP to all flights. The front has closed the gap. Nothing else is getting through. What's in the valley now is all that's left.",
+   "v4_tag": "[relieved]"
+  },
+  "st_in_01_closed": {
+   "speaker": "01",
+   "tags": "[firm]",
+   "ja": "聞いたね。最後まで片づけるよ。",
+   "en": "You heard them. Let's finish this.",
+   "unvoiced": true
+  },
+  "st_in_cp_done": {
+   "speaker": "CP",
+   "tags": "[relieved]",
+   "ja": "CPより全機。もう十分だ。残りは歩兵部隊で対処できる。よくやった、帰投しろ。",
+   "en": "CP to all flights. That's enough of them. The infantry can handle what's left. Good work, come home.",
+   "v4_tag": "[relieved]"
+  },
+  "st_in_03_done": {
+   "speaker": "03",
+   "tags": "[tired] [wry]",
+   "ja": "おい、見ろよ。街、ほとんど残ってるぞ。",
+   "en": "Hey, look. Most of the city's still standing.",
+   "unvoiced": true
+  },
+  "st_in_cp_abort": {
+   "speaker": "CP",
+   "tags": "[firm]",
+   "ja": "了解した、タカ。離脱して帰投しろ。市街は別の小隊に引き継がせる。",
+   "en": "Understood, Taka. Break off and come home. Another flight will take over in the city.",
+   "v4_tag": "[calm]"
+  },
+  "st_in_03_abort": {
+   "speaker": "03",
+   "tags": "[bitter]",
+   "ja": "まだあんなに残ってるのに。",
+   "en": "There are still so many of them down there.",
+   "unvoiced": true
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+  "_doc": "Trailer v2 cut (tools/trailer/edit.py --cut). One continuous run of neverdieinvain2.mp3 (track 125.9 -> its own stop at 168.20) instead of splices, so the track's real upswells drive the cuts. Edit time E = 2.6 + (track - 125.9). Swells used: 131.6 (+3.2 dB, after the breakdown) -> E 8.30, the card's fade-out ends on it and the flight launches on the flash; 142.2 (+2.4 dB) -> E 18.90, the Tank-class pounce slow-mo; the track's own stop at 168.20 -> E 44.90, DOGE's implosion, hard cut to black and silence; 168.65 (+4.1 dB, the biggest in the song, after the stop) -> E 47.67, the title art's flash (the music re-enters at track 168.48 at E 47.50). Cold open 0-2.6: Kuze's line, no music. captures: v1 = the first-cut captures, v2 = this pass (DOGE's new textured cockpit, --cklook=0,-10).",
+  "game_gain": 0.0,
+  "music_gain": -4.0,
+  "cuts": [
+    ["shot", "v1/brief", 26.1, 2.6, {"zoom": 1.25, "zx": 0.5, "zy": 0.45, "fadein": 0.4}],
+
+    ["shot", "v1/lobby", 10.2, 1.0, {}],
+    ["shot", "v1/lobby", 15.0, 0.8, {}],
+    ["shot", "v2/squad", 54.1, 1.4, {"zoom": 1.5, "zx": 0.6, "zy": 0.35}],
+    ["card", "THE SKY BELONGS TO THEM", 2.5, {"size": 64, "fadein": 0.35, "fadeout": 0.6}],
+
+    ["shot", "v1/noe", 1.0, 2.5, {"flash": true}],
+    ["shot", "v1/noefp", 4.0, 2.1, {}],
+    ["shot", "v1/noefp", 9.0, 2.0, {}],
+    ["shot", "v2/laser", 1.4, 1.7, {}],
+    ["shot", "v2/brawl", 0.5, 2.3, {}],
+
+    ["shot", "v1/brawl", 3.3, 1.25, {"speed": 0.5, "flash": true}],
+    ["shot", "v1/pounce", 1.6, 1.67, {"zoom": 1.7, "zx": 0.5, "zy": 0.42}],
+    ["shot", "v1/brawl", 5.6, 1.25, {}],
+    ["shot", "v2/charge", 4.7, 2.0, {}],
+    ["shot", "v1/gpack", 7.2, 2.1, {}],
+    ["shot", "v1/ff", 2.0, 1.67, {}],
+    ["shot", "v2/bombsky", 8.5, 2.5, {}],
+    ["shot", "v2/eaten", 7.0, 4.2, {"zoom": 1.3, "zx": 0.8, "zy": 0.7}],
+    ["shot", "v1/wingsd2", 16.4, 2.1, {"zoom": 1.8, "zx": 0.5, "zy": 0.42}],
+    ["card", "NOT EVERYONE COMES HOME", 1.25, {"size": 56, "fadein": 0.1, "fadeout": 0.1}],
+    ["shot", "v2/crush", 1.4, 2.1, {}],
+    ["shot", "v2/crush", 5.5, 2.5, {}],
+    ["shot", "v2/crush", 9.0, 1.41, {}],
+
+    ["shot", "v1/crush", 12.55, 2.6, {"hold": 2.3, "gain": -60}],
+    ["title", 9.0]
+  ],
+  "music": [
+    {"from": null, "len": 2.6},
+    {"from": 125.9, "len": 42.3, "fadein": 0.3, "fadeout": 0.02},
+    {"from": null, "len": 2.6},
+    {"from": 168.48, "len": 9.0, "fadeout": 2.5, "gain": 1.0}
+  ]
+}

@@ -1,0 +1,2 @@
+# PDFs are binary: no line-ending conversion on checkout (a PDF with no NUL in its first 8 KB is otherwise taken for text)
+*.pdf binary

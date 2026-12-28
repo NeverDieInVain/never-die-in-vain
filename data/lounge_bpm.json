@@ -1,0 +1,53 @@
+{
+ "_doc": "tools/music/lounge_bpm.py: each lounge track's tempo and first beat (s), for the dance floor",
+ "tracks": {
+  "NDIV-Battle1.mp3": {
+   "bpm": 141.6,
+   "offset": 0.119
+  },
+  "NDIV-Battle2.mp3": {
+   "bpm": 143.6,
+   "offset": 0.157
+  },
+  "NDIV-Battle3.mp3": {
+   "bpm": 139.7,
+   "offset": 0.141
+  },
+  "NDIV-briefingroom1.mp3": {
+   "bpm": 113.3,
+   "offset": 0.488
+  },
+  "NDIV-hallofheroes.mp3": {
+   "bpm": 145.6,
+   "offset": 0.328
+  },
+  "NDIV-lobby1.mp3": {
+   "bpm": 141.6,
+   "offset": 0.013
+  },
+  "NDIV-lobby2.mp3": {
+   "bpm": 145.6,
+   "offset": 0.386
+  },
+  "NDIV-lobby3.mp3": {
+   "bpm": 106.5,
+   "offset": 0.132
+  },
+  "NDIV-lobby4.mp3": {
+   "bpm": 147.1,
+   "offset": 0.115
+  },
+  "Peep_it_out.mp3": {
+   "bpm": 98.0,
+   "offset": 0.277
+  },
+  "Phrygian_Assault.mp3": {
+   "bpm": 139.7,
+   "offset": 0.262
+  },
+  "lounge_lofi.mp3": {
+   "bpm": 85.0,
+   "offset": 0.397
+  }
+ }
+}

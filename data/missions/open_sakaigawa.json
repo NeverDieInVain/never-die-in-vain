@@ -1,0 +1,24 @@
+{
+ "id": "open_sakaigawa",
+ "name": "THE SAKAIGAWA LINE",
+ "description": "Start at FARP Minose, 2 km behind the front line. The trenches are empty. No BETA, no objectives.",
+ "category": "sortie",
+ "operation_only": true,
+ "open_map": true,
+ "order": 99,
+ "simulation": false,
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "sortie": "open_map",
+ "zone": "sakaigawa",
+ "zone_defences": false,
+ "front_lines": [],
+ "player_wing": "TAKA",
+ "params": [
+  [
+   "SECTOR",
+   "Nishimura to Minose"
+  ]
+ ],
+ "board_art": "res://assets/board/open_sakaigawa.png"
+}

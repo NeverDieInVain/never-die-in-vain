@@ -1,0 +1,95 @@
+{
+  "waypoints": {
+    "vox_start": {
+      "x": 1090.0,
+      "z": 1540.0,
+      "y": -5.08,
+      "yaw": 27,
+      "role": "tunnel"
+    },
+    "west_mouth": {
+      "x": -1090.0,
+      "z": 1540.0,
+      "y": -4.46,
+      "yaw": -27,
+      "role": "tunnel"
+    },
+    "east_cut": {
+      "x": 1570.0,
+      "z": -1020.0,
+      "y": -4.88,
+      "yaw": 124,
+      "role": "tunnel"
+    },
+    "west_cut": {
+      "x": -1570.0,
+      "z": -1020.0,
+      "y": -4.07,
+      "yaw": -124,
+      "role": "tunnel"
+    },
+    "spire_fork": {
+      "x": 0.0,
+      "z": -605.0,
+      "y": -208.35,
+      "yaw": 0,
+      "role": "tunnel"
+    },
+    "spire_basin": {
+      "x": 0.0,
+      "z": -1920.0,
+      "y": -409.88,
+      "yaw": 0,
+      "role": "tunnel"
+    },
+    "spire_reach": {
+      "x": -880.0,
+      "z": -2560.0,
+      "y": -610.06,
+      "yaw": 26,
+      "role": "tunnel"
+    },
+    "spire_turn": {
+      "x": -4.3,
+      "z": -3164.0,
+      "y": -904.2,
+      "yaw": -70,
+      "role": "tunnel"
+    },
+    "spire_nursery": {
+      "x": 930.0,
+      "z": -2010.0,
+      "y": -1190.65,
+      "yaw": 180,
+      "role": "tunnel"
+    },
+    "spire_septum": {
+      "x": -1077.2,
+      "z": -895.2,
+      "y": -1557.74,
+      "yaw": 180,
+      "role": "tunnel"
+    },
+    "vox_core": {
+      "x": 0.0,
+      "z": 350.0,
+      "y": -1990.96,
+      "yaw": 0,
+      "role": "tunnel"
+    },
+    "spire_rim": {
+      "x": 0,
+      "y": 37.32,
+      "z": 1510,
+      "yaw": 0,
+      "role": "tunnel"
+    },
+    "spire_solo": {
+      "x": 910.62,
+      "y": -159.28,
+      "z": 1101.72,
+      "yaw": 22,
+      "role": "tunnel"
+    }
+  }
+}

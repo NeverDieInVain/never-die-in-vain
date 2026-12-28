@@ -1,0 +1,32 @@
+{
+ "_doc": "THE FRONT comparison scenes (tools/style/front_shots.sh, front_bench.sh): loaded with -- --debug-scenes-file=res://tools/style/front_scenes.json --debug-scene=<id>. Kitayama, clear, no BETA, no mission defences: the zone's front (THE NAKAMURA LINE, z ~1,600, the enemy north), with the painted fire trench. Fixed views: --shot-cam=x,z,h,tx,tz,th on fl_still.",
+ "presets": [
+  {"zone": "kitayama", "weather": "clear", "category": "WORLD / TERRAIN", "id": "fl_noe", "name": "THE FRONT: NOE ACROSS THE LINE",
+   "about": "NOE north from our side across the trench into no man's land, the cockpit.",
+   "start": {"x": 260.0, "z": 2050.0, "yaw": 0.0}, "player": {"state": "noe", "speed": 60, "invuln": true, "prey": false}, "view": "cockpit"},
+  {"zone": "kitayama", "weather": "clear", "category": "WORLD / TERRAIN", "id": "fl_noe_chase", "name": "THE FRONT: NOE ACROSS THE LINE, OUTSIDE",
+   "about": "NOE north from our side across the trench into no man's land, the chase view.",
+   "start": {"x": 260.0, "z": 2050.0, "yaw": 0.0}, "player": {"state": "noe", "speed": 60, "invuln": true, "prey": false}, "view": "chase"},
+  {"zone": "kitayama", "weather": "clear", "category": "WORLD / TERRAIN", "id": "fl_noe_along", "name": "THE FRONT: NOE ALONG NO MAN'S LAND",
+   "about": "NOE east along no man's land, 300 m out from the line, the cockpit (the bench's moving view: a minute in the band).",
+   "start": {"x": -2600.0, "z": 1300.0, "yaw": 90.0}, "player": {"state": "noe", "speed": 60, "invuln": true, "prey": false}, "view": "cockpit"},
+  {"zone": "kitayama", "weather": "clear", "category": "WORLD / TERRAIN", "id": "fl_hover", "name": "THE FRONT: HOVER IN NO MAN'S LAND",
+   "about": "Hovering 12 m up out in no man's land, the cockpit.",
+   "start": {"x": -180.0, "z": 1180.0, "yaw": -20.0}, "player": {"state": "hover", "alt": 12, "invuln": true, "prey": false}, "view": "cockpit"},
+  {"zone": "kitayama", "weather": "clear", "category": "WORLD / TERRAIN", "id": "fl_hover_line", "name": "THE FRONT: HOVER OVER OUR LINE",
+   "about": "Hovering 20 m up 150 m behind the trench, facing no man's land, the cockpit (the bench's static view).",
+   "start": {"x": 260.0, "z": 1760.0, "yaw": 0.0}, "player": {"state": "hover", "alt": 20, "invuln": true, "prey": false}, "view": "cockpit"},
+  {"zone": "kitayama", "weather": "clear", "category": "WORLD / TERRAIN", "id": "fl_hover_chase", "name": "THE FRONT: HOVER OVER OUR LINE, OUTSIDE",
+   "about": "Hovering 20 m up 150 m behind the trench, facing no man's land, the chase view (the bench's static view).",
+   "start": {"x": 260.0, "z": 1760.0, "yaw": 0.0}, "player": {"state": "hover", "alt": 20, "invuln": true, "prey": false}, "view": "chase"},
+  {"zone": "kitayama", "weather": "clear", "category": "WORLD / TERRAIN", "id": "fl_road_noe", "name": "THE FRONT: NOE UP THE ROAD THROUGH IT",
+   "about": "NOE north up the main road from our side through the band (the telegraph line wrecked in it), the cockpit.",
+   "start": {"road_z": 2600, "off": 8, "yaw": 0}, "player": {"state": "noe", "speed": 60, "invuln": true, "prey": false}, "view": "cockpit"},
+  {"zone": "kitayama", "weather": "clear", "category": "WORLD / TERRAIN", "id": "fl_road_chase", "name": "THE FRONT: NOE UP THE ROAD INTO IT, OUTSIDE",
+   "about": "NOE north up the main road into the band, the chase view (ROAD v2's front-band grabs: --zonecam from ~3 s, in the band).",
+   "start": {"road_z": 1900, "off": 8, "yaw": 0}, "player": {"state": "noe", "speed": 60, "invuln": true, "prey": false}, "view": "chase"},
+  {"zone": "kitayama", "weather": "clear", "category": "WORLD / TERRAIN", "id": "fl_still", "name": "THE FRONT: STANDING (FIXED CAMERAS)",
+   "about": "Standing behind the line: for --shot-cam views.",
+   "start": {"x": 260.0, "z": 2300.0, "yaw": 0.0}, "player": {"state": "ground", "invuln": true, "prey": false}, "view": "chase"}
+ ]
+}

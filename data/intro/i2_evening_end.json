@@ -1,0 +1,17 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_evening_end. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "shigure",
+   "en": "It's... nice, isn't it? Like this. I hope it stays like this for a while.",
+   "ja": "なんだか……いいですね、こういうの。しばらく、このままだといいな。",
+   "vo": "i2_evening_05"
+  },
+  {
+   "who": "ibuki",
+   "en": "It will. Now, who's finishing this?",
+   "ja": "大丈夫だよ。さて、これ誰が食べる？",
+   "vo": "i2_evening_06"
+  }
+ ]
+}

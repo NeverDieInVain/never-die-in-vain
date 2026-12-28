@@ -1,0 +1,244 @@
+{
+	"_doc": "Pilot moods, earned traits and the keyless lounge lines (scripts/pilot_mood.gd, scripts/sorties_flown.gd; the Developer 2026-10-20). EVENTS push a roster pilot's mood (v: -1 grief .. +1); it holds for 'hold' sorties, then fades over 'fade' more. LABELS: what the dominant push reads as (UI word, prompt tone, canned face). TRAITS: earned for good on a seeded roll, with their cause (the prompt says it: since sortie N, the cause, then 'say'). LINES: canned lines for keyless play, '[face] text' with {you} (the player's callsign), {dead}, {mission}, {cause}, {event}. Everything is 1998 Japan, before Kyoto falls: never Kyoto's fall, the Sadogashima / Yokohama Hives, Lucifer, G-bombs or 2001.",
+	"events": {
+		"grief": {"v": -1.0, "hold": 3, "fade": 3, "roll": {"chance": 0.5, "traits": ["sombre", "withdrawn", "bitter", "hardened"]}},
+		"loss": {"v": -0.55, "hold": 1, "fade": 2, "roll": {"chance": 0.12, "traits": ["sombre", "hardened"]}},
+		"survivor": {"v": -0.7, "hold": 2, "fade": 2, "roll": {"chance": 0.4, "traits": ["survivors_guilt"]}},
+		"shaken": {"v": -0.4, "hold": 0, "fade": 2},
+		"win": {"v": 0.45, "hold": 0, "fade": 2},
+		"heartbreak": {"v": -0.6, "hold": 1, "fade": 2},
+		"brushed_off": {"v": -0.2, "hold": 0, "fade": 1},
+		"cared_for": {"v": 0.15, "hold": 0, "fade": 1},
+		"dating": {"v": 0.5}
+	},
+	"no_ask": {
+		"_doc": "Moods during which a pilot can't be asked out (Romance.ask_block 'grieving'): the ask-out button is greyed with 'button' (its tooltip too), and a typed ask-out gets one of 'deflect' in character, no roll. {theyre} = she's / he's / they're, {who} = who they lost. SUBDUED is left out on purpose: they're recovering, and their lower openness (labels.subdued.open) already weighs on the answer.",
+		"grieving": {
+			"button": "Not now: {theyre} grieving (lost {who})",
+			"deflect": [
+				"[sad] ...Please don't. Not now. {who} has only just gone.",
+				"[sad] I can't think about anything like that right now. I'm sorry. I just can't.",
+				"[serious] Ask me something else. Anything else. Not that, not this week.",
+				"[sad] You're kind. But there's no room in me for it right now."
+			]
+		}
+	},
+	"repeat_losses": {"window": 6, "count": 3, "chance": 0.35, "traits": ["reckless", "hardened"]},
+	"dating_trait": {"at": [4, 8], "chance": 0.5, "traits": ["warmed", "hopeful", "protective", "devoted"]},
+	"max_traits": 3,
+	"friend_sorties": 3,
+	"labels": {
+		"grieving": {"word": "GRIEVING", "face": "sad", "colour": "#8fa6d8", "open": -0.35,
+			"tone": "You are grieving. Someone you loved is dead ({why}) and it is very recent. You are flat, quiet and raw; small talk is an effort, jokes fall dead, and you may snap or go silent. You still do your job. Don't make a speech of it: it leaks out sideways."},
+		"sad": {"word": "LOW", "face": "sad", "colour": "#9ab0cf", "open": -0.15,
+			"tone": "You're low. Someone you flew with died recently ({why}). You're quieter than usual and it colours what you say, though you're holding together."},
+		"subdued": {"word": "SUBDUED", "face": "neutral", "colour": "#a8b4c8", "open": -0.08,
+			"tone": "You're coming back from a bad stretch ({why}). Mostly yourself again, a little quieter, and it shows when the subject comes near it."},
+		"hurt": {"word": "HURT", "face": "sad", "colour": "#c89ab0", "open": -0.2,
+			"tone": "You're hurting. Someone you were with ended it ({why}), very recently. You do your job and you're civil, but you're quieter and shorter than usual, and the subject of them is a sore one."},
+		"shaken": {"word": "SHAKEN", "face": "serious", "colour": "#d8c08f", "open": -0.06,
+			"tone": "You're shaken. The last sortie was too close ({why}). A bit jumpy, talking too fast or too little, and you keep thinking about how near it was."},
+		"haunted": {"word": "HAUNTED", "face": "sad", "colour": "#9a9ad0", "open": -0.2,
+			"tone": "You came back when the others didn't ({why}). You don't know why it was you, and it sits on you. You deflect if anyone says you were lucky."},
+		"buoyant": {"word": "UP", "face": "happy", "colour": "#9fe0a8", "open": 0.05,
+			"tone": "You're up. The last sortie went right ({why}) and everyone came home; you're a little looser and lighter than usual, though you'd never jinx it by saying so."},
+		"happy": {"word": "HAPPY", "face": "happy", "colour": "#f0a8c0", "open": 0.0,
+			"tone": "You're happy, quietly: you're seeing someone ({why}) and it's something good to come back to, even now. It softens you, in your own way."}
+	},
+	"traits": {
+		"sombre": {"label": "SOMBRE", "kind": "grief", "open": -0.08, "say": "You're sombre: quieter, slower to laugh, and the dead are never far from your mind."},
+		"withdrawn": {"label": "WITHDRAWN", "kind": "grief", "open": -0.15, "say": "You keep people at a distance. You answer short and let few close; getting close is how you got hurt."},
+		"bitter": {"label": "BITTER", "kind": "grief", "open": -0.12, "say": "There's a bitter edge to you: at command, at the war, at the waste. It comes out as dark jokes and short temper."},
+		"hardened": {"label": "NEVER AGAIN", "kind": "grief", "open": -0.1, "values": "survival", "say": "You've hardened: never again, you tell yourself. Colder, harder, focused on keeping the wing alive and the BETA dead."},
+		"survivors_guilt": {"label": "SURVIVOR'S GUILT", "kind": "grief", "open": -0.08, "say": "You carry survivor's guilt: you came back and they didn't, and some part of you thinks it should have been you."},
+		"reckless": {"label": "RECKLESS", "kind": "grief", "open": 0.03, "values": "aggression", "say": "You've turned reckless: too many funerals, so you push harder and closer than you should, and you laugh it off."},
+		"warmed": {"label": "WARMER", "kind": "love", "open": 0.1, "say": "You're warmer than you were: easier to talk to, quicker to smile."},
+		"hopeful": {"label": "HOPEFUL", "kind": "love", "open": 0.08, "say": "You're hopeful in a way you weren't: you talk about after the war, as if there might be one."},
+		"protective": {"label": "PROTECTIVE", "kind": "love", "open": 0.03, "values": "protection", "say": "You've grown fiercely protective of the people you care about, in the air and on the ground."},
+		"devoted": {"label": "DEVOTED", "kind": "love", "open": 0.0, "say": "You're devoted: steady, loyal, and plain about who matters to you."}
+	},
+	"pick_events": {
+		"exit_delayed": "the bombers were late",
+		"exit_shotdown": "the bomber package was shot down",
+		"exit_straggler": "a straggler group nearly caught the flight at the exit",
+		"exit_compromised": "the extraction route was compromised",
+		"exit_hold": "the flight had to hold the line",
+		"arty_al_refused": "the AL rounds were refused",
+		"arty_none": "there was no artillery support",
+		"twist_convoy": "a convoy was caught in it",
+		"twist_leak": "BETA leaked through the line",
+		"twist_cutoff": "the flight was cut off",
+		"twist_split": "the BETA split",
+		"comp_breakdown": "a refugee vehicle broke down on the road",
+		"comp_bridge": "the bridge was out",
+		"comp_trapped": "civilians were trapped",
+		"comp_lasers": "Laser-class covered the town",
+		"comp_grapplers": "Grappler-class hit the column",
+		"comp_leak": "BETA leaked through the line",
+		"comp_charge": "a Destroyer-class charge hit the line",
+		"town_large": "a large town was evacuated",
+		"town_port": "a port town was evacuated",
+		"threat_sea": "the BETA came up from the sea",
+		"main_breach": "the line was breached",
+		"main_lasers": "the Laser-class were in strength",
+		"main_grapplers": "the Grappler-class came in force",
+		"end_recall": "the flight was recalled",
+		"end_divert": "the flight was diverted",
+		"intel_poor": "the intel was bad"
+	},
+	"lines": {
+		"generic": {
+			"hothead": [
+				"[annoyed] Synthetic curry again. If the BETA don't get me, the mess hall will.",
+				"[happy] Saw the Gekishins coming out of refit this morning. Freshly patched. Ugly, loud, beautiful.",
+				"[serious] First thing they teach you: stay low. Second thing: shoot first. I never needed the first.",
+				"[annoyed] Training sims are a joke. Real Tank-class don't wait their turn.",
+				"[neutral] They say the Eight Minutes is an average. I've had more than eight. Plenty more.",
+				"[happy] Know what I miss? Real rice. White, steaming, from a paddy. Not this grey paste.",
+				"[serious] My town in Kyushu's empty now. Evacuated. Doesn't matter. I'll make them pay for every street.",
+				"[annoyed] The Americans send rifles and speeches. Rifles I'll take.",
+				"[neutral] A Type 87 and a full magazine. That's the only prayer I need.",
+				"[surprised] You heard the Laser-class can see a TSF hop from kilometres off? So hop lower. Simple.",
+				"[happy] When this is over I'm eating my body weight in grilled eel. Real eel.",
+				"[annoyed] Somebody keeps feeding the PEEPMASTER bent coins. If I catch them..."
+			],
+			"steady": [
+				"[neutral] Check your harness straps before the next sortie. Then check them again.",
+				"[neutral] Rations came in. Synthetic again. You eat it anyway: hungry pilots make mistakes.",
+				"[serious] Fly low, keep your speed, stay with the wing. Everything else is detail.",
+				"[neutral] My family went north on the evacuation trains. A letter came last week. They're alive.",
+				"[serious] The Laser-class don't miss. You stay under their horizon, or you don't come home.",
+				"[neutral] Tank-class are the ones that get you. Never let them get onto your joints.",
+				"[neutral] I clean my rifle every night, even when it's clean. Helps me think.",
+				"[serious] Western Japan is falling back. We hold where we're told, for as long as we're told.",
+				"[neutral] The mechanics are working double shifts. Thank them when you see them.",
+				"[neutral] Sleep when you can. Eat when you can. That's the whole secret.",
+				"[serious] Rookies fly like the sims. The ones who live learn to fly like it's real.",
+				"[neutral] Kyoto still stands. As long as it does, so do we."
+			],
+			"joker": [
+				"[happy] Five yen says the COFEFE today is yesterday's COFEFE, reheated. Any takers?",
+				"[happy] My mum wanted me to be a dentist. I said, sure, I'll give the BETA a check-up. With a 120.",
+				"[happy] Synthetic tempura. Tastes like the box it came in. I rate it four stars.",
+				"[neutral] The Eight Minutes of Death, they call it. I'm on minute nine, so I'm basically immortal.",
+				"[happy] I named my machine. Not telling you what. The mechanics laughed for an hour.",
+				"[shy] Don't tell the captain, but I stole an orange from the officers' mess. A real one.",
+				"[happy] Laser-class can hit anything that flies. So I've decided I'm a very short, very fast truck.",
+				"[neutral] My lucky charm's a bottle cap. Don't laugh. It's got a perfect record.",
+				"[happy] Betting pool's open on who snores loudest in the barracks. Spoiler: it's you.",
+				"[sad] My hometown's on the evacuation lists now. I made a joke about it. It wasn't funny.",
+				"[happy] Training today was great. Only crashed the sim twice. Personal best.",
+				"[happy] When the war's over I'm opening a ramen stall. Real noodles. You can wash dishes."
+			],
+			"nervous": [
+				"[shy] I read the ARCHIVE again last night. The part about Tank-class. I shouldn't have.",
+				"[surprised] Is it true the laser ceiling drops when they move up? How fast? Like, exactly?",
+				"[neutral] I write my family every night. In case. Is that bad luck? Someone said it's bad luck.",
+				"[shy] Sorry. I talk too much when I'm scared. I'm always a bit scared.",
+				"[sad] My little brother's still in the camps out west. They say the trains are full.",
+				"[neutral] I ran the emergency drills again. Eject, hatch, run. I can do it in eleven seconds now.",
+				"[shy] The rations aren't so bad. Okay, they're bad. But I don't want to complain.",
+				"[surprised] Do you ever count the names on the wall? I try not to. I always do.",
+				"[neutral] The mechanic told me my machine's a good one. That helps. A bit.",
+				"[shy] I keep my lucky charm in my left boot. Don't tell anyone. You're not supposed to.",
+				"[sad] Eight minutes. Everyone says it like a joke. It's not a joke.",
+				"[neutral] I'll do my part. I just... I want to do it right. For the wing."
+			],
+			"grim": [
+				"[neutral] Rations. Grey. Same as yesterday. Same as tomorrow.",
+				"[serious] Don't make promises before a sortie. Bad luck. Don't make them after, either.",
+				"[neutral] My hometown was in Kyushu. Was.",
+				"[serious] The Laser-class don't hate you. That's the worst part. You're just in the way.",
+				"[neutral] Tank-class. Small. Fast. They find the joints and they eat. Keep moving.",
+				"[serious] They told us the Eight Minutes in training like it was a statistic. It's a graveyard.",
+				"[neutral] Sleep. If you can.",
+				"[serious] Every week the evacuation line moves east. Every week we pretend it didn't.",
+				"[neutral] Clean your weapon. Write your letter. Fly. That's the day.",
+				"[serious] Don't learn too many names here. It costs.",
+				"[neutral] The Gekishin's a good machine. Old, but better than most of the pilots it outlives.",
+				"[neutral] ...Still here. Huh."
+			]
+		},
+		"mood": {
+			"grieving": [
+				"[sad] ...Not now. Please.",
+				"[sad] I keep waiting for {dead} to walk in and sit down. Stupid.",
+				"[sad] They cleared {dead}'s locker today. It took ten minutes. That's all it takes.",
+				"[serious] I'm fine. I'll fly. Don't look at me like that.",
+				"[sad] We had plans, {you}. Small ones. Stupid ones. Doesn't matter now.",
+				"[sad] {mission}. I keep running it in my head. Every turn.",
+				"[serious] If you want to help, talk about anything else. Anything.",
+				"[sad] I didn't even say goodbye properly. You never think you need to."
+			],
+			"sad": [
+				"[sad] It's quieter without {dead}. Everyone's pretending it isn't.",
+				"[sad] {dead} owed me a game of cards. Guess I'll never collect.",
+				"[neutral] I'm alright. Just... tired.",
+				"[sad] Another name for the wall. I hate how used to it I'm getting.",
+				"[serious] We flew {mission} together. I keep thinking I should've been closer.",
+				"[sad] The barracks feel bigger lately. Emptier.",
+				"[neutral] Let's not talk about the last sortie. Not yet."
+			],
+			"subdued": [
+				"[neutral] I'm getting there. Some days are better.",
+				"[neutral] Back to rations and drills. It helps, the routine.",
+				"[sad] I still think about {dead} sometimes. Less than before. That feels wrong too.",
+				"[neutral] Sorry, I'm quiet lately. Ask me again in a few days."
+			],
+			"shaken": [
+				"[surprised] That was close out there. Too close. My hands still won't stop.",
+				"[serious] I heard the laser warning and I thought, that's it. That's me.",
+				"[surprised] I keep replaying it. If I'd hopped a second later...",
+				"[neutral] I'm okay. I'm okay. I just need a minute. Or a week.",
+				"[serious] Next time I'm flying lower. Lower than low.",
+				"[surprised] Did you see how close they got? I could see their teeth on the camera."
+			],
+			"haunted": [
+				"[sad] Why me? Why did I come back and not them?",
+				"[serious] Don't call it luck. Please.",
+				"[sad] {mission}. I was the only one on the radio at the end. Just me.",
+				"[neutral] I sleep fine. I just don't sleep much."
+			],
+			"buoyant": [
+				"[happy] Everyone came home. Everyone! Don't say it out loud, you'll jinx the next one.",
+				"[happy] Did you see us out there? Like a real wing. Like the recruiting posters.",
+				"[happy] Tonight even the synthetic curry tastes good.",
+				"[happy] {event}, and we still did it. Not bad, {you}. Not bad at all.",
+				"[shy] I won't say we're lucky. But I'm going to sit in the same chair tomorrow."
+			],
+			"happy": [
+				"[happy] I'm in a good mood. Don't ask why. ...Okay, you can guess.",
+				"[shy] Someone saved me the last real orange. I'm not saying who.",
+				"[happy] Funny. Same war, same rations. Somehow everything's lighter.",
+				"[shy] Having someone to come back to changes how you fly. You fly to come home.",
+				"[happy] I caught myself humming in the hangar. The mechanics stared.",
+				"[shy] Don't tease me. ...Fine. Tease me a little."
+			]
+		},
+		"trait": {
+			"sombre": ["[sad] The wall's longer than it was when I got here. I read it every morning.", "[neutral] Laughing feels strange lately. Like borrowing someone else's coat."],
+			"withdrawn": ["[neutral] I'd rather not get into it.", "[serious] You don't need to know me. Just fly with me."],
+			"bitter": ["[annoyed] Command draws arrows on a map and we bleed for the arrows.", "[annoyed] Another speech about sacrifice. Easy to give from a bunker."],
+			"hardened": ["[serious] Never again. That's all I'll say about it.", "[serious] I don't grieve in the air. I grieve after. If there is an after."],
+			"survivors_guilt": ["[sad] I keep counting the ones who didn't come back. I'm always one short.", "[serious] If it's ever me or you out there, it's me. Remember that."],
+			"reckless": ["[happy] Closer is better. Close enough, the lasers can't shoot without hitting their own.", "[annoyed] Careful's how you get old. Nobody here gets old."],
+			"warmed": ["[happy] You look tired. Sit. I'll get you a COFEFE.", "[happy] It's not so bad here, some days. Some people make it better."],
+			"hopeful": ["[happy] After the war, I want to see the sea in summer. A real summer.", "[shy] There's going to be an after. I've decided."],
+			"protective": ["[serious] Stay on my wing next time. I mean it.", "[serious] If anything touches the people I care about, it dies."],
+			"devoted": ["[shy] I know who I'm coming home to. That's enough.", "[neutral] Whatever happens out there, I've got one thing worth flying back for."]
+		},
+		"death": [
+			"[sad] {dead} didn't come back from {mission}. {cause}. I still can't believe it.",
+			"[sad] You heard about {dead}? {mission}. They say it was quick. They always say that.",
+			"[serious] {dead} went down on {mission}. We'll fly the next one for them.",
+			"[sad] I keep looking at {dead}'s seat in the mess.",
+			"[neutral] The wall got {dead}'s name this week. I watched them paint it.",
+			"[serious] {mission} took {dead}. Don't let it take you too, {you}."
+		],
+		"event": [
+			"[neutral] {event}, they said. Typical. We made it work.",
+			"[serious] Did you hear? On {mission}, {event}.",
+			"[neutral] Still thinking about {mission}. {event}."
+		]
+	}
+}

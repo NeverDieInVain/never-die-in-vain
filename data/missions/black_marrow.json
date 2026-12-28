@@ -1,0 +1,15 @@
+{
+ "id": "black_marrow",
+ "name": "BLACK MARROW",
+ "description": "TEST MISSION: this is an early prototype and isn't meant to be played yet. It's unfinished and will change.\n\nGo in through one of the cuts in the crater, shoot your way through the living gates and kill the Superior at the bottom.",
+ "category": "sortie",
+ "order": 7,
+ "simulation": false,
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "sortie": "black_marrow",
+ "zone": "hive_spire",
+ "player_wing": "TAKA",
+ "idle_banter": false,
+ "board_art": "res://assets/board/black_marrow.png"
+}

@@ -1,0 +1,737 @@
+{
+ "id": "black_marrow",
+ "stages": [
+  {
+   "id": "start",
+   "name": "START",
+   "variants": [
+    "open"
+   ]
+  }
+ ],
+ "weathers": {
+  "clear": 1
+ },
+ "grades": {
+  "order": [
+   "B"
+  ],
+  "default": "B",
+  "B": {
+   "allowed": true,
+   "tier": "hard",
+   "desc": "The whole descent.",
+   "weights": {
+    "start": {
+     "open": 1
+    }
+   }
+  }
+ },
+ "mission": {
+  "weather": "clear",
+  "player_wing": "TAKA",
+  "generated_wing": true,
+  "steps": [
+   "DEPLOY"
+  ],
+  "briefer": {
+   "name": "COL. KUZE",
+   "portrait": "hq"
+  },
+  "formations": [
+   {
+    "wx": -9000.0,
+    "z": 13510.0,
+    "rx": 20.0,
+    "rz": 20.0,
+    "count": 48,
+    "drift": 0.0,
+    "asleep": true,
+    "nest": 9700,
+    "dust": 0.0,
+    "mix": {
+     "tank": 1.0
+    }
+   },
+   {
+    "wx": 9000.0,
+    "z": -10490.0,
+    "rx": 20.0,
+    "rz": 20.0,
+    "count": 1,
+    "drift": 0.0,
+    "asleep": true,
+    "mix": {
+     "tank": 1.0
+    }
+   }
+  ],
+  "allies": [],
+  "tunnels": {
+   "start": "spire_rim",
+   "win": "superior",
+   "swarm": {
+    "forts": [{"at": "spire_basin", "r": 70, "yaw": 0, "wake_r": 230}, {"at": "spire_nursery", "r": 120, "yaw": 180, "wake_r": 260}],
+    "lose": 660,
+    "leaps": 2.2,
+    "pool": {
+     "tank": 268,
+     "warrior": 68,
+     "grappler": 12,
+     "destroyer": 6
+    },
+    "director": {
+     "core": "vox_core",
+     "k": 0.94,
+     "core_r": 635,
+     "quiet": [
+      13,
+      23
+     ],
+     "trickle": [
+      20,
+      35
+     ],
+     "fight": [
+      27,
+      43
+     ],
+     "surge": 235
+    },
+    "waves": [
+     {
+      "at": "spire_fork",
+      "r": 315,
+      "t": 1.3,
+      "from": "route",
+      "dist": 235,
+      "spread": 85,
+      "every": 0.19,
+      "crawl": 0.85,
+      "ceiling": 0.68,
+      "kinds": {
+       "tank": 26
+      }
+     },
+     {
+      "at": "spire_turn",
+      "r": 370,
+      "t": 1.3,
+      "from": "route",
+      "dist": 315,
+      "spread": 85,
+      "every": 0.19,
+      "crawl": 0.85,
+      "ceiling": 0.74,
+      "kinds": {
+       "tank": 38
+      }
+     },
+     {
+      "at": "spire_nursery",
+      "r": 445,
+      "t": 1.3,
+      "from": "route",
+      "dist": 315,
+      "spread": 85,
+      "every": 0.19,
+      "crawl": 0.85,
+      "ceiling": 0.8,
+      "kinds": {
+       "tank": 34
+      }
+     },
+     {
+      "at": "vox_core",
+      "r": 585,
+      "t": 1.3,
+      "from": "route",
+      "dist": 295,
+      "spread": 85,
+      "every": 0.19,
+      "crawl": 0.85,
+      "ceiling": 0.65,
+      "kinds": {
+       "tank": 48
+      }
+     }
+    ]
+   },
+   "end_s": 28.0,
+   "far": [
+    {
+     "t": 2,
+     "at": [
+      -1900,
+      -900
+     ],
+     "n": 4
+    },
+    {
+     "t": 12,
+     "at": [
+      2100,
+      -1300
+     ],
+     "n": 4
+    },
+    {
+     "t": 24,
+     "at": [
+      -900,
+      -2500
+     ],
+     "n": 4
+    },
+    {
+     "t": 36,
+     "at": [
+      3000,
+      -400
+     ],
+     "n": 4
+    },
+    {
+     "t": 50,
+     "at": [
+      -3100,
+      -700
+     ],
+     "n": 4
+    },
+    {
+     "t": 66,
+     "at": [
+      1500,
+      -3000
+     ],
+     "n": 4
+    }
+   ],
+   "words": [
+    {
+     "id": "rim",
+     "start": "spire_rim",
+     "when": {
+      "t": 2.5
+     },
+     "say": [
+      "bm_cp_rim",
+      "*bm_rim"
+     ],
+     "objective": [
+      "GET INTO THE HIVE",
+      "",
+      "The nearest way in is marked"
+     ]
+    },
+    {
+     "id": "burrows",
+     "start": "spire_rim",
+     "when": {
+      "t": 26,
+      "above": 40
+     },
+     "say": [
+      "bm_cp_burrows"
+     ]
+    },
+    {
+     "id": "north",
+     "start": "spire_rim",
+     "when": {
+      "t": 52,
+      "above": 40
+     },
+     "say": [
+      "bm_hb_north"
+     ]
+    },
+    {
+     "id": "inside",
+     "start": "spire_rim",
+     "when": {
+      "depth": 45
+     },
+     "say": [
+      "bm_cp_inside"
+     ],
+     "objective": [
+      "GO DOWN TO THE SUPERIOR",
+      "",
+      "Shoot the living gates open"
+     ]
+    },
+    {
+     "id": "below",
+     "start": "spire_solo",
+     "when": {
+      "t": 1
+     },
+     "objective": [
+      "GO DOWN TO THE SUPERIOR",
+      "",
+      "Shoot the living gates open"
+     ]
+    },
+    {
+     "id": "gate",
+     "when": {
+      "gate": 170
+     },
+     "say": [
+      "bm_cp_gate"
+     ]
+    },
+    {
+     "id": "opened",
+     "when": {
+      "gates": 1
+     },
+     "say": [
+      "*bm_gate"
+     ]
+    },
+    {
+     "id": "basin",
+     "when": {
+      "near": [
+       "spire_basin",
+       240
+      ]
+     },
+     "say": [
+      "bm_cp_basin",
+      "*bm_basin"
+     ]
+    },
+    {
+     "id": "lost",
+     "when": {
+      "depth": 600
+     },
+     "say": [
+      "bm_cp_last"
+     ]
+    },
+    {
+     "id": "nursery",
+     "when": {
+      "near": [
+       "spire_nursery",
+       330
+      ]
+     },
+     "say": [
+      "*bm_nursery"
+     ]
+    },
+    {
+     "id": "core",
+     "when": {
+      "core": 1
+     },
+     "say": [
+      "*bm_core"
+     ],
+     "objective": [
+      "KILL THE SUPERIOR",
+      "",
+      "Shoot the body. It lets go of anyone it holds"
+     ]
+    },
+    {
+     "id": "won",
+     "when": {
+      "superior": 3.5
+     },
+     "say": [
+      "*bm_win"
+     ],
+     "objective": [
+      "THE SUPERIOR IS DEAD",
+      ""
+     ]
+    },
+    {
+     "id": "back",
+     "when": {
+      "superior": 11
+     },
+     "say": [
+      "bm_cp_back",
+      "bm_hb_win"
+     ]
+    }
+   ]
+  },
+  "zone": "hive_spire",
+  "orbital_drop": true,
+  "params": [
+   [
+    "FLIGHT",
+    "Taka Flight, dropped from orbit. No other friendly TSFs in the tunnels"
+   ],
+   [
+    "PROPELLANT",
+    "What you land with has to last 15 km. No resupply below ground"
+   ]
+  ]
+ },
+ "story": {
+  "flight_name": "TAKA",
+  "player_label": "04",
+  "sortie": true,
+  "open_map": true,
+  "player_spot": [
+   0,
+   0
+  ],
+  "beta_speed": 1,
+  "death_debrief": 9,
+  "flight": [],
+  "flight_slots": {
+   "01": [
+    -50,
+    0,
+    40
+   ],
+   "02": [
+    50,
+    0,
+    40
+   ],
+   "03": [
+    -95,
+    0,
+    85
+   ],
+   "04": [
+    95,
+    0,
+    85
+   ]
+  },
+  "flight_flanks": {
+   "01": [
+    -70,
+    0,
+    -15
+   ],
+   "02": [
+    70,
+    0,
+    -15
+   ],
+   "03": [
+    -120,
+    0,
+    30
+   ],
+   "04": [
+    120,
+    0,
+    30
+   ]
+  },
+  "drop_radio": [
+   [
+    -3.4,
+    "bm_cp_orbit"
+   ],
+   [
+    0.5,
+    "bm_cp_release"
+   ],
+   [
+    8.3,
+    "bm_cp_lasers"
+   ],
+   [
+    14.8,
+    "bm_cp_entry"
+   ],
+   [
+    22.9,
+    "bm_hb_drop"
+   ],
+   [
+    27.8,
+    "bm_cp_brace"
+   ]
+  ]
+ },
+ "_doc": "BLACK MARROW on the board (the Developer 2026-12-24). The map's BETA are the tunnels' own (\"tunnels\": TunnelSwarm's block, scripts/op_tunnels.gd); there is no ground outside for ordinary formations.",
+ "briefing_open": [
+  {
+   "line": "bm_b_open",
+   "title": "BLACK MARROW",
+   "cam": {
+    "fit": [
+     [
+      -2600,
+      -2600
+     ],
+     [
+      2600,
+      2600
+     ]
+    ],
+    "pad": 700
+   },
+   "params": [
+    "FLIGHT"
+   ],
+   "do": [
+    {
+     "t": "area",
+     "id": "hive",
+     "at": [
+      0,
+      0
+     ],
+     "r": 2100,
+     "label": "HIVE: BLACK MARROW",
+     "col": "red",
+     "keep": true
+    }
+   ]
+  },
+  {
+   "line": "bm_b_drop",
+   "title": "FROM ORBIT TO THE SOUTH RIM",
+   "cam": {
+    "fit": [
+     [
+      -1700,
+      0
+     ],
+     [
+      1700,
+      2400
+     ]
+    ],
+    "pad": 500
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": [
+      0,
+      1510
+     ],
+     "kind": "lz",
+     "label": "TAKA FLIGHT",
+     "keep": true
+    }
+   ]
+  },
+  {
+   "line": "bm_b_halberd",
+   "title": "HALBERD DRAWS THEM NORTH",
+   "cam": {
+    "fit": [
+     [
+      -2600,
+      -3600
+     ],
+     [
+      2600,
+      1800
+     ]
+    ],
+    "pad": 500
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": [
+      -900,
+      -2500
+     ],
+     "kind": "lz",
+     "label": "UN HALBERD",
+     "col": "cyan",
+     "keep": true
+    }
+   ]
+  },
+  {
+   "line": "bm_b_cuts",
+   "title": "FOUR WAYS IN",
+   "cam": {
+    "fit": [
+     [
+      -1900,
+      -1400
+     ],
+     [
+      1900,
+      1900
+     ]
+    ],
+    "pad": 500
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": [
+      1090,
+      1540
+     ],
+     "kind": "rally",
+     "label": "CUT 1",
+     "delay": 0.0,
+     "keep": true
+    },
+    {
+     "t": "mark",
+     "at": [
+      -1090,
+      1540
+     ],
+     "kind": "rally",
+     "label": "CUT 2",
+     "delay": 0.5,
+     "keep": true
+    },
+    {
+     "t": "mark",
+     "at": [
+      1570,
+      -1020
+     ],
+     "kind": "rally",
+     "label": "CUT 3",
+     "delay": 1.0,
+     "keep": true
+    },
+    {
+     "t": "mark",
+     "at": [
+      -1570,
+      -1020
+     ],
+     "kind": "rally",
+     "label": "CUT 4",
+     "delay": 1.5,
+     "keep": true
+    }
+   ]
+  },
+  {
+   "line": "bm_b_route",
+   "title": "15 KM OF TUNNEL, 2,000 M DOWN",
+   "params": [
+    "PROPELLANT"
+   ],
+   "cam": {
+    "fit": [
+     [
+      -1900,
+      -3300
+     ],
+     [
+      1900,
+      1900
+     ]
+    ],
+    "pad": 500
+   },
+   "do": [
+    {
+     "t": "route",
+     "id": "down",
+     "pts": [
+      [
+       1090,
+       1540
+      ],
+      [
+       0,
+       -605
+      ],
+      [
+       0,
+       -1920
+      ],
+      [
+       -880,
+       -2560
+      ],
+      [
+       -4,
+       -3164
+      ],
+      [
+       930,
+       -2010
+      ],
+      [
+       -1077,
+       -895
+      ],
+      [
+       0,
+       350
+      ]
+     ],
+     "col": "cyan",
+     "dashed": true,
+     "label": "THE WAY DOWN",
+     "label_at": 3,
+     "secs": 4.0,
+     "keep": true
+    }
+   ]
+  },
+  {
+   "line": "bm_b_superior",
+   "title": "THE SUPERIOR",
+   "cam": {
+    "fit": [
+     [
+      -900,
+      -500
+     ],
+     [
+      900,
+      1200
+     ]
+    ],
+    "pad": 500
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": [
+      0,
+      350
+     ],
+     "kind": "x",
+     "label": "SUPERIOR, 2,000 M DOWN",
+     "col": "red",
+     "keep": true
+    }
+   ]
+  },
+  {
+   "line": "bm_b_close",
+   "title": "NOBODY HAS DONE THIS BEFORE",
+   "cam": {
+    "fit": [
+     [
+      -2600,
+      -2600
+     ],
+     [
+      2600,
+      2600
+     ]
+    ],
+    "pad": 700
+   }
+  }
+ ]
+}

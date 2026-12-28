@@ -1,0 +1,179 @@
+{
+ "room": "hub",
+ "area": "lounge",
+ "about": "The lobby's hub (the lounge area of the hub lobby). The reference room of the pipeline: docs/hub3d_match_test.md.",
+ "picture": "assets/lounge/hub_dressed.png",
+ "original": "assets/lounge/orig/hub_orig.png",
+ "layout_file": "assets/lounge/hub/lobby.json",
+ "out": "assets/lounge/hub3d",
+ "layout_module": "rooms/hub_layout.py",
+ "target_sprites": true,
+ "shell_protect": [
+  [
+   396,
+   86,
+   548,
+   120
+  ],
+  [
+   977,
+   88,
+   1081,
+   120
+  ]
+ ],
+ "walk": {
+  "extra_2d": [
+   "WATCH"
+  ],
+  "landing": [
+   "stair 0"
+  ]
+ },
+ "cam_solve": {
+  "tile_m": 1.0,
+  "vp_guess": [
+   768,
+   -11000
+  ],
+  "guess": [
+   13000,
+   0.0,
+   300.0,
+   330.0
+  ],
+  "phase_guess": [
+   16.0,
+   8.0
+  ],
+  "floor_box": [
+   120,
+   185,
+   1430,
+   800
+  ],
+  "mats": [
+   [
+    566,
+    340,
+    972,
+    712
+   ],
+   [
+    172,
+    564,
+    492,
+    782
+   ],
+   [
+    1043,
+    396,
+    1424,
+    799
+   ]
+  ],
+  "exclude": [
+   [
+    0,
+    0,
+    1536,
+    185
+   ],
+   [
+    0,
+    800,
+    1536,
+    1024
+   ],
+   [
+    0,
+    0,
+    122,
+    1024
+   ],
+   [
+    1427,
+    0,
+    1536,
+    1024
+   ],
+   [
+    1226,
+    300,
+    1536,
+    530
+   ],
+   [
+    122,
+    330,
+    300,
+    545
+   ]
+  ],
+  "seam_runs": [
+   [
+    [
+     395,
+     455
+    ],
+    [
+     315,
+     355.5,
+     393.75,
+     434.5,
+     472,
+     509.5,
+     550
+    ]
+   ],
+   [
+    [
+     272,
+     330
+    ],
+    [
+     963.75,
+     1000,
+     1038.75,
+     1082.5,
+     1121,
+     1160,
+     1200
+    ]
+   ],
+   [
+    [
+     215,
+     285
+    ],
+    [
+     656.25,
+     692.5,
+     726.25,
+     767.5,
+     806.25,
+     842.5,
+     879.5
+    ]
+   ]
+  ]
+ },
+ "camera_tool": "cam_solve",
+ "shell_keep": [
+  [
+   1288,
+   415,
+   1308,
+   500
+  ],
+  [
+   1400,
+   415,
+   1416,
+   500
+  ]
+ ],
+ "shell_keep_about": "the NE nook's lit pillar edges beside bench_ne_nook stay the painting's (no stray wall strip in the bench's shadow decal)",
+ "dressed": true,
+ "picture_undressed": "assets/lounge/hub.png"
+}

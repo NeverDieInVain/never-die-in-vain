@@ -1,0 +1,84 @@
+{
+ "_doc": "The Kamiyama depot's field fortifications (scripts/depot.gd _fort; the depot block of data/missions/story_01.json can point elsewhere with \"fort\": path, or \"\" for none). Depot frame: x east, z south, metres from the depot's 'at'. A supply depot dug in in a hurry, not a fortress: a T-wall perimeter (gaps at the road gates, the gun pits and two breaches where slabs went over), corner bunkers, a fire trench round the north and east (where the BETA come from), wire, hedgehogs and concrete teeth on the approaches, chicanes at the gates. walls: polylines of T-wall sections; breaches: [x0, z0, x1, z1] slabs lying where they fell; bunkers: [x, z, face, kind (bunker | pillbox)]; trenches: pts, front (toward the enemy), style 0 fire / 1 support; wire: [x0, z0, x1, z1]; hedgehogs: belts {from, to, depth, n}; teeth: rows {from, to, rows}; jersey: [x0, z0, x1, z1]; booms: [x, z, face, len]; posts (sandbagged guard posts): [x, z, face]; soldiers: as the depot's own.",
+ "walls": [
+  [[-143, -150], [-14, -150]],
+  [[14, -150], [56, -150]],
+  [[76, -150], [143, -150]],
+  [[150, -143], [150, -64]],
+  [[150, -48], [150, 18]],
+  [[150, 42], [150, 104]],
+  [[150, 132], [150, 155]],
+  [[143, 162], [6, 162]],
+  [[-26, 162], [-143, 162]],
+  [[-150, 155], [-150, 138]],
+  [[-150, 110], [-150, 30]],
+  [[-150, 6], [-150, -143]]
+ ],
+ "breaches": [
+  [56, -150, 76, -150],
+  [150, -64, 150, -48]
+ ],
+ "bunkers": [
+  [-150, -150, 315, "bunker"],
+  [150, -150, 45, "bunker"],
+  [150, 162, 135, "pillbox"],
+  [-150, 162, 225, "pillbox"]
+ ],
+ "trenches": [
+  {"pts": [[-172, 96], [-172, -172], [-18, -172]], "front": [-1, -1], "style": 0},
+  {"pts": [[18, -172], [172, -172], [172, 94]], "front": [1, -1], "style": 0},
+  {"pts": [[-60, 184], [-132, 184]], "front": [0, 1], "style": 1},
+  {"pts": [[40, 184], [132, 184]], "front": [0, 1], "style": 1}
+ ],
+ "wire": [
+  [-196, -196, -30, -196],
+  [30, -196, 196, -196],
+  [196, -190, 196, 90],
+  [-196, -190, -196, 92]
+ ],
+ "hedgehogs": [
+  {"from": [-200, -215], "to": [200, -215], "depth": 30, "n": 34},
+  {"from": [215, -200], "to": [215, 95], "depth": 30, "n": 26},
+  {"from": [-215, -200], "to": [-215, 95], "depth": 26, "n": 18},
+  {"from": [-190, 140], "to": [-260, 140], "depth": 14, "n": 6},
+  {"from": [190, 136], "to": [260, 136], "depth": 14, "n": 6}
+ ],
+ "teeth": [
+  {"from": [-176, 104], "to": [-232, 104], "rows": 2},
+  {"from": [-176, 146], "to": [-232, 146], "rows": 2},
+  {"from": [176, 98], "to": [232, 98], "rows": 2},
+  {"from": [176, 140], "to": [232, 140], "rows": 2},
+  {"from": [-40, -186], "to": [-14, -186], "rows": 2},
+  {"from": [14, -186], "to": [40, -186], "rows": 2}
+ ],
+ "jersey": [
+  [-166, 119, -166, 126],
+  [-182, 124, -182, 131],
+  [166, 113, 166, 120],
+  [182, 117, 182, 124],
+  [-6, -168, 6, -168]
+ ],
+ "booms": [
+  [-150, 118, 90, 9],
+  [150, 112, 90, 9],
+  [-21, 162, 90, 9]
+ ],
+ "posts": [
+  [-142, 140, 270],
+  [142, 102, 90],
+  [-30, 168, 180],
+  [-20, -144, 0]
+ ],
+ "soldiers": [
+  {"at": [-144, -144], "n": 3, "r": 3, "pose": "aim", "face": 315},
+  {"at": [144, -144], "n": 3, "r": 3, "pose": "aim", "face": 45},
+  {"at": [-142, 140], "n": 2, "r": 1.5, "pose": "idle", "face": 270},
+  {"at": [142, 102], "n": 2, "r": 1.5, "pose": "idle", "face": 90},
+  {"at": [-96, -172], "n": 3, "r": 3, "pose": "aim", "face": 0},
+  {"at": [-44, -172], "n": 2, "r": 2, "pose": "aim", "face": 0},
+  {"at": [96, -172], "n": 3, "r": 3, "pose": "aim", "face": 0},
+  {"at": [172, -70], "n": 3, "r": 3, "pose": "aim", "face": 90},
+  {"at": [172, 20], "n": 2, "r": 2, "pose": "aim", "face": 90},
+  {"at": [-172, -40], "n": 2, "r": 2, "pose": "aim", "face": 270}
+ ]
+}

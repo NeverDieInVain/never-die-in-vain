@@ -1,0 +1,37 @@
+{
+ "_doc": "Baked by tools/gen_dustbowl.gd from data/zones/dustbowl.json.",
+ "waypoints": {
+  "canyon_n": {
+   "name": "THE CANYON (NORTH)",
+   "role": "landmark",
+   "x": 3200.0,
+   "y": 300.0,
+   "z": -9500.0
+  },
+  "canyon_sw": {
+   "name": "THE CANYON (SOUTH-WEST)",
+   "role": "landmark",
+   "x": -15800.0,
+   "y": 60.0,
+   "z": 12400.0
+  },
+  "city": {
+   "name": "THE DEAD CITY",
+   "r": 2600.0,
+   "role": "town",
+   "style": "ruin",
+   "x": -600.0,
+   "y": 231.2,
+   "z": 1800.0
+  },
+  "start_1": {
+   "ground": false,
+   "note": "the south edge, the run in north over the badlands to the city",
+   "role": "start",
+   "x": 0.0,
+   "y": 348.9,
+   "yaw": 0.0,
+   "z": 14200.0
+  }
+ }
+}

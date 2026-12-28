@@ -1,0 +1,256 @@
+{
+ "presets": [
+  {
+   "id": "sado_audit_mano",
+   "base": "sado_city",
+   "name": "SADO / MANO",
+   "category": "FPS / PERFORMANCE",
+   "sub": "BENCHMARKS",
+   "player": {
+    "state": "hover",
+    "alt": 32,
+    "invuln": true,
+    "prey": false
+   },
+   "bench": {
+    "seed": 1337,
+    "warm": 5,
+    "duration": 24,
+    "auto": {
+     "speed": 90,
+     "alt": 32,
+     "world": true,
+     "fire": false,
+     "path": [
+      [
+       -4828,
+       3321
+      ],
+      [
+       -3100,
+       2025
+      ],
+      [
+       -2940,
+       1905
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "sado_audit_crossing",
+   "base": "sado_walls",
+   "name": "SADO / CROSSING",
+   "category": "FPS / PERFORMANCE",
+   "sub": "BENCHMARKS",
+   "player": {
+    "state": "hover",
+    "alt": 99,
+    "invuln": true,
+    "prey": false
+   },
+   "bench": {
+    "seed": 1337,
+    "warm": 5,
+    "duration": 48,
+    "auto": {
+     "speed": 393,
+     "alt": 99,
+     "world": true,
+     "fire": false,
+     "path": [
+      [
+       -6028,
+       4221
+      ],
+      [
+       -2900,
+       1875
+      ],
+      [
+       -1800,
+       1350
+      ],
+      [
+       -1380,
+       690
+      ],
+      [
+       -1180,
+       150
+      ],
+      [
+       -1590,
+       -930
+      ],
+      [
+       -2200,
+       -890
+      ],
+      [
+       -2200,
+       -700
+      ],
+      [
+       -2200,
+       -890
+      ],
+      [
+       -1590,
+       -930
+      ],
+      [
+       -780,
+       -900
+      ],
+      [
+       280,
+       -1950
+      ],
+      [
+       2000,
+       -2510
+      ],
+      [
+       2500,
+       -2410
+      ],
+      [
+       2500,
+       -4500
+      ],
+      [
+       5400,
+       -4500
+      ],
+      [
+       5400,
+       -4900
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "sado_audit_contact",
+   "base": "sado_city",
+   "name": "SADO / MANO CONTACT",
+   "category": "FPS / PERFORMANCE",
+   "sub": "BENCHMARKS",
+   "player": {
+    "state": "hover",
+    "invuln": true,
+    "alt": 32
+   },
+   "bench": {
+    "seed": 1337,
+    "warm": 5,
+    "duration": 24,
+    "auto": {
+     "speed": 90,
+     "alt": 32,
+     "world": true,
+     "fire": false,
+     "path": [
+      [
+       -4828,
+       3321
+      ],
+      [
+       -3100,
+       2025
+      ],
+      [
+       -2940,
+       1905
+      ]
+     ]
+    }
+   },
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 160,
+     "at": [
+      0,
+      1450
+     ],
+     "column": 520,
+     "spread": 31,
+     "prey": "me"
+    },
+    {
+     "kind": "warrior",
+     "count": 120,
+     "at": [
+      0,
+      1800
+     ],
+     "column": 400,
+     "spread": 30,
+     "prey": "me"
+    },
+    {
+     "kind": "grappler",
+     "count": 28,
+     "at": [
+      0,
+      1000
+     ],
+     "spread": 27,
+     "column": 280,
+     "prey": "me"
+    },
+    {
+     "kind": "destroyer",
+     "count": 12,
+     "at": [
+      0,
+      2080
+     ],
+     "spread": 30,
+     "column": 260,
+     "prey": "me"
+    }
+   ],
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -28,
+      80
+     ]
+    },
+    {
+     "slot": 3,
+     "at": [
+      24,
+      62
+     ]
+    },
+    {
+     "slot": 4,
+     "at": [
+      -20,
+      -42
+     ]
+    }
+   ],
+   "allies": [
+    {
+     "name": "steel",
+     "type": "mbt",
+     "count": 4,
+     "at": [
+      0,
+      320
+     ],
+     "formation": "line",
+     "spacing": 15,
+     "orders": "hold"
+    }
+   ]
+  }
+ ]
+}

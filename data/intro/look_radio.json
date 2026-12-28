@@ -1,0 +1,8 @@
+{
+ "_doc": "The intro (scripts/intro.gd): look_radio. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "The radio has said 'the line continues to hold' every morning for a month. Nobody in town believes it any more, but everyone listens."
+  }
+ ]
+}

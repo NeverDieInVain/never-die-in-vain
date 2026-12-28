@@ -1,0 +1,26 @@
+{
+ "_doc": "The intro (scripts/intro.gd): tour_quarters. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "who": "kagari",
+   "en": "The washroom's at the far end. Hot water before oh-seven-hundred and after twenty hundred; in between, it's cold, and that's character-building.",
+   "ja": "洗面所は奥の突き当たり。お湯が出るのは〇七〇〇前と二〇〇〇以降だけ。その間は水。根性がつくわよ。",
+   "say": "洗面所は奥の突き当たり。お湯が出るのはまるななまるまる前とふたまるまるまる以降だけ。その間は水。根性がつくわよ。",
+   "vo": "in_tour_quarters_01"
+  },
+  {
+   "who": "hayabusa",
+   "en": "I'm in oh-three, right next door to you. If you hear singing, no you didn't.",
+   "ja": "私は〇三、隣だよ。歌が聞こえても、聞こえなかったことにして。",
+   "say": "私はまるさん、隣だよ。歌が聞こえても、聞こえなかったことにして。",
+   "vo": "in_tour_quarters_02"
+  },
+  {
+   "who": "kagari",
+   "en": "Room oh-four's yours. Unpack, have a breather. Tsukikage will come and get you before class.",
+   "ja": "〇四があなたの部屋。荷ほどきして、ひと息ついて。授業の前に、つきかげが迎えに行くから。",
+   "say": "まるよんがあなたの部屋。荷ほどきして、ひと息ついて。授業の前に、つきかげが迎えに行くから。",
+   "vo": "in_tour_quarters_03"
+  }
+ ]
+}

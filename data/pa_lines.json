@@ -1,0 +1,183 @@
+{
+  "_doc": "The base PA (2026-11-19, the Developer: Kurenai 'doesnt have PA announcements': her lines moved to CP's voice, \"speaker\": \"CP\"). Originally Captain Kurenai on the base PA, heard in the lounge (scripts/lounge.gd _pa): a mission primed (its own line, or pa_primed with the mission's name in the English subtitle) and the sortie scrubbed. Voice files: audio/lounge/pa/<id>.wav, recorded in her voice (radio_lines.json speakers.KU) and put through the PA chain (horn speaker, a modest room): node tools/voice/pa.mjs [--force] [id ...]. A line with \"speaker\" (a radio_lines.json speakers id, e.g. CP) is in that speaker's voice, and the lounge shows their name and portrait. A cancelled sortie is Col. Kuze's (HQ) pa_scrub_hq (Kurenai's pa_scrub is kept but unused). Lines with \"ambient\": true are the base's routine announcements, one now and then while nothing's primed (LobbyPa.ambient): the duty NCO (BD) and CP.",
+  "lines": [
+    {"id": "pa_i2_alarm", "speaker": "CP", "tags": "[urgent] [commanding] [projecting]", "ja": "全員、戦闘配置につけ。これは演習ではない。訓練生はブリーフィングルームへ、今すぐだ。", "en": "All personnel to battle stations. This is not a drill. Cadets, report to the briefing room, now."},
+    {"id": "pa_i2_call", "speaker": "CP", "ja": "訓練生は全員、今すぐブリーフィングルームへ来い。最後に来た者には、シミュレーターポッドを掃除してもらう。", "en": "All cadets, report to the briefing room now. Whoever arrives last cleans the simulator pods."},
+{
+      "id": "pa_primed", "speaker": "CP",
+      "tags": "[commanding] [crisp] [projecting]",
+      "ja": "全衛士に通達。作戦、準備完了。ブリーフィングルームに集合しなさい。",
+      "en": "All pilots: the sortie is primed. Report to the briefing room."
+    },
+    {
+      "id": "pa_training", "speaker": "CP",
+      "mission": "training",
+      "tags": "[commanding] [crisp] [projecting]",
+      "ja": "全衛士に通達。戦術機基本操縦訓練、準備完了。ブリーフィングルームに集合しなさい。",
+      "en": "All pilots: Tutorial 1, TSF basic flight, is primed. Report to the briefing room.",
+      "say": "全衛士に通達。せんじゅつき基本操縦訓練、準備完了。ブリーフィングルームに集合しなさい。"
+    },
+    {
+      "id": "pa_tutorial_02", "speaker": "CP",
+      "mission": "tutorial_02",
+      "tags": "[commanding] [crisp] [projecting]",
+      "ja": "全衛士に通達。第二訓練、編隊飛行、準備完了。ホタル小隊はブリーフィングルームに集合しなさい。",
+      "en": "All pilots: Tutorial 2, formation flight, is primed. Hotaru Flight, report to the briefing room."
+    },
+    {
+      "id": "pa_story_01", "speaker": "CP",
+      "mission": "story_01",
+      "tags": "[commanding] [crisp] [projecting]",
+      "ja": "全衛士に通達。ホタル小隊、哨戒任務、準備完了。ブリーフィングルームに集合しなさい。",
+      "en": "All pilots: FIREFLIES is primed. Hotaru Flight's patrol. Report to the briefing room."
+    },
+    {
+      "id": "pa_hunt_laser", "speaker": "CP",
+      "mission": "hunt_laser",
+      "tags": "[commanding] [serious] [projecting]",
+      "ja": "全衛士に通達。レーザーヤークト作戦、準備完了。ブリーフィングルームに集合しなさい。",
+      "en": "All pilots: Operation Laserjagd is primed. Report to the briefing room."
+    },
+    {
+      "id": "pa_op_three_nests", "speaker": "CP",
+      "mission": "op_three_nests",
+      "tags": "[commanding] [serious] [projecting]",
+      "ja": "全衛士に通達。レーザー級三巣掃討作戦、準備完了。ブリーフィングルームに集合しなさい。",
+      "en": "All pilots: Operation Three Nests is primed. Report to the briefing room.",
+      "say": "全衛士に通達。レーザー級、さんそう掃討作戦、準備完了。ブリーフィングルームに集合しなさい。"
+    },
+    {
+      "id": "pa_scrub", "speaker": "CP",
+      "tags": "[firm] [dry] [projecting]",
+      "ja": "全衛士へ。出撃は中止。各自、待機しなさい。",
+      "en": "Stand down, pilots. The sortie is scrubbed for now."
+    },
+    {
+      "id": "pa_scrub_hq",
+      "speaker": "HQ",
+      "tags": "[stern] [dismissive] [clipped]",
+      "ja": "全衛士に告ぐ。出撃は中止だ。持ち場に戻れ。",
+      "en": "All pilots. Stand down. The sortie is scrubbed. Return to your posts."
+    },
+    {
+      "id": "pa_away", "speaker": "CP",
+      "tags": "[crisp] [steady] [projecting]",
+      "ja": "全衛士に通達。出撃部隊、発進した。残りの者は待機しなさい。",
+      "en": "The sortie is away. The rest of you, stand by."
+    },
+    {
+      "id": "pa_fu_kuze",
+      "speaker": "HQ",
+      "tags": "[measured] [solemn] [restrained] [projecting] [slow] [formal]",
+      "ja": "ホタル小隊。小隊長、立花綾音中尉。大尉に特進とする。以下の候補生七名を、少尉に特進とする。少尉、朝倉ひなた。少尉、緒方駿。少尉、岩崎陽翔。少尉、藤村大地。少尉、森下楓。少尉、黒沢凛。少尉、霧島悠真。…彼らは命令を受け、その地を守り、最後の一人まで退かなかった。その務めは、命をもって果たされた。…戦において、無駄な死など、ひとつもない。",
+      "say": "ほたる小隊。…小隊長、たちばなあやね中尉。…大尉に特進とする。…以下の候補生七名を、少尉に特進とする。…少尉、あさくらひなた。…少尉、おがたしゅん。…少尉、いわさきはると。…少尉、ふじむらだいち。…少尉、もりしたかえで。…少尉、くろさわりん。…少尉、きりしまゆうま。…彼らは命令を受け、その地を守り、最後の一人まで退かなかった。…その務めは、命をもって果たされた。…[pause] いくさにおいて、むだな死など、ひとつもない。",
+      "en": "Hotaru Flight. Flight leader, First Lieutenant Ayane Tachibana: promoted posthumously to Captain. The following seven cadets are promoted posthumously to Second Lieutenant. Second Lieutenant Hinata Asakura. Second Lieutenant Shun Ogata. Second Lieutenant Haruto Iwasaki. Second Lieutenant Daichi Fujimura. Second Lieutenant Kaede Morishita. Second Lieutenant Rin Kurosawa. Second Lieutenant Yuma Kirishima. They were given their orders. They held their ground, and not one of them fell back. They paid for that duty with their lives. ...In war, no death is in vain.",
+      "_doc": "FIREFLIES' funeral (scripts/funeral.gd): Col. Kuze's words over the base PA across the parade ground.",
+      "settings": {
+        "stability": 0.5
+      }
+    },
+    {
+      "id": "pa_amb_01", "db": -4.5,
+      "ambient": true,
+      "speaker": "BD",
+      "tags": "[crisp] [projecting]",
+      "ja": "基地全隊員に通達。夕食の準備が整った。非番の者は班ごとに食堂へ向かえ。",
+      "en": "All personnel: the evening meal is now being served. Off-duty personnel, proceed to the mess by section."
+    },
+    {
+      "id": "pa_amb_02",
+      "ambient": true,
+      "speaker": "CP",
+      "tags": "[crisp] [projecting]",
+      "ja": "整備班は第二格納庫へ。整備班は第二格納庫へ。八十九式の整備台、使用許可が下りました。",
+      "en": "Maintenance crews to Hangar Two. Maintenance crews to Hangar Two. The refit gantry for the Type-89 is cleared for use.",
+      "say": "せいびはんは第二格納庫へ。せいびはんは第二格納庫へ。はちじゅうきゅうしきの整備台の使用許可がおりました。"
+    },
+    {
+      "id": "pa_amb_03", "db": -3.5,
+      "ambient": true,
+      "speaker": "BD",
+      "tags": "[crisp] [projecting]",
+      "ja": "灯火管制の再確認。二十一時以降、屋外の照明はすべて消灯し、窓は遮光すること。以上。",
+      "en": "A reminder on blackout: from twenty-one hundred, all outside lights are to be off and every window blacked out. That is all.",
+      "say": "とうかかんせいの再確認。二十一時以降、屋外の照明はすべて消灯し、窓は遮光すること。以上。"
+    },
+    {
+      "id": "pa_amb_04",
+      "ambient": true,
+      "speaker": "CP",
+      "tags": "[crisp] [projecting]",
+      "ja": "佐藤伍長、通信室へ出頭してください。佐藤伍長、通信室へ。",
+      "en": "Corporal Sato, report to the communications room. Corporal Sato, to communications.",
+      "say": "佐藤ごちょう、通信室へ出頭してください。佐藤ごちょう、通信室へ。"
+    },
+    {
+      "id": "pa_amb_05", "db": -4.6,
+      "ambient": true,
+      "speaker": "BD",
+      "tags": "[crisp] [projecting]",
+      "ja": "舞鶴からの補給車列が、まもなく北門に到着する。門の警備班は受け入れ準備をせよ。",
+      "en": "A supply convoy from Maizuru is arriving at the north gate. Gate security, stand by to receive it.",
+      "say": "まいづるからの補給の車列が、まもなく北の門に到着する。門の警備班は、受け入れの準備をせよ。"
+    },
+    {
+      "id": "pa_amb_06",
+      "ambient": true,
+      "speaker": "CP",
+      "tags": "[crisp] [projecting]",
+      "ja": "これは訓練です。十分後に避難壕への退避訓練を開始します。各自、割り当ての壕を確認してください。",
+      "en": "This is a drill. A shelter drill will begin in ten minutes. Make sure you know your assigned shelter.",
+      "say": "これは訓練です。十分後に、避難ごうへの退避訓練を開始します。各自、割り当てのごうを確認してください。"
+    },
+    {
+      "id": "pa_amb_07", "db": -5.8,
+      "ambient": true,
+      "speaker": "BD",
+      "tags": "[crisp] [projecting]",
+      "ja": "医務室より通達。出撃後の健康診断は義務である。まだ受けていない衛士は、消灯までに医務室へ来るように。",
+      "en": "From the infirmary: post-sortie medical checks are mandatory. Any pilot who has not been seen yet, report to the infirmary before lights out."
+    },
+    {
+      "id": "pa_amb_08",
+      "ambient": true,
+      "speaker": "CP",
+      "tags": "[crisp] [projecting]",
+      "ja": "三号給油車、車両整備場へ戻ってください。三号給油車、整備場へ。",
+      "en": "Fuel bowser three, return to the motor pool. Bowser three, to the motor pool.",
+      "say": "三号きゅうゆしゃ、車両せいびじょうへ戻ってください。三号きゅうゆしゃ、せいびじょうへ。"
+    },
+    {
+      "id": "pa_amb_09", "db": -2.9,
+      "ambient": true,
+      "speaker": "BD",
+      "tags": "[crisp] [projecting]",
+      "ja": "西部方面の戦況報告が食堂前の掲示板に貼り出された。将校は本日中に目を通しておくように。",
+      "en": "The western front situation report is posted on the board outside the mess. All officers are to read it today."
+    },
+    {
+      "id": "pa_amb_10",
+      "ambient": true,
+      "speaker": "CP",
+      "tags": "[crisp] [projecting]",
+      "ja": "第一格納庫の前に自転車を停めている者、すぐに移動してください。消防車両の通路を塞いでいます。",
+      "en": "Whoever left a bicycle outside Hangar One, move it now. It is blocking the fire lane."
+    },
+    {
+      "id": "pa_amb_11", "db": -4.7,
+      "ambient": true,
+      "speaker": "BD",
+      "tags": "[crisp] [projecting]",
+      "ja": "消灯三十分前。全隊員は宿舎に戻れ。",
+      "en": "Thirty minutes to lights out. All personnel, return to quarters."
+    },
+    {
+      "id": "pa_amb_12",
+      "ambient": true,
+      "speaker": "CP",
+      "tags": "[crisp] [projecting]",
+      "ja": "館内放送の試験中です。聞こえている方は、そのまま業務を続けてください。",
+      "en": "This is a test of the base address system. If you can hear this, carry on with your duties."
+    }
+  ]
+}

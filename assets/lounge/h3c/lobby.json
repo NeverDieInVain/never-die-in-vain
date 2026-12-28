@@ -1,0 +1,1328 @@
+{
+ "room": "lobby",
+ "name": "THE HUB, BIGGER (3c, fixed)",
+ "plan": "H3c-fix",
+ "image": [
+  20,
+  -50,
+  2450,
+  1330
+ ],
+ "floor": [
+  [
+   420,
+   100,
+   1610,
+   1070
+  ],
+  [
+   100,
+   640,
+   2290,
+   530
+  ]
+ ],
+ "art_floor": [
+  [
+   420,
+   100,
+   1610,
+   1070
+  ],
+  [
+   100,
+   640,
+   2290,
+   530
+  ]
+ ],
+ "face_h": 110,
+ "walk_poly": [
+  [
+   420,
+   100
+  ],
+  [
+   2030,
+   100
+  ],
+  [
+   2030,
+   640
+  ],
+  [
+   2390,
+   640
+  ],
+  [
+   2390,
+   1170
+  ],
+  [
+   100,
+   1170
+  ],
+  [
+   100,
+   640
+  ],
+  [
+   420,
+   640
+  ]
+ ],
+ "south_rim": 1170,
+ "props": [
+  {
+   "label": "WATCH",
+   "kind": "use",
+   "rect": [
+    930,
+    100,
+    70,
+    70
+   ],
+   "coll": [
+    936,
+    106,
+    58,
+    58
+   ]
+  },
+  {
+   "label": "BOARD",
+   "kind": "use",
+   "rect": [
+    620,
+    100,
+    180,
+    80
+   ],
+   "coll": [
+    626,
+    106,
+    168,
+    68
+   ]
+  },
+  {
+   "label": "RECRUIT",
+   "kind": "new",
+   "rect": [
+    1380,
+    100,
+    60,
+    60
+   ],
+   "coll": [
+    1386,
+    106,
+    48,
+    48
+   ]
+  },
+  {
+   "label": "ARCHIVE",
+   "kind": "use",
+   "rect": [
+    1580,
+    100,
+    260,
+    110
+   ],
+   "coll": [
+    1586,
+    106,
+    248,
+    98
+   ]
+  },
+  {
+   "label": "furn",
+   "kind": "furn",
+   "rect": [
+    1340,
+    300,
+    240,
+    40
+   ],
+   "coll": [
+    1346,
+    306,
+    228,
+    28
+   ]
+  },
+  {
+   "label": "COMPUTER",
+   "kind": "use",
+   "rect": [
+    420,
+    450,
+    80,
+    110
+   ],
+   "coll": [
+    426,
+    456,
+    68,
+    98
+   ]
+  },
+  {
+   "label": "WARDROBE",
+   "kind": "use",
+   "rect": [
+    100,
+    640,
+    80,
+    60
+   ],
+   "coll": [
+    106,
+    646,
+    68,
+    48
+   ]
+  },
+  {
+   "label": "TV",
+   "kind": "tv",
+   "rect": [
+    100,
+    880,
+    60,
+    160
+   ],
+   "coll": [
+    106,
+    886,
+    48,
+    148
+   ]
+  },
+  {
+   "label": "table",
+   "kind": "furn",
+   "rect": [
+    250,
+    915,
+    70,
+    90
+   ],
+   "coll": [
+    256,
+    921,
+    58,
+    78
+   ]
+  },
+  {
+   "label": "furn",
+   "kind": "furn",
+   "rect": [
+    410,
+    840,
+    75,
+    240
+   ],
+   "coll": [
+    416,
+    846,
+    63,
+    228
+   ]
+  },
+  {
+   "label": "BETA-BASH",
+   "kind": "use",
+   "rect": [
+    2180,
+    950,
+    100,
+    100
+   ],
+   "coll": [
+    2186,
+    956,
+    88,
+    88
+   ]
+  },
+  {
+   "label": "JUKEBOX",
+   "kind": "use",
+   "rect": [
+    2330,
+    850,
+    60,
+    90
+   ],
+   "coll": [
+    2336,
+    856,
+    48,
+    78
+   ]
+  },
+  {
+   "label": "PEEPMASTER",
+   "kind": "use",
+   "rect": [
+    2300,
+    640,
+    90,
+    75
+   ],
+   "coll": [
+    2306,
+    646,
+    78,
+    63
+   ]
+  },
+  {
+   "label": "POOL",
+   "kind": "pool",
+   "rect": [
+    1640,
+    655,
+    240,
+    130
+   ],
+   "coll": [
+    1646,
+    661,
+    228,
+    118
+   ]
+  }
+ ],
+ "decor": [
+  {
+   "label": "wall map",
+   "rect": [
+    500,
+    100,
+    420,
+    18
+   ]
+  },
+  {
+   "label": null,
+   "rect": [
+    510,
+    485,
+    40,
+    40
+   ]
+  },
+  {
+   "label": null,
+   "rect": [
+    2210,
+    905,
+    40,
+    40
+   ]
+  },
+  {
+   "label": null,
+   "rect": [
+    2135,
+    980,
+    40,
+    40
+   ]
+  },
+  {
+   "label": null,
+   "rect": [
+    2285,
+    980,
+    40,
+    40
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    1385,
+    327
+   ],
+   "face": 3.141593,
+   "group": "ready",
+   "approach": [
+    1385.0,
+    367.0
+   ]
+  },
+  {
+   "at": [
+    1435,
+    327
+   ],
+   "face": 3.141593,
+   "group": "ready",
+   "approach": [
+    1435.0,
+    367.0
+   ]
+  },
+  {
+   "at": [
+    1485,
+    327
+   ],
+   "face": 3.141593,
+   "group": "ready",
+   "approach": [
+    1485.0,
+    367.0
+   ]
+  },
+  {
+   "at": [
+    1535,
+    327
+   ],
+   "face": 3.141593,
+   "group": "ready",
+   "approach": [
+    1535.0,
+    367.0
+   ]
+  },
+  {
+   "at": [
+    530,
+    505
+   ],
+   "face": 1.570796,
+   "group": "computer",
+   "approach": [
+    576.0,
+    505.0
+   ]
+  },
+  {
+   "at": [
+    423,
+    885
+   ],
+   "face": 1.570796,
+   "group": "tv",
+   "approach": [
+    383.0,
+    885.0
+   ]
+  },
+  {
+   "at": [
+    423,
+    935
+   ],
+   "face": 1.570796,
+   "group": "tv",
+   "approach": [
+    383.0,
+    935.0
+   ]
+  },
+  {
+   "at": [
+    423,
+    985
+   ],
+   "face": 1.570796,
+   "group": "tv",
+   "approach": [
+    383.0,
+    985.0
+   ]
+  },
+  {
+   "at": [
+    423,
+    1035
+   ],
+   "face": 1.570796,
+   "group": "tv",
+   "approach": [
+    383.0,
+    1035.0
+   ]
+  },
+  {
+   "at": [
+    2230,
+    925
+   ],
+   "face": 3.141593,
+   "group": "cards",
+   "approach": [
+    2230.0,
+    879.0
+   ]
+  },
+  {
+   "at": [
+    2155,
+    1000
+   ],
+   "face": -1.570796,
+   "group": "cards",
+   "approach": [
+    2109.0,
+    1000.0
+   ]
+  },
+  {
+   "at": [
+    2305,
+    1000
+   ],
+   "face": 1.570796,
+   "group": "cards",
+   "approach": [
+    2351.0,
+    1000.0
+   ]
+  }
+ ],
+ "stands": [
+  {
+   "at": [
+    620,
+    270
+   ],
+   "kind": "board"
+  },
+  {
+   "at": [
+    710,
+    300
+   ],
+   "kind": "board"
+  },
+  {
+   "at": [
+    800,
+    270
+   ],
+   "kind": "board"
+  },
+  {
+   "at": [
+    965,
+    270
+   ],
+   "kind": "watch"
+  },
+  {
+   "at": [
+    1410,
+    245
+   ],
+   "kind": "recruit"
+  },
+  {
+   "at": [
+    1650,
+    310
+   ],
+   "kind": "archive"
+  },
+  {
+   "at": [
+    1770,
+    310
+   ],
+   "kind": "archive"
+  },
+  {
+   "at": [
+    2290,
+    780
+   ],
+   "kind": "peep"
+  },
+  {
+   "at": [
+    2380,
+    780
+   ],
+   "kind": "peep"
+  },
+  {
+   "at": [
+    160,
+    760
+   ],
+   "kind": "wardrobe"
+  },
+  {
+   "at": [
+    2270,
+    880
+   ],
+   "kind": "jukebox"
+  },
+  {
+   "at": [
+    2160,
+    1120
+   ],
+   "kind": "watch BB"
+  },
+  {
+   "at": [
+    2300,
+    1120
+   ],
+   "kind": "watch BB"
+  },
+  {
+   "at": [
+    1160,
+    170
+   ],
+   "kind": "briefing"
+  },
+  {
+   "at": [
+    1290,
+    170
+   ],
+   "kind": "briefing"
+  },
+  {
+   "at": [
+    450,
+    600
+   ],
+   "kind": "wall"
+  },
+  {
+   "at": [
+    2000,
+    500
+   ],
+   "kind": "wall"
+  },
+  {
+   "at": [
+    2000,
+    300
+   ],
+   "kind": "wall"
+  },
+  {
+   "at": [
+    1150,
+    700
+   ],
+   "kind": "chat"
+  },
+  {
+   "at": [
+    1300,
+    700
+   ],
+   "kind": "chat"
+  },
+  {
+   "at": [
+    1225,
+    780
+   ],
+   "kind": "chat"
+  },
+  {
+   "at": [
+    1580,
+    1110
+   ],
+   "kind": "entrance"
+  },
+  {
+   "at": [
+    2120,
+    730
+   ],
+   "kind": "office"
+  },
+  {
+   "at": [
+    1700,
+    600
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1820,
+    600
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1700,
+    840
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1820,
+    840
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1580,
+    720
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1940,
+    720
+   ],
+   "kind": "pool"
+  }
+ ],
+ "uses": [
+  {
+   "at": [
+    965,
+    210
+   ],
+   "label": "WATCH",
+   "kind": "use"
+  },
+  {
+   "at": [
+    710,
+    225
+   ],
+   "label": "BOARD",
+   "kind": "use"
+  },
+  {
+   "at": [
+    1410,
+    200
+   ],
+   "label": "RECRUIT",
+   "kind": "new"
+  },
+  {
+   "at": [
+    1710,
+    265
+   ],
+   "label": "ARCHIVE",
+   "kind": "use"
+  },
+  {
+   "at": [
+    525,
+    505
+   ],
+   "label": "COMPUTER",
+   "kind": "use"
+  },
+  {
+   "at": [
+    140,
+    745
+   ],
+   "label": "WARDROBE",
+   "kind": "use"
+  },
+  {
+   "at": [
+    2285,
+    895
+   ],
+   "label": "JUKEBOX",
+   "kind": "use"
+  },
+  {
+   "at": [
+    2345,
+    765
+   ],
+   "label": "PEEPMASTER",
+   "kind": "use"
+  }
+ ],
+ "doors": [
+  {
+   "id": "briefing",
+   "label": "BRIEFING",
+   "leads": "Briefing room",
+   "side": "N",
+   "c": 1225,
+   "w": 130,
+   "line": 100,
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    1160.0,
+    16,
+    130,
+    84
+   ],
+   "gate": [
+    1170.0,
+    25,
+    110,
+    100
+   ],
+   "trigger": [
+    1135.0,
+    100,
+    180,
+    60
+   ],
+   "heavy": false,
+   "to": "briefing",
+   "to_door": "lounge"
+  },
+  {
+   "id": "quarters",
+   "label": "QUARTERS",
+   "leads": "Bedrooms + showers",
+   "side": "N",
+   "c": 330,
+   "w": 120,
+   "line": 640,
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    270.0,
+    556,
+    120,
+    84
+   ],
+   "gate": [
+    280.0,
+    565,
+    100,
+    100
+   ],
+   "trigger": [
+    245.0,
+    640,
+    170,
+    60
+   ],
+   "heavy": false,
+   "to": "quarters",
+   "to_door": "lounge"
+  },
+  {
+   "id": "office",
+   "label": "C.O. OFFICE",
+   "leads": "Capt. Kurenai's office",
+   "side": "N",
+   "c": 2210,
+   "w": 120,
+   "line": 640,
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    2150.0,
+    556,
+    120,
+    84
+   ],
+   "gate": [
+    2160.0,
+    565,
+    100,
+    100
+   ],
+   "trigger": [
+    2125.0,
+    640,
+    170,
+    60
+   ],
+   "heavy": false,
+   "to": "office",
+   "to_door": "lounge"
+  },
+  {
+   "id": "hall",
+   "label": "HALL OF HEROES",
+   "leads": "Wall of names",
+   "side": "S",
+   "c": 590,
+   "w": 140,
+   "line": 1170,
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    520.0,
+    1166,
+    140,
+    22
+   ],
+   "gate": [
+    530.0,
+    1145,
+    120,
+    100
+   ],
+   "trigger": [
+    495.0,
+    1100,
+    190,
+    70
+   ],
+   "heavy": false,
+   "to": "hall",
+   "to_door": "lounge"
+  },
+  {
+   "id": "hangar",
+   "label": "HANGAR",
+   "leads": "Blast door; pilots return",
+   "side": "S",
+   "c": 1660,
+   "w": 220,
+   "line": 1170,
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    1550.0,
+    1166,
+    220,
+    22
+   ],
+   "gate": [
+    1560.0,
+    1145,
+    200,
+    100
+   ],
+   "trigger": [
+    1525.0,
+    1100,
+    270,
+    70
+   ],
+   "heavy": true,
+   "to": "hangar",
+   "to_door": "lounge"
+  },
+  {
+   "id": "entrance",
+   "label": "MAIN ENTRANCE",
+   "leads": "Stairs to the bus stop",
+   "side": "S",
+   "c": 1225,
+   "w": 140,
+   "line": 1170,
+   "kind": "rim",
+   "dir": [
+    0,
+    1
+   ],
+   "face": [
+    1155.0,
+    1166,
+    140,
+    22
+   ],
+   "gate": [
+    1165.0,
+    1145,
+    120,
+    100
+   ],
+   "trigger": [
+    1130.0,
+    1100,
+    190,
+    70
+   ],
+   "heavy": false
+  }
+ ],
+ "signs": [
+  {
+   "rect": [
+    1150.0,
+    69,
+    150,
+    24
+   ],
+   "text": "BRIEFING",
+   "colour": "#5fb4ff",
+   "kind": "wall"
+  },
+  {
+   "rect": [
+    260.0,
+    609,
+    140,
+    24
+   ],
+   "text": "QUARTERS",
+   "colour": "#8fe39a",
+   "kind": "wall"
+  },
+  {
+   "rect": [
+    2139.5,
+    609,
+    141,
+    24
+   ],
+   "text": "C.O. OFFICE",
+   "colour": "#ffc861",
+   "kind": "wall"
+  },
+  {
+   "rect": [
+    503.0,
+    1090,
+    174,
+    26
+   ],
+   "text": "HALL OF HEROES",
+   "colour": "#f2e6c4",
+   "kind": "floor"
+  },
+  {
+   "rect": [
+    1540.0,
+    1090,
+    240,
+    26
+   ],
+   "text": "HANGAR",
+   "colour": "#ffd23f",
+   "kind": "floor"
+  },
+  {
+   "rect": [
+    1143.5,
+    1090,
+    163,
+    26
+   ],
+   "text": "MAIN ENTRANCE",
+   "colour": "#ffffff",
+   "kind": "floor"
+  },
+  {
+   "rect": [
+    503.0,
+    1054,
+    174,
+    24
+   ],
+   "text": "HALL OF HEROES",
+   "colour": "#f2e6c4",
+   "kind": "hang"
+  },
+  {
+   "rect": [
+    1540.0,
+    1054,
+    240,
+    24
+   ],
+   "text": "HANGAR",
+   "colour": "#ffd23f",
+   "kind": "hang"
+  },
+  {
+   "rect": [
+    1143.5,
+    1054,
+    163,
+    24
+   ],
+   "text": "MAIN ENTRANCE",
+   "colour": "#ffffff",
+   "kind": "hang"
+  }
+ ],
+ "zones": [
+  {
+   "rect": [
+    500,
+    180,
+    510,
+    200
+   ],
+   "label": "BOARD + WATCH: STANDING ROOM"
+  },
+  {
+   "rect": [
+    1320,
+    285,
+    280,
+    90
+   ],
+   "label": "READY BENCH"
+  },
+  {
+   "rect": [
+    100,
+    830,
+    420,
+    270
+   ],
+   "label": "TV LOUNGE (the hub's sofa corner)"
+  },
+  {
+   "rect": [
+    880,
+    500,
+    560,
+    560
+   ],
+   "label": "OPEN FLOOR (the old mess-table zone)"
+  },
+  {
+   "rect": [
+    2115,
+    885,
+    230,
+    175
+   ],
+   "label": "BETA-BASH"
+  },
+  {
+   "rect": [
+    1490,
+    415,
+    540,
+    610
+   ],
+   "label": "POOL: CUE ROOM"
+  }
+ ],
+ "floor_marks": [
+  {
+   "at": [
+    1225,
+    640
+   ],
+   "dir": "N",
+   "text": "BRIEFING"
+  },
+  {
+   "at": [
+    1000,
+    900
+   ],
+   "dir": "W",
+   "text": "QUARTERS  TV LOUNGE"
+  },
+  {
+   "at": [
+    1400,
+    800
+   ],
+   "dir": "E",
+   "text": "POOL  C.O.  CARDS"
+  }
+ ],
+ "plants": [
+  [
+   1130,
+   150
+  ],
+  [
+   1320,
+   150
+  ],
+  [
+   470,
+   690
+  ],
+  [
+   2080,
+   690
+  ],
+  [
+   2340,
+   1120
+  ],
+  [
+   760,
+   1130
+  ],
+  [
+   1840,
+   1130
+  ],
+  [
+   1990,
+   150
+  ]
+ ],
+ "lamps": [
+  [
+   560,
+   100
+  ],
+  [
+   1100,
+   100
+  ],
+  [
+   1500,
+   100
+  ],
+  [
+   1900,
+   100
+  ],
+  [
+   100,
+   900
+  ],
+  [
+   2390,
+   900
+  ],
+  [
+   240,
+   640
+  ],
+  [
+   2150,
+   640
+  ],
+  [
+   420,
+   400
+  ],
+  [
+   2030,
+   400
+  ]
+ ],
+ "spawns": [
+  [
+   1660,
+   1100
+  ],
+  [
+   1600,
+   1070
+  ],
+  [
+   1720,
+   1070
+  ],
+  [
+   1550,
+   1110
+  ],
+  [
+   1770,
+   1110
+  ],
+  [
+   1660,
+   1040
+  ],
+  [
+   1600,
+   1130
+  ],
+  [
+   1720,
+   1130
+  ]
+ ],
+ "keep_clear": [
+  {
+   "rect": [
+    1490,
+    415,
+    540,
+    610
+   ],
+   "label": "POOL: CUE ROOM (kept clear)"
+  }
+ ],
+ "tv_at": [
+  160,
+  960
+ ],
+ "plan_issues": [],
+ "routes": {
+  "kurenai": [
+   [
+    2212.0,
+    668.0
+   ],
+   [
+    1916.0,
+    628.0
+   ],
+   [
+    1572.0,
+    292.0
+   ],
+   [
+    1228.0,
+    132.0
+   ]
+  ],
+  "wing": [
+   [
+    1388.0,
+    340.0
+   ],
+   [
+    1332.0,
+    340.0
+   ],
+   [
+    1228.0,
+    132.0
+   ]
+  ],
+  "arrive": [
+   [
+    1228.0,
+    132.0
+   ],
+   [
+    1660.0,
+    1148.0
+   ]
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_pods_draw. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "kurenai",
+   "en": "That's enough. Out of the pods, all of you, and stop arguing about who cut whom.",
+   "ja": "そこまで。全員ポッドから出ろ。誰が誰を斬ったかで揉めるな。",
+   "vo": "i2_pods_01",
+   "v4_tag": "[amused]"
+  },
+  {
+   "who": "ibuki",
+   "en": "One each! So nobody has to clean anything, right? Right, Captain? And then we can eat?",
+   "ja": "一勝一敗！ じゃあ誰も掃除しなくていいよね？ ね、大尉？ それでごはんにしていい？",
+   "vo": "i2_pods_draw_01",
+   "say": "一勝一敗！ じゃあ誰も掃除しなくていいよね？ ね、たいい？ それでごはんにしていい？"
+  },
+  {
+   "who": "tsukikage",
+   "en": "Everyone cleans, Ibuki. That's what happens when we draw here.",
+   "ja": "全員で掃除だよ、伊吹。ここでは引き分けるとそうなる。",
+   "vo": "i2_pods_draw_02",
+   "say": "全員で掃除だよ、いぶき。ここでは引き分けるとそうなる。"
+  }
+ ]
+}

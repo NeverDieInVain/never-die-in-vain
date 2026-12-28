@@ -1,0 +1,13 @@
+{
+	"enabled_classes": [
+		"Object",
+		"RefCounted",
+		"Node",
+		"Node3D",
+		"MultiMesh",
+		"Resource",
+		"OS",
+		"Engine",
+		"Time"
+	]
+}

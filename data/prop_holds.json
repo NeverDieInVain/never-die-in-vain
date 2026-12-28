@@ -1,0 +1,71 @@
+{
+	"cigar @ apose_web_rigged.glb": {
+		"anim": "smoke/Smoke_Rest",
+		"hand": "hand_r",
+		"idle_rot_deg": [
+			-6.0,
+			-141.0,
+			53.0
+		],
+		"model": "apose_web_rigged.glb",
+		"pos_cm": [
+			3.0,
+			7.5,
+			0.5
+		],
+		"pose": {},
+		"prop": "cigar",
+		"rot_deg": [
+			-43.0,
+			174.0,
+			45.0
+		],
+		"saved": "2026-11-03T16:31:34"
+	},
+	"cigarette @ apose_web_rigged.glb": {
+		"anim": "smoke/Smoke_Rest",
+		"hand": "hand_r",
+		"idle_rot_deg": [
+			-6.0,
+			-141.0,
+			53.0
+		],
+		"model": "apose_web_rigged.glb",
+		"pos_cm": [
+			0.0,
+			6.9,
+			2.4
+		],
+		"pose": {},
+		"prop": "cigarette",
+		"rot_deg": [
+			-43.0,
+			174.0,
+			47.0
+		],
+		"saved": "2026-11-03T16:30:24"
+	},
+	"croaka_can @ apose_web_rigged.glb": {
+		"anim": "hand/Hold_R",
+		"hand": "hand_r",
+		"idle_rot_deg": [
+			0.0,
+			-24.0,
+			-109.0
+		],
+		"model": "apose_web_rigged.glb",
+		"pos_cm": [
+			0.8,
+			4.8,
+			4.3
+		],
+		"pose": {},
+		"prop": "croaka_can",
+		"rot_deg": [
+			-28.0,
+			-90.0,
+			-113.0
+		],
+		"saved": "2026-11-03T16:32:03"
+	}
+}

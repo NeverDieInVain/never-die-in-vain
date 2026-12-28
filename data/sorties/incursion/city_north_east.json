@@ -1,0 +1,321 @@
+{
+ "stage": "city",
+ "id": "north_east",
+ "name": "THE CITY: NORTH, EAST",
+ "threat": 1,
+ "about": "Stage 2, THE FIGHT IN KUNIHARA: the streams by THE NORTH ROAD, THE HIGASHIDAI ROAD, in that order; 1500 kills.",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "noe",
+  "at": "role:city.gate"
+ },
+ "facts": [
+  {
+   "en": "BETA COMING IN FROM TWO DIRECTIONS",
+   "ja": "BETA接近方向：二方向",
+   "when": "brief"
+  }
+ ],
+ "briefing": [
+  {
+   "title": "THEY'LL COME FROM TWO DIRECTIONS",
+   "chip": 1,
+   "cam": {
+    "fit": [
+     "role:city.streams.north.from",
+     "role:city.streams.east.from",
+     "role:city.c"
+    ],
+    "pad": 700
+   },
+   "params": [
+    "BETA"
+   ],
+   "do": [
+    {
+     "t": "route",
+     "id": "in_north",
+     "pts": [
+      "role:city.streams.north.from",
+      "role:city.streams.north.at"
+     ],
+     "col": "red",
+     "dashed": true,
+     "label": "THE NORTH ROAD",
+     "label_at": 0,
+     "delay": 0.6,
+     "secs": 1.4,
+     "keep": true
+    },
+    {
+     "t": "route",
+     "id": "in_east",
+     "pts": [
+      "role:city.streams.east.from",
+      "role:city.streams.east.at"
+     ],
+     "col": "red",
+     "dashed": true,
+     "label": "THE HIGASHIDAI ROAD",
+     "label_at": 0,
+     "delay": 1.7999999999999998,
+     "secs": 1.4,
+     "keep": true
+    }
+   ],
+   "en": "They aren't moving as one mass. They follow the low ground between the hills, so they'll reach the city in streams, from two directions.",
+   "ja": "敵は一つの塊では動いていない。丘の間の低い土地を伝ってくる。市街には二方向から、列をなして入ってくるはずだ。",
+   "secs": 8.0
+  },
+  {
+   "title": "CLEAR THE CITY: 1,500 KILLS",
+   "chip": 1,
+   "cam": [
+    "role:city.c",
+    4200
+   ],
+   "do": [
+    {
+     "t": "objective",
+     "id": "kill",
+     "at": "role:city.c",
+     "r": 1250,
+     "label": "KUNIHARA: 1,500 KILLS"
+    }
+   ],
+   "en": "Meet them in the city. The streets there are very wide, so you'll have room to move. Kill fifteen hundred of them, and there won't be enough left to go any further south.",
+   "ja": "市街で迎え撃て。あの街は道が広い、動く余裕は十分ある。千五百体倒せば、これ以上南へ進む力は残らない。",
+   "secs": 8.5
+  }
+ ],
+ "params": [
+  [
+   "BETA",
+   "Tank-class mostly, some Grappler-class and Destroyer-class. No Laser-class: the standing 100 m ceiling only"
+  ]
+ ],
+ "beats": [
+  {
+   "id": "city_in",
+   "objective": "CLEAR KUNIHARA",
+   "tally": [
+    0,
+    1500
+   ],
+   "kills_all": true,
+   "key": "KILL THE BETA IN THE CITY - STAY UNDER 100 M",
+   "waypoint": "near:*",
+   "near_c": "role:city.c",
+   "near_r": 1900.0,
+   "plan_label": "NEAREST PACK",
+   "pilot": "fight",
+   "director": "one",
+   "start": "role:city.gate",
+   "start_heading": "role:city.c",
+   "lead": {
+    "mode": "plan",
+    "to": "@waypoint",
+    "speed": 110.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.3,
+     "say",
+     "st_in_01_in"
+    ],
+    [
+     "+4.0",
+     "say",
+     "st_in_cp_north"
+    ],
+    [
+     24.0,
+     "advance",
+     "city",
+     "flight",
+     10.0
+    ]
+   ],
+   "until": {
+    "kills": 450
+   },
+   "next": "city_two"
+  },
+  {
+   "id": "city_two",
+   "objective": "CLEAR KUNIHARA",
+   "tally": [
+    450,
+    1500
+   ],
+   "kills_all": true,
+   "key": "KILL THE BETA IN THE CITY - STAY UNDER 100 M",
+   "waypoint": "near:*",
+   "near_c": "role:city.c",
+   "near_r": 1900.0,
+   "plan_label": "NEAREST PACK",
+   "pilot": "fight",
+   "director": "two_east",
+   "start": "role:city.crossing",
+   "start_heading": [
+    -250,
+    420
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": "@waypoint",
+    "speed": 110.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "reveal",
+     "SECOND STREAM: THE HIGASHIDAI ROAD"
+    ],
+    [
+     0.5,
+     "urgent",
+     "st_in_cp_east"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_in_01_two"
+    ],
+    [
+     40.0,
+     "supply_drop",
+     "flight",
+     2,
+     {
+      "delay": 4.0
+     }
+    ]
+   ],
+   "until": {
+    "kills": 750
+   },
+   "next": "city_last"
+  },
+  {
+   "id": "city_last",
+   "objective": "CLEAR KUNIHARA",
+   "tally": [
+    1200,
+    1500
+   ],
+   "kills_all": true,
+   "key": "KILL THE BETA IN THE CITY - STAY UNDER 100 M",
+   "waypoint": "near:*",
+   "near_c": "role:city.c",
+   "near_r": 1900.0,
+   "plan_label": "NEAREST PACK",
+   "pilot": "fight",
+   "director": "last_north_east",
+   "start": "role:city.crossing",
+   "start_heading": [
+    -250,
+    420
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": "@waypoint",
+    "speed": 110.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "reveal",
+     "THE GAP IS CLOSED - FINISH THEM"
+    ],
+    [
+     0.5,
+     "urgent",
+     "st_in_cp_closed"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_in_01_closed"
+    ]
+   ],
+   "until": {
+    "kills": 300
+   },
+   "next": "city_done"
+  },
+  {
+   "id": "city_done",
+   "objective": "KUNIHARA IS CLEAR - FORM UP",
+   "key": "FOLLOW TAKA-1 - SOUTH",
+   "waypoint": "role:city.gate",
+   "pilot": "follow",
+   "start": "role:city.crossing",
+   "start_heading": "role:city.gate",
+   "lead": {
+    "mode": "plan",
+    "to": "role:city.gate",
+    "speed": 140.0,
+    "agl": 30.0,
+    "end": "through"
+   },
+   "cues": [
+    [
+     0.0,
+     "hunt_done"
+    ],
+    [
+     0.2,
+     "reveal",
+     "COUNT MADE: 1,500 BETA KILLED"
+    ],
+    [
+     "+0.3",
+     "urgent",
+     "st_in_cp_done"
+    ],
+    [
+     "+0.5",
+     "say",
+     "st_in_03_done"
+    ]
+   ],
+   "until": {
+    "cues": 0.3,
+    "t": 45.0
+   },
+   "next": "@next"
+  }
+ ],
+ "resupply": {
+  "drop": {
+   "rounds": 2,
+   "delay": 6.0,
+   "battery": "role:battery.guns",
+   "sigma": 60.0,
+   "wild": 0.1,
+   "fail": 0.05
+  },
+  "request": {
+   "max": 1,
+   "min_t": 60.0,
+   "delay": 8.0,
+   "rounds": 2,
+   "sigma": 60.0,
+   "wild": 0.1,
+   "fail": 0.05,
+   "torn": 0.1,
+   "chute_agl": 300.0,
+   "battery": "role:battery.guns",
+   "pack": ""
+  }
+ }
+}

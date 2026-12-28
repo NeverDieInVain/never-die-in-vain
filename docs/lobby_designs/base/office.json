@@ -1,0 +1,241 @@
+{
+ "room": "office",
+ "name": "C.O. OFFICE",
+ "plan": "base",
+ "face_h": 340,
+ "floor": [
+  [
+   1520,
+   -560,
+   600,
+   500
+  ]
+ ],
+ "props": [
+  {
+   "label": "DESK",
+   "kind": "use",
+   "rect": [
+    1710.0,
+    -490.0,
+    220.0,
+    90.0
+   ],
+   "facing": "S",
+   "height": 70
+  },
+  {
+   "label": "her chair",
+   "kind": "furn",
+   "rect": [
+    1795.0,
+    -550.0,
+    50.0,
+    50.0
+   ],
+   "facing": "S",
+   "height": 60,
+   "coll": null
+  },
+  {
+   "label": "chair",
+   "kind": "furn",
+   "rect": [
+    1730.0,
+    -360.0,
+    36.0,
+    36.0
+   ],
+   "facing": "N",
+   "height": 45
+  },
+  {
+   "label": "chair",
+   "kind": "furn",
+   "rect": [
+    1874.0,
+    -360.0,
+    36.0,
+    36.0
+   ],
+   "facing": "N",
+   "height": 45
+  },
+  {
+   "label": "sofa",
+   "kind": "furn",
+   "rect": [
+    2030.0,
+    -310.0,
+    80.0,
+    200.0
+   ],
+   "facing": "W",
+   "height": 40
+  },
+  {
+   "label": "coffee table",
+   "kind": "furn",
+   "rect": [
+    1940.0,
+    -270.0,
+    60.0,
+    120.0
+   ],
+   "facing": "S",
+   "height": 26
+  },
+  {
+   "label": "bookcase",
+   "kind": "furn",
+   "rect": [
+    1530.0,
+    -550.0,
+    60.0,
+    160.0
+   ],
+   "facing": "E",
+   "height": 200
+  },
+  {
+   "label": "cabinets",
+   "kind": "furn",
+   "rect": [
+    1530.0,
+    -200.0,
+    60.0,
+    130.0
+   ],
+   "facing": "E",
+   "height": 110
+  },
+  {
+   "label": "COMMS",
+   "kind": "furn",
+   "rect": [
+    2050.0,
+    -550.0,
+    60.0,
+    160.0
+   ],
+   "facing": "W",
+   "height": 60
+  },
+  {
+   "label": "flag",
+   "kind": "furn",
+   "rect": [
+    1650.0,
+    -550.0,
+    44.0,
+    34.0
+   ],
+   "facing": "S",
+   "height": 200,
+   "coll": null
+  },
+  {
+   "label": "flag",
+   "kind": "furn",
+   "rect": [
+    1950.0,
+    -550.0,
+    44.0,
+    34.0
+   ],
+   "facing": "S",
+   "height": 200,
+   "coll": null
+  }
+ ],
+ "decor": [
+  {
+   "label": "rug",
+   "rect": [
+    1700,
+    -390,
+    220,
+    160
+   ]
+  },
+  {
+   "label": "banner navy",
+   "rect": [
+    1770,
+    -580,
+    100,
+    20
+   ],
+   "line": -560
+  }
+ ],
+ "zones": [],
+ "keep_clear": [],
+ "signs": [],
+ "doors": [
+  {
+   "id": "briefing",
+   "label": "BRIEFING",
+   "leads": "Briefing",
+   "side": "W",
+   "c": -300,
+   "w": 140,
+   "line": 1520,
+   "h": 230,
+   "heavy": false,
+   "to": "briefing",
+   "to_door": "office"
+  },
+  {
+   "id": "offices",
+   "label": "CORRIDOR",
+   "leads": "Corridor",
+   "side": "S",
+   "c": 1820,
+   "w": 160,
+   "line": -60,
+   "h": 230,
+   "heavy": false,
+   "to": "corridor",
+   "to_door": "office"
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    2070,
+    -270
+   ],
+   "face": 1.570796,
+   "group": "sofa"
+  },
+  {
+   "at": [
+    2070,
+    -190
+   ],
+   "face": 1.570796,
+   "group": "sofa"
+  }
+ ],
+ "stands": [],
+ "uses": [
+  {
+   "at": [
+    1820,
+    -330
+   ],
+   "label": "DESK",
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   1820,
+   -140
+  ]
+ ],
+ "plants": [],
+ "lamps": [],
+ "floor_marks": []
+}

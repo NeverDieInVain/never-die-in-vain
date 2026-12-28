@@ -1,0 +1,14 @@
+{
+	"format": "ndiv.variant.1",
+	"title": "THE LINE: TWENTY MINUTES",
+	"base": "line_cull",
+	"zone": "sakaigawa",
+	"grade": "A",
+	"seed": "fresh",
+	"changes": {
+		"hold_s": 1200.0,
+		"endless": true,
+		"forts": false,
+		"weather": "rain"
+	}
+}

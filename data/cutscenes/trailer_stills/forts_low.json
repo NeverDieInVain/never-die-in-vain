@@ -1,0 +1,154 @@
+{
+ "title": "TRAILER STILL forts_low",
+ "about": "the Fort-class from below, towering",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "f1",
+   "kind": "fort",
+   "mid": 32,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      -150,
+      0,
+      120
+     ],
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 3.0,
+     "at": [
+      -150,
+      0,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "kind": "fort",
+   "mid": 32,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      10,
+      0,
+      140
+     ],
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 3.0,
+     "at": [
+      10,
+      0,
+      140
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f3",
+   "kind": "fort",
+   "mid": 32,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      170,
+      0,
+      110
+     ],
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 3.0,
+     "at": [
+      170,
+      0,
+      110
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 140,
+   "area": [
+    220,
+    60
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      60
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      66
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    0,
+    3,
+    -120
+   ],
+   "look": [
+    0,
+    40,
+    120
+   ],
+   "fov": 60,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    0,
+    3,
+    -120
+   ],
+   "look": [
+    0,
+    40,
+    120
+   ],
+   "fov": 60,
+   "roll": 0
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "_doc": "The intro (scripts/intro.gd): look_model. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "A model TSF, the kind every kid in the street wanted. It took three weeks to build. {sibname} has been eyeing it ever since."
+  }
+ ]
+}

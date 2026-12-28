@@ -1,0 +1,11 @@
+EDIT the FIRST image in place (1024x1536, a 4x nearest-neighbour enlargement of top-down pixel-art game art; every 4x4 block is one game pixel). Your last attempt DRIFTED and was rejected: it made the east wall band far too wide, moved the wall's outer rail, redrew the floor tiles, the pool table and the plant, and made the sign tiny. Do not do that.
+
+Rules:
+- Pixels outside these two edit boxes must stay IDENTICAL to the first image: box A x 200..800, y 80..720 (the old door alcove); box B x 640..930, y 600..1536 (the east wall's room side and the floor beside it). The pool table (bottom left), the plant (left), the floor tiles, the wall cap along the top and the wall's outer rail and the dark void on the far right (x > 840) must not change.
+- The east wall band keeps its CURRENT width and its CURRENT lean: its edges run diagonally, further right lower down (converging toward the top). Do not straighten it, do not widen it.
+
+In box A: remove the old front-facing door (its OFFICES sign, the double door with the emblem, the keypad and the yellow threshold). Make it a tidy recess: plain lamp-lit back wall, the existing wall lamp kept, one padded bench along the back wall. Keep the recess's side walls and floor as they are.
+
+In box B: build a sliding door INTO the east wall band, copied from the SECOND image (GPT's EAST WALL - CLOSED) at this image's scale and following the band's lean: the leaves seen only as their narrow top edges and thickness running along the wall inside the band, meeting at a centre seam, an amber stripe on them; a stepped frame block at each end; a riveted metal threshold plate on the floor just west of the leaves; a small cyan lamp set into the wall top just below the door; a horizontal dark sign plate reading "OFFICES" in gold letters, about 230 px wide and 60 px tall, on the wall top just above the door, overhanging the floor. Leaves from about y 760 to y 1140. Remove the two old wall lamps and clutter on the room side of the wall in box B. The yellow lane line in box B: one continuous line running down beside the wall, jogging west around the threshold plate and back.
+
+Match the first image's palette, lighting, outline weight and detail exactly (the THIRD image is the original game art of this area for style). No other text, no border.

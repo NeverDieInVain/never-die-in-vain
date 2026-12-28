@@ -1,0 +1,28 @@
+{
+ "title": "Teito News at Seven: ministry",
+ "about": "The lounge TV's news (data/cutscenes/news/script.json): the ministry segment.",
+ "zone": "asagiri",
+ "origin": [0, 0],
+ "length": 33.95,
+ "fps": 30,
+ "filter": "broadcast",
+ "tv_filter": "broadcast",
+ "tod": "day",
+ "studio": true,
+ "props": false,
+ "news": true,
+ "actors": [],
+ "events": [
+  {"t": 0.0, "do": "cg", "dur": 33.95, "image": "res://assets/cutscenes/news/ministry.png", "from": [1.0, 0.5, 0.5], "to": [1.0, 0.5, 0.5], "fit": true},
+  {"t": 0.6, "do": "voice", "voice": "res://assets/cutscenes/news/vo/ministry.ogg", "secs": 31.95},
+  {"t": 0.67, "do": "sub", "text": "This is a message from the Imperial Ministry of Defence.", "secs": 2.78},
+  {"t": 3.5, "do": "cg", "dur": 12.24, "image": "res://assets/cutscenes/news/ministry_cadets.png", "from": [1.0, 0.5, 0.5], "to": [1.1, 0.5, 0.48], "fade": 0.3, "fade_out": 0.3},
+  {"t": 3.55, "do": "sub", "text": "Young people across the country are now serving in Japan's defence.", "secs": 5.66},
+  {"t": 9.31, "do": "sub", "text": "TSF pilots receive three years of specialist training before active service.", "secs": 6.38},
+  {"t": 15.74, "do": "cg", "dur": 10.72, "image": "res://assets/cutscenes/news/ministry_papers.png", "from": [1.0, 0.5, 0.5], "to": [1.1, 0.5, 0.48], "fade": 0.3, "fade_out": 0.3},
+  {"t": 15.79, "do": "sub", "text": "Those turning 17 this year will receive mobilisation papers by post.", "secs": 4.78},
+  {"t": 20.67, "do": "sub", "text": "Read them carefully and report at the time and place shown.", "secs": 5.74},
+  {"t": 26.51, "do": "sub", "text": "The nation's defence depends on every citizen fulfilling their assigned duty.", "secs": 6.04}
+ ],
+ "camera": []
+}

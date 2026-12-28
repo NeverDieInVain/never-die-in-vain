@@ -1,0 +1,371 @@
+{
+ "title": "TRAILER TEST 2",
+ "about": "Checks round 2's pieces: Heavy Laser-class charging and firing, the Fort-class at its walking pace and its stab, the A-10's rotaries, a flying sword cut, an air-brake 180 and a 120 mm shot.",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  8000
+ ],
+ "length": 12.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "ace",
+   "kind": "tsf",
+   "style": "k89",
+   "number": 4,
+   "mid": 9,
+   "sword": "one",
+   "livery": {
+    "main": "#5e8f3c",
+    "trim": "#27301f",
+    "accent": "#e8c43a",
+    "pattern": "solid",
+    "decals": {
+     "chest": "frog",
+     "l_shoulder": "number"
+    }
+   },
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      -200,
+      30,
+      -300
+     ],
+     "face": "path",
+     "mode": "noe"
+    },
+    {
+     "t": 3.0,
+     "at": [
+      -40,
+      12,
+      -560
+     ],
+     "mode": "noe",
+     "roll": -30
+    },
+    {
+     "t": 4.2,
+     "at": [
+      30,
+      14,
+      -660
+     ],
+     "mode": "jump",
+     "pitch": 25,
+     "roll": 0
+    },
+    {
+     "t": 5.4,
+     "at": [
+      40,
+      10,
+      -690
+     ],
+     "mode": "jump",
+     "face": "yaw",
+     "yaw": 0,
+     "pitch": 0
+    },
+    {
+     "t": 7.0,
+     "at": [
+      40,
+      0,
+      -700
+     ],
+     "mode": "ground",
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 8.5,
+     "at": [
+      70,
+      6,
+      -720
+     ],
+     "mode": "jump",
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 12,
+     "at": [
+      80,
+      0,
+      -720
+     ],
+     "mode": "ground"
+    }
+   ]
+  },
+  {
+   "id": "fort_a",
+   "kind": "fort",
+   "mid": 32,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      -60,
+      0,
+      -640
+     ],
+     "face": "path"
+    },
+    {
+     "t": 12,
+     "at": [
+      -60,
+      0,
+      -580
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fort_b",
+   "kind": "fort",
+   "mid": 32,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      160,
+      0,
+      -760
+     ],
+     "face": "yaw",
+     "yaw": 160
+    },
+    {
+     "t": 12,
+     "at": [
+      160,
+      0,
+      -760
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hl_1",
+   "kind": "heavy_laser",
+   "mid": 12,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      10,
+      0,
+      -900
+     ],
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 12,
+     "at": [
+      10,
+      0,
+      -900
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hl_2",
+   "kind": "heavy_laser",
+   "mid": 12,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      100,
+      0,
+      -940
+     ],
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 12,
+     "at": [
+      100,
+      0,
+      -940
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a10",
+   "kind": "tsf",
+   "style": "a10",
+   "mid": 12,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      -120,
+      0,
+      -200
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "ground"
+    },
+    {
+     "t": 12,
+     "at": [
+      -120,
+      0,
+      -200
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0.5,
+   "do": "charge",
+   "actor": "hl_1",
+   "dur": 2.5
+  },
+  {
+   "t": 3.0,
+   "do": "hl_fire",
+   "actor": "hl_1",
+   "dur": 1.6
+  },
+  {
+   "t": 3.0,
+   "do": "beam",
+   "from": {
+    "actor": "hl_1",
+    "offset": [
+     0,
+     20,
+     -2
+    ]
+   },
+   "to": [
+    -300,
+    0,
+    600
+   ],
+   "dur": 1.6,
+   "width": 4.5
+  },
+  {
+   "t": 0.5,
+   "do": "fire",
+   "actor": "a10",
+   "rotaries": true,
+   "target": [
+    -120,
+    0,
+    -560
+   ],
+   "dur": 4.0,
+   "rate": 24,
+   "spread": 20,
+   "col": "#ffb070",
+   "len": 16,
+   "flash": 0.8
+  },
+  {
+   "t": 2.8,
+   "do": "slash",
+   "actor": "ace",
+   "var": 2
+  },
+  {
+   "t": 3.0,
+   "do": "sever",
+   "actor": "fort_a",
+   "leg": 0
+  },
+  {
+   "t": 3.0,
+   "do": "sever",
+   "actor": "fort_a",
+   "leg": 1
+  },
+  {
+   "t": 4.0,
+   "do": "boost",
+   "actor": "ace",
+   "dur": 1.2
+  },
+  {
+   "t": 6.0,
+   "do": "fire",
+   "actor": "ace",
+   "arms": "left",
+   "target": "hl_1",
+   "dur": 0.1,
+   "rate": 10,
+   "speed": 1100,
+   "len": 40,
+   "flash": 3.5,
+   "boom": 12,
+   "col": "#ffe0a0"
+  },
+  {
+   "t": 6.4,
+   "do": "kill",
+   "actor": "hl_1"
+  },
+  {
+   "t": 7.5,
+   "do": "stab",
+   "actor": "fort_b",
+   "at": {
+    "actor": "ace",
+    "offset": [
+     0,
+     9,
+     0
+    ]
+   },
+   "dur": 0.4
+  },
+  {
+   "t": 7.6,
+   "do": "boost",
+   "actor": "ace",
+   "dur": 0.8
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "name": "HL close",
+   "at": [
+    -30,
+    14,
+    -840
+   ],
+   "look": "hl_1",
+   "fov": 50
+  },
+  {
+   "t": 12,
+   "at": [
+    -20,
+    16,
+    -830
+   ],
+   "look": "hl_1",
+   "fov": 50
+  }
+ ]
+}

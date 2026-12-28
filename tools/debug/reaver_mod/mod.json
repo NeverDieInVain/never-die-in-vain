@@ -1,0 +1,8 @@
+{
+	"id": "reaver_mod",
+	"name": "THE REAVER as a base (dev only)",
+	"version": "1.0",
+	"author": "NDIV",
+	"description": "Tests of the Reaver as a base: copies of data/beta_big.json's with \"from\". --mods-dir=<path of tools/debug> --mods=reaver_mod --big=reaver_light,200 --reaverlog. Not for CHANGELOG.txt.",
+	"game_version": "0.7"
+}

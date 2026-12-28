@@ -1,0 +1,213 @@
+{
+ "_retired": "RETIRED 2026-10-25 (the Developer: the satellites track the area, the guns always fire AL and HE): never rolled; a roll naming it flies arty_al (sortie.json \"retired\"). Kept for reference.",
+ "stage": "arty",
+ "id": "conventional",
+ "name": "CONVENTIONAL BARRAGE",
+ "about": "A fire mission on the Laser-class wave from the corps guns and rockets behind the line. The Laser-class burn most of it out of the sky (every beam a real Laser-class firing; each needs RECHARGE seconds after a shot); what gets through lands for real. Right after they fire they're recharging: the window to go in.",
+ "threat": 1,
+ "weight": {"all": 0},
+ "entry": {
+  "mode": "noe"
+ },
+ "exit": {
+  "mode": "noe",
+  "at": "role:nest.approach"
+ },
+ "facts": [
+  {
+   "en": "ARTILLERY: FIRE MISSION",
+   "ja": "砲兵：射撃任務あり",
+   "when": "brief"
+  }
+ ],
+ "briefing": [
+  {
+   "line": "sj_b_guns",
+   "title": "FIRE SUPPORT: CORPS ARTILLERY",
+   "params": [
+    "ARTILLERY"
+   ],
+   "cam": {
+    "fit": [
+     "role:battery.guns",
+     "role:nest.sector"
+    ],
+    "pad": 900
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": "role:battery.guns",
+     "kind": "x",
+     "label": "155 MM x8",
+     "keep": true
+    },
+    {
+     "t": "mark",
+     "at": "role:battery.rockets",
+     "kind": "x",
+     "label": "MLRS x3",
+     "keep": true
+    },
+    {
+     "t": "route",
+     "id": "shells",
+     "pts": [
+      "role:battery.guns",
+      "role:nest.sector"
+     ],
+     "col": "amber",
+     "dashed": true,
+     "label": "FIRE MISSION ON CALL",
+     "label_at": 1,
+     "secs": 2.0
+    },
+    {
+     "t": "note",
+     "id": "n_window",
+     "at": "role:nest.sector",
+     "text": "THEY SHOOT THE SHELLS\nTHEN THEY RECHARGE: GO IN",
+     "dx": 120,
+     "dy": 40,
+     "col": "cyan",
+     "delay": 1.5
+    }
+   ]
+  }
+ ],
+ "params": [
+  [
+   "ARTILLERY",
+   "Corps guns (8 x 155 mm) and rockets (3 MLRS) on call: most shells burned down; the recharge after is your window"
+  ]
+ ],
+ "beats": [
+  {
+   "id": "arty_call",
+   "objective": "THE FIRE MISSION - CLOSING IN",
+   "key": "STAY LOW - ON THE WINDOW, GO",
+   "waypoint": "group:nest",
+   "marker": "route",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "role:nest.c",
+   "lead": {
+    "mode": "route",
+    "to": "role:nest.c",
+    "speed": 30.0,
+    "agl": 9.0,
+    "stop": 1000.0
+   },
+   "cues": [
+    [
+     0.0,
+     "fire_mission"
+    ]
+   ],
+   "until": {
+    "window": [
+     "nest",
+     0.5
+    ],
+    "t": 80.0
+   },
+   "next": "arty_go",
+   "_doc": "The window: the shells were called on the way in (the fire plan); the flight keeps creeping in low (never parked) until half the Laser-class are recharging, then the dash. 'fire_mission': the plan now if the ETA watch hasn't called it (a --beat skip)."
+  },
+  {
+   "id": "arty_go",
+   "objective": "THE WINDOW - GO IN NOW",
+   "key": "THE LASER-CLASS ARE RECHARGING: CLOSE IN",
+   "waypoint": "group:nest",
+   "marker": "route",
+   "pilot": "follow",
+   "start": "role:nest.approach",
+   "start_heading": "role:nest.c",
+   "lead": {
+    "mode": "route",
+    "to": "role:nest.c",
+    "speed": 160.0,
+    "agl": 9.0
+   },
+   "cues": [
+    [
+     0.0,
+     "sl_window"
+    ]
+   ],
+   "until": {
+    "arrive": 900.0,
+    "t": 25.0
+   },
+   "next": "@next"
+  }
+ ],
+ "resupply": {
+  "request": {
+   "_doc": "The emergency supply salvo on the radio (scripts/resupply.gd request_drop; the Developer's LASERJAGD notes 2026-10-22 #19): the RADIO WHEEL's 6 > CP > REQUEST SUPPLY, once a sortie for the flight, 2 canisters on the caller, fired after 8 s, down ~40 s after the call (CP: 'Supply rounds in forty seconds!'; was fired after 40 s: down at ~72 s); the Laser-class burn what they see, nothing holds the guns for them.",
+   "max": 1,
+   "min_t": 60.0,
+   "delay": 8.0,
+   "rounds": 2,
+   "sigma": 70.0,
+   "wild": 0.2,
+   "fail": 0.08,
+   "torn": 0.12,
+   "chute_agl": 300.0,
+   "battery": "role:battery.guns",
+   "pack": ""
+  }
+ },
+ "fire": {
+  "_doc": "The fire mission, timed to the run in (StorySortie._fire_watch): called when the flight's ETA to the go point (role:nest.approach, the wave's: it moves) is the shells' time of flight + the lay + 'lead' s, so the shells land a little before the flight gets there and the Laser-class are recharging (the window) as it arrives. Cue times: s after the call. 'battery' / 'approach' / 'aim_at': for the ETA.",
+  "lead": 6.0,
+  "battery": "role:battery.guns",
+  "approach": "role:nest.approach",
+  "aim_at": "role:nest.aim",
+  "cues": [
+   [
+    0.0,
+    "urgent",
+    "st_sj_cp_firemission_go"
+   ],
+   [
+    1.0,
+    "say",
+    "st_sj_fd_shot"
+   ],
+   [
+    1.0,
+    "barrage",
+    "battery_guns",
+    "role:nest.aim",
+    650.0,
+    40.0
+   ],
+   [
+    1.0,
+    "barrage",
+    "battery_rockets",
+    "role:nest.aim",
+    700.0,
+    40.0
+   ],
+   [
+    36.0,
+    "say",
+    "st_sj_fd_splash"
+   ],
+   [
+    38.0,
+    "zoom_show",
+    "role:nest.c",
+    10.0,
+    6.0
+   ],
+   [
+    40.0,
+    "say",
+    "st_sj_03_beams"
+   ]
+  ]
+ }
+}

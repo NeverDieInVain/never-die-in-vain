@@ -1,0 +1,26 @@
+{
+ "lounge_offices3d_0_doors": {
+  "exact_pct": 96.89420572916667,
+  "within4_pct": 99.12565104166666,
+  "within4_or_1px_tie_pct": 99.8517795138889,
+  "max": 224
+ },
+ "lounge_offices3d_1_bench": {
+  "exact_pct": 96.79806857638889,
+  "within4_pct": 99.13313802083333,
+  "within4_or_1px_tie_pct": 99.90852864583334,
+  "max": 226
+ },
+ "lounge_offices3d_2_lounge_door": {
+  "exact_pct": 99.55327690972223,
+  "within4_pct": 99.85514322916667,
+  "within4_or_1px_tie_pct": 99.96006944444444,
+  "max": 225
+ },
+ "lounge_offices3d_3_east": {
+  "exact_pct": 97.36653645833333,
+  "within4_pct": 98.96929253472221,
+  "within4_or_1px_tie_pct": 99.84233940972223,
+  "max": 224
+ }
+}

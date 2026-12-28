@@ -1,0 +1,4 @@
+{
+	"_comment": "The public server list (tools/master_server, a Cloudflare Worker). 'url' is its address (no trailing slash). Optional 'urls': [first, second, ...] tried in that order (a custom domain first, the workers.dev address second, for players whose provider blocks workers.dev): a request that never connects moves to the next, and the one that answered is kept for the session; 'url' alone counts as a one-item list. Empty = no public list: hosts don't announce and the JOIN panel shows only saved and LAN servers.",
+	"url": "https://ndiv-master.ndivthegame.workers.dev"
+}

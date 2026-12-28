@@ -1,0 +1,4 @@
+A seamless, tileable square texture of a pilot armour plate surface (a shoulder pauldron), for a low-poly game model.
+Gunmetal grey metal, mid grey around #8e949e with slightly cooler blue-grey variation, subtle brushed-metal grain, two thin dark recessed panel lines crossing it, two small round bolts near one edge, a few very light scratches and edge wear.
+Clean pixel-art style: chunky clean pixels, a limited palette of about 6 greys, no gradients, no blur, no noise.
+FLAT, even lighting: no baked shadows, no highlights, no perspective, viewed straight on. The texture fills the whole image edge to edge: no border, no frame, no background, no text, no logos, no red.

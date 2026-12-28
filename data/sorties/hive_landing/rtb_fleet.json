@@ -1,0 +1,129 @@
+{
+ "stage": "rtb",
+ "id": "fleet",
+ "name": "BACK TO THE SHIP",
+ "about": "Back out over the water to the carrier; the army holds the beachhead and the drift mouth for phase 2.",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any"
+ },
+ "beats": [
+  {
+   "id": "rtb_fleet",
+   "objective": "RTB - THE CARRIER",
+   "key": "FOLLOW TAKA-1 - BACKSPACE: SKIP TO THE DEBRIEF",
+   "waypoint": "home",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "plan",
+    "to": "home",
+    "speed": 140.0,
+    "agl": 12.0,
+    "end": "through"
+   },
+   "cues": [
+    [
+     1.0,
+     "say",
+     "st_hl_01_rtb"
+    ],
+    [
+     "+1.0",
+     "say",
+     "st_hl_02_rtb"
+    ],
+    [
+     "+0.5",
+     "winddown",
+     30.0,
+     45.0
+    ],
+    [
+     "+0.5",
+     "deck_recover"
+    ]
+   ],
+   "until": {
+    "winddown": true,
+    "on_deck": true,
+    "t": 240.0
+   },
+   "next": "rtb_end"
+  },
+  {
+   "id": "rtb_end",
+   "objective": "RTB - THE CARRIER",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "home",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "plan",
+    "to": "home",
+    "speed": 140.0,
+    "agl": 12.0,
+    "end": "through"
+   },
+   "cues": [
+    [
+     0.0,
+     "end_sortie",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "rtb_abort",
+   "objective": "WITHDRAW - BACK TO THE SHIP",
+   "key": "FOLLOW TAKA-1 - NOE, HOME",
+   "waypoint": "home",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "plan",
+    "to": "home",
+    "speed": 140.0,
+    "agl": 12.0,
+    "end": "through"
+   },
+   "cues": [
+    [
+     0.0,
+     "mark_end",
+     "X"
+    ],
+    [
+     0.0,
+     "music_cut"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hl_cp_abort"
+    ],
+    [
+     "+0.5",
+     "winddown",
+     30.0,
+     45.0
+    ],
+    [
+     "+0.5",
+     "deck_recover"
+    ]
+   ],
+   "until": {
+    "winddown": true,
+    "on_deck": true,
+    "t": 240.0
+   },
+   "next": "rtb_end"
+  }
+ ]
+}

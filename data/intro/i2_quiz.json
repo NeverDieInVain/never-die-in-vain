@@ -1,0 +1,188 @@
+{
+ "_doc": "Yashiro's questions in the new intro (scripts/iso_intro.gd): for the laugh, wrong answers are never a game over; the score only picks the closing line. tools/intro/gen_talks2.py.",
+ "speakers": {},
+ "questions": [
+  {
+   "ask": [
+    {
+     "who": "yashiro",
+     "en": "Where on Earth did the first BETA landing unit come down?",
+     "ja": "BETAの着陸ユニットが、地球で最初に落ちた場所は？",
+     "vo": "i2_quiz_a1",
+     "tags": "[warm]"
+    }
+   ],
+   "options": [
+    {
+     "en": "Kashgar, in China.",
+     "ja": "中国のカシュガル。",
+     "ok": true
+    },
+    {
+     "en": "Athabasca, in Canada.",
+     "ja": "カナダのアサバスカ。",
+     "ok": false
+    },
+    {
+     "en": "On the Moon?",
+     "ja": "月……ですか？",
+     "ok": false
+    }
+   ],
+   "right": [
+    {
+     "who": "yashiro",
+     "en": "Kashgar, in 1973. Correct, although I think you had some help from the front row.",
+     "ja": "カシュガル、1973年。正解です。前の席から少し助けがあったようだけれど。",
+     "vo": "i2_quiz_r1",
+     "tags": "[warm]"
+    }
+   ],
+   "wrong": [
+    {
+     "who": "yashiro",
+     "en": "No, that was Kashgar, in 1973. Shigure did tell you, and so did half the room.",
+     "ja": "いいえ、カシュガル、1973年です。時雨さんが教えてくれたでしょう？ 教室の半分にも聞こえていましたよ。",
+     "vo": "i2_quiz_w1",
+     "tags": "[warm]"
+    }
+   ]
+  },
+  {
+   "ask": [
+    {
+     "who": "yashiro",
+     "en": "In what year did humanity first fight the BETA on the Moon?",
+     "ja": "人類が月面で初めてBETAと戦ったのは、何年ですか？",
+     "vo": "i2_quiz_a2",
+     "tags": "[warm]"
+    }
+   ],
+   "options": [
+    {
+     "en": "1958",
+     "ja": "1958年",
+     "ok": false
+    },
+    {
+     "en": "1967",
+     "ja": "1967年",
+     "ok": true
+    },
+    {
+     "en": "1973",
+     "ja": "1973年",
+     "ok": false
+    }
+   ],
+   "right": [
+    {
+     "who": "yashiro",
+     "en": "1967. Very good, the Lunar War. You see, it's all still in there somewhere.",
+     "ja": "1967年、月面戦争。よくできました。ちゃんと頭の中に入っているじゃない。",
+     "vo": "i2_quiz_r2",
+     "tags": "[warm]"
+    }
+   ],
+   "wrong": [
+    {
+     "who": "kogarashi",
+     "en": "It's 1967! Even I know that one, and I only read the bits with engines in!",
+     "ja": "1967年だよ！ エンジンのとこしか読まないあたしでも知ってるのに！",
+     "vo": "i2_quiz_w2"
+    }
+   ]
+  },
+  {
+   "ask": [
+    {
+     "who": "yashiro",
+     "en": "What does TSF stand for?",
+     "ja": "TSFは何の略？",
+     "vo": "i2_quiz_a3",
+     "tags": "[warm]"
+    }
+   ],
+   "options": [
+    {
+     "en": "Tactical Surface Fighter.",
+     "ja": "戦術歩行戦闘機（Tactical Surface Fighter）。",
+     "ok": true
+    },
+    {
+     "en": "Tactical Strike Frame.",
+     "ja": "戦術打撃フレーム（Tactical Strike Frame）。",
+     "ok": false
+    },
+    {
+     "en": "Terrain Skimming Fighter.",
+     "ja": "地形滑走戦闘機（Terrain Skimming Fighter）。",
+     "ok": false
+    }
+   ],
+   "right": [
+    {
+     "who": "yashiro",
+     "en": "Yes, and I'm relieved, given what you'll be climbing into this afternoon.",
+     "ja": "そうです。今日の午後に乗り込むものの名前ですからね、ほっとしました。",
+     "vo": "i2_quiz_r3",
+     "tags": "[warm]"
+    }
+   ],
+   "wrong": [
+    {
+     "who": "tsukikage",
+     "en": "You're climbing into one this afternoon. It would help to know what it's called.",
+     "ja": "今日の午後、それに乗るんだよ。名前くらい覚えておいたほうがいい。",
+     "vo": "i2_quiz_w3"
+    }
+   ]
+  },
+  {
+   "ask": [
+    {
+     "who": "yashiro",
+     "en": "Which class is the reason we don't fly high?",
+     "ja": "私たちが高く飛ばない理由は、どの級のせい？",
+     "vo": "i2_quiz_a4",
+     "tags": "[warm]"
+    }
+   ],
+   "options": [
+    {
+     "en": "Destroyer-class.",
+     "ja": "突撃級。",
+     "ok": false
+    },
+    {
+     "en": "Fort-class.",
+     "ja": "要塞級。",
+     "ok": false
+    },
+    {
+     "en": "Laser-class.",
+     "ja": "光線級。",
+     "ok": true
+    }
+   ],
+   "right": [
+    {
+     "who": "yashiro",
+     "en": "Laser-class. Keep hold of that one, because it's the answer that keeps you alive.",
+     "ja": "光線級。これだけは絶対に忘れないで。あなたの命を守る答えですから。",
+     "vo": "i2_quiz_r4",
+     "tags": "[warm]"
+    }
+   ],
+   "wrong": [
+    {
+     "who": "yashiro",
+     "en": "No. It's the Laser-class, and of everything I'll ever ask you, please remember that one.",
+     "ja": "いいえ、光線級です。私が聞くことの中で、これだけは本当に覚えておいてください。",
+     "vo": "i2_quiz_w4",
+     "tags": "[warm]"
+    }
+   ]
+  }
+ ]
+}

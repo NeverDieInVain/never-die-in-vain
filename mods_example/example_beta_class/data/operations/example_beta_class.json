@@ -1,0 +1,12 @@
+{
+ "format": "ndiv.variant.1", "title": "EXAMPLE: NEW BETA CLASSES", "base": "ashfall_city", "zone": "ashfall", "grade": "B", "seed": 1,
+ "_note": "A herd in which half the Tank-class are Runner-class and every Grappler-class is a Bulwark-class, and a wave set with some of each.",
+ "changes": {
+  "place": {"add": {
+    "north_herd": {"kind": "herd", "at": [0, 0], "count": 400, "mix": "heavy", "orders": "wait",
+     "classes": {"example_runner": 0.5, "example_bulwark": 1.0}},
+    "north_spawn": {"kind": "spawn", "at": [0, -2500], "pace": "runners"}
+  }},
+  "director": {"sets": {"runners": {"size": 300, "mix": "light", "first": 60, "every": 90, "waves": 4, "toward": "flight",
+    "classes": {"example_runner": 0.8}}}}
+ }}

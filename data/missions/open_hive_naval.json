@@ -1,0 +1,24 @@
+{
+ "id": "open_hive_naval",
+ "name": "THE HIVE (COAST)",
+ "description": "Start above the landing beach, 7 km from the monument. No BETA, no objectives.",
+ "category": "sortie",
+ "operation_only": true,
+ "open_map": true,
+ "order": 99,
+ "simulation": false,
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "sortie": "open_map",
+ "zone": "hive_naval",
+ "zone_defences": false,
+ "front_lines": [],
+ "player_wing": "TAKA",
+ "params": [
+  [
+   "SECTOR",
+   "The landing beach to the monument"
+  ]
+ ],
+ "board_art": "res://assets/board/open_hive_naval.png"
+}

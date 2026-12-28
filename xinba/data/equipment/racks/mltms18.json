@@ -1,0 +1,46 @@
+{
+  "name": "MLTMS-18 x18",
+  "about": "18 per side | 1000 m | 420 m/s",
+  "order": 21,
+  "requires_tech": "xb_rack_mltms18",
+  "model": "res://xinba/mod_assets/ndiv_racks/mltms18.tscn",
+  "issued": true,
+  "missiles": 18,
+  "salvo": 1,
+  "salvo_gap": 0.3,
+  "muzzle": [
+    0,
+    1.4,
+    -3.45
+  ],
+  "lock": {
+    "time_s": 0.2,
+    "max_locks": 6,
+    "per_target": 1,
+    "drop_s": 0.5,
+    "tones": true,
+    "priority": [
+      "laser",
+      "destroyer",
+      "grappler",
+      "tank",
+      "tsf",
+      "warrior"
+    ]
+  },
+  "projectile": {
+    "kind": "missile",
+    "speed": 420,
+    "accel": 200,
+    "launch_speed": 40,
+    "turn": 120,
+    "fuel": 5,
+    "arm": 30,
+    "lock_range": 1000,
+    "lock_cone": 10,
+    "radius": 36,
+    "damage": 75,
+    "falloff": 0.5,
+    "smoke": true
+  }
+}

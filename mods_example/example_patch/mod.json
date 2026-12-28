@@ -1,0 +1,8 @@
+{
+	"id": "example_patch",
+	"name": "Example: Patch Files",
+	"version": "1.0",
+	"author": "NDIV",
+	"description": "Changes only what it names: the AMWS-21 hits harder and the COMMISSARY sells one more hat.",
+	"game_version": "0.7"
+}

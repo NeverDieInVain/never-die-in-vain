@@ -1,0 +1,12 @@
+{
+	"name": "AC TYPE 87",
+	"about": "Standard assault cannon",
+	"order": 0,
+	"model": "res://assets/tsf/v3/v3_type87.glb",
+	"points": {
+		"muzzle": [0, 1.11, -5.39], "muzzle2": [0, 1.97, -4.09], "port": [0.39, 1.31, 1.02], "mag": [0, 3.66, -0.73],
+		"grip": [0, 0.82, -0.2], "rake": 0.24, "mag_size": [0.29, 1.28, 0.85], "wrist": 30.0,
+		"reload_pitch": 55.0, "reload_roll": -0.7
+	},
+	"pylon_rack": true
+}

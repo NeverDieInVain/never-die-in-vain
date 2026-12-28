@@ -1,0 +1,53 @@
+{
+ "pixels": 1572864,
+ "mean_abs": 0.0043294694688585066,
+ "exact_pct": 98.90130360921225,
+ "within4_pct": 100.0,
+ "max": 1,
+ "worst_blocks": [
+  {
+   "x": 128,
+   "y": 768,
+   "mean_abs": 0.087,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 128,
+   "y": 704,
+   "mean_abs": 0.073,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 128,
+   "y": 256,
+   "mean_abs": 0.07,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 128,
+   "y": 640,
+   "mean_abs": 0.068,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 128,
+   "y": 576,
+   "mean_abs": 0.062,
+   "pct_over4": 0.0
+  },
+  {
+   "x": 1344,
+   "y": 512,
+   "mean_abs": 0.059,
+   "pct_over4": 0.0
+  }
+ ],
+ "render": "office3d_room_1to1.png",
+ "against": "target",
+ "window": [
+  0,
+  0,
+  1536,
+  1024
+ ]
+}

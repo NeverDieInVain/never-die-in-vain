@@ -1,0 +1,25 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_pods_lose. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "kurenai",
+   "en": "That's enough. Out of the pods, all of you, and stop arguing about who cut whom.",
+   "ja": "そこまで。全員ポッドから出ろ。誰が誰を斬ったかで揉めるな。",
+   "vo": "i2_pods_01",
+   "v4_tag": "[amused]"
+  },
+  {
+   "who": "kogarashi",
+   "en": "Hah! We won, we won! You lot can start with pod three, somebody was sick in it last week!",
+   "ja": "やったー！ 勝った勝った！ そっちは三番ポッドから掃除してね、先週誰か吐いてたから！",
+   "vo": "i2_pods_lose_01"
+  },
+  {
+   "who": "tsukikage",
+   "en": "We lost to Kogarashi. I'd rather that didn't go in my record.",
+   "ja": "小枯に負けた。人事記録には残さないでほしい。",
+   "vo": "i2_pods_lose_02",
+   "say": "こがらしに負けた。人事記録には残さないでほしい。"
+  }
+ ]
+}

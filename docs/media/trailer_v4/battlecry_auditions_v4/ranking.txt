@@ -1,0 +1,35 @@
+Trailer v4 battle cry, round 4 (2026-10-18). The Developer: round 3's #1 (Tachibana) "getting there"; the AIII 1.5 s max,
+try ~0.5 / 1.0 / 1.5 s; a tonsil-ripping, voice-box-tearing scream. Timing: the scream ENDS right before the drop.
+
+Voice: Tachibana (Designed) only, round 3's one-breath shape (no commas / ellipsis, inner gaps squeezed to <= 0.05 s, no tempo change).
+  say  にんげんあなどって + いけなァいッ！ (0.5) / いけなァァァァ(ァ)いッ！ (1.0) / いけなァ…(8-12 ァ)…いッ！ (1.5)
+  pass A tags  [screaming at the top of her lungs] [fast] [in one breath] [desperate fury] [raw throat-tearing scream] [voice cracking]
+  pass B tags  [hoarse] [fast] [in one breath] [growling] [shrieking until her voice breaks] [raw throat-tearing scream] [voice cracking]
+  10 takes per group per pass: 60 takes, stability 0. Script: tools/trailer/battlecry_v4.json.
+The written vowel length barely steers the hold (the model clips it to ~0.5-1.2 s whatever is written; pass B's longest writing gave
+2.0 s holds in a few). So the long holds were shortened to their group with a natural fade (tools/trailer/cry_trim.py: the voice
+untouched, then a 0.22 s equal-power fade, like the breath giving out; no hard cuts): marked "trimmed" below.
+
+Gate (tools/trailer/cry_gaps.py --target): gap < 0.12 s, hold within 0.15 s of the group's target, no clipping. 22 went to Gemini
+(labelled reel: gemini_scores.txt, reel_key.txt), scored for throat-tear rawness, defiance, speed and pronunciation, clean / pretty /
+sung takes penalised. 12 PASS, 10 REJECT.
+rasp = my roughness measure of the held vowel (100 x spectral flatness 1-8 kHz + the dB wobble of its level). It does NOT track
+Gemini's ear well (the take Gemini called the most torn scores low; a take it called a clean belt scores high), so the ranking
+follows Gemini; rasp is listed for reference only.
+
+Placement in the cut: the file starts at 75.39 - 0.08 - voice_end (the voice ends 0.08 s before the drop). Each take has a
+<name>_ondrop.mp3: "Overpowered" 70-80 s with the take placed that way (the music dipped 6 dB under the cry).
+
+  file                    source take             rush   ai_onset  hold   voice_end  gap   clip  rasp  Gemini (raw / defiance / speed / pron.)
+  hold0.5s_1_tachibana    A 0.5 take 2, trimmed   0.90   1.03      0.53   1.63       0.04  0     8.6   8 / 8 / 9 / 9   "blistering speed, sharp raspy throat crack"
+  hold0.5s_2_tachibana    A 0.5 take 9, trimmed   1.33   1.37      0.51   1.96       0.03  0     4.0   7 / 8 / 8 / 8   "abrasive gravel, fierce attack"
+  hold0.5s_3_tachibana    A 1.0 take 4, trimmed   0.94   0.98      0.54   1.57       0.03  0     9.6   7 / 7 / 9 / 8   "quick, snappy, solid vocal-cord bite"
+  hold1.0s_1_tachibana    A 1.0 take 2, trimmed   1.40   1.44      1.01   2.53       0.03  0     2.4   9 / 9 / 9 / 9   "voice-box-tearing distortion, unhinged defiance" (its best of the session)
+  hold1.0s_2_tachibana    A 1.0 take 10           1.17   1.22      1.08   2.35       0.04  0     3.4   8 / 8 / 8 / 9   "heavy chest rasp, guttural bite"
+  hold1.0s_3_tachibana    B 1.0 take 9            1.70   1.76      1.05   2.85       0.04  0     3.0   8 / 8 / 8 / 8   "ragged, distorted edge, pushed past the limit"
+  hold1.5s_1_tachibana    B 1.5 take 4, trimmed   2.20   2.26      1.55   3.86       0.04  0     2.2   10 / 9 / 8 / 8  "absolute tonsil-ripping distortion"
+  hold1.5s_2_tachibana    B 1.5 take 3, trimmed   1.93   1.98      1.54   3.57       0.04  0     4.9   9 / 9 / 8 / 8   "gravelly cord-grind across the whole hold"
+  hold1.5s_3_tachibana    B 1.5 take 9, trimmed   1.77   1.85      1.51   3.44       0.03  0     4.6   8 / 8 / 8 / 9   "an involuntary voice crack mid-scream"
+
+Note: pass B (the hoarser tags) is rawer but its rush is slower (1.7-2.2 s against pass A's 0.9-1.4); the 1.5 s group is all pass B.
+Gemini's scores run generous; the Developer picks the final take.

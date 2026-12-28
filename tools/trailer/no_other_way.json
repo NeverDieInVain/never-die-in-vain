@@ -1,0 +1,804 @@
+{
+ "_doc": "Audition 2026-11-02: young male protagonist scream, 'THERE'S NO OTHER WAY' in Japanese. k = throaty punch, d = drawn-out scream, c = これしかねぇんだ variant. Round 2 (now2_*): top 6 voices, kana ほかに (round 1 misread 他に as tokani), no trailing よ, L = long held scream.",
+ "voices": {},
+ "lines": [
+  {
+   "id": "now_sA1_k",
+   "who": "Cry (shonenA1)",
+   "voice": "Cry (shonenA1)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "他に道はねぇんだぁぁっ！",
+   "ja": "他に道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now_sA1_d",
+   "who": "Cry (shonenA1)",
+   "voice": "Cry (shonenA1)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [anguished battle cry] [voice cracking]",
+   "say": "他に道はねぇんだよぉぉぉぉぉーーーっ！",
+   "ja": "他に道はねぇんだよぉぉぉぉぉーーーっ！"
+  },
+  {
+   "id": "now_sA1_c",
+   "who": "Cry (shonenA1)",
+   "voice": "Cry (shonenA1)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now_sA2_k",
+   "who": "Cry (shonenA2)",
+   "voice": "Cry (shonenA2)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "他に道はねぇんだぁぁっ！",
+   "ja": "他に道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now_sA2_d",
+   "who": "Cry (shonenA2)",
+   "voice": "Cry (shonenA2)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [anguished battle cry] [voice cracking]",
+   "say": "他に道はねぇんだよぉぉぉぉぉーーーっ！",
+   "ja": "他に道はねぇんだよぉぉぉぉぉーーーっ！"
+  },
+  {
+   "id": "now_sA2_c",
+   "who": "Cry (shonenA2)",
+   "voice": "Cry (shonenA2)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now_sA3_k",
+   "who": "Cry (shonenA3)",
+   "voice": "Cry (shonenA3)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "他に道はねぇんだぁぁっ！",
+   "ja": "他に道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now_sA3_d",
+   "who": "Cry (shonenA3)",
+   "voice": "Cry (shonenA3)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [anguished battle cry] [voice cracking]",
+   "say": "他に道はねぇんだよぉぉぉぉぉーーーっ！",
+   "ja": "他に道はねぇんだよぉぉぉぉぉーーーっ！"
+  },
+  {
+   "id": "now_sA3_c",
+   "who": "Cry (shonenA3)",
+   "voice": "Cry (shonenA3)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now_sB1_k",
+   "who": "Cry (shonenB1)",
+   "voice": "Cry (shonenB1)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "他に道はねぇんだぁぁっ！",
+   "ja": "他に道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now_sB1_d",
+   "who": "Cry (shonenB1)",
+   "voice": "Cry (shonenB1)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [anguished battle cry] [voice cracking]",
+   "say": "他に道はねぇんだよぉぉぉぉぉーーーっ！",
+   "ja": "他に道はねぇんだよぉぉぉぉぉーーーっ！"
+  },
+  {
+   "id": "now_sB1_c",
+   "who": "Cry (shonenB1)",
+   "voice": "Cry (shonenB1)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now_sB2_k",
+   "who": "Cry (shonenB2)",
+   "voice": "Cry (shonenB2)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "他に道はねぇんだぁぁっ！",
+   "ja": "他に道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now_sB2_d",
+   "who": "Cry (shonenB2)",
+   "voice": "Cry (shonenB2)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [anguished battle cry] [voice cracking]",
+   "say": "他に道はねぇんだよぉぉぉぉぉーーーっ！",
+   "ja": "他に道はねぇんだよぉぉぉぉぉーーーっ！"
+  },
+  {
+   "id": "now_sB2_c",
+   "who": "Cry (shonenB2)",
+   "voice": "Cry (shonenB2)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now_sB3_k",
+   "who": "Cry (shonenB3)",
+   "voice": "Cry (shonenB3)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "他に道はねぇんだぁぁっ！",
+   "ja": "他に道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now_sB3_d",
+   "who": "Cry (shonenB3)",
+   "voice": "Cry (shonenB3)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [anguished battle cry] [voice cracking]",
+   "say": "他に道はねぇんだよぉぉぉぉぉーーーっ！",
+   "ja": "他に道はねぇんだよぉぉぉぉぉーーーっ！"
+  },
+  {
+   "id": "now_sB3_c",
+   "who": "Cry (shonenB3)",
+   "voice": "Cry (shonenB3)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now_rit_k",
+   "who": "Cry (Ritsuto)",
+   "voice": "Cry (Ritsuto)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "他に道はねぇんだぁぁっ！",
+   "ja": "他に道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now_rit_d",
+   "who": "Cry (Ritsuto)",
+   "voice": "Cry (Ritsuto)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [anguished battle cry] [voice cracking]",
+   "say": "他に道はねぇんだよぉぉぉぉぉーーーっ！",
+   "ja": "他に道はねぇんだよぉぉぉぉぉーーーっ！"
+  },
+  {
+   "id": "now_rit_c",
+   "who": "Cry (Ritsuto)",
+   "voice": "Cry (Ritsuto)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now_hiro_k",
+   "who": "Cry (Hiro)",
+   "voice": "Cry (Hiro)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "他に道はねぇんだぁぁっ！",
+   "ja": "他に道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now_hiro_d",
+   "who": "Cry (Hiro)",
+   "voice": "Cry (Hiro)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [anguished battle cry] [voice cracking]",
+   "say": "他に道はねぇんだよぉぉぉぉぉーーーっ！",
+   "ja": "他に道はねぇんだよぉぉぉぉぉーーーっ！"
+  },
+  {
+   "id": "now_hiro_c",
+   "who": "Cry (Hiro)",
+   "voice": "Cry (Hiro)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now_nay_k",
+   "who": "Pilot (Nayuta)",
+   "voice": "Pilot (Nayuta)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "他に道はねぇんだぁぁっ！",
+   "ja": "他に道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now_nay_d",
+   "who": "Pilot (Nayuta)",
+   "voice": "Pilot (Nayuta)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [anguished battle cry] [voice cracking]",
+   "say": "他に道はねぇんだよぉぉぉぉぉーーーっ！",
+   "ja": "他に道はねぇんだよぉぉぉぉぉーーーっ！"
+  },
+  {
+   "id": "now_nay_c",
+   "who": "Pilot (Nayuta)",
+   "voice": "Pilot (Nayuta)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now_saw_k",
+   "who": "Pilot (Sawaro)",
+   "voice": "Pilot (Sawaro)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "他に道はねぇんだぁぁっ！",
+   "ja": "他に道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now_saw_d",
+   "who": "Pilot (Sawaro)",
+   "voice": "Pilot (Sawaro)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [anguished battle cry] [voice cracking]",
+   "say": "他に道はねぇんだよぉぉぉぉぉーーーっ！",
+   "ja": "他に道はねぇんだよぉぉぉぉぉーーーっ！"
+  },
+  {
+   "id": "now_saw_c",
+   "who": "Pilot (Sawaro)",
+   "voice": "Pilot (Sawaro)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now_aki_k",
+   "who": "Ogata (Akira)",
+   "voice": "Ogata (Akira)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "他に道はねぇんだぁぁっ！",
+   "ja": "他に道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now_aki_d",
+   "who": "Ogata (Akira)",
+   "voice": "Ogata (Akira)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [anguished battle cry] [voice cracking]",
+   "say": "他に道はねぇんだよぉぉぉぉぉーーーっ！",
+   "ja": "他に道はねぇんだよぉぉぉぉぉーーーっ！"
+  },
+  {
+   "id": "now_aki_c",
+   "who": "Ogata (Akira)",
+   "voice": "Ogata (Akira)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now_min_k",
+   "who": "Pilot (Minto)",
+   "voice": "Pilot (Minto)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "他に道はねぇんだぁぁっ！",
+   "ja": "他に道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now_min_d",
+   "who": "Pilot (Minto)",
+   "voice": "Pilot (Minto)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [anguished battle cry] [voice cracking]",
+   "say": "他に道はねぇんだよぉぉぉぉぉーーーっ！",
+   "ja": "他に道はねぇんだよぉぉぉぉぉーーーっ！"
+  },
+  {
+   "id": "now_min_c",
+   "who": "Pilot (Minto)",
+   "voice": "Pilot (Minto)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now_dai_k",
+   "who": "Pilot (Daisuke)",
+   "voice": "Pilot (Daisuke)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "他に道はねぇんだぁぁっ！",
+   "ja": "他に道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now_dai_d",
+   "who": "Pilot (Daisuke)",
+   "voice": "Pilot (Daisuke)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [anguished battle cry] [voice cracking]",
+   "say": "他に道はねぇんだよぉぉぉぉぉーーーっ！",
+   "ja": "他に道はねぇんだよぉぉぉぉぉーーーっ！"
+  },
+  {
+   "id": "now_dai_c",
+   "who": "Pilot (Daisuke)",
+   "voice": "Pilot (Daisuke)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now2_sB1_c",
+   "who": "Cry (shonenB1)",
+   "voice": "Cry (shonenB1)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now2_sB1_k",
+   "who": "Cry (shonenB1)",
+   "voice": "Cry (shonenB1)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "ほかに道はねぇんだぁぁっ！",
+   "ja": "ほかに道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now2_sB1_L",
+   "who": "Cry (shonenB1)",
+   "voice": "Cry (shonenB1)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [long drawn-out battle cry] [desperate] [voice tearing]",
+   "say": "これしかねぇんだぁぁぁぁぁぁぁぁぁーーーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁぁぁぁぁぁーーーーっ！"
+  },
+  {
+   "id": "now2_sB2_c",
+   "who": "Cry (shonenB2)",
+   "voice": "Cry (shonenB2)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now2_sB2_k",
+   "who": "Cry (shonenB2)",
+   "voice": "Cry (shonenB2)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "ほかに道はねぇんだぁぁっ！",
+   "ja": "ほかに道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now2_sB2_L",
+   "who": "Cry (shonenB2)",
+   "voice": "Cry (shonenB2)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [long drawn-out battle cry] [desperate] [voice tearing]",
+   "say": "これしかねぇんだぁぁぁぁぁぁぁぁぁーーーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁぁぁぁぁぁーーーーっ！"
+  },
+  {
+   "id": "now2_sA1_c",
+   "who": "Cry (shonenA1)",
+   "voice": "Cry (shonenA1)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now2_sA1_k",
+   "who": "Cry (shonenA1)",
+   "voice": "Cry (shonenA1)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "ほかに道はねぇんだぁぁっ！",
+   "ja": "ほかに道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now2_sA1_L",
+   "who": "Cry (shonenA1)",
+   "voice": "Cry (shonenA1)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [long drawn-out battle cry] [desperate] [voice tearing]",
+   "say": "これしかねぇんだぁぁぁぁぁぁぁぁぁーーーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁぁぁぁぁぁーーーーっ！"
+  },
+  {
+   "id": "now2_sA2_c",
+   "who": "Cry (shonenA2)",
+   "voice": "Cry (shonenA2)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now2_sA2_k",
+   "who": "Cry (shonenA2)",
+   "voice": "Cry (shonenA2)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "ほかに道はねぇんだぁぁっ！",
+   "ja": "ほかに道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now2_sA2_L",
+   "who": "Cry (shonenA2)",
+   "voice": "Cry (shonenA2)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [long drawn-out battle cry] [desperate] [voice tearing]",
+   "say": "これしかねぇんだぁぁぁぁぁぁぁぁぁーーーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁぁぁぁぁぁーーーーっ！"
+  },
+  {
+   "id": "now2_saw_c",
+   "who": "Pilot (Sawaro)",
+   "voice": "Pilot (Sawaro)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now2_saw_k",
+   "who": "Pilot (Sawaro)",
+   "voice": "Pilot (Sawaro)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "ほかに道はねぇんだぁぁっ！",
+   "ja": "ほかに道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now2_saw_L",
+   "who": "Pilot (Sawaro)",
+   "voice": "Pilot (Sawaro)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [long drawn-out battle cry] [desperate] [voice tearing]",
+   "say": "これしかねぇんだぁぁぁぁぁぁぁぁぁーーーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁぁぁぁぁぁーーーーっ！"
+  },
+  {
+   "id": "now2_rit_c",
+   "who": "Cry (Ritsuto)",
+   "voice": "Cry (Ritsuto)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [furious] [voice cracking]",
+   "say": "これしかねぇんだぁぁぁぁーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁーーっ！"
+  },
+  {
+   "id": "now2_rit_k",
+   "who": "Cry (Ritsuto)",
+   "voice": "Cry (Ritsuto)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [desperate] [throat straining]",
+   "say": "ほかに道はねぇんだぁぁっ！",
+   "ja": "ほかに道はねぇんだぁぁっ！"
+  },
+  {
+   "id": "now2_rit_L",
+   "who": "Cry (Ritsuto)",
+   "voice": "Cry (Ritsuto)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming] [long drawn-out battle cry] [desperate] [voice tearing]",
+   "say": "これしかねぇんだぁぁぁぁぁぁぁぁぁーーーーっ！",
+   "ja": "これしかねぇんだぁぁぁぁぁぁぁぁぁーーーーっ！"
+  }
+ ]
+}

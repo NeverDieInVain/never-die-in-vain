@@ -1,0 +1,1886 @@
+{
+ "edited": true,
+ "frame": "model space: X its right, Y up, -Z its front; rot_deg the joint's own (local) turn",
+ "hands": {
+  "left": "gun",
+  "right": "empty"
+ },
+ "joints": {
+  "arml": {
+   "changed": true,
+   "end_model_pos": [
+    -3.84,
+    13.16,
+    0.16
+   ],
+   "game_pos": [
+    -3.71,
+    3.7,
+    0.92
+   ],
+   "game_rot_deg": [
+    5.83,
+    -0.34,
+    -2.88
+   ],
+   "model_pos": [
+    -3.74,
+    15.18,
+    0.4
+   ],
+   "name": "SHOULDER (ITS LEFT)",
+   "pos": [
+    -3.71,
+    3.7,
+    0.92
+   ],
+   "rot_deg": [
+    5.83,
+    -0.34,
+    -2.88
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "armr": {
+   "changed": true,
+   "end_model_pos": [
+    4.29,
+    13.24,
+    0.37
+   ],
+   "game_pos": [
+    3.71,
+    3.7,
+    0.92
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    17.31
+   ],
+   "model_pos": [
+    3.68,
+    15.18,
+    0.4
+   ],
+   "name": "SHOULDER (ITS RIGHT)",
+   "pos": [
+    3.71,
+    3.7,
+    0.92
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    17.31
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_l_fingl00": {
+   "changed": true,
+   "end_model_pos": [
+    -4.11,
+    13.47,
+    -4.79
+   ],
+   "game_pos": [
+    0.16,
+    -1.07,
+    -0.6
+   ],
+   "game_rot_deg": [
+    14.37,
+    11.55,
+    -47.25
+   ],
+   "model_pos": [
+    -4.14,
+    13.46,
+    -4.56
+   ],
+   "name": "FINGER FINGL00 (ITS LEFT)",
+   "pos": [
+    0.16,
+    -1.07,
+    -0.6
+   ],
+   "rot_deg": [
+    22.08,
+    5.08,
+    -82.91
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_l_fingl01": {
+   "changed": true,
+   "end_model_pos": [
+    -4.02,
+    13.47,
+    -5.16
+   ],
+   "game_pos": [
+    0.23,
+    -0.04,
+    0.05
+   ],
+   "game_rot_deg": [
+    -0.39,
+    -4.74,
+    -13.34
+   ],
+   "model_pos": [
+    -4.11,
+    13.47,
+    -4.79
+   ],
+   "name": "FINGER FINGL01 (ITS LEFT)",
+   "pos": [
+    0.23,
+    -0.04,
+    0.05
+   ],
+   "rot_deg": [
+    4.57,
+    -2.41,
+    -37.65
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_l_fingl02": {
+   "changed": true,
+   "end_model_pos": [
+    -3.95,
+    13.47,
+    -5.42
+   ],
+   "game_pos": [
+    0.31,
+    0.21,
+    0.08
+   ],
+   "game_rot_deg": [
+    9.71,
+    2.77,
+    -31.99
+   ],
+   "model_pos": [
+    -4.02,
+    13.47,
+    -5.16
+   ],
+   "name": "FINGER FINGL02 (ITS LEFT)",
+   "pos": [
+    0.31,
+    0.21,
+    0.08
+   ],
+   "rot_deg": [
+    -0.29,
+    2.88,
+    -3.23
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_l_fingl10": {
+   "changed": true,
+   "end_model_pos": [
+    -4.0,
+    13.18,
+    -4.4
+   ],
+   "game_pos": [
+    0.12,
+    -1.1,
+    -0.39
+   ],
+   "game_rot_deg": [
+    6.46,
+    2.25,
+    -29.48
+   ],
+   "model_pos": [
+    -4.17,
+    13.25,
+    -4.56
+   ],
+   "name": "FINGER FINGL10 (ITS LEFT)",
+   "pos": [
+    0.12,
+    -1.1,
+    -0.39
+   ],
+   "rot_deg": [
+    -5.41,
+    -15.34,
+    37.41
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_l_fingl11": {
+   "changed": true,
+   "end_model_pos": [
+    -4.22,
+    13.24,
+    -4.09
+   ],
+   "game_pos": [
+    0.23,
+    -0.04,
+    0.05
+   ],
+   "game_rot_deg": [
+    -8.01,
+    -3.18,
+    28.56
+   ],
+   "model_pos": [
+    -4.0,
+    13.18,
+    -4.4
+   ],
+   "name": "FINGER FINGL11 (ITS LEFT)",
+   "pos": [
+    0.23,
+    -0.04,
+    0.05
+   ],
+   "rot_deg": [
+    -5.94,
+    -5.81,
+    39.46
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_l_fingl12": {
+   "changed": true,
+   "end_model_pos": [
+    -4.37,
+    13.28,
+    -3.87
+   ],
+   "game_pos": [
+    0.31,
+    0.21,
+    0.08
+   ],
+   "game_rot_deg": [
+    0.44,
+    -2.94,
+    -26.04
+   ],
+   "model_pos": [
+    -4.22,
+    13.24,
+    -4.09
+   ],
+   "name": "FINGER FINGL12 (ITS LEFT)",
+   "pos": [
+    0.31,
+    0.21,
+    0.08
+   ],
+   "rot_deg": [
+    9.16,
+    -34.77,
+    -97.89
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_l_fingl20": {
+   "changed": true,
+   "end_model_pos": [
+    -3.88,
+    13.73,
+    -3.55
+   ],
+   "game_pos": [
+    0.41,
+    -0.24,
+    -0.66
+   ],
+   "game_rot_deg": [
+    -4.25,
+    -11.82,
+    -13.67
+   ],
+   "model_pos": [
+    -4.08,
+    13.65,
+    -3.71
+   ],
+   "name": "FINGER FINGL20 (ITS LEFT)",
+   "pos": [
+    0.41,
+    -0.24,
+    -0.66
+   ],
+   "rot_deg": [
+    3.78,
+    5.06,
+    39.69
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_l_fingl21": {
+   "changed": true,
+   "end_model_pos": [
+    -3.66,
+    13.68,
+    -3.36
+   ],
+   "game_pos": [
+    0.26,
+    -0.06,
+    -0.03
+   ],
+   "game_rot_deg": [
+    28.48,
+    27.6,
+    -5.7
+   ],
+   "model_pos": [
+    -3.88,
+    13.73,
+    -3.55
+   ],
+   "name": "FINGER FINGL21 (ITS LEFT)",
+   "pos": [
+    0.26,
+    -0.06,
+    -0.03
+   ],
+   "rot_deg": [
+    -13.36,
+    13.5,
+    33.82
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_l_fingl22": {
+   "changed": true,
+   "end_model_pos": [
+    -3.5,
+    13.65,
+    -3.24
+   ],
+   "game_pos": [
+    0.15,
+    -0.21,
+    0.14
+   ],
+   "game_rot_deg": [
+    44.23,
+    -5.44,
+    -17.55
+   ],
+   "model_pos": [
+    -3.66,
+    13.68,
+    -3.36
+   ],
+   "name": "FINGER FINGL22 (ITS LEFT)",
+   "pos": [
+    0.15,
+    -0.21,
+    0.14
+   ],
+   "rot_deg": [
+    -11.37,
+    15.83,
+    33.56
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_l_fingl30": {
+   "changed": true,
+   "end_model_pos": [
+    -4.03,
+    12.89,
+    -4.43
+   ],
+   "game_pos": [
+    0.07,
+    -1.11,
+    -0.18
+   ],
+   "game_rot_deg": [
+    6.99,
+    3.34,
+    -23.41
+   ],
+   "model_pos": [
+    -4.21,
+    13.03,
+    -4.55
+   ],
+   "name": "FINGER FINGL30 (ITS LEFT)",
+   "pos": [
+    0.07,
+    -1.11,
+    -0.18
+   ],
+   "rot_deg": [
+    -7.47,
+    -30.85,
+    26.83
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_l_fingl31": {
+   "changed": true,
+   "end_model_pos": [
+    -4.04,
+    12.84,
+    -4.05
+   ],
+   "game_pos": [
+    0.24,
+    -0.07,
+    0.06
+   ],
+   "game_rot_deg": [
+    -8.36,
+    -3.52,
+    22.59
+   ],
+   "model_pos": [
+    -4.03,
+    12.89,
+    -4.43
+   ],
+   "name": "FINGER FINGL31 (ITS LEFT)",
+   "pos": [
+    0.24,
+    -0.07,
+    0.06
+   ],
+   "rot_deg": [
+    0.74,
+    -4.59,
+    11.04
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_l_fingl32": {
+   "changed": true,
+   "end_model_pos": [
+    -4.05,
+    12.8,
+    -3.79
+   ],
+   "game_pos": [
+    0.31,
+    0.21,
+    0.08
+   ],
+   "game_rot_deg": [
+    -0.74,
+    -3.38,
+    -26.26
+   ],
+   "model_pos": [
+    -4.04,
+    12.84,
+    -4.05
+   ],
+   "name": "FINGER FINGL32 (ITS LEFT)",
+   "pos": [
+    0.31,
+    0.21,
+    0.08
+   ],
+   "rot_deg": [
+    16.1,
+    -10.81,
+    -100.14
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_l_fingl40": {
+   "changed": true,
+   "end_model_pos": [
+    -3.99,
+    12.73,
+    -4.55
+   ],
+   "game_pos": [
+    0.01,
+    -1.09,
+    0.01
+   ],
+   "game_rot_deg": [
+    6.05,
+    3.89,
+    -12.87
+   ],
+   "model_pos": [
+    -4.26,
+    12.85,
+    -4.51
+   ],
+   "name": "FINGER FINGL40 (ITS LEFT)",
+   "pos": [
+    0.01,
+    -1.09,
+    0.01
+   ],
+   "rot_deg": [
+    -2.27,
+    -5.55,
+    -0.16
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_l_fingl41": {
+   "changed": true,
+   "end_model_pos": [
+    -3.62,
+    12.73,
+    -4.65
+   ],
+   "game_pos": [
+    0.26,
+    -0.11,
+    0.09
+   ],
+   "game_rot_deg": [
+    -6.48,
+    -4.43,
+    15.49
+   ],
+   "model_pos": [
+    -3.99,
+    12.73,
+    -4.55
+   ],
+   "name": "FINGER FINGL41 (ITS LEFT)",
+   "pos": [
+    0.26,
+    -0.11,
+    0.09
+   ],
+   "rot_deg": [
+    11.45,
+    14.78,
+    -60.02
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_l_fingl42": {
+   "changed": true,
+   "end_model_pos": [
+    -3.36,
+    12.73,
+    -4.72
+   ],
+   "game_pos": [
+    0.31,
+    0.21,
+    0.08
+   ],
+   "game_rot_deg": [
+    -2.53,
+    -1.35,
+    -24.52
+   ],
+   "model_pos": [
+    -3.62,
+    12.73,
+    -4.65
+   ],
+   "name": "FINGER FINGL42 (ITS LEFT)",
+   "pos": [
+    0.31,
+    0.21,
+    0.08
+   ],
+   "rot_deg": [
+    -41.22,
+    -12.38,
+    97.38
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_r_fingr00": {
+   "changed": true,
+   "end_model_pos": [
+    5.1,
+    8.6,
+    -1.37
+   ],
+   "game_pos": [
+    -0.05,
+    -1.15,
+    -0.57
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    5.23,
+    8.81,
+    -1.29
+   ],
+   "name": "FINGER FINGR00 (ITS RIGHT)",
+   "pos": [
+    -0.05,
+    -1.15,
+    -0.57
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_r_fingr01": {
+   "changed": true,
+   "end_model_pos": [
+    4.72,
+    8.7,
+    -1.3
+   ],
+   "game_pos": [
+    -0.12,
+    -0.23,
+    -0.04
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    5.1,
+    8.6,
+    -1.37
+   ],
+   "name": "FINGER FINGR01 (ITS RIGHT)",
+   "pos": [
+    -0.12,
+    -0.23,
+    -0.04
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_r_fingr02": {
+   "changed": true,
+   "end_model_pos": [
+    4.45,
+    8.77,
+    -1.25
+   ],
+   "game_pos": [
+    -0.39,
+    0.1,
+    0.02
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    4.72,
+    8.7,
+    -1.3
+   ],
+   "name": "FINGER FINGR02 (ITS RIGHT)",
+   "pos": [
+    -0.39,
+    0.1,
+    0.02
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_r_fingr10": {
+   "changed": true,
+   "end_model_pos": [
+    5.07,
+    8.62,
+    -1.08
+   ],
+   "game_pos": [
+    -0.06,
+    -1.16,
+    -0.41
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    5.23,
+    8.77,
+    -1.13
+   ],
+   "name": "FINGER FINGR10 (ITS RIGHT)",
+   "pos": [
+    -0.06,
+    -1.16,
+    -0.41
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_r_fingr11": {
+   "changed": true,
+   "end_model_pos": [
+    4.73,
+    8.81,
+    -0.98
+   ],
+   "game_pos": [
+    -0.16,
+    -0.14,
+    0.08
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    5.07,
+    8.62,
+    -1.08
+   ],
+   "name": "FINGER FINGR11 (ITS RIGHT)",
+   "pos": [
+    -0.16,
+    -0.14,
+    0.08
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_r_fingr12": {
+   "changed": true,
+   "end_model_pos": [
+    4.5,
+    8.95,
+    -0.91
+   ],
+   "game_pos": [
+    -0.35,
+    0.2,
+    0.03
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    4.73,
+    8.81,
+    -0.98
+   ],
+   "name": "FINGER FINGR12 (ITS RIGHT)",
+   "pos": [
+    -0.35,
+    0.2,
+    0.03
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_r_fingr20": {
+   "changed": true,
+   "end_model_pos": [
+    5.13,
+    8.54,
+    -0.88
+   ],
+   "game_pos": [
+    0.0,
+    -1.15,
+    -0.22
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    5.3,
+    8.73,
+    -0.95
+   ],
+   "name": "FINGER FINGR20 (ITS RIGHT)",
+   "pos": [
+    0.0,
+    -1.15,
+    -0.22
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_r_fingr21": {
+   "changed": true,
+   "end_model_pos": [
+    4.79,
+    8.74,
+    -0.78
+   ],
+   "game_pos": [
+    -0.18,
+    -0.18,
+    0.1
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    5.13,
+    8.54,
+    -0.88
+   ],
+   "name": "FINGER FINGR21 (ITS RIGHT)",
+   "pos": [
+    -0.18,
+    -0.18,
+    0.1
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_r_fingr22": {
+   "changed": true,
+   "end_model_pos": [
+    4.55,
+    8.87,
+    -0.71
+   ],
+   "game_pos": [
+    -0.35,
+    0.2,
+    0.03
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    4.79,
+    8.74,
+    -0.78
+   ],
+   "name": "FINGER FINGR22 (ITS RIGHT)",
+   "pos": [
+    -0.35,
+    0.2,
+    0.03
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_r_fingr30": {
+   "changed": true,
+   "end_model_pos": [
+    4.66,
+    9.58,
+    -1.01
+   ],
+   "game_pos": [
+    -0.43,
+    -0.27,
+    -0.55
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    4.89,
+    9.67,
+    -1.05
+   ],
+   "name": "FINGER FINGR30 (ITS RIGHT)",
+   "pos": [
+    -0.43,
+    -0.27,
+    -0.55
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_r_fingr31": {
+   "changed": true,
+   "end_model_pos": [
+    4.55,
+    9.32,
+    -1.11
+   ],
+   "game_pos": [
+    -0.23,
+    -0.09,
+    0.04
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    4.66,
+    9.58,
+    -1.01
+   ],
+   "name": "FINGER FINGR31 (ITS RIGHT)",
+   "pos": [
+    -0.23,
+    -0.09,
+    0.04
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_r_fingr32": {
+   "changed": true,
+   "end_model_pos": [
+    4.48,
+    9.14,
+    -1.17
+   ],
+   "game_pos": [
+    -0.09,
+    -0.28,
+    -0.04
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    4.55,
+    9.32,
+    -1.11
+   ],
+   "name": "FINGER FINGR32 (ITS RIGHT)",
+   "pos": [
+    -0.09,
+    -0.28,
+    -0.04
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_r_fingr40": {
+   "changed": true,
+   "end_model_pos": [
+    5.13,
+    8.52,
+    -0.67
+   ],
+   "game_pos": [
+    0.03,
+    -1.12,
+    -0.02
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    5.35,
+    8.72,
+    -0.75
+   ],
+   "name": "FINGER FINGR40 (ITS RIGHT)",
+   "pos": [
+    0.03,
+    -1.12,
+    -0.02
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_r_fingr41": {
+   "changed": true,
+   "end_model_pos": [
+    4.83,
+    8.75,
+    -0.54
+   ],
+   "game_pos": [
+    -0.22,
+    -0.18,
+    0.11
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    5.13,
+    8.52,
+    -0.67
+   ],
+   "name": "FINGER FINGR41 (ITS RIGHT)",
+   "pos": [
+    -0.22,
+    -0.18,
+    0.11
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "finger_r_fingr42": {
+   "changed": true,
+   "end_model_pos": [
+    4.63,
+    8.91,
+    -0.44
+   ],
+   "game_pos": [
+    -0.31,
+    0.24,
+    0.06
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    4.83,
+    8.75,
+    -0.54
+   ],
+   "name": "FINGER FINGR42 (ITS RIGHT)",
+   "pos": [
+    -0.31,
+    0.24,
+    0.06
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "footl": {
+   "changed": true,
+   "end_model_pos": [
+    -4.25,
+    1.28,
+    -2.01
+   ],
+   "game_pos": [
+    0.0,
+    -5.28,
+    0.0
+   ],
+   "game_rot_deg": [
+    0.1,
+    0.0,
+    13.85
+   ],
+   "model_pos": [
+    -3.97,
+    1.27,
+    0.18
+   ],
+   "name": "ANKLE (ITS LEFT)",
+   "pos": [
+    0.0,
+    -5.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.1,
+    0.0,
+    13.85
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "footr": {
+   "changed": true,
+   "end_model_pos": [
+    4.3,
+    1.29,
+    -1.67
+   ],
+   "game_pos": [
+    0.0,
+    -5.28,
+    0.0
+   ],
+   "game_rot_deg": [
+    1.34,
+    0.0,
+    -14.15
+   ],
+   "model_pos": [
+    3.91,
+    1.28,
+    0.5
+   ],
+   "name": "ANKLE (ITS RIGHT)",
+   "pos": [
+    0.0,
+    -5.28,
+    0.0
+   ],
+   "rot_deg": [
+    1.34,
+    0.0,
+    -14.15
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "forel": {
+   "changed": true,
+   "end_model_pos": [
+    -4.51,
+    13.01,
+    -3.46
+   ],
+   "game_pos": [
+    0.0,
+    -2.04,
+    0.0
+   ],
+   "game_rot_deg": [
+    83.17,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    -3.84,
+    13.16,
+    0.16
+   ],
+   "name": "ELBOW (ITS LEFT)",
+   "pos": [
+    0.0,
+    -2.04,
+    0.0
+   ],
+   "rot_deg": [
+    78.69,
+    -21.56,
+    -31.49
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "forer": {
+   "changed": true,
+   "end_model_pos": [
+    5.36,
+    9.81,
+    -0.48
+   ],
+   "game_pos": [
+    0.0,
+    -2.04,
+    0.0
+   ],
+   "game_rot_deg": [
+    12.41,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    4.29,
+    13.24,
+    0.37
+   ],
+   "name": "ELBOW (ITS RIGHT)",
+   "pos": [
+    0.0,
+    -2.04,
+    0.0
+   ],
+   "rot_deg": [
+    12.41,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "gunl": {
+   "changed": true,
+   "end_model_pos": [
+    -3.78,
+    13.15,
+    -4.67
+   ],
+   "game_pos": [
+    -0.04,
+    -0.11,
+    -0.94
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    -3.78,
+    13.15,
+    -4.67
+   ],
+   "name": "GUN (ITS LEFT)",
+   "pos": [
+    0.04,
+    -0.04,
+    -1.41
+   ],
+   "rot_deg": [
+    -6.89,
+    36.86,
+    -3.68
+   ],
+   "scale": [
+    0.62,
+    0.62,
+    0.62
+   ]
+  },
+  "handl": {
+   "changed": true,
+   "end_model_pos": [
+    -4.48,
+    11.42,
+    -3.68
+   ],
+   "game_pos": [
+    0.0,
+    -3.69,
+    0.0
+   ],
+   "game_rot_deg": [
+    -90.0,
+    2.86,
+    0.0
+   ],
+   "model_pos": [
+    -4.51,
+    13.01,
+    -3.46
+   ],
+   "name": "WRIST (ITS LEFT)",
+   "pos": [
+    0.0,
+    -3.69,
+    0.0
+   ],
+   "rot_deg": [
+    -48.97,
+    -68.24,
+    74.76
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "handr": {
+   "changed": true,
+   "end_model_pos": [
+    5.36,
+    8.21,
+    -0.48
+   ],
+   "game_pos": [
+    0.0,
+    -3.69,
+    0.0
+   ],
+   "game_rot_deg": [
+    -13.36,
+    0.31,
+    -17.38
+   ],
+   "model_pos": [
+    5.36,
+    9.81,
+    -0.48
+   ],
+   "name": "WRIST (ITS RIGHT)",
+   "pos": [
+    0.0,
+    -3.69,
+    0.0
+   ],
+   "rot_deg": [
+    -13.36,
+    0.31,
+    -17.38
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "head": {
+   "changed": true,
+   "end_model_pos": [
+    -0.03,
+    17.49,
+    0.13
+   ],
+   "game_pos": [
+    0.0,
+    4.0,
+    0.68
+   ],
+   "game_rot_deg": [
+    -2.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    -0.03,
+    15.49,
+    0.17
+   ],
+   "name": "HEAD",
+   "pos": [
+    0.0,
+    4.0,
+    0.68
+   ],
+   "rot_deg": [
+    -2.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "hips": {
+   "changed": true,
+   "end_model_pos": [
+    -0.03,
+    11.5,
+    -0.58
+   ],
+   "game_pos": [
+    -0.03,
+    10.34,
+    0.0
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    -0.03,
+    10.34,
+    0.0
+   ],
+   "name": "HIPS",
+   "pos": [
+    -0.03,
+    10.34,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "shinl": {
+   "changed": true,
+   "end_model_pos": [
+    -3.97,
+    1.27,
+    0.18
+   ],
+   "game_pos": [
+    0.0,
+    -4.06,
+    0.0
+   ],
+   "game_rot_deg": [
+    -1.69,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    -2.72,
+    6.4,
+    0.01
+   ],
+   "name": "KNEE (ITS LEFT)",
+   "pos": [
+    0.0,
+    -4.06,
+    0.0
+   ],
+   "rot_deg": [
+    -1.69,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "shinr": {
+   "changed": true,
+   "end_model_pos": [
+    3.91,
+    1.28,
+    0.5
+   ],
+   "game_pos": [
+    0.0,
+    -4.06,
+    0.0
+   ],
+   "game_rot_deg": [
+    -1.69,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    2.66,
+    6.4,
+    0.15
+   ],
+   "name": "KNEE (ITS RIGHT)",
+   "pos": [
+    0.0,
+    -4.06,
+    0.0
+   ],
+   "rot_deg": [
+    -1.69,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "thighl": {
+   "changed": true,
+   "end_model_pos": [
+    -2.72,
+    6.4,
+    0.01
+   ],
+   "game_pos": [
+    -1.71,
+    0.0,
+    0.0
+   ],
+   "game_rot_deg": [
+    1.6,
+    7.0,
+    -13.85
+   ],
+   "model_pos": [
+    -1.74,
+    10.34,
+    0.0
+   ],
+   "name": "HIP (ITS LEFT)",
+   "pos": [
+    -1.71,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    1.6,
+    7.0,
+    -13.85
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "thighr": {
+   "changed": true,
+   "end_model_pos": [
+    2.66,
+    6.4,
+    0.15
+   ],
+   "game_pos": [
+    1.71,
+    0.0,
+    0.0
+   ],
+   "game_rot_deg": [
+    0.35,
+    -10.0,
+    14.15
+   ],
+   "model_pos": [
+    1.68,
+    10.34,
+    0.0
+   ],
+   "name": "HIP (ITS RIGHT)",
+   "pos": [
+    1.71,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.35,
+    -10.0,
+    14.15
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "torso": {
+   "changed": true,
+   "end_model_pos": [
+    -0.03,
+    15.49,
+    0.17
+   ],
+   "game_pos": [
+    0.0,
+    1.16,
+    -0.58
+   ],
+   "game_rot_deg": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    -0.03,
+    11.5,
+    -0.58
+   ],
+   "name": "WAIST",
+   "pos": [
+    0.0,
+    1.16,
+    -0.58
+   ],
+   "rot_deg": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "unitl": {
+   "changed": true,
+   "end_model_pos": [
+    -4.12,
+    8.33,
+    2.71
+   ],
+   "game_pos": [
+    -3.88,
+    0.17,
+    1.5
+   ],
+   "game_rot_deg": [
+    60.59,
+    -10.51,
+    -9.18
+   ],
+   "model_pos": [
+    -3.91,
+    10.51,
+    1.5
+   ],
+   "name": "JUMP UNIT (ITS LEFT)",
+   "pos": [
+    -3.88,
+    0.17,
+    1.5
+   ],
+   "rot_deg": [
+    60.65,
+    -9.68,
+    -8.46
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "unitr": {
+   "changed": true,
+   "end_model_pos": [
+    4.06,
+    8.33,
+    2.71
+   ],
+   "game_pos": [
+    3.88,
+    0.17,
+    1.5
+   ],
+   "game_rot_deg": [
+    60.59,
+    10.51,
+    9.18
+   ],
+   "model_pos": [
+    3.85,
+    10.51,
+    1.5
+   ],
+   "name": "JUMP UNIT (ITS RIGHT)",
+   "pos": [
+    3.88,
+    0.17,
+    1.5
+   ],
+   "rot_deg": [
+    60.65,
+    9.68,
+    8.46
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "mech": "f4",
+ "mech_name": "TYPE-77 GEKISHIN (F-4J)",
+ "note": "Claude: middle, ring, little finger and thumb closed on the gun (the Developer's trigger finger and gun kept)",
+ "pose": "ready"
+}

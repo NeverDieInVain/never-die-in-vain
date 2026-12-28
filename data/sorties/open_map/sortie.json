@@ -1,0 +1,103 @@
+{
+ "_doc": "THE EMPTY MAPS (the Developer 2026-12-22: \"Build blank maps\", \"add blanks for all the maps\"): one type for all of them, no BETA, no objectives, no route. Each map is a mission file of its own (data/missions/open_<zone>.json); where its flight starts is the \"open\" entry of the map's role table (data/sorties/zones/<zone>.json).",
+ "id": "open_map",
+ "stages": [
+  {
+   "id": "start",
+   "name": "START",
+   "variants": [
+    "open"
+   ]
+  }
+ ],
+ "weathers": {
+  "clear": 1
+ },
+ "grades": {
+  "order": [
+   "B"
+  ],
+  "default": "B",
+  "B": {
+   "allowed": true,
+   "tier": "hard",
+   "desc": "An empty map.",
+   "weights": {
+    "start": {
+     "open": 1
+    }
+   }
+  }
+ },
+ "mission": {
+  "weather": "clear",
+  "player_wing": "TAKA",
+  "generated_wing": true,
+  "steps": [
+   "DEPLOY"
+  ],
+  "briefer": {
+   "name": "COMMAND",
+   "portrait": "hq"
+  },
+  "formations": [],
+  "allies": []
+ },
+ "story": {
+  "flight_name": "TAKA",
+  "player_label": "04",
+  "sortie": true,
+  "open_map": true,
+  "player_spot": [
+   0,
+   0
+  ],
+  "beta_speed": 1,
+  "death_debrief": 9,
+  "flight": [],
+  "flight_slots": {
+   "01": [
+    -50,
+    0,
+    40
+   ],
+   "02": [
+    50,
+    0,
+    40
+   ],
+   "03": [
+    -95,
+    0,
+    85
+   ],
+   "04": [
+    95,
+    0,
+    85
+   ]
+  },
+  "flight_flanks": {
+   "01": [
+    -70,
+    0,
+    -15
+   ],
+   "02": [
+    70,
+    0,
+    -15
+   ],
+   "03": [
+    -120,
+    0,
+    30
+   ],
+   "04": [
+    120,
+    0,
+    30
+   ]
+  }
+ }
+}

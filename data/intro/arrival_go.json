@@ -1,0 +1,36 @@
+{
+ "_doc": "The intro (scripts/intro.gd): arrival_go. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "who": "kurenai",
+   "en": "Fourteen hundred, Kagari. Not fourteen-oh-five.",
+   "ja": "一四〇〇よ、かがり。一四〇五じゃなくて。",
+   "say": "ひとよんまるまるよ、かがり。ひとよんまるごじゃなくて。",
+   "v4_say": "ひとよんまるまるよ、かがり。ひとよんまるごじゃなくて。",
+   "vo": "in_arrival_go_01",
+   "v4_tag": "[wry]"
+  },
+  {
+   "who": "kagari",
+   "en": "Fourteen hundred, ma'am.",
+   "ja": "一四〇〇、了解です。",
+   "say": "ひとよんまるまる、了解です。",
+   "vo": "in_arrival_go_02"
+  },
+  {
+   "stage": "The captain goes into her office. The door closes. Hayabusa lets out a breath she seems to have been holding since the corner."
+  },
+  {
+   "who": "hayabusa",
+   "en": "She's terrifying. You'll love her. Everybody does, eventually.",
+   "ja": "怖いでしょ。でも好きになるよ。みんな、最後にはそうなる。",
+   "vo": "in_arrival_go_03"
+  },
+  {
+   "who": "kagari",
+   "en": "Come on. The lobby first, then the hangar, then your room.",
+   "ja": "行きましょう。まずロビー、それから格納庫、最後にあなたの部屋。",
+   "vo": "in_arrival_go_04"
+  }
+ ]
+}

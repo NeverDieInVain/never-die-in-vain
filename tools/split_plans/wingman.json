@@ -1,0 +1,11 @@
+{"resolve": "anchor",
+ "layers": [
+  {"suffix": "state", "doc": "every member variable, constant, enum, signal and inner class", "take": ["vars","consts","enums","signals","classes"]},
+  {"suffix": "helpers", "doc": "the static BETA grid (_pg_*, native WingGrid mirror) and pure aim/sight geometry", "ranges": [[4040, 4206]], "names": ["_aim_point", "_real", "_sight", "los_exact", "target_state", "peel_helper", "_climb_arg", "_acc_log_arg"]},
+  {"suffix": "damage", "doc": "taking damage, stuns, grapples, parts lost, knock-downs; dying, the pod, ejecting, out of the machine", "ranges": [[5153, 5780], [5941, 6370]]},
+  {"suffix": "tactics", "doc": "hard dash, the tall-body (DZA) reads, panic and breaking point, rescue/dry/carry, the Fort-class", "ranges": [[3610, 3809], [2603, 2893], [1378, 1700], [1743, 2000], [4882, 5120]]},
+  {"suffix": "guns", "doc": "shooting support: selector, MG pylon, reloads, shot logs", "ranges": [[4388, 4810]]},
+  {"suffix": "core", "doc": "the rest of the wingman: scan, think rules, formation and fight movement helpers, solids, houses, logging", "rest": true}
+ ],
+ "leaf": {"names": ["_ready", "update", "_think", "_move_fight", "_move_formation", "_move_limits", "_vertical", "_shoot", "_pick_target", "_place", "_process", "_physics_process", "_exit_tree"]}
+}

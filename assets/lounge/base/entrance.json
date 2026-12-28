@@ -1,0 +1,147 @@
+{
+ "room": "entrance",
+ "name": "MAIN ENTRANCE",
+ "plan": "base",
+ "floor": [
+  [
+   1560.0,
+   650.0,
+   450.0,
+   350.0
+  ]
+ ],
+ "props": [
+  {
+   "label": "SECURITY DESK",
+   "rect": [
+    1810.0,
+    710.0,
+    180.0,
+    80.0
+   ],
+   "coll": [
+    1816.0,
+    716.0,
+    168.0,
+    68.0
+   ]
+  },
+  {
+   "label": "RECRUIT",
+   "rect": [
+    1580.0,
+    660.0,
+    70.0,
+    40.0
+   ],
+   "coll": [
+    1586.0,
+    666.0,
+    58.0,
+    28.0
+   ]
+  },
+  {
+   "label": "plant",
+   "rect": [
+    1950.0,
+    940.0,
+    50.0,
+    50.0
+   ],
+   "coll": [
+    1956.0,
+    946.0,
+    38.0,
+    38.0
+   ]
+  }
+ ],
+ "seats": [],
+ "stands": [],
+ "uses": [
+  {
+   "at": [
+    1760,
+    750
+   ],
+   "label": "SECURITY DESK",
+   "kind": "use"
+  },
+  {
+   "at": [
+    1615,
+    760
+   ],
+   "label": "RECRUIT",
+   "kind": "new"
+  }
+ ],
+ "doors": [
+  {
+   "id": "lounge",
+   "label": "LOBBY",
+   "side": "W",
+   "kind": "front",
+   "dir": [
+    -1,
+    0
+   ],
+   "face": null,
+   "gate": [
+    1470.0,
+    723.0,
+    120.0,
+    204.0
+   ],
+   "trigger": [
+    1430.0,
+    683.0,
+    200.0,
+    284.0
+   ],
+   "heavy": false,
+   "to": "lounge",
+   "to_door": "entrance"
+  },
+  {
+   "id": "outside",
+   "label": "OUTSIDE",
+   "side": "S",
+   "kind": "front",
+   "dir": [
+    0,
+    1
+   ],
+   "face": null,
+   "gate": [
+    1673.0,
+    970.0,
+    224.0,
+    120.0
+   ],
+   "trigger": [
+    1633.0,
+    930.0,
+    304.0,
+    200.0
+   ],
+   "heavy": false
+  }
+ ],
+ "spawns": [
+  [
+   1710,
+   900
+  ]
+ ],
+ "keep_clear": [],
+ "points": {},
+ "image": [
+  1520.0,
+  350.0,
+  530.0,
+  690.0
+ ],
+ "tex": "res://assets/lounge/base/blank.png"
+}

@@ -1,0 +1,17 @@
+{
+ "references": [
+  "assets/lounge/lounge.png"
+ ],
+ "items": [
+  {
+   "name": "bedroom_bg",
+   "size": "1536x1024",
+   "prompt": "A small cosy military pilot's BEDROOM / quarters for the same base as the reference, crisp 16-bit pixel art, top-down 3/4 view like a JRPG, same palette, lighting, wall style and level of detail as the reference. Compact room filling the middle of the image with dark space around it: a single bed with a grey blanket against the left wall, a small desk with a lamp and a chair, a tall metal locker, EMPTY wall shelves above the desk and an EMPTY pinboard on the wall (for trophies, photos and medals to be added later), a small rug, a window strip showing a dusk sky, a door at the bottom centre. No people."
+  },
+  {
+   "name": "hangar_bg",
+   "size": "1536x1024",
+   "prompt": "A TSF mech HANGAR bay for the same base as the reference, crisp 16-bit pixel art, top-down 3/4 view like a JRPG, same palette, lighting, wall style and level of detail as the reference. A large hangar floor seen from above at 3/4, with an EMPTY mech maintenance gantry/cage in the upper middle (scaffold walkways, cranes, cables, hazard stripes, a big empty standing bay where an 18 m humanoid robot will be placed), tool carts, crates, fuel lines, yellow and black floor markings, floodlights, a big hangar door at the top showing dusk sky, and a doorway with stairs at the bottom centre leading back to the lounge. No people, no robot."
+  }
+ ]
+}

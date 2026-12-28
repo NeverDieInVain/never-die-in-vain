@@ -1,0 +1,80 @@
+{
+ "title": "TRAILER STILL hl_charge",
+ "about": "a Heavy Laser-class charging, close, its eye flaring",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "hl1",
+   "kind": "heavy_laser",
+   "mid": 14,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      -60,
+      0,
+      -40
+     ],
+     "face": "yaw",
+     "yaw": 0
+    },
+    {
+     "t": 3.0,
+     "at": [
+      -60,
+      0,
+      -40
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0.0,
+   "do": "charge",
+   "actor": "hl1",
+   "dur": 3.0
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    -48,
+    6,
+    -20
+   ],
+   "look": [
+    -60,
+    16,
+    -40
+   ],
+   "fov": 40,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    -48,
+    6,
+    -20
+   ],
+   "look": [
+    -60,
+    16,
+    -40
+   ],
+   "fov": 40,
+   "roll": 0
+  }
+ ]
+}

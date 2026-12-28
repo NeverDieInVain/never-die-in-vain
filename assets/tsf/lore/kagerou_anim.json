@@ -1,0 +1,33 @@
+{
+ "fps": 30,
+ "gaits": {
+  "walk": {
+   "frames": 60,
+   "cycle": 2.0,
+   "speed": 8.0,
+   "stride": 16.0,
+   "duty": 0.62
+  },
+  "run": {
+   "frames": 35,
+   "cycle": 1.1666666666666667,
+   "speed": 25.0,
+   "stride": 29.166666666666668,
+   "duty": 0.36
+  },
+  "walk_armed": {
+   "frames": 60,
+   "cycle": 2.0,
+   "speed": 8.0,
+   "stride": 16.0,
+   "duty": 0.62
+  },
+  "run_armed": {
+   "frames": 35,
+   "cycle": 1.1666666666666667,
+   "speed": 25.0,
+   "stride": 29.166666666666668,
+   "duty": 0.36
+  }
+ }
+}

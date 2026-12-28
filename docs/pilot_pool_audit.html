@@ -1,0 +1,902 @@
+<!doctype html><meta charset="utf-8"><title>Pilot Pool Lines</title>
+<style>:root{--bg:#fff;--fg:#1a1a1a;--mute:#666;--line:#ddd;--cat:#f0f2f6;--loud:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--fg:#e8e8e8;--mute:#999;--line:#333;--cat:#23262d;--loud:#ff6b5b}}
+body{background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif;margin:16px}
+table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line);padding:4px 6px;vertical-align:top}
+tr.cat td{background:var(--cat);padding-top:10px}.ctx{color:var(--mute);font-size:12px;margin-left:8px}
+.loud{color:var(--loud);font-weight:700;font-size:11px}.id{font-family:monospace;font-size:12px;white-space:nowrap}.tag{color:var(--mute);font-size:12px;white-space:nowrap}
+input{width:100%;padding:6px;margin-bottom:10px;font-size:14px;box-sizing:border-box}</style>
+<h2>Pilot pool lines — 578 lines, 312 categories</h2>
+<p class="ctx">data/pilot_pool.json as of 2026-11-19. JA and tag = exactly what v4 is sent (restraint rule applied). "code" = scripts that name the category; personality blank = any.</p>
+<input placeholder="filter…" oninput="const q=this.value.toLowerCase();let show=true;for(const r of document.querySelectorAll('tbody tr')){if(r.classList.contains('cat')){r.style.display='';continue}r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'}">
+<table><tbody><tr class="cat"><td colspan="5"><b>ack</b>  <span class="ctx">code: after_action, pilot_radio, radio_wheel · story: 9 lines (st_sd_01_copy, st_sj_0{n}_kd_ack_strike, st_sj_0{n}_kd_ack_grind…) · banter: n_fuel → ack; n_wing → ack; n_slow → ack</span></td></tr>
+<tr><td class="id">ack.a</td><td></td><td>Copy!</td><td>了解！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">ack.b</td><td>joker</td><td>Yeah, yeah, I hear you!</td><td>はいはい、わかってるって！</td><td class="tag"></td></tr>
+<tr><td class="id">ack.c</td><td>hothead</td><td>Don't have to tell me twice!</td><td>言われなくても！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">ack.d</td><td>nervous</td><td>C-copy...!</td><td>りょ、了解…！</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">ack.e</td><td>grim</td><td>...Yeah.</td><td>…ああ。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>ack_free</b>  <span class="ctx">code: pilot_radio</span></td></tr>
+<tr><td class="id">ack_free.a</td><td></td><td>Copy, weapons free!</td><td>了解、兵器使用自由！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>ack_hold</b>  <span class="ctx">code: pilot_radio</span></td></tr>
+<tr><td class="id">ack_hold.a</td><td></td><td>Copy, holding fire!</td><td>射撃待て、了解。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>ammo</b>  <span class="ctx">code: a10_guns, after_action, allies, allies_mech, allies_state +23 · story: 5 lines (st_sj_01_winchester, st_rf_02_truck, st_cw_amb_01_low…)</span></td></tr>
+<tr><td class="id">ammo.a</td><td></td><td>Ammo's getting thin... short bursts.</td><td>残弾が心もとない…短く撃て。</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">ammo.b</td><td></td><td>Running low. Make every round count.</td><td>弾が少ない。一発も無駄にするな。</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">ammo.c</td><td>nervous</td><td>I'm nearly out... nearly out of rounds...</td><td>もうすぐ弾が…弾がなくなる！</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">ammo.d</td><td>hothead, joker</td><td>Ammo's thin. Should've grabbed more magazines.</td><td>弾が心細い。もっと弾倉持ってくりゃよかった。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bail</b> <span class="loud">LOUD</span> <span class="ctx">code: other_wing, wingman_damage, wingman_state, wingman_tactics · story: 1 lines (bail_0{n})</span></td></tr>
+<tr><td class="id">bail.a</td><td></td><td>It won't hold, I'm getting out!</td><td>もう持たない、脱出するっ！</td><td class="tag">[shouting]</td></tr>
+<tr class="cat"><td colspan="5"><b>bite_scream</b> <span class="loud">LOUD</span> <span class="ctx">code: breach_scene · story: 1 lines (breached_0{n}_bite)</span></td></tr>
+<tr><td class="id">bite_scream.f (f)</td><td></td><td>AAAAAAAGHHH— BLEEEUURRGGH—</td><td></td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">bite_scream.m (m)</td><td></td><td>AAAAAAAGHHH— BLEEEUURRGGH—</td><td></td><td class="tag">[screaming]</td></tr>
+<tr class="cat"><td colspan="5"><b>bombers</b>  <span class="ctx">code: bark_context, briefing, net, pilot_radio, radio +2 · story: 1 lines (op_bombers_03)</span></td></tr>
+<tr><td class="id">bombers.a</td><td></td><td>Serves you right... rest in pieces!</td><td>ざまあみろ…粉々になれ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>breach_plea</b> <span class="loud">LOUD</span> <span class="ctx">code: breach_scene · story: 1 lines (breached_0{n}_drag)</span></td></tr>
+<tr><td class="id">breach_plea.a</td><td></td><td>Stop, stop, STOP! Don't pull me! STOP!</td><td>やめろ、やめろやめろっ！引っ張るな！やめろッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">breach_plea.b</td><td></td><td>No no NO! It's dragging me out! NO!</td><td>やだやだやだっ！引きずり出される！やだッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">breach_plea.c</td><td></td><td>No, no no NO! I don't want to die! I DON'T WANT TO DIE!</td><td>死にたくない！死にたくないッ！</td><td class="tag">[screaming]</td></tr>
+<tr class="cat"><td colspan="5"><b>breached</b> <span class="loud">LOUD</span> <span class="ctx">code: breach_scene, laser_net, other_wing · story: 2 lines (breached_0{n}, breached_0{n}_drag)</span></td></tr>
+<tr><td class="id">breached.a</td><td></td><td>They're in! Help me! They're going to EAT me!</td><td>入ってきた！助けて！食われるッ！</td><td class="tag">[screaming]</td></tr>
+<tr class="cat"><td colspan="5"><b>bridge</b>  <span class="ctx">code: evac, evac_paths, main_core, pilot_figure, set4_hat · story: 1 lines (bridge)</span></td></tr>
+<tr><td class="id">bridge.a</td><td></td><td>Bridge ahead!</td><td>前方、橋だ！</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>bt_awake_a</b>  <span class="ctx">banter: bt_awake_a → bt_awake_b → bt_awake_c</span></td></tr>
+<tr><td class="id">bt_awake_a.a</td><td></td><td>you awake over there? It's so quiet I'm nodding off.</td><td>起きてる？静かすぎて、眠くなりそう。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_awake_b</b>  <span class="ctx">banter: bt_awake_a → bt_awake_b → bt_awake_c</span></td></tr>
+<tr><td class="id">bt_awake_b.a</td><td></td><td>I'm awake. Fall asleep out here and you don't wake up.</td><td>起きてる。寝たら、そのまま起きられなくなる。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_awake_c</b>  <span class="ctx">banter: bt_awake_a → bt_awake_b → bt_awake_c</span></td></tr>
+<tr><td class="id">bt_awake_c.a</td><td></td><td>...Then keep talking to me.</td><td>…じゃあ、ずっと喋ってて。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_basesight_a</b>  <span class="ctx">banter: bt_basesight_a → bt_basesight_b</span></td></tr>
+<tr><td class="id">bt_basesight_a.a</td><td></td><td>there's the base.</td><td>基地が見えてきた。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_basesight_b</b>  <span class="ctx">banter: bt_basesight_a → bt_basesight_b</span></td></tr>
+<tr><td class="id">bt_basesight_b.a</td><td></td><td>Best view in the world.</td><td>世界で一番いい眺めだ。</td><td class="tag">[relieved]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_birthday_a</b>  <span class="ctx">banter: bt_birthday_a → bt_birthday_b</span></td></tr>
+<tr><td class="id">bt_birthday_a.a</td><td></td><td>it's my birthday today, actually.</td><td>実は今日、誕生日なんだ。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_birthday_b</b>  <span class="ctx">banter: bt_birthday_a → bt_birthday_b</span></td></tr>
+<tr><td class="id">bt_birthday_b.a</td><td></td><td>Seriously? ...Then you're definitely not dying today.</td><td>本当？…じゃあ今日は、絶対死ねないね。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>bt_booze_a</b>  <span class="ctx">banter: bt_booze_a → bt_booze_b</span></td></tr>
+<tr><td class="id">bt_booze_a.a</td><td></td><td>if anything happens, you can have the booze in my locker.</td><td>もしもの時は、ロッカーの酒、飲んでいい。</td><td class="tag">[wry]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_booze_b</b>  <span class="ctx">banter: bt_booze_a → bt_booze_b</span></td></tr>
+<tr><td class="id">bt_booze_b.a</td><td></td><td>Don't jinx it. ...What brand, though?</td><td>縁起でもない。…でも、銘柄だけ聞いとく。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>bt_cards_a</b>  <span class="ctx">banter: bt_cards_a → bt_cards_b → bt_cards_c</span></td></tr>
+<tr><td class="id">bt_cards_a.a</td><td></td><td>you still owe me from last night's card game.</td><td>昨日のカードの負け分、まだもらってないけど。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_cards_b</b>  <span class="ctx">banter: bt_cards_a → bt_cards_b → bt_cards_c</span></td></tr>
+<tr><td class="id">bt_cards_b.a</td><td></td><td>Double or nothing when we're back.</td><td>帰ったら倍賭けでいこう。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>bt_cards_c</b>  <span class="ctx">banter: bt_cards_a → bt_cards_b → bt_cards_c</span></td></tr>
+<tr><td class="id">bt_cards_c.a</td><td></td><td>You always say that.</td><td>いつもそれだ。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_charm_a</b>  <span class="ctx">banter: bt_charm_a → bt_charm_b → bt_charm_c</span></td></tr>
+<tr><td class="id">bt_charm_a.a</td><td></td><td>do you carry a charm? An omamori?</td><td>お守り、持ってる？</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_charm_b</b>  <span class="ctx">banter: bt_charm_a → bt_charm_b → bt_charm_c</span></td></tr>
+<tr><td class="id">bt_charm_b.a</td><td></td><td>My grandmother's. Sewn into my flight suit.</td><td>おばあちゃんのを。パイロットスーツに縫い付けてある。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_charm_c</b>  <span class="ctx">banter: bt_charm_a → bt_charm_b → bt_charm_c</span></td></tr>
+<tr><td class="id">bt_charm_c.a</td><td></td><td>...Then ask it to cover both of us.</td><td>…じゃあ、二人分守ってもらって。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_count_a</b>  <span class="ctx">banter: bt_count_a → bt_count_b</span></td></tr>
+<tr><td class="id">bt_count_a.a</td><td></td><td>how many sorties is this for you?</td><td>今日で何回目の出撃？</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_count_b</b>  <span class="ctx">banter: bt_count_a → bt_count_b</span></td></tr>
+<tr><td class="id">bt_count_b.a</td><td></td><td>I stopped counting. Feels like counting them uses them up.</td><td>数えるのはやめた。数えると、減っていく気がして。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_crew2_a</b>  <span class="ctx">banter: bt_crew2_a → bt_crew2_b</span></td></tr>
+<tr><td class="id">bt_crew2_a.a</td><td></td><td>the crew stayed up all night patching my machine.</td><td>整備班、徹夜で私の機体直してくれたんだ。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_crew2_b</b>  <span class="ctx">banter: bt_crew2_a → bt_crew2_b</span></td></tr>
+<tr><td class="id">bt_crew2_b.a</td><td></td><td>Then bring it back in one piece. That's the thank-you.</td><td>なら、無傷で返そう。それがお礼だ。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_crew_a</b>  <span class="ctx">banter: bt_crew_a → bt_crew_b</span></td></tr>
+<tr><td class="id">bt_crew_a.a</td><td></td><td>the crew chief says stop breaking his machines.</td><td>整備班長が、また機体を壊すなって。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_crew_b</b>  <span class="ctx">banter: bt_crew_a → bt_crew_b</span></td></tr>
+<tr><td class="id">bt_crew_b.a</td><td></td><td>Tell him to take it up with the BETA.</td><td>BETAに言ってくれって、伝えといて。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>bt_drill_a</b>  <span class="ctx">banter: bt_drill_a → bt_drill_b</span></td></tr>
+<tr><td class="id">bt_drill_a.a</td><td></td><td>remember when the scariest thing was the drill instructor?</td><td>教官が一番怖かった頃、覚えてる？</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_drill_b</b>  <span class="ctx">banter: bt_drill_a → bt_drill_b</span></td></tr>
+<tr><td class="id">bt_drill_b.a</td><td></td><td>I'd take him over this any day.</td><td>今なら、あの人の方がずっとマシ。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_family_a</b>  <span class="ctx">banter: bt_family_a → bt_family_b</span></td></tr>
+<tr><td class="id">bt_family_a.a</td><td></td><td>got any family?</td><td>家族は？</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_family_b</b>  <span class="ctx">banter: bt_family_a → bt_family_b</span></td></tr>
+<tr><td class="id">bt_family_b.a</td><td></td><td>A little sister. Evacuated. Still alive... I think.</td><td>妹が一人。疎開先で、まだ生きてる…はず。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_funeral_a</b>  <span class="ctx">banter: bt_funeral_a → bt_funeral_b</span></td></tr>
+<tr><td class="id">bt_funeral_a.a</td><td></td><td>did you go to yesterday's funeral?</td><td>昨日の葬儀、出た？</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_funeral_b</b>  <span class="ctx">banter: bt_funeral_a → bt_funeral_b</span></td></tr>
+<tr><td class="id">bt_funeral_b.a</td><td></td><td>I went. The coffin was empty.</td><td>出た。棺は、空だった。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_haircut_a</b>  <span class="ctx">banter: bt_haircut_a → bt_haircut_b</span></td></tr>
+<tr><td class="id">bt_haircut_a.a</td><td></td><td>did you cut your own hair again?</td><td>また自分で髪切った？</td><td class="tag">[wry]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_haircut_b</b>  <span class="ctx">banter: bt_haircut_a → bt_haircut_b</span></td></tr>
+<tr><td class="id">bt_haircut_b.a</td><td></td><td>The barber got sent to the front. What was I supposed to do?</td><td>床屋さん、前線に送られたんだよ。どうしろって。</td><td class="tag">[wry]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_hands_a</b>  <span class="ctx">banter: bt_hands_a → bt_hands_b → bt_hands_c</span></td></tr>
+<tr><td class="id">bt_hands_a.a</td><td></td><td>your hands shaking?</td><td>手、震えてない？</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_hands_b</b>  <span class="ctx">banter: bt_hands_a → bt_hands_b → bt_hands_c</span></td></tr>
+<tr><td class="id">bt_hands_b.a</td><td></td><td>They are. ...The ones whose hands don't shake are already dead.</td><td>震えてる。…震えてないやつは、もう死んでる。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_hands_c</b>  <span class="ctx">banter: bt_hands_a → bt_hands_b → bt_hands_c</span></td></tr>
+<tr><td class="id">bt_hands_c.a</td><td></td><td>...Then we're still alive.</td><td>…それなら、まだ生きてるってことか。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_heater_a</b>  <span class="ctx">banter: bt_heater_a → bt_heater_b</span></td></tr>
+<tr><td class="id">bt_heater_a.a</td><td></td><td>my cockpit heater's broken. I can't feel my toes.</td><td>コクピットのヒーター、壊れてる。足の指の感覚がない。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_heater_b</b>  <span class="ctx">banter: bt_heater_a → bt_heater_b</span></td></tr>
+<tr><td class="id">bt_heater_b.a</td><td></td><td>Fly faster. Friction.</td><td>もっと速く飛べば？摩擦で温まる。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>bt_home_a</b>  <span class="ctx">banter: bt_home_a → bt_home_b</span></td></tr>
+<tr><td class="id">bt_home_a.a</td><td></td><td>what's the first thing you'll do when we get back?</td><td>帰ったら、最初に何する？</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_home_b</b>  <span class="ctx">banter: bt_home_a → bt_home_b</span></td></tr>
+<tr><td class="id">bt_home_b.a</td><td></td><td>Bath. I'm not getting out for an hour.</td><td>風呂。一時間は出ない。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_hotwater_a</b>  <span class="ctx">banter: bt_hotwater_a → bt_hotwater_b</span></td></tr>
+<tr><td class="id">bt_hotwater_a.a</td><td></td><td>they say the barracks have hot water again.</td><td>宿舎のお湯、戻ったって。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_hotwater_b</b>  <span class="ctx">banter: bt_hotwater_a → bt_hotwater_b</span></td></tr>
+<tr><td class="id">bt_hotwater_b.a</td><td></td><td>Then I'm first. No arguments.</td><td>じゃあ私が一番。文句なし。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_kyoto_a</b>  <span class="ctx">banter: bt_kyoto_a → bt_kyoto_b</span></td></tr>
+<tr><td class="id">bt_kyoto_a.a</td><td></td><td>ever been to Kyoto? The temples?</td><td>京都、行ったことある？お寺とか。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_kyoto_b</b>  <span class="ctx">banter: bt_kyoto_a → bt_kyoto_b</span></td></tr>
+<tr><td class="id">bt_kyoto_b.a</td><td></td><td>School trip. ...That's why we hold them here.</td><td>修学旅行で。…だから、ここで止めるんだ。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_landing_a</b>  <span class="ctx">banter: bt_landing_a → bt_landing_b</span></td></tr>
+<tr><td class="id">bt_landing_a.a</td><td></td><td>saw that landing back there. Awful.</td><td>さっきの着地、見てたよ。ひどかった。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_landing_b</b>  <span class="ctx">banter: bt_landing_a → bt_landing_b</span></td></tr>
+<tr><td class="id">bt_landing_b.a</td><td></td><td>Shut up. Still got both legs, haven't I?</td><td>うるさい。脚が二本残ってるだけマシでしょ。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>bt_letter_a</b>  <span class="ctx">banter: bt_letter_a → bt_letter_b</span></td></tr>
+<tr><td class="id">bt_letter_a.a</td><td></td><td>did you write your letter?</td><td>手紙、書いた？</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_letter_b</b>  <span class="ctx">banter: bt_letter_a → bt_letter_b</span></td></tr>
+<tr><td class="id">bt_letter_b.a</td><td></td><td>...Not yet. Feels like if I write it, I'll really die.</td><td>…まだ。書いたら、本当に死にそうで。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_arty_a</b>  <span class="ctx">banter: bt_m_arty_a → bt_m_arty_b</span></td></tr>
+<tr><td class="id">bt_m_arty_a.a</td><td></td><td>we've got a fire mission. ...Hope the lasers don't burn every shell.</td><td>砲撃支援あり。…レーザー級に、全部焼かれなきゃいいけど。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_arty_b</b>  <span class="ctx">banter: bt_m_arty_a → bt_m_arty_b</span></td></tr>
+<tr><td class="id">bt_m_arty_b.a</td><td></td><td>Let them. While they're busy with shells, they're not looking at us.</td><td>焼かせればいい。その間は、こっちを見てない。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_bombers_a</b>  <span class="ctx">banter: bt_m_bombers_a → bt_m_bombers_b</span></td></tr>
+<tr><td class="id">bt_m_bombers_a.a</td><td></td><td>the bombers are coming. ...We just get to watch.</td><td>爆撃機が来る。…あとは見物だ。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_bombers_b</b>  <span class="ctx">banter: bt_m_bombers_a → bt_m_bombers_b</span></td></tr>
+<tr><td class="id">bt_m_bombers_b.a</td><td></td><td>At least let it be spectacular.</td><td>せめて、派手にやってほしい。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_diverted_a</b>  <span class="ctx">banter: bt_m_diverted_a → bt_m_diverted_b</span></td></tr>
+<tr><td class="id">bt_m_diverted_a.a</td><td></td><td>the extraction point's gone... how far are they sending us?</td><td>離脱点がやられた…どこまで飛ばされるんだ。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_diverted_b</b>  <span class="ctx">banter: bt_m_diverted_a → bt_m_diverted_b</span></td></tr>
+<tr><td class="id">bt_m_diverted_b.a</td><td></td><td>As far as the propellant lasts. ...If it does.</td><td>推進剤が続く所まで。…続けばね。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_engaged_a</b>  <span class="ctx">banter: bt_m_engaged_a → bt_m_engaged_b</span></td></tr>
+<tr><td class="id">bt_m_engaged_a.a</td><td></td><td>the line's already in a fight.</td><td>前線、もう交戦中だって。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_engaged_b</b>  <span class="ctx">banter: bt_m_engaged_a → bt_m_engaged_b</span></td></tr>
+<tr><td class="id">bt_m_engaged_b.a</td><td></td><td>Then let's hurry. The infantry won't hold.</td><td>なら急ごう。歩兵が持たない。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_exact_a</b>  <span class="ctx">banter: bt_m_exact_a → bt_m_exact_b</span></td></tr>
+<tr><td class="id">bt_m_exact_a.a</td><td></td><td>an exact fix. We're lucky today.</td><td>正確な位置が出た。今日はついてる。</td><td class="tag">[relieved]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_exact_b</b>  <span class="ctx">banter: bt_m_exact_a → bt_m_exact_b</span></td></tr>
+<tr><td class="id">bt_m_exact_b.a</td><td></td><td>Lucky days are when it all goes wrong.</td><td>ついてる日に限って、何か起きる。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_help_a</b>  <span class="ctx">banter: bt_m_help_a → bt_m_help_b</span></td></tr>
+<tr><td class="id">bt_m_help_a.a</td><td></td><td>now it's helping the line. They never let us rest.</td><td>今度は防衛線の援護か。休ませる気、ないね。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_help_b</b>  <span class="ctx">banter: bt_m_help_a → bt_m_help_b</span></td></tr>
+<tr><td class="id">bt_m_help_b.a</td><td></td><td>The ones down there get even less.</td><td>下の連中は、もっと休んでない。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_hold_a</b>  <span class="ctx">banter: bt_m_hold_a → bt_m_hold_b</span></td></tr>
+<tr><td class="id">bt_m_hold_a.a</td><td></td><td>hold the line till we're relieved. ...Think relief's really coming?</td><td>交代まで線を守れって。…交代、本当に来るのかな。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_hold_b</b>  <span class="ctx">banter: bt_m_hold_a → bt_m_hold_b</span></td></tr>
+<tr><td class="id">bt_m_hold_b.a</td><td></td><td>It'll come. If it doesn't, we're the last line.</td><td>来るさ。来なきゃ、私たちが最後の線だ。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_joker_a</b>  <span class="ctx">banter: bt_m_joker_a → bt_m_joker_b</span></td></tr>
+<tr><td class="id">bt_m_joker_a.a</td><td></td><td>how much propellant have you got left?</td><td>推進剤、あとどれくらい？</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_joker_b</b>  <span class="ctx">banter: bt_m_joker_a → bt_m_joker_b</span></td></tr>
+<tr><td class="id">bt_m_joker_b.a</td><td></td><td>Barely. ...Enough to get home. Just.</td><td>ギリギリ。…帰れる分は、残してある。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_long_a</b>  <span class="ctx">banter: bt_m_long_a → bt_m_long_b</span></td></tr>
+<tr><td class="id">bt_m_long_a.a</td><td></td><td>thirteen kilometres crawling along the deck.</td><td>十三キロ、地を這って行くのか。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_long_b</b>  <span class="ctx">banter: bt_m_long_a → bt_m_long_b</span></td></tr>
+<tr><td class="id">bt_m_long_b.a</td><td></td><td>Don't waste propellant. We need some to get home.</td><td>推進剤、無駄にしないで。帰りの分もある。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_lost_a</b>  <span class="ctx">banter: bt_m_lost_a → bt_m_lost_b</span></td></tr>
+<tr><td class="id">bt_m_lost_a.a</td><td></td><td>...let's get home. For them too.</td><td>…あいつの分も、生きて帰ろう。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_lost_b</b>  <span class="ctx">banter: bt_m_lost_a → bt_m_lost_b</span></td></tr>
+<tr><td class="id">bt_m_lost_b.a</td><td></td><td>...Yeah. Let's go home.</td><td>…うん。帰ろう。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_nest_a</b>  <span class="ctx">banter: bt_m_nest_a → bt_m_nest_b → bt_m_nest_c</span></td></tr>
+<tr><td class="id">bt_m_nest_a.a</td><td></td><td>we wiped out the Laser-class. ...And we're still alive.</td><td>レーザー級の群れを潰した。…まだ、生きてる。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_nest_b</b>  <span class="ctx">banter: bt_m_nest_a → bt_m_nest_b → bt_m_nest_c</span></td></tr>
+<tr><td class="id">bt_m_nest_b.a</td><td></td><td>I can't believe it. ...Everyone's drinking when we get back.</td><td>信じられない。…帰ったら、全員で飲もう。</td><td class="tag">[relieved]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_nest_c</b>  <span class="ctx">banter: bt_m_nest_a → bt_m_nest_b → bt_m_nest_c</span></td></tr>
+<tr><td class="id">bt_m_nest_c.a</td><td></td><td>...We'll pour one for the ones who didn't make it.</td><td>…来られなかった連中の分も、注ごう。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_noal_a</b>  <span class="ctx">banter: bt_m_noal_a → bt_m_noal_b</span></td></tr>
+<tr><td class="id">bt_m_noal_a.a</td><td></td><td>no AL rounds. Because it's farmland.</td><td>AL弾は撃てないって。農地だからって。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_noal_b</b>  <span class="ctx">banter: bt_m_noal_a → bt_m_noal_b</span></td></tr>
+<tr><td class="id">bt_m_noal_b.a</td><td></td><td>Guess the fields matter more than pilots.</td><td>畑の方が、パイロットより大事なんだ。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_noarty_a</b>  <span class="ctx">banter: bt_m_noarty_a → bt_m_noarty_b</span></td></tr>
+<tr><td class="id">bt_m_noarty_a.a</td><td></td><td>no artillery support, they said.</td><td>砲兵の支援、なしだって。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_noarty_b</b>  <span class="ctx">banter: bt_m_noarty_a → bt_m_noarty_b</span></td></tr>
+<tr><td class="id">bt_m_noarty_b.a</td><td></td><td>Same as always. Count your rounds.</td><td>いつものこと。残弾、数えておいて。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_nofix_a</b>  <span class="ctx">banter: bt_m_nofix_a → bt_m_nofix_b</span></td></tr>
+<tr><td class="id">bt_m_nofix_a.a</td><td></td><td>no fix. So we just fly around until something shoots at us?</td><td>位置特定なし。…撃たれるまで、飛び回れってこと？</td><td class="tag">[wry]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_nofix_b</b>  <span class="ctx">banter: bt_m_nofix_a → bt_m_nofix_b</span></td></tr>
+<tr><td class="id">bt_m_nofix_b.a</td><td></td><td>That's the plan. Keep your eyes on the ceiling.</td><td>そういうこと。照射限界から目を離さないで。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_okay_a</b>  <span class="ctx">banter: bt_m_okay_a → bt_m_okay_b</span></td></tr>
+<tr><td class="id">bt_m_okay_a.a</td><td></td><td>...you okay?</td><td>…大丈夫？</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_okay_b</b>  <span class="ctx">banter: bt_m_okay_a → bt_m_okay_b</span></td></tr>
+<tr><td class="id">bt_m_okay_b.a</td><td></td><td>No. ...But I can fly.</td><td>大丈夫じゃない。…でも、飛べる。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_quiet_a</b>  <span class="ctx">banter: bt_m_quiet_a → bt_m_quiet_b</span></td></tr>
+<tr><td class="id">bt_m_quiet_a.a</td><td></td><td>they say the line's quiet.</td><td>前線は静かだって。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_quiet_b</b>  <span class="ctx">banter: bt_m_quiet_a → bt_m_quiet_b</span></td></tr>
+<tr><td class="id">bt_m_quiet_b.a</td><td></td><td>Never heard of a quiet front.</td><td>静かな前線なんて、聞いたことない。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_reports_a</b>  <span class="ctx">banter: bt_m_reports_a → bt_m_reports_b</span></td></tr>
+<tr><td class="id">bt_m_reports_a.a</td><td></td><td>reports when we're back. ...Worst part of the job.</td><td>帰ったら報告書だ。…それが一番つらい。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_reports_b</b>  <span class="ctx">banter: bt_m_reports_a → bt_m_reports_b</span></td></tr>
+<tr><td class="id">bt_m_reports_b.a</td><td></td><td>Scared of paperwork more than BETA. You've lost it.</td><td>BETAより書類が怖いって、どうかしてる。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_ridge_a</b>  <span class="ctx">banter: bt_m_ridge_a → bt_m_ridge_b</span></td></tr>
+<tr><td class="id">bt_m_ridge_a.a</td><td></td><td>word is the ridge post is in plain view of the Laser-class.</td><td>稜線の補給所、レーザー級から丸見えらしい。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_ridge_b</b>  <span class="ctx">banter: bt_m_ridge_a → bt_m_ridge_b</span></td></tr>
+<tr><td class="id">bt_m_ridge_b.a</td><td></td><td>Then keep your head down. That's all.</td><td>それなら、頭を出さないこと。それだけ。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_rtb_a</b>  <span class="ctx">banter: bt_m_rtb_a → bt_m_rtb_b</span></td></tr>
+<tr><td class="id">bt_m_rtb_a.a</td><td></td><td>wake me when the base is in sight.</td><td>基地が見えたら、起こして。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_rtb_b</b>  <span class="ctx">banter: bt_m_rtb_a → bt_m_rtb_b</span></td></tr>
+<tr><td class="id">bt_m_rtb_b.a</td><td></td><td>Fall asleep and I'm leaving you.</td><td>寝たら置いてく。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_show_a</b>  <span class="ctx">banter: bt_m_show_a → bt_m_show_b</span></td></tr>
+<tr><td class="id">bt_m_show_a.a</td><td></td><td>did you see that one?</td><td>見た？今の。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_show_b</b>  <span class="ctx">banter: bt_m_show_a → bt_m_show_b</span></td></tr>
+<tr><td class="id">bt_m_show_b.a</td><td></td><td>Saw it. Don't get cocky.</td><td>見た見た。調子に乗らないで。</td><td class="tag">[wry]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_streak_a</b>  <span class="ctx">banter: bt_m_streak_a → bt_m_streak_b</span></td></tr>
+<tr><td class="id">bt_m_streak_a.a</td><td></td><td>you're on fire today. How many's that?</td><td>今日は冴えてるね。何体目？</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_streak_b</b>  <span class="ctx">banter: bt_m_streak_a → bt_m_streak_b</span></td></tr>
+<tr><td class="id">bt_m_streak_b.a</td><td></td><td>Not counting. ...If I count, my hands stop.</td><td>数えてない。…数えたら、手が止まる。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_twelve_a</b>  <span class="ctx">banter: bt_m_twelve_a → bt_m_twelve_b</span></td></tr>
+<tr><td class="id">bt_m_twelve_a.a</td><td></td><td>twelve Laser-class. ...They really think a handful of us can do this?</td><td>レーザー級が十二体。…本気で、この数でやれると思ってるのかな。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_twelve_b</b>  <span class="ctx">banter: bt_m_twelve_a → bt_m_twelve_b</span></td></tr>
+<tr><td class="id">bt_m_twelve_b.a</td><td></td><td>They don't. That's why they send the expendable ones.</td><td>思ってないさ。だから、使い捨てが行く。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_vague_a</b>  <span class="ctx">banter: bt_m_vague_a → bt_m_vague_b</span></td></tr>
+<tr><td class="id">bt_m_vague_a.a</td><td></td><td>isn't that search area way too big?</td><td>捜索範囲、広すぎない？</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_m_vague_b</b>  <span class="ctx">banter: bt_m_vague_a → bt_m_vague_b</span></td></tr>
+<tr><td class="id">bt_m_vague_b.a</td><td></td><td>Complain to the satellite. ...Fly low and they'll tell us where they are.</td><td>衛星に文句言って。…低く飛べば、向こうから教えてくれる。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_mail_a</b>  <span class="ctx">banter: bt_mail_a → bt_mail_b → bt_mail_c</span></td></tr>
+<tr><td class="id">bt_mail_a.a</td><td></td><td>the mail truck came yesterday. Anything for you?</td><td>昨日、郵便のトラックが来たね。何か届いた？</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_mail_b</b>  <span class="ctx">banter: bt_mail_a → bt_mail_b → bt_mail_c</span></td></tr>
+<tr><td class="id">bt_mail_b.a</td><td></td><td>A drawing from my little brother. Me, fighting a BETA the size of a house.</td><td>弟から絵が届いた。家くらいのBETAと戦ってる私。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_mail_c</b>  <span class="ctx">banter: bt_mail_a → bt_mail_b → bt_mail_c</span></td></tr>
+<tr><td class="id">bt_mail_c.a</td><td></td><td>...So, accurate, then.</td><td>…正確じゃん。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_married_a</b>  <span class="ctx">banter: bt_married_a → bt_married_b → bt_married_c</span></td></tr>
+<tr><td class="id">bt_married_a.a</td><td></td><td>when this op's over, I'm getting married.</td><td>この作戦が終わったら、結婚するんだ。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_married_b</b>  <span class="ctx">banter: bt_married_a → bt_married_b → bt_married_c</span></td></tr>
+<tr><td class="id">bt_married_b.a</td><td></td><td>Don't. That's the line people die after.</td><td>やめて。それ、一番死ぬやつ。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_married_c</b>  <span class="ctx">banter: bt_married_a → bt_married_b → bt_married_c</span></td></tr>
+<tr><td class="id">bt_married_c.a</td><td></td><td>Kidding. Nobody would have me.</td><td>冗談だよ。相手もいない。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_music_a</b>  <span class="ctx">banter: bt_music_a → bt_music_b</span></td></tr>
+<tr><td class="id">bt_music_a.a</td><td></td><td>got a song stuck in my head. Some old enka my dad loved.</td><td>頭の中で曲が回ってる。父さんが好きだった、古い演歌。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_music_b</b>  <span class="ctx">banter: bt_music_a → bt_music_b</span></td></tr>
+<tr><td class="id">bt_music_b.a</td><td></td><td>Hum it, then. Quietly.</td><td>じゃあ、鼻歌でいいよ。小さくね。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_names_a</b>  <span class="ctx">banter: bt_names_a → bt_names_b</span></td></tr>
+<tr><td class="id">bt_names_a.a</td><td></td><td>I can't remember the dead ones' faces any more.</td><td>死んだ連中の顔、もう思い出せなくなってきた。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_names_b</b>  <span class="ctx">banter: bt_names_a → bt_names_b</span></td></tr>
+<tr><td class="id">bt_names_b.a</td><td></td><td>...That's fine. Remember them all and you'll never fly again.</td><td>…それでいい。全部覚えてたら、飛べなくなる。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_odds_a</b>  <span class="ctx">banter: bt_odds_a → bt_odds_b</span></td></tr>
+<tr><td class="id">bt_odds_a.a</td><td></td><td>know the survival rate for this one?</td><td>この任務の生還率、知ってる？</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_odds_b</b>  <span class="ctx">banter: bt_odds_a → bt_odds_b</span></td></tr>
+<tr><td class="id">bt_odds_b.a</td><td></td><td>Don't want to. Shut up and fly.</td><td>知りたくない。黙って飛んで。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_alone_a</b>  <span class="ctx">banter: bt_p_alone_a → bt_p_alone_b</span></td></tr>
+<tr><td class="id">bt_p_alone_a.a</td><td></td><td>when you die, you won't be alone. ...Remember that much.</td><td>死ぬ時は、一人じゃない。…それだけは覚えといて。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_alone_b</b>  <span class="ctx">banter: bt_p_alone_a → bt_p_alone_b</span></td></tr>
+<tr><td class="id">bt_p_alone_b.a</td><td></td><td>...That's not comforting at all.</td><td>…それ、全然慰めになってない。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_angry_a</b>  <span class="ctx">banter: bt_p_angry_a → bt_p_angry_b</span></td></tr>
+<tr><td class="id">bt_p_angry_a.a</td><td></td><td>next time we meet them, I'm smashing every last one.</td><td>次に会ったら、一匹残らず叩き潰す。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_angry_b</b>  <span class="ctx">banter: bt_p_angry_a → bt_p_angry_b</span></td></tr>
+<tr><td class="id">bt_p_angry_b.a</td><td></td><td>That's the spirit. Just remember the getting home part first.</td><td>その意気。でも、先に帰る方を覚えて。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_bet_a</b>  <span class="ctx">banter: bt_p_bet_a → bt_p_bet_b</span></td></tr>
+<tr><td class="id">bt_p_bet_a.a</td><td></td><td>ten yen says you trip on landing again.</td><td>十円賭ける。また着地でコケる。</td><td class="tag">[wry]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_bet_b</b>  <span class="ctx">banter: bt_p_bet_a → bt_p_bet_b</span></td></tr>
+<tr><td class="id">bt_p_bet_b.a</td><td></td><td>You're on! And I want it in cash!</td><td>乗った。現金で払えよ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_breathe_a</b>  <span class="ctx">banter: bt_p_breathe_a → bt_p_breathe_b → bt_p_breathe_c</span></td></tr>
+<tr><td class="id">bt_p_breathe_a.a</td><td></td><td>breathe. Slowly. Just listen to my voice.</td><td>息をして。ゆっくり。こっちの声だけ聞いて。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_breathe_b</b>  <span class="ctx">banter: bt_p_breathe_a → bt_p_breathe_b → bt_p_breathe_c</span></td></tr>
+<tr><td class="id">bt_p_breathe_b.a</td><td></td><td>...Okay. ...Okay, I'm fine.</td><td>…うん。…うん、大丈夫。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_breathe_c</b>  <span class="ctx">banter: bt_p_breathe_a → bt_p_breathe_b → bt_p_breathe_c</span></td></tr>
+<tr><td class="id">bt_p_breathe_c.a</td><td></td><td>That's it. We go home together.</td><td>それでいい。一緒に帰ろう。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_charge_a</b>  <span class="ctx">banter: bt_p_charge_a → bt_p_charge_b</span></td></tr>
+<tr><td class="id">bt_p_charge_a.a</td><td></td><td>mind if I charge in first?</td><td>先に突っ込んでいい？</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_charge_b</b>  <span class="ctx">banter: bt_p_charge_a → bt_p_charge_b</span></td></tr>
+<tr><td class="id">bt_p_charge_b.a</td><td></td><td>No. Keep formation.</td><td>駄目。編隊を崩さないで。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_joke_a</b>  <span class="ctx">banter: bt_p_joke_a → bt_p_joke_b → bt_p_joke_c</span></td></tr>
+<tr><td class="id">bt_p_joke_a.a</td><td></td><td>say something stupid. Please. Anything.</td><td>何かバカなこと言って。お願い。何でもいいから。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_joke_b</b>  <span class="ctx">banter: bt_p_joke_a → bt_p_joke_b → bt_p_joke_c</span></td></tr>
+<tr><td class="id">bt_p_joke_b.a</td><td></td><td>I once saluted a vending machine for five minutes.</td><td>昔、自販機に五分間、敬礼してたことある。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_joke_c</b>  <span class="ctx">banter: bt_p_joke_a → bt_p_joke_b → bt_p_joke_c</span></td></tr>
+<tr><td class="id">bt_p_joke_c.a</td><td></td><td>...Okay. That helped.</td><td>…うん。ちょっと楽になった。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_leash_a</b>  <span class="ctx">banter: bt_p_leash_a → bt_p_leash_b</span></td></tr>
+<tr><td class="id">bt_p_leash_a.a</td><td></td><td>stay on my wing this time. No solo charges.</td><td>今回は私の横を離れるな。単独突撃はなしだ。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_leash_b</b>  <span class="ctx">banter: bt_p_leash_a → bt_p_leash_b</span></td></tr>
+<tr><td class="id">bt_p_leash_b.a</td><td></td><td>Fine, fine. ...No promises.</td><td>はいはい。…約束はしないけど。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_name_a</b>  <span class="ctx">banter: bt_p_name_a → bt_p_name_b</span></td></tr>
+<tr><td class="id">bt_p_name_a.a</td><td></td><td>...I learned your name today. Don't make me forget it.</td><td>…今日、名前を覚えた。忘れさせるなよ。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_name_b</b>  <span class="ctx">banter: bt_p_name_a → bt_p_name_b</span></td></tr>
+<tr><td class="id">bt_p_name_b.a</td><td></td><td>...I'll try.</td><td>…頑張る。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_nerves_a</b>  <span class="ctx">banter: bt_p_nerves_a → bt_p_nerves_b</span></td></tr>
+<tr><td class="id">bt_p_nerves_a.a</td><td></td><td>I'm scared. ...Does it ever stop?</td><td>怖い。…ずっと、怖いままなのかな。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_nerves_b</b>  <span class="ctx">banter: bt_p_nerves_a → bt_p_nerves_b</span></td></tr>
+<tr><td class="id">bt_p_nerves_b.a</td><td></td><td>It doesn't. But you learn to fly scared.</td><td>止まらない。でも、怖いまま飛べるようになる。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_rabbit_a</b>  <span class="ctx">banter: bt_p_rabbit_a → bt_p_rabbit_b → bt_p_rabbit_c</span></td></tr>
+<tr><td class="id">bt_p_rabbit_a.a</td><td></td><td>decided. Your new nickname is 'Rabbit'.</td><td>決めた。今日からあだ名は「ウサギ」ね。</td><td class="tag">[wry]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_rabbit_b</b>  <span class="ctx">banter: bt_p_rabbit_a → bt_p_rabbit_b → bt_p_rabbit_c</span></td></tr>
+<tr><td class="id">bt_p_rabbit_b.a</td><td></td><td>Why Rabbit?! ...Is it the jumping?</td><td>なんでウサギ。？…跳ねるから？</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_rabbit_c</b>  <span class="ctx">banter: bt_p_rabbit_a → bt_p_rabbit_b → bt_p_rabbit_c</span></td></tr>
+<tr><td class="id">bt_p_rabbit_c.a</td><td></td><td>It's the jumping.</td><td>跳ねるから。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_shake_a</b>  <span class="ctx">banter: bt_p_shake_a → bt_p_shake_b</span></td></tr>
+<tr><td class="id">bt_p_shake_a.a</td><td></td><td>shaking? Relax, the BETA are shaking too.</td><td>震えてる？大丈夫、BETAも震えてるって。</td><td class="tag">[wry]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_shake_b</b>  <span class="ctx">banter: bt_p_shake_a → bt_p_shake_b</span></td></tr>
+<tr><td class="id">bt_p_shake_b.a</td><td></td><td>...That's definitely a lie.</td><td>…絶対嘘でしょ、それ。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_smile_a</b>  <span class="ctx">banter: bt_p_smile_a → bt_p_smile_b</span></td></tr>
+<tr><td class="id">bt_p_smile_a.a</td><td></td><td>ever thought about smiling?</td><td>たまには笑ったら？</td><td class="tag">[wry]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_smile_b</b>  <span class="ctx">banter: bt_p_smile_a → bt_p_smile_b</span></td></tr>
+<tr><td class="id">bt_p_smile_b.a</td><td></td><td>I'll think about it when the BETA are extinct.</td><td>BETAが絶滅したら、考える。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_tally_a</b>  <span class="ctx">banter: bt_p_tally_a → bt_p_tally_b</span></td></tr>
+<tr><td class="id">bt_p_tally_a.a</td><td></td><td>I'm scratching another mark in the cockpit tonight.</td><td>今夜、コクピットにまた線を刻む。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_p_tally_b</b>  <span class="ctx">banter: bt_p_tally_a → bt_p_tally_b</span></td></tr>
+<tr><td class="id">bt_p_tally_b.a</td><td></td><td>Scratch one for coming home, too. That's the one that counts.</td><td>帰ってきた分も刻め。それが一番大事だ。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_pairs_a</b>  <span class="ctx">banter: bt_pairs_a → bt_pairs_b</span></td></tr>
+<tr><td class="id">bt_pairs_a.a</td><td></td><td>watch my back. I've got yours.</td><td>背中、頼む。そっちのも、見てる。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_pairs_b</b>  <span class="ctx">banter: bt_pairs_a → bt_pairs_b</span></td></tr>
+<tr><td class="id">bt_pairs_b.a</td><td></td><td>Got it. ...We both go home today.</td><td>うん、任せて。…今日も二人で帰る。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_pray_a</b>  <span class="ctx">banter: bt_pray_a → bt_pray_b</span></td></tr>
+<tr><td class="id">bt_pray_a.a</td><td></td><td>do you believe in God?</td><td>神様とか、信じる？</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_pray_b</b>  <span class="ctx">banter: bt_pray_a → bt_pray_b</span></td></tr>
+<tr><td class="id">bt_pray_b.a</td><td></td><td>Stopped the day I saw my first BETA.</td><td>初めてBETAを見た日に、やめた。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_quiet_a</b>  <span class="ctx">banter: bt_quiet_a → bt_quiet_b</span></td></tr>
+<tr><td class="id">bt_quiet_a.a</td><td></td><td>say something. The quiet's the worst part.</td><td>何か喋って。静かなのが、一番怖い。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_quiet_b</b>  <span class="ctx">banter: bt_quiet_a → bt_quiet_b</span></td></tr>
+<tr><td class="id">bt_quiet_b.a</td><td></td><td>...Then I'll tell you everything I'm eating when we're back.</td><td>…じゃあ、帰ったら何を食べるか、全部言う。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_rain_a</b>  <span class="ctx">banter: bt_rain_a → bt_rain_b</span></td></tr>
+<tr><td class="id">bt_rain_a.a</td><td></td><td>clouds are coming in low. Rain by evening.</td><td>雲が低くなってきた。夕方には雨だ。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_rain_b</b>  <span class="ctx">banter: bt_rain_a → bt_rain_b</span></td></tr>
+<tr><td class="id">bt_rain_b.a</td><td></td><td>Good. Mud slows the small ones down.</td><td>いいね。泥なら、小さいのが鈍る。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_ramen_a</b>  <span class="ctx">banter: bt_ramen_a → bt_ramen_b → bt_ramen_c</span></td></tr>
+<tr><td class="id">bt_ramen_a.a</td><td></td><td>if we live through this, ramen's on me.</td><td>生きて帰れたら、ラーメンおごる。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_ramen_b</b>  <span class="ctx">banter: bt_ramen_a → bt_ramen_b → bt_ramen_c</span></td></tr>
+<tr><td class="id">bt_ramen_b.a</td><td></td><td>Large bowl. ...Don't forget you promised.</td><td>大盛りで。…約束、忘れないで。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_ramen_c</b>  <span class="ctx">banter: bt_ramen_a → bt_ramen_b → bt_ramen_c</span></td></tr>
+<tr><td class="id">bt_ramen_c.a</td><td></td><td>Large it is. So don't die.</td><td>大盛りね。だから、死なないで。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_ration_a</b>  <span class="ctx">banter: bt_ration_a → bt_ration_b</span></td></tr>
+<tr><td class="id">bt_ration_a.a</td><td></td><td>what was this morning's ration supposed to taste like?</td><td>今朝の合成食、何の味だった？</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_ration_b</b>  <span class="ctx">banter: bt_ration_a → bt_ration_b</span></td></tr>
+<tr><td class="id">bt_ration_b.a</td><td></td><td>Fish... probably. Probably.</td><td>たぶん…魚。たぶん。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_sakura_a</b>  <span class="ctx">banter: bt_sakura_a → bt_sakura_b</span></td></tr>
+<tr><td class="id">bt_sakura_a.a</td><td></td><td>they say the cherry trees at base are about to bloom.</td><td>基地の桜、もうすぐ咲くって。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_sakura_b</b>  <span class="ctx">banter: bt_sakura_a → bt_sakura_b</span></td></tr>
+<tr><td class="id">bt_sakura_b.a</td><td></td><td>...let's go see them. Both of us. Alive.</td><td>…見に行こう。二人で、生きて。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_score_a</b>  <span class="ctx">banter: bt_score_a → bt_score_b</span></td></tr>
+<tr><td class="id">bt_score_a.a</td><td></td><td>you've passed my kill count again.</td><td>撃墜数、また抜かれた。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_score_b</b>  <span class="ctx">banter: bt_score_a → bt_score_b</span></td></tr>
+<tr><td class="id">bt_score_b.a</td><td></td><td>If it bugs you, live long enough to take it back.</td><td>悔しかったら、生き残って抜き返して。</td><td class="tag">[wry]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_sea_a</b>  <span class="ctx">banter: bt_sea_a → bt_sea_b</span></td></tr>
+<tr><td class="id">bt_sea_a.a</td><td></td><td>I grew up by the sea. I miss the sound of it.</td><td>海のそばで育ったんだ。あの音が恋しい。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_sea_b</b>  <span class="ctx">banter: bt_sea_a → bt_sea_b</span></td></tr>
+<tr><td class="id">bt_sea_b.a</td><td></td><td>When this is done, take me there. I've never properly seen it.</td><td>全部終わったら、連れてって。ちゃんと見たこと、ないんだ。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_seat_a</b>  <span class="ctx">banter: bt_seat_a → bt_seat_b</span></td></tr>
+<tr><td class="id">bt_seat_a.a</td><td></td><td>...their seat's still there in the mess.</td><td>…あいつの席、まだ食堂に残ってる。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_seat_b</b>  <span class="ctx">banter: bt_seat_a → bt_seat_b</span></td></tr>
+<tr><td class="id">bt_seat_b.a</td><td></td><td>...Nobody can bring themselves to clear it.</td><td>…誰も、片付けられないんだ。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_sim_a</b>  <span class="ctx">banter: bt_sim_a → bt_sim_b</span></td></tr>
+<tr><td class="id">bt_sim_a.a</td><td></td><td>still sore about losing in the simulator?</td><td>シミュレーターで負けたの、まだ根に持ってる？</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_sim_b</b>  <span class="ctx">banter: bt_sim_a → bt_sim_b</span></td></tr>
+<tr><td class="id">bt_sim_b.a</td><td></td><td>Rematch tonight. Loser does the laundry for a week.</td><td>今夜リベンジ。負けたら一週間、洗濯当番。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>bt_sky_a</b>  <span class="ctx">banter: bt_sky_a → bt_sky_b</span></td></tr>
+<tr><td class="id">bt_sky_a.a</td><td></td><td>sometimes I wonder what it was like when people could fly up there.</td><td>たまに思う。空を飛べた頃って、どんなだったんだろう。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_sky_b</b>  <span class="ctx">banter: bt_sky_a → bt_sky_b</span></td></tr>
+<tr><td class="id">bt_sky_b.a</td><td></td><td>Don't. Look up too long and you lose your head.</td><td>考えないで。上を見てると、首が飛ぶ。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_sleep_a</b>  <span class="ctx">banter: bt_sleep_a → bt_sleep_b</span></td></tr>
+<tr><td class="id">bt_sleep_a.a</td><td></td><td>did you get any sleep last night?</td><td>ゆうべ、眠れた？</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_sleep_b</b>  <span class="ctx">banter: bt_sleep_a → bt_sleep_b</span></td></tr>
+<tr><td class="id">bt_sleep_b.a</td><td></td><td>Two hours. ...Thanks to somebody's snoring.</td><td>二時間。…誰かさんのいびきのせいでね。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_stars_a</b>  <span class="ctx">banter: bt_stars_a → bt_stars_b</span></td></tr>
+<tr><td class="id">bt_stars_a.a</td><td></td><td>the stars come out early here. No town lights left.</td><td>ここは星が出るのが早いね。もう街の明かりがないから。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_stars_b</b>  <span class="ctx">banter: bt_stars_a → bt_stars_b</span></td></tr>
+<tr><td class="id">bt_stars_b.a</td><td></td><td>...It's pretty. I hate that it's pretty.</td><td>…きれいだ。きれいなのが、嫌だ。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_tea_a</b>  <span class="ctx">banter: bt_tea_a → bt_tea_b → bt_tea_c</span></td></tr>
+<tr><td class="id">bt_tea_a.a</td><td></td><td>first thing back, I'm having a real cup of green tea.</td><td>帰ったら真っ先に、本物の緑茶を飲む。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_tea_b</b>  <span class="ctx">banter: bt_tea_a → bt_tea_b → bt_tea_c</span></td></tr>
+<tr><td class="id">bt_tea_b.a</td><td></td><td>Not the COFEFE?</td><td>コフェフェじゃなくて？</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>bt_tea_c</b>  <span class="ctx">banter: bt_tea_a → bt_tea_b → bt_tea_c</span></td></tr>
+<tr><td class="id">bt_tea_c.a</td><td></td><td>I said a real cup.</td><td>本物って言ったでしょ。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>bt_trains_a</b>  <span class="ctx">banter: bt_trains_a → bt_trains_b</span></td></tr>
+<tr><td class="id">bt_trains_a.a</td><td></td><td>did your family make the evacuation trains?</td><td>家族、疎開の列車に乗れた？</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_trains_b</b>  <span class="ctx">banter: bt_trains_a → bt_trains_b</span></td></tr>
+<tr><td class="id">bt_trains_b.a</td><td></td><td>The second one. ...The first one was full.</td><td>二本目に。…一本目は、満員だった。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_units_a</b>  <span class="ctx">banter: bt_units_a → bt_units_b</span></td></tr>
+<tr><td class="id">bt_units_a.a</td><td></td><td>my right jump unit's running hot again. Yours?</td><td>右の跳躍ユニット、また熱持ってる。そっちは？</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_units_b</b>  <span class="ctx">banter: bt_units_a → bt_units_b</span></td></tr>
+<tr><td class="id">bt_units_b.a</td><td></td><td>Mine coughs every time I throttle up. The crew chief calls it 'character'.</td><td>こっちは、出力上げるたびに咳き込む。班長いわく「個性」だって。</td><td class="tag">[wry]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_yanks_a</b>  <span class="ctx">banter: bt_yanks_a → bt_yanks_b</span></td></tr>
+<tr><td class="id">bt_yanks_a.a</td><td></td><td>heard the Americans are sending help.</td><td>アメリカが援軍を送るって聞いた。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>bt_yanks_b</b>  <span class="ctx">banter: bt_yanks_a → bt_yanks_b</span></td></tr>
+<tr><td class="id">bt_yanks_b.a</td><td></td><td>Heard that last month too.</td><td>先月も聞いた。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>bump</b>  <span class="ctx">code: main, main_debug, pilot_radio · story: 2 lines (bump_0{n}_a, bump_0{n}_b)</span></td></tr>
+<tr><td class="id">bump.a</td><td></td><td>Watch your spacing!</td><td>間隔を空けろ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">bump.b</td><td></td><td>Too close! Back off!</td><td>近すぎる。離れろ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>c_ammo</b>  <span class="ctx">code: bark_repeat_test, radio_gating_test · story: 1 lines (ammo_0{n})</span></td></tr>
+<tr><td class="id">c_ammo.a</td><td></td><td>I'm out of ammo! Can't shoot!</td><td>弾切れだ。撃てない！</td><td class="tag"></td></tr>
+<tr><td class="id">c_ammo.b</td><td></td><td>I'm dry! Nothing left!</td><td>弾切れ。もう何もない！</td><td class="tag"></td></tr>
+<tr><td class="id">c_ammo.c</td><td>nervous</td><td>I'm out— I'm out of rounds! What do I do?!</td><td>弾が——弾がない。どうすればいい。？</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">c_ammo.d</td><td>hothead, joker</td><td>Out of ammo! Somebody throw me a magazine!</td><td>弾切れだ。誰か弾倉投げてくれ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">c_ammo.e</td><td>grim, steady</td><td>I'm empty. Cover me.</td><td>残弾ゼロ。援護を頼む。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>c_back</b>  <span class="ctx">story: 3 lines (lj_01_back, st_sj_01_form_c, st_sj_01_slave)</span></td></tr>
+<tr><td class="id">c_back.a</td><td></td><td>Get back in formation! The Laser-class come first!</td><td>編隊に戻れ。レーザー級が先だ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>c_cover</b>  <span class="ctx">story: 1 lines (down_four_b)</span></td></tr>
+<tr><td class="id">c_cover.a</td><td></td><td>I'll cover you! Eject! EJECT!</td><td>援護する。脱出しろ。脱出だ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>c_descend</b>  <span class="ctx">story: 1 lines (descend_now)</span></td></tr>
+<tr><td class="id">c_descend.a</td><td></td><td>DESCEND! DESCEND NOW!</td><td>降下しろ。今すぐだ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>c_downed</b> <span class="loud">LOUD</span> <span class="ctx">code: bark_repeat_test, other_wing, radio_gating_test · story: 1 lines (downed_0{n})</span></td></tr>
+<tr><td class="id">c_downed.a</td><td></td><td>I'm down... I can't move!</td><td>やられた…動けない！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">c_downed.b</td><td></td><td>I'm down! I can't get up!</td><td>倒れた！起き上がれない！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">c_downed.c</td><td>nervous, joker</td><td>I'm down... please, somebody come get me!</td><td>倒れた…お願い、誰か来て！</td><td class="tag">[panicked]</td></tr>
+<tr><td class="id">c_downed.d</td><td>hothead, grim, steady</td><td>I'm down! Need cover, now!</td><td>倒れた！援護を、今すぐ！</td><td class="tag">[shouting]</td></tr>
+<tr class="cat"><td colspan="5"><b>c_exposure</b>  <span class="ctx">code: radio_gating_test · story: 1 lines (exposure)</span></td></tr>
+<tr><td class="id">c_exposure.a</td><td></td><td>You're too high! Laser warning!</td><td>高すぎる。レーザー警報！</td><td class="tag"></td></tr>
+<tr><td class="id">c_exposure.b</td><td></td><td>you're too high! Get down before they lock on!</td><td>高すぎる。捕捉される前に下げろ！</td><td class="tag"></td></tr>
+<tr><td class="id">c_exposure.c</td><td></td><td>altitude! You're exposed!</td><td>高度。丸見えだぞ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">c_exposure.d</td><td>nervous, joker</td><td>too high, too high! Please come down!</td><td>高い、高いって。お願い、降りて！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>c_fire</b>  <span class="ctx">code: pilot_radio</span></td></tr>
+<tr><td class="id">c_fire.a</td><td></td><td>Watch your fire!</td><td>誤射に気をつけろ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>c_fuel</b>  <span class="ctx">code: pilot_radio · story: 1 lines (op_fuel_01)</span></td></tr>
+<tr><td class="id">c_fuel.a</td><td></td><td>Your propellant's low. Ease off the hover. Fight on your legs.</td><td>推進剤が少ない。ホバーを控えろ。脚で戦え。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>c_grief</b> <span class="loud">LOUD</span> <span class="ctx">code: bark_repeat_test, pilot_radio, radio_gating_test · story: 10 lines (one_down, crash, dc…)</span></td></tr>
+<tr><td class="id">c_grief.a</td><td></td><td>You're kidding me! NO WAY!</td><td>ふざけんな！ふざけんなよッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">c_grief.b</td><td></td><td>No! This can't be happening!</td><td>嘘だ！嘘だろッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">c_grief.c</td><td></td><td>answer me! Answer me, damn it!</td><td>返事して！返事しろよ、ちくしょう！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">c_grief.d</td><td>nervous, joker, hothead</td><td>No! Not you too! NOT YOU TOO!</td><td>嘘！あんたまで！あんたまでッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">c_grief.e</td><td></td><td>you were supposed to come home with us!</td><td>一緒に帰るはずだったのに！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">c_grief.f</td><td>grim, steady</td><td>...damn it. Not you.</td><td>…ちくしょう。あんたまで。</td><td class="tag">[shouting]</td></tr>
+<tr class="cat"><td colspan="5"><b>c_hit</b>  <span class="ctx">code: bark_repeat_test, other_wing · story: 1 lines (hit_0{n})</span></td></tr>
+<tr><td class="id">c_hit.a</td><td></td><td>I'm hit! Still flying!</td><td>被弾。まだ飛べる！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">c_hit.b</td><td></td><td>Taking hits! Armour's holding!</td><td>被弾。装甲はまだ持つ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">c_hit.c</td><td>nervous, joker</td><td>I'm hit, I'm hit! I'm okay— I think I'm okay!</td><td>当たった、当たった。大丈夫——たぶん大丈夫！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">c_hit.d</td><td>hothead</td><td>I'm hit! Right, now I'm angry!</td><td>被弾。もう頭にきた！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">c_hit.e</td><td>grim, steady</td><td>Hit. Still in the fight.</td><td>被弾。まだ戦える。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>c_holdon</b>  <span class="ctx"><b>no trigger found</b></span></td></tr>
+<tr><td class="id">c_holdon.a</td><td></td><td>Hold on!</td><td>持ちこたえろ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">c_holdon.b</td><td></td><td>hang in there! I'm coming!</td><td>頑張れ。今行く！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">c_holdon.c</td><td></td><td>stay with me! Hold on!</td><td>しっかり。持ちこたえて！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>c_latched</b> <span class="loud">LOUD</span> <span class="ctx">story: 1 lines (latched)</span></td></tr>
+<tr><td class="id">c_latched.a</td><td></td><td>They're on you! Hold still, I'll shoot them off!</td><td>取りつかれてる！じっとしてろ、撃ち落とす！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">c_latched.b</td><td></td><td>Tank-class on your hull! Don't move, I'm shooting!</td><td>戦車級が取りついてる！動くな、撃つぞ！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">c_latched.c</td><td>nervous</td><td>they're on you! H-hold still, I'll get them!</td><td>取りつかれてる！じ、じっとして、取るから！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">c_latched.d</td><td>hothead, joker</td><td>hold still! I'm blasting them off you!</td><td>じっとしてろ！吹き飛ばしてやる！</td><td class="tag">[shouting]</td></tr>
+<tr class="cat"><td colspan="5"><b>c_pammo</b>  <span class="ctx">code: pilot_radio · story: 1 lines (ammo_low)</span></td></tr>
+<tr><td class="id">c_pammo.a</td><td></td><td>You're running low on ammo!</td><td>弾が少ないぞ！</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>c_phit</b>  <span class="ctx">story: 1 lines (hit)</span></td></tr>
+<tr><td class="id">c_phit.a</td><td></td><td>You're hit!</td><td>被弾してるぞ！</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>c_respond</b>  <span class="ctx">story: 1 lines (one_down2)</span></td></tr>
+<tr><td class="id">c_respond.a</td><td></td><td>Respond! ...Respond!</td><td>応答しろ。…応答しろ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">c_respond.b</td><td></td><td>talk to me! Say something!</td><td>何か言って。応答して！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">c_respond.c</td><td></td><td>can you hear me?! Respond!</td><td>聞こえるか。応答しろ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>c_scrape</b>  <span class="ctx">code: pilot_radio · story: 1 lines (scrape)</span></td></tr>
+<tr><td class="id">c_scrape.a</td><td></td><td>You're scraping the dirt!</td><td>地面を擦ってるぞ！</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>c_short</b>  <span class="ctx">code: pilot_radio · story: 1 lines (op_ammo_02)</span></td></tr>
+<tr><td class="id">c_short.a</td><td></td><td>Short bursts. Still a long way to go.</td><td>短く撃て。まだ先は長い。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>c_soundoff</b>  <span class="ctx">story: 1 lines (soundoff{n})</span></td></tr>
+<tr><td class="id">c_soundoff.a</td><td></td><td>Still flying!</td><td>まだ飛んでる！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>chaff_ack</b>  <span class="ctx">code: pilot_radio · story: 1 lines (chaff_0{n})</span></td></tr>
+<tr><td class="id">chaff_ack.a</td><td></td><td>Chaff's up! Pushing through while it lasts!</td><td>チャフ確認。今のうちに抜ける！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>chaff_out</b>  <span class="ctx">code: other_wing · story: 1 lines (chaff_0{n})</span></td></tr>
+<tr><td class="id">chaff_out.a</td><td></td><td>Chaff out! Get through while it holds!</td><td>チャフ展開。今のうちに抜けて！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">chaff_out.b</td><td>hothead</td><td>Chaff! Choke on that, Laser-class!</td><td>チャフだ。光線級ども、目ぇ回してろ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">chaff_out.c</td><td>joker</td><td>Chaff's out! Free smokescreen, hurry up!</td><td>チャフ撒いた。煙幕サービスだよ、急いで！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">chaff_out.d</td><td>nervous</td><td>Ch-chaff's out! N-now, go!</td><td>チャ、チャフ出しました。い、今です！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">chaff_out.e</td><td>grim, steady</td><td>Chaff out. Now, push through!</td><td>チャフ展開。今だ、抜けろ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>contact</b>  <span class="ctx">code: debug_scenes, flight_two, gimpact_test, laser_net, main_core +5 · story: 17 lines (st_sd_01_found, st_sd_02_found, st_sd_03_found…)</span></td></tr>
+<tr><td class="id">contact.a</td><td></td><td>Contact! BETA, dead ahead!</td><td>コンタクト。BETA群、正面！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">contact.b</td><td>hothead, joker</td><td>Here they come! I'll take the whole lot!</td><td>来た来た来た。まとめて相手してやる！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">contact.c</td><td>nervous</td><td>N-no way... there's too many of them...!</td><td>う、嘘…数が多すぎる…！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">contact.d</td><td>grim, steady</td><td>...Here they come. Big catch today.</td><td>…来たな。今日も大漁だ。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>destroyer</b>  <span class="ctx">code: allies, allies_mech, allies_state, allies_units, bark_context +60</span></td></tr>
+<tr><td class="id">destroyer.a</td><td></td><td>Destroyer-class down!</td><td>突撃級、撃破！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>destroyers</b>  <span class="ctx">code: after_action, awards, bark_repeat_test, evac_pressure, flight_two +5 · story: 4 lines (destroyers, st_rf_02_charge, st_rf_02_bridge…)</span></td></tr>
+<tr><td class="id">destroyers.a</td><td></td><td>Destroyer line ahead! Jump! Don't touch the ground!</td><td>突撃級の列だ。跳べ。地面に触れるな！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">destroyers.b</td><td></td><td>Destroyers charging! Get airborne!</td><td>突撃級、突進してくる。跳べ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">destroyers.c</td><td>hothead, joker</td><td>Destroyer charge! Jump it, jump it!</td><td>突撃級の突進だ。飛び越えろ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">destroyers.d</td><td>nervous</td><td>They're charging— the big ones— jump! JUMP!</td><td>突っ込んでくる——でかいのが——跳んで。跳んで！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">destroyers.e</td><td>grim, steady</td><td>Destroyer-class, dead ahead! Off the ground, now!</td><td>突撃級、正面。地面から離れろ、今すぐ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>divert</b>  <span class="ctx">code: operation, sortie_gen, sortie_hunt, story_route · story: 8 lines (st_sd_01_divert, lj_01_divert, st_sj_01_out…)</span></td></tr>
+<tr><td class="id">divert.a</td><td></td><td>You heard her. East. Low and fast.</td><td>聞いた通りだ。東へ。低く、速く。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>downed</b> <span class="loud">LOUD</span> <span class="ctx">code: after_action, allies_state, bark_repeat_test, bug_note, cockpit_dress +18 · story: 1 lines (downed_0{n})</span></td></tr>
+<tr><td class="id">downed.a</td><td></td><td>I'm down! I can't move! Somebody!</td><td>やられた！動けない！誰か！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">downed.b</td><td></td><td>I'm on my side! I can't get up! Somebody!</td><td>横倒しだ！起き上がれない！誰か！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">downed.c</td><td>nervous, joker</td><td>I can't get up! Please, don't leave me here!</td><td>起き上がれない！お願い、置いていかないで！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">downed.d</td><td>hothead</td><td>Damn it, get up, GET UP! ...I'm down! Cover me!</td><td>くそ、立て、立てよッ！…倒れた！援護してくれ！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">downed.e</td><td>grim, steady</td><td>Machine's down. Can't move. Here they come.</td><td>機体が倒れた。動けない。来るぞ。</td><td class="tag">[desperate]</td></tr>
+<tr class="cat"><td colspan="5"><b>eaten</b> <span class="loud">LOUD</span> <span class="ctx">code: after_action, breach_scene, cockpit_death, eaten_vox, last_resort +5 · story: 2 lines (eaten_0{n}, breached_0{n}_bite)</span></td></tr>
+<tr><td class="id">eaten.a</td><td></td><td>Stay back— stop— NOOOO—</td><td>来るな——やめろ！</td><td class="tag">[screaming]</td></tr>
+<tr class="cat"><td colspan="5"><b>eject</b> <span class="loud">LOUD</span> <span class="ctx">code: cockpit_dress, debug_scenes, dimpact_test, event_log, key_binds +5 · story: 1 lines (eject_0{n})</span></td></tr>
+<tr><td class="id">eject.a</td><td></td><td>Self-destruct set! Ejecting!</td><td>自爆装置作動！脱出する！</td><td class="tag">[desperate]</td></tr>
+<tr class="cat"><td colspan="5"><b>engage</b>  <span class="ctx">code: other_wing, wingman, wingman_core, wingman_state · story: 32 lines (st_rf_01_dd, st_sd_01_convoy2, st_sj_0{n}_gonow…)</span></td></tr>
+<tr><td class="id">engage.a</td><td></td><td>Weapons free! Light them up!</td><td>兵器使用自由。撃ちまくれ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">engage.b</td><td>steady, grim</td><td>Don't let them close! Keep your speed up!</td><td>寄せつけるな。速度を落とすな！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">engage.c</td><td>joker</td><td>Alright, alright, time to clock in!</td><td>はいはい、お仕事の時間ですよっと！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">engage.d</td><td>nervous</td><td>Nothing for it! Shoot, shoot!</td><td>撃つしかない。撃て、撃てっ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>escort</b>  <span class="ctx">code: carrier_start, fleet_damage, mech_model_state, other_wing, pilot_radio +2 · story: 1 lines (st_sd_02_escort)</span></td></tr>
+<tr><td class="id">escort.a</td><td></td><td>Buses, can you hear me?! We're right above you! Don't stop, keep driving!</td><td>バス、聞こえるか。上にいる。止まるな、走り続けろ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">escort.b</td><td></td><td>Don't let a single one near those buses!</td><td>バスに一匹も近づけるな！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>escort_kids</b>  <span class="ctx">code: pilot_radio · story: 1 lines (st_sd_03_kids)</span></td></tr>
+<tr><td class="id">escort_kids.a</td><td></td><td>...There's kids waving at us from the back window.</td><td>…後ろの窓から、子どもが手を振ってる。</td><td class="tag">[calm]</td></tr>
+<tr><td class="id">escort_kids.b</td><td></td><td>That bus is full of children... We are not losing this one.</td><td>あのバス、子どもでいっぱいだ…絶対に守る。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>fort_knees</b>  <span class="ctx">code: fort_class</span></td></tr>
+<tr><td class="id">fort_knees.a</td><td></td><td>you took its legs right out! It's down, it can't move!</td><td>脚を全部持っていった。倒れたぞ、もう動けない！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">fort_knees.b</td><td></td><td>It's down! The Fort-class is down! Its legs are gone. That thing is finished!</td><td>倒れた。要塞級が倒れた。脚はもうない。あいつは終わりだ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>fuel</b>  <span class="ctx">code: after_action, cockpit_dress, kill_pressure, laser_kill, pilot_radio +1 · story: 2 lines (st_sj_01_joker, st_sj_01_bingo)</span></td></tr>
+<tr><td class="id">fuel.a</td><td></td><td>Propellant's low... I need to save it.</td><td>推進剤が少ない…節約しないと。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>fury</b>  <span class="ctx">code: pilot_radio</span></td></tr>
+<tr><td class="id">fury.a</td><td></td><td>DIE, MONSTERS!!</td><td>死ね、化け物どもぉっ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">fury.b</td><td></td><td>GET OUT OF OUR COUNTRY!!</td><td>この国から、出ていけぇぇっ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">fury.c</td><td>hothead, grim</td><td>I'll crush every last one of you!</td><td>一匹残らず、ぶっ潰してやる！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">fury.d</td><td>steady, grim</td><td>You're not getting past here!</td><td>ここから先には、行かせない！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">fury.e</td><td>nervous</td><td>Shoot, shoot, SHOOT! Don't stop!</td><td>撃て、撃て、撃てぇっ。止まるなぁっ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">fury.f</td><td>joker, hothead</td><td>What's wrong, come on! I'll take every last one of you!</td><td>どうした、もっと来いよぉっ。全部まとめて相手してやるぁっ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>grappler</b>  <span class="ctx">code: allies, allies_mech, allies_state, beta_footfalls, beta_meshes +65 · story: 4 lines (grappler, st_sj_0{n}_kp_late, st_rf_01_grapplers…)</span></td></tr>
+<tr><td class="id">grappler.a</td><td></td><td>Grappler-class closing! Watch your limbs!</td><td>要撃級接近。手足に気をつけろ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">grappler.b</td><td></td><td>Grapplers! Keep your distance, they'll tear you apart!</td><td>要撃級。距離を取れ、引き裂かれるぞ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">grappler.c</td><td>nervous, joker</td><td>Grappler-class— the arms— stay away from the arms!</td><td>要撃級——腕に——腕に近づかないで！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>grief</b> <span class="loud">LOUD</span> <span class="ctx">code: bark_repeat_test, pilot_mood, pilot_mood_test, pilot_radio</span></td></tr>
+<tr><td class="id">grief.a</td><td></td><td>Damn it... DAMN IT!</td><td>ちくしょう…ちくしょうッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">grief.b</td><td></td><td>No... tell me that didn't happen...!</td><td>嘘だろ…嘘だと言ってくれ…！</td><td class="tag">[crying]</td></tr>
+<tr><td class="id">grief.c</td><td></td><td>Why...?! Why them?!</td><td>なんで…！？なんで、あいつが！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">grief.d</td><td>hothead</td><td>I'll kill every last one of you! EVERY LAST ONE!</td><td>一匹残らず殺してやる！一匹残らずだッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">grief.e</td><td>nervous, joker</td><td>No... no, no... this isn't happening...</td><td>やだ…やだ…こんなの、嘘だ！</td><td class="tag">[crying]</td></tr>
+<tr><td class="id">grief.f</td><td>grim, steady</td><td>...Keep flying. Grieve later. Keep flying.</td><td>…飛び続けろ。泣くのは後だ。飛べ。</td><td class="tag">[crying]</td></tr>
+<tr class="cat"><td colspan="5"><b>gripe</b>  <span class="ctx">code: bark_repeat_test, pilot_radio · story: 12 lines (op_a2, st_sj_03_long, st_sj_03_smudge…)</span></td></tr>
+<tr><td class="id">gripe.a</td><td></td><td>Charge a Laser-class wave? Who planned this, a Laser-class?</td><td>レーザー級の群れに突っ込め？誰が立てた作戦だよ、レーザー級か？</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">gripe.b</td><td></td><td>Who came up with this plan...?!</td><td>こんな作戦、誰が考えたんだ…！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">gripe.c</td><td></td><td>Us again. It's always us.</td><td>また私たちか。いつも私たちだ。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">gripe.d</td><td>hothead</td><td>Whoever drew up this plan should be flying it!</td><td>この作戦立てたやつ、自分で飛べよ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">gripe.e</td><td>joker</td><td>Great plan. Five stars. Would not fly again.</td><td>最高の作戦だね。星五つ。二度とやらない。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">gripe.f</td><td>grim</td><td>Command wants miracles. They get us instead.</td><td>司令部は奇跡を欲しがる。来るのは私たちだ。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">gripe.g</td><td>nervous</td><td>Is this really the plan? Really? Nobody's changing it?</td><td>本当にこれが作戦？誰も変えないの？</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">gripe.h</td><td>steady, grim, hothead</td><td>Not enough machines, not enough ammo, not enough time. Same as ever.</td><td>機体も弾も時間も足りない。いつも通りだ。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>home</b>  <span class="ctx">code: bark_repeat_test, battleship, chat_hooks, debug_scenes, deck_recovery +21 · story: 11 lines (st_sd_01_clear, st_sj_wd_0{n}_clean, st_sj_wd_0{n}_withdraw…)</span></td></tr>
+<tr><td class="id">home.a</td><td></td><td>...Sound off. ...Good. Let's go home.</td><td>…全機、点呼。…よし。帰ろう。</td><td class="tag">[relieved]</td></tr>
+<tr><td class="id">home.b</td><td></td><td>...Let's go home. We're taking them home with us.</td><td>…帰ろう。あいつらも一緒に連れて帰る。</td><td class="tag">[calm]</td></tr>
+<tr><td class="id">home.c</td><td></td><td>That's it. Turning for home. Everybody's still here.</td><td>終わりだ。帰投する。全員、ちゃんといる。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">home.d</td><td></td><td>Heading home. ...Don't relax till we're on the pad.</td><td>帰投する。…着陸するまで気を抜くな。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">home.e</td><td></td><td>Let's go home. ...The hangar's going to be quiet tonight.</td><td>帰ろう。…今夜の格納庫は、静かだろうな。</td><td class="tag">[calm]</td></tr>
+<tr><td class="id">home.f</td><td>joker</td><td>Home, home, home. Somebody put the kettle on.</td><td>帰ろう帰ろう。誰か、お湯沸かしといて。</td><td class="tag">[relieved]</td></tr>
+<tr><td class="id">home.g</td><td>grim</td><td>Home. Until tomorrow.</td><td>帰投。また明日までな。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>humour</b>  <span class="ctx">code: bark_repeat_test, pilot_radio · story: 4 lines (op_humour_03, st_sj_03_short, st_cw_02_tease…) · banter: humour → humour_reply</span></td></tr>
+<tr><td class="id">humour.a</td><td></td><td>When we get back, I'm sleeping for a week. Don't wake me unless there's food.</td><td>帰ったら一週間寝る。飯の時以外は起こすな。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">humour.b</td><td></td><td>Next time I'm volunteering for laundry duty. Laundry doesn't shoot lasers.</td><td>次は洗濯当番に志願する。洗濯物はレーザー撃ってこないし。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">humour.c</td><td></td><td>If I make it back, I'm bowing to the mechanics. Shot my machine full of holes again.</td><td>生きて帰ったら、整備班に土下座だな。また機体を穴だらけにした。</td><td class="tag">[wry]</td></tr>
+<tr><td class="id">humour.d</td><td>joker</td><td>Five yen says dinner's the grey paste again tonight. Any takers?</td><td>五円賭ける。今夜の飯も、また灰色のペーストだ。誰か乗る？</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">humour.e</td><td></td><td>My mother thinks I drive a supply truck. Let's keep it that way.</td><td>うちの母さん、私が補給トラックの運転手だと思ってるんだ。そのままでいい。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">humour.f</td><td>joker, grim</td><td>If the BETA eat me, I'm giving them indigestion at least.</td><td>BETAに食われたら、せめて腹を壊させてやる。</td><td class="tag">[wry]</td></tr>
+<tr><td class="id">humour.g</td><td></td><td>The mechanics have a pool on whose machine comes back with the most holes. Might go for the record.</td><td>整備班が、誰の機体が一番穴だらけで帰ってくるか賭けてる。記録、狙うか。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">humour.h</td><td>grim, steady</td><td>They say washing your scarf before a sortie is bad luck. Mine can stand up on its own now.</td><td>出撃前にマフラーを洗うと縁起が悪いって。おかげで、私のは自分で立つ。</td><td class="tag"></td></tr>
+<tr><td class="id">humour.i</td><td>joker, hothead</td><td>Someone tell the satellite people the weather's lovely down here. The neighbours are awful, though.</td><td>衛星の連中に伝えといて。こっちはいい天気だって。近所づきあいは最悪だけど。</td><td class="tag">[wry]</td></tr>
+<tr><td class="id">humour.j</td><td></td><td>Traded my chocolate ration for dry socks. Best deal of my life.</td><td>チョコの配給、乾いた靴下と交換した。人生最高の取引。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">humour.k</td><td>nervous</td><td>I brought three good-luck charms today. Is three too many? Is three unlucky?</td><td>今日はお守り三つ持ってきた。三つって多すぎ？縁起悪い？</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">humour.l</td><td></td><td>The manual calls this machine 'responsive'. The manual's never sat in one.</td><td>教本じゃこの機体、「反応がいい」んだって。教本は乗ったことないんだろうな。</td><td class="tag">[wry]</td></tr>
+<tr><td class="id">humour.m</td><td>joker</td><td>When this is all over I'm opening a ramen stand. You're all banned.</td><td>全部終わったら、ラーメンの屋台を出す。みんな、出入り禁止ね。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">humour.n</td><td>hothead</td><td>I'm bagging more than you today. Loser scrubs the cockpit.</td><td>今日はそっちより多く仕留める。負けた方がコクピット掃除ね。</td><td class="tag"></td></tr>
+<tr><td class="id">humour.o</td><td>grim</td><td>Lovely day to be expendable.</td><td>使い捨てには、いい日和だ。</td><td class="tag">[grim]</td></tr>
+<tr><td class="id">humour.p</td><td>grim, steady, joker</td><td>A new kid asked me where the safe part of the front is. I laughed for a full minute.</td><td>新人に、前線の安全な場所はどこかって聞かれた。一分くらい笑った。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">humour.q</td><td>steady</td><td>Kitchen says real rice tonight. Real rice. Nobody dies before dinner.</td><td>今夜は本物の米が出るって。本物だぞ。晩飯までは誰も死ぬな。</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">humour.r</td><td>nervous</td><td>My hands are shaking so hard I could mix a cocktail. ...If we had anything to mix.</td><td>手が震えすぎて、カクテルでも作れそう。…材料があればだけど。</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">humour.s</td><td></td><td>This morning's COFEFE... I'm fairly sure it was hydraulic fluid.</td><td>今朝のコフェフェ…あれ、作動油だったと思う。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>humour_reply</b>  <span class="ctx">code: bark_repeat_test, pilot_radio · story: 3 lines (op_humour_02, st_sj_03_now, st_cw_amb_02_bigger) · banter: humour → humour_reply</span></td></tr>
+<tr><td class="id">humour_reply.a</td><td></td><td>You said that last time.</td><td>前もそう言ってた。</td><td class="tag"></td></tr>
+<tr><td class="id">humour_reply.b</td><td></td><td>Yeah, yeah. Tell me that back at base.</td><td>はいはい。帰ってから言え。</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">humour_reply.c</td><td></td><td>...That's not funny.</td><td>…笑えないって、それ。</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">humour_reply.d</td><td></td><td>Save it for the mess.</td><td>続きは食堂で聞く。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">humour_reply.e</td><td></td><td>Ha... I'll hold you to that.</td><td>はは…覚えとくからな。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">humour_reply.f</td><td>steady, grim</td><td>Eyes on your scope. Jokes later.</td><td>スコープ見てろ。冗談は後だ。</td><td class="tag">[grim]</td></tr>
+<tr><td class="id">humour_reply.g</td><td>joker, nervous</td><td>...Okay, that one got me.</td><td>…今のは、ちょっと笑った。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">humour_reply.h</td><td>nervous, steady</td><td>Keep talking. It helps.</td><td>もっと喋って。気が紛れる。</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">humour_reply.i</td><td>hothead, joker</td><td>You're an idiot. ...Thanks.</td><td>バカだな。…ありがと。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>in_sight</b>  <span class="ctx">code: bug_note, main_core, other_wing, pilot_radio, radio · story: 11 lines (st_sd_01_found, st_sd_02_found, st_sd_03_found…)</span></td></tr>
+<tr><td class="id">in_sight.a</td><td></td><td>We're in their line of fire! Everyone, get lower!</td><td>レーザーの射線に入ってる。全機、高度を下げろ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>inside</b>  <span class="ctx">code: after_action, bark_repeat_test, drift_ambush, flight_two, last_resort +2 · story: 4 lines (inside, st_sj_01_over, st_sj_01_through…)</span></td></tr>
+<tr><td class="id">inside.a</td><td></td><td>We're in them! Don't stop, DON'T STOP!</td><td>囲まれてる。止まるな、止まるな！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">inside.b</td><td>steady, grim</td><td>We're inside the swarm! Keep your speed, don't stop!</td><td>群れの中だ。速度を落とすな、止まるな！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">inside.c</td><td>nervous, joker</td><td>They're everywhere— everywhere!</td><td>どこにでもいる——どこにでも！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">inside.d</td><td>hothead</td><td>Right in the thick of it! Cut through!</td><td>ど真ん中だ。突っ切れ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>intro_dirt</b>  <span class="ctx">code: pilot_radio · story: 1 lines (a5)</span></td></tr>
+<tr><td class="id">intro_dirt.a</td><td></td><td>Copy. Hugging the dirt.</td><td>了解。地面に張りついてく。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>intro_lead</b>  <span class="ctx">story: 5 lines (a1, st_sj_01_launch, st_sj_01_launch_post…)</span></td></tr>
+<tr><td class="id">intro_lead.a</td><td></td><td>All units, on me. Fly low. Stay out of the lasers' line of fire.</td><td>全機、続け。低く飛べ。レーザーの射線に入るな。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>intro_nerves</b>  <span class="ctx">code: pilot_radio · story: 2 lines (a2, st_cw_03_transit)</span></td></tr>
+<tr><td class="id">intro_nerves.a</td><td></td><td>Heard the 32nd tried this yesterday.</td><td>第三十二中隊も、昨日これをやったって聞いた。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>intro_sky</b>  <span class="ctx">code: pilot_radio, radio_gating_test · story: 1 lines (a4)</span></td></tr>
+<tr><td class="id">intro_sky.a</td><td></td><td>The sky belongs to the lasers. Don't forget it.</td><td>空はレーザーのものだ。忘れるな。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>jam</b>  <span class="ctx">code: debug_scenes, other_wing, seawall_site, story · story: 1 lines (jam_0{n})</span></td></tr>
+<tr><td class="id">jam.a</td><td></td><td>The eject fired, but the block won't come out! It's jammed, it won't move!</td><td>脱出装置は作動したのに、ブロックが出ない。詰まってる、動かない！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">jam.b</td><td>hothead</td><td>Move, MOVE! The escape block's jammed! Come out, you piece of junk!</td><td>動け、動け。脱出ブロックが詰まってる。抜けろ、このポンコツがぁ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">jam.c</td><td>nervous</td><td>No, no, no... I can't get out! It's stuck! Somebody get me out, please, get me OUT!</td><td>うそ、うそ、うそ…脱出できない。詰まってる。誰か出して、お願い、出してぇ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">jam.d</td><td>joker</td><td>This can't be happening... the escape block's jammed! Of all the times! Come on, come on, COME ON!</td><td>冗談じゃない…脱出ブロックが詰まった。よりによってこんな時に。頼む、頼む、頼むって！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">jam.e</td><td>grim</td><td>Can't eject! The block's jammed! Move, MOVE!</td><td>脱出できない。ブロックが噛んでる。動け、動け！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">jam.f</td><td>steady</td><td>The eject's jammed! The rails are bent... I'm pulling again, cover me!</td><td>脱出装置が詰まった。レールが曲がってる…もう一回引く、援護してくれ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>kill</b>  <span class="ctx">code: after_action, cutscene_stage, cutscene_viewer, debug_scenes, drift_ambush +11 · story: 3 lines (st_sd_01_gdown, st_sd_03_gdown, st_sj_0{n}_lzkill)</span></td></tr>
+<tr><td class="id">kill.a</td><td></td><td>Got one!</td><td>一体撃破！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">kill.b</td><td>hothead</td><td>Eat that! Next!</td><td>ざまあみろ。次！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">kill.c</td><td>joker</td><td>New high score! Drinks on me tonight!</td><td>スコア更新。今夜はおごりだな！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">kill.d</td><td>grim</td><td>...One. Not nearly enough.</td><td>…一体。まだ足りない。</td><td class="tag">[grim]</td></tr>
+<tr><td class="id">kill.e</td><td>nervous</td><td>I-I got it... I actually hit it...!</td><td>や、やった…当たった…！</td><td class="tag"></td></tr>
+<tr><td class="id">kill.f</td><td>steady</td><td>Kill confirmed. Next.</td><td>撃破確認。次へ。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>kp_fuel</b>  <span class="ctx">story: 1 lines (st_sj_0{n}_kp_fuel)</span></td></tr>
+<tr><td class="id">kp_fuel.a</td><td></td><td>I'm almost out of propellant! I'm dropping back to land, cover me!</td><td>推進剤がもう尽きる。後ろに下がって着地する、援護して！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>kp_low</b>  <span class="ctx">story: 1 lines (st_sj_0{n}_kp_low)</span></td></tr>
+<tr><td class="id">kp_low.a</td><td></td><td>I'm too low! Pulling up now!</td><td>高度が低すぎる。すぐ上げる！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>lasered</b> <span class="loud">LOUD</span> <span class="ctx">code: breach_scene, debug_scenes, other_wing, wing_death_test · story: 1 lines (lasered_0{n})</span></td></tr>
+<tr><td class="id">lasered.a (m)</td><td></td><td>GHAAAAAAH—</td><td>ぐああああああッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">lasered.b (f)</td><td></td><td>GYAAAAAH—</td><td></td><td class="tag">[screaming]</td></tr>
+<tr class="cat"><td colspan="5"><b>latched_clear</b>  <span class="ctx">code: main_cameras · story: 1 lines (latched_clear)</span></td></tr>
+<tr><td class="id">latched_clear.a</td><td></td><td>Got them off! You're clear!</td><td>取れた。もう大丈夫！</td><td class="tag">[relieved]</td></tr>
+<tr class="cat"><td colspan="5"><b>loss</b>  <span class="ctx">code: chat_hooks, flight_two, lounge_romance, pilot_mood, pilot_radio +3 · story: 9 lines (st_sd_02_hit, st_sj_wd_0{n}_loss, op_loss_01…)</span></td></tr>
+<tr><td class="id">loss.a</td><td></td><td>...We lost one. But we don't stop.</td><td>…一人失った。でも止まらない。</td><td class="tag">[calm]</td></tr>
+<tr><td class="id">loss.b</td><td></td><td>They should be here... damn it...!</td><td>ここにいるはずだったのに…ちくしょう…！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>lull</b>  <span class="ctx">code: bark_repeat_test, evac, hud, pilot_radio · story: 7 lines (st_rf_01_lull, op_lull_01, op_a3…)</span></td></tr>
+<tr><td class="id">lull.a</td><td></td><td>Good. Check your propellant and ammo. Long way to go.</td><td>よし。推進剤と残弾を確認しろ。まだ先は長い。</td><td class="tag">[calm]</td></tr>
+<tr><td class="id">lull.b</td><td></td><td>Breathe. Reload while you can.</td><td>息を整えろ。今のうちに装填だ。</td><td class="tag">[calm]</td></tr>
+<tr><td class="id">lull.c</td><td>steady</td><td>Good so far. Stay sharp, stay low.</td><td>ここまでは上出来。気を抜くな、低く飛べ。</td><td class="tag">[calm]</td></tr>
+<tr><td class="id">lull.d</td><td>grim</td><td>Count your rounds. Then count them again.</td><td>残弾を数えろ。もう一回数えろ。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">lull.e</td><td>nervous</td><td>Okay... okay. Propellant, check. Ammo, check. I'm okay.</td><td>よし…よし。推進剤確認。残弾確認。大丈夫。</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">lull.f</td><td>joker</td><td>Intermission, folks. Stretch your legs. ...Figuratively.</td><td>休憩時間でーす。足を伸ばして。…比喩ね。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">lull.g</td><td>hothead</td><td>Come on, reload, reload... I want back in.</td><td>ほら、装填、装填…早く戻りたい。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>more</b>  <span class="ctx">code: bark_repeat_test, pilot_radio, radio_gating_test · story: 6 lines (st_sd_03_again, op_more_03, op_long_03…)</span></td></tr>
+<tr><td class="id">more.a</td><td></td><td>MORE of them?! How many are there?!</td><td>まだ来るのか。？何体いるんだよ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">more.b</td><td></td><td>Here they come AGAIN?! There's no end to them!</td><td>また来た。？きりがないぞ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">more.c</td><td></td><td>Another wave! Here they come again!</td><td>次の波だ。また来るぞ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">more.d</td><td>hothead</td><td>MORE?! Fine! Come on, then!</td><td>まだかよ。上等だ、来い！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">more.e</td><td>nervous</td><td>No, no, not again— there's too many!</td><td>やだ、もう嫌だ——多すぎるよ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">more.f</td><td>grim, steady</td><td>Of course there's more. There's always more.</td><td>当然だ。いつだって、まだいる。</td><td class="tag">[grim]</td></tr>
+<tr><td class="id">more.g</td><td>joker</td><td>Who keeps ordering these?! Send them back!</td><td>誰がこんなに注文したんだよ。返品だ、返品！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_alive</b>  <span class="ctx">code: pilot_radio, radio_gating_test · banter: n_alive → reply_alive</span></td></tr>
+<tr><td class="id">n_alive.a</td><td></td><td>you still alive?!</td><td>まだ生きてるか！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">n_alive.b</td><td></td><td>still with me?! Sound off!</td><td>まだいるか。？応答しろ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">n_alive.c</td><td>nervous, joker</td><td>are you still there?! Say something!</td><td>まだいる。？何か言って！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_behind</b>  <span class="ctx">code: pilot_radio</span></td></tr>
+<tr><td class="id">n_behind.a</td><td></td><td>BEHIND YOU!</td><td>後ろだ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_cover</b>  <span class="ctx">code: pilot_radio</span></td></tr>
+<tr><td class="id">n_cover.a</td><td></td><td>I've got you covered! Go!</td><td>カバーする。行け！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_drinks</b>  <span class="ctx">code: bark_repeat_test, pilot_radio · banter: n_drinks → reply_on; n_drinks → reply_shut</span></td></tr>
+<tr><td class="id">n_drinks.a</td><td>joker, hothead</td><td>drinks are on you when we get back!</td><td>帰ったら一杯おごれよ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">n_drinks.b</td><td></td><td>drinks when we get back. You're coming.</td><td>帰ったら、一杯付き合って。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">n_drinks.c</td><td>joker</td><td>first round's yours. Second round too.</td><td>一杯目はそっちのおごり。二杯目もね。</td><td class="tag"></td></tr>
+<tr><td class="id">n_drinks.d</td><td>grim, steady</td><td>one drink with me tonight. Just one. Then get some sleep.</td><td>今夜、一杯だけ付き合え。それから寝ろ。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">n_drinks.e</td><td>hothead</td><td>loser buys the drinks tonight. And it won't be me!</td><td>負けた方が今夜おごり。私じゃないけどね！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_food</b>  <span class="ctx">code: bark_repeat_test, pilot_radio · banter: n_food → reply_on</span></td></tr>
+<tr><td class="id">n_food.a</td><td>joker</td><td>dinner when we're back. ...Your treat.</td><td>帰ったら飯だ。…お前のおごりでな。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">n_food.b</td><td></td><td>let's eat something when we're back. Something hot.</td><td>帰ったら、何か食べよう。温かいもの。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">n_food.c</td><td>joker</td><td>you owe me a meal. Don't think I forgot.</td><td>ご飯一回、貸しだからね。忘れてないよ。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">n_food.d</td><td></td><td>when we're back, you can have half my rice ration.</td><td>帰ったら、米の配給、半分あげる。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">n_food.e</td><td>hothead, steady</td><td>eat something when we're back. You're flying on empty.</td><td>帰ったら何か食え。空っぽで飛んでるだろ。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_fuel</b>  <span class="ctx">code: pilot_radio · banter: n_fuel → ack</span></td></tr>
+<tr><td class="id">n_fuel.a</td><td></td><td>how's your propellant holding?</td><td>推進剤、まだあるか？</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>n_grief</b> <span class="loud">LOUD</span> <span class="ctx">code: other_wing, pilot_radio, radio_gating_test</span></td></tr>
+<tr><td class="id">n_grief.a</td><td></td><td>No! Damn it, DAMN IT!</td><td>そんな！くそっ、くそッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">n_grief.b</td><td></td><td>Why?! WHY?!</td><td>なんでだよ！なんでッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">n_grief.c</td><td></td><td>no, no, NO— get up! GET UP!</td><td>やだ、やだ——起きて！起きてよぉッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">n_grief.d</td><td></td><td>no... you were right there— you were RIGHT THERE!</td><td>嘘…すぐそこにいたのに——すぐそこにいたのにッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">n_grief.e</td><td></td><td>no— don't die, DON'T DIE!</td><td>だめだ——死ぬな、死ぬなぁッ！</td><td class="tag">[screaming]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_locker</b>  <span class="ctx">code: pilot_radio · story: 1 lines (a6) · banter: n_locker → reply_jinx</span></td></tr>
+<tr><td class="id">n_locker.a</td><td>grim, steady</td><td>if I don't make it back... my locker's yours.</td><td>もし戻れなかったら…ロッカーはやるよ。</td><td class="tag">[calm]</td></tr>
+<tr><td class="id">n_locker.b</td><td></td><td>if I don't make it back... see to my locker.</td><td>もし戻れなかったら…ロッカーの中身、頼む。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_nice</b>  <span class="ctx">code: pilot_radio</span></td></tr>
+<tr><td class="id">n_nice.a</td><td></td><td>nice shot!</td><td>ナイスショット！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_promise</b>  <span class="ctx">code: bark_repeat_test, pilot_radio · banter: n_promise → ack; n_scared → n_promise</span></td></tr>
+<tr><td class="id">n_promise.a</td><td>steady, hothead</td><td>we're getting home alive. That's a promise.</td><td>生きて帰るぞ。約束だ。</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">n_promise.b</td><td></td><td>we're getting home alive. Promise me.</td><td>生きて帰ろう。約束して。</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">n_promise.c</td><td>steady</td><td>stick with me. We're walking into the mess together tonight.</td><td>離れるな。今夜は一緒に食堂に入るぞ。</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">n_promise.d</td><td>hothead, joker</td><td>you die out here and I'll never forgive you. Got it?!</td><td>ここで死んだら、一生許さないからな。わかった。？</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_quiet</b>  <span class="ctx">code: pilot_radio · story: 2 lines (a3, st_sj_01_quiet) · banter: n_quiet → ack; quiet → n_quiet</span></td></tr>
+<tr><td class="id">n_quiet.a</td><td></td><td>Cut the chatter.</td><td>黙って飛べ。</td><td class="tag">[grim]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_react_dead</b> <span class="loud">LOUD</span> <span class="ctx">code: bark_repeat_test, pilot_radio, radio_gating_test</span></td></tr>
+<tr><td class="id">n_react_dead.a</td><td></td><td>answer me... ANSWER ME!</td><td>返事しろ…返事しろよぉッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">n_react_dead.b</td><td></td><td>no... no, no, NO! Answer me!</td><td>嘘…嘘、嘘だ！返事して！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">n_react_dead.c</td><td>hothead</td><td>you monsters... YOU MONSTERS!</td><td>この野郎…この野郎どもぉッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">n_react_dead.d</td><td>nervous, joker</td><td>no, please, please answer me!</td><td>やだ、お願い、お願いだから返事して！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">n_react_dead.e</td><td>grim, steady</td><td>...damn it. DAMN IT!</td><td>…くそ。くそぉッ！</td><td class="tag">[screaming]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_react_down</b> <span class="loud">LOUD</span> <span class="ctx">code: bark_repeat_test · story: 2 lines (react_down_0{n}, down_four_a)</span></td></tr>
+<tr><td class="id">n_react_down.a</td><td></td><td>hold on! I'm coming!</td><td>持ちこたえろ！今行く！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">n_react_down.b</td><td></td><td>stay in the cockpit! I'm on my way!</td><td>コクピットから出るな！今行く！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">n_react_down.c</td><td>nervous, joker</td><td>no, no, get up! Please get up!</td><td>だめ、立って！お願い、立って！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">n_react_down.d</td><td>hothead</td><td>hang on! Nothing touches you while I'm here!</td><td>待ってろ！私がいる限り、指一本触れさせない！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">n_react_down.e</td><td>grim, steady</td><td>covering you. Get that machine upright!</td><td>援護する。機体を起こせ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_react_eject</b>  <span class="ctx">story: 2 lines (react_eject_0{n}, eject_four)</span></td></tr>
+<tr><td class="id">n_react_eject.a</td><td></td><td>ejected! Cover the pod!</td><td>脱出したか。ポッドを援護しろ！</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>n_react_hit</b>  <span class="ctx">code: bark_repeat_test, pilot_radio</span></td></tr>
+<tr><td class="id">n_react_hit.a</td><td></td><td>you're hit?! Can you still fly?!</td><td>被弾したか。？まだ飛べるか！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">n_react_hit.b</td><td>nervous, joker, hothead</td><td>are you okay?! Talk to me!</td><td>大丈夫か。？返事しろ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">n_react_hit.c</td><td>steady, grim</td><td>you're hit! Status, now!</td><td>被弾したな。状況報告、今すぐ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">n_react_hit.d</td><td></td><td>you took one! Stay close to me!</td><td>食らったな。私から離れるな！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">n_react_hit.e</td><td>joker, hothead</td><td>hey, hey! Don't you dare go down on me!</td><td>おい、おい。落ちたら許さないからな！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_react_panic</b>  <span class="ctx">story: 1 lines (react_panic_0{n})</span></td></tr>
+<tr><td class="id">n_react_panic.a</td><td></td><td>get back down!</td><td>戻れ。高度を下げろ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">n_react_panic.b</td><td></td><td>stay low! You'll get burned up there!</td><td>低く。上がったら焼かれる！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">n_react_panic.c</td><td>steady, grim</td><td>listen to me! Breathe, and stay with me!</td><td>聞け。息をしろ、私から離れるな！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">n_react_panic.d</td><td>nervous, joker</td><td>don't go! Please, don't go!</td><td>行かないで。お願い、行かないで！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_react_sd</b> <span class="loud">LOUD</span> <span class="ctx">story: 1 lines (react_sd_0{n})</span></td></tr>
+<tr><td class="id">n_react_sd.a</td><td></td><td>Wait...! DON'T!</td><td>待て…！やめろぉッ！</td><td class="tag">[shouting]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_scared</b>  <span class="ctx">code: bark_repeat_test, pilot_radio · banter: n_scared → n_promise</span></td></tr>
+<tr><td class="id">n_scared.a</td><td>nervous</td><td>I'm scared... but with you here...</td><td>怖い…でも、一緒なら！</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">n_scared.b</td><td></td><td>...honestly, I'm scared.</td><td>…正直、怖い。</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">n_scared.c</td><td>nervous</td><td>...my legs won't stop shaking.</td><td>…足の震えが止まらない。</td><td class="tag">[whispering]</td></tr>
+<tr><td class="id">n_scared.d</td><td>nervous, joker</td><td>don't leave me behind out here, okay?</td><td>ここで置いていかないでね。</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">n_scared.e</td><td>nervous</td><td>if I freeze up, yell at me. Please.</td><td>固まったら、怒鳴って。お願い。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_slow</b>  <span class="ctx">code: pilot_radio · story: 2 lines (st_sj_01_form_a, st_sj_01_form_b) · banter: n_slow → ack</span></td></tr>
+<tr><td class="id">n_slow.a</td><td></td><td>you're falling behind! Keep up!</td><td>遅れてるぞ。ついて来い！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>n_stop</b>  <span class="ctx">code: pilot_radio · story: 1 lines (a7)</span></td></tr>
+<tr><td class="id">n_stop.a</td><td></td><td>Stop it.</td><td>やめろよ、そういうの。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>n_wing</b>  <span class="ctx">code: pilot_radio · story: 2 lines (st_cw_01_el_on_it, st_rf_02_on_it) · banter: n_wing → ack</span></td></tr>
+<tr><td class="id">n_wing.a</td><td>steady, grim</td><td>stay close and follow me.</td><td>離れるな。ついて来い。</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">n_wing.b</td><td></td><td>stay close. Follow me.</td><td>離れないで。ついて来て。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>onme</b>  <span class="ctx">code: bark_repeat_test, main_core, other_wing, pilot_radio, radio_gating_test · story: 3 lines (st_rf_01_dd, onme_0{n}, st_sj_0{n}_kp_drag)</span></td></tr>
+<tr><td class="id">onme.a</td><td></td><td>They're on me! Somebody shoot them off!</td><td>取りつかれた。誰か撃ち落としてくれ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">onme.b</td><td>nervous, joker</td><td>No, no, get them off! GET THEM OFF ME!</td><td>やだ、やだ、取って。取ってよぉ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">onme.c</td><td>hothead, grim</td><td>Damn it, get off! Get OFF me!</td><td>くそっ、離れろ。このっ、このぉ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">onme.d</td><td></td><td>Get them off! They're chewing through the armour!</td><td>取ってくれ。装甲を食い破られる！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">onme.e</td><td>nervous</td><td>Help me! Somebody help me, they're on me!</td><td>助けて。誰か助けて、取りつかれた！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">onme.f</td><td>hothead</td><td>Get off my machine, you monsters! GET OFF!</td><td>私の機体から離れろ、化け物ども。離れろぉ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">onme.g</td><td>grim, steady</td><td>Tank-class on my hull! I need a clean shot, now!</td><td>戦車級に取りつかれた。誰か撃ってくれ、今すぐ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">onme.h</td><td>joker</td><td>Not funny, not funny, GET THEM OFF!</td><td>笑えない、笑えないって、取ってぇ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">onme.i</td><td></td><td>They're on the canopy! I can hear them!</td><td>キャノピーに取りついてる。音が聞こえる！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>ow_good</b>  <span class="ctx">code: other_wing</span></td></tr>
+<tr><td class="id">ow_good.a</td><td></td><td>Good shooting out there! You really bailed us out.</td><td>いい腕だな。おかげで助かったよ。</td><td class="tag">[relieved]</td></tr>
+<tr><td class="id">ow_good.b</td><td></td><td>Nice work! That thinned them out a lot.</td><td>よくやった。これでだいぶ数が減ったな。</td><td class="tag">[relieved]</td></tr>
+<tr class="cat"><td colspan="5"><b>ow_loss</b>  <span class="ctx">code: other_wing</span></td></tr>
+<tr><td class="id">ow_loss.a</td><td></td><td>...We saw. I'm sorry about your wingmate.</td><td>…見てたよ。仲間のこと、残念だった。</td><td class="tag">[calm]</td></tr>
+<tr><td class="id">ow_loss.b</td><td></td><td>...We'll get home for the ones you lost, too.</td><td>…そっちの仲間の分まで、生きて帰るぞ。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>ow_lull</b>  <span class="ctx">code: other_wing</span></td></tr>
+<tr><td class="id">ow_lull.a</td><td></td><td>It's gone quiet... this is when it gets scary.</td><td>静かになったな…こういう時が一番怖いんだ。</td><td class="tag"></td></tr>
+<tr><td class="id">ow_lull.b</td><td></td><td>How are you holding up over there? Everyone still in one piece?</td><td>そっちはどうだ？まだ全員無事か？</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>ow_we_did</b>  <span class="ctx">code: other_wing</span></td></tr>
+<tr><td class="id">ow_we_did.a</td><td></td><td>Looks like we did most of the work today. You owe us a drink!</td><td>今日はほとんどこっちが片付けたな。一杯おごれよ！</td><td class="tag"></td></tr>
+<tr><td class="id">ow_we_did.b</td><td>hothead, joker</td><td>Pick it up over there! We had to clean up your share too!</td><td>しっかりしろよ。そっちの分までこっちで片付けたんだぞ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>ow_you_did</b>  <span class="ctx">code: other_wing</span></td></tr>
+<tr><td class="id">ow_you_did.a</td><td></td><td>You stole the whole show today. Leave a few for us next time!</td><td>今日はそっちに全部持っていかれたな。次は少し残しといてくれよ！</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>panic</b> <span class="loud">LOUD</span> <span class="ctx">code: after_action, bark_repeat_test, breach_scene, bug_note, debug_scenes +8 · story: 3 lines (panic_0{n}, bail_0{n}, jam_0{n})</span></td></tr>
+<tr><td class="id">panic.a</td><td></td><td>Let me out! Get me out of here! LET ME OUT!</td><td>出せ！ここから出せ！出してくれッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">panic.b</td><td>hothead, grim</td><td>Damn it, damn it, DAMN IT! I'm done, I'm DONE!</td><td>くそっ、くそっ、くそぉッ！もう嫌だぁッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">panic.c</td><td>nervous</td><td>I can't breathe— I can't— I have to get out— LET ME OUT!</td><td>息が——無理——出なきゃ——出してぇッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">panic.d</td><td>joker</td><td>Okay, okay, okay— no— NO— I'm getting out of here!</td><td>大丈夫、大丈夫——だめ——だめだ——逃げる、逃げるッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">panic.e</td><td>steady</td><td>I can't hold— I'm sorry— I'm sorry, I'm pulling out!</td><td>もう持たない——ごめん——ごめん、離脱するッ！</td><td class="tag">[screaming]</td></tr>
+<tr><td class="id">panic.f</td><td>nervous, joker, steady</td><td>Mother! I want to go home! Let me out, LET ME OUT!</td><td>お母さん！帰りたい！出して、出してッ！</td><td class="tag">[screaming]</td></tr>
+<tr class="cat"><td colspan="5"><b>plateau</b>  <span class="ctx">code: pilot_radio · story: 1 lines (op_plateau_02)</span></td></tr>
+<tr><td class="id">plateau.a</td><td></td><td>That plateau... they can see the whole valley from up there. Stay under the rim.</td><td>あの台地…谷が丸見えだ。縁の下にいろ。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>pod_grab</b>  <span class="ctx">code: debug_scenes, other_wing · story: 1 lines (podgrab_0{n})</span></td></tr>
+<tr><td class="id">pod_grab.a</td><td></td><td>I've got the pod! I'm bringing them back, cover me!</td><td>ポッドを掴んだ。このまま連れ帰る、援護して！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">pod_grab.b</td><td>hothead, grim, steady</td><td>I've got the pod! Clear me a way out, I'm bringing them back!</td><td>ポッドを掴んだ。脱出路を開けて、必ず連れ帰る！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">pod_grab.c</td><td>nervous, joker</td><td>I've got you, you're all right! Hold on, we're going home!</td><td>掴んだ、もう大丈夫。しっかりつかまってて、帰るよ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>pod_safe</b>  <span class="ctx">code: other_wing · story: 1 lines (podsafe_0{n})</span></td></tr>
+<tr><td class="id">pod_safe.a</td><td></td><td>The pod's down safe! Thank God, they're alive!</td><td>ポッドは無事に降ろした。よかった、生きてる……！</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">pod_safe.b</td><td>hothead, grim, steady</td><td>They're down safe, they're alive! All right, I'm going back in!</td><td>無事に降ろせた。生きてる……よし、戦線に戻る！</td><td class="tag">[relieved]</td></tr>
+<tr><td class="id">pod_safe.c</td><td>nervous, joker</td><td>The pod's safe on the ground! Can you hear me? You're all right, you made it!</td><td>ポッドは安全な所に降ろした。聞こえる？もう大丈夫、生きてるよ！</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>proceed</b>  <span class="ctx">code: pilot_radio · story: 14 lines (st_sd_01_back, st_sd_01_convoy, st_sd_01_cutoff…)</span></td></tr>
+<tr><td class="id">proceed.a</td><td></td><td>...Proceed. Maintain course.</td><td>…進む。針路を維持しろ。</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">proceed.b</td><td></td><td>Understood, hold course! Don't stop!</td><td>了解、針路そのまま。止まるな！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">proceed.c</td><td></td><td>...Moving on. Eyes front!</td><td>…行くぞ。前だけ見ろ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>protest</b>  <span class="ctx">code: pilot_radio · story: 7 lines (st_sd_03_protest, lj_03_leave, st_sj_03_beg…)</span></td></tr>
+<tr><td class="id">protest.a</td><td></td><td>We're just leaving them?! There are people down there!</td><td>見捨てるのかよ。下に人がいるんだぞ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>pullout</b>  <span class="ctx">story: 1 lines (pullout_0{n})</span></td></tr>
+<tr><td class="id">pullout.a</td><td></td><td>Damn it, they took both my legs! I can't fight like this, I'm pulling out and heading back to base!</td><td>くそっ、足を両方やられた。もう戦えない、離脱して基地へ戻る！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>quiet</b>  <span class="ctx">code: bark_repeat_test, captain_element, evac, front_life, lounge_romance +8 · story: 10 lines (st_sd_01_swept, st_sd_02_swept, st_sd_03_burning…) · banter: quiet → n_quiet</span></td></tr>
+<tr><td class="id">quiet.a</td><td></td><td>...It's too quiet.</td><td>…静かすぎる。</td><td class="tag">[whispering]</td></tr>
+<tr><td class="id">quiet.b</td><td></td><td>...Quiet. The bad kind of quiet.</td><td>…静かだな。嫌な静けさだ。</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">quiet.c</td><td></td><td>Nothing on seismic. ...I don't like it.</td><td>震動センサーに反応なし。…気に入らない。</td><td class="tag">[whispering]</td></tr>
+<tr><td class="id">quiet.d</td><td>nervous</td><td>So quiet I can hear my own heartbeat...</td><td>静かすぎて、自分の心臓の音が聞こえる！</td><td class="tag">[whispering]</td></tr>
+<tr><td class="id">quiet.e</td><td>grim</td><td>Quiet's just the gap before the next one.</td><td>静けさなんて、次までの隙間だ。</td><td class="tag">[grim]</td></tr>
+<tr><td class="id">quiet.f</td><td>steady</td><td>Quiet. Use it. Run your system checks.</td><td>静かだ。今のうちに機体を点検しろ。</td><td class="tag">[calm]</td></tr>
+<tr><td class="id">quiet.g</td><td>joker, hothead</td><td>Nice and peaceful. ...I hate it.</td><td>平和そのもの。…最悪だ。</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">quiet.h</td><td></td><td>Not even a bird out here.</td><td>鳥一羽、いない。</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>relief</b>  <span class="ctx">code: bark_repeat_test, drift_ambush, evac_pressure, mech_model_state, net +8 · story: 12 lines (st_rf_02_relief, op_relief_02, op_relief_03…)</span></td></tr>
+<tr><td class="id">relief.a</td><td></td><td>...Okay. Breathe, everyone. Breathe.</td><td>…よし。息をしろ、みんな。ゆっくり。</td><td class="tag">[relieved]</td></tr>
+<tr><td class="id">relief.b</td><td>nervous, joker</td><td>We did it... we actually did it? ...Wait, there's MORE?!</td><td>やった…本当にやった？…待って、まだあるの。？</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">relief.c</td><td></td><td>We did it...! Still alive, still flying!</td><td>やった…。まだ生きてる、まだ飛べる！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">relief.d</td><td></td><td>That's done...! Don't relax, we still have to get home!</td><td>片付いた…。気を抜くな、まだ帰り道がある！</td><td class="tag">[relieved]</td></tr>
+<tr><td class="id">relief.e</td><td></td><td>Okay... we're okay. Check in, everyone.</td><td>よし…大丈夫だ。全員、応答を。</td><td class="tag">[relieved]</td></tr>
+<tr><td class="id">relief.f</td><td>nervous</td><td>I'm alive... I'm actually still alive...</td><td>生きてる…本当に、まだ生きてる！</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">relief.g</td><td>hothead</td><td>Ha! Is that all you've got?!</td><td>はっ。それで終わりかよ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">relief.h</td><td>grim</td><td>...Still here. Huh.</td><td>…まだ生きてる。ふん。</td><td class="tag">[grim]</td></tr>
+<tr><td class="id">relief.i</td><td>steady</td><td>Good. Good work. Reset and regroup.</td><td>よし。よくやった。態勢を立て直せ。</td><td class="tag">[calm]</td></tr>
+<tr><td class="id">relief.j</td><td>joker</td><td>Somebody pinch me. ...Actually don't, I'm bruised all over.</td><td>誰かつねって。…いや、やめて。全身あざだらけ。</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>reply_alive</b>  <span class="ctx">banter: n_alive → reply_alive</span></td></tr>
+<tr><td class="id">reply_alive.a</td><td></td><td>Still alive!</td><td>まだ生きてる！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>reply_jinx</b>  <span class="ctx">banter: n_locker → reply_jinx</span></td></tr>
+<tr><td class="id">reply_jinx.a</td><td></td><td>Don't jinx it!</td><td>縁起でもないこと言うな！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>reply_on</b>  <span class="ctx">banter: n_drinks → reply_on; n_food → reply_on</span></td></tr>
+<tr><td class="id">reply_on.a</td><td></td><td>Ha! You're on!</td><td>ははっ、乗った！</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>reply_shut</b>  <span class="ctx">banter: n_drinks → reply_shut</span></td></tr>
+<tr><td class="id">reply_shut.a</td><td></td><td>Shut it! Say that when we're home!</td><td>うるさい。生きて帰ってから言え！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>rescue_abort</b>  <span class="ctx">code: other_wing · story: 1 lines (rescue_abort_0{n})</span></td></tr>
+<tr><td class="id">rescue_abort.a</td><td></td><td>I can't reach them, there's too many! I'm sorry, I have to pull back!</td><td>だめ、数が多すぎて近づけない。ごめん、下がる！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">rescue_abort.b</td><td>hothead, grim, steady</td><td>Damn it, they're swarming me, I can't break through! I have to pull back!</td><td>くそっ、群がられて抜けられない。一度下がる！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">rescue_abort.c</td><td>nervous, joker</td><td>There's too many, I can't get to them! I'm sorry, I'm pulling back!</td><td>多すぎる、たどり着けない。ごめん、下がる！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>rescue_cover</b>  <span class="ctx">code: other_wing · story: 1 lines (cover_0{n})</span></td></tr>
+<tr><td class="id">rescue_cover.a</td><td></td><td>I've got you covered! Go, get them out of there!</td><td>援護する。行って、早く助け出して！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">rescue_cover.b</td><td>hothead, grim, steady</td><td>I've got you covered, go now! I'll hold them here!</td><td>援護する、今だ。こっちは私が食い止める！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">rescue_cover.c</td><td>nervous, joker</td><td>Go! I'll cover you! Hurry, there's more of them coming!</td><td>行って。援護するから。急いで、まだ来る！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>rescue_go</b>  <span class="ctx">code: other_wing · story: 1 lines (rescue_0{n})</span></td></tr>
+<tr><td class="id">rescue_go.a</td><td></td><td>Cover me! I'm going in to get them, watch my back!</td><td>援護して。今から助けに行く、背中を頼む！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">rescue_go.b</td><td>hothead, grim, steady</td><td>I'm going in! As long as I can still fly, nobody gets left behind!</td><td>突っ込む。まだ飛べるうちは、誰も置いていかない！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">rescue_go.c</td><td>nervous, joker</td><td>Oh, damn it, I have to go in! Somebody cover me, please!</td><td>ああもう、行くしかない。お願い、誰か援護して！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>scare</b>  <span class="ctx">code: pilot_radio · story: 1 lines (st_sd_03_scare)</span></td></tr>
+<tr><td class="id">scare.a</td><td></td><td>Movement, two o'clock, the trees—! ...No. Nothing there. ...God, my heart...</td><td>動いた、二時の林。…違う、何もいない。…心臓に悪い！</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>sd</b> <span class="loud">LOUD</span> <span class="ctx">code: after_action, cockpit_death, cockpit_dress, debug_scenes, fallen +9 · story: 1 lines (sd_0{n})</span></td></tr>
+<tr><td class="id">sd.a</td><td>steady</td><td>...This is as far as I go. Self-destruct armed. Everyone, get home alive.</td><td>…ここまでだ。自爆装置、作動。みんな、生きて帰れ。</td><td class="tag">[calm]</td></tr>
+<tr><td class="id">sd.b</td><td>hothead</td><td>Fine... I'm taking every last one of you with me! COME ON!</td><td>上等だ…全部道連れにしてやる！来いよッ！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">sd.c</td><td>joker</td><td>Ah, man... never could stick a landing. ...Self-destruct armed. See ya.</td><td>最後まで締まらないな。…自爆、作動。じゃあね。</td><td class="tag">[sad]</td></tr>
+<tr><td class="id">sd.d</td><td>nervous</td><td>I don't want to die... but... self-destruct armed... I'm sorry, everyone...</td><td>やだ…死にたくない…でも…自爆、作動…ごめん、みんな！</td><td class="tag">[terrified]</td></tr>
+<tr><td class="id">sd.e</td><td>grim</td><td>...Finally over. Self-destruct armed.</td><td>…やっと終わる。自爆装置、作動。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>sd_abort</b>  <span class="ctx">story: 1 lines (sd_abort_0{n})</span></td></tr>
+<tr><td class="id">sd_abort.a</td><td></td><td>They're off...! Aborting, aborting! Thank you!</td><td>取れた…。自爆中止、中止。ありがとう！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">sd_abort.b</td><td>hothead</td><td>They're off! Abort, ABORT! I owe you one!</td><td>剥がれた。自爆やめだ、やめ。借りができたな！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">sd_abort.c</td><td>joker</td><td>They're off! Aborting, aborting! ...Man, I thought I was dead! Thanks!</td><td>取れた。自爆中止、中止。…今のは死んだと思った。ありがと！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">sd_abort.d</td><td>nervous</td><td>Th-they're off...! A-aborting! Aborting! Thank you... thank you...!</td><td>と、取れた…。じ、自爆、中止。中止。ありがとう…ありがとう…！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">sd_abort.e</td><td>grim, steady</td><td>They're off. Aborting, aborting. ...You saved me. Thanks!</td><td>離れた。自爆中止、中止。…助かった、礼を言う！</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>shock</b>  <span class="ctx">code: bark_repeat_test, pilot_radio · story: 14 lines (st_rf_03_dd_town, st_sd_03_hit, st_sd_02_hit…)</span></td></tr>
+<tr><td class="id">shock.a</td><td></td><td>All of them...?! You're kidding me!</td><td>全滅…。？嘘だろ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">shock.b</td><td></td><td>No way...?! How is this even possible?!</td><td>嘘だろ…。？こんなの、ありかよ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">shock.c</td><td></td><td>What...?! That can't be right!</td><td>何だって…。？そんなはずない！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">shock.d</td><td>nervous</td><td>No, no, no... what do we do?! What do we do?!</td><td>だめ、だめ…どうするの。？どうするの。？</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">shock.e</td><td>hothead</td><td>Damn it! DAMN IT! Those monsters!</td><td>ちくしょう。ちくしょう。あの化け物どもが！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">shock.f</td><td>grim</td><td>...So it's that kind of day.</td><td>…今日は、そういう日か。</td><td class="tag">[calm]</td></tr>
+<tr><td class="id">shock.g</td><td>steady</td><td>Stay calm! Stay calm and think!</td><td>落ち着け。落ち着いて考えろ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_bingo</b>  <span class="ctx">code: other_wing · story: 1 lines (st_sj_01_bingo)</span></td></tr>
+<tr><td class="id">sl_bingo.a</td><td></td><td>Bingo fuel! Any more and we don't get home. All units, withdraw!</td><td>ビンゴ燃料。これ以上は帰れない。全機、撤退！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_clear</b>  <span class="ctx">code: radio_gating_test · story: 1 lines (st_sd_01_clear)</span></td></tr>
+<tr><td class="id">sl_clear.a</td><td></td><td>...That's the last of them. All units, we're going home.</td><td>…それで最後。全機、帰るよ。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_gonow</b>  <span class="ctx">code: other_wing · story: 5 lines (st_sj_0{n}_gonow, st_sj_01_gonow, st_sj_aa_01_press…)</span></td></tr>
+<tr><td class="id">sl_gonow.a</td><td></td><td>They're recharging! NOW! Go, go, go!</td><td>奴ら、再充填中だ。今だ、突っ込め！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_hold</b>  <span class="ctx">story: 15 lines (st_sj_01_back, st_sj_01_help, st_sj_01_hold…)</span></td></tr>
+<tr><td class="id">sl_hold.a</td><td></td><td>Down on the line! Nothing gets through!</td><td>線の上に降りろ。一匹も通すな！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_joker</b>  <span class="ctx">story: 2 lines (st_sj_0{n}_kp_fuel, st_sj_01_joker)</span></td></tr>
+<tr><td class="id">sl_joker.a</td><td></td><td>Joker fuel. No more margin: easy on the hover.</td><td>ジョーカー燃料。もう余裕はない、ホバーは控えろ。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_kd_grind</b>  <span class="ctx">story: 2 lines (st_sj_0{n}_kd_grind_a, st_sj_0{n}_kd_grind_b)</span></td></tr>
+<tr><td class="id">sl_kd_grind.a</td><td></td><td>All units, we push slow! Keep your distance from the herd and hold the formation! Anything that gets close, kill it!</td><td>全機、ゆっくり押す。群れから距離を取って隊形を保て。寄ってきた奴は落とせ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">sl_kd_grind.b</td><td></td><td>All units, don't rush! Slow and sure, push in! Cover each other and close in step by step!</td><td>全機、焦るな。急がず確実に押し込め。互いに援護して一歩ずつ詰めろ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_kd_strike</b>  <span class="ctx">story: 2 lines (st_sj_0{n}_kd_strike_a, st_sj_0{n}_kd_strike_b)</span></td></tr>
+<tr><td class="id">sl_kd_strike.a</td><td></td><td>All units, going in hard! Full speed over the top of them! Shoot the Laser-class on the pass!</td><td>全機、突っ込む。最高速で群れの上を抜けろ。通過しながらレーザー級を撃て！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">sl_kd_strike.b</td><td></td><td>In, done, out! All units, don't slow down! Hit the Laser-class all at once!</td><td>入って片付けて出る。全機、速度を落とすな。一気にレーザー級を叩け！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_launch</b>  <span class="ctx">code: radio_gating_test · story: 1 lines (st_sd_01_launch)</span></td></tr>
+<tr><td class="id">sl_launch.a</td><td></td><td>All units, on me! Low and fast! We get there before they do!</td><td>全機、続け。低く、速く。奴らより先に着く。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_lzg_1</b>  <span class="ctx">story: 1 lines (st_sj_0{n}_lzg_1)</span></td></tr>
+<tr><td class="id">sl_lzg_1.a</td><td></td><td>Group down! Last group!</td><td>一群撃破。最後の一群だ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_lzg_2</b>  <span class="ctx">story: 1 lines (st_sj_0{n}_lzg_2)</span></td></tr>
+<tr><td class="id">sl_lzg_2.a</td><td></td><td>Group down! Two left!</td><td>一群撃破。残り二群！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_lzg_3</b>  <span class="ctx">story: 1 lines (st_sj_0{n}_lzg_3)</span></td></tr>
+<tr><td class="id">sl_lzg_3.a</td><td></td><td>Group down! Three left!</td><td>一群撃破。残り三群！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_move</b>  <span class="ctx">story: 6 lines (st_sd_01_launch, st_sd_01_back, st_sd_01_convoy…)</span></td></tr>
+<tr><td class="id">sl_move.a</td><td></td><td>All units, on me! Move, move!</td><td>全機、続け。急げ、急げ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">sl_move.b</td><td></td><td>Full speed! Don't fall behind, on me!</td><td>全速。遅れるな、続け！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_recall</b>  <span class="ctx">code: other_wing · story: 6 lines (st_sj_01_out, st_sj_01_recall, st_sj_01_divert_g…)</span></td></tr>
+<tr><td class="id">sl_recall.a</td><td></td><td>All units, we're pulling out! On me!</td><td>全機、撤退する。続け！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_search</b>  <span class="ctx">story: 3 lines (st_sd_01_copy, st_sj_01_spread, st_sj_01_sweep)</span></td></tr>
+<tr><td class="id">sl_search.a</td><td></td><td>Fly low and watch your ceiling. Where it drops, that's where they are.</td><td>低く飛べ。照射限界を見ろ。急に下がった方に奴らがいる。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_team</b>  <span class="ctx">story: 1 lines (st_rs_01_team)</span></td></tr>
+<tr><td class="id">sl_team.a</td><td></td><td>take those Laser-class, we'll hold here!</td><td>レーザー級を潰せ。ここは持たせる！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>sl_winchester</b>  <span class="ctx">code: other_wing · story: 1 lines (st_sj_01_winchester)</span></td></tr>
+<tr><td class="id">sl_winchester.a</td><td></td><td>We're out of rounds, we can't fight like this! All units, withdraw!</td><td>弾がない、これじゃ戦えない。全機、撤退だ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>thanks</b>  <span class="ctx">code: bark_repeat_test, other_wing, pilot_radio, radio, story_deaths · story: 1 lines (thanks_0{n})</span></td></tr>
+<tr><td class="id">thanks.a</td><td></td><td>Thanks... I owe you one!</td><td>助かった…。恩に着る！</td><td class="tag">[relieved]</td></tr>
+<tr><td class="id">thanks.b</td><td>joker</td><td>My hero! Drinks are on me!</td><td>命の恩人。一杯おごる！</td><td class="tag"></td></tr>
+<tr><td class="id">thanks.c</td><td>nervous</td><td>Th-thank you... I thought I was dead...</td><td>あ、ありがとう…死ぬかと思った！</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">thanks.d</td><td>hothead</td><td>Took you long enough! ...Thanks.</td><td>遅いよ。…でも、ありがと。</td><td class="tag">[relieved]</td></tr>
+<tr><td class="id">thanks.e</td><td>grim, steady</td><td>Thanks. I owe you.</td><td>助かった。借りだ。</td><td class="tag">[relieved]</td></tr>
+<tr><td class="id">thanks.f</td><td></td><td>That was too close... thank you!</td><td>危なかった…ありがとう！</td><td class="tag">[nervous]</td></tr>
+<tr class="cat"><td colspan="5"><b>through</b>  <span class="ctx">code: allies_ballistics, allies_state, bark_repeat_test, chat_hooks, debug_scenes +8 · story: 1 lines (through)</span></td></tr>
+<tr><td class="id">through.a</td><td></td><td>We're through! Everyone still with me?!</td><td>抜けた。全機、無事か！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">through.b</td><td></td><td>Out the other side! Everybody still here?!</td><td>抜けた。全員いるか！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">through.c</td><td>joker</td><td>Made it through! Somebody count my limbs!</td><td>抜けた。誰か私の手足、数えて！</td><td class="tag"></td></tr>
+<tr><td class="id">through.d</td><td>grim, steady</td><td>Through. Sound off.</td><td>突破。点呼。</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>tired</b>  <span class="ctx">code: bark_repeat_test, pilot_radio · story: 1 lines (op_tired_03)</span></td></tr>
+<tr><td class="id">tired.a</td><td></td><td>My hands won't stop shaking...</td><td>手の震えが止まらない！</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">tired.b</td><td></td><td>My eyes keep closing... somebody talk to me.</td><td>目が閉じそうだ…誰か、話しかけて。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">tired.c</td><td></td><td>I can't feel my fingers on the stick.</td><td>操縦桿の指の感覚が、ない。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">tired.d</td><td>grim, steady</td><td>Third sortie this week. The machine's holding up better than I am.</td><td>今週三回目の出撃。機体の方が、私よりまだマシだ。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">tired.e</td><td>nervous, joker</td><td>How long have we been out here? Feels like days.</td><td>どれくらい飛んでる？何日も経った気がする。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>wake</b>  <span class="ctx">code: civ_traffic, evac, evac_pressure, intro, pilot_radio +7 · story: 2 lines (op_wake_02, st_sj_03_beams)</span></td></tr>
+<tr><td class="id">wake.a</td><td></td><td>Movement ahead! The next herd's on the move!</td><td>前方に動き。次の群れが動き出した！</td><td class="tag"></td></tr>
+<tr class="cat"><td colspan="5"><b>warning</b>  <span class="ctx">code: bark_repeat_test, bug_note_test, cockpit_audio, cockpit_baked, cockpit_dress +5 · story: 11 lines (st_sx_01_hl, st_sx_01_fort, st_sd_01_lasers…)</span></td></tr>
+<tr><td class="id">warning.a</td><td></td><td>Down! Down! DOWN!</td><td>下げろ。下げろ。下げろ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">warning.b</td><td></td><td>Get down! Get DOWN!</td><td>下がれ。高度を下げろ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">warning.c</td><td></td><td>Too high! Drop, drop, DROP!</td><td>高すぎる。降りろ、降りろぉ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">warning.d</td><td>nervous, joker</td><td>Down, down— please get down!</td><td>下げて、下げて——お願い下げて！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">warning.e</td><td>grim, steady, hothead</td><td>Altitude! Hug the dirt, now!</td><td>高度。地面に張りつけ、今すぐ！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>wd_clean</b>  <span class="ctx">story: 1 lines (st_sj_wd_0{n}_clean)</span></td></tr>
+<tr><td class="id">wd_clean.b</td><td></td><td>All of us, still breathing. ...Today, that's enough.</td><td>全員、生きてる。…今日は、それで十分だ。</td><td class="tag">[exhausted]</td></tr>
+<tr><td class="id">wd_clean.c</td><td></td><td>Nobody missing... feels like a lie. Don't get used to it.</td><td>誰も欠けてない…嘘みたいだ。慣れるなよ、こんなの。</td><td class="tag">[nervous]</td></tr>
+<tr><td class="id">wd_clean.a</td><td></td><td>Everyone's still here. ...First thing back, something hot to eat.</td><td>みんな、ちゃんといる。…帰ったら、まず温かいもの食べよう。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>wd_loss</b>  <span class="ctx">story: 1 lines (st_sj_wd_0{n}_loss)</span></td></tr>
+<tr><td class="id">wd_loss.a</td><td></td><td>...It's too quiet. They were right there a minute ago.</td><td>…静かすぎる。さっきまで、あそこにいたのに。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>wd_named</b>  <span class="ctx">code: story_sortie</span></td></tr>
+<tr><td class="id">wd_named.a</td><td></td><td>we're going home now. Come home with us. ...I'm sorry.</td><td>…帰るよ。一緒に、帰ろう。…ごめんね。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>wd_withdraw</b>  <span class="ctx">story: 1 lines (st_sj_wd_0{n}_withdraw)</span></td></tr>
+<tr><td class="id">wd_withdraw.a</td><td></td><td>So we just run home. ...Next time. Next time, for sure.</td><td>逃げ帰るだけか。…次は、必ず。</td><td class="tag">[exhausted]</td></tr>
+<tr class="cat"><td colspan="5"><b>weapons_hold</b>  <span class="ctx">code: bug_note · story: 1 lines (weapons_hold_01)</span></td></tr>
+<tr><td class="id">weapons_hold.a</td><td></td><td>Weapons hold! Nobody fires till I say!</td><td>射撃待て。命令あるまで撃つな。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>wingdown</b> <span class="loud">LOUD</span> <span class="ctx">code: bark_repeat_test, pilot_radio</span></td></tr>
+<tr><td class="id">wingdown.a</td><td></td><td>...I'll make them pay. Every last one!</td><td>…仇は取る。一匹残らずだ！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">wingdown.b</td><td></td><td>They'll pay for that! I swear it!</td><td>この借りは、必ず返す！</td><td class="tag">[shouting]</td></tr>
+<tr><td class="id">wingdown.c</td><td>steady</td><td>...Close the gap. We keep fighting.</td><td>…穴を埋めろ。戦い続けるぞ。</td><td class="tag">[calm]</td></tr>
+<tr><td class="id">wingdown.d</td><td>nervous</td><td>I can't... I can't lose anyone else...</td><td>もう…もう誰も失いたくない！</td><td class="tag">[crying]</td></tr>
+<tr><td class="id">wingdown.e</td><td>joker, hothead</td><td>That was my friend... that was my FRIEND!</td><td>あいつは友達だったんだ…友達だったんだよ！</td><td class="tag">[angry]</td></tr>
+<tr class="cat"><td colspan="5"><b>wrecks</b>  <span class="ctx">code: drift_cavern, hive_site, main_debug, operation, pilot_radio · story: 1 lines (lj_02_wrecks)</span></td></tr>
+<tr><td class="id">wrecks.a</td><td></td><td>Friendly machines... over there. ...Low. Stay lower.</td><td>友軍機だ…あそこに。…低く。もっと低く。</td><td class="tag">[calm]</td></tr>
+<tr class="cat"><td colspan="5"><b>x_jump</b>  <span class="ctx">code: bark_repeat_test, pilot_radio, radio_gating_test</span></td></tr>
+<tr><td class="id">x_jump.a</td><td></td><td>Jump unit's hit! I'm losing thrust!</td><td>跳躍ユニット被弾。推力が落ちてる！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">x_jump.b</td><td>nervous</td><td>My jump unit— it's gone! I'm drifting!</td><td>跳躍ユニットが——やられた。機体が流される！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">x_jump.c</td><td>hothead</td><td>They got a jump unit! Fine, one's enough!</td><td>跳躍ユニットをやられた。片方で十分だ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">x_jump.d</td><td>grim, steady</td><td>Lost a jump unit. Half thrust. I'll keep up.</td><td>跳躍ユニット片側喪失。推力半分。ついていく。</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">x_jump.e</td><td>joker</td><td>Half my jump units just left early!</td><td>跳躍ユニットが片方、早退しました！</td><td class="tag">[tense]</td></tr>
+<tr class="cat"><td colspan="5"><b>x_surround</b>  <span class="ctx">code: bark_repeat_test, pilot_radio, radio_gating_test</span></td></tr>
+<tr><td class="id">x_surround.a</td><td></td><td>They're all around me! I'm surrounded!</td><td>周り中にいる。囲まれた！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">x_surround.b</td><td>nervous</td><td>Too many— they're everywhere— help me!</td><td>多すぎる——どこにでも——助けて！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">x_surround.c</td><td>hothead</td><td>Surrounded! Come on, then! Come and get me!</td><td>囲まれた。上等だ、かかってこい！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">x_surround.d</td><td>grim, steady</td><td>I'm boxed in! I need a gap, now!</td><td>包囲された。突破口をくれ、今すぐ！</td><td class="tag">[tense]</td></tr>
+<tr><td class="id">x_surround.e</td><td>joker</td><td>Uh, everyone? I'm very popular right now! Help!</td><td>えーと、みんな？今すごくモテてる。助けて！</td><td class="tag">[tense]</td></tr>
+</tbody></table>

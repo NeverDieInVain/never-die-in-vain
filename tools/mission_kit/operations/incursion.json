@@ -1,0 +1,392 @@
+{
+	"_doc": "GAME OPERATIONS sheet for INCURSION: KUNIHARA on KUNIHARA, at seed 1 and grade C (see OPERATIONS.md). Ids are for \"seed\": 1.",
+	"base": "incursion",
+	"beats": [
+		"start_farp",
+		"start_farp_go",
+		"city_in",
+		"city_two",
+		"city_last",
+		"city_done",
+		"rtb_home",
+		"rtb_end",
+		"rtb_abort"
+	],
+	"changes": {
+		"active_cap": {
+			"max": 2000,
+			"min": 320
+		},
+		"endless": [
+			true,
+			false
+		],
+		"hold_s": {
+			"max": 3600.0,
+			"min": 300.0,
+			"usual": 900.0
+		},
+		"insertion": [
+			"orbital"
+		],
+		"kill_goal": {
+			"max": 99,
+			"min": 1
+		},
+		"no_end": [
+			true,
+			false
+		],
+		"pvp": [
+			"teams",
+			"ffa"
+		],
+		"respawns": {
+			"max": 99,
+			"min": 1,
+			"unlimited": -1
+		},
+		"scale_players": {
+			"max": 8,
+			"min": 1
+		},
+		"squad_style": [
+			"close",
+			"mid",
+			"ranged"
+		],
+		"takeover": [
+			true,
+			false
+		],
+		"time_of_day": [
+			"dawn",
+			"day",
+			"dusk",
+			"night"
+		],
+		"wave_destroyer": {
+			"max": 0.6,
+			"min": 0.0
+		},
+		"wave_gap": {
+			"max": 2.0,
+			"min": 0.5
+		},
+		"wave_grappler": {
+			"max": 0.6,
+			"min": 0.0
+		},
+		"wave_size": {
+			"max": 2.0,
+			"min": 0.5
+		},
+		"wave_spread": {
+			"max": 3.0,
+			"min": 0.4
+		},
+		"wave_tank": {
+			"max": 1.0,
+			"min": 0.0
+		},
+		"wave_warrior": {
+			"max": 0.6,
+			"min": 0.0
+		},
+		"weather": [
+			"clear",
+			"overcast",
+			"rain",
+			"storm",
+			"dusk",
+			"dusk_rain",
+			"fog"
+		]
+	},
+	"fight_beat": "city_in",
+	"flight_start": [
+		-1120,
+		8700
+	],
+	"front": {
+		"beta_come_from": "north",
+		"home": [
+			-300,
+			14500
+		],
+		"line": [
+			150,
+			1500
+		],
+		"safe_side": "south"
+	},
+	"grade": "C",
+	"groups": [
+		"city"
+	],
+	"pace_during": {
+		"early": [
+			"GO NORTH TO KUNIHARA"
+		],
+		"last_north_east": [
+			"CLEAR KUNIHARA"
+		],
+		"last_north_west": [],
+		"last_three": [],
+		"one": [
+			"CLEAR KUNIHARA"
+		],
+		"three": [],
+		"two_east": [
+			"CLEAR KUNIHARA"
+		],
+		"two_west": []
+	},
+	"paces": [
+		"early",
+		"one",
+		"two_east",
+		"two_west",
+		"three",
+		"last_north_east",
+		"last_north_west",
+		"last_three"
+	],
+	"places": [
+		{
+			"at": [
+				-7250,
+				5450
+			],
+			"kind": "town",
+			"name": "SAWANO",
+			"r": 360
+		},
+		{
+			"at": [
+				7200,
+				8150
+			],
+			"kind": "town",
+			"name": "OKUBO",
+			"r": 340
+		},
+		{
+			"at": [
+				150,
+				1500
+			],
+			"kind": "city",
+			"name": "KUNIHARA",
+			"r": 1321
+		},
+		{
+			"at": [
+				7300,
+				-900
+			],
+			"kind": "city",
+			"name": "HIGASHIDAI",
+			"r": 726
+		},
+		{
+			"at": [
+				-6300,
+				-7000
+			],
+			"kind": "city",
+			"name": "MIDORIGAOKA",
+			"r": 653
+		},
+		{
+			"at": [
+				-300,
+				14500
+			],
+			"kind": "waypoint",
+			"name": "pad"
+		},
+		{
+			"at": [
+				-300,
+				14500
+			],
+			"kind": "waypoint",
+			"name": "start_1"
+		},
+		{
+			"at": [
+				-2980,
+				900
+			],
+			"kind": "waypoint",
+			"name": "overwatch_west"
+		},
+		{
+			"at": [
+				6100,
+				-300
+			],
+			"kind": "waypoint",
+			"name": "overwatch_bench"
+		},
+		{
+			"at": [
+				1500,
+				15200
+			],
+			"kind": "waypoint",
+			"name": "extract_1"
+		}
+	],
+	"seed": 1,
+	"units": [
+		{
+			"at": [
+				900,
+				13300
+			],
+			"count": 6,
+			"face": 0,
+			"id": "ally:battery_guns",
+			"kind": "ally",
+			"locked": false,
+			"orders": "silent",
+			"type": "spg"
+		},
+		{
+			"at": [
+				248,
+				2102
+			],
+			"count": 4,
+			"face": 0,
+			"id": "ally:city_tanks",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "mbt"
+		},
+		{
+			"at": [
+				-900,
+				3900
+			],
+			"count": 2,
+			"face": 0,
+			"id": "ally:city_ifv",
+			"kind": "ally",
+			"locked": false,
+			"orders": "hold",
+			"type": "ifv"
+		},
+		{
+			"at": [
+				-450,
+				900
+			],
+			"count": 86,
+			"id": "herd:0",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				650,
+				800
+			],
+			"count": 86,
+			"id": "herd:1",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				150,
+				1650
+			],
+			"count": 81,
+			"id": "herd:2",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-60,
+				520
+			],
+			"count": 56,
+			"id": "herd:3",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				520,
+				1080
+			],
+			"count": 50,
+			"id": "herd:4",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				-620,
+				1380
+			],
+			"count": 52,
+			"id": "herd:5",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				1010,
+				1420
+			],
+			"count": 46,
+			"id": "herd:6",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		},
+		{
+			"at": [
+				60,
+				1330
+			],
+			"count": 50,
+			"id": "herd:7",
+			"kind": "herd",
+			"locked": true,
+			"mix": "mixed"
+		}
+	],
+	"voiced_lines": [
+		"st_in_cp_launch",
+		"st_in_01_launch",
+		"me_copy",
+		"st_in_02_city",
+		"st_in_03_city",
+		"st_in_01_ceiling",
+		"st_in_01_in",
+		"st_in_cp_north",
+		"st_in_cp_east",
+		"st_in_01_two",
+		"st_in_cp_closed",
+		"st_in_01_closed",
+		"st_in_cp_done",
+		"st_in_03_done",
+		"st_sj_01_rtb",
+		"st_in_cp_abort",
+		"st_in_03_abort"
+	],
+	"zone": "kunihara"
+}

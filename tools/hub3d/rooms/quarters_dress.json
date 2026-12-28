@@ -1,0 +1,239 @@
+{
+ "about": "The QUARTERS corridor dressed (the Developer: 'rearrange boring rooms like the dorm area', 'nice lived in spaces not just boxes'); GPT's decorating plan in docs/media/rooms3d/quarters/rearrange/plan.md. tools/hub3d/dress.py.",
+ "models": "rooms/quarters_dress_models.py",
+ "picture": "assets/lounge/quarters_dressed.png",
+ "style_ref": [
+  600,
+  715,
+  360,
+  128
+ ],
+ "move": {
+  "rug_n": {
+   "to": [
+    646,
+    664
+   ],
+   "rot": 7
+  }
+ },
+ "remove": [
+  "crates_n",
+  "plant_n",
+  "cabinet_w"
+ ],
+ "new": [
+  {
+   "name": "card_game",
+   "model": "footlocker_game",
+   "at": [
+    640,
+    640
+   ],
+   "rot": 7,
+   "set": "card_game",
+   "prompt": "the battered olive-green footlocker in the middle is used as a card table: worn paint with scuffed corners, steel latches, rope handles; on its lid a card game interrupted mid-hand (scattered white playing cards, a discard pile), a blue and a red enamel mug, a score pad with a pencil, a half-built grey mech model kit next to its plastic sprue"
+  },
+  {
+   "name": "stool_w",
+   "model": "stool",
+   "at": [
+    578,
+    630
+   ],
+   "rot": 0,
+   "set": "card_game",
+   "params": {
+    "jacket": true
+   },
+   "prompt": "a dented steel stool west of the footlocker with a canvas seat pad, a navy uniform jacket slung over it and hanging down"
+  },
+  {
+   "name": "stool_e",
+   "model": "stool",
+   "at": [
+    705,
+    656
+   ],
+   "rot": 0,
+   "set": "card_game",
+   "prompt": "a dented steel stool east of the footlocker, a worn canvas seat pad"
+  },
+  {
+   "name": "laundry",
+   "model": "laundry",
+   "at": [
+    196,
+    670
+   ],
+   "rot": 0,
+   "set": "laundry",
+   "prompt": "laundry waiting outside the washroom: a pale blue plastic basket heaped with crumpled clothes (a navy shirt on top), a stuffed canvas wash bag tied with a drawstring, an orange detergent tin, two rolled socks on the floor, and a steel folding chair stacked with neatly folded white and pale towels with an olive uniform jacket hung over its back"
+  },
+  {
+   "name": "drying_rack",
+   "model": "drying_rack",
+   "at": [
+    960,
+    612
+   ],
+   "rot": -4,
+   "set": "drying_rack",
+   "prompt": "a folding steel clothes-drying rack with an olive flight suit, a white T-shirt and a red towel hung over its rails, socks pegged out along the lower rail, an empty pale blue laundry basket underneath"
+  },
+  {
+   "name": "tea_corner",
+   "model": "tea_corner",
+   "on_prop": "crates_s",
+   "at": [
+    884,
+    778
+   ],
+   "over": true,
+   "set": "crates_s",
+   "prompt": "an improvised tea station on top of the two green supply crates: a white electric kettle on its base, three mismatched mugs (red, yellow, white), two tea tins, two instant-noodle cups, a jar of spoons, a blue thermos, and a small brown transistor radio with an antenna whose black cable trails down over the crate's side"
+  },
+  {
+   "name": "blanket",
+   "model": "folded_blanket",
+   "on_prop": "bench_e",
+   "at": [
+    1058,
+    788
+   ],
+   "over": true,
+   "set": "bench_e",
+   "prompt": "a folded rust-red wool blanket left on the east end of the red bench, a paperback on top of it"
+  },
+  {
+   "name": "kit_bench",
+   "model": "kit_bench",
+   "on_prop": "bench_w",
+   "at": [
+    236,
+    784
+   ],
+   "over": true,
+   "set": "bench_w",
+   "prompt": "kit cleaning on the west end of the red bench: a white flight helmet with a dark visor, a black boot-polish tin and a wooden brush, a cream cleaning rag, a pair of brown gloves"
+  },
+  {
+   "name": "boots_bench",
+   "model": "boots",
+   "at": [
+    296,
+    748
+   ],
+   "rot": 10,
+   "set": "bench_w",
+   "prompt": "a pair of black combat boots on the floor in front of the bench, one standing, one tipped over with its laces loose"
+  },
+  {
+   "name": "magazines",
+   "model": "magazine_crate",
+   "at": [
+    590,
+    744
+   ],
+   "rot": -10,
+   "set": "magazines",
+   "prompt": "a small wooden crate full of old magazines and comics with colourful covers, a few fanned out on top, one lying open on the floor beside it"
+  },
+  {
+   "name": "nook_table",
+   "model": "nook_table",
+   "at": [
+    1286,
+    488
+   ],
+   "rot": 4,
+   "set": "nook",
+   "prompt": "an olive ammo crate used as a little side table on the rug: a yellow mug, a dog-eared red paperback, black headphones, a small music player, a candle in a jar giving a warm glow"
+  },
+  {
+   "name": "guitar",
+   "model": "guitar",
+   "at": [
+    1424,
+    452
+   ],
+   "rot": -30,
+   "set": "nook",
+   "prompt": "an acoustic guitar in warm honey-coloured wood leaning against the wall in the corner by the bench, a red strap hanging from it"
+  },
+  {
+   "name": "boots_door3",
+   "model": "boots",
+   "at": [
+    548,
+    386
+   ],
+   "rot": -15,
+   "set": "boots_door3",
+   "prompt": "a pair of black combat boots left outside the door, one tipped over"
+  },
+  {
+   "name": "cutting_door7",
+   "model": "cutting",
+   "at": [
+    1100,
+    384
+   ],
+   "rot": 0,
+   "set": "cutting_door7",
+   "params": {
+    "pot": [
+     0.6,
+     0.62,
+     0.66
+    ]
+   },
+   "prompt": "a small leafy green cutting someone is raising in a dented grey tin can pot, a plastic watering bottle beside it"
+  },
+  {
+   "name": "reading_chair",
+   "model": "armchair",
+   "at": [
+    400,
+    598
+   ],
+   "rot": -20,
+   "set": "reading_chair",
+   "prompt": "a sagging second-hand armchair in faded green corduroy, worn shiny on the arms, a knitted mustard throw over its right arm; beside it a standing lamp with a warm cream fabric shade glowing softly, a small stack of books on the floor and a pair of brown slippers kicked off in front"
+  },
+  {
+   "name": "parcel_trolley",
+   "model": "parcel_trolley",
+   "at": [
+    800,
+    500
+   ],
+   "rot": 6,
+   "set": "parcel_trolley",
+   "prompt": "a low steel mail trolley heaped with parcels from home wrapped in brown paper and string with colourful stamps, one box torn open with snacks and a handwritten letter sticking out, a canvas mail sack slumped at its end"
+  },
+  {
+   "name": "fitness",
+   "model": "fitness",
+   "at": [
+    1120,
+    655
+   ],
+   "rot": 90,
+   "set": "fitness",
+   "prompt": "a well-used blue exercise mat on the floor with a pair of black dumbbells, a black kettlebell, a red skipping rope coiled on it, a water bottle and a white towel"
+  },
+  {
+   "name": "boot_rack",
+   "model": "boot_rack",
+   "at": [
+    124,
+    470
+   ],
+   "rot": 0,
+   "set": "boot_rack",
+   "prompt": "a long low steel boot cabinet against the west wall: two open shelves crammed with black combat boots, white trainers and brown shoes, a folded white towel, a tin of boot polish and a pair of blue flip-flops on top, a wash bag hanging off its end"
+  }
+ ],
+ "scale": 1.8
+}

@@ -1,0 +1,707 @@
+{
+ "stage": "town",
+ "id": "large",
+ "name": "THE BIG TOWN",
+ "about": "Shiomi behind the wall: ~15,000 people, sent down to the public shelters as the sirens start. The wall has held every landing so far; the flight holds it where each wave hits.",
+ "town": "large",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "@front"
+ },
+ "facts": [
+  {
+   "en": "TOWN: SHIOMI",
+   "ja": "対象：潮見",
+   "when": "brief"
+  },
+  {
+   "en": "CIVILIANS: ~15,000 IN TOWN",
+   "ja": "市民：約15000名",
+   "when": "brief"
+  },
+  {
+   "en": "THE WALL HAS HELD EVERY LANDING SO FAR",
+   "ja": "防潮壁はこれまで全ての上陸を退けた",
+   "when": "brief"
+  }
+ ],
+ "evac": {
+  "siren": "evac_siren_classic",
+  "civilians": 15000,
+  "mix": [
+   "bus",
+   "bus",
+   "evac_truck",
+   "bus"
+  ],
+  "waiting0": 0.0,
+  "duration": 360.0,
+  "convoys_max": 6,
+  "plain": true,
+  "shelters": true,
+  "stops": true,
+  "voices": "res://data/town_voices.json",
+  "traffic": {
+   "cap": 28,
+   "kinds": [
+    "civ_qc_basic_w",
+    "civ_qc_basic_s",
+    "civ_qc_basic_n",
+    "civ_qc_hatch_r",
+    "civ_qc_hatch_g",
+    "civ_qc_tall_w",
+    "civ_qc_tall_b",
+    "civ_qc_taxi",
+    "civ_sedan_w",
+    "civ_kei_w",
+    "civ_van_w"
+   ],
+   "route": [
+    [
+     56,
+     -7500
+    ],
+    [
+     19,
+     -6600
+    ],
+    [
+     -9,
+     -5200
+    ],
+    [
+     59,
+     -3000
+    ],
+    [
+     333,
+     0
+    ],
+    [
+     550,
+     3000
+    ]
+   ]
+  }
+ },
+ "briefing": [
+  {
+   "line": "sw_b_town",
+   "title": "SHIOMI - ~15,000 CIVILIANS BEHIND THE WALL",
+   "chip": 1,
+   "params": [
+    "CIVILIANS"
+   ],
+   "cam": {
+    "fit": [
+     "role:town.c",
+     "role:town.exit",
+     "role:town.axes.main.near"
+    ],
+    "pad": 600
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": "role:town.muster",
+     "kind": "cp",
+     "label": "{town_name}: EVACUATION",
+     "keep": true
+    },
+    {
+     "t": "route",
+     "id": "evac_road",
+     "pts": "role:town.routes.main",
+     "col": "cyan",
+     "label": "THE ROAD OUT",
+     "label_at": 2,
+     "secs": 2.0,
+     "keep": true
+    },
+    {
+     "t": "mark",
+     "at": "role:town.exit",
+     "kind": "rally",
+     "label": "SAFE BEHIND THE LINE",
+     "keep": true
+    }
+   ]
+  }
+ ],
+ "params": [
+  [
+   "CIVILIANS",
+   "~15,000 civilians in Shiomi's underground shelters behind the wall; the buses and the expressway south are the way out if it ever comes to that"
+  ]
+ ],
+ "beats": [
+  {
+   "id": "town_arrive",
+   "objective": "ON TO THE WALL",
+   "key": "FOLLOW TAKA-1 - LAND ON THE WALKWAY",
+   "waypoint": "@front",
+   "no_mark": true,
+   "pilot": "follow",
+   "director": "town",
+   "start": "@prev_exit",
+   "start_heading": "@front",
+   "lead": {
+    "mode": "plan",
+    "to": "@front",
+    "speed": 120.0,
+    "agl": 20.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "convoy_call"
+    ],
+    [
+     0.0,
+     "wall_breakable",
+     false
+    ],
+    [
+     0.0,
+     "ow_hold",
+     false
+    ],
+    [
+     16.0,
+     "say",
+     "st_sw_01_on_wall"
+    ]
+   ],
+   "until": {
+    "arrive": 300.0,
+    "t": 90.0
+   },
+   "next": "town_hold"
+  },
+  {
+   "id": "town_hold",
+   "objective": "HOLD THE WALL",
+   "key": "GET BEHIND THE DESTROYER-CLASS",
+   "waypoint": "@front",
+   "no_mark": true,
+   "pilot": "fight",
+   "director": "town",
+   "start": "role:town.wall",
+   "start_heading": "@front",
+   "lead": {
+    "mode": "plan",
+    "to": "@front",
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "music",
+     "res://audio/lounge_music/NDIV-Battle3.mp3",
+     0.0,
+     0.0,
+     171.4,
+     -2.0,
+     6.0
+    ],
+    [
+     0.0,
+     "convoy_call"
+    ],
+    [
+     0.0,
+     "wall_breakable",
+     false
+    ],
+    [
+     0.0,
+     "ow_mode",
+     "flank"
+    ],
+    [
+     0.0,
+     "fleet_fire",
+     true
+    ],
+    [
+     2.0,
+     "army_net",
+     "army"
+    ],
+    [
+     4.0,
+     "say",
+     "st_sw_bat_fire"
+    ],
+    [
+     15.0,
+     "say",
+     "st_sw_01_fleet"
+    ],
+    [
+     45.0,
+     "say",
+     "st_sw_bat_rockets"
+    ],
+    [
+     90.0,
+     "fort_keep",
+     2,
+     45.0
+    ],
+    [
+     230.0,
+     "fort_keep",
+     3,
+     35.0
+    ],
+    [
+     440.0,
+     "say",
+     "st_sw_bat_reload"
+    ]
+   ],
+   "until": {
+    "t": 480.0,
+    "breach_to": "town_breach"
+   },
+   "next": "town_surge"
+  },
+  {
+   "id": "town_surge",
+   "objective": "HOLD THE WALL",
+   "key": "THEY'RE ALL COMING - HOLD",
+   "waypoint": "@front",
+   "no_mark": true,
+   "pilot": "fight",
+   "director": "surge",
+   "start": "role:town.wall",
+   "start_heading": "@front",
+   "lead": {
+    "mode": "plan",
+    "to": "@front",
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "convoy_call"
+    ],
+    [
+     0.0,
+     "ow_hold",
+     false
+    ],
+    [
+     0.0,
+     "ow_mode",
+     "hunt"
+    ],
+    [
+     0.0,
+     "fleet_fire",
+     true
+    ],
+    [
+     0.0,
+     "army_net",
+     "army"
+    ],
+    [
+     0.0,
+     "fort_go",
+     "",
+     1,
+     true
+    ],
+    [
+     0.0,
+     "fort_keep",
+     3,
+     40.0
+    ],
+    [
+     0.5,
+     "urgent",
+     "st_sw_cp_surge"
+    ],
+    [
+     8.0,
+     "say",
+     "st_sw_01_surge"
+    ],
+    [
+     10.0,
+     "evac_when",
+     2,
+     0.4,
+     60.0,
+     [
+      [
+       0.0,
+       "evac_start"
+      ],
+      [
+       0.0,
+       "evac_alerts",
+       true
+      ],
+      [
+       0.2,
+       "evac_cam",
+       "muster",
+       "EVAC CONTROL - SHIOMI",
+       "THE WALL IS FAILING - THE SHELTERS ARE OPENING"
+      ],
+      [
+       3.0,
+       "urgent",
+       "st_sw_ev_start"
+      ],
+      [
+       20.0,
+       "civ_cars",
+       6
+      ],
+      [
+       32.0,
+       "say",
+       "st_sw_cp_hold"
+      ]
+     ]
+    ],
+    [
+     20.0,
+     "fort_keep",
+     4,
+     35.0
+    ],
+    [
+     25.0,
+     "ally_spawn",
+     "a10"
+    ],
+    [
+     27.0,
+     "urgent",
+     "st_sw_cp_a10"
+    ],
+    [
+     36.0,
+     "say",
+     "st_sw_01_a10"
+    ],
+    [
+     60.0,
+     "fleet_aim",
+     "forts",
+     [
+      0,
+      -10500
+     ],
+     5000.0
+    ],
+    [
+     60.0,
+     "fort_keep",
+     5,
+     30.0
+    ],
+    [
+     61.0,
+     "say",
+     "st_sw_cp_fleet_forts"
+    ],
+    [
+     90.0,
+     "heavy_go",
+     6.0
+    ],
+    [
+     120.0,
+     "wall_breakable",
+     true
+    ],
+    [
+     120.0,
+     "fleet_aim",
+     "forts",
+     [
+      0,
+      -10000
+     ],
+     5000.0
+    ],
+    [
+     140.0,
+     "fort_keep",
+     6,
+     25.0
+    ],
+    [
+     180.0,
+     "fleet_aim",
+     "forts",
+     [
+      0,
+      -9800
+     ],
+     5000.0
+    ],
+    [
+     210.0,
+     "say",
+     "st_sw_bat_out"
+    ],
+    [
+     240.0,
+     "fleet_aim",
+     "forts",
+     [
+      0,
+      -9600
+     ],
+     5000.0
+    ],
+    [
+     300.0,
+     "breach_force",
+     "@front"
+    ]
+   ],
+   "until": {
+    "breach_to": "town_breach",
+    "t": 330.0
+   },
+   "next": "town_breach"
+  },
+  {
+   "id": "town_breach",
+   "objective": "THEY'RE THROUGH - INTO THE CITY",
+   "key": "KEEP THEM OFF THE PEOPLE",
+   "waypoint": "sw_breach",
+   "marker_label": "THE BREACH",
+   "pilot": "fight",
+   "director": "city",
+   "start": "role:town.wall",
+   "start_heading": "sw_city",
+   "line_posts": false,
+   "lead": {
+    "mode": "plan",
+    "to": "sw_city",
+    "speed": 120.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "evac_start"
+    ],
+    [
+     0.0,
+     "evac_alerts",
+     true
+    ],
+    [
+     0.0,
+     "ow_hold",
+     false
+    ],
+    [
+     0.0,
+     "frame_all",
+     false
+    ],
+    [
+     0.0,
+     "breach_force",
+     "@front"
+    ],
+    [
+     0.0,
+     "ow_mode",
+     "hunt"
+    ],
+    [
+     0.0,
+     "fleet_fire",
+     true
+    ],
+    [
+     0.0,
+     "army_net",
+     "army"
+    ],
+    [
+     0.0,
+     "fleet_aim",
+     [
+      [
+       -900,
+       -9500
+      ],
+      [
+       0,
+       -9620
+      ],
+      [
+       900,
+       -9500
+      ],
+      [
+       -1900,
+       -9760
+      ],
+      [
+       1900,
+       -9760
+      ],
+      [
+       0,
+       -9880
+      ]
+     ]
+    ],
+    [
+     0.0,
+     "fort_keep",
+     7,
+     20.0
+    ],
+    [
+     0.0,
+     "music",
+     "res://audio/music/siege_pulse.mp3",
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5
+    ],
+    [
+     0.0,
+     "music_swell",
+     3.0,
+     8.0
+    ],
+    [
+     0.2,
+     "evac_cam",
+     "muster",
+     "EVAC CONTROL - SHIOMI",
+     "THE WALL IS BREACHED"
+    ],
+    [
+     0.2,
+     "pour"
+    ],
+    [
+     0.2,
+     "raze",
+     6000.0
+    ],
+    [
+     3.5,
+     "music_after",
+     "res://audio/music/ndiv_city_is_breached.mp3",
+     0.0,
+     0.0,
+     152.7,
+     0.0,
+     0.5
+    ],
+    [
+     12.5,
+     "urgent",
+     "st_sw_cp_breach"
+    ],
+    [
+     18.0,
+     "overrun"
+    ],
+    [
+     20.0,
+     "civ_cars",
+     6
+    ],
+    [
+     20.5,
+     "urgent",
+     "st_sw_cp_city"
+    ],
+    [
+     26.5,
+     "say",
+     "st_sw_01_city"
+    ],
+    [
+     40.0,
+     "breach_force",
+     "@front",
+     true
+    ],
+    [
+     45.0,
+     "fort_keep",
+     9,
+     18.0
+    ],
+    [
+     75.0,
+     "breach_force",
+     "@front",
+     true
+    ],
+    [
+     90.0,
+     "civ_cars",
+     6
+    ],
+    [
+     105.0,
+     "fort_keep",
+     11,
+     15.0
+    ],
+    [
+     110.0,
+     "breach_force",
+     "@front",
+     true
+    ],
+    [
+     120.0,
+     "fort_keep",
+     13,
+     12.0
+    ]
+   ],
+   "until": {
+    "wall_lost": 6,
+    "wall_lost_after": 140.9,
+    "town_empty": true,
+    "t": 140.9
+   },
+   "next": "@next"
+  }
+ ],
+ "points": {
+  "sw_breach": [
+   0,
+   -8530
+  ],
+  "sw_city": [
+   600,
+   -7400
+  ]
+ }
+}

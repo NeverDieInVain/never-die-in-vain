@@ -1,0 +1,100 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_nap. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "stage": "Warm air. A voice going on, kindly, a long way off. Somebody is laughing, and you have a nasty feeling that it's about you."
+  },
+  {
+   "who": "yashiro",
+   "en": "...and that is why the first landing changed everything. Good morning. I'm so glad you could join us.",
+   "ja": "……というわけで、最初の着陸ユニットがすべてを変えたんです。おはようございます。来てくれて本当に嬉しいわ。",
+   "vo": "i2_nap_01"
+  },
+  {
+   "who": "kogarashi",
+   "en": "Ahaha! Look at the desk! It's left a line right across their face!",
+   "ja": "あはははっ！ 見て見て、ほっぺたに机の跡がついてる！",
+   "vo": "i2_nap_02",
+   "say": "あはははっ！ 見て見て、ほっぺたにつくえの跡がついてる！"
+  },
+  {
+   "who": "hayabusa",
+   "en": "Oh, don't wake them, Lieutenant, they were having such a lovely time. I think they were dreaming about passing this course.",
+   "ja": "あーあ、起こしちゃダメですよ中尉。せっかくいい夢見てたのに。きっとこの課程に合格する夢ですよ。",
+   "vo": "i2_nap_03"
+  },
+  {
+   "who": "shirasagi",
+   "en": "How refreshing. Most people wait until the second day before they stop trying.",
+   "ja": "新鮮ですわね。普通は二日目くらいまでは努力するふりをなさるものですけれど。",
+   "vo": "i2_nap_04",
+   "say": "新鮮ですわね。普通は二日目くらいまではどりょくするふりをなさるものですけれど。"
+  },
+  {
+   "who": "tsukikage",
+   "en": "You've got drool on your sleeve. No, the other one.",
+   "ja": "袖、よだれついてる。そっちじゃない、反対。",
+   "vo": "i2_nap_05"
+  },
+  {
+   "choice": [
+    {
+     "en": "I was resting my eyes.",
+     "then": [
+      {
+       "who": "kogarashi",
+       "en": "With your mouth open?",
+       "ja": "口を開けたまま？",
+       "vo": "i2_nap_r_01"
+      }
+     ],
+     "ja": "目を休めてただけです。",
+     "vo": "i2_me_03"
+    },
+    {
+     "en": "Did I miss anything good?",
+     "then": [
+      {
+       "who": "shirasagi",
+       "en": "Only the entire morning. I doubt you'd have noticed it.",
+       "ja": "午前中まるごと、ですわ。起きていても、お気づきにならなかったでしょうけれど。",
+       "vo": "i2_nap_r_02"
+      }
+     ],
+     "ja": "何か面白いこと、ありました？",
+     "vo": "i2_me_04"
+    },
+    {
+     "en": "(Wipe the other sleeve.)",
+     "then": [
+      {
+       "who": "ibuki",
+       "en": "It's all right, it happens to everybody. Well, it hasn't yet, but it could.",
+       "ja": "大丈夫、誰にでもあることだよ。まあ、まだ誰もやってないけど、これからあるかも。",
+       "vo": "i2_nap_r_03"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kagari",
+   "en": "That's enough, everyone. And you, sit up straight. We all get marked down together in this class, so you'd better not make a habit of it.",
+   "ja": "みんな、そのくらいにして。あなたも背筋を伸ばして。このクラスは連帯責任なんだから、癖にしないでよね。",
+   "vo": "i2_nap_06"
+  },
+  {
+   "who": "shigure",
+   "en": "It's... um... Kashgar. In case she asks you. That's all.",
+   "ja": "あの……カシュガルです。もし聞かれたら……それだけです。",
+   "vo": "i2_nap_07"
+  },
+  {
+   "who": "yashiro",
+   "en": "Thank you, Shigure, that was very helpful, and very audible. Since our new cadet has clearly done all this already, let's see what they remember. Stand up, please.",
+   "ja": "ありがとう時雨さん、とても親切で、とてもよく聞こえました。新しい訓練生はもう全部ご存知のようだから、覚えていることを聞かせてもらいましょう。立ってください。",
+   "vo": "i2_nap_08",
+   "say": "ありがとうしぐれさん、とても親切で、とてもよく聞こえました。新しいくんれんせいはもう全部ご存知のようだから、覚えていることを聞かせてもらいましょう。立ってください。"
+  }
+ ]
+}

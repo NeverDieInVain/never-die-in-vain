@@ -1,0 +1,355 @@
+{
+ "_doc": "Places by ROLE for the modular sorties on TAKANE (data/zones/takane.json). Written by tools/gen_takane.py (edit that and re-run it). BETA country behind the line: no front. cull: spots {id, name, at, high} and sectors {name, c, r} (SortieGen._cull_layout); strike: the horde's floor and THE RESUPPLY's drop sites (scripts/sortie_hunt.gd _strike_drop); start: the ways in over the south hills (airborne).",
+ "zone": "takane",
+ "open": {"start": [-1200, 8000], "heading": [-3600, 1900], "name": "THE SOUTH HILLS", "map": "TAKANE"},
+ "chaff_allowed": true,
+ "names": {
+  "basin_name": "THE BASIN",
+  "basin_name_ja": "盆地",
+  "horde_name": "THE NORTH FLOOR",
+  "horde_name_ja": "北の平地",
+  "kamioka_name": "KAMIOKA",
+  "nishihara_name": "NISHIHARA",
+  "front_name": "THE NORTH FLOOR",
+  "front_name_ja": "北の平地"
+ },
+ "start": {
+  "sw": {
+   "x": -8200.0,
+   "z": 15300.0,
+   "yaw": 10.0,
+   "ground": false,
+   "home": "sw",
+   "name": "THE SOUTH-WEST HILLS",
+   "name_ja": "南西の丘陵"
+  },
+  "s": {
+   "x": -1500.0,
+   "z": 15400.0,
+   "yaw": 0.0,
+   "ground": false,
+   "home": "s",
+   "name": "THE SOUTH HILLS",
+   "name_ja": "南の丘陵"
+  },
+  "se": {
+   "x": 6500.0,
+   "z": 15300.0,
+   "yaw": -10.0,
+   "ground": false,
+   "home": "se",
+   "name": "THE SOUTH-EAST HILLS",
+   "name_ja": "南東の丘陵"
+  }
+ },
+ "rtb": {
+  "sw": [
+   [
+    -7600,
+    12600
+   ]
+  ],
+  "s": [
+   [
+    -1800,
+    12800
+   ]
+  ],
+  "se": [
+   [
+    6000,
+    12600
+   ]
+  ]
+ },
+ "_rtb_doc": "The way home from the basin, over the south hills' crest (rtb.<start>.out reversed: the way in).",
+ "exit": {
+  "extract": [
+   -1500,
+   15400
+  ],
+  "safe_line": [
+   -1000,
+   1500
+  ],
+  "far": [
+   11500,
+   15400
+  ],
+  "far_name": "THE FAR EAST HILLS"
+ },
+ "battery": {
+  "guns": [
+   2400,
+   15900
+  ],
+  "rockets": [
+   5600,
+   15850
+  ],
+  "_doc": "the line's guns come up behind the south hills for the strike: the supply rockets' launchers and THE RESUPPLY's diversion"
+ },
+ "cull": {
+  "spots": [
+   {
+    "id": "atago",
+    "name": "ATAGO KNOLL",
+    "at": [
+     -500,
+     -5400
+    ],
+    "high": true
+   },
+   {
+    "id": "shiroyama",
+    "name": "SHIROYAMA KNOLL",
+    "at": [
+     -6200,
+     -2600
+    ],
+    "high": true
+   },
+   {
+    "id": "kameyama",
+    "name": "KAMEYAMA KNOLL",
+    "at": [
+     1200,
+     5200
+    ],
+    "high": true
+   },
+   {
+    "id": "hachiman",
+    "name": "HACHIMAN KNOLL",
+    "at": [
+     -8200,
+     6800
+    ],
+    "high": true
+   },
+   {
+    "id": "tsuka",
+    "name": "TSUKA KNOLL",
+    "at": [
+     3900,
+     9800
+    ],
+    "high": true
+   },
+   {
+    "id": "matsuo",
+    "name": "MATSUO KNOLL",
+    "at": [
+     -3400,
+     9300
+    ],
+    "high": true
+   },
+   {
+    "id": "takane_w",
+    "name": "TAKANE-YAMA'S WEST SHOULDER",
+    "at": [
+     3700,
+     -1200
+    ],
+    "high": true
+   },
+   {
+    "id": "uplands_e",
+    "name": "THE EAST UPLANDS",
+    "at": [
+     9800,
+     1500
+    ],
+    "high": true
+   },
+   {
+    "id": "uplands_ne",
+    "name": "THE NORTH-EAST UPLANDS",
+    "at": [
+     10500,
+     -5200
+    ],
+    "high": true
+   },
+   {
+    "id": "foot_w",
+    "name": "THE WEST FOOTHILLS",
+    "at": [
+     -8000,
+     -8300
+    ],
+    "high": true
+   },
+   {
+    "id": "foot_e",
+    "name": "THE EAST FOOTHILLS",
+    "at": [
+     3500,
+     -8800
+    ],
+    "high": true
+   },
+   {
+    "id": "kamioka_e",
+    "name": "KAMIOKA'S EAST END",
+    "at": [
+     -2700,
+     2300
+    ]
+   },
+   {
+    "id": "kamioka_w",
+    "name": "KAMIOKA'S WEST END",
+    "at": [
+     -4500,
+     1700
+    ]
+   },
+   {
+    "id": "nishihara",
+    "name": "NISHIHARA",
+    "at": [
+     -8700,
+     -4900
+    ]
+   },
+   {
+    "id": "river_w",
+    "name": "THE RIVER FLATS",
+    "at": [
+     -6600,
+     4200
+    ]
+   },
+   {
+    "id": "basin_c",
+    "name": "THE BASIN",
+    "at": [
+     -1500,
+     500
+    ]
+   },
+   {
+    "id": "road_n",
+    "name": "THE OLD ROAD NORTH",
+    "at": [
+     1300,
+     -4300
+    ]
+   },
+   {
+    "id": "se_floor",
+    "name": "THE SOUTH-EAST FLOOR",
+    "at": [
+     5600,
+     8800
+    ]
+   },
+   {
+    "id": "se_rise",
+    "name": "THE SOUTH-EAST RISE",
+    "at": [
+     8600,
+     6200
+    ],
+    "high": true
+   }
+  ],
+  "sectors": [
+   {
+    "name": "THE BASIN",
+    "c": [
+     -2500,
+     2500
+    ],
+    "r": 3000
+   },
+   {
+    "name": "THE RIVER",
+    "c": [
+     -6800,
+     2000
+    ],
+    "r": 2600
+   },
+   {
+    "name": "THE SOUTH-EAST FLOOR",
+    "c": [
+     5600,
+     8800
+    ],
+    "r": 2600
+   },
+   {
+    "name": "TAKANE-YAMA",
+    "c": [
+     4500,
+     -1500
+    ],
+    "r": 2600
+   },
+   {
+    "name": "THE EAST UPLANDS",
+    "c": [
+     10000,
+     -1500
+    ],
+    "r": 3000
+   },
+   {
+    "name": "NISHIHARA",
+    "c": [
+     -8500,
+     -5000
+    ],
+    "r": 2400
+   },
+   {
+    "name": "THE KNOLLS",
+    "c": [
+     -2500,
+     -4500
+    ],
+    "r": 2800
+   }
+  ]
+ },
+ "strike": {
+  "_doc": "THE STRIKE (LASERJAGD BEHIND THE LINES): horde [x, z]: the concentration on the north floor (the bombers' target, its own Laser-class inside); drops: THE RESUPPLY's sheltered sites in order of preference (the first no living Laser-class can see, else a diversion).",
+  "horde": [
+   -1500,
+   -7600
+  ],
+  "drops": [
+   {
+    "name": "THE GULLY UNDER TAKANE-YAMA",
+    "at": [
+     5300,
+     300
+    ]
+   },
+   {
+    "name": "KAMIOKA'S RUINS",
+    "at": [
+     -3650,
+     1950
+    ]
+   },
+   {
+    "name": "THE FOLD IN THE EAST UPLANDS",
+    "at": [
+     8800,
+     4600
+    ]
+   },
+   {
+    "name": "BEHIND THE SOUTH HILLS",
+    "at": [
+     1200,
+     13600
+    ]
+   }
+  ]
+ }
+}

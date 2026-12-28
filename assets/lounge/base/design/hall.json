@@ -1,0 +1,117 @@
+{
+ "room": "hall",
+ "name": "HALL OF HEROES",
+ "plan": "base",
+ "face_h": 380,
+ "floor": [
+  [
+   0,
+   -660,
+   400,
+   600
+  ]
+ ],
+ "props": [
+  {
+   "label": "PLINTH",
+   "kind": "furn",
+   "rect": [
+    100.0,
+    -410.0,
+    200.0,
+    110.0
+   ],
+   "facing": "S",
+   "height": 45
+  },
+  {
+   "label": "PLAQUES",
+   "kind": "furn",
+   "rect": [
+    0.0,
+    -600.0,
+    34.0,
+    420.0
+   ],
+   "facing": "E",
+   "height": 170
+  },
+  {
+   "label": "PLAQUES",
+   "kind": "furn",
+   "rect": [
+    366.0,
+    -600.0,
+    34.0,
+    420.0
+   ],
+   "facing": "W",
+   "height": 170
+  },
+  {
+   "label": "flag",
+   "kind": "furn",
+   "rect": [
+    60.0,
+    -650.0,
+    50.0,
+    40.0
+   ],
+   "facing": "S",
+   "height": 210
+  },
+  {
+   "label": "flag",
+   "kind": "furn",
+   "rect": [
+    290.0,
+    -650.0,
+    50.0,
+    40.0
+   ],
+   "facing": "S",
+   "height": 210
+  }
+ ],
+ "decor": [],
+ "zones": [],
+ "keep_clear": [],
+ "signs": [],
+ "doors": [
+  {
+   "id": "lobby",
+   "label": "LOBBY",
+   "leads": "Lobby",
+   "side": "S",
+   "c": 110,
+   "w": 160,
+   "line": -60,
+   "h": 230,
+   "heavy": false,
+   "to": "lobby",
+   "to_door": "hall"
+  }
+ ],
+ "seats": [],
+ "stands": [],
+ "uses": [
+  {
+   "at": [
+    90,
+    -460
+   ],
+   "label": "PLAQUES",
+   "kind": "use"
+  }
+ ],
+ "spawns": [
+  [
+   200,
+   -160
+  ]
+ ],
+ "plants": [],
+ "lamps": [],
+ "floor_marks": [],
+ "dim": true
+}

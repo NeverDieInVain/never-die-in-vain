@@ -1,0 +1,74 @@
+{
+ "_doc": "Baked by tools/gen_zone.gd from kunihara.json (zone builder): the places its features export. Terrain.set_zone merges these under the JSON's own waypoints.",
+ "waypoints": {
+  "resupply_farp": {
+   "auto": true,
+   "kind": "farp",
+   "r": 110.0,
+   "role": "resupply",
+   "x": -1120.0,
+   "z": 8700.0
+  },
+  "start_farp": {
+   "auto": true,
+   "ground": true,
+   "role": "start",
+   "x": -1120.0,
+   "yaw": 0.0,
+   "z": 8700.0
+  },
+  "start_pad": {
+   "auto": true,
+   "ground": true,
+   "role": "start",
+   "x": -300.0,
+   "yaw": 0.0,
+   "z": 14500.0
+  },
+  "town_higashidai": {
+   "auto": true,
+   "name": "HIGASHIDAI",
+   "r": 725.5,
+   "role": "town",
+   "style": "city",
+   "x": 7300.0,
+   "z": -900.0
+  },
+  "town_main": {
+   "auto": true,
+   "name": "KUNIHARA",
+   "r": 1320.8,
+   "role": "town",
+   "style": "city",
+   "x": 150.0,
+   "z": 1500.0
+  },
+  "town_midorigaoka": {
+   "auto": true,
+   "name": "MIDORIGAOKA",
+   "r": 652.9,
+   "role": "town",
+   "style": "city",
+   "x": -6300.0,
+   "z": -7000.0
+  },
+  "town_okubo": {
+   "auto": true,
+   "name": "OKUBO",
+   "r": 340.0,
+   "role": "town",
+   "style": "village",
+   "x": 7200.0,
+   "z": 8150.0
+  },
+  "town_sawano": {
+   "auto": true,
+   "name": "SAWANO",
+   "r": 360.0,
+   "role": "town",
+   "style": "village",
+   "x": -7250.0,
+   "z": 5450.0
+  }
+ }
+}

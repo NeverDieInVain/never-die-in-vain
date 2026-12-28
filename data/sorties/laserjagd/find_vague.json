@@ -1,0 +1,21 @@
+{
+ "_retired": "RETIRED 2026-10-25 (the Developer: the satellites track the area, the guns always fire AL and HE): never rolled; a roll naming it flies find_tracked (sortie.json \"retired\"). Kept for reference.",
+ "stage": "find", "id": "vague", "name": "SATELLITE: VAGUE FIX",
+ "about": "The satellite gets a smudge: a search area a few kilometres across, somewhere in it the Laser-class. The flight sweeps it low until the Laser-class give themselves away (the ceiling readout dropping, their beams at the guns' shells, contact).",
+ "threat": 2, "weight": {"all": 0},
+ "entry": {"mode": "noe"}, "exit": {"mode": "noe", "at": "role:nest.approach"},
+ "facts": [{"en": "SAT FIX: VAGUE - SEARCH AREA", "ja": "衛星：概略位置のみ", "when": "beat:find_vague"}],
+ "aim": "search",
+ "beats": [
+  {"id": "find_vague", "objective": "FIND THE LASER-CLASS - SEARCH AREA", "key": "STAY LOW - WATCH YOUR CEILING", "waypoint": "role:nest.search", "marker": "near", "marker_r": 1500.0, "marker_label": "SEARCH AREA", "pilot": "follow",
+   "start": "@prev_exit", "start_heading": "role:nest.search",
+   "lead": {"mode": "route", "to": "role:nest.search", "speed": 60.0, "agl": 9.0},
+   "cues": [[0.3, "urgent", "st_sj_cp_sat_vague"], [0.5, "reveal", "SAT FIX: VAGUE - SEARCH AREA"], ["+0.3", "say", "st_sj_03_smudge"], ["+0.2", "say", "st_sj_01_spread"]],
+   "until": {"found": 1500.0, "t": 240.0}, "next": "find_vague_found"},
+  {"id": "find_vague_found", "objective": "LASER-CLASS LOCATED", "key": "FOLLOW TAKA-1", "waypoint": "group:nest", "marker": "route", "pilot": "follow",
+   "start": "role:nest.search", "start_heading": "role:nest.c",
+   "lead": {"mode": "route", "to": "role:nest.approach", "no_retreat": true, "speed": 110.0, "agl": 9.0},
+   "cues": [[0.0, "urgent", "st_sj_02_found"], [0.2, "reveal", "LASER-CLASS LOCATED"], ["+0.2", "say", "st_sj_01_marked"]],
+   "until": {"all_cues": true, "arrive": 600.0, "t": 25.0}, "next": "@next"}
+ ]
+}

@@ -1,0 +1,6 @@
+{
+	"pauldron_mounts": [
+		{"side": "right", "offset": [0.9, 1.3, 0.4], "rot": [8, 0, 0]},
+		{"side": "left", "offset": [-0.9, 1.3, 0.4], "rot": [8, 0, 0]}
+	]
+}

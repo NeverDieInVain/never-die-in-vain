@@ -1,0 +1,98 @@
+{
+ "id": "avenue",
+ "stage": "start",
+ "name": "SOUTH AVENUE",
+ "threat": 0,
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "home"
+ },
+ "points": {
+  "start": [
+   0,
+   3000
+  ],
+  "start_heading": [
+   0,
+   0
+  ],
+  "home": [
+   0,
+   3000
+  ],
+  "extract": [
+   0,
+   6000
+  ],
+  "hive": [
+   0,
+   0
+  ],
+  "south": [
+   0,
+   1320
+  ],
+  "west": [
+   -2650,
+   0
+  ],
+  "line": [
+   0,
+   1320
+  ]
+ },
+ "facts": [],
+ "briefing": [
+  {
+   "focus": {
+    "pts": [
+     "start",
+     "hive",
+     "west"
+    ],
+    "pad": 1400
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": "start",
+     "kind": "base",
+     "label": "SOUTH AVENUE",
+     "keep": true
+    },
+    {
+     "t": "mark",
+     "at": "hive",
+     "kind": "town",
+     "label": "THE HIVE",
+     "keep": true
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "deploy",
+   "objective": "ASHFALL",
+   "key": "SOUTH AVENUE",
+   "start": "start",
+   "start_heading": "start_heading",
+   "cues": [
+    [
+     0,
+     "park",
+     false
+    ],
+    [
+     0,
+     "weapons",
+     "free",
+     "quiet"
+    ]
+   ]
+  }
+ ]
+}

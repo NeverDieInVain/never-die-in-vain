@@ -1,0 +1,118 @@
+{
+ "_doc": "Trailer v13 drop scream, a female voice, round 2 (scream_v12_build.py; docs/trailer_plan_v13.md).",
+ "voices": {},
+ "lines": [
+  {
+   "id": "scream13b_ku_s",
+   "who": "Capt. Kurenai",
+   "voice": "Matilda",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting] [furious] [battle cry]",
+   "say": "全機、撃てぇぇぇーーっ！",
+   "ja": "全機、撃てぇぇぇーーっ！"
+  },
+  {
+   "id": "scream13b_ku_r",
+   "who": "Capt. Kurenai",
+   "voice": "Matilda",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of her lungs, voice tearing] [desperate]",
+   "say": "ぜんきっ！ うてぇぇぇぇぇーーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇぇーーーっ！"
+  },
+  {
+   "id": "scream13b_s1_s",
+   "who": "1st Lt. Tachibana (Hotaru-1)",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting] [furious] [battle cry]",
+   "say": "全機、撃てぇぇぇーーっ！",
+   "ja": "全機、撃てぇぇぇーーっ！"
+  },
+  {
+   "id": "scream13b_s1_r",
+   "who": "1st Lt. Tachibana (Hotaru-1)",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of her lungs, voice tearing] [desperate]",
+   "say": "ぜんきっ！ うてぇぇぇぇぇーーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇぇーーーっ！"
+  },
+  {
+   "id": "scream13b_z1_s",
+   "who": "Kagari (Zero-1)",
+   "voice": "Bella",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting] [furious] [battle cry]",
+   "say": "全機、撃てぇぇぇーーっ！",
+   "ja": "全機、撃てぇぇぇーーっ！"
+  },
+  {
+   "id": "scream13b_z1_r",
+   "who": "Kagari (Zero-1)",
+   "voice": "Bella",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of her lungs, voice tearing] [desperate]",
+   "say": "ぜんきっ！ うてぇぇぇぇぇーーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇぇーーーっ！"
+  },
+  {
+   "id": "scream13b_z2_s",
+   "who": "Tsukikage (Zero-2)",
+   "voice": "Jessica",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting] [furious] [battle cry]",
+   "say": "全機、撃てぇぇぇーーっ！",
+   "ja": "全機、撃てぇぇぇーーっ！"
+  },
+  {
+   "id": "scream13b_z2_r",
+   "who": "Tsukikage (Zero-2)",
+   "voice": "Jessica",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[screaming at the top of her lungs, voice tearing] [desperate]",
+   "say": "ぜんきっ！ うてぇぇぇぇぇーーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇぇーーーっ！"
+  }
+ ]
+}

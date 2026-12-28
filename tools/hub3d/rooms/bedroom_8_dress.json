@@ -1,0 +1,35 @@
+{
+ "models": "rooms/bedroom_dress_models.py",
+ "scale": 1.3,
+ "style_ref": [
+  470,
+  330,
+  384,
+  256
+ ],
+ "picture": "assets/lounge/hub_bedrooms/bedroom_08_dressed.png",
+ "about": "Bedroom 08 (fit superstitious ace: mission archivist). tools/hub3d/dress.py.",
+ "new": [
+  {
+   "name": "map_rolls",
+   "model": "map_rolls",
+   "at": [
+    870,
+    746
+   ],
+   "rot": 0,
+   "prompt": "rolled tactical maps standing in a small wooden crate, one map unrolled on the floor weighed down with an olive helmet, a black notebook"
+  },
+  {
+   "name": "lucky_charm",
+   "model": "lucky_charm",
+   "on_wall": [
+    818,
+    400
+   ],
+   "wall": true,
+   "over": true,
+   "prompt": "a row of embroidered round mission patches pinned to the wall and a little red-string lucky charm hanging beside them"
+  }
+ ]
+}

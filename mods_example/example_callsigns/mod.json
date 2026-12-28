@@ -1,0 +1,8 @@
+{
+	"id": "example_callsigns",
+	"name": "Example: Short Callsign List",
+	"version": "1.0",
+	"author": "NDIV",
+	"description": "An example data mod: the enlist screen offers five callsigns instead of nine. Replaces data/player_callsigns.json.",
+	"game_version": "0.7"
+}

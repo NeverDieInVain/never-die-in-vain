@@ -1,0 +1,756 @@
+{
+ "_doc": "THE SEAWALL's lines (docs/missions/seawall_design.md; written by tools/sortie/gen_seawall_lines.py: edit that and re-run it). st_sw_*: the radio. Speakers: CP; the flight 01/02/03 (Taka Flight; generated pilots' stand-ins via data/pilot_pool.json map); SWA the wall's garrison commander; FD the batteries' gun crews; SWE civil-defence evacuation control; SD SHIDEN's lead; GN Maj. Gen. Arima (SWA / SWE / SD / GN on eleven_v4 since 2026-11-29: tools/voice/lines.mjs <ids>).",
+ "lines": {
+  "st_sw_cp_launch": {
+   "speaker": "CP",
+   "tags": "[crisp] [stern] [urgent]",
+   "ja": "タカ・フライト、発進を許可する。海から敵だ、防潮堤へ急げ。",
+   "en": "Taka Flight, you're cleared to launch. The enemy is coming from the sea, so get to the wall fast."
+  },
+  "st_sw_cp_moveup": {
+   "speaker": "CP",
+   "tags": "[crisp] [stern] [urgent]",
+   "v4_tag": "[commanding]",
+   "ja": "タカ・フライト、カタパルトへ前進。足をプレートに載せろ。",
+   "en": "Taka Flight, move up onto the catapults. Feet on the plates."
+  },
+  "st_sw_cp_landfall": {
+   "speaker": "CP",
+   "tags": "[urgent] [shouting] [stern]",
+   "ja": "CPより全機。突撃級が上陸中、浜に着いた瞬間から撃て！",
+   "en": "CP to all units. Destroyer-class are coming ashore, so open fire the moment they reach the beach!",
+   "say": "CPよりぜんき。とつげききゅうが上陸中、浜に着いた瞬間から撃て！"
+  },
+  "st_sw_cp_hold": {
+   "speaker": "CP",
+   "tags": "[crisp] [stern] [urgent]",
+   "ja": "避難はまだ続いている。壁が一分持つごとに、バスが一台出られる。",
+   "en": "The evacuation is still going, and every minute the wall holds gets another bus out."
+  },
+  "st_sw_cp_tank": {
+   "speaker": "CP",
+   "tags": "[urgent] [shouting] [stern]",
+   "ja": "戦車級が壁を登っている！ 上の砲台に取りつかせるな！",
+   "en": "Tank-class are climbing the wall! Don't let them reach the guns on top!",
+   "say": "せんしゃきゅうが壁を登っている！ 上のほうだいに取りつかせるな！"
+  },
+  "st_sw_cp_fort": {
+   "speaker": "CP",
+   "tags": "[urgent] [shouting] [stern]",
+   "ja": "浜に要塞級だ。壁に着けば溶かされる、着く前に仕留めろ！",
+   "en": "Fort-class on the beach. If it reaches the wall it will melt straight through, so kill it before it does!",
+   "say": "浜にようさいきゅうだ。壁に着けば溶かされる、着く前に仕留めろ！"
+  },
+  "st_sw_cp_breach": {
+   "speaker": "CP",
+   "tags": "[urgent] [shouting] [stern]",
+   "ja": "防潮堤が破られた！ 要撃級が町に入る前に食い止めろ！",
+   "en": "The wall is breached! Stop the Grapplers before they get into the town!",
+   "say": "防潮堤が破られた！ ようげききゅうが町に入る前に食い止めろ！"
+  },
+  "st_sw_cp_lz_drop": {
+   "speaker": "CP",
+   "tags": "[crisp] [stern] [urgent]",
+   "ja": "要塞級がレーザー級を降ろした。天井が下がる、低く飛べ。",
+   "en": "The Fort-class dropped Laser-class and the ceiling is coming down, so stay low.",
+   "say": "ようさいきゅうがレーザー級を降ろした。天井が下がる、低く飛べ。"
+  },
+  "st_sw_cp_batt_lost": {
+   "speaker": "CP",
+   "tags": "[crisp] [stern] [urgent]",
+   "ja": "東の岬の砲台を失った。あの砲台の援護はもう当てにするな。",
+   "en": "We've lost the battery on the east headland. Don't count on its cover any more.",
+   "say": "東の岬のほうだいを失った。あのほうだいの援護はもう当てにするな。"
+  },
+  "st_sw_cp_hl": {
+   "speaker": "CP",
+   "tags": "[urgent] [shouting] [stern]",
+   "ja": "東の岬に重光線級！ 壁を撃ち抜かれる、全機あれに集中しろ！",
+   "en": "Heavy Laser-class on the east headland! It will burn through the wall, so everyone focus on it!",
+   "say": "東の岬にじゅうこうせんきゅう！ 壁を撃ち抜かれる、ぜんきあれに集中しろ！"
+  },
+  "st_sw_cp_rearm": {
+   "speaker": "CP",
+   "tags": "[crisp] [stern] [urgent]",
+   "ja": "弾が少ないなら、壁の後ろのトラックで補給してすぐ戻れ。",
+   "en": "If you're low on ammo, rearm at the trucks behind the wall and get straight back."
+  },
+  "st_sw_cp_supply_low": {
+   "speaker": "CP",
+   "tags": "[crisp] [stern] [urgent]",
+   "ja": "トラックの補給物資が底をつきかけている。これが最後の弾薬だ。",
+   "en": "The supply trucks are almost empty, and this is the last of our ammunition."
+  },
+  "st_sw_cp_silent": {
+   "speaker": "CP",
+   "tags": "[urgent] [strained] [shaken]",
+   "ja": "第三砲台、聞こえるか。……頼む、応答してくれ。",
+   "en": "Battery Three, do you read? ... Please, answer me.",
+   "say": "第三ほうだい、聞こえるか。……頼む、応答してくれ。"
+  },
+  "st_sw_cp_wall_lost": {
+   "speaker": "CP",
+   "tags": "[urgent] [shouting] [stern]",
+   "ja": "防潮堤が落ちた。あと一分だけ、高速道路から敵を遠ざけてくれ。",
+   "en": "The wall has fallen. I need one more minute, so keep them off the expressway."
+  },
+  "st_sw_cp_withdraw": {
+   "speaker": "CP",
+   "tags": "[calm] [firm] [urgent]",
+   "ja": "防潮堤は失われた。全部隊、高速道路を南へ撤退せよ。",
+   "en": "The wall is lost. All units, withdraw south down the expressway."
+  },
+  "st_sw_cp_divert": {
+   "speaker": "CP",
+   "tags": "[crisp] [stern] [urgent]",
+   "ja": "タカ・フライト、区画はシデンが引き継ぐ。今のうちにリフトパッドで補給しろ。",
+   "en": "Taka Flight, Shiden will cover your section. Get up to the lift pad and rearm while you still can."
+  },
+  "st_sw_cp_a10": {
+   "speaker": "CP",
+   "tags": "[crisp] [stern] [urgent]",
+   "ja": "全機へ、帝国陸軍第十四戦術機甲連隊のA-10が三機、市街から上がってくる。壁の中央に陣取らせる、射線を空けてやれ！",
+   "en": "All units, three A-10s from the Army's 14th Tactical Armored Regiment are coming up through the city. They'll take the middle of the wall, so keep out of their line of fire!",
+   "say": "ぜんきへ、帝国陸軍第十四戦術機甲連隊のA-10が三機、市街から上がってくる。壁の中央に陣取らせる、射線を空けてやれ！"
+  },
+  "st_sw_01_a10": {
+   "speaker": "01",
+   "tags": "[urgent] [shouting] [tense]",
+   "ja": "サンダーボルトだ！ 来てくれた……タカ全機、あの射線の前には絶対に出るな、巻き込まれたら終わりだよ！",
+   "en": "Thunderbolts! They actually came... All Taka, do not get in front of those guns, if you get caught in that you're finished!",
+   "say": "サンダーボルトだ！ 来てくれた……タカぜんき、あの射線の前には絶対に出るな、巻き込まれたら終わりだよ！"
+  },
+  "st_sw_cp_a10_back": {
+   "speaker": "CP",
+   "tags": "[urgent] [shouting] [stern]",
+   "ja": "A-10は壁から降りて突破口を押さえに回る！ 長くはもたない、穴を塞ぐまで援護しろ！",
+   "en": "The A-10s are dropping off the wall to hold the breach! They won't last long, so cover them while they plug that hole!"
+  },
+  "st_sw_cp_back": {
+   "speaker": "CP",
+   "tags": "[urgent] [shouting] [stern]",
+   "ja": "タカ・フライト、シデンが損害を出している。今すぐ壁へ戻れ！",
+   "en": "Taka Flight, Shiden is taking losses. Get back on the wall right now!"
+  },
+  "st_sw_cp_surge": {
+   "speaker": "CP",
+   "tags": "[urgent] [shouting] [stern]",
+   "ja": "ソナーに映る全部が、一斉に上陸してくる。壁を守り抜け！",
+   "en": "Sonar shows everything they have coming ashore at once. Hold that wall!"
+  },
+  "st_sw_cp_city": {
+   "speaker": "CP",
+   "tags": "[urgent] [shouting] [stern]",
+   "ja": "奴らが潮見に入った！ タカ、市街に降りてバスに近づけるな！",
+   "en": "They're through and into Shiomi! Taka, get down into the streets and keep them off the buses!"
+  },
+  "st_sw_cp_convoy": {
+   "speaker": "CP",
+   "tags": "[urgent] [crisp] [fast] [commanding]",
+   "ja": "補給輸送隊が出た！再装填架台を積んでいる、二分で着く！",
+   "en": "Supply convoy is rolling! Reloading frame aboard, two minutes out!"
+  },
+  "st_sw_gn_withdraw": {
+   "speaker": "GN",
+   "tags": "[stern] [cold] [authoritative]",
+   "ja": "有馬少将だ。全部隊に告ぐ。潮見は放棄する。市民の救出は、ただいまをもって打ち切る。残存部隊は高速道路を南へ撤退せよ。これは命令だ。",
+   "en": "This is Major General Arima. To all units. Shiomi is abandoned. Rescue operations are terminated as of now. All remaining forces will withdraw south down the expressway. That is an order.",
+   "v4_tag": "[calm]",
+   "v4_loud": false
+  },
+  "st_sw_gn_reply": {
+   "speaker": "GN",
+   "tags": "[stern] [cold] [flat]",
+   "ja": "承知している。撤退しろ。",
+   "en": "I am aware of that. Withdraw.",
+   "v4_tag": "[calm]",
+   "v4_loud": false
+  },
+  "st_sw_02_left": {
+   "speaker": "02",
+   "tags": "[shouting] [desperate] [voice breaking]",
+   "ja": "待ってください、まだ人がいるんです！ 見捨てるんですか！？",
+   "en": "Wait, there are still people down there! You're just abandoning them!?"
+  },
+  "st_sw_02_hear": {
+   "speaker": "02",
+   "tags": "[shaken] [whispering] [horrified]",
+   "ja": "オープン回線に……市民の声が……誰か、止めて……",
+   "en": "There are civilians on the open channel... somebody make it stop..."
+  },
+  "st_sw_03_failed": {
+   "speaker": "03",
+   "tags": "[hollow] [numb] [voice breaking]",
+   "ja": "守れなかった……誰一人、守れなかった……",
+   "en": "We couldn't protect them... not one of them...",
+   "say": "まもれなかった……だれひとり、まもれなかった……"
+  },
+  "st_sw_03_bus": {
+   "speaker": "03",
+   "tags": "[hollow] [trembling]",
+   "ja": "あのバス……まだ中に、人が……",
+   "en": "That bus... there were still people inside...",
+   "say": "あのバス……まだなかに、ひとが……"
+  },
+  "st_sw_01_dontlook": {
+   "speaker": "01",
+   "tags": "[strained] [fighting tears] [quiet]",
+   "ja": "下を見ないで。見ないで、飛んで。……お願いだから。",
+   "en": "Don't look down. Don't look, just fly... please.",
+   "say": "したを見ないで。見ないで、飛んで。……お願いだから。"
+  },
+  "st_sw_ev_cutoff": {
+   "speaker": "SWE",
+   "tags": "[terrified] [sobbing] [whispering]",
+   "ja": "誰か、聞こえますか……まだ、中に人が……扉が、開かな",
+   "en": "Can anyone hear me... there are still people in here... the doors won't op—",
+   "v4_tag": "[whispering]",
+   "v4_loud": false
+  },
+  "st_sw_cp_rtb": {
+   "speaker": "CP",
+   "tags": "[crisp] [stern] [urgent]",
+   "ja": "最後の車列が町を出た。よくやった、基地へ帰投しろ。",
+   "en": "The last convoy is out of the town. Well done, return to the rear FARP."
+  },
+  "st_sw_sd_launch": {
+   "speaker": "SD",
+   "tags": "[tense] [urgent]",
+   "v4_tag": "[tense]",
+   "v4_say": "しでん・フライト、発進する！ タカ、壁で会おう！",
+   "ja": "シデン・フライト、発進する！ タカ、壁で会おう！",
+   "en": "Shiden Flight, launching! See you on the wall, Taka!"
+  },
+  "st_sw_sd_flank": {
+   "speaker": "SD",
+   "tags": "[urgent] [breathless] [shouting]",
+   "ja": "シデンよりタカへ！ 突撃級の側面に回り込んだ。奴らが壁に食いついてるうちに、背後から叩く！",
+   "en": "Shiden to Taka! We've worked around their flank. We'll hit the Destroyer-class from behind while they're chewing on the wall!",
+   "say": "シデンよりタカへ！ とつげききゅうの側面に回り込んだ。奴らが壁に食いついてるうちに、背後から叩く！",
+   "v4_tag": "[tense]",
+   "v4_loud": false,
+   "v4_say": "しでんよりタカへ！ とつげききゅうの側面に回り込んだ。奴らが壁に食いついてるうちに、背後から叩く！"
+  },
+  "st_sw_sd_kill": {
+   "speaker": "SD",
+   "tags": "[urgent] [breathless] [shouting]",
+   "ja": "シデン、突撃級を一体仕留めた！ でも、次がもう壁に取りついてる！",
+   "en": "Shiden here, one Destroyer-class down! But the next one's already on the wall!",
+   "say": "シデン、とつげききゅうをいったい仕留めた！ でも、次がもう壁に取りついてる！",
+   "v4_tag": "[tense]",
+   "v4_loud": false,
+   "v4_say": "しでん、とつげききゅうをいったい仕留めた！ でも、次がもう壁に取りついてる！"
+  },
+  "st_sw_sd_tanks": {
+   "speaker": "SD",
+   "tags": "[urgent] [breathless] [shouting]",
+   "ja": "こちらシデン、通路が戦車級だらけだ！ 砲台を守りながら、一体ずつ潰してる！",
+   "en": "This is Shiden, the walkway's crawling with Tank-class! We're clearing them one by one and trying to keep the guns alive!",
+   "say": "こちらシデン、通路がせんしゃきゅうだらけだ！ ほうだいを守りながら、いったいずつ潰してる！",
+   "v4_tag": "[tense]",
+   "v4_loud": false,
+   "v4_say": "こちらしでん、通路がせんしゃきゅうだらけだ！ 砲台を守りながら、いったいずつ潰してる！"
+  },
+  "st_sw_sd_holding": {
+   "speaker": "SD",
+   "tags": "[tense] [breathless] [strained]",
+   "ja": "こちらシデン。こっちの区画はまだ持ちこたえてる。きついが、まだ抜かれてない。タカ、そっちはどうだ？",
+   "en": "Shiden reporting. Our stretch is still holding. It's rough, but they haven't got through. Taka, how are things on your end?",
+   "v4_tag": "[tense]",
+   "v4_loud": false,
+   "v4_say": "こちらしでん。こっちの区画はまだ持ちこたえてる。きついが、まだ抜かれてない。タカ、そっちはどうだ？"
+  },
+  "st_sw_sd_loss": {
+   "speaker": "SD",
+   "tags": "[shaken] [strained] [urgent]",
+   "ja": "シデンよりタカへ……一機やられた。残った機体で、何としてもこの区画を持ちこたえる！",
+   "en": "Shiden to Taka... we've lost a machine. The rest of us will hold this stretch, no matter what!",
+   "say": "シデンよりタカへ……いっきやられた。残った機体で、何としてもこの区画を持ちこたえる！",
+   "v4_tag": "[grim]",
+   "v4_loud": false,
+   "v4_say": "しでんよりタカへ……いっきやられた。残った機体で、何としてもこの区画を持ちこたえる！"
+  },
+  "st_sw_sd_lasers": {
+   "speaker": "SD",
+   "tags": "[urgent] [breathless] [shouting]",
+   "ja": "シデン、浜の光線級に向かう！ 上にいると焼かれるぞ、低く飛べ！",
+   "en": "Shiden's going after the Laser-class on the sand! Stay low or you'll get burned!",
+   "say": "シデン、浜のこうせんきゅうに向かう！ 上にいると焼かれるぞ、低く飛べ！",
+   "v4_tag": "[tense]",
+   "v4_loud": false,
+   "v4_say": "しでん、浜のこうせんきゅうに向かう！ 上にいると焼かれるぞ、低く飛べ！"
+  },
+  "st_sw_sd_city": {
+   "speaker": "SD",
+   "tags": "[urgent] [breathless] [shouting]",
+   "ja": "シデン、市街地に入った！ 突撃級が大通り沿いの建物をなぎ倒してる。止めに行く！",
+   "en": "Shiden's in the city! The Destroyer-class are tearing through the buildings along the main avenue. We're going in to stop them!",
+   "say": "シデン、市街地に入った！ とつげききゅうが大通り沿いの建物をなぎ倒してる。止めに行く！",
+   "v4_tag": "[shouting]",
+   "v4_loud": true,
+   "v4_say": "しでん、市街地に入った！ とつげききゅうが大通り沿いの建物をなぎ倒してる。止めに行く！",
+   "salt": "2"
+  },
+  "st_sw_sd_rearm": {
+   "speaker": "SD",
+   "tags": "[tense] [breathless] [urgent]",
+   "ja": "シデン、弾が少ない！ 一機ずつ壁の後ろのトラックへ下がる、うちの区画を頼む！",
+   "en": "Shiden's running low! We're dropping back to the trucks behind the wall one at a time, so cover our stretch!",
+   "say": "シデン、弾が少ない！ いっきずつ壁の後ろのトラックへ下がる、うちの区画を頼む！",
+   "v4_tag": "[tense]",
+   "v4_loud": false,
+   "v4_say": "しでん、弾が少ない！ いっきずつ壁の後ろのトラックへ下がる、うちの区画を頼む！",
+   "salt": "2"
+  },
+  "st_sw_01_reply": {
+   "speaker": "01",
+   "tags": "[urgent] [strained] [focused]",
+   "ja": "タカ1了解。こっちはまだ生きてる。シデン、そのまま引きつけてくれ！",
+   "en": "Taka One, copy. We're still alive over here. Shiden, keep them busy!"
+  },
+  "st_sw_01_people": {
+   "speaker": "01",
+   "tags": "[urgent] [strained] [focused]",
+   "ja": "もう地下だ。今はそれだけ分かればいい。自分の区画を守れ！",
+   "en": "They're underground. That's all you need to know right now. Hold your stretch!"
+  },
+  "st_sw_01_steady": {
+   "speaker": "01",
+   "tags": "[urgent] [strained] [focused]",
+   "ja": "みんな、よくやってる。通路で固まるな、間隔を取れ！",
+   "en": "You're all doing well. Don't bunch up on the walkway, keep your spacing!"
+  },
+  "st_sw_01_shiden": {
+   "speaker": "01",
+   "tags": "[urgent] [strained] [focused]",
+   "ja": "シデンは持ちこたえてる。シデンにできるなら、私たちにもできる！",
+   "en": "Shiden is holding their stretch. If they can do it, so can we!"
+  },
+  "st_sw_02_thin": {
+   "speaker": "02",
+   "tags": "[tense] [breathless] [urgent]",
+   "ja": "もうどれくらい経った？ 全然減った気がしないよ……",
+   "en": "How long has it been? It doesn't feel like there are any fewer of them..."
+  },
+  "st_sw_02_ammo": {
+   "speaker": "02",
+   "tags": "[tense] [breathless] [urgent]",
+   "ja": "思ったより弾の減りが早い……みんな、そっちはまだ弾ある？",
+   "en": "I'm going through rounds way faster than I thought... does everyone else still have ammo?"
+  },
+  "st_sw_02_guns": {
+   "speaker": "02",
+   "tags": "[tense] [breathless] [urgent]",
+   "ja": "あの砲台がなきゃ、とっくに登られてる。あれがやられたら、次は私たちだ！",
+   "en": "Without those guns they'd have been over the top by now. If those go, we're next!",
+   "say": "あのほうだいがなきゃ、とっくに登られてる。あれがやられたら、次は私たちだ！"
+  },
+  "st_sw_02_beach": {
+   "speaker": "02",
+   "tags": "[shaken] [breathless] [urgent]",
+   "ja": "浜全体が動いてる……きりがないよ！",
+   "en": "The whole beach is moving... there's no end to them!"
+  },
+  "st_sw_03_count": {
+   "speaker": "03",
+   "tags": "[tense] [breathless] [urgent]",
+   "ja": "数えるな。目の前の次の一体だけ見ろ。",
+   "en": "Don't count them. Just look at the next one in front of you.",
+   "say": "数えるな。目の前の次のいったいだけ見ろ。"
+  },
+  "st_sw_03_ammo": {
+   "speaker": "03",
+   "tags": "[urgent] [shouting] [tense]",
+   "ja": "タカ・スリー、弾薬がもうほとんどない、補給に下がりたい！",
+   "en": "Taka Three, I'm almost out of ammunition, I need to fall back and rearm!"
+  },
+  "st_sw_03_sirens": {
+   "speaker": "03",
+   "tags": "[tense] [strained] [worried]",
+   "ja": "ここまでサイレンが聞こえる……みんな、ちゃんとシェルターまで行けたかな。",
+   "en": "I can hear the sirens all the way up here... do you think everyone made it down to the shelters?"
+  },
+  "st_sw_03_felt": {
+   "speaker": "03",
+   "tags": "[tense] [breathless] [urgent]",
+   "ja": "今の衝撃、感じた？ シートまで響いたぞ！",
+   "en": "Did you feel that hit? It came right up through my seat!"
+  },
+  "st_sw_wall_ram": {
+   "speaker": "SWA",
+   "tags": "[gruff] [urgent] [shouting]",
+   "ja": "壁に体当たりされた！ 通路全体が揺れている、何かにつかまれ！",
+   "en": "They're ramming the wall! The whole walkway is shaking, hold on to something!",
+   "v4_tag": "[tense]",
+   "v4_loud": false
+  },
+  "st_sw_wall_tank": {
+   "speaker": "SWA",
+   "tags": "[gruff] [urgent] [shouting]",
+   "ja": "戦車級が壁面を登ってくる！ 壁に沿って撃ち下ろせ、今すぐだ！",
+   "en": "Tank-class on the face, they're climbing! Fire down along the wall, now!",
+   "say": "せんしゃきゅうが壁面を登ってくる！ 壁に沿って撃ち下ろせ、今すぐだ！",
+   "v4_tag": "[tense]",
+   "v4_loud": false,
+   "v4_say": "せんしゃきゅうが壁面を登ってくる！ 壁に沿って撃ち下ろせ、今すぐだ！"
+  },
+  "st_sw_wall_acid": {
+   "speaker": "SWA",
+   "tags": "[gruff] [urgent] [shouting]",
+   "ja": "要塞級が壁に酸を吹きつけている！ コンクリートが溶けて流れてるぞ！",
+   "en": "That Fort-class is spraying the wall with acid! The concrete is melting, I can see it running!",
+   "say": "ようさいきゅうが壁に酸を吹きつけている！ コンクリートが溶けて流れてるぞ！",
+   "v4_tag": "[tense]",
+   "v4_loud": false,
+   "v4_say": "ようさいきゅうが壁に酸を吹きつけている！ コンクリートが溶けて流れてるぞ！"
+  },
+  "st_sw_wall_crack": {
+   "speaker": "SWA",
+   "tags": "[gruff] [urgent] [shouting]",
+   "ja": "この区画、あちこちにひびが入った！ あと何発も持たんぞ！",
+   "en": "Cracks are running right through this section! It won't take many more hits like that!",
+   "v4_tag": "[tense]",
+   "v4_loud": false
+  },
+  "st_sw_wall_breach": {
+   "speaker": "SWA",
+   "tags": "[gruff] [urgent] [shouting]",
+   "ja": "壁が破られた！ 三番の継ぎ目だ、奴らが入ってくる！",
+   "en": "The wall's gone at the third joint! They're through, they're coming through!",
+   "v4_tag": "[shouting]",
+   "v4_loud": true
+  },
+  "st_sw_wall_burn": {
+   "speaker": "SWA",
+   "tags": "[gruff] [urgent] [shouting]",
+   "ja": "何かが壁を焼き抜いた！ 紙みたいに穴が開いたぞ！",
+   "en": "Something just burned a hole right through the wall! It went through like it was paper!",
+   "v4_tag": "[shouting]",
+   "v4_loud": true
+  },
+  "st_sw_wall_holding": {
+   "speaker": "SWA",
+   "tags": "[gruff] [urgent] [hoarse]",
+   "ja": "通路はまだ押さえている。だが兵が足りん。浜から上がってくる奴らを、頼むから止めてくれ！",
+   "en": "We're still holding the walkway, but I'm running out of men. Please keep them from climbing off that beach!",
+   "v4_tag": "[desperate]",
+   "v4_loud": true
+  },
+  "st_sw_wall_fall": {
+   "speaker": "SWA",
+   "tags": "[gruff] [hoarse] [desperate]",
+   "ja": "もう持たない、区画が次々に崩れている！ 避難本部に急がせろ、時間がないんだ！",
+   "en": "It's not going to hold, section after section is coming down! Tell evacuation control to hurry, we're out of time!",
+   "v4_tag": "[desperate]",
+   "v4_loud": true
+  },
+  "st_sw_wall_thanks": {
+   "speaker": "SWA",
+   "tags": "[gruff] [hoarse] [urgent]",
+   "ja": "タカ・フライト、あんたたちは俺の望んだより長く時間を稼いでくれた。礼を言う。早く行け！",
+   "en": "Taka Flight, you bought us far more time than I ever hoped for. Thank you. Now go, get out of here!",
+   "v4_tag": "[grim]",
+   "v4_loud": false
+  },
+  "st_sw_bat_fire": {
+   "speaker": "FD",
+   "tags": "[shouting] [breathless] [urgent]",
+   "ja": "第二砲台、撃て撃て！ 全門、波打ち際を撃て！",
+   "en": "Battery Two, fire, fire! All guns on the surf!",
+   "say": "第二ほうだい、撃て撃て！ 全門、波打ち際を撃て！"
+  },
+  "st_sw_bat_rockets": {
+   "speaker": "FD",
+   "tags": "[shouting] [breathless] [urgent]",
+   "ja": "ロケット砲台、斉射！ 全発射管、撃て！",
+   "en": "Rocket battery, salvo away! All tubes, fire!",
+   "say": "ロケットほうだい、斉射！ 全発射管、撃て！"
+  },
+  "st_sw_bat_reload": {
+   "speaker": "FD",
+   "tags": "[shouting] [breathless] [urgent]",
+   "ja": "装填中、装填中だ！ 砲弾をもっと上げてくれ！",
+   "en": "Reloading, reloading! Get more shells up here!"
+  },
+  "st_sw_bat_hit": {
+   "speaker": "FD",
+   "tags": "[shouting] [breathless] [urgent]",
+   "ja": "被弾した！ 浜から焼かれてる、やられた！",
+   "en": "We're hit! They're burning us from the beach, we're hit!"
+  },
+  "st_sw_bat_out": {
+   "speaker": "FD",
+   "tags": "[shouting] [breathless] [urgent]",
+   "ja": "第五砲台、弾切れだ！ 砲を捨てて下がるぞ！",
+   "en": "Battery Five is out of shells! We're leaving the guns and falling back!",
+   "say": "第五ほうだい、弾切れだ！ 砲を捨てて下がるぞ！"
+  },
+  "st_sw_bat_lost": {
+   "speaker": "FD",
+   "tags": "[shouting] [screaming] [desperate]",
+   "ja": "第一砲台が燃えてる！ 陣地ごとやられた、誰か……！",
+   "en": "Battery One is on fire! The whole emplacement is gone, somebody, please...!",
+   "say": "第一ほうだいが燃えてる！ 陣地ごとやられた、誰か……！"
+  },
+  "st_sw_ev_shelter": {
+   "speaker": "SWE",
+   "tags": "[shouting] [urgent]",
+   "ja": "避難本部より全市民へ。空襲警報です。ただちに最寄りの地下シェルターへ避難し、指示があるまで地上に出ないでください！",
+   "en": "Evacuation control to all citizens. This is an air raid alert. Go to your nearest underground shelter right now, and stay below until you are told to come up!",
+   "say": "避難本部より全市民へ！ [shouting] [alarmed] 空襲警報です！ [shouting] [urgent] [fast] ただちに最寄りの地下シェルターへ避難し、指示があるまで地上に出ないでください！",
+   "v4_tag": "[tense]",
+   "v4_loud": false
+  },
+  "st_sw_ev_sealed": {
+   "speaker": "SWE",
+   "tags": "[urgent] [breathless]",
+   "ja": "避難本部より司令部へ。全シェルターが満員、扉を閉鎖しました。防潮壁が持つ限り、ここは安全です。",
+   "en": "Evacuation control to command. Every shelter is full and the doors are sealed. As long as that wall holds, they're safe down there.",
+   "say": "避難本部より司令部へ。 [urgent] [strained] 全シェルターが満員、扉を閉鎖しました。 [tense] [breathless] 防潮壁が持つ限り、ここは安全です。",
+   "v4_tag": "[tense]",
+   "v4_loud": false
+  },
+  "st_sw_ev_open": {
+   "speaker": "SWE",
+   "tags": "[screaming] [panicked]",
+   "ja": "壁が破られました！ シェルターを開けて、全員外へ！ バスまで走って、とにかく走ってください！",
+   "en": "The wall is breached! Open the shelters and get everyone out! Run for the buses, just run!",
+   "say": "壁が破られました！ [shouting] [panicked] [fast] シェルターを開けて、全員外へ！ [screaming] [desperate] バスまで走って、とにかく走ってください！",
+   "v4_tag": "[shouting]",
+   "v4_loud": true
+  },
+  "st_sw_ev_start": {
+   "speaker": "SWE",
+   "tags": "[shouting] [urgent]",
+   "ja": "避難本部より全車列へ。直ちに出発し、高速道路を南へ。何があっても止まらないで！",
+   "en": "Evacuation control to all convoys. Move out now and take the expressway south, and don't stop for anything!",
+   "say": "避難本部より全車列へ！ [shouting] [urgent] [fast] 直ちに出発し、高速道路を南へ！ [shouting] [desperate] 何があっても止まらないで！",
+   "v4_tag": "[tense]",
+   "v4_loud": false
+  },
+  "st_sw_ev_convoy_out": {
+   "speaker": "SWE",
+   "tags": "[shouting] [breathless] [urgent]",
+   "ja": "第一車列が町を出ました、高速道路に乗っています！ 次の車列が乗車中です、お願いです、壁をもう少し持たせて！",
+   "en": "The first convoy is out of town and on the expressway! The next one is loading right now, so please, keep the wall up a little longer!",
+   "say": "第一車列が町を出ました、高速道路に乗っています！ [shouting] [desperate] [pleading] 次の車列が乗車中です、お願いです、壁をもう少し持たせて！",
+   "v4_tag": "[desperate]",
+   "v4_loud": true
+  },
+  "st_sw_ev_half": {
+   "speaker": "SWE",
+   "tags": "[shouting] [breathless]",
+   "ja": "町の半分が避難を終えました、半分です！ でも高速道路はバスで一杯で、みんな時間が欲しいと叫んでいます！",
+   "en": "Half the town is out, we're past half! But the expressway is full of buses, and everyone here is begging me for more time!",
+   "say": "町の半分が避難を終えました、半分です！ [shouting] [desperate] [frantic] でも高速道路はバスで一杯で、みんな時間が欲しいと叫んでいます！",
+   "v4_tag": "[desperate]",
+   "v4_loud": true
+  },
+  "st_sw_ev_jam": {
+   "speaker": "SWE",
+   "tags": "[shouting] [frantic]",
+   "ja": "高速道路が詰まって動きません、トラックが通れない！ 誰か交差点を空けて、お願い！",
+   "en": "The expressway is jammed solid and the trucks can't get through! Someone clear that junction, please!",
+   "say": "高速道路が詰まって動きません、トラックが通れない！ [screaming] [desperate] [pleading] 誰か交差点を空けて、お願い！",
+   "v4_tag": "[desperate]",
+   "v4_loud": true
+  },
+  "st_sw_cp_fleet": {
+   "speaker": "CP",
+   "tags": "[urgent] [shouting] [stern]",
+   "ja": "艦隊が浜への艦砲射撃を開始する。弾幕が止むまで、絶対に砂浜へ降りるな！",
+   "en": "The fleet is opening fire on the beach. Stay off the sand until the barrage lifts!"
+  },
+  "st_sw_cp_fleet_forts": {
+   "speaker": "CP",
+   "tags": "[urgent] [shouting] [stern]",
+   "ja": "艦隊は要塞級への集中砲火に切り替える。光線級が上陸すれば砲弾を撃ち落とされる。光線級はお前たちが潰せ！",
+   "en": "The fleet is concentrating its fire on the Fort-class. Once the Laser-class make landfall, they'll shoot down the shells. Taking out the Laser-class is your job!",
+   "say": "艦隊はようさいきゅうへの集中砲火に切り替える。こうせんきゅうが上陸すれば砲弾を撃ち落とされる。こうせんきゅうはお前たちが潰せ！"
+  },
+  "st_sw_ev_burning": {
+   "speaker": "SWE",
+   "tags": "[shouting] [alarmed] [fast]",
+   "ja": "北地区の至る所で火災が発生しています！ 道路が瓦礫で塞がれて、消防隊が現場に入れません！",
+   "en": "Fires are breaking out all across the north district! The roads are blocked by rubble, and the fire crews can't get through!",
+   "say": "北地区の至る所で火災が発生しています！ [shouting] [frantic] 道路が瓦礫で塞がれて、消防隊が現場に入れません！",
+   "v4_tag": "[tense]",
+   "v4_loud": false
+  },
+  "st_sw_ev_shells": {
+   "speaker": "SWE",
+   "tags": "[shouting] [panicked]",
+   "ja": "東地区に砲弾が落ちています！ 乗り場にまだ家族連れが残っています、バスをもっと回して！",
+   "en": "Shells are falling on the east district! There are still families waiting at the bus stop, I need more buses!",
+   "say": "東地区に砲弾が落ちています！ [shouting] [desperate] [frantic] 乗り場にまだ家族連れが残っています、バスをもっと回して！",
+   "v4_tag": "[desperate]",
+   "v4_loud": true
+  },
+  "st_sw_ev_last": {
+   "speaker": "SWE",
+   "tags": "[shouting] [hoarse] [desperate]",
+   "ja": "最後の車列に乗せています。あと数分だけでいいんです、バスには子どもたちがいるの！",
+   "en": "The last convoy is loading. I only need a few more minutes, there are children on those buses!",
+   "say": "最後の車列に乗せています！ [shouting] [voice cracking] [pleading] あと数分だけでいいんです、バスには子どもたちがいるの！",
+   "v4_tag": "[desperate]",
+   "v4_loud": true
+  },
+  "st_sw_ev_city": {
+   "speaker": "SWE",
+   "tags": "[screaming] [horrified]",
+   "ja": "奴らが街に、バス乗り場に来てる！ ああ、食べてる……並んでた人たちが食べられてる！",
+   "en": "They're in the streets, they're at the bus stop! Oh God, they're eating them, they're eating the people in the queue!",
+   "say": "奴らが街に、バス乗り場に来てる！ [screaming] [sobbing] [hysterical] ああ、食べてる……並んでた人たちが食べられてる！",
+   "v4_tag": "[screaming]",
+   "v4_loud": true
+  },
+  "st_sw_ev_done": {
+   "speaker": "SWE",
+   "tags": "[hoarse] [exhausted] [shaky]",
+   "ja": "全車列が出ました。バスは一台残らず、道路の上です。……ありがとう、本当にありがとう。",
+   "en": "All convoys are away. Every last bus is on the road. ... Thank you, thank you so much.",
+   "say": "全車列が出ました。 [hoarse] [breathless] バスは一台残らず、道路の上です。 [crying] [relieved] ……ありがとう、本当にありがとう。",
+   "v4_tag": "[relieved]",
+   "v4_loud": false,
+   "salt": "2"
+  },
+  "st_sw_01_launch": {
+   "speaker": "01",
+   "tags": "[urgent] [strained] [focused]",
+   "ja": "タカ・ワン、発進。タカ・フライト、私に続いて。このまま壁へ直行する！",
+   "en": "Taka One, launching. Taka Flight, stay tight on me, we're going straight for the wall!"
+  },
+  "st_sw_01_landfall": {
+   "speaker": "01",
+   "tags": "[urgent] [shouting] [tense]",
+   "ja": "海から突撃級の群れが上がってくる！ 全機、撃ち方始め！ 浜で叩いて！",
+   "en": "Destroyer-class coming up out of the sea! All Taka, weapons free, hit them on the beach!",
+   "say": "海からとつげききゅうの群れが上がってくる！ ぜんき、撃ち方始め！ 浜で叩いて！"
+  },
+  "st_sw_01_on_wall": {
+   "speaker": "01",
+   "tags": "[urgent] [strained] [focused]",
+   "ja": "タカ・ワン、通路に降りた。足もとの壁が揺れてる、みんな踏ん張って！",
+   "en": "Taka One, I'm down on the walkway. The wall is shaking under my feet, so brace yourselves!"
+  },
+  "st_sw_01_fort": {
+   "speaker": "01",
+   "tags": "[urgent] [shouting] [tense]",
+   "ja": "砂浜に要塞級、真正面！ タカ・フライト、火力を集中して、壁に触れさせないで！",
+   "en": "Fort-class on the sand, dead ahead! Taka Flight, focus your fire and don't let it touch the wall!",
+   "say": "砂浜にようさいきゅう、真正面！ タカ・フライト、火力を集中して、壁に触れさせないで！"
+  },
+  "st_sw_01_lz": {
+   "speaker": "01",
+   "tags": "[urgent] [shouting] [tense]",
+   "ja": "レーザー級を降ろした、天井が下がってくる！ 伏せて、今すぐ低く！",
+   "en": "It dropped Laser-class, the ceiling is coming down! Get low, now, down!"
+  },
+  "st_sw_01_hl": {
+   "speaker": "01",
+   "tags": "[urgent] [shouting] [tense]",
+   "ja": "東の岬に重光線級！ 壁が焼き切られてる、あれを落とさなきゃ！",
+   "en": "Heavy Laser-class on the east headland! It's cutting the wall open, we have to take it down!",
+   "say": "東の岬にじゅうこうせんきゅう！ 壁が焼き切られてる、あれを落とさなきゃ！"
+  },
+  "st_sw_01_fleet": {
+   "speaker": "01",
+   "tags": "[urgent] [shouting] [tense]",
+   "ja": "艦隊の砲撃だ！ 浜が一面、火の海になってる……なのに、まだ煙の中から出てくる！",
+   "en": "That's the fleet! The whole beach is going up in flames... but they're still coming through the smoke!"
+  },
+  "st_sw_01_burning": {
+   "speaker": "01",
+   "tags": "[urgent] [shaken] [strained]",
+   "ja": "街が燃えてる……奴らが建物を崩すたびに、次々と火の手が上がってる。何があっても止まらないで、動き続けて！",
+   "en": "The city's on fire... Every building they bring down goes up in flames. Whatever happens, don't stop, keep moving!"
+  },
+  "st_sw_01_divert": {
+   "speaker": "01",
+   "tags": "[urgent] [strained] [focused]",
+   "ja": "タカ・ワン、了解。シデン、少しの間だけ壁をお願い。タカ・フライト、私に続いて山へ上がる！",
+   "en": "Taka One, copy. Shiden, the wall is yours for a few minutes. Taka Flight, follow me up the mountain!"
+  },
+  "st_sw_01_back": {
+   "speaker": "01",
+   "tags": "[urgent] [shouting] [tense]",
+   "ja": "タカ全機、もう一度出るよ。離れないで、今積んだ弾は一発も無駄にしないで！",
+   "en": "All Taka, we're going back out. Stay together, and make every round you just loaded count!",
+   "say": "タカぜんき、もう一度出るよ。離れないで、今積んだ弾は一発も無駄にしないで！"
+  },
+  "st_sw_01_surge": {
+   "speaker": "01",
+   "tags": "[urgent] [shouting] [tense]",
+   "ja": "なんて数……浜全体が動いてる！ タカ・フライト、踏みとどまって、一歩も通さないで！",
+   "en": "There are so many of them, the whole beach is moving! Taka Flight, hold your ground and don't give them a single step!"
+  },
+  "st_sw_01_city": {
+   "speaker": "01",
+   "tags": "[urgent] [shouting] [tense]",
+   "ja": "タカ・ワン、市街に降りる！ バスに向かう奴は全部倒して、食べる隙なんて与えないで！",
+   "en": "Taka One, I'm going down into the streets! Kill anything heading for the buses, and don't give them a chance to feed!"
+  },
+  "st_sw_01_rearm": {
+   "speaker": "01",
+   "tags": "[urgent] [strained] [focused]",
+   "ja": "タカ・ワン、弾がほとんど空。トラックで補給する、援護して、すぐ戻る！",
+   "en": "Taka One, I'm nearly dry. I'm dropping back to the trucks for a rearm, cover me and I'll be back in a moment!"
+  },
+  "st_sw_01_silent": {
+   "speaker": "01",
+   "tags": "[urgent] [strained] [shaken]",
+   "ja": "第三砲台、こちらタカ・ワン。応答して。……お願い、応答して。",
+   "en": "Battery Three, this is Taka One, please answer. ... Please, answer me.",
+   "say": "第三ほうだい、こちらタカ・ワン。応答して。……お願い、応答して。"
+  },
+  "st_sw_01_withdraw": {
+   "speaker": "01",
+   "tags": "[urgent] [strained] [steady]",
+   "ja": "タカ・ワン、了解。全機、南へ撤退する。私から離れないで、誰も置いていかない。",
+   "en": "Taka One, copy. All Taka, we're pulling out south. Stay with me, nobody gets left behind.",
+   "say": "タカ・ワン、了解。ぜんき、南へ撤退する。私から離れないで、誰も置いていかない。"
+  },
+  "st_sw_01_grief": {
+   "speaker": "01",
+   "tags": "[strained] [shaken] [urgent]",
+   "ja": "できるだけのことはやった。それでも、最後まで持たせることはできなかった……。",
+   "en": "We did everything we could. And we still couldn't hold it to the end..."
+  },
+  "st_sw_02_tanks": {
+   "speaker": "02",
+   "tags": "[urgent] [shouting] [tense]",
+   "ja": "壁に戦車級、三体登ってくる！ タカ・ツー、迎え撃つ！",
+   "en": "Tank-class on the wall, three of them climbing! Taka Two, engaging!",
+   "say": "壁にせんしゃきゅう、三体登ってくる！ タカ・ツー、迎え撃つ！"
+  },
+  "st_sw_02_lasers": {
+   "speaker": "02",
+   "tags": "[shouting] [shocked] [urgent]",
+   "ja": "砲弾が……光線級が、艦隊の砲弾を空中で焼き落としてる！",
+   "en": "The shells... the Laser-class are burning the fleet's shells right out of the sky!",
+   "say": "ほうだんが……こうせんきゅうが、艦隊のほうだんを空中で焼き落としてる！"
+  },
+  "st_sw_02_hit": {
+   "speaker": "02",
+   "tags": "[urgent] [shouting] [tense]",
+   "ja": "被弾した、左脚をやられた！ でもまだ撃てる、壁に残る！",
+   "en": "I'm hit, my left leg is damaged! I can still fire, I'm staying on the wall!"
+  },
+  "st_sw_03_breach": {
+   "speaker": "03",
+   "tags": "[urgent] [shouting] [tense]",
+   "ja": "壁が破られた、要撃級が街に入ってる！ タカ・スリー、追って降りる！",
+   "en": "The wall's breached, Grapplers are in the streets! Taka Three, going down after them!",
+   "say": "壁が破られた、ようげききゅうが街に入ってる！ タカ・スリー、追って降りる！"
+  },
+  "st_sw_ev_none": {
+   "speaker": "SWE",
+   "tags": "[broken] [hoarse] [crying] [trembling]",
+   "ja": "…今のが、最後の車両でした。もう…もう、守るものは…何も…",
+   "en": "...That was the last of the trucks. There's nothing... nothing left to hold for...",
+   "v4_tag": "[crying]",
+   "v4_loud": false,
+   "v4_say": "…今のが、最後の車両でした。もう…もう、守るものは…何も。"
+  }
+ }
+}

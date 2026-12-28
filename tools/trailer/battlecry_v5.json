@@ -1,0 +1,84 @@
+{
+ "_doc": "Trailer v4 battle cry, round 5 (the Developer 2026-10-18: the 'aiii' must end naturally, dying away on its own as the beat drops in under it; no artificial fade). Tachibana, the fast one-breath line, written and tagged so the last vowel decays as the breath runs out. Inner gaps capped at 0.12 s (the trailing decay is never squeezed). node tools/trailer/record.mjs tools/trailer/battlecry_v5.json <dir> --takes 8; python tools/trailer/cry_decay.py <takes>.",
+ "voices": {},
+ "lines": [
+  {
+   "id": "cry5_a",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.12
+   ],
+   "tags": "[screaming] [fast] [in one breath] [raw throat-tearing scream] [voice cracking] [scream trailing off as breath runs out] [voice fading]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァい…ぃ…"
+  },
+  {
+   "id": "cry5_b",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.12
+   ],
+   "tags": "[screaming] [fast] [in one breath] [raw throat-tearing scream] [voice cracking] [scream trailing off as breath runs out] [voice fading]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァいぃぃ…"
+  },
+  {
+   "id": "cry5_c",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.12
+   ],
+   "tags": "[screaming at the top of her lungs] [fast] [in one breath] [hoarse] [voice breaking] [the scream dies away as her breath runs out]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァァ……ぁ……"
+  },
+  {
+   "id": "cry5_d",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.12
+   ],
+   "tags": "[screaming at the top of her lungs] [fast] [in one breath] [hoarse] [voice breaking] [the scream dies away as her breath runs out]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァいぃ……"
+  },
+  {
+   "id": "cry5_e",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.12
+   ],
+   "tags": "[screaming] [fast] [in one breath] [raw throat-tearing scream] [voice cracking] [the scream slowly fading away as her breath runs out]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァいぃぃぃぃ…"
+  },
+  {
+   "id": "cry5_f",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.12
+   ],
+   "tags": "[screaming] [fast] [in one breath] [raw throat-tearing scream] [scream trailing off as breath runs out] [voice fading]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァァァいぃぃ…"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+MUSIC: WHICH TRACK PLAYS WHERE
+As of 2026-12-16, read from the code and mission data.
+
+Files are in audio/music and audio/lounge_music.
+The intro's own cues are in audio/music/intro.
+Frog Squad and the trailer are in assets/cutscenes/music.
+
+
+MENU, BASE AND DEBRIEF
+----------------------
+Main menu                  neverdieinvain2
+Jukebox                    Starts on a random NDIV-lobby1 to 4 or lounge_lofi,
+                           then runs through everything in audio/lounge_music,
+                           battle and bed themes included.
+                           Heard in the rec room, fainter over the lobby speakers.
+                           Peep_it_out only plays here.
+Briefing room              NDIV-briefingroom1
+Hall of Heroes             NDIV-hallofheroes
+Bedroom scene              bed_theme_1, 2 or 3 at random
+Victory debrief            victory_brave and victory_triumph take turns
+                           (clean VICTORY only)
+Funeral                    last_post
+Frog Squad on the TV       frog_squad_theme
+Trailer cutscenes          fighting_for_those_we_love
+
+
+RANDOM BATTLE MUSIC
+-------------------
+One of these is picked per sortie and looped:
+  neverdieinvain2
+  NDIV-Battle1
+  NDIV-Battle2
+  NDIV-Battle3
+  Phrygian_Assault
+
+It's the only music in:
+  OPERATION: LASERJAGD - HORDE
+  CULLING OPERATION: THE LINE
+  INCURSION: KUNIHARA
+  PROLOGUE I: FIRST STEPS
+  PROLOGUE II: WINGS
+  Kurenai's simulator (all four courses)
+
+It also fills most gaps in the missions below.
+
+
+HIVE BEACH: HORDE
+-----------------
+1. Waiting on the carrier  radio_static
+2. Launch and run in       burn_the_horizon_1
+3. Beach battle            brass_and_steel (once Burn the Horizon ends)
+4. Beach fills up          decisive_final_hit
+5. Heavy Laser-class       hl_dread
+6. Push on the Laser-class break_the_heavens
+7. Holding the gate        were_going_under
+
+
+THE SEAWALL
+-----------
+1. Holding the wall        NDIV-Battle3
+2. Breach                  siege_pulse
+3. After that              ndiv_city_is_breached
+
+
+STORY
+-----
+Intro at the base (its own cues)
+  Arriving                 arrive
+  Classroom                class
+  Free time                free
+  Hangar, before the pods  build
+  After the rounds         pods
+
+Simulator rounds 1 and 2
+  Boot                     build
+  Fight                    fight
+  (The random battle track seems to play underneath. Not checked by ear.)
+
+PASSING OUT
+  Scramble                 running_out_of_time_1
+  Fight                    NDIV-Battle3
+  After                    NDIV-hallofheroes
+
+THE ALARM
+  Hangar                   NDIV-briefingroom1
+  Flying north             running_out_of_time_1
+  First pack               NDIV-Battle3
+  Lasers                   running_out_of_time_2
+  Flying home              NDIV-lobby3
+
+PROLOGUE III: FIREFLIES
+  Lasers and the run       running_out_of_time_2
+  Last stand               last_stand_2
+
+
+OFF THE BOARD OR DEV ONLY
+-------------------------
+OPERATION: BEACHHEAD (old) Same tracks as HIVE BEACH: HORDE, plus
+                           running_out_of_time_2 on the push to the gate
+
+REFUGEE EXTRACTION
+  BETA attack              NDIV-Battle3
+  Getting out              running_out_of_time_2
+
+THE MINAMIDA LINE
+  On the pad               NDIV-lobby3
+  Flying east              NDIV-briefingroom1
+  BETA sighted             running_out_of_time_1
+  Fight                    NDIV-Battle3
+  Flying home              NDIV-hallofheroes
+
+DOGFIGHT ARENA
+  Way in                   running_out_of_time_1
+  Fight                    siege_pulse
+
+Older LASERJAGDs           Random battle music
+
+
+NOT USED ANYWHERE
+-----------------
+landfall
+last_stand_1
+le_poids_du_silence
+rescue_1
+rescue_2
+the_shore_is_burning_1

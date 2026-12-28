@@ -1,0 +1,45 @@
+{
+ "_doc": "The intro (scripts/intro.gd): chat_ibuki. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "who": "ibuki",
+   "en": "Here. Soy sauce ones. My grandma sends a box every month. She thinks the army doesn't feed us.",
+   "ja": "はい、醤油味。おばあちゃんが毎月一箱送ってくれるの。軍隊はご飯を食べさせてくれないと思ってるんだ。",
+   "vo": "in_chat_ibuki_01"
+  },
+  {
+   "who": "ibuki",
+   "en": "Are you nervous? About the exercise? I am. It's only paint, but I keep dreaming that I'm the first one out.",
+   "ja": "緊張してる？　演習。私はしてる。ペンキだけなのにね、自分が最初にやられる夢ばっかり見るの。",
+   "vo": "in_chat_ibuki_02"
+  },
+  {
+   "choice": [
+    {
+     "en": "A bit.",
+     "ja": "少し。",
+     "then": [
+      {
+       "who": "ibuki",
+       "en": "Good. Then it's not just me. We'll be nervous together, and then it'll be over, and then we'll eat.",
+       "ja": "よかった。私だけじゃないんだ。一緒に緊張して、終わったら、ご飯食べよう。",
+       "vo": "in_chat_ibuki_03"
+      }
+     ]
+    },
+    {
+     "en": "Not really.",
+     "ja": "そうでもない。",
+     "then": [
+      {
+       "who": "ibuki",
+       "en": "Wow. Okay. Then I'll stand behind you. Big sister's orders.",
+       "ja": "すごい。じゃあ、私はあなたの後ろに立とうっと。お姉さん命令です。",
+       "vo": "in_chat_ibuki_04"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,446 @@
+{
+ "_doc": "Trailer v4 battle cry, round 6 (the Developer rejected round 5 as whining: a screamed battle cry at full exertion and volume, the WHOLE line yelled fast). New actors: four Voice Design voices made for it (Cry (Officer) / (Heroine) / (Sergeant) / (Valkyrie): tools/trailer/voice_design.mjs) two from the shared library (Itsuki, already on the account as Kurosawa (Itsuki); Cry (Avani)), Tachibana as the control. No fading tags. node tools/trailer/record.mjs tools/trailer/battlecry_v6.json <dir> --takes 6; gate: tools/trailer/cry_power.py; judge: Gemini calibrated on the Developer's scores. Writings x / y: the line in one run; k / s (second pass): each word shouted on its own beat (katakana and small-tsu stops, inner gaps still squeezed to 0.05 s). v2: the same line on eleven_multilingual_v2 (no tags; style 1.0); r: v3, one katakana run, only [shouting] [furious].",
+ "voices": {},
+ "lines": [
+  {
+   "id": "cry6_officer_x",
+   "voice": "Cry (Officer)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[screaming at full volume] [battle cry] [charging] [furious] [maximum exertion] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァいッ！"
+  },
+  {
+   "id": "cry6_officer_y",
+   "voice": "Cry (Officer)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[yelling at the top of her lungs] [war cry] [charging into battle] [maximum exertion] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_heroine_x",
+   "voice": "Cry (Heroine)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[screaming at full volume] [battle cry] [charging] [furious] [maximum exertion] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァいッ！"
+  },
+  {
+   "id": "cry6_heroine_y",
+   "voice": "Cry (Heroine)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[yelling at the top of her lungs] [war cry] [charging into battle] [maximum exertion] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_sergeant_x",
+   "voice": "Cry (Sergeant)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[screaming at full volume] [battle cry] [charging] [furious] [maximum exertion] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァいッ！"
+  },
+  {
+   "id": "cry6_sergeant_y",
+   "voice": "Cry (Sergeant)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[yelling at the top of her lungs] [war cry] [charging into battle] [maximum exertion] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_valkyrie_x",
+   "voice": "Cry (Valkyrie)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[screaming at full volume] [battle cry] [charging] [furious] [maximum exertion] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァいッ！"
+  },
+  {
+   "id": "cry6_valkyrie_y",
+   "voice": "Cry (Valkyrie)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[yelling at the top of her lungs] [war cry] [charging into battle] [maximum exertion] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_itsuki_x",
+   "voice": "Kurosawa (Itsuki)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[screaming at full volume] [battle cry] [charging] [furious] [maximum exertion] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァいッ！"
+  },
+  {
+   "id": "cry6_itsuki_y",
+   "voice": "Kurosawa (Itsuki)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[yelling at the top of her lungs] [war cry] [charging into battle] [maximum exertion] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_avani_x",
+   "voice": "Cry (Avani)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[screaming at full volume] [battle cry] [charging] [furious] [maximum exertion] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァいッ！"
+  },
+  {
+   "id": "cry6_avani_y",
+   "voice": "Cry (Avani)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[yelling at the top of her lungs] [war cry] [charging into battle] [maximum exertion] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_tachibana_x",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[screaming at full volume] [battle cry] [charging] [furious] [maximum exertion] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァいッ！"
+  },
+  {
+   "id": "cry6_tachibana_y",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[yelling at the top of her lungs] [war cry] [charging into battle] [maximum exertion] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_officer_k",
+   "voice": "Cry (Officer)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[SHOUTING] [furious] [battle cry] [maximum exertion]",
+   "ja": "人間侮っていけないッ！",
+   "say": "ニンゲンッ！アナドッテ！イケナァァァァァイッ！！"
+  },
+  {
+   "id": "cry6_officer_s",
+   "voice": "Cry (Officer)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[angry shouting] [war cry] [full volume] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんっ、あなどってっ、いけなァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_heroine_k",
+   "voice": "Cry (Heroine)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[SHOUTING] [furious] [battle cry] [maximum exertion]",
+   "ja": "人間侮っていけないッ！",
+   "say": "ニンゲンッ！アナドッテ！イケナァァァァァイッ！！"
+  },
+  {
+   "id": "cry6_heroine_s",
+   "voice": "Cry (Heroine)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[angry shouting] [war cry] [full volume] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんっ、あなどってっ、いけなァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_sergeant_k",
+   "voice": "Cry (Sergeant)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[SHOUTING] [furious] [battle cry] [maximum exertion]",
+   "ja": "人間侮っていけないッ！",
+   "say": "ニンゲンッ！アナドッテ！イケナァァァァァイッ！！"
+  },
+  {
+   "id": "cry6_sergeant_s",
+   "voice": "Cry (Sergeant)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[angry shouting] [war cry] [full volume] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんっ、あなどってっ、いけなァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_valkyrie_k",
+   "voice": "Cry (Valkyrie)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[SHOUTING] [furious] [battle cry] [maximum exertion]",
+   "ja": "人間侮っていけないッ！",
+   "say": "ニンゲンッ！アナドッテ！イケナァァァァァイッ！！"
+  },
+  {
+   "id": "cry6_valkyrie_s",
+   "voice": "Cry (Valkyrie)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[angry shouting] [war cry] [full volume] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんっ、あなどってっ、いけなァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_tachibana_k",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[SHOUTING] [furious] [battle cry] [maximum exertion]",
+   "ja": "人間侮っていけないッ！",
+   "say": "ニンゲンッ！アナドッテ！イケナァァァァァイッ！！"
+  },
+  {
+   "id": "cry6_tachibana_s",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[angry shouting] [war cry] [full volume] [fast]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんっ、あなどってっ、いけなァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_officer_v2",
+   "voice": "Cry (Officer)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.25,
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "tags": "",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_officer_r",
+   "voice": "Cry (Officer)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[shouting] [furious]",
+   "ja": "人間侮っていけないッ！",
+   "say": "ニンゲンアナドッテイケナァァァァァァイ！！"
+  },
+  {
+   "id": "cry6_sergeant_v2",
+   "voice": "Cry (Sergeant)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.25,
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "tags": "",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_sergeant_r",
+   "voice": "Cry (Sergeant)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[shouting] [furious]",
+   "ja": "人間侮っていけないッ！",
+   "say": "ニンゲンアナドッテイケナァァァァァァイ！！"
+  },
+  {
+   "id": "cry6_valkyrie_v2",
+   "voice": "Cry (Valkyrie)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.25,
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "tags": "",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_valkyrie_r",
+   "voice": "Cry (Valkyrie)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[shouting] [furious]",
+   "ja": "人間侮っていけないッ！",
+   "say": "ニンゲンアナドッテイケナァァァァァァイ！！"
+  },
+  {
+   "id": "cry6_tachibana_v2",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.25,
+    "style": 1.0,
+    "use_speaker_boost": true
+   },
+   "tags": "",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァいッ！！"
+  },
+  {
+   "id": "cry6_tachibana_r",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[shouting] [furious]",
+   "ja": "人間侮っていけないッ！",
+   "say": "ニンゲンアナドッテイケナァァァァァァイ！！"
+  }
+ ]
+}

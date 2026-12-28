@@ -1,0 +1,79 @@
+STORY 0.0 beat start_pad  (kills by slot ; lead 9927 m from hold; player 91 m from lead)
+ORDER 1 0.0 lead hold start (start_pad): given (the lines that say it, then 1.4 s, then the flight takes it up)
+RADIOLOG 1.00 text  st_rf_cp_launch (CP): You're cleared. A town is evacuating. Keep the BETA out of it until the people are clear.
+RADIOLOG 8.60 text  st_rf_01_launch (01): All units, on me. Low all the way to the town. When we get there, we're their shield.
+RADIOLOG 16.50 text  me_copy (ME): Taka-1, this is Taka-4. Copy. On your wing.
+STORY 21.8 beat start_pad_up  (kills by slot ; lead 0 m from hold; player 91 m from lead)
+ORDER 1 21.8 lead hold start (start_pad): superseded by lead route start_heading (start_pad_up) before the flight took it up (merged)
+ORDER 2 21.8 lead route start_heading (start_pad_up): given (the lines that say it, then 1.4 s, then the flight takes it up)
+STORY 21.8 beat start_pad_transit  (kills by slot ; lead 14050 m from route; player 91 m from lead)
+ORDER 2 21.8 lead route start_heading (start_pad_up): superseded by lead route start_heading (start_pad_transit) before the flight took it up (merged)
+ORDER 3 21.8 lead route start_heading (start_pad_transit): given (the lines that say it, then 1.3 s, then the flight takes it up)
+ORDER 3 23.1 lead route start_heading (start_pad_transit): RELEASED 1.3 s after it was given (no line went out for it; the beat 1.3 s)
+ORDER 3 23.1 lead route start_heading (start_pad_transit): the lead takes it up 1.3 s after it was given (0.0 s after the release)
+ORDER 3 23.7 lead route start_heading (start_pad_transit): 02 takes it up 1.9 s after it was given (0.6 s after the release)
+ORDER 3 24.7 lead route start_heading (start_pad_transit): 03 takes it up 2.9 s after it was given (1.5 s after the release)
+RADIOLOG 27.83 text  st_rf_03_transit (03): Escorting refugees... they want us to hold a whole town against the BETA?
+RADIOLOG 135.20 text  descend_now (02): TAKA-4, DESCEND! DESCEND NOW!
+RADIOLOG 152.30 text  st_rf_02_transit (02): Almost at the town. I can see smoke... it's already started.
+STORY 171.0 beat town_arrive  (kills by slot ; lead 449 m from route; player 195 m from lead)
+RADIOLOG 171.52 text  st_rf_ev_hello (EV): This is evacuation control! Oh, TSFs... you came! We're evacuating the town, please, protect us!
+RADIOLOG 180.37 text  st_rf_cp_town (CP): Hold the town until the evacuation's done. Get as many out as you can. That's the job today.
+RADIOLOG 188.65 text  st_rf_01_town (01): There... all of those are refugees. Not one of them dies.
+RADIOLOG 195.33 text  st_rf_ev_first (EV): First group leaving! Get them on the next bus, hurry!
+STORY 197.7 beat town_post  (kills by slot ; lead 260 m from route; player 94 m from lead)
+ORDER 4 197.7 lead hold  (town_post): given (the lines that say it, then 1.6 s, then the flight takes it up)
+RADIOLOG 199.73 text  st_rf_dr_go_a (DR): Lead bus, moving out! Hold on tight!
+RADIOLOG 203.58 text  st_rf_01_posts (01): Spread out on the edge of town! Keep your eyes on the road and the square!
+ORDER 4 210.5 lead hold  (town_post): RELEASED 12.8 s after it was given (its lines (s from the order, on - off): st_rf_01_posts 5.9-11.1; the beat 1.6 s)
+ORDER 4 210.5 lead hold  (town_post): the lead takes it up 12.8 s after it was given (0.0 s after the release)
+ORDER 4 211.2 lead hold  (town_post): 02 takes it up 13.5 s after it was given (0.7 s after the release)
+ORDER 4 212.2 lead hold  (town_post): 03 takes it up 14.5 s after it was given (1.8 s after the release)
+STORY 219.7 beat threat_one_1  (kills by slot ; lead 6 m from hold; player 131 m from lead)
+ORDER 5 219.7 lead hold  (threat_one_1): given (the lines that say it, then 1.2 s, then the flight takes it up)
+RADIOLOG 220.10 text  st_rf_cp_contact (CP): BETA closing on the town! Engage!
+RADIOLOG 224.77 text  st_rf_01_weapons (01): Weapons free! Not one of them gets through!
+ORDER 5 225.6 lead hold  (threat_one_1): RELEASED 6.0 s after it was given (its lines (s from the order, on - off): st_rf_cp_contact 0.4-4.8; the beat 1.2 s)
+ORDER 5 225.6 lead hold  (threat_one_1): the lead takes it up 6.0 s after it was given (0.0 s after the release)
+ORDER 5 226.3 lead hold  (threat_one_1): 02 takes it up 6.6 s after it was given (0.7 s after the release)
+ORDER 5 227.2 lead hold  (threat_one_1): 03 takes it up 7.5 s after it was given (1.6 s after the release)
+RADIOLOG 228.95 text  st_rf_ao_hello (AO): Armoured company here. We'll hold the edge of town. For as long as we can.
+RADIOLOG 234.23 text  st_rf_dr_go_b (DR): We're full, we're going! Keep the road clear for us!
+RADIOLOG 267.45 text  st_rf_02_west (02): From the west!
+RADIOLOG 271.20 text  st_rf_dr_go_c (DR): Next convoy moving! We're counting on you!
+RADIOLOG 289.70 text  st_rf_ao_contact (AO): Lots of them! All vehicles, fire! Not one gets through!
+RADIOLOG 321.03 text  st_rf_ev_west (EV): They're in from the west! In the west houses!
+RADIOLOG 325.98 text  st_rf_01_breaking (01): They're breaking through! Both of you on me, we plug it!
+RADIOLOG 330.57 text  st_rf_03_west (03): They're coming from the west too!
+RADIOLOG 333.37 text  st_rf_ao_overrun (AO): The position's overrun! We can't hold! It's up to you now...!
+RADIOLOG 344.03 text  st_rf_ev_square (EV): The square! BETA in the square! Everyone run!
+STORY 349.4 beat threat_one_2  (kills by slot 3:1 1:0 2:7; lead 0 m from hold; player 221 m from lead)
+ORDER 6 349.4 lead hold  (threat_one_2): given (the lines that say it, then 1.1 s, then the flight takes it up)
+RADIOLOG 349.38 text  st_rf_dr_go_a (DR): Lead bus, moving out! Hold on tight!
+RADIOLOG 349.67 text  st_rf_ev_more (EV): There's more!? We haven't got half of them out yet!
+ORDER 6 354.9 lead hold  (threat_one_2): RELEASED 5.6 s after it was given (its lines (s from the order, on - off): st_rf_dr_go_a 0.0-0.3, st_rf_ev_more 0.3-4.5; the beat 1.1 s)
+ORDER 6 355.0 lead hold  (threat_one_2): the lead takes it up 5.6 s after it was given (0.0 s after the release)
+ORDER 6 355.7 lead hold  (threat_one_2): 02 takes it up 6.3 s after it was given (0.7 s after the release)
+ORDER 6 356.5 lead hold  (threat_one_2): 03 takes it up 7.1 s after it was given (1.5 s after the release)
+RADIOLOG 359.05 text  bump_01_a (01): Watch your spacing!
+RADIOLOG 361.47 text  me_destroyer (ME): Destroyer down!
+RADIOLOG 373.58 text  st_rf_02_west (02): From the west!
+RADIOLOG 379.38 text  st_rf_ao_heavy (AO): There's too many! TSF, we need support here!
+RADIOLOG 384.03 text  st_rf_ev_west (EV): They're in from the west! In the west houses!
+RADIOLOG 388.98 text  st_rf_02_charge (02): Destroyer-class! They're going for the road! The convoy!
+ORDER 7 390.0 detour CONVOY 5: given (the lines that say it, then 1.9 s, then the flight takes it up)
+RADIOLOG 394.15 text  st_rf_dr_hit_a (DR): Aaagh! From the side! Can't stop, can't stop!
+ORDER 7 397.0 detour CONVOY 5: superseded by lead hold  (threat_one_2) before the flight took it up (merged)
+ORDER 8 397.0 lead hold  (threat_one_2): given (the lines that say it, then 1.7 s, then the flight takes it up)
+RADIOLOG 398.18 text  st_rf_01_posts (01): Spread out on the edge of town! Keep your eyes on the road and the square!
+RADIOLOG 403.42 text  st_rf_02_truck (02): The ammo truck's gone! No more rearming: save your rounds!
+RADIOLOG 409.18 text  st_rf_02_bus (02): The bus...! There were people on it...!
+ORDER 8 410.9 lead hold  (threat_one_2): RELEASED 13.9 s after it was given (its lines (s from the order, on - off): st_rf_01_posts 1.2-6.4, st_rf_01_ammo ?-?; the beat 1.7 s)
+ORDER 8 410.9 lead hold  (threat_one_2): the lead takes it up 13.9 s after it was given (0.0 s after the release)
+STORY 411.1 beat comp_gr  (kills by slot 3:1 1:2 2:8 4:20; lead 0 m from hold; player 780 m from lead)
+ORDER 9 411.1 lead fight  (comp_gr): given (the lines that say it, then 1.5 s, then the flight takes it up)
+RADIOLOG 411.42 text  st_rf_ev_grapplers (EV): Big ones in the town! Heading for the square!
+ORDER 8 411.5 lead hold  (threat_one_2): 02 takes it up 14.4 s after it was given (0.6 s after the release)
+ORDER 8 412.4 lead hold  (threat_one_2): 03 takes it up 15.4 s after it was given (1.6 s after the release)
+RADIOLOG 415.70 text  st_rf_02_east (02): Coming from the east!
+RADIOLOG 417.70 text  st_rf_dr_hit_b (DR): They're on us! The windows! The children, the children!

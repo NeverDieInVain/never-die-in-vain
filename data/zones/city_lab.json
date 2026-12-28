@@ -1,0 +1,86 @@
+{
+ "id": "city_lab",
+ "name": "CITY LAB",
+ "name_ja": "都市試験場",
+ "about": "TEST GROUND, no mission (the Developer 2026-11-18): dead flat, nothing on it but one city from THE CITY PLANNER (scripts/city_plan.gd, scripts/city_build.gd): the plan in data/cities/, built from that alone. Bins by tools/gen_city_lab_bins.gd. Step 3: a hillside (the north rising ~22 m, a hill's shoulder in the north-east) and a map arterial from the south coming in at the avenue's foot (a gate). 2026-11-19: the plan grew (tools/gen_city_lab_plan.py): downtown, a ring of lesser buildings, suburbs west and north, a works district south-east; the arterial comes in on the ring road.",
+ "heights": "res://data/zones/city_lab_h.bin",
+ "map": "res://data/zones/city_lab_map.bin",
+ "seed": 1118,
+ "chaff_allowed": false,
+ "terrain": {
+  "base": 20.0
+ },
+ "cover": {
+  "farm": 0.0,
+  "forest": 0.0,
+  "treeline": 5000.0,
+  "farm_max": 0.0,
+  "trees": 0.0,
+  "tree_near": 0.0,
+  "tree_mid": 0.0,
+  "farm_items": 0.0,
+  "ground_detail": 0.0,
+  "lone_trees": 0.0
+ },
+ "farms": 0,
+ "front_band": false,
+ "no_front": true,
+ "road": [
+  0.0,
+  1.0,
+  0.0,
+  1.0,
+  0.0,
+  1000000.0
+ ],
+ "road_z": [
+  0.0,
+  0.0
+ ],
+ "waypoints": {
+  "lab_start": {
+   "x": 0.0,
+   "z": -330.0,
+   "role": "start"
+  }
+ },
+ "features": [
+  {
+   "type": "city",
+   "id": "lab_01",
+   "plan": "res://data/cities/lab_01.json"
+  },
+  {
+   "type": "road",
+   "name": "LAB ARTERIAL",
+   "pts": [
+    [
+     0,
+     -325
+    ],
+    [
+     4,
+     -430
+    ],
+    [
+     20,
+     -600
+    ],
+    [
+     70,
+     -800
+    ],
+    [
+     200,
+     -1000
+    ]
+   ],
+   "w": 8.0,
+   "paved": true,
+   "class": "arterial",
+   "smooth": true,
+   "_doc": "the map's own road into the CITY LAB: its north end on the plan's ring road at the avenue's foot (0, -325) (a gate: CityPlan.for_feature)"
+  }
+ ],
+ "arterial_streets": true
+}

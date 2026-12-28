@@ -1,0 +1,35 @@
+{
+  "armour": {
+    "torso": 190.0,
+    "head": 110,
+    "back": 110,
+    "l_leg": 100.0,
+    "l_jump": 100,
+    "l_arm": 105,
+    "r_leg": 100.0,
+    "r_jump": 100,
+    "r_arm": 105
+  },
+  "move": {
+    "turn": 0.945,
+    "noe_turn": 1.4,
+    "noe_speed": 0.8588877019621964,
+    "noe_accel": 1.2325,
+    "climb": 0.9705882352941176,
+    "heat": 0.7839999999999999,
+    "cool": 0.88,
+    "walk_speed": 1.1,
+    "run_speed": 1.1,
+    "jump": 1.1,
+    "skim_speed": 1.1,
+    "hover_speed": 1.1,
+    "hover_top": 1.177,
+    "hover_accel": 1.2759999999999998,
+    "hover_boost": 1.2759999999999998,
+    "burn": 0.744,
+    "ground_accel": 1.16,
+    "skim_accel": 1.16,
+    "noe_strafe": 1.31,
+    "roll_rate": 1.1
+  }
+}

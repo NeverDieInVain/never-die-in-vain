@@ -1,0 +1,136 @@
+{
+ "title": "TRAILER STILL ace_launch",
+ "about": "Ace lifting off, the ground blowing out under his jets",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "ace",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": {
+    "main": "#5e8f3c",
+    "trim": "#27301f",
+    "accent": "#e8c43a",
+    "pattern": "solid",
+    "decals": {
+     "chest": "frog",
+     "l_shoulder": "number"
+    }
+   },
+   "number": 4,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      6,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "jump",
+     "pitch": -10
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      6,
+      0
+     ]
+    }
+   ],
+   "sword": "one"
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 60,
+   "area": [
+    80,
+    30
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -120
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -114
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0.8,
+   "do": "boost",
+   "actor": "ace",
+   "dur": 2.0
+  },
+  {
+   "t": 1.0,
+   "do": "boom",
+   "at": [
+    0,
+    0,
+    4
+   ],
+   "size": 14
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    8,
+    6,
+    -24
+   ],
+   "look": [
+    0,
+    16,
+    0
+   ],
+   "fov": 50,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    8,
+    6,
+    -24
+   ],
+   "look": [
+    0,
+    16,
+    0
+   ],
+   "fov": 50,
+   "roll": 0
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="CylinderMesh" id="Bore"]
+top_radius = 0.12
+bottom_radius = 0.12
+height = 5.91
+radial_segments = 12
+
+[node name="BuiltInBarrel" type="MeshInstance3D"]
+rotation = Vector3(1.5707963, 0, 0)
+position = Vector3(0, 0, -2.955)
+mesh = SubResource("Bore")

@@ -1,0 +1,450 @@
+{
+ "name": "washroom",
+ "size": [
+  9,
+  6
+ ],
+ "kit": "_cool",
+ "vary": 0.07,
+ "pieces": [
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    2.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    4.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    6.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    8.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    9.0,
+    0.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    9.0,
+    2.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "floor_2x2_cool",
+   "at": [
+    9.0,
+    4.0
+   ],
+   "yaw": 270
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    6,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    7,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    1,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    2,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    3,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    4,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    5,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    8,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "door_2_cool",
+   "at": [
+    0,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    1
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    4
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    5
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "wall_1_cool",
+   "at": [
+    0,
+    6
+   ],
+   "yaw": 90
+  },
+  {
+   "p": "corner_cool",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0
+  }
+ ],
+ "props": [
+  {
+   "p": "divider",
+   "at": [
+    1.65,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "divider",
+   "at": [
+    3.25,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "divider",
+   "at": [
+    4.85,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "shower",
+   "at": [
+    0.85,
+    0.3
+   ],
+   "yaw": 0,
+   "use": "shower"
+  },
+  {
+   "p": "shower",
+   "at": [
+    2.45,
+    0.3
+   ],
+   "yaw": 0,
+   "use": "shower"
+  },
+  {
+   "p": "shower",
+   "at": [
+    4.05,
+    0.3
+   ],
+   "yaw": 0,
+   "use": "shower"
+  },
+  {
+   "p": "basins",
+   "at": [
+    0.45,
+    4.5
+   ],
+   "yaw": 90,
+   "use": "wash"
+  },
+  {
+   "p": "toilets",
+   "at": [
+    7.2,
+    1.07
+   ],
+   "yaw": 0,
+   "use": "stall"
+  },
+  {
+   "p": "lockers",
+   "at": [
+    5.4,
+    4.2
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "bench",
+   "at": [
+    5.4,
+    5.2
+   ],
+   "yaw": 0,
+   "scale": 0.7,
+   "seat": true
+  },
+  {
+   "p": "bin",
+   "at": [
+    8.6,
+    2.55
+   ],
+   "yaw": 0
+  },
+  {
+   "p": "plant",
+   "at": [
+    8.5,
+    5.66
+   ],
+   "yaw": 0
+  }
+ ],
+ "decals": [
+  {
+   "tex": "grate",
+   "on": "floor",
+   "at": [
+    0.85,
+    0.9
+   ]
+  },
+  {
+   "tex": "grate",
+   "on": "floor",
+   "at": [
+    2.45,
+    0.9
+   ]
+  },
+  {
+   "tex": "grate",
+   "on": "floor",
+   "at": [
+    4.05,
+    0.9
+   ]
+  },
+  {
+   "tex": "lamp",
+   "on": "north",
+   "at": [
+    5.25,
+    1.75
+   ],
+   "glow": true
+  },
+  {
+   "tex": "mirror",
+   "on": "west",
+   "at": [
+    3.8,
+    1.5
+   ]
+  },
+  {
+   "tex": "mirror",
+   "on": "west",
+   "at": [
+    4.5,
+    1.5
+   ]
+  },
+  {
+   "tex": "mirror",
+   "on": "west",
+   "at": [
+    5.2,
+    1.5
+   ]
+  },
+  {
+   "tex": "lamp",
+   "on": "west",
+   "at": [
+    4.5,
+    2.15
+   ],
+   "glow": true
+  },
+  {
+   "tex": "hatch",
+   "on": "floor",
+   "at": [
+    3.0,
+    3.6
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "at": [
+    0,
+    3
+   ],
+   "yaw": 90,
+   "centre": [
+    0.0,
+    2.0
+   ],
+   "locked": false
+  }
+ ],
+ "spawn": [
+  3.0,
+  2.5
+ ]
+}

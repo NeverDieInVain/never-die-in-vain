@@ -1,0 +1,23 @@
+{
+ "_doc": "The intro (scripts/intro.gd): home_door. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "At the genkan. Shoes on. Mum and Dad stand on the step behind you; {sibname} is already outside, waving at the bus."
+  },
+  {
+   "who": "dad",
+   "en": "All right. Off you go. Keep your back straight when you report in.",
+   "ja": "よし。行ってこい。着いたら、背筋を伸ばしてな。",
+   "vo": "in_home_door_01"
+  },
+  {
+   "stage": "Mum hugs you harder than she ever has. It's not something she does, which is why it lands."
+  },
+  {
+   "who": "mum",
+   "en": "Come back to us. Please. That's all I'm asking.",
+   "ja": "……帰ってきてね。お願いだから。それだけでいいの。",
+   "vo": "in_home_door_02"
+  }
+ ]
+}

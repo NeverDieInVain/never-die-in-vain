@@ -1,0 +1,77 @@
+{
+  "model": "res://xinba/assets/mods/ndiv_a97m2b/a97m2b.scn",
+  "points": {
+    "muzzle": [
+      0.0,
+      1.401506,
+      -5.15255
+    ],
+    "muzzle2": [
+      0.0,
+      2.001111,
+      -6.137978
+    ],
+    "grip": [
+      0.0,
+      0.79,
+      -0.27
+    ],
+    "mag": [
+      0.0,
+      0.489691,
+      -2.254817
+    ],
+    "mag_size": [
+      0.368166,
+      1.731338,
+      0.9229
+    ],
+    "rake": 0.316,
+    "wrist": 30.0,
+    "reload_pitch": 18.0,
+    "reload_roll": -0.74,
+    "port": [
+      0.241011,
+      1.401533,
+      -2.636979
+    ]
+  },
+  "heat": {
+    "bore_y": 1.401506,
+    "barrel_z": [
+      -5.15255,
+      -4.11255
+    ],
+    "bore_r": 0.095179
+  },
+  "name": "97M2B",
+  "calibre": 36,
+  "order": 40,
+  "issued": true,
+  "about": "苏系 · 强化射速  ·  2 级 / SU · Rapid fire  ·  Tier 2 · 36 / 120 mm · 2850",
+  "stats": {
+    "rate": 36,
+    "dmg": 0.9466666666666667,
+    "spread": 0.0048125,
+    "mag": 2850,
+    "speed": 1314,
+    "pen": 0,
+    "reload": 2.4346,
+    "spares": 1,
+    "sway": 0.047,
+    "kick": 0.987,
+    "bloom_rounds": 27,
+    "bloom": 9.25714286,
+    "pellets": 1
+  },
+  "modes": [
+    "AUTO",
+    "SEMI",
+    "BURST"
+  ],
+  "picker": "one_handed",
+  "pylon": {
+    "ok": true
+  },
+  "requires_tech": "xb_gun_a97m2b"
+}

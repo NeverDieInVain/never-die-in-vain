@@ -1,0 +1,292 @@
+{
+ "_doc": "CULLING OPERATION's lines: st_cl_*, CP's; FS / RP: the FARP's and the post's crew chiefs; FB: Firebase Hagane. The flight's own lines are SEARCH AND DESTROY's (st_sd_0*) and LASERJAGD's (st_sj_01_*). Written by tools/sortie/gen_cull.py, now mothballed (archive/mothballed/2026-11-27/tools/sortie/): this file is the source, edit it by hand. CP's, FS's, RP's and FB's are recorded on eleven_v4 (2026-12-21; v4_tag, v4_say, salt: node tools/voice/lines.mjs --force <id>). \"unvoiced\": written, not recorded yet (the flight's 01: the Developer decides those).",
+ "lines": {
+  "st_cl_cp_task": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "全機へ、こちらCP。偵察機が見つけた群れを地図に送る。一群ずつ片付けろ。推進剤は節約しろ、歩けるところは歩け。群れと群れの合間に、燃料と弾薬を落としてやる。",
+   "en": "All units, this is CP. I'm putting the recon flights' packs on your maps. Take them one at a time. Go easy on the propellant and walk wherever you can. I'll drop fuel and ammunition on you between herds.",
+   "v4_tag": "[crisp]"
+  },
+  "st_cl_cp_stop": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "タカ、こちらCP。燃料タンクと弾薬キャニスターを、群れから離れた場所に落とす。周囲を警戒しつつ、一機ずつ補給しろ。",
+   "en": "Taka, this is CP. I'm dropping a fuel tank and ammunition canisters on a clear spot away from the herds. Set up a perimeter and fill up one at a time.",
+   "v4_tag": "[calm]"
+  },
+  "st_cl_cp_rep_all": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "偵察が群れの位置を突き止めた。地図に送ってある。近いものから叩け。",
+   "en": "Recon has located the herds, and their positions are on your maps. Start with the nearest.",
+   "v4_tag": "[crisp]"
+  },
+  "st_cl_cp_rep_new": {
+   "speaker": "CP",
+   "tags": "[firm]",
+   "ja": "偵察機がもう一群見つけた。地図に追加した。",
+   "en": "The recon flight's found another pack. It's on your map now.",
+   "v4_tag": "[crisp]"
+  },
+  "st_cl_cp_rep_seismic": {
+   "speaker": "CP",
+   "tags": "[tense] [firm]",
+   "ja": "震動センサーに小さな反応。動いていない。レーザー級の可能性がある。近くを通るなら、確認しろ。",
+   "en": "Seismic's picked up something small that isn't moving. It could be Laser-class. If you're passing close, check it.",
+   "v4_tag": "[serious]",
+   "salt": "2"
+  },
+  "st_cl_cp_found": {
+   "speaker": "CP",
+   "tags": "[firm]",
+   "ja": "確認した、その群れだ。片付けろ。",
+   "en": "Confirmed, that's the pack. Clear it out.",
+   "v4_tag": "[firm]"
+  },
+  "st_cl_cp_found_big": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent]",
+   "ja": "大きいぞ。要撃級が混じっている。囲まれるな。",
+   "en": "That's a big one, with Grappler-class in it. Don't let them surround you.",
+   "v4_tag": "[tense]",
+   "v4_say": "大きいぞ。ようげききゅうが混じっている。囲まれるな。"
+  },
+  "st_cl_cp_gdown": {
+   "speaker": "CP",
+   "tags": "[firm]",
+   "ja": "群れの殲滅を確認。次へ移れ。",
+   "en": "That pack's confirmed destroyed. Move on to the next.",
+   "v4_tag": "[crisp]"
+  },
+  "st_cl_cp_gdown_lasers": {
+   "speaker": "CP",
+   "tags": "[firm] [relieved]",
+   "ja": "レーザー級の撃破を確認。その一帯の空は開いた。",
+   "en": "Laser-class confirmed down. The sky over there's open again.",
+   "v4_tag": "[relieved]"
+  },
+  "st_cl_cp_gdown_last": {
+   "speaker": "CP",
+   "tags": "[firm]",
+   "ja": "残りは一群だ。片付けて、帰ってこい。",
+   "en": "One pack left. Finish it and come home.",
+   "v4_tag": "[firm]"
+  },
+  "st_cl_cp_fort_drop": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent]",
+   "ja": "要塞級からレーザー級が出てくるぞ！全機、高度を下げろ、今すぐだ！",
+   "en": "That Fort-class is letting Laser-class out! Get down, all of you, right now!",
+   "v4_tag": "[shouting]",
+   "v4_loud": true,
+   "salt": "3"
+  },
+  "st_cl_cp_clear": {
+   "speaker": "CP",
+   "tags": "[relieved] [firm]",
+   "ja": "全群の殲滅を確認。盆地は片付いた。よくやった。帰投せよ。",
+   "en": "Every pack's confirmed destroyed. The basin's clear. Good work. Come home.",
+   "v4_tag": "[relieved]"
+  },
+  "st_cl_cp_recall": {
+   "speaker": "CP",
+   "tags": "[firm] [tired]",
+   "ja": "全機、そこまでだ。帰投命令だ。残りは砲兵に任せる。戻れ。",
+   "en": "All units, that's enough. You're recalled, and the guns get the rest. Come home.",
+   "v4_tag": "[firm]"
+  },
+  "st_cl_cp_abort": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent]",
+   "ja": "了解、撤退しろ。残った群れは砲兵に任せる。",
+   "en": "Copy, withdraw. The guns get whatever's left.",
+   "v4_tag": "[calm]",
+   "salt": "2"
+  },
+  "st_cl_fs_full": {
+   "speaker": "FS",
+   "tags": "[gruff] [shouting] [fast]",
+   "ja": "給油も弾薬も満タンだ！この先に補給はないぞ、大事に使え！行け！",
+   "en": "Fuelled and loaded! There's nothing past here for you, so make it last! Go!",
+   "v4_tag": "[firm]",
+   "salt": "2"
+  },
+  "st_cl_rp_loaded": {
+   "speaker": "RP",
+   "tags": "[gruff] [shouting] [fast]",
+   "ja": "うちにある推進剤はこれで全部だ！向こうには何もない、大事に使え！行け、行け！",
+   "en": "That's every drop we've got! There's nothing out there for you, so make it last! Go, go!",
+   "v4_tag": "[firm]"
+  },
+  "st_cl_cp_found_stampede": {
+   "speaker": "CP",
+   "tags": "[tense] [firm]",
+   "ja": "戦車級の大群だ。数が多いうえに速い。止まるな、飲み込まれるぞ。",
+   "en": "That's a Tank-class stampede. There are a lot of them and they're fast. Keep moving or they'll swamp you.",
+   "v4_tag": "[tense]",
+   "salt": "2"
+  },
+  "st_cl_cp_found_crusher": {
+   "speaker": "CP",
+   "tags": "[tense] [firm]",
+   "ja": "要撃級の群れだ。接近戦になるぞ。あの腕の間合いに入るな。",
+   "en": "That's a Grappler-class herd. It'll be close work. Keep your distance from those claws.",
+   "v4_tag": "[tense]",
+   "v4_say": "ようげききゅうの群れだ。接近戦になるぞ。あの腕の間合いに入るな。",
+   "salt": "3"
+  },
+  "st_cl_cp_found_migration": {
+   "speaker": "CP",
+   "tags": "[tense] [firm]",
+   "ja": "その群れは移動している。混成だ。要撃級に、レーザー級も何体か混じっている。慎重にやれ。",
+   "en": "That herd's on the move. It's mixed, Grappler-class and a Laser-class or two in it. Take it carefully.",
+   "v4_tag": "[serious]",
+   "v4_say": "その群れは移動している。混成だ。ようげききゅうに、レーザー級も何体か混じっている。慎重にやれ。"
+  },
+  "st_cl_cp_wall": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent]",
+   "ja": "全機、突撃級の壁が鋼火力基地へ向かっている！砲に届く前に止めろ！",
+   "en": "All units, a Destroyer-class wall is advancing on Firebase Hagane! Stop it before it reaches the guns!",
+   "v4_tag": "[tense]",
+   "v4_say": "全機、突撃級の壁がはがね火力基地へ向かっている！砲に届く前に止めろ！"
+  },
+  "st_cl_cp_wall_down": {
+   "speaker": "CP",
+   "tags": "[relieved] [shouting]",
+   "ja": "突撃級の壁が崩れた！火力基地は無事だ。よくやった！",
+   "en": "The wall's broken! The firebase is safe. Well done!",
+   "v4_tag": "[relieved]"
+  },
+  "st_cl_fb_hit": {
+   "speaker": "FB",
+   "tags": "[screaming] [panicked]",
+   "ja": "CP、こちら鋼火力基地！突撃級が陣地に突入した！砲が、砲がやられる！",
+   "en": "CP, this is Firebase Hagane! Destroyer-class have broken into the position! We're losing the guns!",
+   "v4_tag": "[shouting]",
+   "v4_say": "CP、こちらハガネ火力基地！突撃級が陣地に突入した！砲が、砲がやられる！",
+   "v4_loud": true,
+   "salt": "2"
+  },
+  "st_cl_cp_fb_hit": {
+   "speaker": "CP",
+   "tags": "[grim] [firm]",
+   "ja": "火力基地が蹂躙された。砲兵の支援はもうない。ここからはお前たちだけでやるしかない。",
+   "en": "The firebase has been overrun. There's no more artillery. You're on your own for the rest.",
+   "v4_tag": "[grim]",
+   "salt": "2"
+  },
+  "st_cl_cp_noise": {
+   "speaker": "CP",
+   "tags": "[tense] [urgent]",
+   "ja": "震動センサーに反応。別の群れが動き出した。戦闘の音を聞きつけて、そっちへ向かっている。急いで片付けろ。",
+   "en": "Seismic says another herd's started moving. It's heard the fighting, and it's coming your way. Finish this one fast.",
+   "v4_tag": "[tense]"
+  },
+  "st_cl_cp_rampage": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent]",
+   "ja": "要撃級の一団が群れを離れて、まっすぐお前たちに向かっている！来るぞ！",
+   "en": "A pack of Grappler-class has broken off and it's coming straight for you! Here they come!",
+   "v4_tag": "[tense]",
+   "v4_say": "ようげききゅうの一団が群れを離れて、まっすぐお前たちに向かっている！来るぞ！"
+  },
+  "st_cl_cp_last_run": {
+   "speaker": "CP",
+   "tags": "[firm] [focused]",
+   "ja": "最後の群れが移動を始めた。山地へ逃げる気だ。逃がすな。",
+   "en": "The last herd's moving off. It's heading for the massif. Don't let it get away.",
+   "v4_tag": "[firm]"
+  },
+  "st_cl_sh_help": {
+   "speaker": "CP",
+   "tags": "[shouting] [urgent]",
+   "ja": "タカ、シデン小隊が二機やられた！群れのど真ん中で孤立している！救援に向かえ！",
+   "en": "Taka, Shiden Flight's lost two machines, and they're stuck in the middle of that herd! Get over there!",
+   "v4_tag": "[tense]",
+   "v4_say": "タカ、しでん小隊が二機やられた！群れのど真ん中で孤立している！救援に向かえ！",
+   "salt": "3"
+  },
+  "st_cl_sh_thanks": {
+   "speaker": "CP",
+   "tags": "[relieved] [firm]",
+   "ja": "シデン小隊は群れを抜けた。連中、お前たちに借りができたな。次へ行け。",
+   "en": "Shiden Flight is clear of the herd. They owe you one. Move on.",
+   "v4_tag": "[relieved]",
+   "v4_say": "しでん小隊は群れを抜けた。連中、お前たちに借りができたな。次へ行け。",
+   "salt": "3"
+  },
+  "st_cl_cp_shiden_lost": {
+   "speaker": "CP",
+   "tags": "[grim] [quiet]",
+   "ja": "シデン小隊、全機の信号が途絶えた。……残りはお前たちだけだ。",
+   "en": "We've lost all of Shiden Flight's signals. ... It's just you out there now.",
+   "v4_tag": "[grim]"
+  },
+  "st_cl_cp_tally_500": {
+   "speaker": "CP",
+   "tags": "[firm]",
+   "ja": "撃破数、五百を超えた。その調子で続けろ。",
+   "en": "That's over five hundred. Keep going.",
+   "v4_tag": "[crisp]"
+  },
+  "st_cl_cp_tally_1000": {
+   "speaker": "CP",
+   "tags": "[firm]",
+   "ja": "撃破数、千を超えた。盆地の群れも目に見えて減ってきた。続けろ。",
+   "en": "That's a thousand. You're making a dent in the basin. Keep going.",
+   "v4_tag": "[calm]",
+   "salt": "2"
+  },
+  "st_cl_cp_tally_2000": {
+   "speaker": "CP",
+   "tags": "[firm]",
+   "ja": "二千だ。……よくやっている。まだ終わりじゃないぞ。",
+   "en": "Two thousand. ... You're doing well. It isn't over yet.",
+   "v4_tag": "[serious]"
+  },
+  "st_cl_cp_tally_3000": {
+   "speaker": "CP",
+   "tags": "[firm]",
+   "ja": "撃破数、三千を確認。だが盆地はまだ動いている。気を抜くな。",
+   "en": "Three thousand confirmed. The basin's still moving. Stay focused.",
+   "v4_tag": "[firm]"
+  },
+  "st_cl_01_drop": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "タカ小隊、群れに降りるぞ！互いを援護しろ、撃ち続けろ！",
+   "en": "Taka Flight, we're going down into them! Cover each other and keep firing!",
+   "unvoiced": true
+  },
+  "st_cl_01_drop_lasers": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "レーザー級がいる、低く行け！下から入って、レーザー級を先に潰す！",
+   "en": "There are Laser-class in this one, stay low! We go in underneath and kill the Laser-class first!",
+   "unvoiced": true
+  },
+  "st_cl_01_drop_wall": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "正面には立つな！横から、後ろから、柔らかいところを撃て！",
+   "en": "Don't get in front of them! Hit them from the sides and the back, where they're soft!",
+   "unvoiced": true
+  },
+  "st_cl_01_wall": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "了解、壁を止めに行く！全機、私に続け！",
+   "en": "Copy, we'll stop the wall! All units, on me!",
+   "unvoiced": true
+  },
+  "st_cl_01_help": {
+   "speaker": "01",
+   "tags": "[shouting] [urgent]",
+   "ja": "シデン、持ちこたえろ、今行く！",
+   "en": "Shiden, hold on, we're coming!",
+   "unvoiced": true
+  }
+ }
+}

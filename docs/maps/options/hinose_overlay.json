@@ -1,0 +1,50 @@
+{
+ "title": "OPTION C: HINOSE TERRACES (stepped basin)",
+ "subtitle": "Range north-east, ridge south-east, Kurogane saddle east to Kyoto; two river terraces step up south-west. Baked by tools/zone_builder.gd (docs/maps/options/hinose.json).",
+ "lines": [
+  {"style": "defence", "label": "TERRACE LINE", "label_at": [-9000, -800], "pts": [[-16000, -4000], [-11500, -3200], [-8000, -1900], [-3500, -2700], [1500, -3800], [4600, -3000], [8000, -6000]]},
+  {"style": "noe", "label": "NOE A (floodplain)", "label_color": "#1b6f66", "label_at": [-12500, -6500], "pts": [[-11500, -3200], [-10500, -7600], [-9500, -8500], [-8000, -11000], [-9000, -16000]]},
+  {"style": "noe", "label": "NOE B (river bed)", "label_color": "#1b6f66", "label_at": [-1500, -6200], "pts": [[1500, -3800], [-4500, -5200], [-10000, -7700]]},
+  {"style": "noe", "label": "NOE C (range foot)", "label_color": "#1b6f66", "label_at": [3600, -10500], "pts": [[4600, -3000], [3000, -6500], [1500, -9500], [-1500, -11500], [-1000, -16000]]}
+ ],
+ "arrows": [
+  {"from": [-5000, -15900], "to": [-5000, -12600], "label": "BETA out of the Kitayama valley", "label_at": [-4000, -15300], "lw": 5},
+  {"from": [-15600, -11800], "to": [-12600, -9600], "label": "BETA (north-west)", "label_at": [-12600, -12800], "lw": 3},
+  {"from": [13600, 1600], "to": [15800, 1600], "label": "KYOTO (Kurogane saddle)", "label_at": [12800, 800], "color": "#1d3557", "lw": 3},
+  {"from": [4400, 13700], "to": [4400, 15800], "label": "KYOTO (south, river)", "label_at": [7000, 14600], "color": "#1d3557", "lw": 3}
+ ],
+ "artillery": [[-4000, 10500], [-10000, 7500], [1200, 9000]],
+ "lasers": [[-9500, -8500], [-2500, -9000], [-6000, -12500]],
+ "sorties": [
+  {"n": "1", "at": [-1800, 1200]}, {"n": "2", "at": [2600, -1800]}, {"n": "3", "at": [10600, 2400]},
+  {"n": "4", "at": [-8350, 11500]}, {"n": "5", "at": [-8000, -1900]}, {"n": "6", "at": [-5000, -11000]}, {"n": "7", "at": [5000, 8500]}
+ ],
+ "labels": [
+  {"text": "NORTH-EAST RANGE", "at": [9000, -10000], "size": 10, "color": "#1f3a1a"},
+  {"text": "middle terrace", "at": [-6500, 5500], "size": 8, "color": "#4a3a1a"},
+  {"text": "upper terrace", "at": [-4000, 13500], "size": 8, "color": "#4a3a1a"}
+ ],
+ "notes": [
+  "SORTIE AREAS",
+  " 1 Hinose town (middle terrace)",
+  " 2 Shimomachi: the river ward",
+  " 3 Kurogane: the tunnel town",
+  " 4 the airfield (upper terrace)",
+  " 5 the terrace scarp: hold the line",
+  " 6 the north fields: Laserjagd",
+  " 7 Sawa: the river south",
+  "",
+  "FOR: the terraces give reliable,",
+  " readable cover 'rooms'; a clear",
+  " defence line on the scarp.",
+  "AGAINST: the NE range eats a third",
+  " of the map's north half where the",
+  " BETA come in: the entry is a",
+  " funnel again; the terraces are",
+  " long walls (one-way fights); the",
+  " town is up on the scarp, away",
+  " from the river (less believable).",
+  "",
+  "Grid: world km (x east, z south)."
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "items": [
+  {
+   "name": "portrait5-hair-fpigtails",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the low pigtails of the third attached image: two bunches tied low behind the ears with dark ties, hanging forward over the front of the shoulders, a soft fringe. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-f-20261102173419.png",
+    "docs/art/pilots/set4/meshy_views/hair_pigtails_front.png"
+   ]
+  },
+  {
+   "name": "portrait5-hair-fmedium",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the medium-length layered hair of the third attached image: loose layers to just above the shoulders, a side-swept fringe, wisps framing the face. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-f-20261102173419.png",
+    "docs/art/pilots/set4/meshy_views/hair_medium_front.png"
+   ]
+  },
+  {
+   "name": "portrait5-hair-fpixie",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the short pixie cut of the third attached image: cropped close at the sides and back, a longer tousled top and a short side-swept fringe. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-f-20261102173419.png",
+    "docs/art/pilots/set4/meshy_views/hair_pixie_front.png"
+   ]
+  },
+  {
+   "name": "portrait5-hair-fbraid",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the braided ponytail of the third attached image: the hair drawn back into a high ponytail worked into one thick three-strand braid hanging behind her, side-swept bangs and a short strand in front of each ear. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-f-20261102173419.png",
+    "docs/art/pilots/set4/meshy_views/hair_braid_front.png"
+   ]
+  },
+  {
+   "name": "portrait5-hair-ftwintails",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the high twintails of the third attached image: two tails tied high on either side of the head with dark ties, falling to the upper arms, a full fringe. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-f-20261102173419.png",
+    "docs/art/pilots/set4/meshy_views/hair_twintails_front.png"
+   ]
+  },
+  {
+   "name": "portrait5-hair-ftopbun",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the top bun of the third attached image: all the hair gathered up into one round bun on top of the head, a few loose strands at the temples, a light fringe. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-f-20261102173419.png",
+    "docs/art/pilots/set4/meshy_views/hair_topbun_front.png"
+   ]
+  },
+  {
+   "name": "portrait5-hair-fspacebuns",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the space buns of the third attached image: two round buns high on either side of the head, a straight fringe and short side locks. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-f-20261102173419.png",
+    "docs/art/pilots/set4/meshy_views/hair_spacebuns_front.png"
+   ]
+  },
+  {
+   "name": "portrait5-hair-mspiky",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the short spiky hair of the third attached image: chunky textured spikes up and back over the top, shorter at the sides, a few short spikes over the forehead. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-m-20261102173421.png",
+    "docs/art/pilots/set4/meshy_views/mhair_spiky_front.png"
+   ]
+  },
+  {
+   "name": "portrait5-hair-mmedium",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the medium-length men's layered cut of the third attached image: thick and loose, the fringe swept to one side above the eyebrows, the sides over the tops of the ears. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-m-20261102173421.png",
+    "docs/art/pilots/set4/meshy_views/mhair_medium_front.png"
+   ]
+  },
+  {
+   "name": "portrait5-hair-msidepart",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the neat short side part of the third attached image: a clear parting on one side, the top combed across with a little volume at the front, short tidy sides. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-m-20261102173421.png",
+    "docs/art/pilots/set4/meshy_views/mhair_sidepart_front.png"
+   ]
+  },
+  {
+   "name": "portrait5-hair-mslickback",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the slicked-back hair of the third attached image: combed straight back from the forehead with a slight shine, no fringe, short sides. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-m-20261102173421.png",
+    "docs/art/pilots/set4/meshy_views/mhair_slickback_front.png"
+   ]
+  },
+  {
+   "name": "portrait5-hair-mmessy",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the short tousled messy hair of the third attached image: a textured top with loose strands falling forward into a short ragged fringe. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-m-20261102173421.png",
+    "docs/art/pilots/set4/meshy_views/mhair_messy_front.png"
+   ]
+  },
+  {
+   "name": "portrait5-hair-mreceding",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: the identical face, eyes, expression, skin, ears, neck, suit, framing and position, the same cyan iris key and flat magenta #FF00FF background, the same line art, nothing moved. The ONLY change: give the bald character this hair: the short hair of the third attached image with a clearly RECEDING hairline: pulled far back at both temples into a deep M with a short tuft in the middle, cut short and neat. He is in his late forties, a little lined about the eyes. Take only the haircut from the third attached image. Paint ALL of the hair in shades of pure saturated green only (midtone #00C000, lighter green highlights, darker green shadows; hair ties dark grey). The fringe and any hair over the face are fully opaque. Nothing on the head but hair. The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait5-base-m-20261102173421.png",
+    "docs/art/pilots/set4/meshy_views/mhair_receding_front.png"
+   ]
+  },
+  {
+   "name": "portrait-s5_f-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s5_f-20261102173419.png"
+   ]
+  },
+  {
+   "name": "portrait-s5_m-talk",
+   "size": "1024x1024",
+   "prompt": "Redraw the second attached image EXACTLY: identical character, pose, framing, hair, colours (keep the pure green and cyan colour keys and the flat magenta #FF00FF background), line art and position of every element. The ONLY change: the mouth is open, mid-sentence, speaking on the radio (a small open anime speaking mouth). The first attached image is the style authority.",
+   "refs": [
+    "docs/ref/pilot_style_sheet.png",
+    "docs/gpt/images/portrait-s5_m-20261102173421.png"
+   ]
+  }
+ ]
+}

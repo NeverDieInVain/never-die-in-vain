@@ -1,0 +1,26 @@
+{
+ "boonie": {
+  "below": 0.0543,
+  "depth": 0.7622,
+  "front": 0.8349,
+  "side": 0.6603
+ },
+ "bucket": {
+  "below": 0.236,
+  "depth": 0.813,
+  "front": 0.7482,
+  "side": 0.7169
+ },
+ "cowboy": {
+  "below": 0.4199,
+  "depth": 0.5132,
+  "front": 0.5215,
+  "side": 0.7472
+ },
+ "peakcap": {
+  "below": 0.0,
+  "depth": 1.0376,
+  "front": 0.4478,
+  "side": 0.7272
+ }
+}

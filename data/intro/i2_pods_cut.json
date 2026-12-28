@@ -1,0 +1,39 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_pods_cut. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "kurenai",
+   "en": "I have some news for you, as it happens. Very soon now, you'll all be—",
+   "ja": "君たちに知らせがある。間もなく、君たちは——",
+   "vo": "i2_pods_cut_01",
+   "v4_tag": "[serious]"
+  },
+  {
+   "stage": "A signals officer comes through the hangar at a run and hands the Captain a slip of paper. She reads it twice."
+  },
+  {
+   "who": "kurenai",
+   "en": "That's all for today. Dismissed.",
+   "ja": "今日はここまでだ。解散。",
+   "vo": "i2_pods_cut_02",
+   "v4_tag": "[firm]"
+  },
+  {
+   "who": "kogarashi",
+   "en": "Captain? What about the pods?",
+   "ja": "大尉？ ポッドの掃除は？",
+   "vo": "i2_pods_cut_03",
+   "say": "たいい？ ポッドの掃除は？"
+  },
+  {
+   "who": "kurenai",
+   "en": "Leave them.",
+   "ja": "放っておけ。",
+   "vo": "i2_pods_cut_04",
+   "v4_tag": "[serious]"
+  },
+  {
+   "stage": "She's already walking. Nobody has ever heard her say that about the pods."
+  }
+ ]
+}

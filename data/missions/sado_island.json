@@ -1,0 +1,16 @@
+{
+ "id": "sado_island",
+ "name": "SADO ISLAND",
+ "description": "Start at the reserve pad on the Kuninaka plain. Mano Bay, the shelters and Ryotsu Port are empty: no BETA, no objectives.",
+ "category": "sortie",
+ "operation_only": true,
+ "open_map": true,
+ "order": 99,
+ "simulation": false,
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "sortie": "sado_island",
+ "zone": "sado",
+ "player_wing": "TAKA",
+ "board_art": "res://assets/board/sado_island.png"
+}

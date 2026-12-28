@@ -1,0 +1,38 @@
+{
+ "format": "ndiv.variant.1",
+ "title": "COAST PATROL",
+ "base": "open_coast",
+ "zone": "coast",
+ "grade": "B",
+ "seed": 1,
+ "changes": {
+  "place": {
+   "add": {
+    "herd": {
+     "kind": "herd",
+     "at": [
+      2500,
+      -3000
+     ],
+     "count": 400,
+     "mix": "mixed",
+     "orders": "hold"
+    }
+   }
+  },
+  "events": [
+   {
+    "id": "won",
+    "when": {
+     "reached": "deploy",
+     "t": 290
+    },
+    "do": [
+     [
+      "win"
+     ]
+    ]
+   }
+  ]
+ }
+}

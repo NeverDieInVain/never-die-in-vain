@@ -1,0 +1,153 @@
+{
+ "stage": "exit",
+ "id": "fallback",
+ "name": "HOLD, THEN FALL BACK",
+ "about": "The wall's lost: hold a last minute for the convoys still on the road, then the withdrawal south down the expressway, Shiomi left to them.",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:town.exit"
+ },
+ "facts": [
+  {
+   "en": "EXIT: THE WALL FALLS. WITHDRAW SOUTH",
+   "ja": "撤収：防潮壁陥落、南へ撤退",
+   "when": "brief"
+  }
+ ],
+ "beats": [
+  {
+   "id": "exit_wall_last",
+   "objective": "THE CITY IS FALLING - ONE MORE MINUTE",
+   "key": "THE LAST CONVOYS ARE ON THE ROAD",
+   "waypoint": "sw_city",
+   "no_mark": true,
+   "pilot": "fight",
+   "director": "last",
+   "start": "sw_city",
+   "start_heading": "sw_city",
+   "lead": {
+    "mode": "plan",
+    "to": "sw_city",
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "timer": 60.0,
+   "line_posts": false,
+   "cues": [
+    [
+     0.0,
+     "evac_last"
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_sw_cp_wall_lost"
+    ],
+    [
+     22.0,
+     "say",
+     "st_sw_02_hear"
+    ],
+    [
+     42.0,
+     "urgent",
+     "st_sw_ev_cutoff"
+    ]
+   ],
+   "until": {
+    "timer": true,
+    "town_empty": true
+   },
+   "next": "exit_wall_go"
+  },
+  {
+   "id": "exit_wall_go",
+   "objective": "WITHDRAW SOUTH",
+   "key": "FOLLOW TAKA-1 - DOWN THE EXPRESSWAY",
+   "waypoint": "role:town.exit",
+   "pilot": "follow",
+   "start": "sw_city",
+   "start_heading": "role:town.exit",
+   "lead": {
+    "mode": "plan",
+    "to": "role:town.exit",
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "through",
+    "via": [
+     "role:town.lot"
+    ]
+   },
+   "cues": [
+    [
+     0.0,
+     "evac_close"
+    ],
+    [
+     0.0,
+     "ow_mode",
+     false
+    ],
+    [
+     0.0,
+     "hunt_done"
+    ],
+    [
+     0.0,
+     "mark_end",
+     "F"
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_sw_gn_withdraw"
+    ],
+    [
+     19.0,
+     "urgent",
+     "st_sw_02_left"
+    ],
+    [
+     24.5,
+     "urgent_heard",
+     "st_sw_gn_reply",
+     "st_sw_02_left"
+    ],
+    [
+     29.0,
+     "say",
+     "st_sw_01_withdraw"
+    ],
+    [
+     38.0,
+     "say",
+     "st_sw_03_failed"
+    ],
+    [
+     46.0,
+     "say",
+     "st_sw_wall_thanks"
+    ],
+    [
+     58.0,
+     "say",
+     "st_sw_01_dontlook"
+    ],
+    [
+     70.0,
+     "say",
+     "st_sw_03_bus"
+    ]
+   ],
+   "until": {
+    "arrive": 500.0,
+    "t": 120.0
+   },
+   "next": "@next"
+  }
+ ]
+}

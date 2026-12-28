@@ -1,0 +1,558 @@
+{
+ "_doc": "The missile lock's reach: BETA still in their formation at 800 m / 2.9 km, a Heavy Laser-class, a Fort-class (tools/debug/msllock.sh).",
+ "presets": [
+  {
+   "id": "msllock_800",
+   "category": "FPS / PERFORMANCE",
+   "name": "msllock_800",
+   "about": "tools: the missile lock's reach (msllock)",
+   "zone": "dustbowl_flat",
+   "start": {
+    "x": 0,
+    "z": 6000,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 200,
+     "at": [
+      0,
+      800
+     ],
+     "spread": 60,
+     "active": false
+    }
+   ],
+   "radio_script": false,
+   "triggers": [
+    {
+     "t": 3,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 7,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    },
+    {
+     "t": 30,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 30.03,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "msllock_2900",
+   "category": "FPS / PERFORMANCE",
+   "name": "msllock_2900",
+   "about": "tools: the missile lock's reach (msllock)",
+   "zone": "dustbowl_flat",
+   "start": {
+    "x": 0,
+    "z": 6000,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 200,
+     "at": [
+      0,
+      2850
+     ],
+     "spread": 60,
+     "active": false
+    }
+   ],
+   "radio_script": false,
+   "triggers": [
+    {
+     "t": 3,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 7,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    },
+    {
+     "t": 30,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 30.03,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "msllock_mix",
+   "category": "FPS / PERFORMANCE",
+   "name": "msllock_mix",
+   "about": "tools: the missile lock's reach (msllock)",
+   "zone": "dustbowl_flat",
+   "start": {
+    "x": 0,
+    "z": 6000,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 200,
+     "at": [
+      0,
+      700
+     ],
+     "spread": 60,
+     "active": false
+    },
+    {
+     "kind": "grappler",
+     "count": 30,
+     "at": [
+      60,
+      900
+     ],
+     "spread": 60,
+     "active": false
+    },
+    {
+     "kind": "destroyer",
+     "count": 12,
+     "at": [
+      -60,
+      1400
+     ],
+     "spread": 80,
+     "active": false
+    }
+   ],
+   "radio_script": false,
+   "triggers": [
+    {
+     "t": 3,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 7,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    },
+    {
+     "t": 30,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 30.03,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "msllock_heavy",
+   "category": "FPS / PERFORMANCE",
+   "name": "msllock_heavy",
+   "about": "tools: the missile lock's reach (msllock)",
+   "zone": "dustbowl_flat",
+   "start": {
+    "x": 0,
+    "z": 6000,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [],
+   "beta": [],
+   "radio_script": false,
+   "triggers": [
+    {
+     "t": 3,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 7,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    },
+    {
+     "t": 30,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 30.03,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    }
+   ],
+   "heavy_lasers": [
+    {
+     "at": [
+      0,
+      1500
+     ]
+    }
+   ]
+  },
+  {
+   "id": "msllock_fort",
+   "category": "FPS / PERFORMANCE",
+   "name": "msllock_fort",
+   "about": "tools: the missile lock's reach (msllock)",
+   "zone": "dustbowl_flat",
+   "start": {
+    "x": 0,
+    "z": 6000,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [],
+   "beta": [],
+   "radio_script": false,
+   "triggers": [
+    {
+     "t": 3,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 7,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    },
+    {
+     "t": 30,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 30.03,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    }
+   ],
+   "fort": {
+    "at": [
+     0,
+     1500
+    ]
+   }
+  },
+  {
+   "id": "msllock_tiers",
+   "category": "FPS / PERFORMANCE",
+   "name": "msllock_tiers",
+   "about": "tools: the missile lock's reach (msllock)",
+   "zone": "dustbowl_flat",
+   "start": {
+    "x": 0,
+    "z": 6000,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 10,
+     "at": [
+      0,
+      2600
+     ],
+     "spread": 40,
+     "active": false
+    }
+   ],
+   "radio_script": false,
+   "triggers": [
+    {
+     "t": 3,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 5,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    },
+    {
+     "t": 7,
+     "do": "zoom",
+     "n": 1
+    },
+    {
+     "t": 11,
+     "do": "zoom",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "msllock_dormant",
+   "category": "FPS / PERFORMANCE",
+   "name": "msllock_dormant",
+   "about": "tools: the missile lock's reach (msllock)",
+   "zone": "dustbowl_flat",
+   "start": {
+    "x": 0,
+    "z": 6000,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "grappler",
+     "count": 12,
+     "at": [
+      0,
+      1700
+     ],
+     "spread": 40,
+     "active": true
+    }
+   ],
+   "radio_script": false,
+   "triggers": [
+    {
+     "t": 14,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 16,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "msllock_ridge",
+   "category": "FPS / PERFORMANCE",
+   "name": "msllock_ridge",
+   "about": "tools: the missile lock's reach (msllock)",
+   "zone": "takane",
+   "start": {
+    "x": 0,
+    "z": 6000,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 100,
+     "at": [
+      0,
+      900
+     ],
+     "spread": 60,
+     "active": false
+    }
+   ],
+   "radio_script": false,
+   "triggers": [
+    {
+     "t": 3,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 7,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    },
+    {
+     "t": 30,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 30.03,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "msllock_march",
+   "category": "FPS / PERFORMANCE",
+   "name": "msllock_march",
+   "about": "tools: the missile lock's reach (msllock)",
+   "zone": "dustbowl_flat",
+   "start": {
+    "x": 0,
+    "z": 6000,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 200,
+     "at": [
+      0,
+      1500
+     ],
+     "spread": 60,
+     "active": false,
+     "walk": 8
+    }
+   ],
+   "radio_script": false,
+   "triggers": [
+    {
+     "t": 3,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 7,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    },
+    {
+     "t": 30,
+     "do": "auto",
+     "set": {
+      "rack_fire": true
+     }
+    },
+    {
+     "t": 30.03,
+     "do": "auto",
+     "clear": [
+      "rack_fire"
+     ]
+    }
+   ]
+  }
+ ]
+}

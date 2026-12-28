@@ -1,0 +1,164 @@
+{
+	"_doc": "GAME OPERATIONS sheet for KUNIHARA on KUNIHARA, at seed 1 and grade B (see OPERATIONS.md). Ids are for \"seed\": 1.",
+	"base": "open_kunihara",
+	"beats": [
+		"deploy"
+	],
+	"changes": {
+		"active_cap": {
+			"max": 2000,
+			"min": 320
+		},
+		"insertion": [
+			"orbital"
+		],
+		"kill_goal": {
+			"max": 99,
+			"min": 1
+		},
+		"pvp": [
+			"teams",
+			"ffa"
+		],
+		"respawns": {
+			"max": 99,
+			"min": 1,
+			"unlimited": -1
+		},
+		"scale_players": {
+			"max": 8,
+			"min": 1
+		},
+		"squad_style": [
+			"close",
+			"mid",
+			"ranged"
+		],
+		"takeover": [
+			true,
+			false
+		],
+		"time_of_day": [
+			"dawn",
+			"day",
+			"dusk",
+			"night"
+		],
+		"weather": [
+			"clear",
+			"overcast",
+			"rain",
+			"storm",
+			"dusk",
+			"dusk_rain",
+			"fog"
+		]
+	},
+	"fight_beat": "deploy",
+	"flight_start": [
+		-1120,
+		8700
+	],
+	"front": {
+		"beta_come_from": "nowhere: an open map, with only the BETA you place or send in waves",
+		"home": [
+			-1120,
+			8700
+		]
+	},
+	"grade": "B",
+	"groups": [],
+	"pace_during": {},
+	"paces": [],
+	"places": [
+		{
+			"at": [
+				-7250,
+				5450
+			],
+			"kind": "town",
+			"name": "SAWANO",
+			"r": 360
+		},
+		{
+			"at": [
+				7200,
+				8150
+			],
+			"kind": "town",
+			"name": "OKUBO",
+			"r": 340
+		},
+		{
+			"at": [
+				150,
+				1500
+			],
+			"kind": "city",
+			"name": "KUNIHARA",
+			"r": 1321
+		},
+		{
+			"at": [
+				7300,
+				-900
+			],
+			"kind": "city",
+			"name": "HIGASHIDAI",
+			"r": 726
+		},
+		{
+			"at": [
+				-6300,
+				-7000
+			],
+			"kind": "city",
+			"name": "MIDORIGAOKA",
+			"r": 653
+		},
+		{
+			"at": [
+				-300,
+				14500
+			],
+			"kind": "waypoint",
+			"name": "pad"
+		},
+		{
+			"at": [
+				-300,
+				14500
+			],
+			"kind": "waypoint",
+			"name": "start_1"
+		},
+		{
+			"at": [
+				-2980,
+				900
+			],
+			"kind": "waypoint",
+			"name": "overwatch_west"
+		},
+		{
+			"at": [
+				6100,
+				-300
+			],
+			"kind": "waypoint",
+			"name": "overwatch_bench"
+		},
+		{
+			"at": [
+				1500,
+				15200
+			],
+			"kind": "waypoint",
+			"name": "extract_1"
+		}
+	],
+	"seed": 1,
+	"units": [],
+	"voiced_lines": [],
+	"zone": "kunihara"
+}

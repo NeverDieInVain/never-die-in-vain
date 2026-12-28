@@ -1,0 +1,77 @@
+{
+  "model": "res://xinba/assets/mods/ndiv_j11ac/j11ac.scn",
+  "points": {
+    "muzzle": [
+      -0.0,
+      1.44328,
+      -3.24713
+    ],
+    "mag": [
+      -0.0,
+      -0.1517,
+      2.7766
+    ],
+    "grip": [
+      0,
+      0.82,
+      -0.2
+    ],
+    "port": [
+      0.36,
+      1.39,
+      0.46
+    ],
+    "mag_size": [
+      0.37,
+      1.33,
+      1.01
+    ],
+    "rake": 0.305,
+    "wrist": 30.0,
+    "reload_pitch": 18.0,
+    "reload_roll": -0.74,
+    "muzzle2": [
+      -0.0,
+      0.84867,
+      -4.50996
+    ]
+  },
+  "heat": {
+    "barrel_z": [
+      -3.24713,
+      -2.1871
+    ],
+    "bore_y": 1.44328,
+    "bore_r": 0.2
+  },
+  "name": "歼-11 双管突击炮 / J-11 AC",
+  "calibre": 36,
+  "order": 33,
+  "issued": true,
+  "about": "中系 · 重弹改进  ·  2 级 / CN · Improved impact  ·  Tier 2 · 36 / 120 mm · 1700",
+  "stats": {
+    "rate": 15.9,
+    "dmg": 2.15,
+    "spread": 0.0044375,
+    "mag": 1700,
+    "speed": 1230,
+    "pen": 0,
+    "reload": 2.2748,
+    "spares": 1,
+    "sway": 0.0376,
+    "kick": 0.7802,
+    "bloom_rounds": 26,
+    "bloom": 9.04788732,
+    "pellets": 1
+  },
+  "modes": [
+    "AUTO",
+    "SEMI",
+    "BURST"
+  ],
+  "picker": "one_handed",
+  "pylon": {
+    "ok": true
+  },
+  "requires_tech": "xb_gun_j11ac"
+}

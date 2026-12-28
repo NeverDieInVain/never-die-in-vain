@@ -1,0 +1,103 @@
+{
+  "name": "1200 mm OTH 炮 / OTH",
+  "model": "res://xinba/assets/mods/ndiv_oth1200/oth1200.scn",
+  "points": {
+    "muzzle": [
+      0,
+      1.71093,
+      -25.19968
+    ],
+    "port": [
+      0.54,
+      1.35,
+      1.08
+    ],
+    "mag": [
+      0,
+      -0.4,
+      1.88
+    ],
+    "grip": [
+      0,
+      0.82,
+      -0.2
+    ],
+    "mag_size": [
+      0.67,
+      1.55,
+      1.32
+    ],
+    "rake": 0.17,
+    "wrist": 30,
+    "two_hand": true,
+    "two_support": [
+      -0.8,
+      -0.457,
+      -3.45
+    ],
+    "two_palm": [
+      0,
+      -0.31698,
+      -3.81
+    ],
+    "two_butt": [
+      0,
+      1.02,
+      4.39
+    ],
+    "reload_pitch": 14,
+    "reload_roll": -1.12
+  },
+  "heat": {
+    "barrel_z": [
+      -25.19968,
+      -9.44
+    ],
+    "bore_y": 1.71093,
+    "bore_r": 0.39
+  },
+  "calibre": "1200mm",
+  "order": 38,
+  "issued": true,
+  "about": "1200 mm OTH · 19.8 rpm · 整合包每匣 5 发，备 3 匣 · Full pack 5 + 3 mags (20 rounds)",
+  "stats": {
+    "rate": 0.5,
+    "dmg": 50,
+    "spread": 0.000925,
+    "mag": 5,
+    "speed": 1550,
+    "pen": 1,
+    "reload": 9.5,
+    "spares": 1,
+    "sway": 0.29,
+    "kick": 4.8,
+    "bloom_rounds": 2,
+    "bloom": 2.35,
+    "pellets": 1
+  },
+  "modes": [
+    "SEMI"
+  ],
+  "scope": [
+    8,
+    16,
+    24,
+    30
+  ],
+  "sounds": {
+    "fire": "res://xinba/assets/mods/ndiv_oth1200/oth1200.wav"
+  },
+  "picker": "two_handed",
+  "requires_tech": "xb_gun_oth1200",
+  "projectile": {
+    "kind": "explosive",
+    "radius": 60,
+    "damage": 240,
+    "falloff": 0.0,
+    "tracer": {
+      "color": "#ffb554",
+      "width": 3,
+      "length": 1.6
+    }
+  }
+}

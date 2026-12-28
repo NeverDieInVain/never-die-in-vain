@@ -1,0 +1,270 @@
+{
+	"_doc": "GAME OPERATIONS sheet for THE SEAWALL (EMPTY) on THE SEAWALL, at seed 1 and grade B (see OPERATIONS.md). Ids are for \"seed\": 1.",
+	"base": "open_seawall",
+	"beats": [
+		"deploy"
+	],
+	"changes": {
+		"active_cap": {
+			"max": 2000,
+			"min": 320
+		},
+		"insertion": [
+			"orbital"
+		],
+		"kill_goal": {
+			"max": 99,
+			"min": 1
+		},
+		"pvp": [
+			"teams",
+			"ffa"
+		],
+		"respawns": {
+			"max": 99,
+			"min": 1,
+			"unlimited": -1
+		},
+		"scale_players": {
+			"max": 8,
+			"min": 1
+		},
+		"squad_style": [
+			"close",
+			"mid",
+			"ranged"
+		],
+		"takeover": [
+			true,
+			false
+		],
+		"time_of_day": [
+			"dawn",
+			"day",
+			"dusk",
+			"night"
+		],
+		"weather": [
+			"clear",
+			"overcast",
+			"rain",
+			"storm",
+			"dusk",
+			"dusk_rain",
+			"fog"
+		]
+	},
+	"fight_beat": "deploy",
+	"flight_start": [
+		620,
+		-8150
+	],
+	"front": {
+		"beta_come_from": "nowhere: an open map, with only the BETA you place or send in waves",
+		"home": [
+			620,
+			-8150
+		]
+	},
+	"grade": "B",
+	"groups": [],
+	"pace_during": {},
+	"paces": [],
+	"places": [
+		{
+			"at": [
+				79,
+				-7980
+			],
+			"kind": "city",
+			"name": "SHIOMI",
+			"r": 1250
+		},
+		{
+			"at": [
+				-2600,
+				-5300
+			],
+			"kind": "town",
+			"name": "SHIOMI NISHI",
+			"r": 420
+		},
+		{
+			"at": [
+				500,
+				-4700
+			],
+			"kind": "town",
+			"name": "SHIOMI MINAMI",
+			"r": 380
+		},
+		{
+			"at": [
+				3000,
+				-5100
+			],
+			"kind": "town",
+			"name": "THE WORKS",
+			"r": 560
+		},
+		{
+			"at": [
+				-300,
+				2600
+			],
+			"kind": "town",
+			"name": "NAKAMURA",
+			"r": 360
+		},
+		{
+			"at": [
+				-4600,
+				8200
+			],
+			"kind": "town",
+			"name": "KITANO",
+			"r": 240
+		},
+		{
+			"at": [
+				500,
+				12000
+			],
+			"kind": "town",
+			"name": "MINAMINO",
+			"r": 320
+		},
+		{
+			"at": [
+				260,
+				-7150
+			],
+			"kind": "waypoint",
+			"name": "evac_watch"
+		},
+		{
+			"at": [
+				7860,
+				-13125
+			],
+			"kind": "waypoint",
+			"name": "lift_pad"
+		},
+		{
+			"at": [
+				0,
+				-3000
+			],
+			"kind": "waypoint",
+			"name": "start_1"
+		},
+		{
+			"at": [
+				0,
+				-8800
+			],
+			"kind": "waypoint",
+			"name": "wall_top"
+		},
+		{
+			"at": [
+				0,
+				-9400
+			],
+			"kind": "waypoint",
+			"name": "beach_c"
+		},
+		{
+			"at": [
+				8340,
+				-13125
+			],
+			"kind": "waypoint",
+			"name": "start_tubes"
+		}
+	],
+	"seed": 1,
+	"units": [],
+	"voiced_lines": [],
+	"walls": [
+		{
+			"height_m": 66,
+			"line": [
+				[
+					-5800,
+					-11000
+				],
+				[
+					-5075,
+					-10203
+				],
+				[
+					-4350,
+					-9767
+				],
+				[
+					-3625,
+					-9445
+				],
+				[
+					-2900,
+					-9201
+				],
+				[
+					-2175,
+					-9021
+				],
+				[
+					-1450,
+					-8897
+				],
+				[
+					-725,
+					-8824
+				],
+				[
+					0,
+					-8800
+				],
+				[
+					725,
+					-8824
+				],
+				[
+					1450,
+					-8897
+				],
+				[
+					2175,
+					-9021
+				],
+				[
+					2900,
+					-9201
+				],
+				[
+					3625,
+					-9445
+				],
+				[
+					4350,
+					-9767
+				],
+				[
+					5075,
+					-10203
+				],
+				[
+					5800,
+					-11000
+				]
+			],
+			"name": "THE WALL",
+			"sea": [
+				0,
+				-15500
+			]
+		}
+	],
+	"zone": "seawall"
+}

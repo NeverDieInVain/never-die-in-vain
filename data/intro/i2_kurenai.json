@@ -1,0 +1,97 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_kurenai. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "kurenai",
+   "en": "So you're the transfer. Let me see your papers. You can relax; I don't bite.",
+   "ja": "君が転属してきた訓練生か。書類を見せてくれ。そう固くなるな、噛みつきはしない。",
+   "vo": "i2_kurenai_01",
+   "v4_tag": "[warm]",
+   "say": "君が転属してきたくんれんせいか。書類を見せてくれ。そう固くなるな、噛みつきはしない。"
+  },
+  {
+   "stage": "She reads them the way she'd read a map, quickly and all the way to the edges."
+  },
+  {
+   "who": "kurenai",
+   "en": "Your training scores are decent. The written work... your last instructor marked that rather generously.",
+   "ja": "訓練成績は悪くない。筆記は……前の教官がずいぶん甘くつけてくれたようだな。",
+   "vo": "i2_kurenai_02",
+   "v4_tag": "[wry]"
+  },
+  {
+   "choice": [
+    {
+     "en": "I'll work on it, Captain.",
+     "then": [
+      {
+       "who": "kurenai",
+       "en": "Good answer. We'll see whether it's a true one.",
+       "ja": "いい返事だ。本当かどうかは、これから見せてもらう。",
+       "vo": "i2_kurenai_r_01"
+      }
+     ],
+     "ja": "努力します、大尉。",
+     "say": "どりょくします、たいい。",
+     "vo": "i2_me_01"
+    },
+    {
+     "en": "The questions were badly written.",
+     "then": [
+      {
+       "who": "kurenai",
+       "en": "Were they? Do tell Lieutenant Yashiro that in the morning. I'd like to be there to watch.",
+       "ja": "ほう？ 朝になったら屋代中尉にそう言ってみるといい。ぜひ見物させてもらおう。",
+       "vo": "i2_kurenai_r_02",
+       "say": "ほう？ 朝になったらやしろ中尉にそう言ってみるといい。ぜひ見物させてもらおう。"
+      }
+     ],
+     "ja": "問題の出来が悪かったんです。",
+     "vo": "i2_me_02"
+    },
+    {
+     "en": "(Say nothing.)",
+     "then": [
+      {
+       "who": "kurenai",
+       "en": "You know when to keep quiet. That's more than most of them ever learn.",
+       "ja": "黙るべき時を知っているな。それができない者のほうが多い。",
+       "vo": "i2_kurenai_r_03"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kurenai",
+   "en": "I'm Captain Kurenai. You'll finish your training here with the other seven cadets. If you all meet my standards, you'll graduate as pilots.",
+   "ja": "紅大尉だ。残りの課程は、ほかの七人と一緒にここで受けてもらう。全員が私の基準を満たせば、衛士として卒業だ。",
+   "vo": "i2_kurenai_03",
+   "v4_tag": "[calm]",
+   "v4_say": "クレナイ大尉だ。残りの課程は、ほかの七人と一緒にここで受けてもらう。全員が私の基準を満たせば、えいしとして卒業だ。",
+   "say": "くれないたいいだ。残りの課程は、ほかの七人と一緒にここで受けてもらう。全員が私の基準を満たせば、衛士として卒業だ。"
+  },
+  {
+   "who": "kurenai",
+   "en": "You know why we're short of time. The BETA aren't waiting for anyone to finish their homework, and every machine on the continent needs someone in it.",
+   "ja": "時間がない理由は分かっているな。BETAは君たちの宿題が終わるのを待ってくれない。大陸では一機でも多くの機体に、一人でも多くの衛士が要るんだ。",
+   "vo": "i2_kurenai_04",
+   "v4_tag": "[serious]"
+  },
+  {
+   "who": "kurenai",
+   "en": "It's late, and you've been travelling all day. Lessons can wait until morning. Ibuki! Find them a room before they fall asleep right here.",
+   "ja": "もう遅いし、一日中移動してきたんだろう。授業は明日の朝からでいい。伊吹！ ここで寝られる前に、部屋へ案内してやってくれ。",
+   "vo": "i2_kurenai_05",
+   "v4_tag": "[warm]",
+   "say": "もう遅いし、一日中移動してきたんだろう。授業は明日の朝からでいい。いぶき！ ここで寝られる前に、部屋へ案内してやってくれ。"
+  },
+  {
+   "who": "ibuki",
+   "en": "Yes, Captain! Hello! I'm Ibuki. Come on, it's this way. Have you eaten? You look as if you haven't eaten.",
+   "ja": "はい、大尉！ こんにちは、伊吹です。こっちこっち。ごはんは食べた？ 食べてない顔してるよ。",
+   "vo": "i2_kurenai_06",
+   "say": "はい、たいい！ こんにちは、いぶきです。こっちこっち。ごはんは食べた？ 食べてない顔してるよ。"
+  }
+ ]
+}

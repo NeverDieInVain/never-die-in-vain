@@ -1,0 +1,101 @@
+{
+ "title": "TRAILER STILL shell_hit",
+ "about": "a shell landing in the middle of them",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 120,
+   "area": [
+    60,
+    30
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      6
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 2.3,
+   "do": "boom",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "size": 30
+  },
+  {
+   "t": 2.4,
+   "do": "cull",
+   "herd": "tide",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "r": 20
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    30,
+    6,
+    60
+   ],
+   "look": [
+    0,
+    8,
+    0
+   ],
+   "fov": 40,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    30,
+    6,
+    60
+   ],
+   "look": [
+    0,
+    8,
+    0
+   ],
+   "fov": 40,
+   "roll": 0
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+Edit the FIRST image (a head turnaround sheet, five panels: FRONT, 3/4 FRONT, SIDE, 3/4 BACK, BACK). Change ONLY the
+face in the middle SIDE panel (the third panel). Every other panel, the hair in all panels, the background, the guide
+lines and the canvas stay exactly as they are, pixel for pixel.
+
+THE FIX: in the SIDE panel the face's profile is drawn almost flat, a straight vertical edge with no nose. Redraw that
+profile like the SIDE panel of the SECOND image (our reference for the side view): a clear profile silhouette with the
+forehead, a small but clearly protruding pointed anime nose, the slight dip under it, the lips, and a soft chin, the
+outline following that contour. Same head size, same eye, same position: the chin stays on the thin BLUE line, the
+neck where it is. Keep the FIRST image's face otherwise (its eye, brow, jaw, neck, skin colours, its 2-pixel mouth
+colour #a87460) and its hairstyle exactly (fringe, length, silhouette): only the face's front contour changes.
+
+STYLE: the same crisp chibi pixel art: chunky clean pixels, dark 1-pixel outline #141019, 3-tone cel shading lit from
+the upper left (skin #ffecde light, #f2cdb4 base, #d6a88c shade), no gradients, no blur, no anti-aliasing.
+
+Do NOT draw: headsets, headbands, ear pieces or any head gear, text, labels, shadows on the background.

@@ -1,0 +1,161 @@
+{
+ "id": "dev_allies_overrun",
+ "name": "DEV: ALLIED GROUND FORCES (OVERRUN)",
+ "dev": true,
+ "about": "Test for the BETA attacking allied vehicles: a wave of only Tank-class and Soldier-class (no Destroyers) rolls onto the line. Run with --allyholdfire to let them reach it: Tank-class leap and cling (ALLIES ... clinging N), Soldiers bite, vehicles die and burn, the clinging ones let go and hunt on. -- --mission=dev/allies_overrun --allyholdfire --prof",
+ "zone": "kitayama",
+ "weather": "clear",
+ "start": "kamiyama",
+ "solo": true,
+ "allies_spectator": true,
+ "formations": [
+  {
+   "x": 0.0,
+   "z": 2900.0,
+   "rx": 110.0,
+   "rz": 110.0,
+   "count": 400,
+   "drift": 0.0,
+   "column": [
+    585.0,
+    3500.0,
+    420.0
+   ],
+   "mix": {
+    "tank": 0.7,
+    "warrior": 0.3
+   }
+  },
+  {
+   "wx": 500.0,
+   "z": -900.0,
+   "rx": 450.0,
+   "rz": 300.0,
+   "count": 700,
+   "lasers": 2,
+   "laser_spread": 60.0,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "warrior": 0.25,
+    "grappler": 0.1,
+    "destroyer": 0.05
+   }
+  }
+ ],
+ "allies": [
+  {
+   "name": "tanks",
+   "type": "mbt",
+   "count": 4,
+   "at": [
+    585.0,
+    3555.0
+   ],
+   "face": 0.0,
+   "spacing": 45.0,
+   "orders": "hold",
+   "route": [
+    [
+     606.0,
+     3900.0
+    ],
+    [
+     592.0,
+     3700.0
+    ]
+   ]
+  },
+  {
+   "name": "ifvs",
+   "type": "ifv",
+   "count": 3,
+   "at": [
+    585.0,
+    3625.0
+   ],
+   "face": 0.0,
+   "spacing": 60.0,
+   "orders": "hold",
+   "route": [
+    [
+     615.0,
+     4000.0
+    ],
+    [
+     600.0,
+     3800.0
+    ]
+   ]
+  },
+  {
+   "name": "scout",
+   "type": "jeep",
+   "count": 1,
+   "at": [
+    620.0,
+    4350.0
+   ],
+   "orders": "patrol",
+   "route": [
+    [
+     620.0,
+     4350.0
+    ],
+    [
+     596.0,
+     3760.0
+    ],
+    [
+     360.0,
+     3700.0
+    ],
+    [
+     350.0,
+     4350.0
+    ]
+   ]
+  },
+  {
+   "name": "supply",
+   "type": "truck",
+   "count": 2,
+   "at": [
+    520.0,
+    4880.0
+   ],
+   "face": 0.0,
+   "spacing": 16.0,
+   "orders": "hold",
+   "route": [
+    [
+     615.0,
+     5600.0
+    ],
+    [
+     626.0,
+     4960.0
+    ]
+   ]
+  }
+ ],
+ "allies_showcase": {
+  "player": [
+   500.0,
+   3600.0,
+   0.0
+  ],
+  "waves": [
+   {
+    "formation": 0,
+    "to": [
+     585.0,
+     3530.0
+    ],
+    "speed": 11.0,
+    "at": 10.0
+   }
+  ],
+  "orders": []
+ }
+}

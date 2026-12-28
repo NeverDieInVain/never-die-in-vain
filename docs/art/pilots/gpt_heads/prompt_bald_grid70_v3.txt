@@ -1,0 +1,19 @@
+Edit the FIRST image (a pixel grid turnaround template) into a head turnaround sheet. Keep the template's canvas, flat grey background, five panels, panel order and the grid's position exactly; draw one head in each panel: FRONT, 3/4 FRONT, SIDE, 3/4 BACK, BACK. All the turned views face screen LEFT; the 3/4 BACK and BACK views show the back of the head (no face).
+
+THE GRID (critical): every small square of the grid is ONE pixel of the head. Fill whole squares only, one flat colour per square: no half squares, no pixels between the lines, no finer detail inside a square. Keep the grid's squares exactly as they are: every square counts.
+
+SIZE AND PLACE: the SECOND image is the same grid with a bald head at exactly the right size and place in every view: match its skull size and shape, its face size and eye line, its ears, the chin resting exactly on the thin BLUE line, the short bare neck under it. Use it ONLY for size and place.
+
+THE HEAD: a NEW face of your own (not a copy of the SECOND image's features): a young adult woman pilot, calm and determined, soft anime chibi pixel style, BALD: a smooth rounded scalp in the skin colours, no hair at all (this is a base layer: hairstyles go over it later). Make the most of the grid: shaped upper and lower eyelids, lashes, the iris with its dark top, light bottom and a white highlight, slim dark eyebrows, a defined jaw and chin, the ear's inner curve. THE NOSE AND MOUTH (important, FRONT and 3/4 FRONT): faint, small and clearly SEPARATE. The nose = just 2 squares of the skin shade #d6a88c side by side under where the tip would be, NO outline, nothing running down from it. Then at least 3 plain skin squares straight down to the mouth. The mouth = ONE straight horizontal row of 3-4 squares of #a87460 and nothing else: no squares above or below it, no notch, no gap or break in the middle, no vertical line from the nose to the mouth, no lower-lip shading. A calm closed mouth, never open, never a dark outline.
+
+In the SIDE view: a clear profile with a small pointed nose, lips and chin. The same face in every view, consistent from angle to angle. No blush, no freckles, no skin texture.
+
+STYLE: crisp clean pixel art on that grid: a dark 1-pixel outline, flat base skin with one shade tone lit from the upper left, no gradients, no blur, no anti-aliasing, no dithering noise.
+
+COLOURS: use only these flat colours:
+- outline and lashes: #141019
+- skin: ONE flat base tone #f2cdb4 everywhere, and #d6a88c only for shading (under the jaw, the far side of the face and skull, the ear's inner curve, the nose). No lighter skin tone, no highlights on the skin, NO white or pale specks or dots anywhere on the skin: every skin square is exactly #f2cdb4 or #d6a88c.
+- eyes: iris #2a5fd0 with #12285a dark top and #78a0f0 light bottom, eye white #f2eef4, one white #ffffff highlight
+- mouth: #a87460
+
+Do NOT draw: any hair, headsets, headbands, ear pieces or any head gear, text, labels, shadows on the background, shoulders or clothes. Leave the grid lines, the blue line and the red line as they are.

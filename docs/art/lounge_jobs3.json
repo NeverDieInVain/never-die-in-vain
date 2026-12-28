@@ -1,0 +1,12 @@
+{
+ "references": [
+  "docs/art/portraits/portrait_cp.png"
+ ],
+ "items": [
+  {
+   "name": "kurenai_portrait",
+   "size": "1024x1024",
+   "prompt": "Pixel art portrait (16-bit JRPG dialogue portrait style, crisp pixels, limited palette) of an ORIGINAL anime military officer woman, Captain Kurenai: late twenties, confident warm smile with a hint of teasing, long dark hair tied back with loose strands, violet eyes, navy military uniform jacket with gold rank shoulder boards and a peaked officer cap. Head and shoulders, facing the viewer slightly angled, plain dark navy background. Cute but mature, in the spirit of a Muv-Luv instructor officer. No text."
+  }
+ ]
+}

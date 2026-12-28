@@ -1,0 +1,460 @@
+{
+	"_doc": "GAME OPERATIONS sheet for SADO ISLAND on SADO ISLAND, at seed 1 and grade B (see OPERATIONS.md). Ids are for \"seed\": 1.",
+	"base": "sado_island",
+	"beats": [
+		"deploy"
+	],
+	"changes": {
+		"active_cap": {
+			"max": 2000,
+			"min": 320
+		},
+		"insertion": [
+			"orbital"
+		],
+		"kill_goal": {
+			"max": 99,
+			"min": 1
+		},
+		"pvp": [
+			"teams",
+			"ffa"
+		],
+		"respawns": {
+			"max": 99,
+			"min": 1,
+			"unlimited": -1
+		},
+		"scale_players": {
+			"max": 8,
+			"min": 1
+		},
+		"squad_style": [
+			"close",
+			"mid",
+			"ranged"
+		],
+		"takeover": [
+			true,
+			false
+		],
+		"time_of_day": [
+			"dawn",
+			"day",
+			"dusk",
+			"night"
+		],
+		"weather": [
+			"clear",
+			"overcast",
+			"rain",
+			"storm",
+			"dusk",
+			"dusk_rain",
+			"fog"
+		]
+	},
+	"fight_beat": "deploy",
+	"flight_start": [
+		-35,
+		3350
+	],
+	"front": {
+		"beta_come_from": "nowhere: an open map, with only the BETA you place or send in waves",
+		"home": [
+			-35,
+			3350
+		]
+	},
+	"grade": "B",
+	"groups": [],
+	"pace_during": {},
+	"paces": [],
+	"places": [
+		{
+			"at": [
+				-3900,
+				2625
+			],
+			"kind": "city",
+			"name": "MANO",
+			"r": 2500
+		},
+		{
+			"at": [
+				2500,
+				-4000
+			],
+			"kind": "city",
+			"name": "RYOTSU",
+			"r": 750
+		},
+		{
+			"at": [
+				-430,
+				-60
+			],
+			"kind": "town",
+			"name": "HATANO",
+			"r": 310
+		},
+		{
+			"at": [
+				1530,
+				1280
+			],
+			"kind": "town",
+			"name": "NIIBO",
+			"r": 360
+		},
+		{
+			"at": [
+				-3640,
+				-230
+			],
+			"kind": "town",
+			"name": "SAWANE",
+			"r": 250
+		},
+		{
+			"at": [
+				4920,
+				40
+			],
+			"kind": "town",
+			"name": "KAMO",
+			"r": 260
+		},
+		{
+			"at": [
+				1210,
+				-3490
+			],
+			"kind": "town",
+			"name": "WEST FREIGHT",
+			"r": 340
+		},
+		{
+			"at": [
+				-6204,
+				3103
+			],
+			"kind": "waypoint",
+			"name": "front_1"
+		},
+		{
+			"at": [
+				-5604,
+				3903
+			],
+			"kind": "waypoint",
+			"name": "front_2"
+		},
+		{
+			"at": [
+				-5004,
+				4703
+			],
+			"kind": "waypoint",
+			"name": "front_3"
+		},
+		{
+			"at": [
+				-5640,
+				2680
+			],
+			"kind": "waypoint",
+			"name": "front_4"
+		},
+		{
+			"at": [
+				-5040,
+				3480
+			],
+			"kind": "waypoint",
+			"name": "front_5"
+		},
+		{
+			"at": [
+				-4440,
+				4280
+			],
+			"kind": "waypoint",
+			"name": "front_6"
+		},
+		{
+			"at": [
+				-6888,
+				2741
+			],
+			"kind": "waypoint",
+			"name": "landing_1"
+		},
+		{
+			"at": [
+				-5868,
+				4101
+			],
+			"kind": "waypoint",
+			"name": "landing_2"
+		},
+		{
+			"at": [
+				-4848,
+				5461
+			],
+			"kind": "waypoint",
+			"name": "landing_3"
+		},
+		{
+			"at": [
+				-6028,
+				4221
+			],
+			"kind": "waypoint",
+			"name": "fly_walls"
+		},
+		{
+			"at": [
+				-4828,
+				3321
+			],
+			"kind": "waypoint",
+			"name": "fly_city"
+		},
+		{
+			"at": [
+				-2210,
+				-230
+			],
+			"kind": "waypoint",
+			"name": "fly_retreat"
+		},
+		{
+			"at": [
+				2840,
+				-4500
+			],
+			"kind": "waypoint",
+			"name": "fly_port"
+		},
+		{
+			"at": [
+				-3900,
+				2625
+			],
+			"kind": "waypoint",
+			"name": "mano_centre"
+		},
+		{
+			"at": [
+				-3800,
+				675
+			],
+			"kind": "waypoint",
+			"name": "mano_west"
+		},
+		{
+			"at": [
+				-2900,
+				1875
+			],
+			"kind": "waypoint",
+			"name": "mano_main"
+		},
+		{
+			"at": [
+				-2000,
+				3075
+			],
+			"kind": "waypoint",
+			"name": "mano_east"
+		},
+		{
+			"at": [
+				-1590,
+				-930
+			],
+			"kind": "waypoint",
+			"name": "orchard"
+		},
+		{
+			"at": [
+				710,
+				610
+			],
+			"kind": "waypoint",
+			"name": "east_link"
+		},
+		{
+			"at": [
+				4210,
+				830
+			],
+			"kind": "waypoint",
+			"name": "shore_turn"
+		},
+		{
+			"at": [
+				2500,
+				-3000
+			],
+			"kind": "waypoint",
+			"name": "port_gate"
+		},
+		{
+			"at": [
+				3500,
+				-4500
+			],
+			"kind": "waypoint",
+			"name": "quay_road"
+		},
+		{
+			"at": [
+				-35,
+				3350
+			],
+			"kind": "waypoint",
+			"name": "reserve_pad"
+		},
+		{
+			"at": [
+				-2200,
+				-700
+			],
+			"kind": "waypoint",
+			"name": "help_1"
+		},
+		{
+			"at": [
+				2500,
+				-2410
+			],
+			"kind": "waypoint",
+			"name": "help_2"
+		},
+		{
+			"at": [
+				3850,
+				-4670
+			],
+			"kind": "waypoint",
+			"name": "extract_1"
+		},
+		{
+			"at": [
+				4600,
+				-4670
+			],
+			"kind": "waypoint",
+			"name": "extract_2"
+		},
+		{
+			"at": [
+				5350,
+				-4670
+			],
+			"kind": "waypoint",
+			"name": "extract_3"
+		},
+		{
+			"at": [
+				4030,
+				-4400
+			],
+			"kind": "waypoint",
+			"name": "recovery"
+		}
+	],
+	"seed": 1,
+	"units": [],
+	"voiced_lines": [],
+	"walls": [
+		{
+			"height_m": 66,
+			"line": [
+				[
+					-8300,
+					1425
+				],
+				[
+					-7522,
+					1779
+				],
+				[
+					-6928,
+					2271
+				],
+				[
+					-6294,
+					2983
+				],
+				[
+					-4914,
+					4823
+				],
+				[
+					-4408,
+					5631
+				],
+				[
+					-4102,
+					6339
+				],
+				[
+					-3980,
+					7185
+				]
+			],
+			"name": "MANO OUTER",
+			"sea": [
+				-9980,
+				7185
+			]
+		},
+		{
+			"height_m": 66,
+			"line": [
+				[
+					-7736,
+					1002
+				],
+				[
+					-6958,
+					1356
+				],
+				[
+					-6364,
+					1848
+				],
+				[
+					-5730,
+					2560
+				],
+				[
+					-4350,
+					4400
+				],
+				[
+					-3844,
+					5208
+				],
+				[
+					-3538,
+					5916
+				],
+				[
+					-3416,
+					6762
+				]
+			],
+			"name": "MANO INNER",
+			"sea": [
+				-9980,
+				7185
+			]
+		}
+	],
+	"zone": "sado"
+}

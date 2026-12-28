@@ -1,0 +1,29 @@
+{
+	"tree": "ex_rnd",
+	"name": "EXAMPLE R&D",
+	"desc": "Field research for the forward base. Earn points on sorties, spend them here.",
+	"currencies": [
+		{"id": "ex_cd", "name": "COMBAT DATA", "short": "CD", "start": 0, "cap": 500},
+		{"id": "ex_sp", "name": "SPECIMENS", "short": "SP", "start": 0, "cap": 100}
+	],
+	"earn": {
+		"ex_cd": {
+			"sortie": 4,
+			"outcome": {"victory": 6, "pyrrhic": 3},
+			"grade": {"S": 10, "A": 6, "B": 4, "C": 2},
+			"kill": 0.05,
+			"max": 40
+		},
+		"ex_sp": {
+			"kills": {"destroyer": 0.5, "laser": 1, "fort": 5, "heavy_laser": 5},
+			"missions": {"hive_landing_horde": 2},
+			"max": 10
+		}
+	},
+	"nodes": [
+		{"id": "ex_field", "name": "FIELD ANALYSIS", "desc": "Study the gun-camera footage from the last sorties. Opens the refit programme.",
+			"cost": {"ex_cd": 10}},
+		{"id": "ex_carbine", "name": "CARBINE REFIT", "desc": "A shorter Type 87 for close work. Adds the TYPE 87 COMPACT to the hangar.",
+			"cost": {"ex_cd": 20, "ex_sp": 4}, "requires": ["ex_field"]}
+	]
+}

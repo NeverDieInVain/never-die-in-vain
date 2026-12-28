@@ -1,0 +1,17 @@
+{
+ "_doc": "The intro (scripts/intro.gd): class_end_mid. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "who": "yashiro",
+   "en": "Not bad, not good. You know enough to fly and not quite enough to come home. That gap is what kills cadets.",
+   "ja": "悪くはないけど、よくもない。飛ぶには足りても、帰ってくるにはまだ足りない。その差が訓練生を殺すの。",
+   "vo": "in_class_end_mid_01"
+  },
+  {
+   "who": "yashiro",
+   "en": "Read your notes tonight. All of you. Boring pilots come home. Dismissed.",
+   "ja": "今夜はノートを読み返しなさい。全員よ。退屈なパイロットほど帰ってくる。解散。",
+   "vo": "in_class_end_mid_02"
+  }
+ ]
+}

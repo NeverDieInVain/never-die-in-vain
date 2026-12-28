@@ -1,0 +1,15 @@
+Edit the FIRST image (a pixel grid turnaround template) into a head turnaround sheet. Keep the template's canvas, flat grey background, five panels, panel order and the grid's position exactly; draw one head in each panel: FRONT, 3/4 FRONT, SIDE, 3/4 BACK, BACK. All the turned views face screen LEFT.
+
+THE GRID (critical): every small square of the grid is ONE pixel of the head. Fill whole squares only, one flat colour per square: no half squares, no pixels between the lines, no finer detail inside a square.
+
+THE HEAD: the SECOND image is our pilot on the same grid. Draw HER HEAD WITH NO HAIR AT ALL: a smooth, bald, rounded scalp in the skin colours (this is a base layer: hairstyles will be laid over it later). Keep her FACE exactly as in the SECOND image, square for square, in every view: the same eyes (shape, size, lids, lashes, iris, the white highlight), the same slim dark brows, nose, small mouth, jaw and chin, the same ears, the chin resting exactly on the thin BLUE line, the same short bare neck under it. The skull is the shape under her hair: a little narrower than the hair's outline (the faint outline in the FIRST image), its top a few squares lower than the hair's top. From the back: the back of a bald head, the ears and the neck.
+
+STYLE: crisp pixel art at the SECOND image's pixel size: a dark 1-pixel outline, 3-tone cel shading lit from the upper left, no gradients, no blur, no anti-aliasing, no dithering noise.
+
+COLOURS: use only these flat colours:
+- outline and lashes: #141019
+- skin: #ffecde (light), #f2cdb4 (base), #d6a88c (shade)
+- eyes: iris #2a5fd0 with #12285a dark top and #78a0f0 light bottom, eye white #f2eef4, one white #ffffff highlight
+- mouth: #a87460
+
+Do NOT draw: any hair, headsets, headbands, ear pieces or any head gear, text, labels, shadows on the background, shoulders or clothes. Leave the grid lines, the blue line and the red line as they are.

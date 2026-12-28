@@ -1,0 +1,15 @@
+Edit the FIRST image (a head turnaround sheet, five panels: FRONT, 3/4 FRONT, SIDE, 3/4 BACK, BACK). Change ONLY the
+FACE in the middle SIDE panel (the third panel). Every other panel, the hair in all panels, the background, the guide
+lines and the canvas stay exactly as they are, pixel for pixel.
+
+THE FACE IN THE SIDE PANEL: copy the side-view face of the SECOND image's SIDE panel (the third panel) exactly: the same
+profile line (forehead, the small pointed nose, the dip under it, the lips, the chin, the jaw line running back to
+the neck), the same eye drawn in profile, the same brow, the same ear position, the same cheek shading, the same neck.
+Same head size and position as the FIRST image's SIDE panel: the chin on the thin BLUE line. The hair of the FIRST
+image stays exactly as it is (fringe, length, silhouette, colours): only the face under and in front of it changes.
+
+STYLE: the same crisp chibi pixel art and pixel size as both images: chunky clean pixels, dark 1-pixel outline
+#141019, 3-tone cel shading lit from the upper left (skin #ffecde light, #f2cdb4 base, #d6a88c shade), mouth #a87460,
+no blush, no gradients, no blur, no anti-aliasing.
+
+Do NOT draw: headsets, headbands, ear pieces or any head gear, text, labels, shadows on the background.

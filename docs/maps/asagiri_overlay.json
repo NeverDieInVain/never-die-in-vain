@@ -1,0 +1,69 @@
+{
+ "title": "OPTION A (recommended): ASAGIRI BASIN",
+ "subtitle": "Broad basin, Higashiyama range east, Hozumi gorge + Ono pass to Kyoto. Real ground baked by tools/zone_builder.gd (data/zones/asagiri.json).",
+ "lines": [
+  {"style": "defence", "label": "ASAGIRI LINE", "label_at": [-9800, -2700], "pts": [[-16000, -3500], [-12600, -4000], [-10200, -3300], [-7800, -4500], [-5200, -3800], [-3100, -4300], [0, -3700], [2400, -4200], [4300, -5000], [6800, -4600], [9000, -5700]]},
+  {"style": "noe", "color": "#2a9d8f", "label": "NOE A", "label_color": "#1b6f66", "label_at": [-14400, -10200], "pts": [[-12600, -4000], [-13300, -7300], [-11300, -9300], [-9500, -13800], [-10500, -16000]]},
+  {"style": "noe", "color": "#2a9d8f", "label": "NOE B", "label_color": "#1b6f66", "label_at": [-4900, -8200], "pts": [[-3100, -4300], [-3400, -6500], [-3700, -9500], [-2000, -11700], [-4200, -15800]]},
+  {"style": "noe", "color": "#2a9d8f", "label": "NOE C", "label_color": "#1b6f66", "label_at": [5200, -10600], "pts": [[4300, -5000], [2400, -8600], [600, -9600], [3200, -12600], [4800, -16000]]}
+ ],
+ "arrows": [
+  {"from": [-4300, -15900], "to": [-3600, -12600], "label": "BETA out of the Kitayama valley", "label_at": [-1000, -15300], "lw": 5},
+  {"from": [-15400, -15400], "to": [-12900, -12700], "label": "BETA (north-west)", "label_at": [-12300, -15600], "lw": 3},
+  {"from": [12600, 1100], "to": [15800, 1100], "label": "KYOTO (Hozumi gorge)", "label_at": [13400, 300], "color": "#1d3557", "lw": 3},
+  {"from": [12000, 15300], "to": [14500, 16000], "label": "KYOTO (Ono pass)", "label_at": [12600, 14400], "color": "#1d3557", "lw": 3}
+ ],
+ "artillery": [[-9200, 5200], [-1500, 6600], [3600, 6800], [6600, -1500], [-12800, 1800]],
+ "lasers": [[600, -9600], [-11300, -9300], [-4500, -14500]],
+ "sorties": [
+  {"n": "1", "at": [-2000, -11700]},
+  {"n": "2", "at": [-3100, -4300]},
+  {"n": "3", "at": [600, -9600]},
+  {"n": "4", "at": [-450, 1300]},
+  {"n": "5", "at": [-6050, 9000]},
+  {"n": "6", "at": [8000, 900]},
+  {"n": "7", "at": [6900, 10900]},
+  {"n": "8", "at": [7400, -4900]},
+  {"n": "9", "at": [-12200, -2400]},
+  {"n": "10", "at": [-9600, 3600]},
+  {"n": "11", "at": [9500, -12000]}
+ ],
+ "labels": [
+  {"text": "HIGASHIYAMA RANGE", "at": [11800, -7000], "size": 10, "color": "#1f3a1a"},
+  {"text": "HOZUMI GORGE", "at": [9600, 2700], "size": 7.5, "color": "#1f3a1a"},
+  {"text": "ONO PASS", "at": [9800, 12600], "size": 7.5, "color": "#1f3a1a"},
+  {"text": "MINAMIDAI TERRACE", "at": [-700, 11800], "size": 8, "color": "#4a3a1a"},
+  {"text": "west terrace", "at": [-14300, -6000], "size": 7, "color": "#4a3a1a"},
+  {"text": "south-west hills", "at": [-12500, 12500], "size": 8, "color": "#1f3a1a"},
+  {"text": "Yuru-gawa", "at": [-5300, -11000], "size": 7.5, "color": "#1f4f88"}
+ ],
+ "notes": [
+  "FIRST MISSION: SEARCH AND DESTROY",
+  " the line is breached west and east;",
+  " BETA groups leak inland (orange) to",
+  " 8 towns, 4 depots, 4 evac roads.",
+  " 7 search sectors cover everything",
+  " south of the line.",
+  "",
+  "OTHER SORTIE AREAS",
+  " 1 Sonohara: last trains south, refugees",
+  " 2 the Yuru-gawa bridges: hold the line",
+  " 3 Atago-zuka knoll: Laserjagd",
+  " 4 Asagiri station + rail yard: evacuation",
+  " 5 the airfield on the terrace: defence",
+  " 6 Hozumi gorge road: convoy escort",
+  " 7 Ono pass: the jammed expressway",
+  " 8 Higashi post: overwatch / spotting",
+  " 9 Nagao + Hachiman: the west flank",
+  "10 Mizuho, Nishi-gawa: infiltration",
+  "11 the range's north valleys: flank raid",
+  "",
+  "COVER (an 18 m TSF needs 20 m+):",
+  " 6 wooded knolls 45-75 m, 3 ragged",
+  " terraces (15-25 m scarps, wooded),",
+  " towns of 4-6 storey blocks, the range.",
+  " Open paddy between: 1-2 km crossings.",
+  "",
+  "Grid: world km (x east, z south)."
+ ]
+}

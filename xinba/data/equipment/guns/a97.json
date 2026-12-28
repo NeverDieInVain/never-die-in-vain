@@ -1,0 +1,75 @@
+{
+  "name": "A97 突击炮 / A97",
+  "about": "苏系 · 高射速  ·  1 级 / SU · High cyclic rate  ·  Tier 1 · 36 / 120 mm · 1900",
+  "model": "res://xinba/assets/mods/ndiv_a97/a97.scn",
+  "heat": {
+    "barrel_z": [
+      -4.29,
+      -3.25
+    ],
+    "bore_y": 1.72,
+    "bore_r": 0.214
+  },
+  "points": {
+    "muzzle": [
+      0,
+      1.72,
+      -4.29
+    ],
+    "muzzle2": [
+      0,
+      0.66,
+      -4.77
+    ],
+    "port": [
+      0.419,
+      1.58,
+      -1.4
+    ],
+    "mag": [
+      0,
+      0.12,
+      2.0733
+    ],
+    "grip": [
+      0,
+      0.79,
+      -0.27
+    ],
+    "rake": 0.329,
+    "mag_size": [
+      0.43,
+      2.04,
+      0.945
+    ],
+    "wrist": 30.0
+  },
+  "calibre": 36,
+  "order": 31,
+  "issued": true,
+  "stats": {
+    "rate": 22.5,
+    "dmg": 1.34,
+    "spread": 0.005125,
+    "mag": 1900,
+    "speed": 1240,
+    "pen": 0,
+    "reload": 2.59,
+    "spares": 1,
+    "sway": 0.05,
+    "kick": 1.05,
+    "bloom_rounds": 25,
+    "bloom": 10.73170732,
+    "pellets": 1
+  },
+  "modes": [
+    "AUTO",
+    "SEMI",
+    "BURST"
+  ],
+  "picker": "one_handed",
+  "pylon": {
+    "ok": true
+  },
+  "requires_tech": "xb_gun_a97"
+}

@@ -1,0 +1,25 @@
+{
+ "zone": "ashfall",
+ "chaff_allowed": true,
+ "names": {
+  "home_name": "SOUTH AVENUE"
+ },
+ "start": {
+  "avenue": {
+   "x": 0,
+   "z": 3000
+  }
+ },
+ "front": {
+  "c": [
+   0,
+   1320
+  ]
+ },
+ "exit": {
+  "extract": [
+   0,
+   6000
+  ]
+ }
+}

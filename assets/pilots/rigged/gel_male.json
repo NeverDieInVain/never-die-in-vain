@@ -1,0 +1,68 @@
+{
+ "male": true,
+ "height": 1.7,
+ "scale_fig": 0.919167,
+ "root_basis": [
+  [
+   -1.028585,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.028585,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   -1.028585
+  ]
+ ],
+ "root_origin": [
+  0.00026,
+  -0.04355,
+  5e-05
+ ],
+ "near_tris": 4275,
+ "far_tris": 699,
+ "bones": [
+  "Hips",
+  "Spine02",
+  "Spine01",
+  "Spine",
+  "neck",
+  "Head",
+  "head_end",
+  "headfront",
+  "LeftShoulder",
+  "LeftArm",
+  "LeftForeArm",
+  "LeftHand",
+  "RightShoulder",
+  "RightArm",
+  "RightForeArm",
+  "RightHand",
+  "LeftUpLeg",
+  "LeftLeg",
+  "LeftFoot",
+  "LeftToeBase",
+  "RightUpLeg",
+  "RightLeg",
+  "RightFoot",
+  "RightToeBase"
+ ],
+ "clips": [
+  "idle",
+  "idle_alt",
+  "run",
+  "run_fast",
+  "sit",
+  "walk",
+  "walk_quick"
+ ],
+ "seal_y": [
+  1.4307,
+  1.4942
+ ]
+}

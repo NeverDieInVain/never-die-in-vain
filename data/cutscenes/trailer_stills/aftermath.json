@@ -1,0 +1,124 @@
+{
+ "title": "TRAILER STILL aftermath",
+ "about": "the strand, the dead, quiet",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "dead",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 120,
+   "area": [
+    70,
+    40
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      6
+     ]
+    }
+   ],
+   "attrition": [
+    [
+     0,
+     0.5,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "deadg",
+   "kind": "herd",
+   "beta": "grappler",
+   "count": 14,
+   "area": [
+    60,
+    30
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      -10
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      -4
+     ]
+    }
+   ],
+   "attrition": [
+    [
+     0,
+     0.5,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "events": [],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    0,
+    2.5,
+    40
+   ],
+   "look": [
+    0,
+    2,
+    -40
+   ],
+   "fov": 40,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    0,
+    2.5,
+    40
+   ],
+   "look": [
+    0,
+    2,
+    -40
+   ],
+   "fov": 40,
+   "roll": 0
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "stage": "front", "id": "engaged", "name": "LINE ENGAGED",
+ "about": "The line is already fighting when the flight launches: a BETA assault in the wire. The flight goes over the top of it and on, with the army begging it to stay.",
+ "threat": 3, "weight": {"hard": 2, "harder": 3, "brutal": 3},
+ "entry": {"mode": "noe"}, "exit": {"mode": "noe", "at": "role:front.cross"},
+ "facts": [{"en": "LINE ENGAGED", "ja": "防衛線：交戦中", "when": "brief"}],
+ "formations": [
+  {"group": "front_assault", "at": "role:front.assault", "rx": 420.0, "rz": 140.0, "count": 380, "asleep": true, "drift": 0.0, "assault": true, "assault_speed": 13.0, "mix": {"tank": 0.55, "warrior": 0.3, "grappler": 0.09, "destroyer": 0.06}}
+ ],
+ "prelude": [[0.0, "wake", "front_assault"], [0.0, "advance", "front_assault", "role:front.c", 0.0, 950.0, 1050.0]],
+ "briefing": [{"line": "sj_b_engaged", "title": "{front_name} - UNDER ATTACK", "chip": 1, "cam": {"fit": ["role:front.line", "role:front.assault"], "pad": 700}, "do": [{"t": "route", "id": "line", "pts": "role:front.line", "label": "{front_name}", "col": "amber", "secs": 2.0, "keep": true}, {"t": "beta", "id": "fa", "at": "role:front.assault", "rx": 420, "rz": 140, "to": "role:front.c", "label": "ASSAULT IN PROGRESS", "delay": 1.0, "secs": 2.5}, {"t": "note", "id": "n_over", "at": "role:front.cross", "text": "OVER THEM - DON'T STOP", "dx": 150, "dy": 30, "col": "red", "delay": 2.5}]}],
+ "beats": [
+  {"id": "front_eng", "objective": "CROSS THE LINE - IT'S UNDER ATTACK", "key": "FOLLOW TAKA-1 - OVER THE FIGHT, DON'T STOP", "waypoint": "lead", "pilot": "follow",
+   "start": "role:front.approach", "start_heading": "role:front.cross", "awake": ["front_assault"],
+   "lead": {"mode": "route", "to": "role:front.cross", "via": ["role:front.c"], "speed": 120.0, "agl": 30.0},
+   "cues": [[0.3, "urgent", "st_sj_ln_engaged"], [0.3, "say", "st_sj_01_over"], ["+0.3", "say", "st_sj_03_beg"], ["+0.2", "say", "st_sj_01_notours"], [12.0, "urgent", "st_sj_ln_begs"]],
+   "until": {"arrive": 300.0}, "next": "front_eng_out"},
+  {"id": "front_eng_out", "objective": "THROUGH THE LINE", "key": "FOLLOW TAKA-1 - STAY UP OVER THEM", "waypoint": "lead", "pilot": "follow",
+   "start": "role:front.cross", "start_heading": "@next_to|role:front.assault_far", "awake": ["front_assault"],
+   "lead": {"mode": "route", "to": "@next_to|role:front.assault_far", "speed": 140.0, "agl": 30.0},
+   "cues": [[1.0, "say", "st_sj_02_behind"]],
+   "until": {"arrive": 900.0, "t": 30.0}, "next": "@next"}
+ ]
+}

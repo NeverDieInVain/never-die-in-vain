@@ -1,0 +1,8 @@
+{
+ "_doc": "The firing squad's ground (assets/lounge/execution_yard.png, scripts/firing_squad.gd): the GPT art room (room_request_art 'execution-yard-px', 2026-10-11), the funeral ground and the lounge backgrounds as the style authority. The wall's foot (the post) at ~(768, 365), the tribunal's table at ~(210, 440), the yellow line at y ~730.",
+ "items": [
+  {"name": "execution-yard-px", "size": "1536x1024",
+   "refs": ["assets/lounge/funeral.png", "assets/lounge/hub.png", "assets/lounge/briefing.png"],
+   "prompt": "A grim military-base courtyard at dawn, empty stage for a chibi cutscene, in exactly the attached images' pixel-art style (funeral.png closest): a tall pitted concrete perimeter wall with barbed wire across the top third, overcast dawn sky with a faint pale orange band, a hangar roof and tower beyond; sandbags and one wooden post at the wall's foot dead centre; wet concrete yard with puddles, a faded yellow line at y~700; a folding table with a dark cloth and one folder, one chair, on the left (~250, 520); chain-link fence, gate and a dark olive truck cut off at the right edge. Centre left empty. No people, blood, text or UI."}
+ ]
+}

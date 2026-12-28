@@ -1,0 +1,314 @@
+{
+ "stage": "rtb",
+ "id": "home",
+ "name": "RTB",
+ "about": "Home on the deck, flown: the flight talks it down for the outcome on the way (StorySortie's wind-down, 30-45 s, Backspace skips), then the debrief fades in. rtb_abort is the withdrawal (bingo / no ammo / ordered out) from any stage before the evacuation's done: the town is abandoned.",
+ "threat": 0,
+ "weight": {
+  "all": 1
+ },
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any"
+ },
+ "beats": [
+  {
+   "id": "rtb_home",
+   "objective": "RTB - {home_name}",
+   "key": "FOLLOW TAKA-1 - NOE, HOME",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "route",
+    "to": "home",
+    "via": [
+     "role:rtb.this.back"
+    ],
+    "speed": 110.0,
+    "agl": 12.0,
+    "pick_up": true,
+    "land": true
+   },
+   "cues": [
+    [
+     0.0,
+     "stream",
+     "off"
+    ],
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     1.0,
+     "say",
+     "st_rf_01_rtb"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_cp_rtb"
+    ],
+    [
+     "+1.0",
+     "evac_verdict"
+    ],
+    [
+     "+1.0",
+     "say",
+     "st_rf_02_home"
+    ]
+   ],
+   "until": {
+    "road_clear": true,
+    "all_cues": true,
+    "t": 120.0
+   },
+   "next": "rtb_wind"
+  },
+  {
+   "id": "rtb_wind",
+   "objective": "RTB - {home_name}",
+   "key": "FOLLOW TAKA-1 - NOE, HOME",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "route",
+    "to": "home",
+    "via": [
+     "role:rtb.this.back"
+    ],
+    "speed": 110.0,
+    "agl": 12.0,
+    "pick_up": true,
+    "land": true
+   },
+   "cues": [
+    [
+     0.0,
+     "winddown",
+     30.0,
+     45.0
+    ]
+   ],
+   "until": {
+    "winddown": true,
+    "t": 90.0
+   },
+   "next": "rtb_end"
+  },
+  {
+   "id": "rtb_end",
+   "objective": "RTB - {home_name}",
+   "key": "FOLLOW TAKA-1 - NOE, HOME",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "route",
+    "to": "home",
+    "via": [
+     "role:rtb.this.back"
+    ],
+    "speed": 110.0,
+    "agl": 12.0,
+    "pick_up": true,
+    "land": true
+   },
+   "cues": [
+    [
+     0.0,
+     "end_sortie",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "rtb_abort",
+   "objective": "WITHDRAW - THE TOWN IS ABANDONED",
+   "key": "FOLLOW TAKA-1 - NOE, HOME",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "route",
+    "to": "home",
+    "via": [
+     "role:town.exit",
+     "role:rtb.this.back"
+    ],
+    "speed": 105.0,
+    "agl": 12.0,
+    "pick_up": true,
+    "land": true
+   },
+   "cues": [
+    [
+     0.0,
+     "stream",
+     "off"
+    ],
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "evac_follow",
+     false
+    ],
+    [
+     0.0,
+     "evac_abandon"
+    ],
+    [
+     0.0,
+     "mark_end",
+     "X"
+    ],
+    [
+     0.0,
+     "music_cut"
+    ],
+    [
+     "+0.4",
+     "over",
+     "st_rf_ev_dontgo"
+    ],
+    [
+     "+0.4",
+     "urgent",
+     "st_rf_cp_abort"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_03_abort"
+    ],
+    [
+     "+0.6",
+     "say",
+     "st_rf_02_sorry"
+    ],
+    [
+     "+0.5",
+     "winddown",
+     30.0,
+     45.0
+    ]
+   ],
+   "until": {
+    "winddown": true,
+    "t": 130.0
+   },
+   "next": "rtb_end"
+  },
+  {
+   "id": "rtb_lost",
+   "objective": "FALL BACK - THE CONVOYS ARE GONE",
+   "key": "FOLLOW TAKA-1 - NOE, HOME",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "route",
+    "to": "home",
+    "via": [
+     "role:town.exit",
+     "role:rtb.this.back"
+    ],
+    "speed": 105.0,
+    "agl": 12.0,
+    "pick_up": true,
+    "land": true
+   },
+   "cues": [
+    [
+     0.0,
+     "stream",
+     "off"
+    ],
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     0.0,
+     "evac_follow",
+     false
+    ],
+    [
+     0.0,
+     "evac_abandon"
+    ],
+    [
+     0.0,
+     "mark_end",
+     "X"
+    ],
+    [
+     0.0,
+     "music_cut"
+    ],
+    [
+     0.0,
+     "evac_net_last",
+     "cv_8"
+    ],
+    [
+     0.0,
+     "callouts",
+     "off"
+    ],
+    [
+     2.5,
+     "urgent",
+     "st_rf_ev_none"
+    ],
+    [
+     "+0.4",
+     "urgent",
+     "st_rf_cp_none"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_01_pullback"
+    ],
+    [
+     "+0.6",
+     "say",
+     "st_rf_03_burning"
+    ],
+    [
+     "+0.6",
+     "say",
+     "st_rf_02_sorry"
+    ],
+    [
+     "+0.5",
+     "winddown",
+     30.0,
+     45.0
+    ]
+   ],
+   "until": {
+    "winddown": true,
+    "t": 140.0
+   },
+   "next": "rtb_end"
+  }
+ ]
+}

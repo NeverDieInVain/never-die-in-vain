@@ -1,0 +1,52 @@
+{
+ "format": "ndiv.variant.1",
+ "title": "RESPAWN DARK TEST, FLIGHT LOST",
+ "base": "open_coast",
+ "zone": "coast",
+ "grade": "B",
+ "seed": 1,
+ "changes": {
+  "respawns": 3,
+  "place": {
+   "add": {
+    "herd": {
+     "kind": "herd",
+     "at": [
+      2500,
+      -3000
+     ],
+     "count": 300
+    }
+   }
+  },
+  "events": [
+   {
+    "id": "orders",
+    "when": {
+     "reached": "deploy",
+     "t": 3
+    },
+    "do": [
+     [
+      "objective",
+      "TEST"
+     ]
+    ]
+   },
+   {
+    "id": "flight_gone",
+    "when": {
+     "loss": {
+      "of": "flight",
+      "pct": 100
+     }
+    },
+    "do": [
+     [
+      "lose"
+     ]
+    ]
+   }
+  ]
+ }
+}

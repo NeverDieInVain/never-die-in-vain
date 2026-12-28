@@ -1,0 +1,61 @@
+{
+ "id": "training_moves",
+ "name": "TSF ADVANCED MANOEUVRES (KURENAI'S SIMULATOR)",
+ "name_ja": "戦術機高等機動訓練",
+ "difficulty": "E",
+ "difficulty_name": "SIMULATOR - OPTIONAL",
+ "simulation": true,
+ "order": 10,
+ "category": "training",
+ "_doc": "Kurenai's simulator, a programme of scripts/training.gd (Training.PROGRAMMES[\"training_moves\"]): playable any time, solo or with the lobby's humans (each in their own pod, no AI wing).",
+ "description": "Optional, any time, alone or with the others in your lobby. Captain Kurenai takes you past the basics: the pivot burn (Q+D / A+E) and the 360 spin (Q+E), the hard dash four ways and straight up and down (Left Alt), cutting the jump units for a freefall and relighting them, NOE high-G kicks, the pivot in NOE to fly on backwards, and then THE BACK SHOT: an armour-faced board on the range, three runs against the clock. Fly past it, snap round and shoot it in the back.",
+ "steps": [
+  "PIVOT",
+  "SPIN",
+  "HARD DASH",
+  "UNITS CUT",
+  "NOE KICKS",
+  "THE BACK SHOT"
+ ],
+ "slides": [
+  {
+   "step": -1,
+   "title": "SIMULATOR: TSF ADVANCED MANOEUVRES",
+   "show": "overview",
+   "lines": [
+    "tr_mv1"
+   ]
+  },
+  {
+   "step": 0,
+   "title": "PROGRAMME",
+   "show": "params",
+   "lines": [
+    "tr_mv2"
+   ]
+  }
+ ],
+ "briefing": [
+  {"line": "tr_mv1", "title": "ADVANCED MANOEUVRES", "slide": {"kind": "cover", "head": "ADVANCED MANOEUVRES", "sub": "CAPT. KURENAI'S SIMULATOR", "figs": ["noe", "hover", "leap"], "points": ["Turn round without slowing down", "Dash clear, any direction", "Kill the units and drop", "Shoot it where the armour isn't"]}},
+  {"line": "tr_mv2", "title": "PROGRAMME", "slide": {"kind": "cards", "head": "WHAT YOU'LL FLY", "cards": [{"pic": "pivot", "name": "PIVOT", "key": "Q + D\nor A + E"}, {"pic": "spin", "name": "SPIN", "key": "Q + E"}, {"pic": "dash", "name": "HARD DASH", "key": "ALT + W A S D\nSPACE or C"}, {"pic": "fall", "name": "UNITS CUT", "key": "C twice, then C to relight"}, {"pic": "kick", "name": "NOE KICKS", "key": "double-tap S"}, {"pic": "back", "name": "THE BACK SHOT", "key": "past it, pivot, fire"}]}}
+ ],
+ "formations": [],
+ "params": [
+  [
+   "MODE",
+   "Simulator: no casualties. Lose the machine and the step restarts"
+  ],
+  [
+   "PROGRAMME",
+   "Pivot  >  spin  >  hard dash  >  up / down  >  units cut  >  NOE kicks  >  NOE pivot  >  THE BACK SHOT"
+  ],
+  [
+   "THE BACK SHOT",
+   "Armour-faced board, 3 runs, 25 s each: only its back takes rounds"
+  ],
+  [
+   "WEAPONS",
+   "AC Type 87 in each hand, an 87-P on each pylon (GUN SWEEPER)"
+  ]
+ ]
+}

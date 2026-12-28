@@ -1,0 +1,24 @@
+{
+	"name": "TYPE 87 HE",
+	"about": "Slow-firing high explosive shells, a burst where they land",
+	"model": "res://assets/tsf/v3/v3_type87.glb",
+	"points": {
+		"muzzle": [0, 1.11, -5.39], "port": [0.39, 1.31, 1.02], "mag": [0, 3.66, -0.73],
+		"grip": [0, 0.82, -0.2], "rake": 0.24, "mag_size": [0.29, 1.28, 0.85], "wrist": 30.0,
+		"reload_pitch": 55.0, "reload_roll": -0.7
+	},
+	"stats": {"rate": 3.0, "dmg": 3.0, "spread": 0.003, "mag": 30, "spares": 2, "reload": 3.0, "kick": 2.0},
+	"modes": ["SEMI", "AUTO"],
+	"sounds": {"fire": "ac57"},
+	"calibre": 40,
+	"pylon": {"ok": true, "offset": [0, 0, 0], "rot": [0, 0, 0], "scale": 1.0},
+	"projectile": {
+		"kind": "explosive",
+		"speed": 450,
+		"gravity": 1.0,
+		"radius": 9,
+		"damage": 3.0,
+		"falloff": 0.5,
+		"tracer": {"color": [1.0, 0.55, 0.2], "width": 1.4, "length": 0.7}
+	}
+}

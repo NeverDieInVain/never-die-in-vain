@@ -1,0 +1,77 @@
+[
+ {
+  "room": "showers",
+  "n": 1,
+  "name": "clock-pillar",
+  "box": [
+   740,
+   160,
+   60,
+   70
+  ],
+  "kind": "not a seam",
+  "fix": "checked: the a53724af clock edit on the middle pillar: covered by the clock prop, the pillar's tiles continuous below it",
+  "before": "docs/media/rooms3d/showers/seams/seam_01_clock-pillar.png#left",
+  "after": "docs/media/rooms3d/showers/seams/seam_01_clock-pillar.png#right"
+ },
+ {
+  "room": "showers",
+  "n": 2,
+  "name": "west-wall-plant",
+  "box": [
+   100,
+   500,
+   160,
+   290
+  ],
+  "kind": "not a seam",
+  "fix": "checked: last round's west wall face behind the plant: continuous along the wall's lean",
+  "before": "docs/media/rooms3d/showers/seams/seam_02_west-wall-plant.png#left",
+  "after": "docs/media/rooms3d/showers/seams/seam_02_west-wall-plant.png#right"
+ },
+ {
+  "room": "showers",
+  "n": 3,
+  "name": "bench-mid",
+  "box": [
+   630,
+   500,
+   270,
+   140
+  ],
+  "kind": "not a seam",
+  "fix": "checked: the bench's shadow and outline: the painting's own soft shadow, no ring",
+  "before": "docs/media/rooms3d/showers/seams/seam_03_bench-mid.png#left",
+  "after": "docs/media/rooms3d/showers/seams/seam_03_bench-mid.png#right"
+ },
+ {
+  "room": "showers",
+  "n": 4,
+  "name": "se-exit-plant",
+  "box": [
+   1170,
+   680,
+   150,
+   150
+  ],
+  "kind": "not a seam",
+  "fix": "checked: the SE plant against the exit corridor floor and wall: no halo",
+  "before": "docs/media/rooms3d/showers/seams/seam_04_se-exit-plant.png#left",
+  "after": "docs/media/rooms3d/showers/seams/seam_04_se-exit-plant.png#right"
+ },
+ {
+  "room": "showers",
+  "n": 5,
+  "name": "showers-stalls-basins",
+  "box": [
+   320,
+   40,
+   1000,
+   300
+  ],
+  "kind": "not a seam",
+  "fix": "checked: showers, curtains, stall doors and the basin counter against the shell: continuous",
+  "before": "docs/media/rooms3d/showers/seams/seam_05_showers-stalls-basins.png#left",
+  "after": "docs/media/rooms3d/showers/seams/seam_05_showers-stalls-basins.png#right"
+ }
+]

@@ -1,0 +1,93 @@
+{
+  "name": "JF-120 枭龙 / THUNDER",
+  "about": "中华战线 · 重火力支援 / TUF heavy support",
+  "model": "res://xinba/assets/mods/ndiv_jf120/jf120.scn",
+  "heat": {
+    "barrel_z": [
+      -7.8345,
+      -6.2649
+    ],
+    "bore_y": 1.3569,
+    "bore_r": 0.279
+  },
+  "points": {
+    "muzzle": [
+      0.0,
+      1.3569,
+      -7.8345
+    ],
+    "port": [
+      0.4052,
+      1.2502,
+      -0.4662
+    ],
+    "mag": [
+      0.0,
+      -0.4512,
+      3.4812
+    ],
+    "mag_size": [
+      0.607,
+      1.652,
+      1.474
+    ],
+    "grip": [
+      0,
+      0.8315,
+      -0.2354
+    ],
+    "rake": 0.36,
+    "wrist": 30.0,
+    "two_hand": true,
+    "two_support": [
+      -0.629,
+      0.1174,
+      -3.2263
+    ],
+    "two_palm": [
+      -0.2382,
+      0.0826,
+      -3.2064
+    ],
+    "two_butt": [
+      0,
+      0.9583,
+      6.0273
+    ],
+    "reload_pitch": 14.0,
+    "reload_roll": -1.12
+  },
+  "calibre": 120,
+  "order": 37,
+  "issued": true,
+  "stats": {
+    "rate": 2,
+    "dmg": 27,
+    "spread": 0.00165,
+    "mag": 36,
+    "speed": 1510,
+    "pen": 0.94,
+    "reload": 4.8,
+    "spares": 2,
+    "sway": 0.12,
+    "kick": 2.25,
+    "bloom_rounds": 6,
+    "bloom": 1.85,
+    "pellets": 1
+  },
+  "modes": [
+    "AUTO",
+    "SEMI"
+  ],
+  "scope": [
+    4,
+    8,
+    16,
+    24
+  ],
+  "sounds": {
+    "fire": "slug120b"
+  },
+  "picker": "two_handed",
+  "requires_tech": "xb_gun_jf120"
+}

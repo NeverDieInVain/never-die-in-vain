@@ -1,0 +1,38 @@
+{
+ "format": "ndiv.variant.1",
+ "title": "LOST PILOT CAMERA TEST",
+ "base": "open_coast",
+ "zone": "coast",
+ "grade": "B",
+ "seed": 1,
+ "changes": {
+  "pvp": "teams",
+  "place": {
+   "add": {
+    "herd": {
+     "kind": "herd",
+     "at": [
+      2500,
+      -3000
+     ],
+     "count": 300
+    }
+   }
+  },
+  "events": [
+   {
+    "id": "orders",
+    "when": {
+     "reached": "deploy",
+     "t": 3
+    },
+    "do": [
+     [
+      "objective",
+      "TEST"
+     ]
+    ]
+   }
+  ]
+ }
+}

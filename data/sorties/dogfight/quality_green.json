@@ -1,0 +1,19 @@
+{
+ "stage": "quality",
+ "id": "green",
+ "name": "GREEN",
+ "about": "Deserters out of a broken unit: PILOT class, their leader a VETERAN.",
+ "threat": 0,
+ "tsf_fight": {
+  "classes": [
+   "VETERAN",
+   "PILOT",
+   "PILOT",
+   "PILOT",
+   "PILOT",
+   "PILOT",
+   "PILOT",
+   "PILOT"
+  ]
+ }
+}

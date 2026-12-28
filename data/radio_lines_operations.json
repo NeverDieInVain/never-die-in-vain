@@ -1,0 +1,641 @@
+{
+ "_doc": "Generic CP lines for GAME OPERATIONS (any map): an event says one with [\"say\", id] ([\"urgent\", id] for the warnings). Each is the body of a call: the radio puts the flight's name and 'this is CP' in front, so no names here. English from docs/cp_generic_lines_draft.md (the Developer's script, 2026-12-19); Japanese checked by GPT, which also picked each v4_tag. Recorded with tools/voice/callsigns.mjs bodies. A line marked _unrecorded is waiting for the Developer's OK and isn't offered yet. Radio loads only the ones an operation's events use (Radio._op_lines_used).",
+ "lines": {
+  "cp_op_move_waypoint": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[crisp]",
+   "ja": "指定のウェイポイントへ向かい、別命あるまでその場で待機せよ。",
+   "en": "Proceed to the marked waypoint and hold there until you get further orders.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_move_objective": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[crisp]",
+   "ja": "目標はマップに表示してある。前進し、途中で接敵したら報告せよ。",
+   "en": "Your objective is marked on the map. Move up to it and report any contact on the way.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_hold_position": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[commanding]",
+   "ja": "現在位置を死守せよ。一体も通すな。命令があるまで後退は許さない。",
+   "en": "Hold your position. Nothing gets through, and nobody pulls back until I give the order.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_hold_line": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[commanding]",
+   "ja": "防衛線まで前進し、これを保持せよ。地上部隊だけでは食い止められない。",
+   "en": "Move up to the line and hold it, because the ground units can't stop this on their own.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_engage_herd": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[stern]",
+   "ja": "指定地点にBETAの群れが留まっている。突入して殲滅せよ。",
+   "en": "A herd is holding at the marked position. Move in and clear it out.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_sweep": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[crisp]",
+   "ja": "目標周辺を掃討し、残存する敵をすべて排除せよ。",
+   "en": "Sweep the area around the objective and take out any contacts that are still left.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_escort_armour": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[stern]",
+   "ja": "味方機甲部隊が前進中だ。随伴し、側面にBETAを寄せつけるな。",
+   "en": "Our armour is moving up. Stay with them and keep the BETA off their flanks.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_fall_back": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[commanding]",
+   "ja": "次の指定地点まで後退せよ。後退中も射撃を継続しろ。",
+   "en": "Fall back to the next marked position, and keep firing as you withdraw.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_new_orders": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[crisp]",
+   "ja": "作戦変更だ。新しい命令をマップに送った。直ちに移動せよ。",
+   "en": "There's been a change of plan. Your new orders are on the map, so get moving.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_no_lasers": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[calm]",
+   "ja": "衛星画像では、この空域にレーザー級は確認されていない。高度を取ってもいいが、警戒は怠るな。",
+   "en": "Satellite imaging shows no Laser-class anywhere in the area. You're clear to gain altitude, but stay alert.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_lasers_present": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[stern]",
+   "ja": "この空域でレーザー級が活動中だ。低空を維持し、射線に入るな。",
+   "en": "Laser-class are active in the area. Stay low and keep out of their line of sight.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_no_forts": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[calm]",
+   "ja": "偵察によれば、この群れに要塞級はいない。最大でも突撃級だ。",
+   "en": "Reconnaissance hasn't found any Fort-class with this group, so the heaviest you'll see is Destroyer-class.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_forts_present": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[stern]",
+   "ja": "この区域で要塞級を確認した。距離を取り、砲兵に任せろ。",
+   "en": "Fort-class are confirmed in the area. Keep your distance and leave them to the artillery.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_big_herd": {
+   "speaker": "CP",
+   "tags": "[tense] [stern]",
+   "v4_tag": "[tense]",
+   "ja": "大規模な群れがそちらへ向かっている。今日確認した中で最大だ。",
+   "en": "A large herd is heading your way, and it's bigger than anything we've seen today.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm",
+   "salt": "2"
+  },
+  "cp_op_wave_north": {
+   "speaker": "CP",
+   "tags": "[tense] [stern]",
+   "v4_tag": "[tense]",
+   "ja": "震動センサーが、北から接近する新たな群れを捉えた。",
+   "en": "The seismic sensors are picking up another wave coming in from the north.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_wave_south": {
+   "speaker": "CP",
+   "tags": "[tense] [stern]",
+   "v4_tag": "[tense]",
+   "ja": "震動センサーが、南から接近する新たな群れを捉えた。",
+   "en": "The seismic sensors are picking up another wave coming in from the south.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_wave_east": {
+   "speaker": "CP",
+   "tags": "[tense] [stern]",
+   "v4_tag": "[tense]",
+   "ja": "震動センサーが、東から接近する新たな群れを捉えた。",
+   "en": "The seismic sensors are picking up another wave coming in from the east.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_wave_west": {
+   "speaker": "CP",
+   "tags": "[tense] [stern]",
+   "v4_tag": "[tense]",
+   "ja": "震動センサーが、西から接近する新たな群れを捉えた。",
+   "en": "The seismic sensors are picking up another wave coming in from the west.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm",
+   "salt": "2"
+  },
+  "cp_op_wave_sea": {
+   "speaker": "CP",
+   "tags": "[tense] [stern]",
+   "v4_tag": "[tense]",
+   "ja": "新たな群れが海から上陸してくる。",
+   "en": "Another wave is coming ashore from the sea.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_second_group": {
+   "speaker": "CP",
+   "tags": "[tense] [stern]",
+   "v4_tag": "[tense]",
+   "ja": "第一群の後方から第二群が接近中だ。備えろ。",
+   "en": "A second group is moving up behind the first, so be ready for it.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_quiet": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[calm]",
+   "ja": "センサーはひとまず静かだ。今のうちに再装填しておけ。",
+   "en": "The sensors have gone quiet for now. Reload while you've got the chance.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_more_coming": {
+   "speaker": "CP",
+   "tags": "[tense] [stern]",
+   "v4_tag": "[tense]",
+   "ja": "この群れの後方にも敵が続いている。攻撃の手を緩めるな。",
+   "en": "There are more coming up behind this group. Keep the pressure on.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_armour_coming": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[calm]",
+   "ja": "増援が向かっている。機甲中隊が支援のため前進中だ。",
+   "en": "Reinforcements are on the way. An armoured company is moving up to support you.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_armour_arrived": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[crisp]",
+   "ja": "機甲師団がまもなくそちらに到着する。射程に入り次第、火力支援を開始する。",
+   "en": "The armoured division is almost at your position. They'll give you fire support once they're in range.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_supply_inbound": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[crisp]",
+   "ja": "補給コンテナがそちらへ向かっている。着地したら直ちに補給せよ。",
+   "en": "A supply container is inbound to your position. Reload as soon as it lands.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_artillery": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[stern]",
+   "ja": "砲兵が指定区域を砲撃中だ。砲撃が止むまで近づくな。",
+   "en": "Artillery is firing on the marked area. Stay clear until the barrage lifts.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_bombers": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[stern]",
+   "ja": "爆撃機が接近中だ。爆撃が終わるまで目標区域から離れていろ。",
+   "en": "Bombers are inbound. Stay clear of the target area until they've finished their run.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_hold_long": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[grim]",
+   "ja": "できる限り持ちこたえろ。交代部隊はまだ来ない。",
+   "en": "Hold for as long as you can. There's no relief on the way yet.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_hold_five": {
+   "speaker": "CP",
+   "tags": "[tense] [stern]",
+   "v4_tag": "[tense]",
+   "ja": "あと五分だ。持ちこたえろ。",
+   "en": "You need to hold out for five more minutes.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_hold_two": {
+   "speaker": "CP",
+   "tags": "[tense] [stern]",
+   "v4_tag": "[tense]",
+   "ja": "あと二分だ。戦線を崩すな。",
+   "en": "Two more minutes and it's over. Keep the line together.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_hold_one": {
+   "speaker": "CP",
+   "tags": "[tense] [stern]",
+   "v4_tag": "[tense]",
+   "ja": "あと一分だ。踏ん張れ。",
+   "en": "Just one more minute. Hold on.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_holding_well": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[calm]",
+   "ja": "よくやっている。防衛線はまだ持ちこたえている。",
+   "en": "You're doing well, and the line is still holding.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_halfway": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[crisp]",
+   "ja": "これで半分だ。そのまま続けろ。",
+   "en": "You're halfway through. Keep it going.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_ally_attacked": {
+   "speaker": "CP",
+   "tags": "[tense] [stern]",
+   "v4_tag": "[tense]",
+   "ja": "地上部隊が攻撃を受けている。急行して援護しろ！",
+   "en": "Our ground units are under attack. Get over there and support them.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "urgent"
+  },
+  "cp_op_ally_lost": {
+   "speaker": "CP",
+   "tags": "[tense] [stern]",
+   "v4_tag": "[tense]",
+   "ja": "味方機甲部隊を一隊失った。残存部隊を守れ！",
+   "en": "We've lost one of the armoured units. Protect the ones that are left.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "urgent"
+  },
+  "cp_op_line_breaking": {
+   "speaker": "CP",
+   "tags": "[urgent] [stern]",
+   "v4_tag": "[shouting]",
+   "ja": "防衛線が崩壊寸前だ！今すぐ突破口を塞げ！",
+   "en": "The line's about to break. Get to the gap, now!",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "urgent",
+   "v4_loud": true
+  },
+  "cp_op_flank": {
+   "speaker": "CP",
+   "tags": "[tense] [stern]",
+   "v4_tag": "[tense]",
+   "ja": "敵が側面に回り込んでいる。側面を警戒しろ！",
+   "en": "They're moving around your flank. Watch your side.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "urgent"
+  },
+  "cp_op_civilians": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[stern]",
+   "ja": "この区域にはまだ民間人が残っている。誤射に注意しろ。",
+   "en": "There are still civilians in the area, so watch your fire.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_success": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[relieved]",
+   "ja": "目標達成。よくやった。編隊を組んで帰投せよ。",
+   "en": "The objective is complete. Good work. Form up and return to base.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm",
+   "salt": "2"
+  },
+  "cp_op_success_held": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[relieved]",
+   "ja": "防衛線を守り抜いた。区域は確保された。帰投せよ。",
+   "en": "You held the line, and the area is secure. Return to base.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_withdraw": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[commanding]",
+   "ja": "これ以上この陣地は維持できない。直ちに撤退せよ。",
+   "en": "We can't hold this position any longer. Withdraw now.",
+   "to": "all",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_objective_lost": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[grim]",
+   "ja": "目標地点は失陥した。退路があるうちに基地へ撤退せよ。",
+   "en": "The objective is lost. Pull back to base while the route is still open.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  },
+  "cp_op_rtb": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[calm]",
+   "ja": "帰投せよ。帰路は低空を維持しろ。",
+   "en": "Return to base, and stay low on the way back.",
+   "to": "flight",
+   "self_id": true,
+   "body": "gen",
+   "intensity": "calm"
+  }
+ },
+ "grid": {
+  "_doc": "CP's NATO alphabet and numbers (the Developer 2026-12-22). A waypoint call, \"Head to waypoint Bravo-3.\", is one whole take per letter and number: body/cp_op_wp_bravo_3 (tools/voice/callsigns.mjs waypoints; joined from single words it sounded chopped up), numbers \"waypoint_numbers\" only. An operation says one with [\"say\", \"cp_op_wp_bravo_3\"] (Radio.grid_line). The single words are there too: cp_nato_<letter>, cp_num_<1-10> (callsigns.mjs pieces).",
+  "waypoint_numbers": ["1", "2", "3", "4", "5"],
+  "speaker": "CP",
+  "v4_tag": "[crisp]",
+  "intensity": "calm",
+  "head": {
+   "ja": "ウェイポイントへ向かえ。",
+   "en": "Head to waypoint"
+  },
+  "letters": {
+   "alpha": {
+    "ja": "アルファ",
+    "en": "Alpha"
+   },
+   "bravo": {
+    "ja": "ブラボー",
+    "en": "Bravo"
+   },
+   "charlie": {
+    "ja": "チャーリー",
+    "en": "Charlie"
+   },
+   "delta": {
+    "ja": "デルタ",
+    "en": "Delta"
+   },
+   "echo": {
+    "ja": "エコー",
+    "en": "Echo"
+   },
+   "foxtrot": {
+    "ja": "フォックストロット",
+    "en": "Foxtrot"
+   },
+   "golf": {
+    "ja": "ゴルフ",
+    "en": "Golf"
+   },
+   "hotel": {
+    "ja": "ホテル",
+    "en": "Hotel"
+   },
+   "india": {
+    "ja": "インディア",
+    "en": "India"
+   },
+   "juliett": {
+    "ja": "ジュリエット",
+    "en": "Juliett"
+   },
+   "kilo": {
+    "ja": "キロ",
+    "en": "Kilo"
+   },
+   "lima": {
+    "ja": "リマ",
+    "en": "Lima"
+   },
+   "mike": {
+    "ja": "マイク",
+    "en": "Mike"
+   },
+   "november": {
+    "ja": "ノベンバー",
+    "en": "November"
+   },
+   "oscar": {
+    "ja": "オスカー",
+    "en": "Oscar"
+   },
+   "papa": {
+    "ja": "パパ",
+    "en": "Papa"
+   },
+   "quebec": {
+    "ja": "ケベック",
+    "en": "Quebec"
+   },
+   "romeo": {
+    "ja": "ロメオ",
+    "en": "Romeo"
+   },
+   "sierra": {
+    "ja": "シエラ",
+    "en": "Sierra"
+   },
+   "tango": {
+    "ja": "タンゴ",
+    "en": "Tango"
+   },
+   "uniform": {
+    "ja": "ユニフォーム",
+    "en": "Uniform"
+   },
+   "victor": {
+    "ja": "ビクター",
+    "en": "Victor"
+   },
+   "whiskey": {
+    "ja": "ウイスキー",
+    "en": "Whiskey"
+   },
+   "xray": {
+    "ja": "エックスレイ",
+    "en": "X-ray"
+   },
+   "yankee": {
+    "ja": "ヤンキー",
+    "en": "Yankee"
+   },
+   "zulu": {
+    "ja": "ズールー",
+    "en": "Zulu"
+   }
+  },
+  "numbers": {
+   "1": {
+    "ja": "ワン",
+    "en": "1"
+   },
+   "2": {
+    "ja": "ツー",
+    "en": "2"
+   },
+   "3": {
+    "ja": "スリー",
+    "en": "3"
+   },
+   "4": {
+    "ja": "フォー",
+    "en": "4"
+   },
+   "5": {
+    "ja": "ファイブ",
+    "en": "5"
+   },
+   "6": {
+    "ja": "シックス",
+    "en": "6"
+   },
+   "7": {
+    "ja": "セブン",
+    "en": "7"
+   },
+   "8": {
+    "ja": "エイト",
+    "en": "8"
+   },
+   "9": {
+    "ja": "ナイン",
+    "en": "9"
+   },
+   "10": {
+    "ja": "テン",
+    "en": "10"
+   }
+  }
+ }
+}

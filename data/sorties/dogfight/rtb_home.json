@@ -1,0 +1,115 @@
+{
+ "stage": "rtb",
+ "id": "home",
+ "name": "RTB",
+ "about": "Home on the deck (StorySortie's wind-down). rtb_abort: the bingo / no-ammo withdrawal (FAILURE - WITHDRAWN).",
+ "threat": 0,
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any"
+ },
+ "beats": [
+  {
+   "id": "rtb_home",
+   "objective": "RTB - OVER THE HILLS",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "route",
+    "to": "home",
+    "speed": 125.0,
+    "agl": 12.0,
+    "pick_up": true
+   },
+   "cues": [
+    [
+     1.0,
+     "say",
+     "st_sj_01_rtb"
+    ],
+    [
+     "+1.0",
+     "winddown",
+     30.0,
+     45.0
+    ]
+   ],
+   "until": {
+    "winddown": true,
+    "t": 110.0
+   },
+   "next": "rtb_end"
+  },
+  {
+   "id": "rtb_end",
+   "objective": "RTB - OVER THE HILLS",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "route",
+    "to": "home",
+    "speed": 125.0,
+    "agl": 12.0,
+    "pick_up": true
+   },
+   "cues": [
+    [
+     0.0,
+     "end_sortie",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "rtb_abort",
+   "objective": "WITHDRAW - THE INTERCEPT IS OFF",
+   "key": "FOLLOW TAKA-1 - NOE, HOME",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "route",
+    "to": "home",
+    "speed": 115.0,
+    "agl": 12.0,
+    "pick_up": true
+   },
+   "cues": [
+    [
+     0.0,
+     "mark_end",
+     "X"
+    ],
+    [
+     0.0,
+     "music_cut"
+    ],
+    [
+     "+0.3",
+     "urgent",
+     "st_ic_cp_abort"
+    ],
+    [
+     "+1.0",
+     "winddown",
+     30.0,
+     45.0
+    ]
+   ],
+   "until": {
+    "winddown": true,
+    "t": 110.0
+   },
+   "next": "rtb_end"
+  }
+ ]
+}

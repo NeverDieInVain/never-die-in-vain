@@ -1,0 +1,83 @@
+{
+ "_doc": "Baked by tools/gen_zone.gd from sakaigawa.json (zone builder): the places its features export. Terrain.set_zone merges these under the JSON's own waypoints.",
+ "waypoints": {
+  "resupply_farp": {
+   "auto": true,
+   "kind": "farp",
+   "r": 110.0,
+   "role": "resupply",
+   "x": 2700.0,
+   "z": -900.0
+  },
+  "start_airfield": {
+   "auto": true,
+   "ground": true,
+   "role": "start",
+   "x": 12400.0,
+   "yaw": 90.0,
+   "z": -2600.0
+  },
+  "start_farp": {
+   "auto": true,
+   "ground": true,
+   "role": "start",
+   "x": 2700.0,
+   "yaw": 90.0,
+   "z": -900.0
+  },
+  "town_fukuda": {
+   "auto": true,
+   "name": "FUKUDA",
+   "r": 293.0,
+   "role": "town",
+   "style": "city",
+   "x": 4300.0,
+   "z": -6300.0
+  },
+  "town_kanda": {
+   "auto": true,
+   "name": "KANDA",
+   "r": 403.9,
+   "role": "town",
+   "style": "city",
+   "x": -4300.0,
+   "z": -300.0
+  },
+  "town_minose": {
+   "auto": true,
+   "name": "MINOSE",
+   "r": 403.9,
+   "role": "town",
+   "style": "city",
+   "x": 7300.0,
+   "z": -700.0
+  },
+  "town_nishimura": {
+   "auto": true,
+   "name": "NISHIMURA",
+   "r": 403.9,
+   "role": "town",
+   "style": "city",
+   "x": -6600.0,
+   "z": 5600.0
+  },
+  "town_ono": {
+   "auto": true,
+   "name": "ONO",
+   "r": 403.9,
+   "role": "town",
+   "style": "city",
+   "x": -7900.0,
+   "z": -4700.0
+  },
+  "town_yasuda": {
+   "auto": true,
+   "name": "YASUDA",
+   "r": 293.0,
+   "role": "town",
+   "style": "city",
+   "x": 3900.0,
+   "z": 4300.0
+  }
+ }
+}

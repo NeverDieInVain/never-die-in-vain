@@ -1,0 +1,19 @@
+{
+ "stage": "quality",
+ "id": "regular",
+ "name": "REGULAR",
+ "about": "Trained and steady: VETERANs, a few PILOTs.",
+ "threat": 2,
+ "tsf_fight": {
+  "classes": [
+   "VETERAN",
+   "VETERAN",
+   "PILOT",
+   "VETERAN",
+   "PILOT",
+   "VETERAN",
+   "PILOT",
+   "PILOT"
+  ]
+ }
+}

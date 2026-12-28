@@ -1,0 +1,5 @@
+EDIT the FIRST image in place (1024x1536, a 4x nearest-neighbour enlargement of top-down pixel-art game art: every 4x4 block is one game pixel). Output the SAME image, same size, every pixel identical, EXCEPT the sliding door in the west wall (the QUARTERS door, x about 330..470, y about 520..990): show it OPEN, exactly as the SECOND image's "WEST WALL - OPEN" panel shows it.
+
+Open means: the two steel leaves have slid apart, north and south, into pockets inside the wall band at each end of the door, so only short stubs of them show at the ends; between them, for most of the door's length, there is a dark gap right through the wall band (near-black, a faint cool blue tint, the wall's thickness visible at its edges). The frame blocks at both ends, the riveted threshold plate on the floor, the yellow lane line jogging round it, the status lamp below (now glowing green) and the QUARTERS sign all stay exactly where and as they are.
+
+Change nothing else at all: not the floor, the lines, the sofa, the alcove, the plants, the wall band above and below the door, the dark void. Same palette, lighting and detail level as the first image, on its 4x4 grid.

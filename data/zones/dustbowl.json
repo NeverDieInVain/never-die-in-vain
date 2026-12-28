@@ -1,0 +1,29 @@
+{
+ "id": "dustbowl",
+ "name": "THE DUSTBOWL",
+ "name_ja": "黄塵の荒野",
+ "about": "PREVIEW (the Developer 2026-11-14: \"BETA territory but not directly near hives ... areas partially stripped down but not totally reduced to bedrock yet ... purely as its own map, all dusty desserty ... the skeletons of skyscrapers, color palette will be yellowy ... increase the verticality of the map\"): not in any mission yet. Western Japan a few weeks under the BETA: the soil half scraped off to yellow dust, the trees and the fields gone, the towns flattened; tall relief (the massif to ~1,300 m in the north, the mesas and the canyon in the east, the scraped ridges in the west, the dead city's basin in the middle). Baked by tools/gen_dustbowl.gd from the 'dustbowl' block; the ground painted by shaders/dust_ground.gdshaderinc.",
+ "heights": "res://data/zones/dustbowl_h.bin",
+ "map": "res://data/zones/dustbowl_map.bin",
+ "seed": 1914,
+ "chaff_allowed": true,
+ "terrain": {"base": 230.0},
+ "cover": {"farm": 0.0, "forest": 0.0, "treeline": 5000.0, "farm_max": 0.0, "trees": 0.0, "tree_near": 0.0, "tree_mid": 0.0, "farm_items": 0.0, "ground_detail": 0.0, "lone_trees": 0.0},
+ "farms": 0,
+ "front_band": false,
+ "road": [0.0, 1.0, 0.0, 1.0, 0.0, 1000000.0],
+ "road_z": [0.0, 0.0],
+ "sky": "dustbowl",
+ "ranges": {"_doc": "SKY STYLE PAINTERLY's painted backdrop ranges on this zone: yellow-ochre dust", "near_lit": [0.62, 0.52, 0.34], "near_sh": [0.40, 0.33, 0.24], "mid_lit": [0.70, 0.61, 0.43], "mid_sh": [0.52, 0.45, 0.34], "far_lit": [0.78, 0.71, 0.55], "far_sh": [0.66, 0.60, 0.48], "sky_h": [0.82, 0.74, 0.56]},
+ "horizon": {"_doc": "the CLASSIC style's ridgelines on this zone", "near_col": [0.46, 0.38, 0.26], "far_col": [0.70, 0.62, 0.46]},
+ "backdrop_spire": {"_doc": "a Hive spire's silhouette on the painted backdrop, not in the map (scripts/sky_style.gd _spire_backdrop; the Developer 2026-11-18)", "az": 12.0, "r": 0.93, "h": 0.3, "w": 0.085, "layer": 1.2},
+ "dustbowl": {
+  "_doc": "tools/gen_dustbowl.gd: floor the plain's height; city the dead city's basin (centre, radius); canyon its control points north to south-west; buttes [x, z, radius, height] standing in the basin round the city.",
+  "floor": 230.0,
+  "city": [-600.0, 1800.0],
+  "city_r": 2600.0,
+  "canyon": [[3200.0, -9500.0], [5200.0, -5200.0], [6400.0, -1200.0], [4600.0, 3600.0], [1200.0, 6600.0], [-4200.0, 8600.0], [-9800.0, 11200.0], [-15800.0, 12400.0]],
+  "buttes": [[-5200.0, -2600.0, 420.0, 210.0], [3400.0, -1600.0, 300.0, 160.0], [-6400.0, 4600.0, 360.0, 240.0], [2600.0, 9400.0, 480.0, 190.0], [-1800.0, 10800.0, 260.0, 130.0], [7400.0, 9000.0, 380.0, 260.0]]
+ },
+ "waypoints": {}
+}

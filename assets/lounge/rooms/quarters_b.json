@@ -1,0 +1,301 @@
+{
+ "room": "quarters_b",
+ "name": "QUARTERS B",
+ "plan": "rooms",
+ "floor": [
+  [
+   0.0,
+   0.0,
+   1100.0,
+   450.0
+  ]
+ ],
+ "props": [
+  {
+   "label": "prop",
+   "rect": [
+    20.0,
+    0.0,
+    60.0,
+    60.0
+   ],
+   "coll": [
+    20.0,
+    0.0,
+    60.0,
+    60.0
+   ]
+  },
+  {
+   "label": "prop",
+   "rect": [
+    1020.0,
+    0.0,
+    60.0,
+    60.0
+   ],
+   "coll": [
+    1020.0,
+    0.0,
+    60.0,
+    60.0
+   ]
+  }
+ ],
+ "seats": [],
+ "stands": [],
+ "uses": [],
+ "doors": [
+  {
+   "id": "quarters",
+   "label": "QUARTERS",
+   "side": "S",
+   "kind": "front",
+   "dir": [
+    0,
+    1
+   ],
+   "face": null,
+   "gate": [
+    480.0,
+    420.0,
+    140.0,
+    120.0
+   ],
+   "trigger": [
+    440.0,
+    380.0,
+    220.0,
+    200.0
+   ],
+   "heavy": false,
+   "to": "quarters",
+   "to_door": "quarters_b"
+  },
+  {
+   "id": "r9",
+   "label": "09",
+   "side": "N",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": null,
+   "gate": [
+    75.0,
+    -90.0,
+    110.0,
+    120.0
+   ],
+   "trigger": [
+    35.0,
+    -130.0,
+    190.0,
+    200.0
+   ],
+   "heavy": false,
+   "to": "bedroom",
+   "to_door": "door",
+   "room": 9
+  },
+  {
+   "id": "r10",
+   "label": "10",
+   "side": "N",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": null,
+   "gate": [
+    285.0,
+    -90.0,
+    110.0,
+    120.0
+   ],
+   "trigger": [
+    245.0,
+    -130.0,
+    190.0,
+    200.0
+   ],
+   "heavy": false,
+   "to": "bedroom",
+   "to_door": "door",
+   "room": 10
+  },
+  {
+   "id": "r11",
+   "label": "11",
+   "side": "N",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": null,
+   "gate": [
+    495.0,
+    -90.0,
+    110.0,
+    120.0
+   ],
+   "trigger": [
+    455.0,
+    -130.0,
+    190.0,
+    200.0
+   ],
+   "heavy": false,
+   "to": "bedroom",
+   "to_door": "door",
+   "room": 11
+  },
+  {
+   "id": "r12",
+   "label": "12",
+   "side": "N",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": null,
+   "gate": [
+    705.0,
+    -90.0,
+    110.0,
+    120.0
+   ],
+   "trigger": [
+    665.0,
+    -130.0,
+    190.0,
+    200.0
+   ],
+   "heavy": false,
+   "to": "bedroom",
+   "to_door": "door",
+   "room": 12
+  },
+  {
+   "id": "r13",
+   "label": "13",
+   "side": "N",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": null,
+   "gate": [
+    915.0,
+    -90.0,
+    110.0,
+    120.0
+   ],
+   "trigger": [
+    875.0,
+    -130.0,
+    190.0,
+    200.0
+   ],
+   "heavy": false,
+   "to": "bedroom",
+   "to_door": "door",
+   "room": 13
+  }
+ ],
+ "spawns": [
+  [
+   470.0,
+   305.0
+  ],
+  [
+   630.0,
+   305.0
+  ]
+ ],
+ "points": {},
+ "image": [
+  -100.0,
+  -400.0,
+  1300.0,
+  1050.0
+ ],
+ "tex": "res://assets/lounge/base/blank.png",
+ "r3d": {
+  "glb": "res://assets/lounge/upper/upper.glb",
+  "W": 11.0,
+  "D": 4.5,
+  "H": 3.2,
+  "cam": 6.8,
+  "target": [
+   0,
+   1.25,
+   0.1
+  ],
+  "light": "day",
+  "sconces": [
+   [
+    -5.25,
+    2.2,
+    -1.55
+   ],
+   [
+    5.25,
+    2.2,
+    -1.55
+   ]
+  ],
+  "lights": [],
+  "leaves": {
+   "quarters": [
+    [
+     "door_S_quarters",
+     "x",
+     1.35
+    ]
+   ],
+   "r9": [
+    [
+     "door_N_r9",
+     "x",
+     1.05
+    ]
+   ],
+   "r10": [
+    [
+     "door_N_r10",
+     "x",
+     1.05
+    ]
+   ],
+   "r11": [
+    [
+     "door_N_r11",
+     "x",
+     1.05
+    ]
+   ],
+   "r12": [
+    [
+     "door_N_r12",
+     "x",
+     1.05
+    ]
+   ],
+   "r13": [
+    [
+     "door_N_r13",
+     "x",
+     1.05
+    ]
+   ]
+  },
+  "spots": [],
+  "sconce_e": 2.2
+ }
+}

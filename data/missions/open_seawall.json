@@ -1,0 +1,24 @@
+{
+ "id": "open_seawall",
+ "name": "THE SEAWALL (EMPTY)",
+ "description": "Start in Shiomi, behind the wall. Only the wall's own guns are manned. No BETA, no objectives.",
+ "category": "sortie",
+ "operation_only": true,
+ "open_map": true,
+ "order": 99,
+ "simulation": false,
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "sortie": "open_map",
+ "zone": "seawall",
+ "zone_defences": false,
+ "front_lines": [],
+ "player_wing": "TAKA",
+ "params": [
+  [
+   "SECTOR",
+   "The beach to Minamino"
+  ]
+ ],
+ "board_art": "res://assets/board/open_seawall.png"
+}

@@ -1,0 +1,227 @@
+{
+ "id": "dev_allies",
+ "name": "DEV: ALLIED GROUND FORCES",
+ "dev": true,
+ "about": "Test scene for scripts/allies.gd (not on the mission board: data/missions/dev/ isn't listed). Run: -- --allies-test [--allycam=tour|--skycam|--allycam=mbt] [--prof]. A column of every allied vehicle drives up to Kamiyama and deploys; the artillery opens on a herd 5 km north; a wave rolls in on the line.",
+ "zone": "kitayama",
+ "weather": "clear",
+ "start": "kamiyama",
+ "solo": true,
+ "allies_spectator": true,
+ "formations": [
+  {
+   "x": 0.0,
+   "z": 2900.0,
+   "rx": 110.0,
+   "rz": 110.0,
+   "count": 560,
+   "drift": 0.0,
+   "column": [585.0, 3500.0, 420.0],
+   "mix": {
+    "tank": 0.52,
+    "warrior": 0.3,
+    "grappler": 0.11,
+    "destroyer": 0.07
+   }
+  },
+  {
+   "wx": 500.0,
+   "z": -900.0,
+   "rx": 450.0,
+   "rz": 300.0,
+   "count": 700,
+   "lasers": 2,
+   "laser_spread": 60.0,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "warrior": 0.25,
+    "grappler": 0.1,
+    "destroyer": 0.05
+   }
+  }
+ ],
+ "allies": [
+  {
+   "name": "tanks",
+   "type": "mbt",
+   "count": 4,
+   "at": [585.0, 3555.0],
+   "face": 0.0,
+   "spacing": 45.0,
+   "orders": "hold",
+   "route": [[606.0, 3900.0], [592.0, 3700.0]]
+  },
+  {
+   "name": "ifvs",
+   "type": "ifv",
+   "count": 3,
+   "at": [585.0, 3625.0],
+   "face": 0.0,
+   "spacing": 60.0,
+   "orders": "hold",
+   "route": [[615.0, 4000.0], [600.0, 3800.0]]
+  },
+  {
+   "name": "guns",
+   "type": "howitzer",
+   "count": 3,
+   "at": [370.0, 4620.0],
+   "face": 0.0,
+   "spacing": 24.0,
+   "orders": "hold",
+   "delay": 2.0
+  },
+  {
+   "name": "spgs",
+   "type": "spg",
+   "count": 2,
+   "at": [440.0, 4420.0],
+   "face": 0.0,
+   "spacing": 40.0,
+   "orders": "hold",
+   "route": [[627.0, 4760.0], [623.0, 4460.0]]
+  },
+  {
+   "name": "rockets_a",
+   "type": "mlrs",
+   "count": 1,
+   "at": [455.0, 4800.0],
+   "face": 0.0,
+   "orders": "hold",
+   "delay": 15.0
+  },
+  {
+   "name": "rockets_b",
+   "type": "mlrs",
+   "count": 1,
+   "at": [490.0, 4810.0],
+   "face": 0.0,
+   "orders": "hold",
+   "delay": 42.0
+  },
+  {
+   "name": "scout",
+   "type": "jeep",
+   "count": 1,
+   "at": [620.0, 4350.0],
+   "orders": "patrol",
+   "route": [[620.0, 4350.0], [596.0, 3760.0], [360.0, 3700.0], [350.0, 4350.0]]
+  },
+  {
+   "name": "supply",
+   "type": "truck",
+   "count": 2,
+   "at": [520.0, 4880.0],
+   "face": 0.0,
+   "spacing": 16.0,
+   "orders": "hold",
+   "route": [[615.0, 5600.0], [626.0, 4960.0]]
+  },
+  {
+   "name": "intruder",
+   "type": "a6",
+   "count": 1,
+   "at": [560.0, 3610.0],
+   "face": 0.0,
+   "orders": "hold",
+   "route": [[555.0, 3650.0]]
+  }
+ ],
+ "allies_showcase": {
+  "player": [500.0, 3600.0, 0.0],
+  "waves": [
+   {
+    "formation": 0,
+    "to": [585.0, 3530.0],
+    "speed": 11.0,
+    "at": 10.0
+   }
+  ],
+  "orders": [
+   {
+    "at": 66.0,
+    "group": "ifvs",
+    "order": "retreat",
+    "target": [560.0, 4150.0]
+   }
+  ],
+  "tour": [
+   {
+    "name": "tank column",
+    "t": 8.0,
+    "kind": "chase",
+    "unit": "mbt:1",
+    "off": [-6.5, 3.6, 13.0],
+    "look": [0.0, 2.0, -25.0],
+    "fov": 60.0
+   },
+   {
+    "name": "IFV column",
+    "t": 7.0,
+    "kind": "chase",
+    "unit": "ifv:0",
+    "off": [9.0, 3.5, 12.0],
+    "look": [0.0, 1.0, -30.0],
+    "fov": 60.0
+   },
+   {
+    "name": "rocket salvo",
+    "t": 8.0,
+    "kind": "fixed",
+    "from": [440.0, 2.5, 4820.0],
+    "at": [462.0, 12.0, 4775.0],
+    "fov": 68.0
+   },
+   {
+    "name": "howitzer battery",
+    "t": 8.0,
+    "kind": "fixed",
+    "from": [334.0, 2.4, 4604.0],
+    "at": [352.0, 3.0, 4626.0],
+    "fov": 70.0
+   },
+   {
+    "name": "scale: tank and TSF",
+    "t": 8.0,
+    "kind": "fixed",
+    "from": [541.0, 2.2, 3540.0],
+    "at": [505.0, 9.0, 3592.0],
+    "fov": 64.0
+   },
+   {
+    "name": "overview",
+    "t": 9.0,
+    "kind": "sky",
+    "height": 70.0,
+    "back": 120.0,
+    "ahead": 260.0
+   },
+   {
+    "name": "IFV and dismounts",
+    "t": 8.0,
+    "kind": "chase",
+    "unit": "ifv:1",
+    "off": [-16.0, 6.0, 18.0],
+    "look": [0.0, 1.0, -35.0],
+    "fov": 62.0
+   },
+   {
+    "name": "the line",
+    "t": 10.0,
+    "kind": "fixed",
+    "from": [545.0, 10.0, 3640.0],
+    "at": [605.0, 2.0, 3500.0],
+    "fov": 60.0
+   },
+   {
+    "name": "overview low",
+    "t": 9.0,
+    "kind": "sky",
+    "height": 55.0,
+    "back": 90.0,
+    "ahead": 200.0
+   }
+  ]
+ }
+}

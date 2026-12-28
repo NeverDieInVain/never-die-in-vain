@@ -1,0 +1,112 @@
+{
+ "resolve": true,
+ "layers": [
+  {
+   "suffix": "state",
+   "doc": "every member variable, constant, enum, signal and inner class",
+   "take": [
+    "vars",
+    "consts",
+    "enums",
+    "signals",
+    "classes"
+   ]
+  },
+  {
+   "suffix": "meshes",
+   "doc": "pure mesh builders: primitives, building/far/wreck meshes, classic and painterly tree meshes",
+   "ranges": [
+    [
+     3428,
+     4260
+    ],
+    [
+     4262,
+     4453
+    ],
+    [
+     4603,
+     4863
+    ],
+    [
+     4864,
+     4999
+    ]
+   ]
+  },
+  {
+   "suffix": "damage",
+   "doc": "collision queries, breaking props, traces, damage/splash, tree shots, collapse, wrecks and smoke",
+   "ranges": [
+    [
+     391,
+     592
+    ],
+    [
+     1004,
+     1272
+    ],
+    [
+     2864,
+     3427
+    ]
+   ]
+  },
+  {
+   "suffix": "streets",
+   "doc": "lanes, paved streets, street paths and road clearing",
+   "ranges": [
+    [
+     333,
+     390
+    ],
+    [
+     1628,
+     1968
+    ]
+   ]
+  },
+  {
+   "suffix": "scenery",
+   "doc": "corridor scenery: tree solids, trees, bridge, poles and wires, industry sites",
+   "ranges": [
+    [
+     593,
+     1003
+    ],
+    [
+     1273,
+     1627
+    ]
+   ]
+  },
+  {
+   "suffix": "buildings",
+   "doc": "adding and committing buildings, building LOD, zone trees, front ruins, roofs, removal",
+   "ranges": [
+    [
+     1969,
+     2863
+    ]
+   ]
+  },
+  {
+   "suffix": "treestyle",
+   "doc": "tree style switching (CLASSIC/PAINTERLY), the downwash, painterly ranges",
+   "ranges": [
+    [
+     4454,
+     4602
+    ]
+   ]
+  }
+ ],
+ "leaf": {
+  "names": [
+   "_ready",
+   "_process",
+   "_physics_process",
+   "_exit_tree"
+  ]
+ }
+}

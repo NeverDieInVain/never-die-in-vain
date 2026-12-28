@@ -1,0 +1,46 @@
+{
+ "_doc": "CULLING OPERATION: THE LINE's lines (written by tools/sortie/gen_line.py: edit that and re-run it). \"unvoiced\": written, not recorded yet (the Developer approves the mission first; then docs/VOICE_PROMPTING.md).",
+ "lines": {
+  "st_lc_01_in": {
+   "speaker": "01",
+   "tags": "[focused] [firm]",
+   "ja": "タカ全機、今日はレーザー級狩りじゃない。数を減らす。群れの先頭を叩くよ。撃てるだけ撃て。上には出るな、レーザー級はまだ中にいる。",
+   "en": "All Taka, we're not hunting Laser-class today. We're thinning them out. We hit the front of the wave and kill everything we can. Stay low, the Laser-class are still in there.",
+   "unvoiced": true
+  },
+  "st_lc_01_push1": {
+   "speaker": "01",
+   "tags": "[firm] [urgent]",
+   "ja": "減ってきた。タカ全機、前に出るよ。押し戻す。ついてきて。",
+   "en": "They're thinning out. All Taka, we're moving up. Push them back. Stay with me.",
+   "unvoiced": true
+  },
+  "st_lc_01_push2": {
+   "speaker": "01",
+   "tags": "[firm] [urgent]",
+   "ja": "まだ押せる。もっと前へ。撃ち続けて。",
+   "en": "We can push further. Keep moving up. Keep shooting.",
+   "unvoiced": true
+  },
+  "st_lc_cp_done": {
+   "speaker": "CP",
+   "tags": "[firm] [relieved]",
+   "ja": "CPより全機。所定の撃破数に達した。残敵は防衛線の火砲で阻止できる。戦闘を離脱し、防衛線後方へ戻れ。",
+   "en": "CP to all flights. That's the count. The line's guns can stop what's left. Break off and get back behind the line."
+  },
+  "st_lc_01_out": {
+   "speaker": "01",
+   "tags": "[firm]",
+   "ja": "聞いたね。全機、離脱。低いまま線まで戻るよ。",
+   "en": "You heard them. All Taka, break off. Stay low all the way back to the line.",
+   "unvoiced": true
+  },
+  "st_lc_03_out": {
+   "speaker": "03",
+   "tags": "[tired] [wry]",
+   "ja": "二千やって、まだあんなにいるのかよ。",
+   "en": "Two thousand of them dead and there are still that many left.",
+   "unvoiced": true
+  }
+ }
+}

@@ -1,0 +1,518 @@
+{
+ "id": "intro_sim_2",
+ "name": "SIMULATOR: ROUND 2",
+ "name_ja": "シミュレーター演習",
+ "difficulty": "E",
+ "difficulty_name": "THE INTRO",
+ "simulation": true,
+ "order": 2,
+ "category": "story",
+ "intro": true,
+ "story_mission": true,
+ "solo": true,
+ "embark": "boot",
+ "weather": "clear",
+ "description": "The new intro's simulator bout (scripts/sim_bout.gd), off the board. Written by tools/intro/gen_sim.py.",
+ "steps": [],
+ "slides": [],
+ "briefing": [],
+ "params": [
+  [
+   "SIMULATOR",
+   "4 v 4 in a mock city"
+  ]
+ ],
+ "formations": [],
+ "story": {
+  "title": "SIMULATOR",
+  "flight_name": "CADETS",
+  "debrief_title": "THE SIMULATOR",
+  "debrief_sub": "シミュレーター演習",
+  "player_label": "04",
+  "start": "start",
+  "start_heading": "north",
+  "player_spot": [
+   0.0,
+   0.0
+  ],
+  "queue_expire": 120.0,
+  "cp_casualty_reports": false,
+  "points": {
+   "start": [
+    3000.0,
+    11100.0
+   ],
+   "north": [
+    3000.0,
+    8500.0
+   ],
+   "base": [
+    3000.0,
+    10500.0
+   ]
+  },
+  "liveries": {
+   "trainee": {
+    "main": "#2f7fe8",
+    "trim": "#10325e",
+    "accent": "#bfe6ff",
+    "pattern": "solid",
+    "decals": {
+     "l_shoulder": "insignia",
+     "r_shoulder": "number"
+    }
+   },
+   "trainee2": {
+    "main": "#dd3128",
+    "trim": "#5e1410",
+    "accent": "#ffd6c0",
+    "pattern": "solid",
+    "decals": {
+     "l_shoulder": "insignia",
+     "r_shoulder": "number"
+    }
+   }
+  },
+  "flight": [
+   {
+    "slot": 1,
+    "cs": "01",
+    "label": "01",
+    "name": "KAGARI",
+    "park": [
+     0.0,
+     0.0
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flank": [
+     0.0,
+     0.0,
+     -40.0
+    ],
+    "livery": "trainee",
+    "loadout": "sim_shield",
+    "tough": true,
+    "skill": {
+     "react": 1.2,
+     "aim_turn": 1.0,
+     "wobble": 1.5,
+     "spread": 0.012,
+     "lead_err": 0.012,
+     "fire_cone": 6.0,
+     "poor_pick": 0.1,
+     "steer": 1.0,
+     "damp": 0.9,
+     "drift": 1.5,
+     "fight_accel": 1.0,
+     "order_lag": 0.8,
+     "hesitate": 0.0,
+     "freeze": 0.0
+    }
+   },
+   {
+    "slot": 2,
+    "cs": "02",
+    "label": "02",
+    "name": "TSUKIKAGE",
+    "park": [
+     0.0,
+     0.0
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flank": [
+     0.0,
+     0.0,
+     -40.0
+    ],
+    "livery": "trainee",
+    "loadout": "sim_shield",
+    "tough": true,
+    "skill": {
+     "react": 1.2,
+     "aim_turn": 1.0,
+     "wobble": 1.5,
+     "spread": 0.012,
+     "lead_err": 0.012,
+     "fire_cone": 6.0,
+     "poor_pick": 0.1,
+     "steer": 1.0,
+     "damp": 0.9,
+     "drift": 1.5,
+     "fight_accel": 1.0,
+     "order_lag": 0.8,
+     "hesitate": 0.0,
+     "freeze": 0.0
+    }
+   },
+   {
+    "slot": 3,
+    "cs": "03",
+    "label": "03",
+    "name": "HAYABUSA",
+    "park": [
+     0.0,
+     0.0
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flank": [
+     0.0,
+     0.0,
+     -40.0
+    ],
+    "livery": "trainee",
+    "loadout": "sim_sword",
+    "tough": true,
+    "skill": {
+     "react": 1.2,
+     "aim_turn": 1.0,
+     "wobble": 1.5,
+     "spread": 0.012,
+     "lead_err": 0.012,
+     "fire_cone": 6.0,
+     "poor_pick": 0.1,
+     "steer": 1.0,
+     "damp": 0.9,
+     "drift": 1.5,
+     "fight_accel": 1.0,
+     "order_lag": 0.8,
+     "hesitate": 0.0,
+     "freeze": 0.0
+    }
+   },
+   {
+    "slot": 5,
+    "cs": "C5",
+    "label": "C5",
+    "name": "SHIRASAGI",
+    "park": [
+     0.0,
+     0.0
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flank": [
+     0.0,
+     0.0,
+     -40.0
+    ],
+    "livery": "trainee2",
+    "loadout": "sim_shield",
+    "tough": true,
+    "skill": {
+     "react": 1.2,
+     "aim_turn": 1.0,
+     "wobble": 1.5,
+     "spread": 0.012,
+     "lead_err": 0.012,
+     "fire_cone": 6.0,
+     "poor_pick": 0.1,
+     "steer": 1.0,
+     "damp": 0.9,
+     "drift": 1.5,
+     "fight_accel": 1.0,
+     "order_lag": 0.8,
+     "hesitate": 0.0,
+     "freeze": 0.0
+    }
+   },
+   {
+    "slot": 6,
+    "cs": "C6",
+    "label": "C6",
+    "name": "KOGARASHI",
+    "park": [
+     0.0,
+     0.0
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flank": [
+     0.0,
+     0.0,
+     -40.0
+    ],
+    "livery": "trainee2",
+    "loadout": "sim_sword",
+    "tough": true,
+    "skill": {
+     "react": 1.2,
+     "aim_turn": 1.0,
+     "wobble": 1.5,
+     "spread": 0.012,
+     "lead_err": 0.012,
+     "fire_cone": 6.0,
+     "poor_pick": 0.1,
+     "steer": 1.0,
+     "damp": 0.9,
+     "drift": 1.5,
+     "fight_accel": 1.0,
+     "order_lag": 0.8,
+     "hesitate": 0.0,
+     "freeze": 0.0
+    }
+   },
+   {
+    "slot": 7,
+    "cs": "C7",
+    "label": "C7",
+    "name": "IBUKI",
+    "park": [
+     0.0,
+     0.0
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flank": [
+     0.0,
+     0.0,
+     -40.0
+    ],
+    "livery": "trainee2",
+    "loadout": "sim_shield",
+    "tough": true,
+    "skill": {
+     "react": 1.2,
+     "aim_turn": 1.0,
+     "wobble": 1.5,
+     "spread": 0.012,
+     "lead_err": 0.012,
+     "fire_cone": 6.0,
+     "poor_pick": 0.1,
+     "steer": 1.0,
+     "damp": 0.9,
+     "drift": 1.5,
+     "fight_accel": 1.0,
+     "order_lag": 0.8,
+     "hesitate": 0.0,
+     "freeze": 0.0
+    }
+   },
+   {
+    "slot": 8,
+    "cs": "C8",
+    "label": "C8",
+    "name": "SHIGURE",
+    "park": [
+     0.0,
+     0.0
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flank": [
+     0.0,
+     0.0,
+     -40.0
+    ],
+    "livery": "trainee2",
+    "loadout": "sim_long",
+    "tough": true,
+    "skill": {
+     "react": 1.2,
+     "aim_turn": 1.0,
+     "wobble": 1.5,
+     "spread": 0.012,
+     "lead_err": 0.012,
+     "fire_cone": 6.0,
+     "poor_pick": 0.1,
+     "steer": 1.0,
+     "damp": 0.9,
+     "drift": 1.5,
+     "fight_accel": 1.0,
+     "order_lag": 0.8,
+     "hesitate": 0.0,
+     "freeze": 0.0
+    }
+   }
+  ],
+  "beats": [
+   {
+    "id": "standby",
+    "pilot": "wait",
+    "cues": [
+     [
+      0.0,
+      "simbout",
+      "setup"
+     ],
+     [
+      5.5,
+      "say",
+      "st_sim_ku_r2"
+     ],
+     [
+      "+0.5",
+      "say",
+      "st_sim_02_r2"
+     ],
+     [
+      "+0.5",
+      "say",
+      "st_sim_03_q1"
+     ],
+     [
+      "+0.5",
+      "say",
+      "st_sim_c6_r2"
+     ],
+     [
+      "+0.5",
+      "say",
+      "st_sim_03_r2"
+     ],
+     [
+      "+0.5",
+      "say",
+      "st_sim_c5_q1"
+     ],
+     [
+      "+0.5",
+      "say",
+      "st_sim_c8_q1"
+     ],
+     [
+      "+0.5",
+      "say",
+      "st_sim_c7_r2"
+     ],
+     [
+      "+0.5",
+      "say",
+      "st_sim_01_q1"
+     ],
+     [
+      "+0.2",
+      "simbout",
+      "ask"
+     ],
+     [
+      "+0.3",
+      "simbout",
+      "callbacks"
+     ],
+     [
+      "+1.0",
+      "say",
+      "st_sim_ku_ready_b"
+     ],
+     [
+      "+1.5",
+      "say",
+      "st_sim_ku_go_b"
+     ],
+     [
+      "+0.2",
+      "simbout",
+      "go"
+     ]
+    ],
+    "until": {
+     "cues": 0.2
+    },
+    "next": "fight"
+   },
+   {
+    "id": "fight",
+    "pilot": "fight",
+    "until": {
+     "sim_over": true
+    },
+    "next": "result",
+    "cues": []
+   },
+   {
+    "id": "result",
+    "pilot": "wait",
+    "cues": [
+     [
+      1.0,
+      "say",
+      "st_sim_ku_hold_b"
+     ],
+     [
+      6.0,
+      "simbout",
+      "home"
+     ]
+    ]
+   }
+  ],
+  "sim_bout": {
+   "at": [
+    3000.0,
+    10500.0
+   ],
+   "round": 2,
+   "duration": 240.0,
+   "me_role": "sword",
+   "names": {
+    "01": "KAGARI",
+    "02": "TSUKIKAGE",
+    "03": "HAYABUSA",
+    "C5": "SHIRASAGI",
+    "C6": "KOGARASHI",
+    "C7": "IBUKI",
+    "C8": "SHIGURE"
+   },
+   "teams": {
+    "A": {
+     "name": "FLIGHT 1",
+     "colour": "#4aa8ff",
+     "edge": 1,
+     "members": [
+      "01",
+      "02",
+      "ME",
+      "03"
+     ],
+     "cols": [
+      4,
+      5,
+      7,
+      8
+     ]
+    },
+    "B": {
+     "name": "FLIGHT 2",
+     "colour": "#ff4a3c",
+     "edge": -1,
+     "members": [
+      "C5",
+      "C6",
+      "C7",
+      "C8"
+     ],
+     "cols": [
+      4,
+      5,
+      7,
+      8
+     ]
+    }
+   }
+  }
+ }
+}

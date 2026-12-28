@@ -1,0 +1,4 @@
+{
+ "_doc": "The terrain version every zone loads (docs/terrain_versions.md): 1 = the zones as first built, 2 = the relief overhaul (data/zones/<id>_v2.json over each zone: hills, ridges, gullies, streams, the micro-relief), 3 = kitayama's airfield moved and levelled (kitayama_v3.json; other zones load their v2). One switch for the whole game; --terrain=v1|v2 overrides it for a run. A multiplayer client flies the host's version.",
+ "version": 3
+}

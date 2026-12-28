@@ -1,0 +1,25 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_class_end. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "yashiro",
+   "en": "All right, sit down. Now I know where we need to begin. I'll lend you my notes; I think you'll need them.",
+   "ja": "はい、座っていいですよ。どこから始めればいいかは分かりました。私のノートを貸しますね。たぶん必要でしょうから。",
+   "vo": "i2_class_end_01"
+  },
+  {
+   "who": "yashiro",
+   "en": "That's all for this morning. Captain Kurenai has you in the simulators later, so stretch your legs and don't wander too far. You'll hear the call when she wants you.",
+   "ja": "午前の授業はここまで。このあと紅大尉のシミュレーター訓練がありますから、少し体を伸ばしてきなさい。遠くへ行かないでね。呼び出しがあったら集合です。",
+   "vo": "i2_class_end_02",
+   "say": "午前の授業はここまで。このあとくれないたいいのしみゅれーたー訓練がありますから、少し体を伸ばしてきなさい。遠くへ行かないでね。呼び出しがあったら集合です。"
+  },
+  {
+   "who": "hayabusa",
+   "en": "Simulators! Oh, you picked a good day to turn up. Come and find me before then, I'll tell you who to be scared of. It's me.",
+   "ja": "シミュレーター！ いい日に来たじゃん。始まる前に声かけてよ、誰に気をつければいいか教えてあげる。あたしだけど。",
+   "vo": "i2_class_end_03",
+   "say": "しみゅれーたー！ いい日に来たじゃん。始まる前に声かけてよ、誰に気をつければいいか教えてあげる。あたしだけど。"
+  }
+ ]
+}

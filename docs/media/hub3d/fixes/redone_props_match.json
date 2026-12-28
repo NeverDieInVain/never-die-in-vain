@@ -1,0 +1,19 @@
+{
+ "outside_px": 1531700,
+ "target_vs_previous_outside": {
+  "w4_pct": 100.0,
+  "exact_pct": 100.0
+ },
+ "soft": {
+  "vs_previous_outside_w4_pct": 100.0,
+  "vs_previous_outside_exact_pct": 99.87987203760528,
+  "vs_new_target_w4_pct": 100.0,
+  "vs_new_target_exact_pct": 99.87907409667969
+ },
+ "live": {
+  "vs_previous_outside_w4_pct": 100.0,
+  "vs_previous_outside_exact_pct": 99.60729907945421,
+  "vs_new_target_w4_pct": 100.0,
+  "vs_new_target_exact_pct": 99.61318969726562
+ }
+}

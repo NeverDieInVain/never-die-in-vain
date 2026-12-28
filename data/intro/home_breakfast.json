@@ -1,0 +1,35 @@
+{
+ "_doc": "The intro's breakfast scene (docs/story/intro_script_home.md, after GPT's human-speech pass). Played by StoryDialogue (scripts/story_dialogue.gd). A line: who (a speaker id below), en, ja, vo (optional voice file id under audio/intro/). {sib} lines pick the sibling's variant (the player's choice: mei / kenji); {onee} becomes Onee-chan / Onii-chan by the player's body. A choice: options [{en, ja, then: [lines]}]. stage: a stage direction shown in italics.",
+ "speakers": {
+  "mum": {"name": "MUM", "portrait": "mum", "accent": "#e8c890"},
+  "dad": {"name": "DAD", "portrait": "dad", "accent": "#8fb4e8"},
+  "sib": {"name": "{sibname}", "portrait": "{sib}", "accent": "#ffb0c0"},
+  "driver": {"name": "CORPORAL", "portrait": "driver", "accent": "#b8c070"}
+ },
+ "lines": [
+  {"stage": "Mum is at the stove finishing the miso soup. Dad sits behind his newspaper. {sibname} is eating much too fast."},
+  {"who": "mum", "vo": "hb_mum_01", "en": "There you are. Sit down before everything gets cold. I packed you a bento, and there are some onigiri for later. They say you'll be fed at the base, but who knows when that'll be.", "ja": "やっと来た。ほら、冷めないうちに座って。お弁当と、あとで食べるおにぎりも入れてあるから。向こうで食事が出るって言っても、いつになるか分からないでしょう。"},
+  {"who": "dad", "vo": "hb_dad_01", "en": "Let them breathe, Mother. They won't starve before lunch.", "ja": "まあまあ、母さん。昼までに腹は減らんよ。"},
+  {"who": "dad", "vo": "hb_dad_02", "en": "So. Today's the day. Finishing your course at a frontline base... that's quite a place to get your certificate. When I was in the reserves, the worst thing I had to handle was a fuel truck with bad brakes.", "ja": "さて。いよいよだな。前線基地で課程修了とは、大した卒業式だ。俺が予備役だったころなんて、一番怖かったのはブレーキの甘い燃料車だったぞ。"},
+  {"choice": [
+   {"en": "I'm ready, Dad.", "ja": "準備はできてるよ、父さん。", "then": [{"who": "dad", "vo": "hb_dad_ready", "en": "That's my kid. Just don't start thinking you know everything.", "ja": "そうこなくちゃな。でも、慣れたつもりになるなよ。"}]},
+   {"en": "Honestly? I'm a bit scared.", "ja": "正直に言うと、ちょっと怖い。", "then": [{"who": "dad", "vo": "hb_dad_scared", "en": "Yeah. I'd be worried if you weren't. You don't have to pretend otherwise, and if you need help, ask for it.", "ja": "そりゃ怖いさ。怖くないなんて言われたほうが心配だ。無理に平気な顔はするな。困ったときは、ちゃんと人を頼れ。"}]},
+   {"en": "I'll make you proud.", "ja": "父さんに胸を張ってもらえるように頑張る。", "then": [{"who": "dad", "vo": "hb_dad_proud", "en": "You already have. When you get back, I'll tell the whole neighbourhood about you. So... make sure you get back.", "ja": "もう十分、自慢の子だよ。帰ってきたら、町内中に言いふらしてやる。だから……ちゃんと帰ってこい。"}]}
+  ]},
+  {"who": "sib", "vo": "hb_sib_01", "en": "{onee}, are you really going to fly a TSF? A big one? Send me a picture! Oh, and while you're gone, can I have your model kit?", "ja": "{onee_ja}、本物のTSFに乗るの？　でっかいやつ？　写真撮って送ってよ！　あ、それとさ、いない間、あの模型もらっていい？"},
+  {"who": "mum", "vo": "hb_mum_02", "en": "Let them eat. You don't have to ask everything at once.", "ja": "ちょっと、食べてるときに一度に聞かないの。"},
+  {"stage": "{sibname} slides a photograph across the table."},
+  {"who": "sib", "vo": "hb_sib_02", "en": "Here. It's the one from the beach. Put it in your cockpit so you don't forget our faces.", "ja": "これ、持ってって。海のときの写真。操縦席に置いとけば、顔、忘れないでしょ。"},
+  {"choice": [
+   {"en": "I'd never forget you.", "ja": "忘れるわけないだろ。", "then": [{"who": "sib", "vo": "hb_sib_never", "en": "Really? Well, I'm writing every week anyway. Then you won't get the chance.", "ja": "ほんとに？　でも毎週手紙書くからね。忘れようったって無理だから。"}]},
+   {"en": "Thanks... I'll keep it close.", "ja": "ありがとう……大事に持っておく。", "then": [{"who": "sib", "vo": "hb_sib_close", "en": "Good. Don't lose it, and you have to bring it home again.", "ja": "うん。なくさないでよ。ちゃんと持って帰ってきてね。"}]},
+   {"en": "You can have the model kit.", "ja": "模型、あげるよ。", "then": [{"who": "sib", "vo": "hb_sib_model", "en": "Really? Really? Yes! I won't take it out of the case. I swear!", "ja": "ほんと！？　ほんとに！？　やった！　ケースから出さない。絶対！"}]}
+  ]},
+  {"who": "mum", "vo": "hb_mum_03", "en": "They're ending the training courses early. On the radio, they made it sound like good news.", "ja": "訓練、早く切り上げるんですって。ラジオじゃ、まるでいいことみたいに……"},
+  {"who": "dad", "vo": "hb_dad_03", "en": "Mother.", "ja": "母さん。"},
+  {"stage": "She brings the soup over. Her voice catches; she wipes one eye with the back of her wrist and straightens the bowls."},
+  {"who": "mum", "vo": "hb_mum_04", "en": "I know. I know. Come on, your rice is getting cold. And write to me properly. Not just another postcard that says 'I'm fine.'", "ja": "分かってる。……分かってるわよ。ほら、ごはん冷めるでしょう。手紙、ちゃんと書いてね。『元気です』だけの葉書じゃなくて。"},
+  {"stage": "A short horn sounds outside."},
+  {"who": "sib", "vo": "hb_sib_03", "en": "It's here! Look, the army bus! It really came!", "ja": "来た！　ねえ、陸軍のバス！　本当に来た！"}
+ ]
+}

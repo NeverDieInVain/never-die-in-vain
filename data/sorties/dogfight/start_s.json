@@ -1,0 +1,137 @@
+{
+ "stage": "start",
+ "id": "s",
+ "name": "OVER THE SOUTH HILLS",
+ "about": "Straight up the middle.",
+ "threat": 0,
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "noe",
+  "at": "intercept"
+ },
+ "facts": [
+  {
+   "en": "THE WAY IN: THE SOUTH HILLS",
+   "ja": "侵入：南の丘陵",
+   "when": "brief"
+  }
+ ],
+ "points": {
+  "start": "role:start.s",
+  "home": "role:start.s",
+  "extract": "role:start.s"
+ },
+ "briefing": [
+  {
+   "line": "sk_b_s",
+   "title": "THE WAY IN: THE SOUTH HILLS",
+   "chip": 0,
+   "cam": {
+    "fit": [
+     "role:start.s",
+     "intercept"
+    ],
+    "pad": 3000
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": "role:start.s",
+     "kind": "base",
+     "label": "TAKA FLIGHT",
+     "keep": true
+    },
+    {
+     "t": "route",
+     "id": "in",
+     "pts": [
+      "role:start.s",
+      "role:rtb.s",
+      "intercept"
+     ],
+     "label": "THE WAY IN",
+     "col": "cyan",
+     "secs": 2.0
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "start_s",
+   "objective": "INTERCEPT - CATCH THEM UP",
+   "key": "FOLLOW TAKA-1 - STAY ON THE DECK",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "start",
+   "start_heading": "intercept",
+   "lead": {
+    "mode": "route",
+    "to": "intercept",
+    "via": [
+     "role:rtb.this.out"
+    ],
+    "speed": 130.0,
+    "agl": 12.0,
+    "pick_up": true
+   },
+   "cues": [
+    [
+     0.0,
+     "park",
+     false
+    ],
+    [
+     0.0,
+     "music",
+     "res://audio/music/running_out_of_time_1.mp3",
+     0.0,
+     0.0,
+     162.5,
+     -6.0,
+     6.0
+    ],
+    [
+     1.5,
+     "say",
+     "st_ic_cp_in"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_ic_01_in"
+    ],
+    [
+     35.0,
+     "say",
+     "st_ic_02_who"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_ic_03_who"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_ic_02_who_b"
+    ],
+    [
+     "+0.5",
+     "say",
+     "st_ic_01_who"
+    ]
+   ],
+   "until": {
+    "tsf_escaped": 1,
+    "tsf_escaped_to": "after_lost",
+    "tsf_contact": 2400.0,
+    "arrive": 900.0,
+    "t": 420.0
+   },
+   "next": "@next"
+  }
+ ]
+}

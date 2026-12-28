@@ -1,0 +1,11 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_free_yashiro. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "yashiro",
+   "en": "You did wake up in the end, and that's what counts. Try to manage it a little earlier tomorrow.",
+   "ja": "最後には起きましたから、それでよしとしましょう。明日は、もう少し早めにお願いしますね。",
+   "vo": "i2_free_yashiro_01"
+  }
+ ]
+}

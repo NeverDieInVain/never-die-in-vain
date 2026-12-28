@@ -1,0 +1,35 @@
+{
+ "id": "hunt_laser_line",
+ "name": "OPERATION: LASERJAGD - THE LINE",
+ "board_art": "res://assets/board/laserjagd_horde.png",
+ "name_ja": "レーザーヤークト作戦・境川",
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "simulation": false,
+ "order": 6,
+ "category": "sortie",
+ "obsolete": true,
+ "_obsolete": "Off the board 2026-12-01: THE SAKAIGAWA LINE is now a map of LASERJAGD - HORDE (hunt_laser_horde.json zone_sortie), flying this type, laserjagd_line, as it was. Kept: tools/sortie/gen_line.py builds CULLING OPERATION: THE LINE from this template, and debug scenes fly it.",
+ "_doc": "OPERATION: LASERJAGD - THE LINE (the Developer 2026-11-27: \"New map and mission ... a front line laid down across the map ... Like in laserjagd horde, a similar beta placement, they gradually move across the map towards the line\"): LASERJAGD - HORDE's wall on THE SAKAIGAWA LINE (tools/gen_sakaigawa.py), the BETA coming from the west onto a north-south line that is busy with guns, rockets and radar (data/sorties/laserjagd_line).",
+ "sortie": "laserjagd_line",
+ "zone": "sakaigawa",
+ "zones": {
+  "sakaigawa": 1
+ },
+ "player_wing": "TAKA",
+ "weapons": "hold",
+ "radio_alias": {
+  "cp_down_four": [
+   "cp_down_four_{flight}",
+   "cp_down_four"
+  ],
+  "signal_lost_04": [
+   "signal_lost_04_{flight}",
+   "signal_lost_04"
+  ],
+  "grief_01a": [
+   "grief_01b"
+  ]
+ },
+ "description": "The Sakaigawa line: green country behind it, wrecked country in front. Hunt the Laser-class spread through one huge wave rolling east on the line, so the bombers can break it before it reaches the trenches."
+}

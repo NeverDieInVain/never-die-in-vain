@@ -1,0 +1,48 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_free_tsukikage. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "tsukikage",
+   "en": "You're still here. That's more than the last one managed.",
+   "ja": "まだいたんだ。前の人より長く持ってるね。",
+   "vo": "i2_free_tsukikage_01"
+  },
+  {
+   "choice": [
+    {
+     "en": "What happened to the last one?",
+     "then": [
+      {
+       "who": "tsukikage",
+       "en": "He asked too many questions. No, he got transferred. You should see your face.",
+       "ja": "質問が多すぎたの。……冗談、転属しただけ。今の顔、見せてあげたいな。",
+       "vo": "i2_free_tsukikage_r_01"
+      }
+     ],
+     "ja": "前の人、どうなったの？",
+     "vo": "i2_me_07"
+    },
+    {
+     "en": "Nice to meet you too.",
+     "then": [
+      {
+       "who": "tsukikage",
+       "en": "Is it? We'll see.",
+       "ja": "そう？ まあ、そのうち分かるよ。",
+       "vo": "i2_free_tsukikage_r_02"
+      }
+     ],
+     "ja": "こちらこそ、よろしく。",
+     "vo": "i2_me_08"
+    }
+   ]
+  },
+  {
+   "who": "tsukikage",
+   "en": "Keep your shield up when you close with someone. Or don't. Either way, I'll make a note of it.",
+   "ja": "距離を詰める時は盾を上げておいて。上げなくてもいいけど。どっちにしても、ちゃんと記録しておくね。",
+   "vo": "i2_free_tsukikage_02",
+   "say": "距離を詰める時はたてを上げておいて。上げなくてもいいけど。どっちにしても、ちゃんと記録しておくね。"
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "room": "offices",
+ "variant": "hub",
+ "source": "scripts/lounge.gd @ bc723e4a (the original hub lobby)",
+ "tex": "res://assets/lounge/hub_offices.png",
+ "image": [
+  0,
+  0,
+  1536,
+  1024
+ ],
+ "floor": [
+  [
+   515,
+   375,
+   506,
+   450
+  ]
+ ],
+ "props": [
+  {
+   "label": "bench",
+   "rect": [
+    625,
+    765,
+    130,
+    65
+   ],
+   "coll": [
+    625,
+    765,
+    130,
+    65
+   ]
+  },
+  {
+   "label": "water cooler",
+   "rect": [
+    784,
+    790,
+    30,
+    34
+   ],
+   "coll": [
+    784,
+    790,
+    30,
+    34
+   ]
+  },
+  {
+   "label": "plant",
+   "rect": [
+    835,
+    752,
+    73,
+    88
+   ],
+   "coll": [
+    835,
+    752,
+    73,
+    88
+   ]
+  },
+  {
+   "label": "notice board",
+   "rect": [
+    922,
+    770,
+    88,
+    34
+   ],
+   "coll": [
+    922,
+    770,
+    88,
+    34
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    662,
+    795
+   ],
+   "face": 0.0,
+   "group": "seat",
+   "approach": null
+  },
+  {
+   "at": [
+    722,
+    795
+   ],
+   "face": 0.0,
+   "group": "seat",
+   "approach": null
+  }
+ ],
+ "doors": [
+  {
+   "id": "classroom",
+   "label": "CLASSROOM",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    556,
+    228,
+    82,
+    132
+   ],
+   "gate": [
+    565,
+    300,
+    64,
+    80
+   ],
+   "trigger": [
+    565,
+    300,
+    64,
+    80
+   ],
+   "to": "classroom",
+   "to_door": "offices"
+  },
+  {
+   "id": "stores",
+   "label": "STORES",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    712,
+    228,
+    82,
+    132
+   ],
+   "locked": true
+  },
+  {
+   "id": "office",
+   "label": "C.O. OFFICE",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": [
+    874,
+    228,
+    82,
+    132
+   ],
+   "gate": [
+    883,
+    300,
+    64,
+    80
+   ],
+   "trigger": [
+    883,
+    300,
+    64,
+    80
+   ],
+   "to": "office",
+   "to_door": "offices"
+  },
+  {
+   "id": "lounge",
+   "label": "LOUNGE",
+   "kind": "wall",
+   "dir": [
+    -1,
+    0
+   ],
+   "face": [
+    459,
+    610,
+    22,
+    88
+   ],
+   "gate": [
+    447,
+    612,
+    85,
+    84
+   ],
+   "trigger": [
+    447,
+    612,
+    85,
+    84
+   ],
+   "to": "lounge",
+   "to_door": "offices",
+   "open_tex": "res://assets/lounge/hub_props/side_door_olounge_open.png",
+   "open_at": [
+    415,
+    601
+   ],
+   "lamp": [
+    445,
+    732
+   ]
+  }
+ ],
+ "uses": [],
+ "spawns": [
+  [
+   768,
+   600
+  ],
+  [
+   650,
+   600
+  ],
+  [
+   900,
+   600
+  ],
+  [
+   560,
+   500
+  ],
+  [
+   980,
+   500
+  ],
+  [
+   768,
+   700
+  ],
+  [
+   640,
+   680
+  ],
+  [
+   900,
+   680
+  ]
+ ],
+ "stands": [],
+ "plan_issues": [],
+ "name": "THE OFFICES CORRIDOR (the C.O. OFFICE, the CLASSROOM)",
+ "routes": {
+  "kurenai": [
+   [
+    915,
+    470
+   ],
+   [
+    600,
+    640
+   ]
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+近战外观 / Melee skins
+Mod 作者 / Mod author: Xinba
+原版 79 式长刀为游戏自带，使用游戏原有模型。其余款仅替换其网格和贴图，沿用原版属性。
+Stock Type 79 uses the base game model. Alternate meshes and textures leave all combat values intact.
+
+B01  74 式长刀  |  OFPFree · 战术机模型扩展  |  战术机模型扩展  |  https://steamcommunity.com/sharedfiles/filedetails/?id=3159250338
+B02  77 式长刀 / 歼系弯刃  |  异种武御雷  |  十八般武艺  |  pack0
+B03  79 式近接战斗长刀  |  NEVER DIE IN VAIN / Cigar-Frog Games  |  NDIV 0.7.11  |  https://ndiv.itch.io/neverdieinvain
+B04  BWS 族长刀  |  异种武御雷  |  十八般武艺  |  pack7
+B14  96 式弧刃  |  异种武御雷  |  十八般武艺  |  pack3
+B15  BWS-3 镂空重剑  |  异种武御雷  |  十八般武艺  |  pack4
+B17  R-60 弯刀  |  异种武御雷  |  十八般武艺  |  pack6
+B18  Forcate 钩刃  |  异种武御雷  |  十八般武艺  |  pack8
+
+B27  反刃型长刀  |  Xinba  |  按所提供设定图新建模型 / New mesh based on the supplied reference drawing.

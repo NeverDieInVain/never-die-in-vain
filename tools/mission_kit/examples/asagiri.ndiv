@@ -1,0 +1,122 @@
+{
+  "format": "ndiv.package.1",
+  "plan": {
+    "briefing": "Eliminate the Laser-class in the marked herd. Keep at least one machine operational.",
+    "events": [
+      {
+        "action": "stage",
+        "cue": "hunt",
+        "id": "brief",
+        "text": "Eliminate the Laser-class in the marked herd. Keep at least one machine operational.",
+        "to": [
+          -257,
+          50
+        ],
+        "value": 0,
+        "when": "time"
+      },
+      {
+        "id": "armour",
+        "when": "time",
+        "after": "brief",
+        "value": 2,
+        "action": "spawn",
+        "target": "steel",
+        "cue": "reinforce"
+      },
+      {
+        "action": "lose",
+        "cue": "flight_lost",
+        "id": "lost",
+        "source": "raven",
+        "when": "destroyed"
+      },
+      {
+        "action": "win",
+        "cue": "success_hunt",
+        "id": "clear",
+        "source": "assault",
+        "when": "lasers"
+      }
+    ],
+    "format": "ndiv.plan.1",
+    "groups": {
+      "assault": {
+        "at": [
+          -257,
+          50
+        ],
+        "count": 75,
+        "formation": "front",
+        "heading_deg": 180,
+        "lasers": 5,
+        "orders": [],
+        "unit": "beta_mixed",
+        "width_m": 450
+      },
+      "raven": {
+        "at": [
+          -557,
+          2900
+        ],
+        "count": 4,
+        "formation": "wedge",
+        "heading_deg": 0,
+        "orders": [
+          {
+            "do": "move",
+            "to": [
+              -257,
+              50
+            ]
+          }
+        ],
+        "slots": {
+          "0": {
+            "loadout": "GUNNER",
+            "offset": [
+              125,
+              59
+            ],
+            "pilot": "Crow",
+            "pylons": "t87",
+            "skill": "veteran"
+          }
+        },
+        "spacing_m": 65,
+        "unit": "f15"
+      },
+      "steel": {
+        "unit": "mbt",
+        "count": 4,
+        "heading_deg": 0,
+        "at": [
+          -420,
+          1190
+        ],
+        "formation": "echelon",
+        "spacing_m": 30,
+        "reserve": true,
+        "orders": [
+          {
+            "do": "move",
+            "to": [
+              -460,
+              400
+            ]
+          }
+        ]
+      }
+    },
+    "map": "asagiri",
+    "objectives": [],
+    "seed": 42,
+    "start": {
+      "takeover": [
+        "raven"
+      ],
+      "view": "spectator"
+    },
+    "title": "Laserjagd at Asagiri"
+  }
+}

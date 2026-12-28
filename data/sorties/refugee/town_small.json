@@ -1,0 +1,230 @@
+{
+ "stage": "town",
+ "id": "small",
+ "name": "THE VILLAGE",
+ "about": "A smaller place: Kamiyama behind a breaking line (Kitayama) or Nishihama by the delta (the coast). A thousand civilians.",
+ "threat": 1,
+ "weight": {
+  "D": 3,
+  "C": 3,
+  "B": 2,
+  "A": 1,
+  "S": 1
+ },
+ "town": "small",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:town.hold"
+ },
+ "facts": [
+  {
+   "en": "TOWN: {town_name}",
+   "ja": "対象：{town_name_ja}",
+   "when": "brief"
+  },
+  {
+   "en": "CIVILIANS: ~1,000",
+   "ja": "避難民：約1000名",
+   "when": "brief"
+  }
+ ],
+ "evac": {
+  "civilians": 1000,
+  "mix": [
+   "bus",
+   "bus",
+   "evac_truck"
+  ],
+  "waiting0": 0.22,
+  "duration": 380.0
+ },
+ "briefing": [
+  {
+   "line": "rf_b_town_small",
+   "title": "{town_name} - ~1,000 CIVILIANS",
+   "chip": 1,
+   "params": [
+    "CIVILIANS"
+   ],
+   "cam": {
+    "fit": [
+     "role:town.c",
+     "role:town.exit",
+     "role:town.axes.main.near"
+    ],
+    "pad": 600
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": "role:town.muster",
+     "kind": "cp",
+     "label": "{town_name}: EVACUATION",
+     "keep": true
+    },
+    {
+     "t": "route",
+     "id": "evac_road",
+     "pts": "role:town.routes.main",
+     "col": "cyan",
+     "label": "THE ROAD OUT",
+     "label_at": 2,
+     "secs": 2.0,
+     "keep": true
+    },
+    {
+     "t": "mark",
+     "at": "role:town.exit",
+     "kind": "rally",
+     "label": "SAFE BEHIND THE LINE",
+     "keep": true
+    }
+   ]
+  }
+ ],
+ "params": [
+  [
+   "CIVILIANS",
+   "~1,000 civilians, the buses and army trucks loading in the square; every one counts"
+  ]
+ ],
+ "beats": [
+  {
+   "id": "town_arrive",
+   "objective": "ARRIVE OVER {town_name}",
+   "key": "FOLLOW TAKA-1 - OVER THE TOWN",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "role:town.c",
+   "lead": {
+    "mode": "route",
+    "to": "role:town.hold",
+    "via": [
+     "role:town.c"
+    ],
+    "speed": 60.0,
+    "agl": 30.0
+   },
+   "cues": [
+    [
+     0.0,
+     "evac_start"
+    ],
+    [
+     0.2,
+     "evac_cam",
+     "muster",
+     "EVAC CONTROL - {town_name}",
+     "EVACUATION IN PROGRESS"
+    ],
+    [
+     0.5,
+     "urgent",
+     "st_rf_ev_hello"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_cp_town"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_01_town"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_rf_03_crowd"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_rf_02_quiet"
+    ]
+   ],
+   "until": {
+    "arrive": 260.0,
+    "t": 90.0
+   },
+   "next": "town_post"
+  },
+  {
+   "id": "town_post",
+   "objective": "TAKE POSITION - {axis_main}",
+   "key": "JUMP MODE - COVER THE TOWN'S EDGE",
+   "waypoint": "role:town.hold",
+   "marker": "near",
+   "marker_r": 500.0,
+   "marker_label": "{hold_label}",
+   "pilot": "fight",
+   "start": "role:town.hold",
+   "start_heading": "role:town.axes.main.near",
+   "lead": {
+    "mode": "hold",
+    "to": "role:town.hold",
+    "give": {
+     "to": "role:town.c",
+     "standoff": 260.0
+    }
+   },
+   "cues": [
+    [
+     0.5,
+     "say",
+     "st_rf_01_posts"
+    ],
+    [
+     0.5,
+     "evac_alerts",
+     true
+    ],
+    [
+     18.0,
+     "evac_alerts",
+     true
+    ]
+   ],
+   "until": {
+    "cues": 4.0,
+    "t": 40.0
+   },
+   "next": "@next"
+  }
+ ],
+ "needs": "evac_road",
+ "else": "port",
+ "formations": [
+  {
+   "group": "ev_lz",
+   "at": "role:town.high",
+   "rx": 120.0,
+   "rz": 100.0,
+   "count": 30,
+   "lasers": 4,
+   "laser_spread": 50.0,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.6,
+    "warrior": 0.4
+   }
+  },
+  {
+   "group": "ev_dd",
+   "at": "role:town.axes.flank.fire",
+   "rx": 60.0,
+   "rz": 40.0,
+   "count": 3,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "destroyer": 1.0
+   }
+  }
+ ]
+}

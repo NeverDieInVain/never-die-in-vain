@@ -1,0 +1,696 @@
+{
+ "_doc": "The intro's passing-out exercise (data/missions/intro_exercise.json): every radio line, same format as data/radio_lines.json 'lines'. Ids st_px_*. Free-form takes, no calls ('to'): node tools/voice/lines.mjs --prefix st_px_. Speakers: KU Kurenai, 01 Kagari, 02 Tsukikage, 03 Hayabusa, C5 Shirasagi, C6 Kogarashi, C7 Ibuki, C8 Shigure (flight 2, new 2026-10-25), YA 1st Lt. Yashiro (range control), CP.",
+ "lines": {
+  "st_px_01_mount": {
+   "speaker": "01",
+   "tags": "[warm] [focused]",
+   "ja": "おはよう、みんな。搭乗して。今日卒業したら、もう候補生なんて呼ばれなくて済むわ。",
+   "en": "Morning, everyone. Mount up. Today we pass out, and then we can stop calling ourselves cadets."
+  },
+  "st_px_c6_talk": {
+   "speaker": "C6",
+   "tags": "[affectionate] [fast]",
+   "ja": "よしよし、いい子。今日は左膝、無理しないでね。分かってる、引っかかるんだよね。今日を乗り切ったら、私がグリス塗ってあげるから。",
+   "en": "Okay, girl, okay. Easy on the left knee today. I know. I know it sticks. Just get me through this and I'll grease you myself."
+  },
+  "st_px_03_talking": {
+   "speaker": "03",
+   "tags": "[teasing]",
+   "ja": "こがらし、また機体に話しかけてる。",
+   "en": "Kogarashi's talking to her machine again."
+  },
+  "st_px_c6_listens": {
+   "speaker": "C6",
+   "tags": "[indignant] [loud]",
+   "ja": "少なくとも私の子は話を聞くもん！　誰かさんの僚機と違って！",
+   "en": "At least mine listens! Unlike some people's wingmen!"
+  },
+  "st_px_ku_morning": {
+   "v4_tag": "[wry]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[warm] [teasing]",
+   "ja": "おはよう、みんな。私はコーヒーを持って丘の上にいる。訓練場の管制は屋代中尉。私を誇らしくさせて。せめて笑わせて。",
+   "en": "Good morning, all of you. I'll be on the hill with my coffee. Lieutenant Yashiro has range control. Make me proud, or at least make me laugh."
+  },
+  "st_px_cp_doors": {
+   "speaker": "CP",
+   "tags": "[calm] [clipped]",
+   "ja": "第二格納庫、扉開放。訓練小隊、パッドへの移動を許可する。",
+   "en": "Hangar two, doors coming open. Training flight, you're clear to walk out to the pad."
+  },
+  "st_px_01_out": {
+   "speaker": "01",
+   "tags": "[calm]",
+   "ja": "一列で、私の後ろに。パッドに出て。トラックは踏まないでね。",
+   "en": "Single file, behind me. Out onto the pad, and try not to step on any trucks."
+  },
+  "st_px_01_form_a": {
+   "speaker": "01",
+   "tags": "[firm] [calm]",
+   "ja": "編隊に戻って。小隊から離れないで。",
+   "en": "Back in formation, please. Stay with the flight."
+  },
+  "st_px_01_form_b": {
+   "speaker": "01",
+   "tags": "[urgent]",
+   "ja": "離れてる！　間隔を詰めて！",
+   "en": "You're drifting! Close it up!",
+   "intensity": "urgent"
+  },
+  "st_px_01_form_c": {
+   "speaker": "01",
+   "tags": "[sharp] [urgent]",
+   "ja": "本気で言ってるの。今すぐ戻って！",
+   "en": "I mean it. Get back here, now!",
+   "intensity": "urgent"
+  },
+  "st_px_01_slave_warn": {
+   "speaker": "01",
+   "tags": "[firm] [stern]",
+   "ja": "最後よ。戻らないなら、スレーブリンクで機体を預かる。",
+   "en": "Last chance. Come back, or I'm taking your machine on the slave link."
+  },
+  "st_px_01_slave": {
+   "speaker": "01",
+   "tags": "[calm] [firm]",
+   "ja": "スレーブリンク、接続。あなたの機体は預かった。深呼吸して。",
+   "en": "Slave link on. I've got your machine. Just breathe."
+  },
+  "st_px_01_slave_off": {
+   "speaker": "01",
+   "tags": "[warm] [firm]",
+   "ja": "返すわ。今度は離れないでね。",
+   "en": "Handing it back. Stay with us this time."
+  },
+  "st_px_01_launch": {
+   "speaker": "01",
+   "tags": "[confident]",
+   "ja": "全機、上がって。NOE、私につけ。南田まで二分。試験会場に行く途中で迷子にならないでね。",
+   "en": "Everyone up. NOE, form on me. Minamida is two minutes away; don't get lost on the way to the exam."
+  },
+  "st_px_c5_formation": {
+   "speaker": "C5",
+   "tags": "[elegant] [smug]",
+   "ja": "第二小隊、間隔を詰めて。勝つのでしたら、美しく勝ちましょう。",
+   "en": "Flight two, close it up. If we're going to win, we may as well look lovely doing it."
+  },
+  "st_px_03_lovely": {
+   "speaker": "03",
+   "tags": "[playful] [smug]",
+   "ja": "美しく、だって。あのきれいな顔面装甲、ピンクに塗ってやる。",
+   "en": "Lovely. She said lovely. I'm going to paint her lovely face plate pink."
+  },
+  "st_px_c7_nervous": {
+   "speaker": "C7",
+   "tags": "[nervous] [laughing]",
+   "ja": "誰かお腹ひっくり返ってる人いる？　私だけ？　そっか。私だけか。",
+   "en": "Is anyone else's stomach doing flips? Just mine? Okay. Just mine."
+  },
+  "st_px_c8_breath": {
+   "speaker": "C8",
+   "tags": "[nervous] [quiet]",
+   "ja": "四つ吸って、四つ止めて、四つ吐いて……聞かないでください、お願いします。",
+   "en": "Breathe in for four, hold for four, out for four... nobody listen to me, please."
+  },
+  "st_px_ya_land": {
+   "speaker": "YA",
+   "tags": "[warm] [clear]",
+   "ja": "訓練小隊、こちら訓練場管制。南田へようこそ。第一小隊は南端に、第二小隊は北端に着地。模擬弾のみ使用、肩の砲はロックされています。",
+   "en": "Training flight, this is range control. Welcome to Minamida. Flight one, set down at the south end. Flight two, the north end. Marker rounds only; your shoulder guns are locked."
+  },
+  "st_px_ya_rules": {
+   "speaker": "YA",
+   "tags": "[warm] [clear]",
+   "ja": "四発当たったら撃墜判定。撃墜されたら射撃をやめて、村の端まで歩いて待機。それから、家はなるべく壊さないでね。",
+   "en": "Four hits and you're out. When you're out, stop firing, walk to your edge of the village and stand still. And please try to leave the houses standing."
+  },
+  "st_px_01_plan": {
+   "speaker": "01",
+   "tags": "[focused] [calm]",
+   "ja": "作戦通り二機ずつ。つきかげは私と通りの西側。はやぶさは転属の子と東側。白鷺は東から回ってくる。来させて。",
+   "en": "Pairs, like we said. Tsukikage with me on the west side of the street. Hayabusa, you take our transfer up the east side. Shirasagi will come round the east. Let her come."
+  },
+  "st_px_03_mine": {
+   "speaker": "03",
+   "tags": "[excited]",
+   "ja": "聞いた？　あんたは私と。右につけて、ピンクのものは全部撃って。",
+   "en": "You hear that? You're with me. Stay on my right and shoot anything pink."
+  },
+  "st_px_ya_go": {
+   "speaker": "YA",
+   "tags": "[clear] [focused]",
+   "ja": "両小隊、配置完了。模擬戦……開始。",
+   "en": "Both flights in position. The bout begins... now."
+  },
+  "st_px_03_contact": {
+   "speaker": "03",
+   "tags": "[urgent] [excited]",
+   "ja": "接敵！　東側、お店のとこ！　二機、回り込んでくる、かがりの言った通り！",
+   "en": "Contact! East side, by the shop! Two of them, coming round, just like Kagari said!",
+   "intensity": "urgent"
+  },
+  "st_px_c5_seen": {
+   "speaker": "C5",
+   "tags": "[elegant] [annoyed]",
+   "ja": "あら。お待ちかねでしたのね。退屈ですこと。",
+   "en": "Ah. They were expecting us. How tiresome."
+  },
+  "st_px_02_watch": {
+   "speaker": "02",
+   "tags": "[calm] [deadpan]",
+   "ja": "家の隙間に注意。庭を抜けてくるわよ。",
+   "en": "Watch the gaps between the houses. They'll come through the gardens."
+  },
+  "st_px_c6_charge": {
+   "speaker": "C6",
+   "tags": "[loud] [excited]",
+   "ja": "こそこそするのはもうおしまい！　突撃ーっ！",
+   "en": "Enough sneaking! Charge!",
+   "intensity": "shout"
+  },
+  "st_px_c7_sorry": {
+   "speaker": "C7",
+   "tags": "[apologetic] [laughing]",
+   "ja": "ごめん！　ごめんね！　今の、壁を狙ったの！",
+   "en": "Sorry! Sorry! That one was meant for the wall!"
+  },
+  "st_px_c8_frozen": {
+   "speaker": "C8",
+   "tags": "[panicked] [breathless]",
+   "ja": "見えてる、見えてるのに、手が……",
+   "en": "I can see them, I can see them, my hands won't...",
+   "intensity": "urgent"
+  },
+  "st_px_mehit_01": {
+   "speaker": "01",
+   "tags": "[urgent]",
+   "ja": "被弾してる！　何かの陰に！",
+   "en": "You're hit! Get behind something!",
+   "intensity": "urgent"
+  },
+  "st_px_mehit_03": {
+   "speaker": "03",
+   "tags": "[urgent] [fast]",
+   "ja": "あーっ、二発目！　動いて、止まらないで！",
+   "en": "Ow, that's two on you! Move, move, don't stand still!",
+   "intensity": "urgent"
+  },
+  "st_px_mehit_02": {
+   "speaker": "02",
+   "tags": "[calm] [firm]",
+   "ja": "三発。あと一発で撃墜判定よ。気をつけて。",
+   "en": "Three. One more and you're out. Careful."
+  },
+  "st_px_hit_c5": {
+   "speaker": "C5",
+   "tags": "[shocked] [elegant]",
+   "ja": "わたくしの機体が！　どなたですの？　……あら、転属の方。まあ、まあ。",
+   "en": "My machine! Who did that? Oh. The transfer. Well, well."
+  },
+  "st_px_hit_c6": {
+   "speaker": "C6",
+   "tags": "[indignant] [loud]",
+   "ja": "ちょっと！　私の塗装、台無しじゃん！",
+   "en": "Hey! That's my paint job you're ruining!"
+  },
+  "st_px_hit_c7": {
+   "speaker": "C7",
+   "tags": "[laughing]",
+   "ja": "わっ！　はいはい、当たった。いい腕してる！",
+   "en": "Ah! Okay, okay, you got me. Nice shot!"
+  },
+  "st_px_hit_c8": {
+   "speaker": "C8",
+   "tags": "[startled] [nervous]",
+   "ja": "ひゃっ！　す、すみません！　……あれ、なんで私が謝ってるの？",
+   "en": "Eek! I'm sorry! Wait, why am I apologising?"
+  },
+  "st_px_ya_out_01": {
+   "speaker": "YA",
+   "tags": "[clear] [calm]",
+   "ja": "かがり、撃墜判定。射撃をやめて、端まで歩いて。",
+   "en": "Kagari, you're out. Stop firing and walk to your edge."
+  },
+  "st_px_ya_out_02": {
+   "speaker": "YA",
+   "tags": "[clear] [calm]",
+   "ja": "つきかげ、撃墜判定。射撃をやめて、端まで歩いて。",
+   "en": "Tsukikage, you're out. Stop firing and walk to your edge."
+  },
+  "st_px_ya_out_03": {
+   "speaker": "YA",
+   "tags": "[clear] [calm]",
+   "ja": "はやぶさ、撃墜判定。射撃をやめて、端まで歩いて。",
+   "en": "Hayabusa, you're out. Stop firing and walk to your edge."
+  },
+  "st_px_ya_out_c5": {
+   "speaker": "YA",
+   "tags": "[clear] [calm]",
+   "ja": "白鷺、撃墜判定。射撃をやめて、端まで歩いて。",
+   "en": "Shirasagi, you're out. Stop firing and walk to your edge."
+  },
+  "st_px_ya_out_c6": {
+   "speaker": "YA",
+   "tags": "[clear] [calm]",
+   "ja": "こがらし、撃墜判定。射撃をやめて、端まで歩いて。",
+   "en": "Kogarashi, you're out. Stop firing and walk to your edge."
+  },
+  "st_px_ya_out_c7": {
+   "speaker": "YA",
+   "tags": "[clear] [calm]",
+   "ja": "いぶき、撃墜判定。射撃をやめて、端まで歩いて。",
+   "en": "Ibuki, you're out. Stop firing and walk to your edge."
+  },
+  "st_px_ya_out_c8": {
+   "speaker": "YA",
+   "tags": "[clear] [calm]",
+   "ja": "時雨、撃墜判定。射撃をやめて、端まで歩いて。",
+   "en": "Shigure, you're out. Stop firing and walk to your edge."
+  },
+  "st_px_ya_out_me": {
+   "speaker": "YA",
+   "tags": "[clear] [kind]",
+   "ja": "第一小隊四番機、撃墜判定。射撃をやめて。よく見て学びなさい。",
+   "en": "Number four of flight one, you're out. Hold your fire. Watch and learn."
+  },
+  "st_px_ya_cease": {
+   "speaker": "YA",
+   "tags": "[clear] [firm]",
+   "ja": "撃ち方やめ、撃ち方やめ。模擬戦終了。全機、射撃中止。",
+   "en": "Cease fire, cease fire. The bout is over. Everyone hold your fire."
+  },
+  "st_px_ya_win_a": {
+   "speaker": "YA",
+   "tags": "[warm] [pleased]",
+   "ja": "第一小隊の勝利。みんな、よく飛んだわ。ちゃんと一緒に戦う小隊だった。",
+   "en": "Flight one takes the bout. Well flown, all of you. That was a flight fighting together."
+  },
+  "st_px_c5_lose": {
+   "speaker": "C5",
+   "tags": "[gracious] [smug]",
+   "ja": "おめでとうございます、かがりさん。再戦のことは、しつこく言い続けますわよ。",
+   "en": "Congratulations, Kagari. I shall be insufferable about the rematch."
+  },
+  "st_px_03_win": {
+   "speaker": "03",
+   "tags": "[triumphant] [laughing]",
+   "ja": "ピンク！　顔面装甲、真っピンク！　言ったでしょ！",
+   "en": "Pink! Her whole face plate is pink! I said I would!"
+  },
+  "st_px_ya_win_b": {
+   "speaker": "YA",
+   "tags": "[warm] [firm]",
+   "ja": "第二小隊の勝利。第一小隊、ばらばらになって一機ずつやられたわね。その感覚、覚えておきなさい。",
+   "en": "Flight two takes the bout. Flight one, you split up and they took you apart one at a time. Remember how that felt."
+  },
+  "st_px_c5_win": {
+   "speaker": "C5",
+   "tags": "[elegant] [smug]",
+   "ja": "今夜はよく眠ってくださいね、かがりさん。負けるのって、とても疲れますもの。",
+   "en": "Do get some sleep tonight, Kagari. Losing is so very tiring."
+  },
+  "st_px_01_lose": {
+   "speaker": "01",
+   "tags": "[rueful] [laughing]",
+   "ja": "……はいはい。再戦。来週。カレーは私がおごる。",
+   "en": "...Yeah. Rematch. Next week. I'm buying the curry."
+  },
+  "st_px_ya_tie": {
+   "speaker": "YA",
+   "tags": "[warm] [amused]",
+   "ja": "時間切れ。互角ね。どちらもしぶとい小隊。引き分けにします。",
+   "en": "Time. It's even. Two very stubborn flights. I'll call that a draw."
+  },
+  "st_px_c6_tie": {
+   "speaker": "C6",
+   "tags": "[loud] [playful]",
+   "ja": "引き分け？　ぶーっ！　数え直しを要求します！",
+   "en": "A draw? Boo! I demand a recount!"
+  },
+  "st_px_ku_well": {
+   "v4_tag": "[warm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[warm] [proud]",
+   "ja": "よろしい。両小隊、かがりに続いて帰投。全員合格よ。どのくらい良かったかは、あとで屋代中尉が教えてくれる。正直にね。",
+   "en": "Good. Both flights, form on Kagari and come home. Everyone passes. Lieutenant Yashiro will tell you how well later, and she'll be honest about it."
+  },
+  "st_px_02_paint": {
+   "speaker": "02",
+   "tags": "[deadpan]",
+   "ja": "はやぶさ少尉、ハッチにペンキついてるわよ。",
+   "en": "Second Lieutenant Hayabusa has paint on her cockpit hatch."
+  },
+  "st_px_c7_food": {
+   "speaker": "C7",
+   "tags": "[happy]",
+   "ja": "ケーキある？　卒業したら、ケーキがあるべきだよね。",
+   "en": "Is there cake? When you pass out, there should be cake."
+  },
+  "st_px_03_passed_cut": {
+   "speaker": "03",
+   "tags": "[ecstatic] [laughing] [interrupted]",
+   "ja": "合格！　ほんとに合格！　ねえ、それってつまり私は、はやぶさしょう——",
+   "en": "We passed! We actually passed! Do you know what that makes me? Second Lieutenant Haya—",
+   "say": "ごうかく！　ほんとにごうかく！　ねえ、それってつまり私は、はやぶさ、しょう——"
+  },
+  "st_px_cp_alert": {
+   "speaker": "CP",
+   "tags": "[alarmed] [clipped]",
+   "ja": "全部隊、全部隊、こちら北山管制。基地警報発令。南田防衛線北方に震動探知。これは訓練ではない。",
+   "en": "All units, all units, this is Kitayama control. Base alert. Seismic contact north of the Minamida line. This is not a drill.",
+   "intensity": "urgent"
+  },
+  "st_px_ku_listen": {
+   "v4_tag": "[serious]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[grave] [quiet]",
+   "ja": "全員。よく聞きなさい。",
+   "en": "All of you. Listen to me.",
+   "intensity": "urgent"
+  },
+  "st_px_ku_patch": {
+   "v4_tag": "[sad]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[grave] [steady] [voice breaking at the end]",
+   "ja": "一時間前、蛍小隊が谷の北の補給廠で捕まった。BETAが山を越えてきたの。立花中尉と、小隊は……全滅した。",
+   "en": "Hotaru Flight were caught at the depot north of the valley an hour ago. The BETA came over the mountains. Lieutenant Tachibana and her flight are... gone.",
+   "intensity": "urgent"
+  },
+  "st_px_03_ask": {
+   "speaker": "03",
+   "tags": "[shocked] [small]",
+   "ja": "大尉、それって……立花中尉は、ほんとに……",
+   "en": "Captain, are they... is Lieutenant Tachibana really...",
+   "intensity": "urgent",
+   "say": "たいい、それって……たちばなちゅうい、は、ほんとに……"
+  },
+  "st_px_ku_notnow": {
+   "salt": "2",
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[sharp] [strained]",
+   "ja": "今はやめて、はやぶさ。",
+   "en": "Not now, Hayabusa.",
+   "intensity": "urgent"
+  },
+  "st_px_c7_no": {
+   "speaker": "C7",
+   "tags": "[shocked] [crying]",
+   "ja": "今夜、帰ってくるはずだったのに。カレーが……",
+   "en": "They were coming home tonight. There was going to be curry...",
+   "intensity": "urgent"
+  },
+  "st_px_ku_live": {
+   "salt": "3",
+   "v4_tag": "[serious]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[commanding] [urgent] [steady]",
+   "ja": "小さな群れがいくつか防衛線を抜けて、谷を下ってきてる。この基地の機体は全部出る。あなたたちもよ。マスターアーム、オン。模擬弾の弾倉を抜いて、腰の実弾を装填。一挺に一本、それで全部。一発も無駄にしないで。",
+   "en": "Small packs have got through the line and they're coming down the valley. Every machine on this base flies, and that means you. Master arm on. Then pull the marker magazines and seat the live ones off your hips. One each, and that's all there is, so make every round count.",
+   "intensity": "urgent"
+  },
+  "st_px_02_armed": {
+   "speaker": "02",
+   "tags": "[quiet] [focused]",
+   "ja": "アーム完了。実弾、装填。",
+   "en": "Armed. Live rounds seated."
+  },
+  "st_px_c6_armed": {
+   "speaker": "C6",
+   "tags": "[shaky] [determined]",
+   "ja": "ほら、今度は本物だよ。もうペンキじゃないからね。",
+   "en": "Come on, girl, these are the real ones now. No more paint."
+  },
+  "st_px_ku_lead": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[commanding] [steady]",
+   "ja": "丘から降りる。ここからは私が指揮を執る。私について、低く飛んで、言われた通りにしなさい。今日は誰も英雄にならなくていい。",
+   "en": "I'm coming down off the hill. I'm leading now. Stay on me, stay low, and do exactly what I tell you. Nobody is a hero today.",
+   "intensity": "urgent"
+  },
+  "st_px_01_copy": {
+   "speaker": "01",
+   "tags": "[focused] [shaken]",
+   "ja": "了解。第一小隊、大尉につけ。第二小隊は白鷺について、大尉の左。",
+   "en": "Copy. Flight one, on the captain. Flight two, on Shirasagi, on the captain's left."
+  },
+  "st_px_c5_copy": {
+   "speaker": "C5",
+   "tags": "[cold] [focused]",
+   "ja": "第二小隊、わたくしに続いて。お遊びはおしまいです。",
+   "en": "Flight two, on me. No more games."
+  },
+  "st_px_cp_scramble": {
+   "speaker": "CP",
+   "tags": "[clipped] [urgent]",
+   "ja": "全戦術機部隊、緊急発進。訓練小隊は紅大尉の指揮下へ。震動探知、群れ二つが南田方面へ南下中。道の両側に一つずつ。",
+   "en": "All TSF units, scramble. Training flight, Kurenai has you. Seismic has two packs moving south toward Minamida, one either side of the road.",
+   "intensity": "urgent"
+  },
+  "st_px_ku_packs": {
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[commanding] [crisp]",
+   "ja": "戦車級と要撃級、小さな群れ。まず東から。私が言うまで射撃は待て。",
+   "en": "Tanks and warriors, small packs. We take the east one first. Weapons hold until I say.",
+   "intensity": "urgent"
+  },
+  "st_px_02_shaking": {
+   "speaker": "02",
+   "tags": "[quiet] [scared]",
+   "ja": "手が震えてる。これって普通？",
+   "en": "My hands are shaking. Is that normal?"
+  },
+  "st_px_ku_normal": {
+   "v4_tag": "[warm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[steady] [warm]",
+   "ja": "まったく普通よ。好きなだけ震えなさい。照準だけは外さないで。",
+   "en": "Completely normal. Shake all you like; just keep your crosshairs on them."
+  },
+  "st_px_ku_free": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[commanding] [urgent]",
+   "ja": "射撃自由！　背中を狙って、止まらないで！　取り付かせるな！",
+   "en": "Weapons free! Hit their backs and keep moving. Don't let them climb on you!",
+   "intensity": "shout"
+  },
+  "st_px_03_many": {
+   "speaker": "03",
+   "tags": "[panicked] [fast]",
+   "ja": "多すぎ！　これで小規模なの？",
+   "en": "There's so many! That's a small one?",
+   "intensity": "urgent"
+  },
+  "st_px_ku_destroyer": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[urgent] [commanding]",
+   "ja": "突撃級！　八体、こっちに突っ込んでくる！　やることは分かってるわね。正面に立つな！",
+   "en": "Destroyer-class! Eight of them, charging straight at us! You know what to do. Don't stand in front of them!",
+   "intensity": "shout"
+  },
+  "st_px_c8_matador": {
+   "speaker": "C8",
+   "tags": "[breathless] [focused]",
+   "ja": "闘牛士みたいに横に避けて……通り過ぎる背中を撃つ。横に……今！",
+   "en": "Step aside like a matador... and shoot it in the back as it goes by. Step aside... now!",
+   "intensity": "urgent"
+  },
+  "st_px_c6_good": {
+   "speaker": "C6",
+   "tags": "[impressed] [loud]",
+   "ja": "ねえ転属の子、あんたやるじゃん。認めてあげる。調子に乗らないでよね！",
+   "en": "Okay, transfer, you're good. I'll give you that. Don't let it go to your head!"
+  },
+  "st_px_c5_keepup": {
+   "speaker": "C5",
+   "tags": "[elegant] [smug] [breathless]",
+   "ja": "今度はちゃんとついてきてくださいね、かがりさん。一日に二度もお助けするのは、骨が折れますもの。",
+   "en": "Do try to keep up this time, Kagari. I'd hate to have to save you twice in one day."
+  },
+  "st_px_c6_tie2": {
+   "speaker": "C6",
+   "tags": "[excited] [shaky]",
+   "ja": "ペンキは引き分けだったから、こいつらを多く倒したほうの勝ちね！　いい？",
+   "en": "We're even from the paint, so whoever gets more of these wins! Deal?"
+  },
+  "st_px_c6_knee": {
+   "speaker": "C6",
+   "tags": "[panicked] [loud]",
+   "ja": "左膝、引っかかってる！　今はダメ、お願いだから！",
+   "en": "Left knee's sticking! Don't you dare, girl, not now!",
+   "intensity": "urgent"
+  },
+  "st_px_01_tank": {
+   "speaker": "01",
+   "tags": "[urgent] [shout]",
+   "ja": "いぶきの脚に戦車級！　いぶき、振り落として！",
+   "en": "Tank-class on Ibuki's leg! Ibuki, throw it, throw it!",
+   "intensity": "shout",
+   "say": "いぶきの脚に、せんしゃきゅう！　いぶき、振り落として！"
+  },
+  "st_px_c7_got": {
+   "speaker": "C7",
+   "tags": "[breathless] [relieved]",
+   "ja": "取れた！　取れたよ！　大丈夫！",
+   "en": "Got it off! I got it off! I'm okay!",
+   "intensity": "urgent"
+  },
+  "st_px_02_lastmag": {
+   "speaker": "02",
+   "tags": "[tense] [calm]",
+   "ja": "これが最後の弾倉。大事に撃つ。",
+   "en": "That's my last magazine. Making it count.",
+   "intensity": "urgent"
+  },
+  "st_px_ku_east_done": {
+   "salt": "2",
+   "v4_tag": "[firm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[commanding] [crisp]",
+   "ja": "東の群れは崩れた。次は西。震動探知だと、道の北の小川沿い。私に続いて、田んぼの上を低く。",
+   "en": "East pack's broken. West pack next: seismic puts it by the stream, north of the road. Follow me, low over the paddies.",
+   "intensity": "urgent"
+  },
+  "st_px_c5_nothing": {
+   "speaker": "C5",
+   "tags": "[puzzled] [tense]",
+   "ja": "大尉、小川には何もいません。震動探知の誤り……",
+   "en": "The stream's empty, Captain. There's nothing here. Seismic must be...",
+   "intensity": "urgent"
+  },
+  "st_px_01_behind": {
+   "speaker": "01",
+   "tags": "[screaming] [urgent]",
+   "ja": "後ろ！　林から、第二小隊の後ろ！",
+   "en": "Behind us! Out of the trees, behind flight two!",
+   "intensity": "scream"
+  },
+  "st_px_c8_freeze": {
+   "speaker": "C8",
+   "tags": "[panicked] [breathless] [frozen]",
+   "ja": "すぐそこに……すぐそこにいるのに……手が、動かない、動けない……",
+   "en": "They're right there... they're right there and I can't... my hands won't move, I can't move...",
+   "intensity": "urgent"
+  },
+  "st_px_c7_coming": {
+   "speaker": "C7",
+   "tags": "[shout] [urgent]",
+   "ja": "時雨！　待ってて、今行く！",
+   "en": "Shigure! Hang on, I'm coming!",
+   "intensity": "shout"
+  },
+  "st_px_ku_four": {
+   "v4_tag": "[shouting]", "v4_loud": true,
+   "speaker": "KU",
+   "tags": "[commanding] [urgent]",
+   "ja": "四番機！　あなたが一番近い。時雨のところへ行って、引き剥がしなさい！",
+   "en": "Four! You're closest. Get to Shigure and get them off her!",
+   "intensity": "shout"
+  },
+  "st_px_c8_thanks": {
+   "speaker": "C8",
+   "tags": "[shaky] [relieved]",
+   "ja": "あ、ありがとう……大丈夫。大丈夫です。動けます。撃てます。",
+   "en": "Th-thank you... I'm okay. I'm okay. I can move. I'm firing.",
+   "intensity": "urgent"
+  },
+  "st_px_c8_alone": {
+   "speaker": "C8",
+   "tags": "[shaky] [amazed]",
+   "ja": "う、動けた……自分で動けた。撃ってます！",
+   "en": "I... I'm moving. I made myself move. I'm firing!",
+   "intensity": "urgent"
+  },
+  "st_px_ku_all": {
+   "v4_tag": "[tense]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[commanding] [fierce]",
+   "ja": "全機、反転！　一斉に、叩きなさい！",
+   "en": "Everyone turn round! All at once, put them down!",
+   "intensity": "shout"
+  },
+  "st_px_03_dry": {
+   "speaker": "03",
+   "tags": "[panicked]",
+   "ja": "弾切れ！　もう一発もない！",
+   "en": "I'm dry! I'm out, I'm completely out!",
+   "intensity": "urgent"
+  },
+  "st_px_ku_dry": {
+   "v4_tag": "[warm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[steady] [firm]",
+   "ja": "なら私の後ろにいて、動き続けなさい。守るから。",
+   "en": "Then stay behind me and keep moving. I've got you.",
+   "intensity": "urgent"
+  },
+  "st_px_ku_clear": {
+   "v4_tag": "[calm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[steady] [tired]",
+   "ja": "これで最後。全機、報告。",
+   "en": "That's the last of them. All machines, sound off."
+  },
+  "st_px_01_ok": {
+   "speaker": "01",
+   "tags": "[shaken] [quiet]",
+   "ja": "かがり、無事です。",
+   "en": "Kagari. All right."
+  },
+  "st_px_02_ok": {
+   "speaker": "02",
+   "tags": "[quiet]",
+   "ja": "つきかげ、無事です。",
+   "en": "Tsukikage. All right."
+  },
+  "st_px_03_ok": {
+   "speaker": "03",
+   "tags": "[shaky] [quiet]",
+   "ja": "はやぶさ……うん。無事。",
+   "en": "Hayabusa... yeah. I'm all right."
+  },
+  "st_px_c5_ok": {
+   "speaker": "C5",
+   "tags": "[steady] [relieved]",
+   "ja": "白鷺。小隊、全員無事です。",
+   "en": "Shirasagi. My whole flight is with me."
+  },
+  "st_px_ku_home": {
+   "v4_tag": "[gentle]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[gentle] [tired]",
+   "ja": "なら帰投する。ゆっくりね。帰り道は、気の利いたことは誰も言わなくていい。",
+   "en": "Then we go home. Slowly. Nobody says anything clever on the way."
+  },
+  "st_px_c8_quiet": {
+   "speaker": "C8",
+   "tags": "[quiet] [sad]",
+   "ja": "……カレー。蛍小隊のカレー。誰かが、それでも作るべきだと思います。",
+   "en": "...The curry. Hotaru Flight's curry. Somebody should still make it."
+  },
+  "st_px_c7_will": {
+   "speaker": "C7",
+   "tags": "[crying] [warm]",
+   "ja": "私が作る。みんなの分、作るよ。あの人たちの分も。",
+   "en": "I'll make it. I'll make enough for everyone. For them too."
+  },
+  "st_px_ku_land": {
+   "v4_tag": "[warm]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[gentle] [firm]",
+   "ja": "各自の駐機場に着地。それから何か食べなさい。命令よ。",
+   "en": "Land on your hardstands. Then go and eat something. That's an order."
+  },
+  "st_px_ku_end": {
+   "v4_tag": "[sad]", "v4_loud": false,
+   "speaker": "KU",
+   "tags": "[gentle] [sad]",
+   "ja": "それと……中隊へようこそ。八人全員。こんな始まり方になって、ごめんなさい。",
+   "en": "And... welcome to the wing. All eight of you. I'm sorry it had to start like this."
+  }
+ }
+}

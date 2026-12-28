@@ -1,0 +1,10 @@
+{"_doc": "THE HIVE (COAST)'s tunnel and rock pieces, photographed in the game: tools/map_shots/shoot.sh (tools/loading_art/shoot.gd has the 'shots' format). No BETA, a still scene: the same views before and after a change.", "presets": [
+ {"id": "hive_pieces", "name": "THE HIVE (COAST): THE TUNNEL AND ROCK PIECES", "zone": "hive_naval", "start": {"x": 2050.0, "z": 2900.0, "yaw": 0.0}, "weather": "clear", "player": {"state": "stand", "invuln": true, "prey": false}, "mute_lasers": true, "view": "chase", "shots": [
+  {"n": "mouth", "t": 10, "rel": "start", "eye": [-103.0, 45, 579.0], "at": [-341.0, 10, 863.0], "fov": 55, "taa": false},
+  {"n": "mouth_near", "t": 12, "rel": "start", "eye": [-200.0, 20, 790.0], "at": [-360.0, 20, 850.0], "fov": 60, "taa": false},
+  {"n": "hillside", "t": 14, "rel": "start", "eye": [-490.0, 45, 460.0], "at": [-410.0, 5, 840.0], "fov": 55, "taa": false},
+  {"n": "burrow", "t": 16, "rel": "start", "eye": [-665.0, 14, 508.0], "at": [-700.0, 4, 550.0], "fov": 50, "taa": false},
+  {"n": "burrow_plain", "t": 18, "rel": "start", "eye": [-925.0, 14, -1805.0], "at": [-950.0, 4, -1750.0], "fov": 50, "taa": false},
+  {"n": "funnel", "t": 20, "rel": "start", "eye": [-3030.0, 55, -2430.0], "at": [-2953.0, 0, -2221.0], "fov": 55, "taa": false},
+  {"n": "funnel_in", "t": 22, "rel": "start", "eye": [-2953.0, 30, -2325.0], "at": [-2953.0, 5, -2200.0], "fov": 65, "taa": false}]}
+]}

@@ -1,0 +1,2022 @@
+{
+ "_doc": "The prologue's lines (data/missions/prologue_01.json, PROLOGUE I: FIRST STEPS, p1_*; the paint exercise added to tutorial_02.json, PROLOGUE II: WINGS, p2_*). Same format as radio_lines.json 'lines' (speakers, voices and callsigns live there); radio.gd and the voice tools merge this file in. All free-form (no 'to'): node tools/voice/lines.mjs --prefix p1_ / --prefix p2_ (Kirishima's ME lines are his persona takes, <id>_h4.wav). 'settings.stability': 0.5 for ordinary speech (consistency), 0 for the excited and shouted lines (2026-10-09). 'salt': the take picked after Gemini QC (lines.mjs seeds from the file name + salt). Also FIREFLIES' broken line (st_fl_*, st_cp_ridge / silent / broken, st_s1_grasp, st_s2_mountains, st_s5_broken, st_me_broken: the Developer 2026-10-20; FL1 / FL2 are the Okuyama line's companies on the radio, data/radio_lines.json speakers). FIREFLIES' lull chatter (st_lu_*, 2026-10-20: the quiet stretches; story_01.json beats' \"lulls\", scripts/story_lulls.gd): f1 Kamiyama's lulls, t2 the transit to the depot, fm the landing at the farmhouse.",
+ "lines": {
+  "p1_s1_hello": {
+   "v4_tag": "[warm]",
+   "speaker": "S1",
+   "tags": "[brisk] [upbeat] [energetic]",
+   "ja": "おはよう、ホタルたち！ 今日から本物の機体よ。シミュレーターとは違うからね！",
+   "en": "Morning, fireflies! Real machines from today. This isn't the simulator!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s3_sim": {
+   "speaker": "S3",
+   "tags": "[cocky] [laughing]",
+   "ja": "シミュレーターでも首席でしたけどね！ 本物でも同じっすよ！",
+   "en": "Top of the class in the sim, too! The real thing's no different!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s8_fell": {
+   "speaker": "S8",
+   "tags": "[teasing] [laughing]",
+   "ja": "シュン、シミュレーターで三回コケたの、あたし見てたからね！",
+   "say": "シュン、シミュレーターで三回コケたの、あたし、見てたからね！",
+   "en": "Shun, I watched you fall over three times in the sim!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s3_twice": {
+   "speaker": "S3",
+   "tags": "[indignant] [shouting]",
+   "ja": "二回だ！",
+   "say": "にかいだ！",
+   "en": "Twice!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_four": {
+   "v4_tag": "[warm]",
+   "speaker": "S1",
+   "tags": "[warm] [brisk]",
+   "ja": "4番、霧島。あなたは今日が初搭乗ね。焦らず、私の言う通りにやりなさい。",
+   "say": "よんばん、きりしま。あなたは今日が、はつとうじょうね。あせらず、私の言う通りにやりなさい。",
+   "en": "Four, Kirishima. Today's your first time in the seat, so don't rush: just do as I tell you.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_me_ready": {
+   "speaker": "ME",
+   "tags": "[earnest] [eager]",
+   "ja": "了解です、中尉！ よろしくお願いします！",
+   "say": "りょうかいです、ちゅうい！ よろしくおねがいします！",
+   "en": "Yes, Lieutenant! I'm ready!",
+   "persona": "h4",
+   "settings": {
+    "stability": 0.0
+   },
+   "salt": 1,
+   "v4_tags": {"h4": "[excited]"},
+   "v4_louds": {"h4": false}
+  },
+  "p1_s1_look": {
+   "v4_tag": "[calm]",
+   "salt": "67038",
+   "speaker": "S1",
+   "tags": "[brisk] [clear]",
+   "ja": "まずは周りを見て。マウスで機体が回る。上下は照準よ。",
+   "say": "まずはまわりを見て。マウスで機体が回る。上下はしょうじゅんよ。",
+   "en": "First, look around. The mouse turns the machine. Up and down moves your aim.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s6_look": {
+   "speaker": "S6",
+   "tags": "[nervous] [fast]",
+   "ja": "あ、あの、どっちが前かわからなくなったら……",
+   "en": "Um, what if I forget which way is forward...?",
+   "settings": {
+    "stability": 0.0
+   },
+   "salt": 1
+  },
+  "p1_s5_look": {
+   "speaker": "S5",
+   "tags": "[cold] [flat]",
+   "ja": "銃が向いてる方が前。",
+   "say": "じゅうが向いてるほうが、まえ。",
+   "en": "Forward is where the guns point.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_n_look": {
+   "v4_tag": "[warm]",
+   "speaker": "S1",
+   "tags": "[brisk] [encouraging]",
+   "ja": "4番、首を回して。周りを見なさい。",
+   "say": "よんばん、首を回して。まわりを見なさい。",
+   "en": "Four, turn your head. Take a look around.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_walk": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [commanding]",
+   "ja": "歩いてみて。Wで前進、AとDで横歩き。マーカーまで。",
+   "say": "歩いてみて。ダブリューで前進、エーとディーで横歩き。マーカーまで。",
+   "en": "Now walk. W forward, A and D to sidestep. Out to the marker.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s7_walk": {
+   "v4_tag": "[embarrassed]",
+   "speaker": "S7",
+   "tags": "[puzzled] [deadpan]",
+   "ja": "……あれ。おれ、後ろに歩いてる。",
+   "en": "...Huh. I'm walking backwards.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s2_walk": {
+   "speaker": "S2",
+   "tags": "[laughing] [warm]",
+   "ja": "藤村くん、それSキー！ Wよ、W！",
+   "say": "ふじむらくん、それエスキー！ ダブリューよ、ダブリュー！",
+   "en": "Fujimura, that's S! W, W!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_n_walk": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "4番、Wを押して。マーカーまで歩きなさい。",
+   "say": "よんばん、ダブリューを押して。マーカーまで歩きなさい。",
+   "en": "Four, press W. Walk to the marker.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_slow": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "整備班の近くでは走らない。キャップスロックで歩きに切り替え。もう一度押せば、駆け足に戻る。",
+   "say": "せいびはんの近くでは走らない。キャップスロックで歩きに切り替え。もう一度押せば、かけあしに戻る。",
+   "en": "No running near the ground crew. Caps Lock switches to a steady walk. Press it again to run.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s3_slow": {
+   "speaker": "S3",
+   "tags": "[bored] [cocky]",
+   "ja": "歩くとか、TSFの無駄遣いっすよ。",
+   "say": "歩くとか、ティーエスエフの、むだづかいっすよ。",
+   "en": "Walking? What a waste of a TSF.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_slow2": {
+   "v4_tag": "[amused]",
+   "speaker": "S1",
+   "tags": "[dry] [deadpan]",
+   "ja": "整備班を踏んだら、あなたが整備班よ、緒方。",
+   "say": "せいびはんを踏んだら、あなたが、せいびはんよ、おがた。",
+   "en": "Step on the ground crew and you're joining them, Ogata.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_n_slow": {
+   "v4_tag": "[calm]",
+   "speaker": "S1",
+   "tags": "[brisk] [patient]",
+   "ja": "4番、キャップスロック。ゆっくり歩いて。",
+   "say": "よんばん、キャップスロック。ゆっくり歩いて。",
+   "en": "Four, Caps Lock. Nice and slow.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_run": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [energetic]",
+   "ja": "キャップスロックでもう一度、駆け足に。シフトを押せば、ユニットで地面を滑る。飛ばしすぎないこと！",
+   "say": "キャップスロックでもう一度、かけあしに。シフトを押せば、ユニットで地面をすべる。飛ばしすぎないこと！",
+   "en": "Caps Lock again, back to a run. Hold Shift and the units skim you along the ground. Don't overdo it!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s8_run": {
+   "speaker": "S8",
+   "tags": "[excited] [shouting] [laughing]",
+   "ja": "ひゃっほー！ 速い速い速い！",
+   "say": "ひゃっほー！ はやいはやいはやい！",
+   "en": "Woohoo! Fast fast fast!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_run2": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[sharp] [commanding]",
+   "ja": "朝倉、滑走路から出なさい！",
+   "say": "あさくら、かっそうろから出なさい！",
+   "en": "Asakura, off the runway!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_n_run": {
+   "v4_tag": "[warm]",
+   "speaker": "S1",
+   "tags": "[brisk] [encouraging]",
+   "ja": "4番、シフトを押しっぱなし。滑って！",
+   "say": "よんばん、シフトを押しっぱなし。すべって！",
+   "en": "Four, hold Shift. Skim!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_card": {
+   "v4_tag": "[warm]",
+   "speaker": "S1",
+   "tags": "[brisk] [dry]",
+   "ja": "操作を忘れたら、F1で操作カード。恥ずかしがらずに見なさい。",
+   "say": "そうさを忘れたら、エフワンで、そうさカード。はずかしがらずに見なさい。",
+   "en": "Forget a control? F1 brings up the controls card. No shame in looking.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s6_card": {
+   "speaker": "S6",
+   "tags": "[nervous] [hopeful]",
+   "ja": "全部覚えるまで、ずっと開いててもいいですか……？",
+   "en": "Can I just leave it open until I've learned them all...?",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s5_card": {
+   "speaker": "S5",
+   "tags": "[cold] [curt]",
+   "ja": "前が見えなくなる。",
+   "say": "まえが、見えなくなる。",
+   "en": "Then you can't see.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_n_card": {
+   "v4_tag": "[calm]",
+   "speaker": "S1",
+   "tags": "[brisk] [patient]",
+   "ja": "4番、F1。カードを開いて、閉じて。",
+   "say": "よんばん、エフワン。カードを開いて、閉じて。",
+   "en": "Four, F1. Open the card, then close it.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_hop": {
+   "v4_tag": "[warm]",
+   "speaker": "S1",
+   "tags": "[brisk] [upbeat]",
+   "ja": "スペースを一回。脚だけでジャンプ。軽くね！",
+   "en": "Press Space once, for a jump on the legs alone. Lightly!",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s7_hop": {
+   "v4_tag": "", "v4_say": "膝が、ギシッていった。",
+   "speaker": "S7",
+   "tags": "[deadpan] [quietly]",
+   "ja": "……膝が、ギシッていった。",
+   "say": "……ひざが、ギシッていった。",
+   "en": "...My knees just creaked.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_n_hop": {
+   "v4_tag": "[warm]",
+   "speaker": "S1",
+   "tags": "[brisk] [encouraging]",
+   "ja": "4番、スペースを一回。跳んでみて！",
+   "say": "よんばん、スペースを一回。跳んでみて！",
+   "en": "Four, Space, once. Jump!",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_jm": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [energetic]",
+   "ja": "次は、ジャンプの頂点でもう一回スペース。ユニット点火、ジャンプモード！ Xなら地形追従つきで一発よ。",
+   "say": "次は、ジャンプのちょうてんでもう一回スペース。ユニット点火、ジャンプモード！ エックスならちけいついじゅうつきでいっぱつよ。",
+   "en": "Now Space again at the top of the jump: the units light, jump mode! X does it in one, with the terrain assist.",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s3_jm": {
+   "speaker": "S3",
+   "tags": "[cocky] [shouting]",
+   "ja": "見てろよ、ひなた！ 完璧な点火！",
+   "say": "見てろよ、ひなた！ かんぺきな、てんか！",
+   "en": "Watch this, Hinata! A perfect ignition!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s8_smoke": {
+   "speaker": "S8",
+   "tags": "[laughing] [teasing]",
+   "ja": "シュン、左のユニットから煙出てるよ！",
+   "say": "シュン、左のユニットから、けむり出てるよ！",
+   "en": "Shun, your left unit's smoking!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s3_smoke": {
+   "speaker": "S3",
+   "tags": "[indignant] [then worried]",
+   "ja": "出てねえよ！ ……出てる？",
+   "say": "でてねえよ！ ……でてる？",
+   "en": "It is not! ...Is it?",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_climb": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [commanding]",
+   "ja": "スペースを押しっぱなしで上昇。高度五十まで。",
+   "say": "スペースを押しっぱなしで上昇。高度ごじゅうまで。",
+   "en": "Hold Space to climb. Up to fifty metres.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s6_climb": {
+   "speaker": "S6",
+   "tags": "[nervous] [fast]",
+   "ja": "ご、五十って、地面からですか？ 海からですか？",
+   "say": "ご、ごじゅうって、地面からですか？ 海からですか？",
+   "en": "F-fifty from the ground? Or from sea level?",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_climb2": {
+   "v4_tag": "[amused]",
+   "speaker": "S1",
+   "tags": "[dry] [patient]",
+   "ja": "地面からよ、岩崎。",
+   "say": "地面からよ、いわさき。",
+   "en": "From the ground, Iwasaki.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_n_climb": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "4番、スペースを押しっぱなし。上がって！",
+   "say": "よんばん、スペースを押しっぱなし。上がって！",
+   "en": "Four, hold Space. Up you come!",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_land": {
+   "v4_tag": "[calm]",
+   "speaker": "S1",
+   "tags": "[brisk] [clear]",
+   "ja": "Cを押しっぱなしで降下。地面が来たら、膝で受けなさい。",
+   "say": "シーを押しっぱなしで、こうか。地面が来たら、ひざで受けなさい。",
+   "en": "Hold C to come down. When the ground comes, take it in the knees.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s7_land": {
+   "v4_tag": "[embarrassed]",
+   "speaker": "S7",
+   "tags": "[sheepish] [deadpan]",
+   "ja": "……今の、着地ってことで。",
+   "say": "……今の、ちゃくちってことで。",
+   "en": "...Let's call that a landing.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s2_land": {
+   "speaker": "S2",
+   "tags": "[worried] [warm]",
+   "ja": "藤村くん、大丈夫!? 地面、へこんでるけど……",
+   "say": "ふじむらくん、大丈夫!? 地面、へこんでるけど……",
+   "en": "Fujimura, are you okay!? You dented the ground...",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_n_land": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "4番、Cを押しっぱなし。降りてきなさい。",
+   "say": "よんばん、シーを押しっぱなし。降りてきなさい。",
+   "en": "Four, hold C. Bring it down.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_assist": {
+   "v4_tag": "[calm]",
+   "speaker": "S1",
+   "tags": "[brisk] [commanding]",
+   "ja": "Xで地形追従。低いホバーで地面をなぞる。射撃場のマーカーまで飛んで。",
+   "say": "エックスでちけいついじゅう。低いホバーで地面をなぞる。しゃげきじょうのマーカーまで飛んで。",
+   "en": "X is terrain assist: a low hover that follows the ground. Fly it out to the marker on the range.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s8_assist": {
+   "speaker": "S8",
+   "tags": "[cheerful] [laughing]",
+   "ja": "これ楽ちん！ 寝ててもいけそう！",
+   "say": "これ、らくちん！ 寝ててもいけそう！",
+   "en": "This is easy! I could fly this in my sleep!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s5_assist": {
+   "speaker": "S5",
+   "tags": "[cold] [flat]",
+   "ja": "寝たら死ぬ。",
+   "say": "ねたら、しぬ。",
+   "en": "Fall asleep and you die.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_n_assist": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "4番、Xで地形追従。マーカーまで飛びなさい。",
+   "say": "よんばん、エックスで、ちけいついじゅう。マーカーまで飛びなさい。",
+   "en": "Four, X for the assist. Fly to the marker.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_dodge": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[energetic] [sharp]",
+   "ja": "回避！ オルトと、AかD。ユニットが横に蹴り出す。BETAの爪は待ってくれないわよ！",
+   "say": "かいひ！ オルトと、エーかディー。ユニットが横に蹴り出す。ベータの爪は待ってくれないわよ！",
+   "en": "Evade! Alt and A or D: the units kick you sideways. A BETA's claws won't wait for you!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s3_dodge": {
+   "speaker": "S3",
+   "tags": "[cocky] [shouting]",
+   "ja": "おらっ！ おらっ！ 見ました？ 二連続！",
+   "say": "おらっ！ おらっ！ 見ました？ にれんぞく！",
+   "en": "Hah! Hah! See that? Two in a row!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_dodge2": {
+   "v4_tag": "[amused]",
+   "speaker": "S1",
+   "tags": "[dry] [deadpan]",
+   "ja": "見た。燃料計もね。",
+   "say": "見た。ねんりょうけいもね。",
+   "en": "I saw. And your fuel gauge.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_n_dodge": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "4番、オルトを押しながら、AかD！",
+   "say": "よんばん、オルトを押しながら、エーか、ディー！",
+   "en": "Four, Alt, with A or D!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_pivot": {
+   "v4_tag": "[firm]",
+   "salt": "5103",
+   "speaker": "S1",
+   "tags": "[brisk] [intense]",
+   "ja": "QとDを同時に。またはAとE。ピボット・バーン、その場で百八十度反転。背中を取られた時の奥の手よ。",
+   "say": "キューとディーを同時に。またはエーとイー。ピボット・バーン、その場でひゃくはちじゅうど反転。背中を取られた時の奥の手よ。",
+   "en": "Q and D together, or A and E: the pivot burn. A half turn on the spot. Your trick for when something's on your back.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s7_pivot": {
+   "v4_tag": "[embarrassed]",
+   "speaker": "S7",
+   "tags": "[deadpan] [dizzy]",
+   "ja": "……あ。回りすぎた。",
+   "say": "……あ。まわりすぎた。",
+   "en": "...Oh. I went all the way round.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s2_pivot": {
+   "speaker": "S2",
+   "tags": "[laughing] [warm]",
+   "ja": "ふふっ、一周しちゃったの？",
+   "say": "ふふっ、いっしゅう、しちゃったの？",
+   "en": "Heh, you did a full circle?",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_n_pivot": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "4番、QとD、同時に押して！",
+   "say": "よんばん、キューとディー、同時に押して！",
+   "en": "Four, Q and D, both at once!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_noe": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [commanding]",
+   "ja": "コントロールでNOE、匍匐飛行。地面すれすれを飛ぶ。北のマーカーまで行って、戻ってきなさい。",
+   "say": "コントロールで、エヌオーイー、ほふくひこう。地面すれすれを飛ぶ。北のマーカーまで行って、戻ってきなさい。",
+   "en": "Ctrl: NOE, nap-of-the-earth. Right down on the deck. Out to the marker in the north and back.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s6_noe": {
+   "speaker": "S6",
+   "tags": "[panicked] [fast]",
+   "ja": "低い……低いです、中尉！ 木に当たりそう！",
+   "say": "ひくい……ひくいです、ちゅうい！ 木に当たりそう！",
+   "en": "Low... it's so low, Lieutenant! I'm going to hit a tree!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_noe2": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[firm] [brisk]",
+   "ja": "低いのが仕事。高いのは、レーザー級の的。",
+   "say": "低いのがしごと。高いのは、レーザーきゅうのまと。",
+   "en": "Low is the job. High is a target for the Laser-class.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_n_noe": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "4番、コントロールでNOE。マーカーへ！",
+   "say": "よんばん、コントロールで、エヌオーイー。マーカーへ！",
+   "en": "Four, Ctrl for NOE. To the marker!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_back": {
+   "v4_tag": "[calm]",
+   "speaker": "S1",
+   "tags": "[brisk]",
+   "ja": "よし、折り返し。射撃場へ戻って。",
+   "say": "よし、おりかえし。しゃげきじょうへ戻って。",
+   "en": "Good, turn about. Back to the range.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s8_race": {
+   "speaker": "S8",
+   "tags": "[excited] [shouting]",
+   "ja": "シュン！ 競争！ 先に戻った方が、夕飯おごってもらう！",
+   "say": "シュン！ きょうそう！ 先に戻ったほうが、ゆうはん、おごってもらう！",
+   "en": "Shun! Race you back! Loser buys dinner!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_race": {
+   "v4_tag": "[amused]",
+   "speaker": "S1",
+   "tags": "[dry] [amused]",
+   "ja": "競争なし。……でも、夕飯の話は聞いたわよ。",
+   "say": "きょうそうなし。……でも、ゆうはんの話は聞いたわよ。",
+   "en": "No racing. ...But I heard the bit about dinner.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_rangeland": {
+   "v4_tag": "[calm]",
+   "speaker": "S1",
+   "tags": "[brisk] [clear]",
+   "ja": "射座に着陸。NOEを切って、Cで降りる。",
+   "say": "しゃざに、ちゃくりく。エヌオーイーを切って、シーで降りる。",
+   "en": "Land on the firing line. Out of NOE, then C to come down.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_n_rangeland": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "4番、射座に降りなさい。マーカーの上よ。",
+   "say": "よんばん、しゃざに降りなさい。マーカーの上よ。",
+   "en": "Four, set it down on the firing line. On the marker.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_safety": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [serious]",
+   "ja": "武装には安全装置がかかってる。1を押して、手の87式の安全装置を外しなさい。",
+   "say": "ぶそうにはあんぜんそうちがかかってる。いちを押して、手のはちじゅうななしきのあんぜんそうちを外しなさい。",
+   "en": "Your weapons are on safe. Press 1 to take the safety off the Type 87s in your hands.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s6_safety": {
+   "speaker": "S6",
+   "tags": "[nervous] [fast]",
+   "ja": "か、解除しちゃっていいんですか？ 本当に？",
+   "say": "か、かいじょしちゃって、いいんですか？ ほんとうに？",
+   "en": "W-we're allowed to arm them? Really?",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_safety2": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[dry] [firm]",
+   "ja": "撃つ時はね。それ以外は安全。基地の中では特に。",
+   "say": "撃つ時はね。それ以外はあんぜん。基地の中ではとくに。",
+   "en": "When you're shooting, yes. Safe the rest of the time. Especially on base.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_n_safety": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "4番、1を押しなさい。安全装置を外して。",
+   "say": "よんばん、いちを押しなさい。あんぜんそうちを外して。",
+   "en": "Four, press 1. Take the safety off.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_fire": {
+   "v4_tag": "[commanding]",
+   "speaker": "S1",
+   "tags": "[brisk] [energetic]",
+   "ja": "的はベニヤ板のBETA。左右クリックで撃て。全部倒しなさい！",
+   "say": "まとは、ベニヤ板のベータ。左右クリックで撃て。全部たおしなさい！",
+   "en": "The targets are plywood BETA. Left and right click to fire. Knock them all down!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s3_fire": {
+   "speaker": "S3",
+   "tags": "[cocky] [laughing]",
+   "ja": "ベニヤ相手なら百発百中っすよ！",
+   "say": "ベニヤ相手なら、ひゃっぱつひゃくちゅうっすよ！",
+   "en": "Against plywood? A hundred out of a hundred!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s8_fire": {
+   "speaker": "S8",
+   "tags": "[teasing] [laughing]",
+   "ja": "シュン、ベニヤ相手でも外すくせに！",
+   "say": "シュン、ベニヤ相手でも、はずすくせに！",
+   "en": "Shun, you miss plywood too!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s5_paint": {
+   "speaker": "S5",
+   "tags": "[cold] [disdainful]",
+   "ja": "……この的、描いたの誰？ 下手すぎる。",
+   "say": "……このまと、描いたの、だれ？ へたすぎる。",
+   "en": "...Who painted these? They're awful.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s7_me": {
+   "v4_tag": "[sad]",
+   "speaker": "S7",
+   "tags": "[quietly] [hurt]",
+   "ja": "……おれ。",
+   "en": "...Me.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_n_fire": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "4番、的を撃ちなさい！ 照準を合わせて、クリック！",
+   "say": "よんばん、まとを撃ちなさい！ しょうじゅんを合わせて、クリック！",
+   "en": "Four, shoot the targets! Line up, and click!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_reload": {
+   "v4_tag": "[calm]",
+   "speaker": "S1",
+   "tags": "[brisk] [clear]",
+   "ja": "弾倉交換。R。空になる前に替える癖をつけなさい。",
+   "say": "だんそうこうかん。アール。からになる前に、かえる癖をつけなさい。",
+   "en": "Magazine change: R. Get in the habit of swapping before you run dry.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s7_reload": {
+   "v4_tag": "[embarrassed]",
+   "speaker": "S7",
+   "tags": "[deadpan] [quietly]",
+   "ja": "……弾倉、落とした。",
+   "say": "……だんそう、落とした。",
+   "en": "...Dropped my magazine.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_n_reload": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "4番、R。弾倉を替えなさい。",
+   "say": "よんばん、アール。だんそうを、かえなさい。",
+   "en": "Four, R. Change your magazine.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_pintles": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [energetic]",
+   "ja": "大物には、Tでパイロンの57ミリ。要撃級のベニヤ、ど真ん中に！",
+   "say": "大物には、ティーでパイロンのごじゅうななミリ。ようげききゅうのベニヤ、どまんなかに！",
+   "en": "For the big ones, T: the 57 on your pylon. The Grappler-class plywood, dead centre!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s6_recoil": {
+   "speaker": "S6",
+   "tags": "[startled] [shouting]",
+   "ja": "う、うわっ、反動すごい！",
+   "say": "う、うわっ、はんどう、すごい！",
+   "en": "Wh-whoa, the recoil!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s2_recoil": {
+   "speaker": "S2",
+   "tags": "[laughing] [warm]",
+   "ja": "岩崎くん、肩に力入れすぎ！",
+   "say": "いわさきくん、肩に力、入れすぎ！",
+   "en": "Iwasaki, you're too tense in the shoulders!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_n_pintles": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "4番、T！ 57ミリで、あのデカいのを！",
+   "say": "よんばん、ティー！ ごじゅうななミリで、あのデカいのを！",
+   "en": "Four, T! The 57, on the big one!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_zoom": {
+   "v4_tag": "[calm]",
+   "salt": "35832",
+   "speaker": "S1",
+   "tags": "[brisk] [clear]",
+   "ja": "Zで光学ズーム。倍率はマウスホイールで上げる。六百メートル先の兵士級、見える？ 撃ちなさい。",
+   "say": "ゼットでこうがくズーム。ばいりつはマウスホイールで上げる。ろっぴゃくメートル先のへいしきゅう、見える？ 撃ちなさい。",
+   "en": "Z is the optical zoom, and the mouse wheel takes you closer. See the Soldier-class six hundred metres out? Shoot it.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s5_zoom": {
+   "speaker": "S5",
+   "tags": "[cold] [satisfied]",
+   "ja": "……命中。",
+   "say": "……めいちゅう。",
+   "en": "...Hit.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s3_zoom": {
+   "speaker": "S3",
+   "tags": "[shouting] [hopeful]",
+   "ja": "今の、俺の弾っすよね!?",
+   "say": "今の、おれの弾っすよね!?",
+   "en": "That was my round, right!?",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s5_no": {
+   "speaker": "S5",
+   "tags": "[cold] [flat]",
+   "ja": "違う。",
+   "say": "ちがう。",
+   "en": "No.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_n_zoom": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "4番、Z。ズームして、遠くの的を撃ちなさい。",
+   "say": "よんばん、ゼット。ズームして、遠くのまとを撃ちなさい。",
+   "en": "Four, Z. Zoom in and hit the far target.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_end": {
+   "v4_tag": "[warm]",
+   "salt": "35832",
+   "speaker": "S1",
+   "tags": "[warm] [brisk]",
+   "ja": "上出来よ、ホタルたち。次は編隊飛行。……今夜はちゃんと寝ること。",
+   "say": "上出来よ、ホタルたち。次は編隊飛行。……今夜はちゃんと寝ること。",
+   "en": "Good work, fireflies. Formation flying next. ...And get some sleep tonight.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s3_end": {
+   "speaker": "S3",
+   "tags": "[cocky] [grudging]",
+   "ja": "霧島、なかなかやるじゃん。……俺ほどじゃないけど。",
+   "say": "きりしま、なかなかやるじゃん。……おれほどじゃないけど。",
+   "en": "Not bad, Kirishima. ...Not as good as me, but.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_me_end": {
+   "speaker": "ME",
+   "tags": "[determined] [grinning]",
+   "ja": "次は追い抜くよ、緒方。",
+   "say": "次は、おいぬくよ、おがた。",
+   "en": "Next time I'll pass you, Ogata.",
+   "persona": "h4",
+   "settings": {
+    "stability": 0.0
+   },
+   "v4_tags": {"h4": "[wry]"},
+   "v4_louds": {"h4": false}
+  },
+  "p1_s8_end": {
+   "speaker": "S8",
+   "tags": "[laughing] [excited]",
+   "ja": "言ったね！ あたし、証人だから！",
+   "say": "言ったね！ あたし、しょうにんだから！",
+   "en": "You said it! I'm a witness!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s2_end": {
+   "speaker": "S2",
+   "tags": "[cheerful] [warm]",
+   "ja": "みんな、お疲れさま。食堂の席、取っておくね！",
+   "say": "みんな、おつかれさま。しょくどうの席、取っておくね！",
+   "en": "Good work, everyone. I'll save us seats in the mess!",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_out": {
+   "v4_tag": "[warm]",
+   "speaker": "S1",
+   "tags": "[brisk] [warm]",
+   "ja": "ホタル小隊、解散！",
+   "say": "ホタルしょうたい、かいさん！",
+   "en": "Hotaru Flight, dismissed!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_s1_bonus": {
+   "v4_tag": "[amused]",
+   "speaker": "S1",
+   "tags": "[brisk] [playful]",
+   "ja": "ブラボーで着陸。今日はおまけがあるわよ。整備班がベニヤの的を並べてくれた。",
+   "say": "ブラボーでちゃくりく。今日はおまけがあるわよ。せいびはんがベニヤのまとを並べてくれた。",
+   "en": "We set down at Bravo. There's a bonus today: the ground crew have set up some plywood targets.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s6_live": {
+   "speaker": "S6",
+   "tags": "[nervous] [fast]",
+   "ja": "で、でも、実弾なしって……",
+   "say": "で、でも、じつだんなしって……",
+   "en": "B-but you said no live rounds...",
+   "settings": {
+    "stability": 0.0
+   },
+   "salt": 1
+  },
+  "p2_s1_paint": {
+   "v4_tag": "[amused]",
+   "speaker": "S1",
+   "tags": "[dry] [amused]",
+   "ja": "撃つのは、ただのペンキよ。当たっても色がつくだけ。",
+   "say": "うつのは、ただのペンキよ。当たっても、色がつくだけ。",
+   "en": "It's only paint. All a hit does is colour things in.",
+   "_doc": "Reworded 2026-10-10: Gemini kept hearing マーカー弾 (and then 模擬弾) as マーカーだ / 模擬だ: a 弾 before a pause loses its ん, so the line has none.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s3_yes": {
+   "speaker": "S3",
+   "tags": "[excited] [shouting]",
+   "ja": "よっしゃ！ やっと撃てる！",
+   "say": "よっしゃ！ やっと、うてる！",
+   "en": "Yes! Finally, something to shoot!",
+   "settings": {
+    "stability": 0.0
+   },
+   "salt": 1
+  },
+  "p2_s1_n_land": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "4番、自分のチームの列に降りなさい。マーカーの上よ。",
+   "say": "よんばん、自分のチームの列に降りなさい。マーカーの上よ。",
+   "en": "Four, set down on your team's line. On the marker.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s1_teams": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [commanding]",
+   "ja": "チーム分け。緒方、黒沢、岩崎が緒方チーム。朝倉、森下、藤村、霧島が朝倉チーム。",
+   "say": "チームわけ。おがた、くろさわ、いわさきがおがたチーム。あさくら、もりした、ふじむら、きりしまがあさくらチーム。",
+   "en": "Here are the teams. Ogata, Kurosawa and Iwasaki, you're Team Ogata; Asakura, Morishita, Fujimura and Kirishima, you're Team Asakura.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s3_unfair": {
+   "speaker": "S3",
+   "tags": "[indignant] [shouting]",
+   "ja": "四対三!? ずるくないっすか！",
+   "say": "よんたいさん!? ずるくないっすか！",
+   "en": "Four on three!? That's not fair!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_s1_two": {
+   "v4_tag": "[amused]",
+   "speaker": "S1",
+   "tags": "[dry] [amused]",
+   "ja": "あなた、自分で二人分って言ってたでしょ。",
+   "say": "あなた、自分でふたりぶんって言ってたでしょ。",
+   "en": "You keep telling me you're worth two.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s8_bet": {
+   "speaker": "S8",
+   "tags": "[cheeky] [laughing]",
+   "ja": "シュン、負けた方が今夜の夕飯おごりね！",
+   "say": "シュン、負けたほうが今夜のゆうはんおごりね！",
+   "en": "Shun, the losers buy dinner tonight!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_s3_deal": {
+   "speaker": "S3",
+   "tags": "[cocky] [shouting]",
+   "ja": "乗った！ 後悔すんなよ、ひなた！",
+   "say": "のった！ こうかいすんなよ、ひなた！",
+   "en": "Deal! You'll regret it, Hinata!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_s1_rules": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [dry]",
+   "ja": "ルール。的が起きたら、先に当てたチームに一点。当たった的は倒れて、また起きる。時間は一分。TSF同士の撃ち合いは禁止。……藤村、聞いてる？",
+   "say": "ルール。まとが起きたら、先に当てたチームに一点。当たったまとは倒れて、また起きる。時間は一分。ティーエスエフどうしの撃ち合いはきんし。……ふじむら、聞いてる？",
+   "en": "Rules. A target pops up: the first team to tag it gets the point. It drops, and it'll pop up again. One minute. No shooting each other. ...Fujimura, are you listening?",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s7_yes": {
+   "v4_tag": "[embarrassed]",
+   "speaker": "S7",
+   "tags": "[deadpan] [quietly]",
+   "ja": "……はい。たぶん。",
+   "en": "...Yes. Probably.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_me_go": {
+   "speaker": "ME",
+   "tags": "[energetic] [grinning]",
+   "ja": "朝倉チーム、行くぞ！",
+   "say": "あさくらチーム、いくぞ！",
+   "en": "Team Asakura, let's go!",
+   "persona": "h4",
+   "settings": {
+    "stability": 0.0
+   },
+   "v4_tags": {"h4": "[excited]"},
+   "v4_louds": {"h4": false}
+  },
+  "p2_s1_go": {
+   "v4_tag": "[commanding]",
+   "speaker": "S1",
+   "tags": "[commanding] [energetic] [shouting]",
+   "ja": "演習開始！ 撃て撃て！",
+   "say": "えんしゅう、かいし！ うてうて！",
+   "en": "Exercise start! Fire away!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_s3_first": {
+   "speaker": "S3",
+   "tags": "[shouting] [cocky]",
+   "ja": "一番乗り！ 緒方チーム、先制！",
+   "say": "いちばんのり！ おがたチーム、せんせい！",
+   "en": "First one down! Team Ogata's on the board!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_s8_pink": {
+   "speaker": "S8",
+   "tags": "[excited] [laughing]",
+   "ja": "ピンクの方がかわいいもんね！ どんどん塗っちゃえ！",
+   "say": "ピンクのほうがかわいいもんね！ どんどんぬっちゃえ！",
+   "en": "Pink's cuter anyway! Paint 'em all!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_s6_hit": {
+   "speaker": "S6",
+   "tags": "[excited] [then sheepish] [fast]",
+   "ja": "あ、当たった！ 当たりました！ ……あ、それ黒沢さんの的でした。",
+   "say": "あ、あたった！ あたりました！ ……あ、それくろさわさんのまとでした。",
+   "en": "I hit it! I hit it! ...Oh. That was Kurosawa's target.",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_s5_mine": {
+   "speaker": "S5",
+   "tags": "[cold] [annoyed]",
+   "ja": "……私の点。",
+   "say": "……わたしの、てん。",
+   "en": "...My point.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s2_nice": {
+   "speaker": "S2",
+   "tags": "[encouraging] [cheerful]",
+   "ja": "悠真くん、いい感じ！ その調子！",
+   "say": "ゆうまくん、いい感じ！ そのちょうし！",
+   "en": "Nice one, Yuma! Keep it up!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_s7_oops": {
+   "v4_tag": "", "v4_say": "あっ。",
+   "speaker": "S7",
+   "tags": "[quietly] [horrified]",
+   "ja": "……あ。",
+   "en": "...Oh.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s1_oops": {
+   "v4_tag": "[amused]",
+   "speaker": "S1",
+   "tags": "[dry] [deadpan]",
+   "ja": "藤村。それ、私。",
+   "say": "ふじむら。それ、わたし。",
+   "en": "Fujimura. That's me.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s7_sorry": {
+   "v4_tag": "[embarrassed]",
+   "speaker": "S7",
+   "tags": "[sheepish] [mumbling] [embarrassed]",
+   "ja": "す、すみません……ピンクが似合うと思って……いや、違います。",
+   "say": "す、すみません……ピンクが、にあうと思って……いや、ちがいます。",
+   "en": "S-sorry... I thought pink would suit you... no. That's not it.",
+   "settings": {
+    "stability": 0.5
+   },
+   "salt": 5
+  },
+  "p2_s3_pink": {
+   "speaker": "S3",
+   "tags": "[laughing hard] [shouting]",
+   "ja": "ははっ！ 中尉がピンクだ！",
+   "say": "ははっ！ ちゅういが、ピンクだ！",
+   "en": "Hahaha! The Lieutenant's pink!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_s1_grouping": {
+   "v4_tag": "", "v4_say": "集弾はいいわね。的に向けなさい。",
+   "speaker": "S1",
+   "tags": "[dry] [amused]",
+   "ja": "……集弾はいいわね。的に向けなさい。",
+   "say": "……しゅうだんは、いいわね。まとに向けなさい。",
+   "en": "...Nice grouping, though. Point it at the targets.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s1_cease": {
+   "v4_tag": "[commanding]",
+   "speaker": "S1",
+   "tags": "[commanding] [shouting]",
+   "ja": "そこまで！ 撃ち方やめ！",
+   "say": "そこまで！ うちかた、やめ！",
+   "en": "That's it! Cease fire!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_s1_win_b": {
+   "v4_tag": "[amused]",
+   "salt": "35832",
+   "speaker": "S1",
+   "tags": "[dry] [amused]",
+   "ja": "朝倉チームの勝ち。緒方チーム、夕飯よろしく。",
+   "say": "あさくらチームのかち。おがたチーム、ゆうはんよろしく。",
+   "en": "Team Asakura wins. Team Ogata: dinner's on you.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s8_win": {
+   "speaker": "S8",
+   "tags": "[ecstatic] [laughing] [shouting]",
+   "ja": "やったー！ シュン、夕飯ごちそうさま！ 大盛りでね！",
+   "say": "やったー！ シュン、ゆうはん、ごちそうさま！ おおもりでね！",
+   "en": "Yes! Thanks for dinner, Shun! Large portions!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_s3_lose": {
+   "speaker": "S3",
+   "tags": "[sulking] [grumbling]",
+   "ja": "……霧島のせいだ。あいつ、上手すぎ。",
+   "say": "……きりしまの、せいだ。あいつ、うますぎ。",
+   "en": "...It's Kirishima's fault. He's too good.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s1_win_a": {
+   "v4_tag": "[amused]",
+   "speaker": "S1",
+   "tags": "[dry] [amused]",
+   "ja": "緒方チームの勝ち。朝倉チーム、夕飯よろしく。",
+   "say": "おがたチームのかち。あさくらチーム、ゆうはんよろしく。",
+   "en": "Team Ogata wins. Team Asakura: dinner's on you.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s3_win": {
+   "speaker": "S3",
+   "tags": "[cocky] [shouting] [laughing]",
+   "ja": "見たか、ひなた！ 夕飯、大盛りで頼むぜ！",
+   "say": "見たか、ひなた！ ゆうはん、おおもりで、たのむぜ！",
+   "en": "See that, Hinata!? Dinner's on you. Large portions!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_s8_next": {
+   "speaker": "S8",
+   "tags": "[frustrated] [shouting]",
+   "ja": "……次は絶対、負けないから！",
+   "say": "……次は、ぜったい、負けないから！",
+   "en": "...Next time, you're going down!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_s1_tie": {
+   "v4_tag": "[amused]",
+   "speaker": "S1",
+   "tags": "[dry] [amused]",
+   "ja": "引き分け。夕飯は割り勘ね。",
+   "say": "ひきわけ。ゆうはんは、わりかんね。",
+   "en": "A draw. You're splitting the bill.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s1_wrap": {
+   "v4_tag": "[amused]",
+   "speaker": "S1",
+   "tags": "[dry] [brisk]",
+   "ja": "全機、離陸。ペンキは基地で落とす。……藤村、私の機体もね。",
+   "say": "全機、りりく。ペンキは、基地で落とす。……ふじむら、わたしの機体もね。",
+   "en": "Everyone up. The paint comes off back at base. ...Fujimura, mine too.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s7_wrap": {
+   "v4_tag": "[embarrassed]",
+   "speaker": "S7",
+   "tags": "[resigned] [quietly]",
+   "ja": "……はい。",
+   "en": "...Yes, ma'am.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_s1_safe": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "salt": "q",
+   "tags": "[dry] [firm]",
+   "ja": "57ミリは、こっちでロックしたわ。手の87式だけで撃ちなさい。",
+   "say": "ごじゅうななミリは、こっちでロックしたわ。手のはちななしきだけで、撃ちなさい。",
+   "en": "I've locked your 57s from here. Hand guns only.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_tag_s3": {
+   "speaker": "S3",
+   "tags": "[cocky] [shouting]",
+   "ja": "もらった！",
+   "en": "Mine!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_tag_s5": {
+   "speaker": "S5",
+   "tags": "[cold] [curt]",
+   "ja": "……取った。",
+   "say": "……とった。",
+   "en": "...Got it.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_tag_s6": {
+   "speaker": "S6",
+   "tags": "[excited] [surprised] [fast]",
+   "ja": "と、取れました！",
+   "say": "と、とれました！",
+   "en": "I-I got one!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_tag_s8": {
+   "speaker": "S8",
+   "tags": "[excited] [laughing] [shouting]",
+   "ja": "いっただきー！",
+   "en": "Mine!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_tag_s2": {
+   "speaker": "S2",
+   "tags": "[cheerful] [excited]",
+   "ja": "やった、一点！",
+   "say": "やった、いってん！",
+   "en": "Yes! One point!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_tag_s7": {
+   "v4_tag": "", "v4_say": "あ。取れた。",
+   "speaker": "S7",
+   "tags": "[deadpan] [mildly surprised]",
+   "ja": "……あ。取れた。",
+   "say": "……あ。とれた。",
+   "en": "...Oh. Got one.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_tag_me": {
+   "speaker": "ME",
+   "tags": "[excited] [grinning] [shouting]",
+   "ja": "もらった！",
+   "en": "Mine!",
+   "persona": "h4",
+   "settings": {
+    "stability": 0.0
+   },
+   "v4_tags": {"h4": "[excited]"},
+   "v4_louds": {"h4": false}
+  },
+  "p2_steal_s8": {
+   "speaker": "S8",
+   "tags": "[teasing] [laughing] [shouting]",
+   "ja": "遅いよ、シュン！",
+   "say": "おそいよ、シュン！",
+   "en": "Too slow, Shun!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_steal_s3": {
+   "speaker": "S3",
+   "tags": "[cocky] [laughing] [shouting]",
+   "ja": "遅えよ、ひなた！",
+   "say": "おせえよ、ひなた！",
+   "en": "Too slow, Hinata!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_quick_s3": {
+   "speaker": "S3",
+   "tags": "[frustrated] [shouting]",
+   "ja": "くそっ、霧島、速えな！",
+   "say": "くそっ、きりしま、はええな！",
+   "en": "Damn, Kirishima's quick!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_quick_s5": {
+   "speaker": "S5",
+   "tags": "[cold] [grudging]",
+   "ja": "……霧島。速い。",
+   "say": "……きりしま。はやい。",
+   "en": "...Kirishima. Fast.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_hit_s1": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[dry] [cold]",
+   "ja": "4番。今のは見なかったことにする。一回だけね。",
+   "say": "よんばん。今のは、見なかったことにする。一回だけね。",
+   "en": "Four. I'll pretend I didn't see that, just this once.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_hit_s2": {
+   "speaker": "S2",
+   "tags": "[startled] [laughing]",
+   "ja": "きゃっ！ もう、悠真くん！",
+   "say": "きゃっ！ もう、ゆうまくん！",
+   "en": "Eek! Honestly, Yuma!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_hit_s3": {
+   "speaker": "S3",
+   "tags": "[angry] [shouting]",
+   "ja": "おい霧島！ 俺じゃねえ、的を撃て！",
+   "say": "おい、きりしま！ おれじゃねえ、まとを撃て！",
+   "en": "Oi, Kirishima! Not me, the targets!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_hit_s5": {
+   "speaker": "S5",
+   "tags": "[cold] [menacing]",
+   "ja": "……霧島。",
+   "say": "……きりしま。",
+   "en": "...Kirishima.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_hit_s6": {
+   "speaker": "S6",
+   "tags": "[panicked] [fast]",
+   "ja": "う、撃たれた!? 僕、撃たれました!?",
+   "say": "う、うたれた!? ぼく、うたれました!?",
+   "en": "I-I'm hit!? Am I hit!?",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p2_hit_s7": {
+   "v4_tag": "[amused]",
+   "speaker": "S7",
+   "tags": "[deadpan] [quietly]",
+   "ja": "……まあ、おあいこか。",
+   "en": "...Guess that makes us even.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p2_hit_s8": {
+   "speaker": "S8",
+   "tags": "[outraged] [laughing]",
+   "ja": "ちょっと！ 味方だってば！",
+   "say": "ちょっと！ みかただってば！",
+   "en": "Hey! Same team, dummy!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_modes": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [clear] [energetic]",
+   "ja": "その87式には二つのモードがある。今撃った36ミリと、Gで下の120ミリ。榴弾よ、一門六発、現地では再装填なし。あの固まりに一発、撃ち込みなさい！",
+   "say": "そのはちじゅうななしきには二つのモードがある。今撃ったさんじゅうろくミリと、ジーで下のひゃくにじゅうミリ。榴弾よ、一門ろっぱつ、現地では再装填なし。あの固まりに一発、撃ち込みなさい！",
+   "en": "Your Type 87 has two modes. The 36 mm you just fired, and G: the 120 mm under it. High explosive, six rounds a gun, no reloading it in the field. Put one into that cluster!",
+   "settings": {
+    "stability": 0.5
+   },
+   "salt": "56974"
+  },
+  "p1_s3_he": {
+   "speaker": "S3",
+   "tags": "[excited] [shouting] [laughing]",
+   "ja": "うおっ、今の見た!? これだよ、これ！",
+   "say": "うおっ、いまの見た!? これだよ、これ！",
+   "en": "Whoa, did you see that!? Now THAT's a gun!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_he2": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[dry] [firm]",
+   "ja": "六発よ、緒方。数えなさい。撃ち終わったら、もう一度Gで36ミリに戻す。",
+   "say": "ろっぱつよ、おがた。かぞえなさい。撃ちおわったらもういちど、ジーでさんじゅうろくミリにもどす。",
+   "en": "That's six rounds, Ogata, so count them. When you're done, press G again to go back to the 36.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_n_he": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[brisk] [firm]",
+   "ja": "4番、G！ 120ミリで、あの固まりを！",
+   "say": "よんばん、ジー！ ひゃくにじゅうミリで、あの固まりを！",
+   "en": "Four, G! The 120 mm, into the cluster!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_kit1": {
+   "v4_tag": "[calm]",
+   "salt": "67038",
+   "speaker": "S1",
+   "tags": "[brisk] [clear] [matter-of-fact]",
+   "ja": "部隊に上がったら、ポジションがつく。ガン・スイーパーは機関砲四門で小型種を掃う。ヘヴィ・スイーパーは57ミリで大物を割る。ストーム・バンガードは盾と長刀で前に出る。",
+   "say": "部隊に上がったら、ポジションがつく。ガン・スイーパーは機関砲よんもんでこがたしゅをはらう。ヘヴィ・スイーパーはごじゅうななミリで大物を割る。ストーム・バンガードは盾とちょうとうで前に出る。",
+   "en": "In a real squadron you'll fly a position. Gun Sweepers clear the small ones with four machine guns, Heavy Sweepers crack the big ones with the 57s, and the Storm Vanguard goes up front with a shield and a sword.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_kit2": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[dry] [firm]",
+   "ja": "あなたたちは、まだよ。訓練生は基本だけ。87式を二つ、それだけ。今日のその装備を、体で覚えなさい。",
+   "say": "あなたたちは、まだよ。くんれんせいはきほんだけ。はちじゅうななしきをふたつ、それだけ。今日のその装備を、からだで覚えなさい。",
+   "en": "Not you. Not yet. Cadets fly the basics: two Type 87s and nothing else. That's what you've got today, so learn it.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s3_sword": {
+   "speaker": "S3",
+   "tags": "[cocky] [excited] [laughing]",
+   "ja": "バンガード！それ俺っすよ、中尉！予約しといてください！",
+   "say": "バンガード！ それおれっすよ、ちゅうい！ よやくしといてください！",
+   "en": "Vanguard! That's me, Lieutenant! Put my name down!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s8_sword": {
+   "speaker": "S8",
+   "tags": "[teasing] [laughing]",
+   "ja": "シュンに長刀？自分の脚、斬り落とすって！",
+   "say": "シュンに、ちょうとう？ 自分の脚、きりおとすって！",
+   "en": "Shun with a sword? He'd cut his own leg off!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s1_melee1": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[cold] [firm] [serious]",
+   "ja": "よく聞きなさい。全員、前腕にナイフがある。バンガードには長刀も。忘れなさい。BETAに近づかれたら、死ぬ。格闘戦は最後の最後。新兵がやれば、ただの自殺よ。",
+   "say": "よく聞きなさい。全員、前腕にナイフがある。バンガードにはちょうとうも。忘れなさい。ベータに近づかれたら、死ぬ。かくとうせんは最後の最後。しんぺいがやれば、ただの自殺よ。",
+   "en": "Listen to me. Every one of you has a knife in the forearm, and the Vanguards have the sword. Forget them. Let BETA get close and you die. Melee is the very last thing a pilot does, and for cadets it's suicide.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s1_melee2": {
+   "v4_tag": "[warm]",
+   "speaker": "S1",
+   "tags": "[firm] [low] [steady]",
+   "ja": "距離を保つ。仲間に寄せつけない。それが今のあなたたちの仕事。刀は、覚えられるだけ生き延びてからにしなさい。",
+   "say": "きょりをたもつ。なかまによせつけない。それが今のあなたたちの仕事。かたなは、おぼえられるだけ生きのびてからにしなさい。",
+   "en": "Keep them at range. Keep them off each other. That's your job now. The blade can wait until you've lived long enough to learn it.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "p1_s6_melee": {
+   "speaker": "S6",
+   "tags": "[relieved] [nervous] [fast]",
+   "ja": "よ、よかった…どうせ近づきたくなかったですし…",
+   "say": "よ、よかった…どうせ、近づきたくなかったですし…",
+   "en": "G-good... I didn't want to get close anyway...",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "p1_s3_copy": {
+   "speaker": "S3",
+   "tags": "[deflated] [sulky]",
+   "ja": "……了解っす。",
+   "say": "……りょうかいっす。",
+   "en": "...Copy.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "st_fl_ridge1": {
+   "speaker": "FL1",
+   "tags": "[shouting] [panicked] [disbelieving] [fast]",
+   "ja": "北山、こちら奥山線第四中隊！背後に敵影、尾根から降りてくる！山を越えてきやがった！",
+   "say": "きたやま、こちらおくやませんだいよんちゅうたい！はいごにてきえい、おねからおりてくる！やまをこえてきやがった！",
+   "en": "Kitayama, Fourth Company, Okuyama line! Contacts BEHIND us, coming down off the ridge! They came over the mountains!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "st_cp_ridge": {
+   "speaker": "CP",
+   "tags": "[shouting] [alarmed] [fast]",
+   "ja": "第四中隊、もう一度！谷から何も来てない——",
+   "say": "だいよんちゅうたい、もう一度！谷からは何も来てない！",
+   "en": "Fourth Company, say again! Nothing's come up the valley—",
+   "settings": {
+    "stability": 0.0
+   },
+   "pace": 1.18,
+   "max_gap": 0.1,
+   "salt": 3
+  },
+  "st_fl_ridge2": {
+   "speaker": "FL2",
+   "tags": "[screaming] [terrified] [fast]",
+   "ja": "谷じゃない、尾根だ！尾根じゅうにいる！あいつらが山を越えてくるなんて、そんな——",
+   "say": "たにじゃない、おねだ！おねじゅうにいる！あいつらがやまをこえてくるなんて、そんな——",
+   "en": "Not the valley, the RIDGES! They're on every ridge! They never come over the mountains, they never—",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "st_cp_silent": {
+   "speaker": "CP",
+   "tags": "[tense] [shaken] [urgent]",
+   "ja": "第四中隊？……第二大隊、こちら北山、応答せよ！……奥山線、各局、応答せよ！",
+   "say": "だいよんちゅうたい？……だいにだいたい、こちら、きたやま、おうとうせよ！……おくやません、かくきょく、おうとうせよ！",
+   "en": "Fourth Company? ...Second Battalion, Kitayama, respond! ...Okuyama line, any station, respond!",
+   "settings": {
+    "stability": 0.0
+   },
+   "pace": 1.18,
+   "max_gap": 0.1
+  },
+  "st_s2_mountains": {
+   "speaker": "S2",
+   "tags": "[stunned] [disbelieving] [shaky]",
+   "ja": "山を越えて…？ いつも、谷から来るのに…",
+   "say": "やまをこえて…？ いつも、たにから来るのに…",
+   "en": "Over the mountains...? But they always come up the valleys...",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "st_s1_grasp": {
+   "v4_tag": "[commanding]",
+   "speaker": "S1",
+   "tags": "[sharp] [urgent] [commanding]",
+   "ja": "防衛線を迂回された。その後ろは全部がら空き、私たちもね。ホタル、私語は終わり。三百に着いたら即HAF。何があっても止まらない！",
+   "say": "ぼうえいせんをうかいされた。その後ろはぜんぶがらあき、わたしたちもね。ほたる、しごはおわり。さんびゃくに着いたらそくエイチ・エー・エフ。なにがあってもとまらない！",
+   "en": "They've gone round the line. Everything behind it is wide open, us included. Hotaru, no more talk: the moment we hit three hundred, we go HAF. We don't stop for anything!",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "st_cp_broken": {
+   "speaker": "CP",
+   "tags": "[screaming over the net] [frantic] [very fast] [breathless] [terrified]",
+   "ja": "北山全部隊！奥山線、突破された！後ろはBETAだらけ、光線級もいる！低く飛べ！",
+   "say": "きたやまぜんぶたい！おくやません、とっぱされた！うしろはベータだらけ、こうせんきゅうもいる！ひくくとべ！",
+   "en": "All Kitayama units! The Okuyama line is broken! BETA everywhere behind it, Laser-class with them! Stay LOW!",
+   "settings": {
+    "stability": 0.0
+   },
+   "pace": 1.18,
+   "max_gap": 0.1,
+   "salt": 7
+  },
+  "st_s5_broken": {
+   "speaker": "S5",
+   "tags": "[cold] [shaken] [commanding]",
+   "ja": "…防衛線ごと、か。振り返るな。走れ。",
+   "say": "…ぼうえいせんごと、か。ふりかえるな。はしれ。",
+   "en": "...The whole line. Don't look back. Run.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "st_me_broken": {
+   "speaker": "ME",
+   "persona": "h4",
+   "tags": "[hollow] [shaking] [breathless]",
+   "ja": "緑線…基地との間に残ってるのは、もうそれだけ…",
+   "say": "みどりせん…きちとのあいだにのこってるのは、もうそれだけ…",
+   "en": "The Midori line... that's all that's left between them and the base...",
+   "settings": {
+    "stability": 0.0
+   },
+   "v4_tags": {"h4": "[quiet]"},
+   "v4_says": {"h4": "みどり線…基地との間に残ってるのは、もうそれだけだ。"},
+   "v4_louds": {"h4": false}
+  },
+  "st_s2_down": {
+   "speaker": "S2",
+   "tags": "[screaming] [panicked] [fast] [terrified]",
+   "ja": "倒された！起き上がれない——脚が、脚が動かないの！",
+   "say": "たおされた！ おきあがれない——あしが、あしが、うごかないの！",
+   "en": "I'm down! I can't get up— my legs, they won't move!",
+   "settings": {
+    "stability": 0.0
+   },
+   "_doc": "FIREFLIES' last stand (the Developer 2026-10-20): Morishita swarmed: down, they're on her (st_s2_onme), the plea, the hatch (st_s2_breach, cut dead)."
+  },
+  "st_s2_plead": {
+   "speaker": "S2",
+   "tags": "[sobbing] [begging] [hysterical] [desperate] [screaming]",
+   "ja": "凛ちゃん！悠真くん！お願い、助けて！ハッチに来てる、音がするの——お願い、お願いだから、助けてぇっ！",
+   "say": "りんちゃん！ ゆうまくん！ おねがい、たすけて！ ハッチに来てる、おとがするの——おねがい、おねがいだから、たすけてぇぇっ！",
+   "en": "Rin! Yuma! Please, help me! They're at the hatch, I can hear them— please, PLEASE, HELP ME!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "st_s5_abandon": {
+   "speaker": "S5",
+   "tags": "[shouting] [furious] [fast] [commanding]",
+   "ja": "楓を置いていったわね、悠真！あの子をあいつらに！戻って——脚で、今すぐ！",
+   "say": "かえでを置いていったわね、ゆうま！あの子をあいつらに！戻って——脚で、今すぐ！",
+   "en": "You LEFT her, Yuma! You left Kaede to them! Get back here— on your legs, NOW!",
+   "settings": {
+    "stability": 0.0
+   },
+   "_doc": "FIREFLIES' last stand (the Developer 2026-10-20): the stray's punishment (Story.stray): Four more than 350 m from Morishita, the Tank-class on his back, his jump units torn out; the acting SL chews him out.",
+   "pace": 1.1,
+   "max_gap": 0.12,
+   "salt": "5103"
+  },
+  "st_lu_f1_s3_itch": {
+   "speaker": "S3",
+   "tags": "[impatient] [cocky] [fast]",
+   "ja": "中尉、もう目の前っすよ！撃たせてくださいよ！",
+   "say": "ちゅうい、もう目の前っすよ！うたせてくださいよ！",
+   "en": "Lieutenant, they're right there! Come on, let us shoot!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "st_lu_f1_s1_wait": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[dry] [firm] [steady]",
+   "ja": "私が言うまで撃つな、緒方。引きつけなさい。",
+   "say": "わたしが言うまで、撃つな、おがた。引きつけなさい。",
+   "en": "Not till I say, Ogata. Let them come to you.",
+   "settings": {
+    "stability": 0.5
+   },
+   "salt": "3"
+  },
+  "st_lu_f1_s8_count": {
+   "speaker": "S8",
+   "tags": "[excited] [laughing] [breathless] [shouting]",
+   "ja": "シュン！今ので何体目？！",
+   "say": "シュン！いまので、なんたいめ？！",
+   "en": "Shun! How many's that now?!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "st_lu_f1_s3_more": {
+   "speaker": "S3",
+   "tags": "[cocky] [laughing] [out of breath]",
+   "ja": "お前より多いよ、ひなた！ついてこいって！",
+   "say": "おまえより、おおいよ、ひなた！ついてこいって！",
+   "en": "More than you, Hinata! Try and keep up!",
+   "settings": {
+    "stability": 0.0
+   }
+  },
+  "st_lu_f1_me_dinner": {
+   "speaker": "ME",
+   "persona": "h4",
+   "tags": "[excited] [laughing] [fast] [cocky]",
+   "ja": "数えとけよ、緒方！晩飯はお前のおごりな！",
+   "say": "かぞえとけよ緒方！ばんめしはおまえのおごりな！",
+   "en": "Count all you like, Ogata. Dinner's still on you.",
+   "settings": {
+    "stability": 0.0
+   },
+   "salt": "5",
+   "v4_tags": {"h4": "[wry]"},
+   "v4_louds": {"h4": false}
+  },
+  "st_lu_f1_s1_reload": {
+   "v4_tag": "[commanding]",
+   "speaker": "S1",
+   "tags": "[crisp] [brisk] [commanding]",
+   "ja": "静かなうちに再装填。次の波で弾切れなんて許さないわよ。",
+   "say": "しずかなうちにさいそうてん。つぎの波でたまぎれなんてゆるさないわよ。",
+   "en": "Reload while it's quiet. Nobody runs dry when the next wave hits.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "st_lu_f1_s6_reload": {
+   "speaker": "S6",
+   "tags": "[nervous] [fast] [breathless]",
+   "ja": "再装填！…よし、できる、できる！",
+   "say": "さいそうてん！…よし、できる、できる！",
+   "en": "Reloading! ...Okay. I can do this, I can do this!",
+   "settings": {
+    "stability": 0.0
+   },
+   "salt": "3"
+  },
+  "st_lu_f1_s7_one": {
+   "v4_tag": "[nervous]",
+   "speaker": "S7",
+   "tags": "[quiet] [shy] [out of breath]",
+   "ja": "…森下さん。一体、やりました。自分ひとりで。",
+   "say": "…もりしたさん。いったい、やりました。じぶん、ひとりで。",
+   "en": "...Morishita-san. I got one. All by myself.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "st_lu_f1_s2_saw": {
+   "speaker": "S2",
+   "tags": "[warm] [cheerful] [quick]",
+   "ja": "見てたよ！ナイスショット、藤村くん！",
+   "say": "みてたよ！ナイスショット、ふじむらくん！",
+   "en": "I saw! Nice shooting, Fujimura!",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "st_lu_f1_s5_only": {
+   "speaker": "S5",
+   "tags": "[cold] [flat] [sharp]",
+   "ja": "浮かれないで、ただの戦車級よ。",
+   "say": "うかれないで、ただのせんしゃきゅうよ。",
+   "en": "Don't get comfortable. They're only Tank-class.",
+   "settings": {
+    "stability": 0.5
+   },
+   "salt": "2"
+  },
+  "st_lu_f1_s8_sensei": {
+   "speaker": "S8",
+   "tags": "[teasing] [laughing] [cheeky]",
+   "ja": "はーい、了解でーす、黒沢センセ！",
+   "say": "はーい、りょうかいでーす、くろさわセンセ！",
+   "en": "Yes, ma'am, Professor Kurosawa!",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "st_lu_t2_me_lead": {
+   "speaker": "ME",
+   "persona": "h4",
+   "tags": "[excited] [smirking] [fast] [quick]",
+   "ja": "今のうちに威張っとけよ、緒方！勝負はデポからだ！",
+   "say": "今のうちにいばっとけよ緒方！勝負はデポからだ！",
+   "en": "Enjoy the lead while it lasts, Ogata. The depot's where it really counts.",
+   "settings": {
+    "stability": 0.0
+   },
+   "salt": "5",
+   "v4_tags": {"h4": "[wry]"},
+   "v4_louds": {"h4": false}
+  },
+  "st_lu_t2_s3_double": {
+   "speaker": "S3",
+   "tags": "[cocky] [laughing] [fast] [energetic]",
+   "ja": "上等！じゃあデポは点数二倍な！",
+   "say": "じょうとう！じゃあデポは、点数にばいな！",
+   "en": "Fine by me! The depot counts double, then!",
+   "settings": {
+    "stability": 0.0
+   },
+   "salt": "3"
+  },
+  "st_lu_t2_s8_ref": {
+   "speaker": "S8",
+   "tags": "[teasing] [laughing] [fast]",
+   "ja": "二倍？！いつから審判になったのよ、シュン！",
+   "say": "にばい？！いつから、しんぱんになったのよ、シュン！",
+   "en": "Double?! Since when are you the referee, Shun?!",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "st_lu_t2_s1_score": {
+   "v4_tag": "[firm]",
+   "speaker": "S1",
+   "tags": "[dry] [sharp] [a hint of warmth]",
+   "ja": "デポで点数なんか数えない。自分の区域を守って、僚機を援護する。採点はそれだけよ。",
+   "say": "デポでてんすうなんかかぞえない。じぶんの区域をまもって、りょうきをえんごする。さいてんはそれだけよ。",
+   "en": "Nobody's scoring points at the depot. You hold your sector and you cover your wingman. That's the only score.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "st_lu_t2_s3_yes": {
+   "speaker": "S3",
+   "tags": "[sulky] [grumbling]",
+   "ja": "…了解っす。",
+   "say": "…りょうかいっす。",
+   "en": "...Yes, ma'am.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "st_lu_t2_s5_jump": {
+   "speaker": "S5",
+   "tags": "[cold] [crisp]",
+   "ja": "今のうちに跳躍ユニットを点検して。デポに着いてからじゃ遅い。",
+   "say": "いまのうちにちょうやくユニットをてんけんして。デポについてからじゃおそい。",
+   "en": "Check your jump units now. At the depot it'll be too late.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "st_lu_t2_s7_fine": {
+   "v4_tag": "[nervous]",
+   "speaker": "S7",
+   "tags": "[quiet] [uncertain]",
+   "ja": "…点検した。大丈夫だ。…たぶん。",
+   "say": "…てんけんした。だいじょうぶだ。…たぶん。",
+   "en": "...Checked. They're fine. ...I think.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "st_lu_fm_s2_village": {
+   "speaker": "S2",
+   "tags": "[quiet] [hollow] [breathless] [sad]",
+   "ja": "…藤村くんの村みたい。",
+   "say": "…ふじむらくんの、むらみたい。",
+   "en": "...It looks like Fujimura's village.",
+   "settings": {
+    "stability": 0.5
+   }
+  },
+  "st_lu_fm_me_eight": {
+   "speaker": "ME",
+   "persona": "h4",
+   "tags": "[hollow] [trembling] [quiet] [voice breaking]",
+   "ja": "今朝は…八人で上がったのに…",
+   "say": "けさは…はちにんで、あがったのに…",
+   "en": "Eight of us went up this morning...",
+   "settings": {
+    "stability": 0.0
+   },
+   "salt": "3",
+   "v4_tags": {"h4": "[quiet]"},
+   "v4_says": {"h4": "今朝は…八人で上がったのに。"},
+   "v4_louds": {"h4": false}
+  },
+  "st_lu_fm_s5_count": {
+   "speaker": "S5",
+   "tags": "[cold] [clipped] [fast] [strained]",
+   "ja": "数えないで。降りて。",
+   "say": "かぞえないで。おりて。",
+   "en": "Don't count. Just land.",
+   "settings": {
+    "stability": 0.5
+   },
+   "salt": "3"
+  }
+ }
+}

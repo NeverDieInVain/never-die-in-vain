@@ -1,0 +1,162 @@
+{
+ "_doc": "Trailer v4 battle cry, round 3 (the Developer 2026-10-18: no gaps, screamed very fast, the end hanging on the 'ai'). One breath: no commas or ellipsis; pace [1.08 tempo, 0.05 s max inner gap] (record.mjs squeezes the gaps first). node tools/trailer/record.mjs tools/trailer/battlecry_v3.json <dir> --takes 6; tools/trailer/cry_gaps.py measures the gaps and the held vowel. cry3b_*: the second pass (no tempo change, so the held vowel keeps its length; a longer written hold).",
+ "voices": {},
+ "lines": [
+  {
+   "id": "cry3_tsukikage-jessica",
+   "voice": "Jessica",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.08,
+    0.05
+   ],
+   "tags": "[screaming] [fast] [rapid] [in one breath] [defiant battle cry] [sustained scream on the last vowel]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァいッ！"
+  },
+  {
+   "id": "cry3_tachibana",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.08,
+    0.05
+   ],
+   "tags": "[screaming] [fast] [rapid] [in one breath] [defiant battle cry] [sustained scream on the last vowel]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァいッ！"
+  },
+  {
+   "id": "cry3_hayabusa-laura",
+   "voice": "Laura",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.08,
+    0.05
+   ],
+   "tags": "[screaming] [fast] [rapid] [in one breath] [defiant battle cry] [sustained scream on the last vowel]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァいッ！"
+  },
+  {
+   "id": "cry3_morishita-kurea",
+   "voice": "Morishita (Kurea)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.08,
+    0.05
+   ],
+   "tags": "[screaming] [fast] [rapid] [in one breath] [defiant battle cry] [sustained scream on the last vowel]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァいッ！"
+  },
+  {
+   "id": "cry3_sarah",
+   "voice": "Sarah",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.08,
+    0.05
+   ],
+   "tags": "[screaming] [fast] [rapid] [in one breath] [defiant battle cry] [sustained scream on the last vowel]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァいッ！"
+  },
+  {
+   "id": "cry3_cp-lily",
+   "voice": "Lily",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.08,
+    0.05
+   ],
+   "tags": "[screaming] [fast] [rapid] [in one breath] [defiant battle cry] [sustained scream on the last vowel]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァいッ！"
+  },
+  {
+   "id": "cry3_kurenai-matilda",
+   "voice": "Matilda",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.08,
+    0.05
+   ],
+   "tags": "[screaming] [fast] [rapid] [in one breath] [defiant battle cry] [sustained scream on the last vowel]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァいッ！"
+  },
+  {
+   "id": "cry3b_tsukikage-jessica",
+   "voice": "Jessica",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[screaming] [fast] [in one breath] [defiant battle cry] [holding the final scream for a long time]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァァァァァァァいッ！"
+  },
+  {
+   "id": "cry3b_tachibana",
+   "voice": "Tachibana (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[screaming] [fast] [in one breath] [defiant battle cry] [holding the final scream for a long time]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァァァァァァァいッ！"
+  },
+  {
+   "id": "cry3b_hayabusa-laura",
+   "voice": "Laura",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[screaming] [fast] [in one breath] [defiant battle cry] [holding the final scream for a long time]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァァァァァァァいッ！"
+  },
+  {
+   "id": "cry3b_morishita-kurea",
+   "voice": "Morishita (Kurea)",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[screaming] [fast] [in one breath] [defiant battle cry] [holding the final scream for a long time]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァァァァァァァいッ！"
+  },
+  {
+   "id": "cry3b_sarah",
+   "voice": "Sarah",
+   "chain": "clean",
+   "lang": "ja",
+   "pace": [
+    1.0,
+    0.05
+   ],
+   "tags": "[screaming] [fast] [in one breath] [defiant battle cry] [holding the final scream for a long time]",
+   "ja": "人間侮っていけないッ！",
+   "say": "にんげんあなどっていけなァァァァァァァァァァァァァァいッ！"
+  }
+ ]
+}

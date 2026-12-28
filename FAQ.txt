@@ -1,0 +1,686 @@
+NEVER DIE IN VAIN: FAQ
+======================
+
+For version 0.8.0. Keys are the defaults; you can change nearly all of them in
+SETTINGS > CONTROLS. F1 shows the controls card in a mission.
+
+WHAT'S IN HERE
+  1. The game
+  2. Installing and running it
+  3. Performance and display
+  4. How do I...?
+  5. Why is it like that?
+  6. That isn't lore accurate
+  7. Multiplayer
+  8. AI chat, privacy and what goes online
+  9. Bugs, mods and helping out
+
+
+1. THE GAME
+-----------
+
+Q: What is it?
+A free Muv-Luv fan game. You fly a TSF (an 18 m mech) from the cockpit against
+thousands of BETA, with AI wingmates or up to three friends. Between missions
+there's a base to walk around in.
+
+Q: Is it official?
+No. It's an unofficial fan game, and the Muv-Luv rights holders have nothing to do
+with it.
+
+Q: What does it cost? Can I donate?
+It's free and it stays free. Please don't send money. I won't take donations,
+because money would put a fan project like this at risk. If you want to help, send
+bug reports.
+
+Q: Will it be on Steam?
+No plans for that.
+
+Q: How finished is it?
+It's pre-alpha. Expect bugs, rough menus and balance changes.
+
+Q: What can I play right now?
+- The story prologue: FIRST STEPS, WINGS and FIREFLIES, up to the funeral.
+- Four big operations: LASERJAGD - HORDE, HIVE BEACH: HORDE, THE SEAWALL and CULLING
+  OPERATION: THE LINE.
+- TSF against TSF fights in the DOGFIGHT ARENA.
+- Captain Kurenai's simulator, which teaches you to fly.
+
+Q: Where should I start?
+PLAYTESTING on the main menu. Do KURENAI'S TUTORIALS first, then pick an operation.
+CAMPAIGN is the story, and SORTIES takes you to the base with your own pilot. Both work,
+but the base is less finished than the missions.
+
+Q: The story stops after the funeral. Did I break it?
+No, that's as far as it goes for now. After it you fly sorties with your own pilots.
+CAMPAIGN lets you play the prologue again. More story comes in a later update.
+
+Q: How many pilots can I have?
+Four. They fly the offline sorties and multiplayer. PILOTS on the main menu is where you
+pick who flies, change a callsign or retire someone. The campaign has its own character.
+
+Q: Do I need to know Muv-Luv?
+No. The prologue explains what you need, and the classroom in the base has lore
+pages if you want more.
+
+Q: Does it spoil Muv-Luv?
+It spoils the setting: what the BETA are, how the Laser-class work and how the war
+is going. It doesn't use the main cast or the plot of the visual novels.
+
+Q: Anything I should know before I let someone else play it?
+It's grim. There's a lot of gore, people get eaten in their cockpits, characters die
+for good, there's a self-destruct, and your pilot can be executed by firing squad.
+You can turn the gore down but not off. There are also a lot of flashing lights, and
+no setting that removes them all, so please don't play it if you're photosensitive.
+
+Q: Is it made with AI?
+Yes.
+
+Q: Can I stream it or make videos?
+Yes, go ahead. A link to the game is appreciated. Please say it's a free fan game,
+so nobody thinks it's official or tries to buy it.
+
+
+2. INSTALLING AND RUNNING IT
+----------------------------
+
+Q: How do I install it?
+Unzip the whole folder somewhere and run NDIV.exe. There's no installer. Don't run
+it from inside the zip.
+
+Q: Windows says "Windows protected your PC".
+The game isn't signed with a paid certificate, so Windows warns you about it. Click
+"More info", then "Run anyway". To avoid the warning, right-click the zip before you
+unzip it, choose Properties, tick "Unblock" and press OK.
+
+Or install the game with the itch.io app (itch.io/app) instead of downloading the zip.
+Windows usually doesn't show the warning for games installed that way. The app also
+has a sandbox you can switch on (Preferences > Security). It runs games under a
+separate, limited Windows account, so they can't get at your own files.
+
+Q: My antivirus doesn't like it.
+Unsigned games that few people have downloaded get flagged a lot. The only official
+download is the game's itch.io page. If that's where you got it and it's still
+blocked, tell me which antivirus it is and what it says.
+
+Q: What PC do I need?
+64-bit Windows and a graphics card or chip that supports DirectX 12 or Vulkan. That
+gets it started, but it may still run badly: I haven't tested enough PCs to give you
+an honest minimum spec. On a weak machine or a laptop with no separate graphics card,
+try the POTATO preset.
+
+Q: How big is it?
+The download is about 4.4 GB, and so is the unzipped game.
+
+Q: Do I need an account, or the internet?
+No account. Single player works offline. Multiplayer needs a network, and the AI
+chat needs the internet.
+
+Q: What languages is it in?
+Menus and story text are in English. The voices are in Japanese, with subtitles in
+English, Japanese or both. You can add other languages with a translation file: see
+SETTINGS > GAMEPLAY > LANGUAGE.
+
+Q: Mac or Linux?
+Windows only. I haven't tested it under Wine or Proton.
+
+Q: Where are my saves?
+%APPDATA%\Godot\app_userdata\NDIV. Copy that folder to back them up.
+
+Q: How do I update?
+The main menu says when a new version is out, in the bottom right corner.
+
+If you have 0.7.13 or later, download the update zip and unzip it over your game
+folder. Say yes to replacing files. You only need the newest update, even if you
+skipped some.
+
+If you have an older version, or the game says NDIV_patch.pck doesn't belong to
+NDIV.pck, download the full game and unzip it into a new folder. If you use mods,
+copy your mods folder across.
+
+Either way your saves are kept somewhere else, so the new version finds them by
+itself. I try to keep old saves working, but it's a pre-alpha, so back them up first.
+Check your mods are made for the new version.
+
+Q: How do I uninstall it?
+Delete the game folder. Delete the save folder above too if you want everything
+gone.
+
+Q: It won't start, or it crashes on start.
+Update your graphics driver first. If you have mods on, start it with --no-mods (the
+game also turns them off by itself after a failed start). If it still won't run,
+send me your graphics card, your Windows version and what you saw.
+
+Q: It crashes on my laptop with an RTX 50-series card.
+Update the graphics driver first. If it still crashes, set SETTINGS > GRAPHICS >
+RENDERER to DIRECTX 12.
+
+Q: It crashes in random places on my Intel 13th or 14th gen i9 / i7 (especially HX
+laptops).
+Update the BIOS from your laptop or motherboard maker; it carries Intel's fix for a
+known CPU instability.
+
+Q: It crashes when a mission loads.
+Check you're on 0.7.3 or later (the version is on the main menu), which fixes a crash
+earlier versions had. If it still happens, try the other choice in SETTINGS >
+GRAPHICS > RENDERER and restart the game. From 0.7.8 the game does this by itself
+after a crash on DIRECTX 12, except on AMD cards, which stay on DIRECTX 12. If that
+doesn't help, set RENDER THREAD to SINGLE on the same page. The game runs a bit
+slower that way. Please send me the crash report too: it says where the load stopped.
+
+Q: The screen flickers black, or the game freezes my AMD card.
+Players have fixed this by turning off FreeSync (VRR) for the game in AMD Software's
+Display page, and by setting SETTINGS > GRAPHICS > RENDERER to VULKAN. One player
+said rolling the driver back to 26.8.1 stopped the freezes.
+If the screen goes black when you alt-tab, set SETTINGS > GRAPHICS > WINDOW MODE to
+BORDERLESS.
+
+
+3. PERFORMANCE AND DISPLAY
+--------------------------
+
+Q: It runs badly.
+Use AUTO-CONFIGURE GRAPHICS on the main menu. Close your browser and other games first,
+plug in if you're on a laptop, press START TEST FLIGHT and leave it alone for about 4
+minutes. Then press APPLY to use what it suggests. Or go to SETTINGS > GRAPHICS and
+pick a lower preset. F6 steps through the presets in a mission.
+
+Q: AUTO-CONFIGURE has stopped on WARMING UP.
+The first warm-up can take a few minutes on some PCs, and the picture may stop moving.
+Leave it running.
+
+Q: AUTO-CONFIGURE crashed.
+Update your graphics driver, then open it again. If lighter settings could help, it
+offers USE SAFE SETTINGS, which picks light settings without a test flight. Please send
+me the crash report too.
+
+Q: I have a graphics card, but the game runs on the chip in my processor.
+In Windows, open Settings > System > Display > Graphics, add the game, set it to High
+performance and restart the game.
+
+Q: I turned everything down and it's still slow in big fights.
+It's probably your processor. Thousands of BETA are moving at once, and a lower
+resolution doesn't help with that. The POTATO and LOW presets also cut down the work
+the processor does, so use one of those.
+
+Q: Why does it look so pixelated?
+That's the RETRO preset, which draws the world at 854x480 on purpose. For a clean
+picture pick MEDIUM, SHARP or NATIVE.
+
+Q: The camera shake makes me feel sick.
+SETTINGS > CAMERA. You can turn off camera shake, motion blur and the speed
+effects, and change the field of view. The chase camera (F3) helps too.
+
+Q: Does it work on an ultrawide?
+I haven't tested one.
+
+Q: Can I play it in third person?
+Yes. F3 is the chase camera, F4 is a higher one, and F5 moves it between the right shoulder, directly behind and the left shoulder. In multiplayer, the host can make everyone fly from the cockpit only or from the outside views only (VIEW IN MULTIPLAYER).
+
+Q: How do I take a screenshot?
+F12. They're saved in Pictures/NDIV Screenshots.
+
+
+4. HOW DO I...?
+---------------
+
+Q: How do I fly?
+- Space twice from a walk: jump mode (upright, hovering, good for fighting).
+- Space climbs, C descends. Hold C to land.
+- Ctrl: NOE, fast and low. This is how you travel.
+- X: holds your height over the ground in jump mode, follows the ground in NOE.
+- Shift: boost. It heats the jump units, so don't lean on it.
+
+Q: How do I stop getting shot out of the sky?
+Stay under the laser ceiling, which is the CEIL number on your HUD. Above it, a
+Laser-class can see you and starts charging, and you get a couple of seconds. Hold C
+and get down. The closer you are to them, the lower you have to be. A hill, a
+building or a wall between you and them stops the beam too. Chaff (Y) blocks the
+beams for about a minute, but you only carry one.
+
+Q: How do I fire? My guns don't work.
+Left and right mouse fire the left and right hand. If nothing happens:
+- The safety is on. 1 switches it on and off for the hand guns, 2 for the pylon
+  guns.
+- The magazine is empty. R reloads; it won't do it by itself.
+- There's a friendly TSF in your sights. The guns hold fire until it's clear.
+- The gun is holstered, or the arm it was on is gone.
+
+Q: How do I use the 120 mm?
+G switches the hand guns between 36 mm and 120 mm. You only get a few 120 mm rounds,
+so keep them for the big ones.
+
+Q: How do I use the guns on my back?
+T brings the pylon guns out and they fire along with your hand guns. 3 lets them
+pick their own targets.
+
+Q: How do I fire a missile rack?
+Missile racks (mods only): MOUSE 5 (the mouse's forward side button) or ` (the key
+left of 1) fires a salvo. A RELOADING FRAME refills them.
+
+Q: How do I use the sword?
+You need one fitted on your loadout. Press 5 to draw: if that hand holds a gun, the
+gun goes on the hip first. Press 5 again to put the sword back, and the gun returns
+to your hand. Hold that hand's mouse button, drag to choose the cut, and let go.
+TUTORIAL 4: CLOSE COMBAT teaches the rest.
+
+Q: How do I dodge?
+Left Alt and a direction. It's cheap on fuel, but five in a row will overheat you.
+Pressing Q and D together (or A and E) turns you round to face behind you, which is
+handy once a Destroyer-class has gone past.
+
+Q: How do I get Tank-class off me?
+Press Q and E at the same instant to spin. It throws one off about two times in
+three. A wingmate can also shoot them off you, and you can do the same for them.
+Don't hover 10 to 25 m over a pack, because they can jump that far.
+
+Q: How do I kill a Grappler-class?
+From the side or behind. Its claws block most of your fire from the front. When it
+rears up, dodge sideways: the slam always knocks you down, and if it misses the
+claws stick in the ground for a few seconds.
+
+Q: How do I kill a Destroyer-class?
+Get out of its way and shoot it in the back. The front shell stops almost
+everything. If you can't get behind it, aim low and wide at the legs.
+
+Q: How do I get more ammo and fuel?
+It depends on the mission: rearming frames at a forward base, trucks behind the
+wall, or supply missiles you can call in once from the radio wheel (6, then 9, then
+0). Watch for the supply marks on your HUD and map.
+
+Q: How do I give orders to my wing?
+If you lead the flight, 0 switches them between holding fire and firing at will. For
+the rest, open the radio wheel: 6, then 0 (all), then 0 (FLIGHT ORDERS), then pick one:
+1 FOLLOW ME: they drop what they're doing and stay with you.
+2 DEFEND THAT POINT: they hold round the spot you're aiming at on the ground, up to
+1500 m away.
+3 STAY IN FORMATION: they keep their slots and fire from them.
+4 SPLIT IN TWO: your wingman stays with you, and the other two work as a pair nearby.
+5 NO ORDER: they think for themselves again, as they do when you've said nothing.
+They still go for supplies, help a downed pilot and dodge on their own. The order you've
+given shows on the HUD under the fire order. To lead, host with HOST SETTINGS > LEAD on
+you.
+
+Q: How do I follow my flight without flying every metre?
+Use the formation lock. In NOE, get near your place in the formation at about the
+leader's speed and let go of the keys, and it locks by itself. Or press F to go and
+join up. Any flight key breaks it. It only works on the flight lead, so if that's
+you, there's nothing to lock on to.
+
+Q: How do I zoom the radar?
+Press = to step its range: 12, 6, 3 and 1.5 km. SETTINGS > GAMEPLAY > RADAR >
+HEADING UP turns the scope with your TSF, so the way you face is always up.
+
+Q: How do I get out of a lost machine?
+K arms the self-destruct, and K again confirms it. J ejects once the self-destruct
+is running or the machine is crippled. If the hatch is badly damaged, the eject can
+jam.
+
+Q: Can I fight on foot?
+On foot your pilot has a sidearm: 5 draws it, LMB fires, R reloads. Bigger handguns
+are in the COMMISSARY under EQUIPMENT > SIDEARMS. In a pod with BETA at it, H draws it,
+hold RMB to aim at the hatch, LMB fires.
+
+Q: Can I pick up a wingmate's pod?
+Yes. Get low and slow beside a landed pod with the pilot still in it and hold I. One
+hand puts its rifle away and takes the pod. Carry it back to where you started, or to
+friendly ground units, and it's set down with the pilot safe. The rifle goes back in
+your hand. Hold I again to put it down anywhere else; the pilot waits in it for another
+pickup.
+
+Q: How do I use a controller?
+Controllers are untested. The support and the button mapping are there for you to
+experiment with: plug one in and set it up in SETTINGS > CONTROLLER. By default the
+left stick moves, the right stick aims, the triggers fire, and A opens a quick menu
+with the less common switches. Tell me what works and what doesn't.
+
+Q: Is there aim assist?
+SETTINGS > GAMEPLAY > AIM ASSIST. It's off to start with. SLIGHT, MODERATE or
+GENEROUS: with the reticle just beside a BETA, your guns go to it. GENEROUS is meant
+for controllers.
+
+Q: How do I use a HOTAS or joystick?
+You can't yet, only gamepads.
+
+Q: How do I pause?
+P, or Esc for the menu. In multiplayer the game carries on.
+
+Q: How do I change my loadout, paint or machine?
+In the base, at the TSF terminal in the hangar. It opens once you have your own
+pilot.
+
+Q: How do I change the difficulty?
+LASERJAGD - HORDE, HIVE BEACH: HORDE and the CULLING OPERATION have a DIFFICULTY row
+on the mission board. C is the lowest and it's still hard, then B, A and S. The
+other sorties set it from how experienced the pilots in the flight are. There's no
+easy setting.
+
+Q: How do I turn off the radio voices or the music?
+SETTINGS > AUDIO. Each has its own switch, and the radio still shows as text with
+the voices off.
+
+Q: How do I change the subtitles?
+SETTINGS > AUDIO: English, Japanese or both. The voices are in Japanese.
+
+
+5. WHY IS IT LIKE THAT?
+-----------------------
+
+Q: Why is it so hard?
+It's meant to be. The war is being lost and you're one pilot in it. You'll die a lot
+at first. Do the tutorials, and learn to stay under the laser ceiling.
+
+Q: Why did my pilot die for good?
+Permadeath. When your pilot dies on a sortie they go on the memorial wall, their room is
+sealed in their memory, and their slot is free for a new one. Your other pilots are fine
+and claim a free room. Wingmates die for good too. Missions started from PLAYTESTING and
+the simulator don't count, so practise there. The prologue doesn't cost you a pilot
+either.
+
+Q: Can I turn permadeath off?
+Yes. SETTINGS > GAMEPLAY > CAUSALITY GLITCH. Pick who it covers: YOU ONLY, WINGMATES
+ONLY or EVERYONE. Those who die in a mission are back alive at the base afterwards, and
+nobody there can quite explain it. In multiplayer the host's setting counts, as it was when they started
+hosting.
+
+Q: Can I save everyone in FIREFLIES?
+No. You can't win it. That's the story.
+
+Q: Why doesn't my gun reload itself?
+On purpose. I want you to have to think about it while something is trying to eat
+you.
+
+Q: Why do I run out of fuel so fast?
+You're probably hovering or boosting the whole time. Walk when you can, use NOE to
+get anywhere, and boost when you need to.
+
+Q: Why won't my leader wait for me?
+The mission runs to a clock. Travel in NOE and use the formation lock (F) if you
+keep falling behind.
+
+Q: Are my wingmates any good?
+It depends who you pick. They have the same weapons as you, they miss, and they can
+panic. Don't expect them to finish the mission for you. If one does something really
+daft, send me a bug report.
+
+Q: Why was my TSF switched off, and why was my pilot shot?
+You kept leaving the battle or firing on your own side. You get several warnings
+first. After that command takes your machine, and a court martial can have your
+pilot shot.
+
+Q: Can I fly a sortie alone?
+Yes. On the MISSION BOARD, set every slot in the WING to LEAVE EMPTY. In PLAYTESTING,
+PILOT AND WING > WING PILOTS: NONE: FLY ALONE. The other flights still fly. It's harder.
+
+Q: Can I make the radio quiet?
+Yes. SETTINGS > AUDIO > RADIO SILENCE. WINGMATE RADIO silences the AI pilots in your
+own flight; CP & OTHERS RADIO silences CP, the other flights and everyone else. Neither
+applies in story missions or the simulator.
+
+Q: Why is there a cosy base in a game this bleak?
+So there's something quiet between missions, and so you get to know the people you
+fly with before you lose them.
+
+
+6. THAT ISN'T LORE ACCURATE
+---------------------------
+
+Sometimes it isn't. Some things I changed so the game plays better, and some I might
+just have wrong. The ones that come up most:
+
+Q: The Laser-class are too big.
+Yes. They're one and a half times the size I first made them, and the Tank-class are
+a bit big too. Any smaller and you couldn't pick them out in a fight.
+
+Q: Laser-class should hit me on the ground as well.
+They should. I built it by the book and you could be burned standing up from 14 km
+away. The mission couldn't be played. So low down they mostly leave you alone,
+unless you get really close.
+
+Q: You shouldn't get a warning before the laser fires.
+The machine detects the laser and warns you, and I think that's fair. The couple of
+seconds you get to react are there because it's a game.
+
+Q: Nobody shows a "laser ceiling" on a HUD in Muv-Luv.
+I made that up. It's there so you can see how low you have to be.
+
+Q: Why is everyone in an F-4 in 1998?
+Ours is the Type-77 Gekishin, Japan's F-4J. It's old, but it's been upgraded over
+the years and there are still a lot of them in service. You're in an ordinary unit,
+so you get an ordinary machine.
+
+Q: That gun / sword / pylon isn't canon.
+Some of the kit is changed or made up, like the 57 mm on the pylons, because the
+loadouts needed it.
+
+Q: Where are Kitayama, Shiomi and the Sakaigawa line?
+I made them up. It's 1998 and the invasion of Japan has just started. Kyoto hasn't
+fallen yet.
+
+Q: Where are Takeru, Meiya and the Valkyries?
+They aren't in it. It's about a different unit.
+
+Q: Why are there A-10s in Japan?
+I wanted them there. Three of them help hold the sea wall for a bit.
+
+Q: Pilots don't fight that close to the BETA.
+In the game it's the safest place from the lasers. I kept the lore rule that
+Laser-class don't shoot through other BETA.
+
+Q: The BETA shouldn't come over the mountains in FIREFLIES.
+They normally wouldn't. Nobody in the mission expects it either.
+
+Q: You got something wrong that isn't on this list.
+Tell me, and say where it's from if you can. I'll fix it if it doesn't break the
+mission.
+
+
+7. MULTIPLAYER
+--------------
+
+Q: How many players?
+Up to four. AI pilots can fill the empty slots.
+
+Q: How do I play with friends?
+One of you picks MULTIPLAYER > HOST WING. The others pick JOIN WING. On the same
+network, the game shows up in the list by itself. Over the internet, the host can
+tick "List this game publicly" in HOST SETTINGS, and it shows up for everyone. Set a
+password if it's just for friends. Or keep it off the list: press ADD SERVER and type
+in the address the host gives you.
+
+Everyone needs the same version of the game, and the same mods that change the game's
+data (missions, gear, units, lines) if you use any.
+
+Q: The server list says MODS DIFFER.
+Your mods that change the game's data aren't the same as the host's, so you can't join
+yet. Press JOIN: the game shows their mods next to yours and what to do about each one.
+If you already have all of theirs, MATCH THEIR MODS turns yours on and off for you and
+restarts the game. The game doesn't download mods, so ask the host for any you don't
+have. Mods that only change looks or sounds don't matter.
+
+Q: My friends can't connect to me.
+First, tick "List this game publicly" and have them join from the list. If your game
+says LISTED there instead of ONLINE, they should still press JOIN: the game asks both
+routers to let you through, with no ports to open. It works with most routers, not all.
+
+If that fails, the host's router has to let UDP ports 7777 and 7778 through. The game
+asks the router to open them (UPnP), but not every router agrees, so you may have to
+forward them by hand. Also check that Windows Firewall isn't blocking the game. If your
+internet provider doesn't give you your own public address, someone else will have
+to host, or you can use a VPN: see NDIV_VPN_guide.pdf next to the game.
+
+You can't check your own game from your own PC. It can show as LOCAL, LISTED or
+OFFLINE there even when it works, so ask a friend what they see.
+
+Q: Do I need DuckDNS?
+No. Tick "List this game publicly" and friends find you in the list. DuckDNS is only
+for a private game: it gives your address a name that friends can save with ADD
+SERVER.
+
+Q: Which missions are co-op?
+The sorties: LASERJAGD - HORDE, HIVE BEACH: HORDE, THE SEAWALL and the CULLING
+OPERATION. Story missions are single player for now.
+
+Q: Can I join a sortie that's already started?
+Only a custom mission, and only if its host allows it in HOST SETTINGS. The server list
+says CAN JOIN. Any other sortie: wait in the base and watch it on the MISSION WATCH
+terminal.
+
+Q: What happens if I die in co-op?
+You watch from the cockpit of someone who's still flying, or go back to the base and make
+a new pilot or fly another of yours. If the host dies the sortie carries on, but they have
+to stay and watch, because their PC is running it.
+While you watch, F6 switches to a free camera and back: WASD moves it, the mouse looks,
+the wheel zooms, and a click follows a TSF. The host can turn it off in HOST SETTINGS, and
+there's none in PvP.
+
+Q: Can I just watch a battle?
+Yes, any custom mission. Alone: CUSTOM MISSIONS on the main menu, pick one and press WATCH.
+With your wing: once it's primed, pick WATCH on the mission board (co-op only). Your TSF
+flies itself and you have the free camera. F6 takes the controls or hands them back. You
+earn nothing for a mission you watch.
+
+Q: I lost the connection in the middle of a game. Can I get back in?
+Yes, by itself. The main menu says CONNECTION LOST and the game keeps asking after the
+host. Once they're back in the lobby, it joins again and gives you your old slot if it's
+free. You can't rejoin the sortie while it's still going. CANCEL stops it, and so does
+hosting, joining another game or leaving the menu. It gives up after 45 minutes. If
+you're the host, give them a minute or two in the lobby before you launch again.
+
+Q: What if the host quits?
+The game runs on the host's PC, so it ends for everyone.
+
+
+8. AI CHAT, PRIVACY AND WHAT GOES ONLINE
+----------------------------------------
+
+Q: Do I need an AI key?
+No. Without one, the pilots in the base use written lines. If you want to type
+whatever you like and have them answer it, set up OpenRouter, Ollama or another AI
+service in SETTINGS > AI CHAT. Some of them charge, and none of it goes to me.
+
+Q: Where are my chats with the characters saved?
+In %APPDATA%\Godot\app_userdata\NDIV\chat_logs, one folder per pilot and one text
+file per character. SETTINGS > AI CHAT > OPEN CHAT LOGS FOLDER opens it. The
+characters also read back through them, so they can bring up earlier chats. Turn
+SAVE CHAT LOGS off to stop both.
+
+Q: What does the game send anywhere?
+- When it starts, it asks the server that keeps the game list for the newest version
+  number, so it can tell you there's an update. It sends nothing about you or your
+  game. SETTINGS > GAMEPLAY > CHECK FOR UPDATES turns it off.
+- Bug and crash reports, only when you press send.
+- AI chat, only if you've set up a service. What you type goes to that service, along
+  with the character's details, the conversation so far and parts of your earlier
+  chats with them (unless SAVE CHAT LOGS is off).
+- Multiplayer connects you straight to the host's PC. JOIN WING asks a public list
+  which games are up, but the game itself doesn't go through it. If no direct way
+  opens, the game may go through a relay run by Cloudflare instead.
+- If you tick "List this game publicly", the list shows your callsign, game version,
+  how many pilots are in and whether there's a password. It doesn't show your
+  internet address. The list keeps your rough location (to within a few hundred km)
+  to estimate other players' ping to you, and never shows it. When someone presses
+  JOIN on your game, their game is given the address so it can connect.
+- When you host publicly, or join a game that says LISTED, the game asks address-check
+  servers run by Cloudflare and Google how your router shows you to the internet. They
+  see your internet address and nothing else.
+- If you host, the game asks your router to open the port. If you filled in DuckDNS,
+  it updates that too.
+
+I don't collect any personal information.
+
+Q: What's in a bug report?
+What you typed, a screenshot (untick it if you don't want it in), what was going on
+in the game, your settings and what PC you have. You can open it and read it before
+you send anything.
+
+
+9. BUGS, MODS AND HELPING OUT
+-----------------------------
+
+Q: How do I report a bug?
+Press Delete when it happens, say what went wrong, and SAVE. When you close the game
+it asks whether to send your reports. They're also in the bugreports folder next to
+NDIV.exe, so you can send me the files yourself.
+
+Q: Where do I send feedback, or ask something that isn't here?
+Leave a comment on the game's itch.io page.
+
+Q: What makes a good report?
+What you were doing, what you expected and what happened instead. Press Delete at
+the time if you can, because the report keeps the last minute of what went on.
+
+Q: How do I make my own mission?
+DEVELOPER MENU > MISSION BUILDER. The map stays on the screen, and the tabs along the top
+go in order: pick one of the game's missions, change its rules, put units, waves and
+events on its map (tanks arriving at 5:00, a win after 400 kills, a convoy to escort,
+enemy TSFs to shoot down). TEST tells you what still needs fixing and flies it. HELP (or
+F1) explains it all. Fly it alone from CUSTOM
+MISSIONS (EDIT there opens it in the builder again), or with your wing: pick it on the
+mission board's CUSTOM MISSIONS tab. Custom missions are off the record: nobody's pilot
+is lost, and there are no medals or XP. Your kills still earn commissary credits, one for
+every 10 and double that if you win, and a win drops cards and cosmetics.
+
+Q: Where do I put a mission I've downloaded?
+In the missions folder. CUSTOM MISSIONS on the main menu, and the mission board's tab of
+the same name, both have OPEN MISSIONS FOLDER. Put the .json file in it and open the page
+again: it's listed under YOURS. To share one of yours, send its file from there. The
+folder is %APPDATA%\Godot\app_userdata\NDIV\operations.
+If someone sent you a mission as text, copy it and press PASTE TEXT in the MISSION
+BUILDER. COPY AS TEXT there gives you yours to send.
+
+Q: Can I set a mission at night?
+Yes. In the MISSION BUILDER, RULES has TIME OF DAY: DAWN, DAY, DUSK or NIGHT, with any
+weather. It only changes how the map looks. 8 turns on your TSF's flashlight.
+
+Q: Can a mission change with how many of us there are?
+Yes. In the MISSION BUILDER, RULES has SCALE TO PLAYERS: say how many it's built for, and
+herds and waves are smaller with fewer players and bigger with more. A unit or a wave set
+can also have MINIMUM PLAYERS, so a second Fort-class only shows up with 4 or more of you.
+Players are counted at launch. AI wingmen and anyone watching don't count.
+
+Q: Can a mission have more than one objective at a time?
+Yes. In the MISSION BUILDER, the OBJECTIVES tab takes up to 12, and the HUD shows 4 at a
+time. Each has its own words and marker, and can be optional. An event marks one done or
+failed. The mission is won when all the needed ones are done, and you choose whether one
+that fails loses it.
+
+Q: Can I put my own voice lines in a mission?
+Yes. In the MISSION BUILDER, make an event that does OWN RADIO LINE: pick who speaks,
+type what they say, and press USE A SOUND FILE for a WAV or MP3 of yours (30 seconds at
+most). Without a sound the words show alone. The RADIO tab makes speakers of your own,
+and a CP of your own if you want one. The sounds are saved in the mission's file, so
+whoever you send it to has them, and your wing gets them when you prime it. COPY AS TEXT
+leaves the sounds out.
+
+Q: Can I ask my desktop AI agent to build a mission?
+Yes. Open the game folder in the agent, tell it what you want, and ask it to read
+MISSION_KIT/AGENTS.md. It writes a custom mission: one of the game's own missions
+with your changes, units and events. Let it run NDIV.exe headlessly to check the
+file, and let it save into your operations folder. Then find it under CUSTOM
+MISSIONS on the main menu.
+
+Q: Can I mod it?
+Yes. Models, textures, sounds, animations and data can all be replaced, and the
+guide is in mods/MODDING_KIT/README.txt. Mods can't add code. A texture or a sound
+needs no Godot: put your own .png or .wav (or .jpg, .ogg, .mp3) in a mod at the
+game's path for it, same name (the guide's section 3). There's also a pose
+editor and a few other tools in the DEVELOPER MENU that save straight into a mod.
+Custom pilots: swap a pilot on your base for your own character. MODS > CUSTOM
+PILOTS, add a .vrm or .glb, and click their face to choose a picture. Add a
+background to tell the AI chat who they are and how they talk.
+
+Q: Can I help?
+Yes. Bug reports are the most useful thing. If you can model, animate, write or
+translate, or you know the lore well, leave me a message on the itch.io page.
+
+Q: Can I have the source, or use your models in my own project?
+The source isn't public. Until I make the game open source, please don't decompile it or
+reupload it. Some of the models belong to other people who let me use them, so ask them
+(they're in CREDITS). For anything else, ask me.
+
+Q: When's the next update?
+No date yet.
+
+Q: Will you add X?
+Maybe, so suggest it. I probably won't add anything that just makes the game easier.

@@ -1,0 +1,90 @@
+{
+  "_doc": "THE TWO-FLIGHT WING (docs/two_flight_wing.md; scripts/recruitment.gd, scripts/flight_two.gd, scripts/board_wing_tabs.gd). Kurenai's wing = flight 1 (the player's: 3 AI + the player) + flight 2 (4 AI, own callsign and lead). The base keeps up to max_ai living AI pilots (Zero wing counted); command keeps the floor (data/pilot_roster.json size) and assigns a transfer-in lead when nobody is credible; the rest of the vacancies are filled from the RECRUITMENT tab's candidates. Flight 2 flies its own sorties by turn, resolved off-screen.",
+  "wing": {"flight1_ai": 3, "flight2": 4, "max_ai": 7},
+  "recruitment": {
+    "_doc": "candidates: how many are listed at once; refreshed after every base sortie (either flight's): the unpicked ones are posted elsewhere. veteran_chance: that one candidate in a fresh list is a transfer with a service record (a VETERAN 1ST LT. from a unit broken in Kyushu, not a lead).",
+    "candidates": 3,
+    "veteran_chance": 0.2,
+    "schools": ["Sendai TSF training school", "Kumagaya TSF training school", "Imperial Army training school at Chitose", "Imperial Navy TSF school at Yokosuka", "Asaka TSF training school"],
+    "origins": {"jp": "Japan", "kr": "Korea", "sa": "South Asia", "sea": "Southeast Asia", "ee": "Eastern Europe", "we": "Western Europe", "af": "Africa", "pl": "the Pacific"},
+    "records": {
+      "_doc": "A candidate's service record line (1998: the BETA landed in Kyushu this summer; the schools push classes through early; the UN volunteer intake). {school}, {unit}, {origin}. By origin group (jp / abroad / kr) and class.",
+      "jp": {
+        "ROOKIE": ["Graduated from the {school} this spring, months early: since Kyushu the schools are pushing every class through.",
+          "Top half of the class at the {school}. First front-line posting.",
+          "Fresh out of the {school}. The instructors' report says 'adequate', which is praise there.",
+          "Graduated from the {school} the week the BETA landed in Kyushu. Has been waiting for a posting since."],
+        "PILOT": ["Flew escort for the Kyushu evacuation convoys this summer, then asked for a front-line posting.",
+          "A year as an instructor's wingman at the {school}; asked for the front after Kyushu.",
+          "Rotated out of a coastal defence squadron after two sorties over the strait. Wants to be where it's decided."]
+      },
+      "kr": {
+        "ROOKIE": ["Came over in the withdrawal from the Korean peninsula; trained with the Imperial Army's volunteer intake at the {school}."],
+        "PILOT": ["Flew rearguard in the withdrawal from the Korean peninsula. Retrained on the Type-77 at the {school}."]
+      },
+      "abroad": {
+        "ROOKIE": ["A volunteer from {origin} through the UN intake; trained at the {school} and posted where the line is short.",
+          "Came to Japan with the UN volunteer intake from {origin}. Learned the language on the simulator."],
+        "PILOT": ["A refugee from {origin}; flew with a UN rearguard before the transfer to Japan.",
+          "Served with the UN forces before volunteering for the Japanese front. Speaks Japanese with a heavy accent and a lot of slang."]
+      },
+      "transfer": ["Pulled out of Kyushu with the {unit}; reassigned here when it was broken up.",
+        "One of the few the {unit} brought out of Kyushu. Asked for a front-line flight, not a desk.",
+        "Held the coast with the {unit} until there was nothing left to hold. Transferred in."]
+    }
+  },
+  "flight2": {
+    "_doc": "Flight 2's own sorties, by turn (docs/two_flight_wing.md 3). freq: the setting's schedules ([wing] flight2 in settings.cfg): every (sorties of the player's flight per turn), delay_min (after the player's flight came home), gap_min (after flight 2's last landing), fly_min ([min, max] wall-clock minutes airborne). min_crew: fewer at home and it's stood down. missions / grades: the sortie pool's weights.",
+    "callsigns": ["SHIDEN", "SHIGURE", "OBORO", "HOMURA", "TSURUGI", "HAYATE"],
+    "freq": {
+      "rarely": {"every": 2, "delay_min": 15, "gap_min": 40, "fly_min": [12, 18]},
+      "normal": {"every": 1, "delay_min": 6, "gap_min": 15, "fly_min": [8, 12]},
+      "often": {"every": 1, "delay_min": 2, "gap_min": 5, "fly_min": [5, 8]}
+    },
+    "default_freq": "normal",
+    "min_crew": 3,
+    "missions": {"hunt_laser_horde": 5, "line_cull": 2, "incursion": 2},
+    "grades": {"C": 2, "B": 4, "A": 2, "S": 1},
+    "history": 8
+  },
+  "resolve": {
+    "_doc": "FlightTwo.resolve (pure, seeded): success = grade's base + class_each x (mean class index - 1) + veteran x min(mean sorties / veteran_full, 1), x (crew / 4). Each pilot: a synthetic state for the whole sortie (wear: the hull lost, up to wear[grade]; jump_lost / downed chance; density: x density_full; destroyers up to; lasers left share on a failure) fed to AfterAction._risk / _cause (data/after_action.json), at the depth of the worst stage (success: exit; failure: one of fail_stages). risk = (that + the cascade) x scale, clamped to [min, max]. Kills per pilot: kills[grade] x class mult x (0.5..1.5).",
+    "success": {"C": 0.8, "B": 0.64, "A": 0.5, "S": 0.38},
+    "class_each": 0.05,
+    "veteran": 0.08,
+    "veteran_full": 12,
+    "wear": {"C": 0.35, "B": 0.45, "A": 0.55, "S": 0.65},
+    "jump_lost": {"C": 0.03, "B": 0.05, "A": 0.08, "S": 0.1},
+    "downed": {"C": 0.04, "B": 0.06, "A": 0.09, "S": 0.12},
+    "density": {"C": 0.25, "B": 0.35, "A": 0.5, "S": 0.65},
+    "destroyers": {"C": 1, "B": 2, "A": 3, "S": 4},
+    "tier": {"C": "hard", "B": "harder", "A": "brutal", "S": "brutal"},
+    "fail_stages": {"push": 2, "find": 2, "kill": 3},
+    "scale": 0.27,
+    "min": 0.02,
+    "max": 0.9,
+    "kills": {"C": 60, "B": 90, "A": 130, "S": 170},
+    "class_kills": {"ROOKIE": 0.6, "PILOT": 0.85, "VETERAN": 1.1, "ACE": 1.4, "KENSEI": 1.7}
+  },
+  "log": {
+    "_doc": "Flight 2's radio log on the FLIGHT 2 tab (text only): {fl} the flight's callsign (Shiden), {lead} the lead's callsign, {cs} a pilot's, {n} their slot, {zone}, {mission}, {event}, {cause}, {alive}, {crew}, {acting}.",
+    "launch": ["CP: {fl} Flight, cleared for launch. Good hunting.", "{lead}: {fl} Flight, {crew} up. On my lead."],
+    "transit": ["{lead}: {fl} Flight, on course for {zone}. Nap-of-the-earth from here.", "CP: {fl}, the line reports your sector quiet, for now."],
+    "cross": ["{lead}: {fl} crossing the line. Weapons free.", "CP: {fl}, you're over the line. Datalink is good."],
+    "contact": ["{lead}: Contact! BETA ahead, engaging!", "{lead}: Here they come. Keep it tight, {fl}!"],
+    "event": ["CP: {fl}, be advised: {event}.", "{lead}: CP, {fl}. {event_cap}. We're adapting."],
+    "loss": ["CP: {fl}-{n}, respond! ...{fl}-{n}, respond!", "{fl}-{other}: {cs}'s down! {cs}! ...Damn it!", "{lead}: We lost {cs}! Close it up!"],
+    "loss_cause": ["CP: {fl}-{n}, signal lost. ({cause})"],
+    "acting": ["{acting}: This is {fl}-{an}. I have the flight!"],
+    "objective": ["{lead}: Objective complete! {fl} Flight, pulling out!", "CP: Confirmed, {fl}. Good work. Bring them home."],
+    "fail": ["{lead}: We can't get through! {fl} Flight, break off!", "CP: Understood, {fl}. Withdraw. We'll find another way."],
+    "rtb": ["{lead}: {fl} Flight, RTB with {alive} of {crew}.", "CP: {fl}, we have you on radar. Welcome back."],
+    "nobody": ["CP: {fl} Flight, respond. ...{fl} Flight, respond.", "CP: No contact with {fl} Flight. Mark them... mark them missing."]
+  },
+  "talk": {
+    "_doc": "The hub's banter while flight 2 is out ({a} / {b}: two pilots at home; {fl}): the lounge knows.",
+    "out": [["{fl} Flight's still out.", "They'll be back, {a}. They always are."],
+      ["Any word from {fl} Flight?", "Not yet, {a}. CP'd say."],
+      ["Quiet without {fl} Flight in here.", "Enjoy it while it lasts, {a}."]]
+  }
+}

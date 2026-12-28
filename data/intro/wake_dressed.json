@@ -1,0 +1,14 @@
+{
+ "_doc": "The intro (scripts/intro.gd): wake_dressed. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "A last look in the mirror. The bag by the door has been packed since Thursday."
+  },
+  {
+   "who": "mum",
+   "en": "I can hear you up there! Come down, the soup's going cold!",
+   "ja": "上で動いてるの聞こえてるわよ！　降りてらっしゃい、お味噌汁が冷めちゃう！",
+   "vo": "in_wake_dressed_01"
+  }
+ ]
+}

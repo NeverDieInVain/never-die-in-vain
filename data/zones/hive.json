@@ -1,0 +1,125 @@
+{
+ "id": "hive",
+ "name": "THE HIVE",
+ "name_ja": "ハイヴ",
+ "about": "PREVIEW (docs/maps/hive_plan.md): not in any mission or sortie yet. The surface round a BETA Hive (Phase 4: a generic, unnamed Hive; the lore is the Developer's call), the ground of a two-stage assault: (a) the approach and the perimeter, fought from the staging areas at the south edge (a land spearhead) or the west edge (a landing), and (b) the descent through one gate. 32 x 32 km centred on the monument (a ~1,100 m lopsided, tapering spire of angular slabs, folded and stacked in courses at alien angles, its top leaning over, assets/hive/hive_monument.glb). Round it the crater: a deep bowl swept into radial grooves streaming out from the monument's foot, up to a high, sharp lip 1.75 km out, the grooves running on down the apron, cut by extraction trenches; a cratered wasteland of impact craters round it. Everything else is the plain the BETA have mined down to bedrock in a vast open pit: stepped benches rising away from the Hive, quarry pits, haul lanes, two old dry river beds, terraced buttes at the corners. Twelve gates (the drifts' surface mouths) 2.3 to 9.8 km out. The wrecks of earlier failed offensives. Baked by tools/gen_hive.gd from the 'hive' block below; world coordinates as every zone: x east, z south, metres.",
+ "heights": "res://data/zones/hive_h.bin",
+ "map": "res://data/zones/hive_map.bin",
+ "seed": 1616,
+ "chaff_allowed": true,
+ "road": [0.0, 1.0, 0.0, 1.0, 0.0, 1000000.0],
+ "road_z": [0.0, 0.0],
+ "terrain": {"base": 285.0},
+ "cover": {"farm": 0.0, "forest": 0.0, "treeline": 5000.0, "farm_max": 0.0, "trees": 0.0, "tree_near": 0.0, "tree_mid": 0.0, "farm_items": 0.0, "ground_detail": 0.0, "lone_trees": 0.0},
+ "farms": 0,
+ "front_band": false,
+ "barren": {"rock": [0.44, 0.40, 0.35], "dust": [0.55, 0.48, 0.38], "dark": [0.24, 0.22, 0.21]},
+ "sky": "dust",
+ "ranges": {"_doc": "SKY STYLE PAINTERLY's painted backdrop ranges (shaders/horizon_sky.gdshader) on this zone: a barren, dusty plain's, warm, no forest teal", "near_lit": [0.56, 0.46, 0.37], "near_sh": [0.34, 0.29, 0.27], "mid_lit": [0.64, 0.57, 0.5], "mid_sh": [0.46, 0.42, 0.41], "far_lit": [0.74, 0.69, 0.64], "far_sh": [0.6, 0.57, 0.56], "sky_h": [0.8, 0.74, 0.66]},
+ "horizon": {"_doc": "the CLASSIC style's ridgelines (shaders/horizon.gdshader) on this zone", "near_col": [0.38, 0.31, 0.25], "far_col": [0.6, 0.53, 0.46]},
+ "hive": {
+  "c": [0.0, 0.0],
+  "plain": 285.0,
+  "monument": {"h": 1150.0, "r": 480.0, "p": 0.6, "hull_top": 0.92, "hole_k": 0.3, "core_k": 0.7, "core_in": 30.0, "core_top": 0.44, "shaft_r": 18.0, "shaft_floor": 560.0, "yaw": 17.0,
+   "model": "res://assets/hive/hive_monument.glb",
+   "shape": "res://data/zones/hive_spire_shape.json"},
+  "crater": {"floor_r": 680.0, "floor_h": -60.0, "rim_r": 1750.0, "rim_h": 150.0, "lip_h": 70.0, "lip_w": 110.0, "bowl_p": 1.8, "rim_var": 0.35, "apron_r": 4800.0,
+   "grooves": {"n": 40, "h": 20.0, "swirl": 0.32},
+   "pocks": {"n": 150, "r": [60.0, 420.0], "from": 2000.0, "to": 5400.0},
+   "trenches": {"hw": 60.0, "depth": 14.0, "th": [48, 112, 205, 252, 318]}},
+  "gate_model": "res://assets/hive/hive_gate.glb",
+  "tunnels": {"_doc": "where a gate leads below (HiveSite.tunnel_entry, docs/maps/hive_tunnels.md): the tunnel map's zone and its point at the gate's mouth", "g05": {"zone": "hive_tunnels", "start": "gate_mouth"}},
+  "gate_depth": 0.42,
+  "gates": [
+   {"id": "g01", "c": [820, -2255], "r": 110},
+   {"id": "g02", "c": [1735, 2068], "r": 95},
+   {"id": "g03", "c": [-2222, 595], "r": 120},
+   {"id": "g04", "c": [4153, -1113], "r": 80},
+   {"id": "g05", "c": [-903, 5121], "r": 90},
+   {"id": "g06", "c": [-3677, -3085], "r": 85},
+   {"id": "g07", "c": [-4997, 3499], "r": 70},
+   {"id": "g08", "c": [5075, 2367], "r": 75},
+   {"id": "g09", "c": [-1424, -8075], "r": 65},
+   {"id": "g10", "c": [2407, 8983], "r": 70},
+   {"id": "g11", "c": [5975, -5014], "r": 60},
+   {"id": "g12", "c": [-9800, 0], "r": 65}
+  ],
+  "terraces": {"from_r": 4300, "every": 1000, "steps": 11, "rise": 16.0, "riser": 0.965, "wobble": 420},
+  "quarries": [
+   {"c": [7200, 6600], "half": [1800, 650], "yaw": 35, "steps": 6, "step_h": 9.0, "bench": 80},
+   {"c": [-7100, -6700], "half": [1500, 800], "yaw": -20, "steps": 7, "step_h": 9.0, "bench": 75},
+   {"c": [-7900, 8300], "half": [1200, 600], "yaw": 70, "steps": 5, "step_h": 10.8, "bench": 80},
+   {"c": [8600, -9200], "half": [2200, 560], "yaw": -55, "steps": 6, "step_h": 9.0, "bench": 70},
+   {"c": [-11800, -2400], "half": [1000, 950], "yaw": 10, "steps": 9, "step_h": 8.1, "bench": 70},
+   {"c": [11300, 600], "half": [1300, 500], "yaw": 5, "steps": 5, "step_h": 9.0, "bench": 70},
+   {"c": [900, 12600], "half": [1100, 480], "yaw": 80, "steps": 5, "step_h": 7.2, "bench": 70},
+   {"c": [-3400, -12400], "half": [1700, 700], "yaw": -5, "steps": 6, "step_h": 9.0, "bench": 80},
+   {"c": [12600, 10300], "half": [900, 900], "yaw": 25, "steps": 8, "step_h": 9.0, "bench": 70},
+   {"c": [-12700, 5600], "half": [1400, 420], "yaw": -40, "steps": 4, "step_h": 9.0, "bench": 70},
+   {"c": [4300, -12600], "half": [900, 500], "yaw": 60, "steps": 5, "step_h": 9.0, "bench": 70},
+   {"c": [-5300, 12800], "half": [800, 420], "yaw": 15, "steps": 4, "step_h": 9.0, "bench": 70}
+  ],
+  "riverbed": {"name": "the old river bed (south)", "pts": [[-17500, 2200], [-11000, 4600], [-6000, 5200], [-1500, 6400], [3500, 5600], [8000, 4300], [12500, 2000], [17500, 1200]], "hw": 200.0, "depth": 32.0},
+  "riverbed2": {"name": "the old river bed (north-west)", "pts": [[-17500, -9800], [-12500, -7000], [-9500, -3500], [-8200, 900], [-6000, 5200]], "hw": 140.0, "depth": 26.0},
+  "buttes": [
+   {"c": [13600, -13200], "r": 2000, "h": 115},
+   {"c": [-14300, 12700], "r": 2300, "h": 95},
+   {"c": [16200, 4200], "r": 1200, "h": 70},
+   {"c": [-15600, -9300], "r": 1300, "h": 85},
+   {"c": [9400, 15800], "r": 1500, "h": 60},
+   {"c": [-4200, -16200], "r": 1200, "h": 75}
+  ],
+  "ops": {
+   "_doc": "THE ASSAULT (docs/maps/hive_plan.md section 4): stage (a) the approach and the perimeter, stage (b) the descent. Two approach edges, either can be the main one: SOUTH a conventional land spearhead (a Hive on the mainland), WEST a pressure-relief attack staged from a coastal landing up the old south river bed. tools/gen_hive.gd levels the pads, throws up the berms and paints the allied ground; hive_site.gd parks the army's vehicles on them; the points go to hive_points.json (roles staging / firebase / artillery / ring / seal / entry).",
+   "staging": [
+    {"id": "stage_s", "c": [0, 15000], "half": [2200, 560], "edge": "south", "note": "the spearhead's staging area: the column forms up here off the road in from the south"},
+    {"id": "stage_w", "c": [-14900, 6600], "half": [620, 1500], "edge": "west", "note": "the landing's staging area: up from the beachhead (off-map west) along the old south river bed"}
+   ],
+   "artillery": [
+    {"id": "arty_s1", "c": [-4200, 13600], "half": [300, 110], "guns": 6},
+    {"id": "arty_s2", "c": [0, 13800], "half": [300, 110], "guns": 6},
+    {"id": "arty_s3", "c": [4200, 13600], "half": [300, 110], "guns": 6},
+    {"id": "arty_w1", "c": [-13300, 9600], "half": [110, 300], "guns": 6},
+    {"id": "arty_w2", "c": [-13400, 1200], "half": [110, 300], "guns": 6}
+   ],
+   "firebases": [
+    {"id": "fb_s1", "c": [-6600, 10600], "r": 170},
+    {"id": "fb_s2", "c": [-2200, 10100], "r": 150},
+    {"id": "fb_s3", "c": [2600, 10200], "r": 150},
+    {"id": "fb_s4", "c": [7000, 10700], "r": 170},
+    {"id": "fb_w1", "c": [-11300, 7200], "r": 150},
+    {"id": "fb_w2", "c": [-11000, 1600], "r": 150}
+   ],
+   "lines": [
+    {"id": "line_s", "pts": [[-10000, 12000], [-5200, 11500], [0, 11300], [5200, 11500], [10000, 12000]], "note": "the army's line: a berm with a ditch in front (north, toward the Hive)"},
+    {"id": "line_w", "pts": [[-12300, -1800], [-11900, 2900], [-12000, 9200]], "note": "the landing's line"}
+   ],
+   "ring": {"r": 6300, "note": "stage (a)'s objective: the perimeter ring (it follows the second bench's riser, 6.3 km out): take it and hold it so the descent can go in", "pts": [[-6300, 0], [-4455, 4455], [0, 6300], [4455, 4455], [6300, 0]]},
+   "seal": ["g10", "g12", "g05", "g07", "g08"],
+   "entry": "g05",
+   "entry_alt": "g02",
+   "lasers": ["laser_2", "laser_3", "laser_4", "laser_5", "laser_6"]
+  },
+  "wrecks": {"seed": 98, "fields": [
+   {"name": "where the last counter-offensive broke, 7-8 km south", "a": [-5200, 8600], "b": [4800, 7200], "w": 700, "clusters": 9, "tsf": 110, "tank": 150},
+   {"name": "the assault on gate g05", "c": [-900, 5300], "r": 500, "tsf": 16, "tank": 6},
+   {"name": "the few who reached the crater rim", "a": [-700, 2050], "b": [1300, 1950], "w": 160, "tsf": 12, "tank": 0},
+   {"name": "the west approach, along the south river bed", "a": [-14000, 3600], "b": [-6500, 5100], "w": 500, "clusters": 5, "tsf": 20, "tank": 40}
+  ]}
+ },
+ "waypoints": {
+  "start_1": {"x": 0.0, "z": 14600.0, "role": "start", "yaw": 0.0, "ground": true, "note": "the south edge, 14.6 km out, in the spearhead's staging area: the debug preview's run in"},
+  "start_2": {"x": -14700.0, "z": 5600.0, "role": "start", "yaw": 90.0, "ground": true, "note": "the west edge: the landing variant, off the west staging area by the old south river bed"},
+  "extract_1": {"x": 1500.0, "z": 15200.0, "role": "extract"},
+  "front_1": {"x": -4000.0, "z": 12600.0, "role": "front", "yaw": 0.0, "line": "the assault's start line", "note": "provisional (the sortie system wants a front): where an offensive would form up, south"},
+  "front_2": {"x": 0.0, "z": 12300.0, "role": "front", "yaw": 0.0, "line": "the assault's start line"},
+  "front_3": {"x": 4000.0, "z": 12600.0, "role": "front", "yaw": 0.0, "line": "the assault's start line"},
+  "laser_1": {"x": 0.0, "z": -1900.0, "role": "laser", "note": "provisional Laser-class sites: the crater rim and the apron"},
+  "laser_2": {"x": 1650.0, "z": 950.0, "role": "laser"},
+  "laser_3": {"x": -1650.0, "z": 950.0, "role": "laser"},
+  "laser_4": {"x": 3200.0, "z": 3600.0, "role": "laser"},
+  "laser_5": {"x": -3400.0, "z": 3300.0, "role": "laser"},
+  "laser_6": {"x": 2600.0, "z": 3900.0, "role": "laser", "note": "the south apron, over the old river bed"},
+  "monument": {"x": 0.0, "z": 0.0, "note": "the monument's centre"}
+ }
+}

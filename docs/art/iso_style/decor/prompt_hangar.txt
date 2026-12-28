@@ -1,0 +1,15 @@
+A sprite sheet of DECORATIONS for a giant-robot HANGAR and a rec room of a military base in a pixel-art video game, each item drawn flat, straight-on (face-on on a wall, or straight down from above for the floor items), on a plain flat pure magenta #FF00FF background, items well apart (at least 40 px of magenta between any two), nothing touching the image edges, no shadows on the background.
+
+Draw these 10 items in two rows of five, each centred in its own fifth of the row:
+1. a huge segmented steel roller shutter hangar door, closed, horizontal ribbed slats in weathered grey-blue steel, a thick yellow-and-black hazard striped frame round it, a small red warning light at the top (taller than wide, about 6 wide by 7 tall)
+2. a wall-mounted industrial floodlight on a steel bracket, a bright warm lens
+3. a tool pegboard with spanners, hammers and cables hanging on it
+4. a grey electrical fuse box with a hazard sticker and conduits going up
+5. a tall vertical bundle of thick pipes and conduits with valves (tall and narrow)
+6. a yellow-and-black diagonal hazard chevron band (long and thin, horizontal)
+7. TOP VIEW: a big painted floor marking: a yellow arrow chevron on concrete, no background (just the paint)
+8. TOP VIEW: a dark oil stain splash (just the stain)
+9. TOP VIEW: a worn rectangular rug with a woven geometric pattern in warm red, cream and navy, fringed ends (wider than tall)
+10. a framed movie poster of a giant robot fighting monsters (no readable words)
+
+Style: crisp pixel art in a 90s anime military look matching the attached room image: chunky clean pixels, a thin dark outline round each item, hard cel shading in 3-4 flat tones, no gradients, no blur, no text.

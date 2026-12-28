@@ -1,0 +1,92 @@
+{
+ "_doc": "AFTER-ACTION (scripts/after_action.gd, docs/sortie_modules.md 'After-action'): when the last human pilot dies in a SORTIE (never a story with a scripted ending), the rest of the sortie is resolved from the real state at that moment: per living AI wingman a KIA roll (and a cause) or the withdrawal, and whether the flight broke off or pressed on and still finished the objective (rare, hard). Deterministic from the sortie seed and the moment (AfterAction.resolve is pure: the same snapshot and seed always give the same result). Every number here is a probability or an addition to one; risk = clamp(sum, min, max). Hard and fair: losing a pilot breaks the flight; deep in BETA country it is grim, near the line most get out.",
+ "stage_depth": {
+  "_doc": "How deep in BETA country each stage of a sortie is (0 = our side of the line, 1 = in the nest). Non-story sorties: 'kill' while the objective's Laser-class live, else 'exit'.",
+  "start": 0.0, "front": 0.2, "push": 0.6, "find": 0.7, "arty": 0.7, "kill": 0.9, "exit": 0.5, "extra": 0.25, "rtb": 0.1, "_default": 0.5
+ },
+ "beyond_line": ["push", "find", "arty", "kill", "exit", "extra"],
+ "kia": {
+  "_doc": "One wingman's chance of not making it back. hull: x (1 - the machine's mean part health). fuel: x the shortfall of propellant against the run to the line. ammo: x (1 - rounds left). density: x min(BETA within density_r / density_full, 1). lasers: x the objective's Laser-class still alive (share) x the stage depth, the withdrawal flies under their sky. veteran: x min(sorties / veteran_full, 1) (Zero wing count as zero_sorties). cascade: per wingman already lost in this resolution (taken in order, the most exposed first). alone: the last one left. leaderless: slot 01 is gone (no AI lead to bring them out).",
+  "base": 0.05,
+  "depth": 0.25,
+  "depth_km": 0.03,
+  "depth_km_cap": 0.15,
+  "hull": 0.35,
+  "jump_lost": 0.4,
+  "downed": 0.3,
+  "pinned": 0.45,
+  "latched_each": 0.05,
+  "latched_cap": 0.35,
+  "ejected": 0.3,
+  "ejected_depth": 0.6,
+  "self_destruct_armed": 1.0,
+  "fuel": 0.35,
+  "ammo": 0.1,
+  "density": 0.22,
+  "density_r": 350.0,
+  "density_full": 60,
+  "inside_formation": 0.12,
+  "destroyer_each": 0.03,
+  "destroyer_cap": 0.12,
+  "lasers": 0.15,
+  "tier": {"hard": 0.0, "harder": 0.04, "brutal": 0.08},
+  "veteran": -0.1,
+  "veteran_full": 12,
+  "zero_sorties": 15,
+  "cascade": 0.06,
+  "alone": 0.08,
+  "leaderless": 0.05,
+  "min": 0.03,
+  "max": 0.97
+ },
+ "fair": {
+  "_doc": "THE FAIRER ROLL (the Developer 2026-12-16: 'fairer roll with chance for kills'); the player's flight only, Flight 2 keeps its own odds (recruitment's resolve). scale: x the summed risk. class: added for the pilot's CLASS. cascade: in place of kia's. max: in place of kia's, but a self-destruct already armed keeps kia's. kills: each wingman's last stand: a roll between [lo, hi] for the class x the contact (contact_min .. 1 by the BETA round them against density_full; pressing on: press_contact at least; nobody near and not pressing on: none) x the rounds left x downed_k if down or pinned x kia_k [lo, hi] if they die; nothing once out of the machine. rounds: rounds fired a kill; accuracy: the share that hit.",
+  "scale": 0.7,
+  "cascade": 0.03,
+  "max": 0.85,
+  "class": {"ROOKIE": 0.0, "PILOT": -0.04, "VETERAN": -0.09, "ACE": -0.14, "KENSEI": -0.2},
+  "kills": {
+   "class": {"ROOKIE": [3, 18], "PILOT": [6, 30], "VETERAN": [12, 50], "ACE": [20, 80], "KENSEI": [35, 120]},
+   "contact_min": 0.25,
+   "press_contact": 0.8,
+   "downed_k": 0.4,
+   "kia_k": [0.35, 0.9],
+   "rounds": [8, 15],
+   "accuracy": [0.4, 0.65]
+  }
+ },
+ "press": {
+  "_doc": "Does the flight press on to finish the objective without you? Only before it's done. chance[stage] x (1 - Laser-class left share)^lasers_pow x (wingmen / 3) x (1 - fuel_short) (anyone at bingo: no). Pressing adds 'risk' to every wingman's KIA chance. Then the objective falls if anyone survives and a roll under success_base + success_per_survivor x survivors, x (1 - left share)^success_lasers_pow, capped at success_max.",
+  "chance": {"kill": 0.45, "arty": 0.12, "find": 0.06},
+  "lasers_pow": 1.0,
+  "risk": 0.12,
+  "success_base": 0.1,
+  "success_per_survivor": 0.15,
+  "success_lasers_pow": 1.5,
+  "success_max": 0.75
+ },
+ "causes": {
+  "_doc": "The KIA's cause (the labels are scripts/death_cause.gd's: CRUSHED by Grappler / Destroyer-class, DEVOURED by Tank / Soldier-class, else OVERRUN), weighted by what was around them. Each: base + the factors (lasers: the objective's Laser-class alive share x depth; density: as kia; downed: downed / pinned; latched: per Tank-class on the hull; destroyers: per Destroyer near; fuel: the propellant shortfall; jump_lost; needs lasers: never rolled once no Laser-class is alive on the map). The scream: the dying pilot's own line for that cause (Zero wing: theirs; generated pilots: their bark category), else CP calls them and gets nothing.",
+  "LASER STRIKE": {"base": 0.15, "lasers": 2.5, "needs": "lasers", "scream": "lasered"},
+  "OVERRUN": {"base": 0.2, "density": 0.35, "scream": "panic"},
+  "DEVOURED: TANK-CLASS": {"base": 0.2, "density": 0.35, "latched": 0.25, "scream": "panic"},
+  "DEVOURED: SOLDIER-CLASS": {"base": 0.1, "density": 0.2, "downed": 0.3, "scream": "breached"},
+  "CRUSHED: GRAPPLER-CLASS": {"base": 0.1, "density": 0.1, "downed": 0.4, "scream": "panic"},
+  "BREACHED": {"base": 0.05, "downed": 3.0, "latched": 0.35, "scream": "breached"},
+  "CRUSHED: DESTROYER-CLASS": {"base": 0.05, "destroyers": 0.4, "scream": ""},
+  "OUT OF PROPELLANT": {"base": 0.0, "fuel": 3.0, "scream": "panic"},
+  "JUMP UNIT LOST": {"base": 0.0, "jump_lost": 2.0, "scream": "panic"},
+  "SELF-DESTRUCT": {"base": 0.04, "downed": 0.6, "latched": 0.1, "scream": "sd"}
+ },
+ "ejected_cause": "EATEN ALIVE",
+ "ejected_scream": "eaten",
+ "scream_share": 0.6,
+ "present": {
+  "_doc": "Seconds: the sequence starts this long after the death (SIGNAL LOST and CP's call first), a line waits at most wait_max for the radio, gap between beats, the debrief tail after the last line.",
+  "start": 6.0,
+  "wait_max": 9.0,
+  "gap": 0.6,
+  "kia_gap": 1.4,
+  "tail": 3.5
+ }
+}

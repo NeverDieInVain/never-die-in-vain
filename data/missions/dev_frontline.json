@@ -1,0 +1,152 @@
+{
+ "id": "dev_frontline",
+ "dev": true,
+ "name": "DEV: FRONT LINE",
+ "name_ja": "開発：前線",
+ "difficulty": "-",
+ "difficulty_name": "TEST",
+ "simulation": false,
+ "order": 99,
+ "category": "sortie",
+ "description": "Dev showcase for the front-line defences (scripts/defences.gd): a two-row trench line across the Kitayama valley north of Minamida, with bunkers, gun emplacements, mortars, rockets and a garrison, holding against BETA waves. Your TSF stands behind the line. Run: --mission=dev_frontline --auto=standstill --solo",
+ "zone": "kitayama",
+ "start": {
+  "x": 700.0,
+  "z": 6950.0,
+  "yaw": 0.0,
+  "ground": true
+ },
+ "weather": "clear",
+ "steps": [
+  "HOLD"
+ ],
+ "formations": [
+  {
+   "wx": 760.0,
+   "z": 6330.0,
+   "rx": 540.0,
+   "rz": 120.0,
+   "count": 420,
+   "assault": true,
+   "assault_speed": 15.0,
+   "mix": {
+    "tank": 0.5,
+    "warrior": 0.44,
+    "grappler": 0.06
+   }
+  },
+  {
+   "wx": 560.0,
+   "z": 5650.0,
+   "rx": 620.0,
+   "rz": 160.0,
+   "count": 650,
+   "assault": true,
+   "assault_speed": 15.0,
+   "assault_delay": 12.0,
+   "mix": {
+    "tank": 0.5,
+    "warrior": 0.35,
+    "grappler": 0.1,
+    "destroyer": 0.05
+   }
+  },
+  {
+   "wx": 900.0,
+   "z": 5000.0,
+   "rx": 720.0,
+   "rz": 200.0,
+   "count": 900,
+   "assault": true,
+   "assault_speed": 14.0,
+   "assault_delay": 35.0,
+   "mix": {
+    "tank": 0.5,
+    "warrior": 0.33,
+    "grappler": 0.11,
+    "destroyer": 0.06
+   }
+  }
+ ],
+ "defences": {
+  "seed": 7,
+  "garrison": "full",
+  "lines": [
+   {
+    "line": [
+     [
+      -430,
+      6890
+     ],
+     [
+      100,
+      6800
+     ],
+     [
+      700,
+      6830
+     ],
+     [
+      1300,
+      6770
+     ],
+     [
+      1950,
+      6840
+     ]
+    ],
+    "front": [
+     0,
+     -1
+    ],
+    "depth": 2,
+    "row_gap": 70,
+    "comm_every": 230,
+    "bunkers": 4,
+    "pillboxes": 2,
+    "ammo": 2,
+    "searchlights": 600,
+    "guns": [
+     {
+      "type": "hmg",
+      "count": 10
+     },
+     {
+      "type": "autocannon",
+      "count": 5
+     },
+     {
+      "type": "heavy",
+      "count": 2
+     },
+     {
+      "type": "mortar",
+      "count": 6
+     },
+     {
+      "type": "rockets",
+      "count": 2
+     }
+    ]
+   }
+  ],
+  "positions": [
+   {
+    "prefab": "strongpoint",
+    "at": [
+     2050,
+     6650
+    ],
+    "facing": 0
+   },
+   {
+    "prefab": "heavy_battery",
+    "at": [
+     300,
+     7150
+    ],
+    "facing": 0
+   }
+  ]
+ }
+}

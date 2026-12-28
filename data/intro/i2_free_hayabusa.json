@@ -1,0 +1,49 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_free_hayabusa. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "hayabusa",
+   "en": "You came! Good, because I promised to tell you who to be scared of. Kogarashi's loud, Shirasagi's mean, and Shigure's quiet until she isn't. But mostly, it's me.",
+   "ja": "来たね！ よし、誰を怖がるべきか教える約束だったもんね。小枯はうるさい、白鷺は意地悪、時雨は静かだけど油断できない。でも一番怖いのは、私。",
+   "vo": "i2_free_hayabusa_01",
+   "say": "来たね！ よし、誰を怖がるべきか教える約束だったもんね。こがらしはうるさい、しらさぎは意地悪、しぐれは静かだけど油断できない。でも一番怖いのは、私。"
+  },
+  {
+   "who": "hayabusa",
+   "en": "And this one's real, so listen. Kogarashi always comes round the east side. Always. Don't tell her I told you, it's the only edge I've got.",
+   "ja": "で、これは本当の話だから聞いて。小枯は絶対に東から回ってくる。絶対。私が言ったって内緒ね、これしか切り札ないんだから。",
+   "vo": "i2_free_hayabusa_02",
+   "say": "で、これは本当の話だから聞いて。こがらしは絶対に東から回ってくる。絶対。私が言ったって内緒ね、これしか切り札ないんだから。"
+  },
+  {
+   "choice": [
+    {
+     "en": "Why are you telling me?",
+     "then": [
+      {
+       "who": "hayabusa",
+       "en": "Because you're on my team, and I hate cleaning pods.",
+       "ja": "同じチームだし、私、ポッド掃除が大嫌いだから。",
+       "vo": "i2_free_hayabusa_r_01"
+      }
+     ],
+     "ja": "なんで教えてくれるの？",
+     "vo": "i2_me_09"
+    },
+    {
+     "en": "You're not that scary.",
+     "then": [
+      {
+       "who": "hayabusa",
+       "en": "Oh, I like you. That's going to make this so much funnier.",
+       "ja": "へえ、気に入った。これでもっと面白くなるね。",
+       "vo": "i2_free_hayabusa_r_02"
+      }
+     ],
+     "ja": "そんなに怖くないけど。",
+     "vo": "i2_me_10"
+    }
+   ]
+  }
+ ]
+}

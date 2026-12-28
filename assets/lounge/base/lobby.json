@@ -1,0 +1,921 @@
+{
+ "room": "lobby",
+ "name": "THE LOBBY",
+ "plan": "base",
+ "floor": [
+  [
+   0.0,
+   0.0,
+   1500.0,
+   1000.0
+  ]
+ ],
+ "props": [
+  {
+   "label": "PILASTER",
+   "rect": [
+    0.0,
+    0.0,
+    40.0,
+    20.0
+   ],
+   "coll": null
+  },
+  {
+   "label": "PILASTER",
+   "rect": [
+    1460.0,
+    0.0,
+    40.0,
+    20.0
+   ],
+   "coll": null
+  },
+  {
+   "label": "BOARD",
+   "rect": [
+    240.0,
+    0.0,
+    357.0,
+    34.0
+   ],
+   "coll": [
+    246.0,
+    6.0,
+    345.0,
+    22.0
+   ]
+  },
+  {
+   "label": "WATCH",
+   "rect": [
+    383.0,
+    40.0,
+    70.0,
+    50.0
+   ],
+   "coll": [
+    389.0,
+    46.0,
+    58.0,
+    38.0
+   ]
+  },
+  {
+   "label": "plant",
+   "rect": [
+    578.0,
+    30.0,
+    44.0,
+    44.0
+   ],
+   "coll": [
+    584.0,
+    36.0,
+    32.0,
+    32.0
+   ]
+  },
+  {
+   "label": "plant",
+   "rect": [
+    902.0,
+    30.0,
+    44.0,
+    44.0
+   ],
+   "coll": [
+    908.0,
+    36.0,
+    32.0,
+    32.0
+   ]
+  },
+  {
+   "label": "ARCHIVE",
+   "rect": [
+    965.0,
+    0.0,
+    260.0,
+    74.0
+   ],
+   "coll": [
+    971.0,
+    6.0,
+    248.0,
+    62.0
+   ]
+  },
+  {
+   "label": "CLOCK",
+   "rect": [
+    1065.0,
+    0.0,
+    60.0,
+    30.0
+   ],
+   "coll": null
+  },
+  {
+   "label": "JUKEBOX",
+   "rect": [
+    1255.0,
+    0.0,
+    64.0,
+    56.0
+   ],
+   "coll": [
+    1261.0,
+    6.0,
+    52.0,
+    44.0
+   ]
+  },
+  {
+   "label": "PEEPMASTER",
+   "rect": [
+    1345.0,
+    0.0,
+    100.0,
+    70.0
+   ],
+   "coll": [
+    1351.0,
+    6.0,
+    88.0,
+    58.0
+   ]
+  },
+  {
+   "label": "MESS TABLE",
+   "rect": [
+    620.0,
+    380.0,
+    260.0,
+    260.0
+   ],
+   "coll": [
+    626.0,
+    386.0,
+    248.0,
+    248.0
+   ]
+  },
+  {
+   "label": "TV",
+   "rect": [
+    40.0,
+    620.0,
+    50.0,
+    220.0
+   ],
+   "coll": [
+    46.0,
+    626.0,
+    38.0,
+    208.0
+   ]
+  },
+  {
+   "label": "coffee table",
+   "rect": [
+    170.0,
+    690.0,
+    140.0,
+    70.0
+   ],
+   "coll": [
+    176.0,
+    696.0,
+    128.0,
+    58.0
+   ]
+  },
+  {
+   "label": "sofa",
+   "rect": [
+    150.0,
+    575.0,
+    180.0,
+    72.0
+   ],
+   "coll": [
+    156.0,
+    581.0,
+    168.0,
+    60.0
+   ]
+  },
+  {
+   "label": "sofa",
+   "rect": [
+    334.0,
+    650.0,
+    72.0,
+    180.0
+   ],
+   "coll": [
+    340.0,
+    656.0,
+    60.0,
+    168.0
+   ]
+  },
+  {
+   "label": "FOUNTAIN",
+   "rect": [
+    50.0,
+    300.0,
+    40.0,
+    50.0
+   ],
+   "coll": [
+    56.0,
+    306.0,
+    28.0,
+    38.0
+   ]
+  },
+  {
+   "label": "POOL",
+   "rect": [
+    1130.0,
+    580.0,
+    240.0,
+    130.0
+   ],
+   "coll": [
+    1136.0,
+    586.0,
+    228.0,
+    118.0
+   ]
+  },
+  {
+   "label": "bench",
+   "rect": [
+    950.0,
+    955.0,
+    240.0,
+    40.0
+   ],
+   "coll": [
+    956.0,
+    961.0,
+    228.0,
+    28.0
+   ]
+  },
+  {
+   "label": "DUFFEL",
+   "rect": [
+    1210.0,
+    930.0,
+    55.0,
+    35.0
+   ],
+   "coll": null
+  },
+  {
+   "label": "plant",
+   "rect": [
+    40.0,
+    945.0,
+    50.0,
+    50.0
+   ],
+   "coll": [
+    46.0,
+    951.0,
+    38.0,
+    38.0
+   ]
+  },
+  {
+   "label": "plant",
+   "rect": [
+    1430.0,
+    945.0,
+    50.0,
+    50.0
+   ],
+   "coll": [
+    1436.0,
+    951.0,
+    38.0,
+    38.0
+   ]
+  },
+  {
+   "label": "VENT",
+   "rect": [
+    470.0,
+    230.0,
+    50.0,
+    30.0
+   ],
+   "coll": null
+  },
+  {
+   "label": "VENT",
+   "rect": [
+    1000.0,
+    300.0,
+    50.0,
+    30.0
+   ],
+   "coll": null
+  },
+  {
+   "label": "VENT",
+   "rect": [
+    480.0,
+    900.0,
+    50.0,
+    30.0
+   ],
+   "coll": null
+  },
+  {
+   "label": "VENT",
+   "rect": [
+    1330.0,
+    880.0,
+    50.0,
+    30.0
+   ],
+   "coll": null
+  },
+  {
+   "label": "BIN",
+   "rect": [
+    1235.0,
+    30.0,
+    30.0,
+    30.0
+   ],
+   "coll": null
+  },
+  {
+   "label": "BIN",
+   "rect": [
+    430.0,
+    840.0,
+    30.0,
+    30.0
+   ],
+   "coll": null
+  },
+  {
+   "label": "SUPPLY CRATES",
+   "rect": [
+    1360.0,
+    900.0,
+    100.0,
+    50.0
+   ],
+   "coll": [
+    1366.0,
+    906.0,
+    88.0,
+    38.0
+   ]
+  },
+  {
+   "label": "RADIO",
+   "rect": [
+    478.0,
+    50.0,
+    48.0,
+    28.0
+   ],
+   "coll": [
+    480.0,
+    52.0,
+    44.0,
+    24.0
+   ]
+  }
+ ],
+ "seats": [
+  {
+   "at": [
+    1035,
+    105
+   ],
+   "face": 0.0,
+   "group": "computer",
+   "approach": null
+  },
+  {
+   "at": [
+    685,
+    350
+   ],
+   "face": 3.141593,
+   "group": "cards",
+   "approach": null
+  },
+  {
+   "at": [
+    685,
+    670
+   ],
+   "face": 0.0,
+   "group": "cards",
+   "approach": null
+  },
+  {
+   "at": [
+    815,
+    350
+   ],
+   "face": 3.141593,
+   "group": "cards",
+   "approach": null
+  },
+  {
+   "at": [
+    815,
+    670
+   ],
+   "face": 0.0,
+   "group": "cards",
+   "approach": null
+  },
+  {
+   "at": [
+    590,
+    445
+   ],
+   "face": -1.570796,
+   "group": "cards",
+   "approach": null
+  },
+  {
+   "at": [
+    910,
+    445
+   ],
+   "face": 1.570796,
+   "group": "cards",
+   "approach": null
+  },
+  {
+   "at": [
+    590,
+    575
+   ],
+   "face": -1.570796,
+   "group": "cards",
+   "approach": null
+  },
+  {
+   "at": [
+    910,
+    575
+   ],
+   "face": 1.570796,
+   "group": "cards",
+   "approach": null
+  },
+  {
+   "at": [
+    195,
+    605
+   ],
+   "face": 3.141593,
+   "group": "tv",
+   "approach": null
+  },
+  {
+   "at": [
+    240,
+    605
+   ],
+   "face": 3.141593,
+   "group": "tv",
+   "approach": null
+  },
+  {
+   "at": [
+    285,
+    605
+   ],
+   "face": 3.141593,
+   "group": "tv",
+   "approach": null
+  },
+  {
+   "at": [
+    365,
+    695
+   ],
+   "face": 1.570796,
+   "group": "tv",
+   "approach": null
+  },
+  {
+   "at": [
+    365,
+    740
+   ],
+   "face": 1.570796,
+   "group": "tv",
+   "approach": null
+  },
+  {
+   "at": [
+    365,
+    785
+   ],
+   "face": 1.570796,
+   "group": "tv",
+   "approach": null
+  },
+  {
+   "at": [
+    980,
+    975
+   ],
+   "face": 0.0,
+   "group": "ready",
+   "approach": null
+  },
+  {
+   "at": [
+    1040,
+    975
+   ],
+   "face": 0.0,
+   "group": "ready",
+   "approach": null
+  },
+  {
+   "at": [
+    1100,
+    975
+   ],
+   "face": 0.0,
+   "group": "ready",
+   "approach": null
+  },
+  {
+   "at": [
+    1160,
+    975
+   ],
+   "face": 0.0,
+   "group": "ready",
+   "approach": null
+  }
+ ],
+ "stands": [
+  {
+   "at": [
+    1090,
+    645
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1410,
+    645
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1190,
+    540
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1310,
+    540
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1190,
+    750
+   ],
+   "kind": "pool"
+  },
+  {
+   "at": [
+    1310,
+    750
+   ],
+   "kind": "pool"
+  }
+ ],
+ "uses": [
+  {
+   "at": [
+    320,
+    120
+   ],
+   "label": "BOARD",
+   "kind": "use"
+  },
+  {
+   "at": [
+    418,
+    140
+   ],
+   "label": "WATCH",
+   "kind": "use"
+  },
+  {
+   "at": [
+    1035,
+    150
+   ],
+   "label": "ARCHIVE",
+   "kind": "use"
+  },
+  {
+   "at": [
+    1287,
+    120
+   ],
+   "label": "JUKEBOX",
+   "kind": "use"
+  },
+  {
+   "at": [
+    1395,
+    135
+   ],
+   "label": "PEEPMASTER",
+   "kind": "use"
+  }
+ ],
+ "doors": [
+  {
+   "id": "briefing",
+   "label": "BRIEFING",
+   "side": "N",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": null,
+   "gate": [
+    648.0,
+    -90.0,
+    224.0,
+    120.0
+   ],
+   "trigger": [
+    608.0,
+    -130.0,
+    304.0,
+    200.0
+   ],
+   "heavy": false,
+   "to": "briefing",
+   "to_door": "lounge"
+  },
+  {
+   "id": "hall",
+   "label": "HALL OF HEROES",
+   "side": "N",
+   "kind": "front",
+   "dir": [
+    0,
+    -1
+   ],
+   "face": null,
+   "gate": [
+    38.0,
+    -90.0,
+    144.0,
+    120.0
+   ],
+   "trigger": [
+    -2.0,
+    -130.0,
+    224.0,
+    200.0
+   ],
+   "heavy": false,
+   "to": "hall",
+   "to_door": "lounge"
+  },
+  {
+   "id": "offices",
+   "label": "BASE CORRIDOR",
+   "side": "E",
+   "kind": "front",
+   "dir": [
+    1,
+    0
+   ],
+   "face": null,
+   "gate": [
+    1470.0,
+    28.0,
+    120.0,
+    184.0
+   ],
+   "trigger": [
+    1430.0,
+    -12.0,
+    200.0,
+    264.0
+   ],
+   "heavy": false,
+   "to": "offices",
+   "to_door": "lounge"
+  },
+  {
+   "id": "galley",
+   "label": "GALLEY",
+   "side": "E",
+   "kind": "front",
+   "dir": [
+    1,
+    0
+   ],
+   "face": null,
+   "gate": [
+    1470.0,
+    363.0,
+    120.0,
+    164.0
+   ],
+   "trigger": [
+    1430.0,
+    323.0,
+    200.0,
+    244.0
+   ],
+   "heavy": false,
+   "to": "galley",
+   "to_door": "lounge"
+  },
+  {
+   "id": "entrance",
+   "label": "MAIN ENTRANCE",
+   "side": "E",
+   "kind": "front",
+   "dir": [
+    1,
+    0
+   ],
+   "face": null,
+   "gate": [
+    1470.0,
+    723.0,
+    120.0,
+    204.0
+   ],
+   "trigger": [
+    1430.0,
+    683.0,
+    200.0,
+    284.0
+   ],
+   "heavy": false,
+   "to": "entrance",
+   "to_door": "lounge"
+  },
+  {
+   "id": "quarters",
+   "label": "QUARTERS",
+   "side": "W",
+   "kind": "front",
+   "dir": [
+    -1,
+    0
+   ],
+   "face": null,
+   "gate": [
+    -90.0,
+    68.0,
+    120.0,
+    164.0
+   ],
+   "trigger": [
+    -130.0,
+    28.0,
+    200.0,
+    244.0
+   ],
+   "heavy": false,
+   "to": "quarters",
+   "to_door": "lounge"
+  },
+  {
+   "id": "hangar",
+   "label": "HANGAR",
+   "side": "S",
+   "kind": "front",
+   "dir": [
+    0,
+    1
+   ],
+   "face": null,
+   "gate": [
+    648.0,
+    970.0,
+    224.0,
+    120.0
+   ],
+   "trigger": [
+    608.0,
+    930.0,
+    304.0,
+    200.0
+   ],
+   "heavy": false,
+   "to": "hangar",
+   "to_door": "lounge"
+  }
+ ],
+ "spawns": [
+  [
+   960,
+   800
+  ],
+  [
+   1030,
+   800
+  ],
+  [
+   1100,
+   800
+  ],
+  [
+   1170,
+   800
+  ],
+  [
+   960,
+   870
+  ],
+  [
+   1030,
+   870
+  ],
+  [
+   1100,
+   870
+  ],
+  [
+   1170,
+   870
+  ]
+ ],
+ "keep_clear": [
+  {
+   "rect": [
+    1030,
+    490,
+    440,
+    310
+   ],
+   "label": "POOL: CUE ROOM"
+  }
+ ],
+ "points": {
+  "cards": [
+   750,
+   510
+  ],
+  "ticker": [
+   1130,
+   -384.0
+  ]
+ },
+ "tv_at": [
+  120,
+  730
+ ],
+ "image": [
+  -40.0,
+  -300.0,
+  1580.0,
+  1340.0
+ ],
+ "tex": "res://assets/lounge/base/blank.png",
+ "routes": {
+  "kurenai": [
+   [
+    1400,
+    120
+   ],
+   [
+    800,
+    140
+   ]
+  ]
+ }
+}

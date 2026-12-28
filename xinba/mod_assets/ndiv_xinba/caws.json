@@ -1,0 +1,26 @@
+{
+  "id": "caws",
+  "name": "CAWS 20×70",
+  "price": 2000,
+  "desc": "Slugs · 12 + 2 mags · Soldier 1 hit, Tank 2 hits · Model by delanke stuke",
+  "model": "caws",
+  "muzzle": [
+    0.0,
+    0.085426,
+    0.612249
+  ],
+  "dmg": 1.5,
+  "stun": 1.0,
+  "mag": 12,
+  "spares": 2,
+  "cool": 0.42,
+  "reload": 2.4,
+  "spread": 0.85,
+  "climb": 2.8,
+  "kick": 2.0,
+  "range": 75.0,
+  "sound": "ar_single",
+  "pitch": 0.8,
+  "db": 1.0,
+  "model_credit": "delanke stuke"
+}

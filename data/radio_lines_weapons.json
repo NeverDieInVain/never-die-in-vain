@@ -1,0 +1,84 @@
+{
+  "_doc": "The flight lead's WEAPONS HOLD / WEAPONS FREE calls (scripts/weapons_order.gd). Same format as radio_lines.json 'lines'; radio.gd and the voice tools merge this file in. Each is a CALL to 'flight' (the flight's own name, the mission's player_wing: 'Zero, weapons free!'), one per lead voice: 01 (Kagari: ZERO, and TAKA in LASERJAGD), S1 (Tachibana) and S5 (Kurosawa, acting lead) for HOTARU, KU (Kurenai) for ZERO, ME (you, leading) for every wing. A generated lead says the pool's 'engage' stand-in for free (pilot_pool.json map) and nothing for hold (the HUD shows it). Recording: node tools/voice/callsigns.mjs bodies --prefix weapons_; callsign clips per wing: node tools/voice/callsigns.mjs clips --wing ZERO --needed weapons_ (and --wing TAKA --voice 01, --wing HOTARU --voice S1 / S5, --wing TAKA / HOTARU --needed weapons_ for the ME voices). Weapons free: high-energy combat delivery, never calm. Weapons hold: calm and firm, it is said on the pad before anything has happened (the Developer 2026-11-19: 'taka and sonars lines are a bit TOO urgent now, weve only started the mission and things are relatively calm').",
+  "lines": {
+    "weapons_free_01": {
+      "speaker": "01",
+      "tags": "[shouting] [commanding] [fierce]",
+      "ja": "兵器使用自由！撃ちまくれ！",
+      "en": "weapons free! Light them up!",
+      "to": "flight", "self_id": false, "body": "gen", "intensity": "urgent"
+    },
+    "weapons_hold_01": {
+      "speaker": "01",
+      "tags": "[calm] [commanding] [firm]",
+      "ja": "射撃待て！命令あるまで撃つな！",
+      "v4_say": "射撃待て。命令あるまで撃つな。",
+      "en": "weapons hold! Nobody fires till I say!",
+      "to": "flight", "self_id": false, "body": "gen", "intensity": "calm"
+    },
+    "weapons_free_s1": {
+      "v4_tag": "[commanding]",
+      "speaker": "S1",
+      "tags": "[commanding] [sharp] [energetic] [shouting]",
+      "ja": "兵器使用自由！撃って、撃ちまくって！",
+      "en": "weapons free! Fire, fire everything!",
+      "to": "flight", "self_id": false, "body": "gen", "intensity": "urgent"
+    },
+    "weapons_hold_s1": {
+      "v4_tag": "[firm]",
+      "speaker": "S1",
+      "tags": "[calm] [commanding] [firm]",
+      "ja": "射撃待て！私の合図まで撃たないで！",
+      "v4_say": "射撃待て。私の合図まで撃たないで。",
+      "en": "weapons hold! Don't fire until my signal!",
+      "to": "flight", "self_id": false, "body": "gen", "intensity": "calm"
+    },
+    "weapons_free_s5": {
+      "speaker": "S5",
+      "tags": "[shouting] [commanding] [intense]",
+      "ja": "兵器使用自由！一匹残らず叩き落とせ！",
+      "en": "weapons free! Drop every last one of them!",
+      "to": "flight", "self_id": false, "body": "gen", "intensity": "urgent"
+    },
+    "weapons_hold_s5": {
+      "speaker": "S5",
+      "tags": "[calm] [commanding] [firm]",
+      "ja": "射撃待て！まだだ、まだ撃つな！",
+      "v4_say": "射撃待て。まだだ、まだ撃つな。",
+      "en": "weapons hold! Not yet, don't shoot yet!",
+      "to": "flight", "self_id": false, "body": "gen", "intensity": "calm"
+    },
+    "weapons_free_ku": {
+      "v4_tag": "[firm]", "v4_loud": false,
+      "speaker": "KU",
+      "tags": "[shouting] [commanding] [fierce]",
+      "ja": "兵器使用自由！好きなだけ食らわせてやれ！",
+      "en": "weapons free! Give them everything you've got!",
+      "to": "flight", "self_id": false, "body": "gen", "intensity": "urgent"
+    },
+    "weapons_hold_ku": {
+      "v4_tag": "[firm]", "v4_loud": false,
+      "speaker": "KU",
+      "tags": "[calm] [commanding] [firm]",
+      "ja": "射撃待て！私が言うまで指一本動かすな！",
+      "v4_say": "射撃待て。私が言うまで指一本動かすな。",
+      "en": "weapons hold! Not one finger on the trigger till I say!",
+      "to": "flight", "self_id": false, "body": "gen", "intensity": "calm"
+    },
+    "weapons_free_me": {
+      "speaker": "ME",
+      "tags": "[shouting] [commanding] [urgent]",
+      "ja": "兵器使用自由！撃て、撃てぇっ！",
+      "en": "weapons free! Fire, fire!",
+      "to": "flight", "self_id": false, "body": "gen", "intensity": "urgent"
+    },
+    "weapons_hold_me": {
+      "speaker": "ME",
+      "tags": "[calm] [commanding] [firm]",
+      "ja": "射撃待て！合図するまで撃つな！",
+      "v4_say": "射撃待て。合図するまで撃つな。",
+      "en": "weapons hold! Hold until my call!",
+      "to": "flight", "self_id": false, "body": "gen", "intensity": "calm"
+    }
+  }
+}

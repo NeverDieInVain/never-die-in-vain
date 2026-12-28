@@ -1,0 +1,625 @@
+{
+ "edited": true,
+ "frame": "model space: X its right, Y up, -Z its front; rot_deg the joint's own (local) turn",
+ "hands": {
+  "left": "gun",
+  "right": "empty"
+ },
+ "joints": {
+  "arml": {
+   "changed": false,
+   "end_model_pos": [
+    -3.85,
+    13.17,
+    0.16
+   ],
+   "game_pos": [
+    -3.71,
+    3.7,
+    0.92
+   ],
+   "game_rot_deg": [
+    5.83,
+    -0.34,
+    -2.88
+   ],
+   "model_pos": [
+    -3.74,
+    15.19,
+    0.4
+   ],
+   "name": "SHOULDER (ITS LEFT)",
+   "pos": [
+    -3.71,
+    3.7,
+    0.92
+   ],
+   "rot_deg": [
+    5.83,
+    -0.34,
+    -2.88
+   ]
+  },
+  "armr": {
+   "changed": false,
+   "end_model_pos": [
+    4.29,
+    13.24,
+    0.37
+   ],
+   "game_pos": [
+    3.71,
+    3.7,
+    0.92
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    17.31
+   ],
+   "model_pos": [
+    3.68,
+    15.19,
+    0.4
+   ],
+   "name": "SHOULDER (ITS RIGHT)",
+   "pos": [
+    3.71,
+    3.7,
+    0.92
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    17.31
+   ]
+  },
+  "footl": {
+   "changed": false,
+   "end_model_pos": [
+    -4.25,
+    1.27,
+    -2.01
+   ],
+   "game_pos": [
+    0.0,
+    -5.28,
+    0.0
+   ],
+   "game_rot_deg": [
+    0.1,
+    0.0,
+    13.85
+   ],
+   "model_pos": [
+    -3.97,
+    1.27,
+    0.18
+   ],
+   "name": "ANKLE (ITS LEFT)",
+   "pos": [
+    0.0,
+    -5.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.1,
+    0.0,
+    13.85
+   ]
+  },
+  "footr": {
+   "changed": false,
+   "end_model_pos": [
+    4.3,
+    1.28,
+    -1.67
+   ],
+   "game_pos": [
+    0.0,
+    -5.28,
+    0.0
+   ],
+   "game_rot_deg": [
+    1.34,
+    0.0,
+    -14.15
+   ],
+   "model_pos": [
+    3.91,
+    1.28,
+    0.5
+   ],
+   "name": "ANKLE (ITS RIGHT)",
+   "pos": [
+    0.0,
+    -5.28,
+    0.0
+   ],
+   "rot_deg": [
+    1.34,
+    0.0,
+    -14.15
+   ]
+  },
+  "forel": {
+   "changed": false,
+   "end_model_pos": [
+    -2.95,
+    13.17,
+    -3.43
+   ],
+   "game_pos": [
+    0.0,
+    -2.04,
+    0.0
+   ],
+   "game_rot_deg": [
+    83.17,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    -3.85,
+    13.17,
+    0.16
+   ],
+   "name": "ELBOW (ITS LEFT)",
+   "pos": [
+    0.0,
+    -2.04,
+    0.0
+   ],
+   "rot_deg": [
+    83.17,
+    0.0,
+    0.0
+   ]
+  },
+  "forer": {
+   "changed": false,
+   "end_model_pos": [
+    5.37,
+    9.81,
+    -0.48
+   ],
+   "game_pos": [
+    0.0,
+    -2.04,
+    0.0
+   ],
+   "game_rot_deg": [
+    12.41,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    4.29,
+    13.24,
+    0.37
+   ],
+   "name": "ELBOW (ITS RIGHT)",
+   "pos": [
+    0.0,
+    -2.04,
+    0.0
+   ],
+   "rot_deg": [
+    12.41,
+    0.0,
+    0.0
+   ]
+  },
+  "gunl": {
+   "changed": true,
+   "end_model_pos": [
+    -2.79,
+    13.16,
+    -4.67
+   ],
+   "game_pos": [
+    -0.04,
+    -0.11,
+    -0.94
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    -2.79,
+    13.16,
+    -4.67
+   ],
+   "name": "GUN (ITS LEFT)",
+   "pos": [
+    0.16,
+    -0.01,
+    -1.24
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "handl": {
+   "changed": true,
+   "end_model_pos": [
+    -2.95,
+    11.57,
+    -3.43
+   ],
+   "game_pos": [
+    0.0,
+    -3.69,
+    0.0
+   ],
+   "game_rot_deg": [
+    -90.0,
+    2.86,
+    0.0
+   ],
+   "model_pos": [
+    -2.95,
+    13.17,
+    -3.43
+   ],
+   "name": "WRIST (ITS LEFT)",
+   "pos": [
+    0.9,
+    -3.59,
+    -0.04
+   ],
+   "rot_deg": [
+    -90.0,
+    2.86,
+    0.0
+   ]
+  },
+  "handr": {
+   "changed": false,
+   "end_model_pos": [
+    5.37,
+    8.21,
+    -0.48
+   ],
+   "game_pos": [
+    0.0,
+    -3.69,
+    0.0
+   ],
+   "game_rot_deg": [
+    -13.36,
+    0.31,
+    -17.38
+   ],
+   "model_pos": [
+    5.37,
+    9.81,
+    -0.48
+   ],
+   "name": "WRIST (ITS RIGHT)",
+   "pos": [
+    0.0,
+    -3.69,
+    0.0
+   ],
+   "rot_deg": [
+    -13.36,
+    0.31,
+    -17.38
+   ]
+  },
+  "head": {
+   "changed": false,
+   "end_model_pos": [
+    -0.03,
+    17.49,
+    0.14
+   ],
+   "game_pos": [
+    0.0,
+    4.0,
+    0.68
+   ],
+   "game_rot_deg": [
+    -2.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    -0.03,
+    15.49,
+    0.17
+   ],
+   "name": "HEAD",
+   "pos": [
+    0.0,
+    4.0,
+    0.68
+   ],
+   "rot_deg": [
+    -2.0,
+    0.0,
+    0.0
+   ]
+  },
+  "hips": {
+   "changed": false,
+   "end_model_pos": [
+    -0.03,
+    11.5,
+    -0.58
+   ],
+   "game_pos": [
+    -0.03,
+    10.34,
+    0.0
+   ],
+   "game_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    -0.03,
+    10.34,
+    0.0
+   ],
+   "name": "HIPS",
+   "pos": [
+    -0.03,
+    10.34,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "shinl": {
+   "changed": false,
+   "end_model_pos": [
+    -3.97,
+    1.27,
+    0.18
+   ],
+   "game_pos": [
+    0.0,
+    -4.06,
+    0.0
+   ],
+   "game_rot_deg": [
+    -1.69,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    -2.72,
+    6.4,
+    0.01
+   ],
+   "name": "KNEE (ITS LEFT)",
+   "pos": [
+    0.0,
+    -4.06,
+    0.0
+   ],
+   "rot_deg": [
+    -1.69,
+    0.0,
+    0.0
+   ]
+  },
+  "shinr": {
+   "changed": false,
+   "end_model_pos": [
+    3.91,
+    1.28,
+    0.5
+   ],
+   "game_pos": [
+    0.0,
+    -4.06,
+    0.0
+   ],
+   "game_rot_deg": [
+    -1.69,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    2.66,
+    6.4,
+    0.15
+   ],
+   "name": "KNEE (ITS RIGHT)",
+   "pos": [
+    0.0,
+    -4.06,
+    0.0
+   ],
+   "rot_deg": [
+    -1.69,
+    0.0,
+    0.0
+   ]
+  },
+  "thighl": {
+   "changed": false,
+   "end_model_pos": [
+    -2.72,
+    6.4,
+    0.01
+   ],
+   "game_pos": [
+    -1.71,
+    0.0,
+    0.0
+   ],
+   "game_rot_deg": [
+    1.6,
+    7.0,
+    -13.85
+   ],
+   "model_pos": [
+    -1.74,
+    10.34,
+    0.0
+   ],
+   "name": "HIP (ITS LEFT)",
+   "pos": [
+    -1.71,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    1.6,
+    7.0,
+    -13.85
+   ]
+  },
+  "thighr": {
+   "changed": false,
+   "end_model_pos": [
+    2.66,
+    6.4,
+    0.15
+   ],
+   "game_pos": [
+    1.71,
+    0.0,
+    0.0
+   ],
+   "game_rot_deg": [
+    0.35,
+    -10.0,
+    14.15
+   ],
+   "model_pos": [
+    1.68,
+    10.34,
+    0.0
+   ],
+   "name": "HIP (ITS RIGHT)",
+   "pos": [
+    1.71,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.35,
+    -10.0,
+    14.15
+   ]
+  },
+  "torso": {
+   "changed": false,
+   "end_model_pos": [
+    -0.03,
+    15.49,
+    0.17
+   ],
+   "game_pos": [
+    0.0,
+    1.16,
+    -0.58
+   ],
+   "game_rot_deg": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "model_pos": [
+    -0.03,
+    11.5,
+    -0.58
+   ],
+   "name": "WAIST",
+   "pos": [
+    0.0,
+    1.16,
+    -0.58
+   ],
+   "rot_deg": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "unitl": {
+   "changed": false,
+   "end_model_pos": [
+    -4.11,
+    8.34,
+    2.7
+   ],
+   "game_pos": [
+    -3.88,
+    0.17,
+    1.5
+   ],
+   "game_rot_deg": [
+    60.65,
+    -9.73,
+    -8.5
+   ],
+   "model_pos": [
+    -3.91,
+    10.52,
+    1.5
+   ],
+   "name": "JUMP UNIT (ITS LEFT)",
+   "pos": [
+    -3.88,
+    0.17,
+    1.5
+   ],
+   "rot_deg": [
+    60.65,
+    -9.73,
+    -8.5
+   ]
+  },
+  "unitr": {
+   "changed": false,
+   "end_model_pos": [
+    4.05,
+    8.34,
+    2.7
+   ],
+   "game_pos": [
+    3.88,
+    0.17,
+    1.5
+   ],
+   "game_rot_deg": [
+    60.65,
+    9.73,
+    8.5
+   ],
+   "model_pos": [
+    3.85,
+    10.52,
+    1.5
+   ],
+   "name": "JUMP UNIT (ITS RIGHT)",
+   "pos": [
+    3.88,
+    0.17,
+    1.5
+   ],
+   "rot_deg": [
+    60.65,
+    9.73,
+    8.5
+   ]
+  }
+ },
+ "mech": "f4",
+ "mech_name": "TYPE-77 GEKISHIN (F-4J)",
+ "note": "testing, need to edit pose s tudio some more"
+}

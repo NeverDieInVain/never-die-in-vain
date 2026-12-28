@@ -1,0 +1,144 @@
+{
+ "stage": "start",
+ "id": "farp",
+ "name": "FORWARD FARP",
+ "about": "Stage 1, THE WAY UP: from the FARP by the south road, the short run up the south road to the city, low; no BETA south of it. The north stream is already on its way in (the director's \"early\").",
+ "intro": "boot",
+ "service": {
+  "kind": "farp"
+ },
+ "entry": {
+  "mode": "ground"
+ },
+ "exit": {
+  "mode": "noe",
+  "at": "role:city.gate"
+ },
+ "facts": [
+  {
+   "en": "START: {farp_name}",
+   "ja": "出撃：十川前進補給点",
+   "when": "brief"
+  }
+ ],
+ "points": {
+  "start": "role:start.farp",
+  "start_heading": "role:city.gate",
+  "home": "role:start.pad"
+ },
+ "briefing": [
+  {
+   "title": "LAUNCH - {farp_name}",
+   "chip": 0,
+   "cam": {
+    "fit": [
+     "role:start.farp",
+     "role:city.c"
+    ],
+    "pad": 1200
+   },
+   "do": [
+    {
+     "t": "route",
+     "id": "deploy",
+     "pts": [
+      "role:start.farp",
+      "role:city.gate",
+      "role:city.crossing"
+     ],
+     "flight": 4,
+     "label": "UP THE SOUTH ROAD",
+     "label_at": 1,
+     "secs": 2.5,
+     "keep": true
+    }
+   ],
+   "en": "You launch from the FARP on the south road, a few minutes short of the city. There are no BETA between here and there.",
+   "ja": "南の街道沿いの前進補給点から発進する。市街まではすぐだ。途中にBETAはいない。",
+   "secs": 6.5
+  }
+ ],
+ "beats": [
+  {
+   "id": "start_farp",
+   "objective": "STAND BY TO LAUNCH",
+   "key": "WAIT FOR TAKA-1",
+   "waypoint": "role:city.gate",
+   "pilot": "wait",
+   "lead": {
+    "mode": "hold",
+    "to": "start"
+   },
+   "cues": [
+    [
+     4.2,
+     "say",
+     "st_in_cp_launch"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_in_01_launch"
+    ],
+    [
+     "+0.2",
+     "say",
+     "me_copy"
+    ],
+    [
+     "+0.3",
+     "park",
+     false
+    ]
+   ],
+   "until": {
+    "cues": 0.4,
+    "t": 40.0
+   },
+   "next": "start_farp_go"
+  },
+  {
+   "id": "start_farp_go",
+   "objective": "GO NORTH TO KUNIHARA",
+   "key": "FOLLOW TAKA-1 - UP THE SOUTH ROAD",
+   "waypoint": "role:city.gate",
+   "pilot": "follow",
+   "director": "early",
+   "start": "start",
+   "start_heading": "start_heading",
+   "lead": {
+    "mode": "plan",
+    "to": "role:city.gate",
+    "speed": 145.0,
+    "agl": 16.0,
+    "end": "through"
+   },
+   "cues": [
+    [
+     0.0,
+     "park",
+     false
+    ],
+    [
+     3.0,
+     "say",
+     "st_in_02_city"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_in_03_city"
+    ],
+    [
+     "+0.8",
+     "say",
+     "st_in_01_ceiling"
+    ]
+   ],
+   "until": {
+    "arrive": 450.0
+   },
+   "next": "@next"
+  }
+ ]
+}

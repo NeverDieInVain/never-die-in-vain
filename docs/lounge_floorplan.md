@@ -1,0 +1,210 @@
+# Lobby floorplan: back to the original hub (planning draft, 2026-10-14)
+
+> **Restored 2026-10-16** (the Developer: "revert to the original chibi lobby build for now"). The original hub is
+> the game's default lobby again, exactly as it was at `bc723e4a` (before the continuous lobby, `8ae44da4`): its
+> rooms are layout data for the lobby build's system, `assets/lounge/hub/<room>.json`, written by
+> `python tools/lobby_hub_export.py` from the old `lounge.gd` numbers verbatim, on the original art
+> (`hub.png`, `quarters.png`, `washroom.png`, `bedroom.png` at 0.6, `office.png`, `briefing.png`, `hangar.png`,
+> `hall.png`). Read by `scripts/lobby_layout.gd` (`LobbyLayout.variant()`: `hub`).
+>
+> * Kept as before: the mess table (12 chairs; BETA-BASH from any of them), the sofa corner (seats 12-16), the
+>   MISSION BOARD and its ticker, MISSION WATCH in the nook west of the board, the ARCHIVE, the jukebox in the NE
+>   nook (the lobby music picker), the PEEPMASTER on the east wall, the free east mat; the five exits; the quarters
+>   corridor (bedrooms 01-08 with claim / occupied / sealed doors, benches, the WARDROBE, the side doors to the
+>   washroom and back to the hub); the washroom (4 showers, 3 locking stalls, basins, bench; the game's "showers"
+>   area); the old bedroom, office, briefing room, hangar and hall. Roster seats `[3,10,12,16,5,9,4,8]`, Zero wing
+>   on the north row (0-2), the Hotaru cast's old places, Kurenai's old route (out of the C.O. door, round the
+>   table, in at BRIEFING), the 8 arrival points.
+> * Absent (the lobby build's only): the TV view, the CRT terminal, the pool table (PoolGame parked), the ready
+>   bench, the sliding rim doors and MAIN ENTRANCE, the composed art and its tall-prop atlas, the floating E prompt.
+> * The lobby build (H3c) is kept whole: `--lobby=h3c` (or `[display] lobby = "h3c"` in the settings file) runs it.
+>   Both ends of an online game must run the same lobby: NET_PROTOCOL 45, `Version.wire` carries `lobby` and the
+>   host refuses the other one.
+> * Tests: `--lounge-test-lobby` and `--lounge-test-walk` run on whichever lobby is up (QA: the hub by default,
+>   `lounge-lobby-h3c` / `lounge-walk-h3c` / `lobby_net_h3c` for the lobby build); `tools/lobby_mp_test.sh` (LOBBY=h3c
+>   for the build); the pool tests run `--lobby=h3c`. Screenshots: `docs/media/lobby_restore/` (`--lounge-test-lobbyshots`).
+
+> **The Developer's fix list, 2026-10-16** (NET_PROTOCOL 47; screenshots before/after: `docs/media/lobby_hub_fixes/`).
+> The art is edited in place from the originals (`assets/lounge/orig/*_orig.png`) by `python tools/lobby_hub_art.py`,
+> on the numbers in `tools/lobby_hub_export.py` (each change marked "FIX n" there), so art, collision, nav and seats
+> stay in step. Sprites new for it were generated once in hub.png's style (`tools/lobby_art_src/sprites.py`).
+>
+> 1. The jukebox and the PEEPMASTER at the hub's scale and muted style (`assets/lounge/hub_props/`); the quarters'
+>    WARDROBE likewise.
+> 2. The C.O. door's face is its painted leaf only. Before, the face took in the frame and the wall, so the open door
+>    dragged them with it.
+> 3. A side-on TV on the sofa corner's west wall (118,642 24x88). The armchair's two seats face it and are the TV seats:
+>    sitting there fades the TV view up.
+> 4. The QUARTERS door's face and doorway sit on its painted leaf, centred on its seam.
+> 5. The pool table (the lobby build's sprite at 0.55) on the east mat at 1134,604 132x72, with six cue spots and its
+>    cue room kept clear (84 px walkways, checked by the lobby test). PoolGame works on the hub.
+> 6. The mess table is 2 x 2 x 2 x 2, made from its own pixels with one chair pitch taken out each way:
+>    * seats 0-7 are the BETA-BASH table, 8-10 the sofa, 11-12 the armchair;
+>    * the roster sits at `[3, 8, 12, 9, 6]` and Zero wing at 0-2;
+>    * the memorial flower stays on the table.
+> 7. A faded painted insignia on the floor before BRIEFING (no collision).
+> 8. The quarters corridor is less uniform: varied sconces, lockers, an east-end sitting nook (seats 4-5), a crowded
+>    notice board, touches by the doors. The eight bedrooms are eight rooms (bedroom.json `variants`; the even ones
+>    are mirrored).
+> 9. and 10. The hangar's partition is gone (its end posts stay as bollards). The TSF terminal stands on its own desk
+>    east of the stair head.
+> 11. The HALL OF HEROES plate is above its door.
+> 12. The PEEPMASTER stands in the NE nook (formed properly, walkable). The jukebox is on the east wall by the pool table.
+> 13. The east door is OFFICES and leads to the OFFICES corridor (area code 8): the CLASSROOM (area 9: 8 desk seats,
+>     4 computers that open the CRT terminal, the big screen paged from the lectern), a locked STORES and the C.O.
+>     OFFICE. Kurenai walks office -> corridor -> hub -> briefing.
+
+Plan image: `docs/lounge_floorplan.png` (vector: `docs/lounge_floorplan.svg`), regenerated by
+`python tools/lounge_floorplan.py` (add `--collision` to overlay the code's block rects).
+Nothing in the game was changed. All coordinates are game world px (hub.png, 1536 x 1024; a pilot's
+footprint is R 14 = 28 px; walking 150 px/s, running 270).
+
+Sources: `hub.png` (measured; the plan was checked by overlaying it on the art), `scripts/lounge.gd`
+MAPS["lounge"] as it is now and as it was at `8ae44da4^` (the pre-continuous-lobby hub),
+`scripts/lounge_lobby.gd`, `scripts/lounge_fixtures.gd`, `lounge_roster.gd`, `lounge_captain.gd`,
+`lounge_cast.gd`. The hub's coordinates were never moved by lobby v1 or v2 (v2 kept them verbatim),
+so the hub block of `lounge.gd` is already the plan; what must change is everything around it.
+
+## The hub in numbers
+
+* Floor (walk rects): `Rect2(300,190,920,610)` plus `Rect2(115,500,1310,300)`: a cross, 920 wide at the
+  top, 1310 wide in the lower arm; y 190..800.
+* Exits: BRIEFING (north), QUARTERS (west alcove), C.O. OFFICE (east alcove), HALL OF HEROES (south-west),
+  HANGAR (open stairs, south centre).
+* 17 seats (indices 0-16: they must keep these indices, `LoungeRoster`/`LoungeCast` rely on them).
+* 8 arrival points (by slot).
+* Free floor: the east mat, x 1050..1425, y 400..800 (about 370 x 400), nothing on it.
+
+## Item list
+
+### Doors (MAPS["lounge"]["doors"])
+
+| Id | Label | Leads to | Painted door (face) | Doorway (gate) | Walk through |
+|---|---|---|---|---|---|
+| briefing | BRIEFING | briefing room | 716,92 114x84 | 726,110 94x85 | north |
+| quarters | QUARTERS | quarters corridor (bedrooms 01-08, benches, WARDROBE, washroom side door) | 152,401 92x96 | 162,430 72x75 | north |
+| office | C.O. OFFICE | Captain Kurenai's office | 1302,401 90x96 | 1311,430 72x75 | north |
+| hall | HALL OF HEROES | Hall of Heroes (wall of names) | 333,830 120x90 | 348,795 90x75 | south |
+| hangar | HANGAR (stairs, no leaf) | hangar (your TSF, paint terminal) | none (stairs 668,775 200x110) | 680,800 175x95 | south |
+
+Only `briefing` is in `MAPS["lounge"]` today (the rest come from LoungeLobby v2); the other four are verbatim from `8ae44da4^`.
+
+### Furniture (the code's block rects; art-measured outlines are on the plan)
+
+| Piece | Block rect / position |
+|---|---|
+| Mess table + 12 chairs | block 610,350 315x320 (table top 652,403 233x209) |
+| Sofa | 190,550 190x85 |
+| Coffee table | 220,645 120x90 |
+| Armchair | 372,610 66x145 |
+| Mission board console (desk under the wall map) | 395,225 118x72 (wall map painted at 340,118 245x137) |
+| ARCHIVE desk (+ shelf, chair) | 945,120 200x140 |
+| Plants flanking BRIEFING | 600,120 55x100 and 880,120 55x100 |
+| MISSION WATCH nook | 232,190 54x58 (`WATCH` = 262,244) |
+| Painted only (not blocking in code): plants (110,482) (110,760) (1255,470) (1385,768) (545,905); wall lamps; vents; the NE supply crate | see plan |
+
+### Interactables kept in the hub
+
+| What | Use point | Prompt today |
+|---|---|---|
+| MISSION BOARD | 455,320 | configure and prime the sortie |
+| MISSION WATCH console | 280,278 (terminal feet 262,244) | follow a sortie in progress |
+| ARCHIVE terminal | 1045,292 | lore and the pilot's manual |
+| BETA-BASH cards | 706,446 (reach -25), or from any table seat 0-11 | `bb.prompt_text()` |
+| PEEPMASTER vending machine | feet 1372,700, use at 1310,700 (block 1320,654 104x50) | vend a drink, peep out a snack |
+| Seats 0-16 | see below | sit down |
+| Captain Kurenai (talk) | she is in her office or at the briefing podium; in the hub only while walking | talk |
+| Roster pilots, Zero wing, cast | sit in the seats below; the cast walk hub waypoints around (530,335) (760,300) (950,330) (975,610) (1150,390) etc. | talk |
+
+Behind the doors (unchanged areas, listed on the plan): briefing seats 8, projector podium (1135,352);
+office desk (752,318), sofa seats; hall wall of names (770,540) + bench; hangar terminal (1035,925),
+bay (770,575); bedroom desk (498,360 at 0.6 scale). Quarters corridor: WARDROBE feet (162,838), use
+point (162,764), bedroom doors at x = 190 346 507 672 833 997 1157 1322, benches (255,795) (315,795)
+(978,797) (1038,797).
+
+### Seats (floor under the hips; facing as the game stores it)
+
+Mess table, north row y 404: x 696, 771, 841 (0-2); west column x 637: y 466, 531, 595 (3-5); east
+column x 899: same y (6-8); south row y 645: x 696, 771, 841 (9-11). Sofa corner: sofa y 622 x 237, 287,
+337 (12-14); armchair x 396 y 676, 734 (15-16).
+
+### Arrival points
+
+(770,300) (700,320) (840,320) (500,450) (1000,450) (480,700) (1050,700) (770,720).
+
+## Kept / moved / proposed / parked
+
+**Kept as they were (hub coordinates unchanged):** the whole floor and walls, all five exits, the mess
+table and 12 chairs, the sofa corner and its 5 seats, MISSION BOARD, MISSION WATCH, ARCHIVE desk,
+BETA-BASH cards, BRIEFING door area, spawns.
+
+**Restored (not on the hub art, but before 8ae44da4 they existed as their own areas):**
+the QUARTERS corridor (bedrooms 01-08 + claim/sealed doors, benches, WARDROBE, a side door to the old
+washroom) and the PEEPMASTER at the east wall (1372,700). Everything else behind a door (briefing,
+office, hall, hangar, bedroom) is untouched by the lobby work.
+
+**Proposed (teal on the plan):**
+
+* WARDROBE terminal in the NE wall nook beside the ARCHIVE: feet about (1252,292), use at (1232,327), over the painted
+  supply crate (the jukebox stood here before 8ae44da4). It was added after the hub (it lived in the
+  quarters corridor at (162,838), and in lobby v2 in the barracks): the two options are the corridor
+  (as it was) or this nook, so cosmetics are one step from the mess table. Either way it needs one.
+* The free east mat is left empty on purpose: the first place to put a future extra.
+
+**Parked (not on the plan):** pool table, dance floor, jukebox, TV unit and rec couch (seats 28-30),
+rec armchair (31), darts, the STAR GUARDIAN '86 arcade cabinet, cue rack, kitchen run and breakfast bar
+(seats 32-34), the bath block (5 showers, 4 locking stalls, basins and mirror, soaking tub, 3 wash
+stools: seats 21-27), the old washroom, the classroom (old lecture hall: 15 desks/seats 35-49, lectern
+and big screen, 3 ARCHIVE lore terminals), the west corridor, the barracks spine, the captain's
+corridor, the STORES door, and the v1/v2 machinery (`lobby.png`, `lobby_v2.json`, LoungeLobby zones and
+camera regions, LoungeNav JUMP links, LoungeFixtures, DanceFloor, PoolGame, LectureProjector). The
+scripts can stay in the repo unplaced; a parked item that is later re-homed in the hub only needs a
+spot on the east mat.
+
+## Gameplay-critical flags
+
+1. **Quarters and bedrooms.** Claiming a room, the nameplates and the sealed memorial rooms for the
+   dead (the permadeath record) are reached through the barracks in v2 (`LoungeLobby.bed_at`,
+   zone "barracks"). `AREAS` and NET_PROTOCOL 25 removed the "quarters" / "washroom" area codes. The
+   hub needs the quarters area (and the bedroom's return door) restored from `8ae44da4^`.
+2. **Roster seating.** `LoungeRoster.SEATS = [3,10,12,16,29,33,5,37,9,31,4,8,34,46]`: 29, 31, 33, 34,
+   37, 46 are couch, armchair, bar and classroom seats. With 17 hub seats the roster shows 8 of 14 (plus
+   the 3 Zero wing on seats 0-2), and `lounge_lobby_test.gd` asserts a roster pilot on seat 29.
+   Decide whether the sofa corner (12-16) absorbs them or the list shrinks.
+3. **Captain Kurenai's route.** `lounge_captain.gd` TO_BRIEF "lounge" leg starts at (2690,531): the v2
+   captain's corridor. The hub leg (1346,470) ... (772,135) from the C.O. door must come back; the
+   cast's hub waypoints are already in hub coordinates and are fine.
+4. **Network.** Another coordinate move and area-code change needs NET_PROTOCOL 42 (an older peer would
+   put pilots in walls). Seat values 1000+ (shower) and 1100+ (stall), -10-move (dancing), and the
+   lounge messages `proj`, `pl_*`, `dnpc` have nothing to do; receivers should ignore them quietly.
+   BETA-BASH (`bb_*`) is at the mess table and survives.
+5. **Jukebox is the only lobby music picker** (`_open_jukebox`, the Developer's tracks; battle tracks
+   rotate in missions regardless). Parked = no way to choose lobby music unless it returns. The
+   `jukeboxer` card in `data/beta_bash.json` only references it in flavour text.
+6. **bug_note.gd** snapshots props by name: `tsf_console, watch_console, wardrobe_prop, jukebox,
+   cards_prop, peepmaster`; the list must follow whatever is placed.
+7. **Tests and scripts** that assume v2: `scripts/lounge_lobby_test.gd`, `tools/lobby_mp_test.sh`,
+   `tools/dance_mp_test.sh`, `tools/pool_test.sh`; `lounge.gd` hub tests (board, seat, archive, door
+   walks) should still hold since the coordinates are the same.
+8. **Text:** `reward_strip.gd` says "Wear it: the WARDROBE terminal, in the barracks".
+9. **Not affected:** story beats (the FIREFLIES prologue and story missions do not reference lobby
+   rooms; the Hotaru cast, Zero wing and wingmate cutscenes use the briefing room and hub seats/waypoints),
+   the Hall of Heroes, the hangar and TSF terminal, mission board, ARCHIVE lore (the classroom's three lore terminals
+   open the same panel), BETA-BASH.
+
+## Open questions for the Developer
+
+1. Quarters: restore the old quarters corridor as its own area behind the QUARTERS door (bedrooms,
+   claim/memorial doors, benches, side door), as before 8ae44da4? And does the old washroom (showers,
+   stalls, mirror) come back with it, or stay parked?
+2. WARDROBE terminal: keep it in the quarters corridor, or put it in the hub at the NE nook (proposed),
+   or both?
+3. Jukebox: it was in the hub (NE nook) before v1 but is on your parked list. Park it, or give it the NE
+   nook / the east mat so the music picker survives?
+4. PEEPMASTER: it was in the hub (east wall, 1372,700). Keep it there?
+5. Roster seating: 8 visible roster pilots at most today with only the hub's seats. Fine, or should the
+   east mat get a small seating spot (the first reserved extra)?
+6. Which extra goes on the east mat first (pool table scaled to 0.6 fits), or leave it empty?
+7. NET_PROTOCOL 42 acceptable (breaks old peers)?
+8. Art: the hub art needs nothing new for this plan except the optional WARDROBE sprite in the NE nook;
+   confirm future props are top-down in the hub's style.

@@ -1,0 +1,81 @@
+{
+ "_doc": "Trailer v12 drop scream in Japanese, round 2 (scream_v12_build.py; docs/trailer_plan_v12.md).",
+ "voices": {},
+ "lines": [
+  {
+   "id": "scream12ja2_ace_ute_s",
+   "who": "Ace (the frog ace)",
+   "voice": "Ace (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting] [furious] [battle cry]",
+   "say": "全機、撃てぇぇぇーーっ！",
+   "ja": "全機、撃てぇぇぇーーっ！",
+   "takes": 6
+  },
+  {
+   "id": "scream12ja2_ace_ute_k",
+   "who": "Ace (the frog ace)",
+   "voice": "Ace (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [commanding]",
+   "say": "ぜんきっ！ うてぇぇぇぇーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇーーっ！",
+   "takes": 6
+  },
+  {
+   "id": "scream12ja2_ace_shageki_s",
+   "who": "Ace (the frog ace)",
+   "voice": "Ace (Designed)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting] [furious] [battle cry]",
+   "say": "全機、射撃開始ーーっ！",
+   "ja": "全機、射撃開始ーーっ！",
+   "takes": 3
+  },
+  {
+   "id": "scream12ja2_hq_ute_k",
+   "who": "Col. Kuze",
+   "voice": "Kuze (Masafumi)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [commanding]",
+   "say": "ぜんきっ！ うてぇぇぇぇーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇーーっ！",
+   "takes": 4
+  },
+  {
+   "id": "scream12ja2_ln_ute_k",
+   "who": "the Nakamura Line's officer",
+   "voice": "Army (Ryusei)",
+   "chain": "clean",
+   "lang": "ja",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.7
+   },
+   "tags": "[shouting at full force] [commanding]",
+   "say": "ぜんきっ！ うてぇぇぇぇーーっ！",
+   "ja": "ぜんきっ！ うてぇぇぇぇーーっ！",
+   "takes": 4
+  }
+ ]
+}

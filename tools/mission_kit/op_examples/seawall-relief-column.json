@@ -1,0 +1,27 @@
+{
+	"format": "ndiv.variant.1",
+	"title": "THE SEAWALL: RELIEF COLUMN",
+	"base": "seawall",
+	"zone": "seawall",
+	"grade": "B",
+	"seed": "fresh",
+	"changes": {
+		"breach": false,
+		"hold_s": 1200,
+		"endless": true,
+		"lasers": false,
+		"forts": false,
+		"place": {
+			"add": {
+				"relief": {"kind": "ally", "type": "mbt", "at": [0, -8300], "count": 10, "orders": "hold", "from": [300, -6800], "reserve": true}
+			}
+		},
+		"events": [
+			{"id": "relief_coming", "when": {"reached": "town_hold", "t": 180}, "do": [["say", "cp_op_armour_coming"]]},
+			{"id": "relief_in", "after": ["relief_coming"], "when": {"t": 10}, "do": [["ally_spawn", "op_relief"]]},
+			{"id": "relief_close", "after": ["relief_in"], "when": {"t": 100}, "do": [["say", "cp_op_armour_arrived"]]},
+			{"id": "shiomi_nishi", "when": {"enter": {"who": "beta", "at": [-2600, -5300], "r": 420}}, "do": [["say", "cp_op_objective_lost"], ["lose"]]},
+			{"id": "shiomi_minami", "when": {"enter": {"who": "beta", "at": [500, -4700], "r": 380}}, "do": [["say", "cp_op_objective_lost"], ["lose"]]}
+		]
+	}
+}

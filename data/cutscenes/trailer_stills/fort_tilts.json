@@ -1,0 +1,87 @@
+{
+ "title": "TRAILER STILL fort_tilts",
+ "about": "the Fort-class lurching, its legs gone on one side",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "f1",
+   "kind": "fort",
+   "mid": 32,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 180,
+     "roll": -14
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0.2,
+   "do": "sever",
+   "actor": "f1",
+   "leg": 0
+  },
+  {
+   "t": 0.2,
+   "do": "sever",
+   "actor": "f1",
+   "leg": 1
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    60,
+    8,
+    70
+   ],
+   "look": [
+    0,
+    25,
+    0
+   ],
+   "fov": 46,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    60,
+    8,
+    70
+   ],
+   "look": [
+    0,
+    25,
+    0
+   ],
+   "fov": 46,
+   "roll": 0
+  }
+ ]
+}

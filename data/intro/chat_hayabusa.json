@@ -1,0 +1,63 @@
+{
+ "_doc": "The intro (scripts/intro.gd): chat_hayabusa. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "who": "hayabusa",
+   "en": "Cards! You play cards? Kogarashi cheats, so you'll be on my side.",
+   "ja": "トランプ！　できる？　こがらしはズルするから、あんたは私の味方ね。",
+   "vo": "in_chat_hayabusa_01"
+  },
+  {
+   "who": "kogarashi",
+   "en": "I do not cheat! I count. Counting is a skill. Mechanics count things. Bolts. Cards. Your money.",
+   "ja": "ズルしてない！　数えてるだけ！　数えるのは技術なの。整備士はなんでも数えるんだよ。ボルトとか、カードとか、あんたのお金とか。",
+   "vo": "in_chat_hayabusa_02"
+  },
+  {
+   "who": "hayabusa",
+   "en": "See? She admits it.",
+   "ja": "ほら、認めた。",
+   "vo": "in_chat_hayabusa_03"
+  },
+  {
+   "who": "kogarashi",
+   "en": "By the way, your trainer's left knee actuator has been sticking. I told the crew. They hit it with a wrench and said it was fine. If it clunks on landing, that's the knee, not you.",
+   "ja": "そうだ、あんたの訓練機、左膝のアクチュエーターが引っかかってる。整備班に言ったら、レンチで叩いて『大丈夫』だって。着地でガコンっていったら、それは膝のせい。あんたのせいじゃないから。",
+   "vo": "in_chat_hayabusa_04"
+  },
+  {
+   "choice": [
+    {
+     "en": "Thanks. I'll keep it in mind.",
+     "ja": "ありがとう。覚えておく。",
+     "then": [
+      {
+       "who": "kogarashi",
+       "en": "See, this one's polite. I like this one. You can stay.",
+       "ja": "ほら、この子は礼儀正しい。気に入った。いていいよ。",
+       "vo": "in_chat_hayabusa_05"
+      }
+     ]
+    },
+    {
+     "en": "So it does pull to the left.",
+     "ja": "じゃあ、やっぱり左に流れるんだ。",
+     "then": [
+      {
+       "who": "hayabusa",
+       "en": "Don't you start!",
+       "ja": "あんたまで言わないで！",
+       "vo": "in_chat_hayabusa_06"
+      },
+      {
+       "who": "kogarashi",
+       "en": "Ha! Tsukikage was right!",
+       "ja": "はは！　つきかげの言う通りじゃん！",
+       "vo": "in_chat_hayabusa_07"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

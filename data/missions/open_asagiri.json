@@ -1,0 +1,24 @@
+{
+ "id": "open_asagiri",
+ "name": "ASAGIRI BASIN",
+ "description": "Start at FARP Mizuho, on the west side of the basin. No BETA, no objectives.",
+ "category": "sortie",
+ "operation_only": true,
+ "open_map": true,
+ "order": 99,
+ "simulation": false,
+ "difficulty": "B",
+ "difficulty_name": "HARD",
+ "sortie": "open_map",
+ "zone": "asagiri",
+ "zone_defences": false,
+ "front_lines": [],
+ "player_wing": "TAKA",
+ "params": [
+  [
+   "SECTOR",
+   "Sakura to Toge"
+  ]
+ ],
+ "board_art": "res://assets/board/open_asagiri.png"
+}

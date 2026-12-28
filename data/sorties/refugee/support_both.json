@@ -1,0 +1,210 @@
+{
+ "stage": "support",
+ "id": "both",
+ "name": "ARMY AND GUNS",
+ "about": "An armoured company holds the outskirts (tanks, IFVs) and a battery behind the line answers fire missions.",
+ "threat": 0,
+ "weight": {
+  "D": 4,
+  "C": 3,
+  "B": 2,
+  "A": 1,
+  "S": 0
+ },
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any"
+ },
+ "facts": [
+  {
+   "en": "SUPPORT: ARMY + ARTILLERY",
+   "ja": "支援：陸軍・砲兵",
+   "when": "brief"
+  }
+ ],
+ "allies": [
+  {
+   "name": "army_1",
+   "type": "mbt",
+   "count": 3,
+   "at": "role:town.army.0.at",
+   "face": "role:town.army.0.face",
+   "spacing": 40.0,
+   "orders": "hold"
+  },
+  {
+   "name": "army_2",
+   "type": "ifv",
+   "count": 2,
+   "at": "role:town.army.1.at",
+   "face": "role:town.army.1.face",
+   "spacing": 36.0,
+   "orders": "hold"
+  },
+  {
+   "name": "army_3",
+   "type": "mbt",
+   "count": 1,
+   "at": "role:town.army.1.at",
+   "face": "role:town.army.1.face",
+   "offset": [
+    0.0,
+    45.0
+   ],
+   "orders": "hold"
+  },
+  {
+   "name": "battery",
+   "type": "spg",
+   "count": 6,
+   "at": "role:battery.guns",
+   "face": 0.0,
+   "spacing": 45.0,
+   "orders": "silent"
+  },
+  {
+   "name": "checkpoint",
+   "type": "ifv",
+   "count": 1,
+   "at": "role:town.lot",
+   "face": 0.0,
+   "offset": [
+    0.0,
+    -40.0
+   ],
+   "orders": "hold"
+  },
+  {
+   "name": "checkpoint_mp",
+   "type": "jeep",
+   "count": 2,
+   "at": "role:town.lot",
+   "face": 0.0,
+   "offset": [
+    30.0,
+    -30.0
+   ],
+   "spacing": 14.0,
+   "orders": "hold"
+  }
+ ],
+ "defences": {
+  "positions": [
+   {
+    "prefab": "strongpoint",
+    "at": "role:town.axes.main.post",
+    "front": "role:town.axes.main.front"
+   },
+   {
+    "prefab": "strongpoint",
+    "at": "role:town.axes.flank.post",
+    "front": "role:town.axes.flank.front"
+   }
+  ]
+ },
+ "merge": {
+  "hold": [
+   [
+    3.0,
+    "say",
+    "st_rf_ao_hello"
+   ],
+   [
+    70.0,
+    "say",
+    "st_rf_ao_contact"
+   ],
+   [
+    62.0,
+    "barrage",
+    "battery",
+    "role:town.axes.main.fire",
+    420.0,
+    45.0,
+    {
+     "keep": "role:town.c",
+     "keep_r": 700.0,
+     "adjust": 1500.0,
+     "shot": "st_rf_fd_shot",
+     "splash": "st_rf_fd_splash",
+     "splash_s": 7.0
+    }
+   ]
+  ],
+  "hold2": [
+   [
+    30.0,
+    "say",
+    "st_rf_ao_heavy"
+   ],
+   [
+    36.0,
+    "barrage",
+    "battery",
+    "role:town.axes.main.fire",
+    420.0,
+    40.0,
+    {
+     "keep": "role:town.c",
+     "keep_r": 700.0,
+     "adjust": 1500.0,
+     "shot": "st_rf_fd_shot",
+     "splash": "st_rf_fd_splash",
+     "splash_s": 7.0
+    }
+   ]
+  ]
+ },
+ "params": [
+  [
+   "SUPPORT",
+   "An armoured company on the outskirts; a 155 mm battery on call"
+  ]
+ ],
+ "briefing": [
+  {
+   "line": "rf_b_both",
+   "title": "SUPPORT - ARMY AND GUNS",
+   "chip": 3,
+   "params": [
+    "SUPPORT"
+   ],
+   "cam": {
+    "fit": [
+     "role:town.c",
+     "role:town.army.0.at",
+     "role:town.army.1.at"
+    ],
+    "pad": 800
+   },
+   "do": [
+    {
+     "t": "mark",
+     "at": "role:town.army.0.at",
+     "kind": "x",
+     "label": "ARMOUR",
+     "keep": true
+    },
+    {
+     "t": "mark",
+     "at": "role:town.army.1.at",
+     "kind": "x",
+     "label": "ARMOUR",
+     "keep": true
+    },
+    {
+     "t": "note",
+     "id": "n_guns",
+     "at": "role:town.axes.main.fire",
+     "text": "155 MM ON CALL",
+     "dx": 100,
+     "dy": 40,
+     "col": "amber",
+     "delay": 0.8
+    }
+   ]
+  }
+ ]
+}

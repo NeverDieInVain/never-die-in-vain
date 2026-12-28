@@ -1,0 +1,18 @@
+Trailer v4 battle cry auditions (2026-10-18): "DON'T UNDERESTIMATE HUMANS!" / 人類を…なめるなァァァッ！ (read じんるいを…なめるなァァァッ！)
+10 voices x 2 languages x 3 takes, eleven_v3, stability 0, clean (no radio chain), tags [heroic battle cry] [defiant] [furious] [screaming].
+Script: tools/trailer/battlecry.json (node tools/trailer/record.mjs tools/trailer/battlecry.json <dir> --takes 3).
+Voices tried: Kurenai (Matilda), Tachibana (Designed), CP (Lily), the player's Alice and Sarah, Morishita (Kurea), Kagari (Bella),
+Tsukikage (Jessica), Hayabusa (Laura), Pilot (Kano).
+
+Gemini (google/gemini-3.8-flash, listening to labelled reels; full scores in gemini_scores_*.txt, reel keys in reel_key_*.txt):
+
+  file                         voice / take                 language  Gemini
+  1_tachibana_ja.wav           Tachibana (Designed), take 3   JA        9.5  "colossal chest-voice power, sustain, pure heroic defiance"
+  2_hayabusa-laura_ja.wav      Laura (Hayabusa), take 1       JA        9.5  "raspy inhale into a devastating, defiant roar" (its #1 JA)
+  3_hayabusa-laura_en.wav      Laura (Hayabusa), take 3       EN        9.5  "maximum chest resonance, raw defiance, explosive peak" (its #1 EN)
+  4_tsukikage-jessica_ja.wav   Jessica (Tsukikage), take 1    JA        9.0  "breathy vulnerability erupts into a raw scream"
+  5_cp-lily_ja.wav             Lily (CP), take 1              JA        9.0  "ferocious attack, piercing intensity"
+  6_tachibana_en.wav           Tachibana (Designed), take 1   EN        8.5  "gravelly, hot-blooded pilot grit"
+
+Rejected by Gemini: Pilot (Kano) (pre-screech, comedic), most of Kurea's and Jessica's EN takes (gasps/sighs before the line).
+In the cut: 1_tachibana_ja (ends on the drop at 75.39 s), the English line on screen. The Developer picks the final take.

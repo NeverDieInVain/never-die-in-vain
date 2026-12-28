@@ -1,0 +1,1927 @@
+{
+ "_doc": "The mission board pictures' scenes, photographed in the game by tools/loading_art/shoot.gd (it has the 'shots' format). No AI art.",
+ "presets": [
+  {
+   "id": "ma_seawall",
+   "name": "MISSION ART: ma_seawall",
+   "zone": "seawall",
+   "start": {
+    "x": 0,
+    "z": -8812,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -40,
+      2
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      38,
+      4
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 4,
+     "at": [
+      78,
+      0
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      10,
+      130
+     ],
+     "spread": 80,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 140,
+     "at": [
+      0,
+      120
+     ],
+     "spread": 130,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    },
+    {
+     "kind": "warrior",
+     "count": 70,
+     "at": [
+      -40,
+      110
+     ],
+     "spread": 110,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 10,
+     "at": [
+      50,
+      140
+     ],
+     "spread": 110,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    }
+   ],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "h1",
+     "t": 5.4,
+     "rel": "player",
+     "eye": [
+      -130,
+      -26,
+      210
+     ],
+     "at": [
+      6,
+      -6,
+      10
+     ],
+     "fov": 44,
+     "taa": false,
+     "settle": 8
+    }
+   ]
+  },
+  {
+   "id": "ma_kunihara",
+   "name": "MISSION ART: ma_kunihara",
+   "zone": "kunihara",
+   "start": {
+    "x": 190,
+    "z": 1740,
+    "yaw": 9
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -40,
+      40
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      36,
+      60
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 3,
+     "at": [
+      0,
+      170
+     ],
+     "spread": 50,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 150,
+     "at": [
+      0,
+      150
+     ],
+     "spread": 110,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    },
+    {
+     "kind": "warrior",
+     "count": 60,
+     "at": [
+      30,
+      120
+     ],
+     "spread": 90,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 8,
+     "at": [
+      -40,
+      140
+     ],
+     "spread": 80,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    }
+   ],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "f",
+     "t": 7,
+     "rel": "player",
+     "eye": [
+      -26,
+      20,
+      -62
+     ],
+     "at": [
+      6,
+      8,
+      80
+     ],
+     "fov": 38,
+     "taa": false,
+     "settle": 8
+    }
+   ]
+  },
+  {
+   "id": "ma_hive",
+   "name": "MISSION ART: ma_hive",
+   "zone": "hive_naval",
+   "start": {
+    "x": 400,
+    "z": 7300,
+    "yaw": 0
+   },
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -46,
+      20
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      44,
+      30
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 4,
+     "at": [
+      90,
+      0
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 5,
+     "at": [
+      0,
+      240
+     ],
+     "spread": 100,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 160,
+     "at": [
+      0,
+      230
+     ],
+     "spread": 160,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    },
+    {
+     "kind": "warrior",
+     "count": 70,
+     "at": [
+      -30,
+      170
+     ],
+     "spread": 120,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 10,
+     "at": [
+      50,
+      210
+     ],
+     "spread": 120,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    }
+   ],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "a",
+     "t": 7,
+     "rel": "player",
+     "eye": [
+      -20,
+      5,
+      -38
+     ],
+     "at": [
+      14,
+      15,
+      60
+     ],
+     "fov": 46,
+     "taa": false,
+     "settle": 8
+    }
+   ]
+  },
+  {
+   "id": "ma_laser",
+   "name": "MISSION ART: ma_laser",
+   "zone": "kitayama",
+   "start": {
+    "x": 900,
+    "z": -3800,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": true,
+    "pylons": "empty"
+   },
+   "wing": [],
+   "beta": [
+    {
+     "kind": "laser",
+     "count": 14,
+     "at": [
+      0,
+      62
+     ],
+     "spread": 20,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    },
+    {
+     "kind": "laser",
+     "count": 10,
+     "at": [
+      0,
+      100
+     ],
+     "spread": 50,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 90,
+     "at": [
+      0,
+      150
+     ],
+     "spread": 110,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    }
+   ],
+   "mute_lasers": false,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "i",
+     "t": 2.5,
+     "rel": "player",
+     "eye": [
+      5,
+      2.6,
+      36
+     ],
+     "at": [
+      -1,
+      3.4,
+      62
+     ],
+     "fov": 46,
+     "taa": false,
+     "settle": 8
+    }
+   ]
+  },
+  {
+   "id": "ma_line",
+   "name": "MISSION ART: ma_line",
+   "zone": "sakaigawa",
+   "start": {
+    "x": 1500,
+    "z": 1800,
+    "yaw": 0
+   },
+   "weather": "dusk",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -40,
+      30
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      42,
+      34
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 4,
+     "at": [
+      84,
+      -6
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "destroyer",
+     "count": 4,
+     "at": [
+      0,
+      170
+     ],
+     "spread": 90,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    },
+    {
+     "kind": "tank",
+     "count": 160,
+     "at": [
+      0,
+      150
+     ],
+     "spread": 150,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    },
+    {
+     "kind": "warrior",
+     "count": 70,
+     "at": [
+      -30,
+      110
+     ],
+     "spread": 110,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    },
+    {
+     "kind": "grappler",
+     "count": 10,
+     "at": [
+      50,
+      140
+     ],
+     "spread": 110,
+     "active": true,
+     "hold": true,
+     "roll": 0.0
+    }
+   ],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "a",
+     "t": 6,
+     "rel": "player",
+     "eye": [
+      -90,
+      30,
+      -60
+     ],
+     "at": [
+      20,
+      6,
+      90
+     ],
+     "fov": 44,
+     "taa": false,
+     "settle": 8
+    }
+   ]
+  },
+  {
+   "id": "ma_airfield",
+   "name": "MISSION ART: ma_airfield",
+   "zone": "kitayama",
+   "start": "pad",
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [],
+   "beta": [],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "d",
+     "t": 5.5,
+     "rel": "player",
+     "eye": [
+      30,
+      10,
+      -60
+     ],
+     "at": [
+      -10,
+      12,
+      60
+     ],
+     "fov": 48,
+     "taa": false,
+     "settle": 8
+    }
+   ]
+  },
+  {
+   "id": "ma_wings",
+   "name": "MISSION ART: ma_wings",
+   "zone": "kitayama",
+   "start": {
+    "x": -500,
+    "z": 10500,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "hover",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty",
+    "alt": 34
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -40,
+      30
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      42,
+      34
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 4,
+     "at": [
+      84,
+      -6
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "b",
+     "t": 3.5,
+     "rel": "player",
+     "eye": [
+      40,
+      16,
+      -70
+     ],
+     "at": [
+      -10,
+      -4,
+      80
+     ],
+     "fov": 52,
+     "taa": false,
+     "settle": 8
+    }
+   ]
+  },
+  {
+   "id": "ma_fireflies",
+   "name": "MISSION ART: ma_fireflies",
+   "story": {
+    "mission": "story_01",
+    "beat": "laststand",
+    "player": "post"
+   },
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "c",
+     "t": 14,
+     "rel": "player",
+     "eye": [
+      -50,
+      16,
+      40
+     ],
+     "at": [
+      10,
+      6,
+      0
+     ],
+     "fov": 50,
+     "taa": false,
+     "settle": 8
+    }
+   ]
+  },
+  {
+   "id": "ma_alarm",
+   "name": "MISSION ART: ma_alarm",
+   "zone": "kitayama",
+   "start": {
+    "x": 600,
+    "z": 9600,
+    "yaw": 0
+   },
+   "weather": "storm",
+   "player": {
+    "state": "hover",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty",
+    "alt": 34
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -40,
+      30
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      42,
+      34
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 4,
+     "at": [
+      84,
+      -6
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "b",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -60,
+      10,
+      -60
+     ],
+     "at": [
+      24,
+      2,
+      60
+     ],
+     "fov": 48,
+     "taa": false,
+     "settle": 8
+    }
+   ]
+  },
+  {
+   "id": "ma_ashfall",
+   "name": "MISSION ART: ma_ashfall",
+   "zone": "ashfall",
+   "start": {
+    "x": 0,
+    "z": 1320,
+    "yaw": 0
+   },
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -30,
+      50
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      26,
+      110
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "a",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -12,
+      4,
+      -46
+     ],
+     "at": [
+      8,
+      16,
+      60
+     ],
+     "fov": 46,
+     "taa": false,
+     "settle": 8
+    }
+   ]
+  },
+  {
+   "id": "ma_sado",
+   "name": "MISSION ART: ma_sado",
+   "zone": "sado",
+   "start": "fly_walls",
+   "weather": "overcast",
+   "player": {
+    "state": "hover",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty",
+    "alt": 110
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -40,
+      30
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      42,
+      34
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 4,
+     "at": [
+      84,
+      -6
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "a",
+     "t": 4,
+     "rel": "player",
+     "eye": [
+      -60,
+      20,
+      -70
+     ],
+     "at": [
+      20,
+      -14,
+      70
+     ],
+     "fov": 50,
+     "taa": false,
+     "settle": 8
+    }
+   ]
+  },
+  {
+   "id": "ma_open_kitayama",
+   "name": "MISSION ART: ma_open_kitayama",
+   "zone": "kitayama",
+   "start": {
+    "x": 330,
+    "z": 4030,
+    "yaw": 90
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -30,
+      50
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      26,
+      110
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "a",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -12,
+      4,
+      -46
+     ],
+     "at": [
+      8,
+      16,
+      60
+     ],
+     "fov": 46,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "b",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -34,
+      30,
+      -92
+     ],
+     "at": [
+      16,
+      2,
+      120
+     ],
+     "fov": 44,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "c",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      18,
+      3,
+      -40
+     ],
+     "at": [
+      -14,
+      22,
+      60
+     ],
+     "fov": 52,
+     "taa": false,
+     "settle": 8
+    }
+   ],
+   "zone_defences": false
+  },
+  {
+   "id": "ma_open_asagiri",
+   "name": "MISSION ART: ma_open_asagiri",
+   "zone": "asagiri",
+   "start": {
+    "x": -450,
+    "z": 2720,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -30,
+      50
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      26,
+      110
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "a",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -12,
+      4,
+      -46
+     ],
+     "at": [
+      8,
+      16,
+      60
+     ],
+     "fov": 46,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "b",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -34,
+      30,
+      -92
+     ],
+     "at": [
+      16,
+      2,
+      120
+     ],
+     "fov": 44,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "c",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      18,
+      3,
+      -40
+     ],
+     "at": [
+      -14,
+      22,
+      60
+     ],
+     "fov": 52,
+     "taa": false,
+     "settle": 8
+    }
+   ],
+   "zone_defences": false
+  },
+  {
+   "id": "ma_open_sakaigawa",
+   "name": "MISSION ART: ma_open_sakaigawa",
+   "zone": "sakaigawa",
+   "start": {
+    "x": -4300,
+    "z": 260,
+    "yaw": 0
+   },
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -30,
+      50
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      26,
+      110
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "a",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -12,
+      4,
+      -46
+     ],
+     "at": [
+      8,
+      16,
+      60
+     ],
+     "fov": 46,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "b",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -34,
+      30,
+      -92
+     ],
+     "at": [
+      16,
+      2,
+      120
+     ],
+     "fov": 44,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "c",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      18,
+      3,
+      -40
+     ],
+     "at": [
+      -14,
+      22,
+      60
+     ],
+     "fov": 52,
+     "taa": false,
+     "settle": 8
+    }
+   ],
+   "zone_defences": false
+  },
+  {
+   "id": "ma_open_seawall",
+   "name": "MISSION ART: ma_open_seawall",
+   "zone": "seawall",
+   "start": {
+    "x": 0,
+    "z": -9150,
+    "yaw": 180
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -30,
+      50
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      26,
+      110
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "a",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -12,
+      4,
+      -46
+     ],
+     "at": [
+      8,
+      16,
+      60
+     ],
+     "fov": 46,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "b",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -34,
+      30,
+      -92
+     ],
+     "at": [
+      16,
+      2,
+      120
+     ],
+     "fov": 44,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "c",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      18,
+      3,
+      -40
+     ],
+     "at": [
+      -14,
+      22,
+      60
+     ],
+     "fov": 52,
+     "taa": false,
+     "settle": 8
+    }
+   ],
+   "zone_defences": false
+  },
+  {
+   "id": "ma_open_dustbowl",
+   "name": "MISSION ART: ma_open_dustbowl",
+   "zone": "dustbowl",
+   "start": {
+    "x": 2500,
+    "z": 10250,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -30,
+      50
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      26,
+      110
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "a",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -12,
+      4,
+      -46
+     ],
+     "at": [
+      8,
+      16,
+      60
+     ],
+     "fov": 46,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "b",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -34,
+      30,
+      -92
+     ],
+     "at": [
+      16,
+      2,
+      120
+     ],
+     "fov": 44,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "c",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      18,
+      3,
+      -40
+     ],
+     "at": [
+      -14,
+      22,
+      60
+     ],
+     "fov": 52,
+     "taa": false,
+     "settle": 8
+    }
+   ],
+   "zone_defences": false
+  },
+  {
+   "id": "ma_open_takane",
+   "name": "MISSION ART: ma_open_takane",
+   "zone": "takane",
+   "start": {
+    "x": -3600,
+    "z": 2300,
+    "yaw": 0
+   },
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -30,
+      50
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      26,
+      110
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "a",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -12,
+      4,
+      -46
+     ],
+     "at": [
+      8,
+      16,
+      60
+     ],
+     "fov": 46,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "b",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -34,
+      30,
+      -92
+     ],
+     "at": [
+      16,
+      2,
+      120
+     ],
+     "fov": 44,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "c",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      18,
+      3,
+      -40
+     ],
+     "at": [
+      -14,
+      22,
+      60
+     ],
+     "fov": 52,
+     "taa": false,
+     "settle": 8
+    }
+   ],
+   "zone_defences": false
+  },
+  {
+   "id": "ma_open_hive_naval",
+   "name": "MISSION ART: ma_open_hive_naval",
+   "zone": "hive_naval",
+   "start": {
+    "x": 0,
+    "z": 3000,
+    "yaw": 0
+   },
+   "weather": "overcast",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -30,
+      50
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      26,
+      110
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "a",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -12,
+      4,
+      -46
+     ],
+     "at": [
+      8,
+      16,
+      60
+     ],
+     "fov": 46,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "b",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -34,
+      30,
+      -92
+     ],
+     "at": [
+      16,
+      2,
+      120
+     ],
+     "fov": 44,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "c",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      18,
+      3,
+      -40
+     ],
+     "at": [
+      -14,
+      22,
+      60
+     ],
+     "fov": 52,
+     "taa": false,
+     "settle": 8
+    }
+   ],
+   "zone_defences": false
+  },
+  {
+   "id": "ma_open_coast",
+   "name": "MISSION ART: ma_open_coast",
+   "zone": "coast",
+   "start": {
+    "x": -2000,
+    "z": -6050,
+    "yaw": 60
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -30,
+      50
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      26,
+      110
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "a",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -12,
+      4,
+      -46
+     ],
+     "at": [
+      8,
+      16,
+      60
+     ],
+     "fov": 46,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "b",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -34,
+      30,
+      -92
+     ],
+     "at": [
+      16,
+      2,
+      120
+     ],
+     "fov": 44,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "c",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      18,
+      3,
+      -40
+     ],
+     "at": [
+      -14,
+      22,
+      60
+     ],
+     "fov": 52,
+     "taa": false,
+     "settle": 8
+    }
+   ],
+   "zone_defences": false
+  },
+  {
+   "id": "ma_open_kunihara",
+   "name": "MISSION ART: ma_open_kunihara",
+   "zone": "kunihara",
+   "start": {
+    "x": 150,
+    "z": 2900,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "at": [
+      -30,
+      50
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "at": [
+      26,
+      110
+     ],
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "beta": [],
+   "mute_lasers": true,
+   "mute_radio": true,
+   "music": false,
+   "view": "chase",
+   "shots": [
+    {
+     "n": "a",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -12,
+      4,
+      -46
+     ],
+     "at": [
+      8,
+      16,
+      60
+     ],
+     "fov": 46,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "b",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      -34,
+      30,
+      -92
+     ],
+     "at": [
+      16,
+      2,
+      120
+     ],
+     "fov": 44,
+     "taa": false,
+     "settle": 8
+    },
+    {
+     "n": "c",
+     "t": 5,
+     "rel": "player",
+     "eye": [
+      18,
+      3,
+      -40
+     ],
+     "at": [
+      -14,
+      22,
+      60
+     ],
+     "fov": 52,
+     "taa": false,
+     "settle": 8
+    }
+   ],
+   "zone_defences": false
+  },
+  {
+   "zone": "hive_spire",
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true,
+    "prey": false,
+    "pylons": "empty"
+   },
+   "wing": [
+    {
+     "slot": 2,
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 3,
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    },
+    {
+     "slot": 4,
+     "post": true,
+     "tough": true,
+     "livery": "IMPERIAL WHITE",
+     "pylons": "empty"
+    }
+   ],
+   "mute_lasers": true,
+   "id": "ma_marrow",
+   "name": "MISSION ART: ma_marrow",
+   "start": "spire_rim",
+   "shots": [
+    {
+     "n": "a",
+     "t": 4,
+     "rel": "player",
+     "eye": [
+      -14,
+      16,
+      -62
+     ],
+     "at": [
+      6,
+      26,
+      160
+     ],
+     "fov": 50
+    }
+   ]
+  }
+ ]
+}

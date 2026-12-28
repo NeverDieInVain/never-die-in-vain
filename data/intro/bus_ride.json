@@ -1,0 +1,45 @@
+{
+ "_doc": "The intro (scripts/intro.gd): bus_ride. Speakers: data/intro/speakers.json.",
+ "lines": [
+  {
+   "stage": "The town slides past: the shuttered shops, the school with sandbags at its gate, the queue outside the ration office."
+  },
+  {
+   "who": "driver",
+   "en": "First time north? Don't look so grim. Kitayama's a good posting. The food's terrible, but the officers are decent, and the BETA haven't come over the mountains in living memory.",
+   "ja": "北は初めてか？　そんな顔するな。北山はいい配属先だぞ。飯はまずいが、上官はまともだし、BETAが山を越えてきたことなんて一度もない。",
+   "vo": "in_bus_ride_01"
+  },
+  {
+   "choice": [
+    {
+     "en": "Have you driven many cadets up there?",
+     "ja": "候補生は、たくさん運んだんですか？",
+     "then": [
+      {
+       "who": "driver",
+       "en": "This month? Four busloads. They're emptying the schools in Kyushu as fast as they can. Half of you lot finished your training on a train.",
+       "ja": "今月だけで四台分だ。九州の学校を片っ端から空にしてる。お前らの半分は、訓練を列車の中で終えたようなもんだ。",
+       "vo": "in_bus_ride_02"
+      }
+     ]
+    },
+    {
+     "en": "Is it true about the mountains?",
+     "ja": "山の話、本当なんですか？",
+     "then": [
+      {
+       "who": "driver",
+       "en": "Mostly true. They go where the ground lets them, down the valleys like water. The mountains are a wall. Nobody's ever seen them climb one. Hope it stays that way.",
+       "ja": "まあ、だいたいはな。奴らは地形に沿って動く。水みたいに谷を下ってくるんだ。山は壁だよ。越えてきたのを見た奴はいない。このままだといいがな。",
+       "vo": "in_bus_ride_03"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "stage": "The houses thin out into paddies. On the road going the other way, south, there are trucks piled with furniture, and a family on a motorbike with a mattress tied to the back."
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+NDIV  4.1.6   Patch notes
+Xinba   /   Built into NDIV   /   Use the same version for every player in co-op.
+
+4.1.6   Su-57 (T50-1) exhausts
+Both exhaust plumes now follow their own nozzle axes as the jump units pivot in cruise and afterburner. Performance, weapon mounts and paint are unchanged.
+
+4.1.5   Large BETA hits, J-36 landing
+Fixed missed hits on Mission Builder's large BETA for all nine Mk.57 loads, the Type 99 railgun, 120 mm HE and unsplit canister rounds, and the 1200 mm cannon. Weapon stats and part armour are unchanged.
+Fixed J-36L beams passing through targets such as the Reaver. Only missed contacts within the original beam path receive damage.
+The J-36 can now land safely at up to 400 km/h vertical speed. Other aircraft, map support fire and lighting are unchanged.
+Fixed direct hits that failed to register on the Superior in BLACK MARROW.
+
+4.1.4   J-20 & F-47
+J-20 Four-Blade Link works in solo and co-op. Unlock it permanently for 200 GE after researching the airframe. In NOE, twin blades extend sideways and four blades form an X. NOE reach increases by 20%. Q+D / E+A pivot slashes gain 25% reach with two blades or 40% with four. White trails match the new reach. Alt dashes deal blade damage, and the back blades strike behind you during twin-blade combos.
+F-47 NGAD Integrated Avionics improves PINTLE AUTO (default key 3). Pylon guns scan every 0.1 s, turn at 240°/s and give Laser-class units firing at you a priority bonus of 200, up from 100. Hand and pylon guns gain 10% damage and 60% less spread, including automatic fire. Missiles and melee are unchanged.
+The F-47 Command Override Datalink costs 200 GE to unlock permanently. It raises friendly AI wingmen by one rank during the sortie. With 1, 2 or 3+ other human players, command points recharge 33.3%, 66.6% or 100% faster. Multiple links do not stack.
+The F-15 ACTV gets a rebuilt head, twin back nozzles, two redesigned jump units and a sand-coloured factory livery.
+Phenix triple pods now align with their supports. On 11 airframes the pods and upper brackets sit higher while the three mounting feet stay in place.
+Added a service bar at forward command posts and a fallback for convoys and crates when the stock bar is missing.
+Reduced duplicate airframe, mount and weapon checks at sortie start and during combat. Missile pods load their lid animations separately. Lighting and graphics settings are unchanged.

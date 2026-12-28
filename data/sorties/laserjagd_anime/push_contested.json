@@ -1,0 +1,17 @@
+{
+ "stage": "push", "id": "contested", "name": "PUSH - CONTESTED",
+ "about": "Stage 2, PUSH: from the line to the Laser-class wave, on the deck, through what the director sends at the line across the flight's way (two waves, over the horizon ahead of you). The plan ends at the approach to the wave and moves with it as it marches.",
+ "entry": {"mode": "noe"}, "exit": {"mode": "noe", "at": "role:nest.approach"},
+ "facts": [{"en": "PUSH: TWO WAVES BETWEEN YOU AND THE LASER-CLASS", "ja": "進撃：レーザー級までに前衛群2", "when": "brief"}],
+ "briefing": [{"line": "sj_b_push2", "title": "PUSH - INTO THEIR COUNTRY", "chip": 1, "cam": {"fit": ["role:front.cross", "role:nest.sector"], "pad": 800}, "params": ["BETA"],
+  "do": [{"t": "route", "id": "push", "pts": ["role:front.cross", "role:nest.approach"], "flight": 4, "label": "NOE < 40 m", "label_at": 1, "secs": 2.5, "keep": true}]}],
+ "params": [["BETA", "Two advance waves between the line and the Laser-class, more where the Laser-class are; the herds screening the Laser-class groups"]],
+ "beats": [
+  {"id": "push_in", "objective": "PUSH - TO THE LASER-CLASS", "key": "FOLLOW TAKA-1 - NOE, PUNCH THROUGH, MINIMUM ENGAGEMENT", "waypoint": "role:nest.approach", "pilot": "follow",
+   "director": "push",
+   "start": "role:front.cross", "start_heading": "role:nest.approach",
+   "lead": {"mode": "plan", "to": "role:nest.approach", "speed": 145.0, "agl": 28.0, "end": "orbit"},
+   "cues": [[0.5, "say", "st_sj_cp_push"], ["when:contact:150+0.3", "say", "st_sj_01_through"]],
+   "until": {"arrive": 450.0}, "next": "@next"}
+ ]
+}

@@ -1,0 +1,1546 @@
+{
+ "stage": "push",
+ "id": "counter",
+ "name": "THE DRIFT MOUTH",
+ "about": "The gate's guard is thin, but the Hive counterattacks hard while the engineers work.",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": [
+   1735,
+   2068
+  ]
+ },
+ "formations": [
+  {
+   "group": "gate",
+   "at": [
+    1735,
+    2068
+   ],
+   "rx": 220.0,
+   "rz": 180.0,
+   "count": 90,
+   "drift": 0.0,
+   "asleep": true,
+   "mix": {
+    "tank": 0.69,
+    "grappler": 0.26,
+    "warrior": 0.05
+   }
+  }
+ ],
+ "facts": [
+  {
+   "en": "OBJECTIVE: KILL THE LASER-CLASS, TAKE THE DRIFT MOUTH",
+   "ja": "目標：光線級を排除し、門を確保せよ",
+   "when": "brief"
+  }
+ ],
+ "beats": [
+  {
+   "id": "push_lasers",
+   "lulls": {
+    "after": 6.0,
+    "soon": 6.0,
+    "calm": 350.0,
+    "roll": 900.0,
+    "say": [
+     {
+      "ids": [
+       "st_hl_bt_e_02",
+       "st_hl_bt_e_03"
+      ]
+     },
+     {
+      "ids": [
+       "st_hl_bt_c_02",
+       "st_hl_bt_c_03"
+      ]
+     },
+     {
+      "ids": [
+       "st_hl_bt_d_03",
+       "st_hl_bt_d_01"
+      ]
+     }
+    ]
+   },
+   "director": "drift",
+   "objective": "THE PUSH - KILL THE LASER-CLASS ON THE APRON",
+   "key": "STAY LOW - USE THE GROUND - CHAFF (Y)",
+   "waypoint": [
+    1600,
+    3700
+   ],
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "LASER-CLASS",
+   "pilot": "fight",
+   "start": [
+    0,
+    5650
+   ],
+   "start_heading": [
+    1600,
+    3700
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1600,
+     3700
+    ],
+    "speed": 110.0,
+    "agl": 10.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "wake",
+     "apron"
+    ],
+    [
+     0.0,
+     "wake",
+     "lz"
+    ],
+    [
+     0.0,
+     "music",
+     "res://audio/music/break_the_heavens.mp3",
+     0.0,
+     0.0,
+     237.4,
+     -2.0,
+     3.0
+    ],
+    [
+     0.3,
+     "ally_order",
+     "lf_tanks_1",
+     "go",
+     [
+      1300,
+      4000
+     ]
+    ],
+    [
+     0.3,
+     "ally_order",
+     "lf_ifv_1",
+     "go",
+     [
+      1450,
+      4150
+     ]
+    ],
+    [
+     0.3,
+     "ally_order",
+     "lf_tanks_2",
+     "go",
+     [
+      1900,
+      4000
+     ]
+    ],
+    [
+     0.3,
+     "ally_order",
+     "lf_ifv_2",
+     "go",
+     [
+      1750,
+      4150
+     ]
+    ],
+    [
+     0.3,
+     "ally_order",
+     "lf_eng",
+     "go",
+     [
+      1600,
+      4300
+     ]
+    ],
+    [
+     0.3,
+     "ally_order",
+     "lf_eng_2",
+     "go",
+     [
+      1000,
+      4700
+     ]
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_hl_01_push_order"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hl_01_lasers"
+    ],
+    [
+     0.0,
+     "fleet_aim",
+     [
+      [
+       1600,
+       3450
+      ],
+      [
+       1250,
+       3900
+      ],
+      [
+       1950,
+       3850
+      ],
+      [
+       -2300,
+       3150
+      ]
+     ]
+    ]
+   ],
+   "until": {
+    "lasers_dead": "apron",
+    "t": 300.0
+   },
+   "next": "push_lift"
+  },
+  {
+   "id": "push_lift",
+   "lulls": {
+    "after": 6.0,
+    "soon": 6.0,
+    "calm": 350.0,
+    "roll": 900.0,
+    "say": [
+     {
+      "ids": [
+       "st_hl_bt_h_02",
+       "st_hl_bt_h_01"
+      ]
+     }
+    ]
+   },
+   "director": "drift_gate",
+   "objective": "THE CEILING'S UP - TO THE DRIFT MOUTH",
+   "key": "FOLLOW TAKA-1 - FULL BOOST",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "pilot": "follow",
+   "start": [
+    1600,
+    3700
+   ],
+   "start_heading": [
+    1735,
+    2068
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1735,
+     2068
+    ],
+    "speed": 150.0,
+    "agl": 40.0,
+    "end": "through"
+   },
+   "cues": [
+    [
+     0.0,
+     "say",
+     "st_hl_cp_ceiling"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_hl_02_ceiling"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hl_01_jump"
+    ],
+    [
+     "+0.6",
+     "say",
+     "st_hl_02_hive3"
+    ]
+   ],
+   "until": {
+    "arrive": 900.0,
+    "t": 60.0
+   },
+   "next": "lift_supply"
+  },
+  {
+   "id": "lift_supply",
+   "director": "drift_gate",
+   "objective": "THE CEILING'S UP - TO THE DRIFT MOUTH",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "pilot": "follow",
+   "start": [
+    1600,
+    3700
+   ],
+   "start_heading": [
+    1735,
+    2068
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1735,
+     2068
+    ],
+    "speed": 110.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "until": {
+    "supply": {
+     "low": "lift_restock",
+     "ok": "push_gate",
+     "ammo": 0.75,
+     "prop": 45.0
+    },
+    "t": 3.0
+   },
+   "next": "push_gate"
+  },
+  {
+   "id": "lift_restock",
+   "director": "drift_gate",
+   "objective": "RESTOCK BEFORE THE GATE - CANISTERS INBOUND",
+   "key": "THEY COME DOWN ON CHUTES - STAND AT ONE TO OPEN IT",
+   "waypoint": [
+    1500,
+    3500
+   ],
+   "marker": "near",
+   "marker_r": 450.0,
+   "marker_label": "CANISTERS",
+   "pilot": "fight",
+   "start": [
+    1600,
+    3700
+   ],
+   "start_heading": [
+    1500,
+    3500
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1500,
+     3500
+    ],
+    "speed": 90.0,
+    "agl": 12.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.5,
+     "supply_drop",
+     [
+      1500,
+      3500
+     ],
+     3
+    ],
+    [
+     16.0,
+     "al_rounds",
+     [
+      -2300,
+      3300
+     ],
+     400.0,
+     2,
+     0.0
+    ]
+   ],
+   "until": {
+    "drop_secured_new": 1,
+    "drop_lost": "lift_failed",
+    "t": 90.0
+   },
+   "next": "push_gate"
+  },
+  {
+   "id": "lift_failed",
+   "director": "drift_gate",
+   "objective": "NO RESTOCK - ON TO THE GATE",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "pilot": "follow",
+   "start": [
+    1600,
+    3700
+   ],
+   "start_heading": [
+    1735,
+    2068
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 110.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.3,
+     "say",
+     "st_hl_cp_drop_failed"
+    ]
+   ],
+   "until": {
+    "cues": 0.5,
+    "t": 12.0
+   },
+   "next": "push_gate"
+  },
+  {
+   "id": "push_gate",
+   "director": "drift_gate",
+   "objective": "TAKE THE DRIFT MOUTH",
+   "key": "CLEAR THE GATE",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "marker": "near",
+   "marker_r": 500.0,
+   "marker_label": "DRIFT MOUTH",
+   "pilot": "fight",
+   "start": [
+    1600,
+    3700
+   ],
+   "start_heading": [
+    1735,
+    2068
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 110.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "music",
+     "res://audio/music/running_out_of_time_2.mp3",
+     2.78,
+     23.427,
+     115.735,
+     -1.0,
+     2.0
+    ],
+    [
+     0.3,
+     "say",
+     "st_hl_01_gate"
+    ],
+    [
+     0.0,
+     "fleet_aim",
+     [
+      [
+       1700,
+       1350
+      ],
+      [
+       1150,
+       1600
+      ],
+      [
+       2300,
+       1600
+      ],
+      [
+       1735,
+       950
+      ]
+     ]
+    ],
+    [
+     0.3,
+     "ally_order",
+     "lf_tanks_1",
+     "go",
+     [
+      1350,
+      2650
+     ]
+    ],
+    [
+     0.3,
+     "ally_order",
+     "lf_tanks_2",
+     "go",
+     [
+      2120,
+      2650
+     ]
+    ],
+    [
+     0.3,
+     "ally_order",
+     "lf_ifv_1",
+     "go",
+     [
+      1500,
+      2420
+     ]
+    ],
+    [
+     0.3,
+     "ally_order",
+     "lf_ifv_2",
+     "go",
+     [
+      1970,
+      2420
+     ]
+    ],
+    [
+     0.3,
+     "ally_rearm",
+     "a10"
+    ],
+    [
+     0.0,
+     "ally_order",
+     "a10",
+     "go",
+     [
+      1735,
+      2850
+     ]
+    ],
+    [
+     0.0,
+     "ally_rearm",
+     "a6_w"
+    ],
+    [
+     0.0,
+     "ally_rearm",
+     "a6_e"
+    ],
+    [
+     0.0,
+     "ally_rearm",
+     "a6_gate"
+    ],
+    [
+     0.3,
+     "ally_order",
+     "a6_w",
+     "go",
+     [
+      600,
+      5750
+     ]
+    ],
+    [
+     0.3,
+     "ally_order",
+     "lf_eng",
+     "go",
+     [
+      1735,
+      3100
+     ]
+    ],
+    [
+     15.0,
+     "wake",
+     "gate"
+    ],
+    [
+     45.0,
+     "say",
+     "st_hl_03_hive4"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_hl_01_hive4"
+    ]
+   ],
+   "until": {
+    "cleared": [
+     "gate",
+     0.4
+    ],
+    "t": 180.0
+   },
+   "next": "gate_supply"
+  },
+  {
+   "id": "gate_supply",
+   "director": "drift_gate",
+   "objective": "TAKE THE DRIFT MOUTH",
+   "key": "CLEAR THE GATE",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "pilot": "fight",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    0,
+    0
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "until": {
+    "supply": {
+     "low": "gate_restock",
+     "ok": "gate_wait",
+     "ammo": 0.75,
+     "prop": 45.0
+    },
+    "t": 3.0
+   },
+   "next": "gate_wait"
+  },
+  {
+   "id": "gate_restock",
+   "director": "drift_gate",
+   "objective": "RESTOCK - CANISTERS INBOUND BEHIND THE GATE",
+   "key": "THEY COME DOWN ON CHUTES - STAND AT ONE TO OPEN IT",
+   "waypoint": [
+    1650,
+    2900
+   ],
+   "marker": "near",
+   "marker_r": 450.0,
+   "marker_label": "CANISTERS",
+   "pilot": "fight",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    1650,
+    2900
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1650,
+     2900
+    ],
+    "speed": 90.0,
+    "agl": 12.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.5,
+     "supply_drop",
+     [
+      1650,
+      2900
+     ],
+     3
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_hl_01_supply_gate"
+    ]
+   ],
+   "until": {
+    "drop_secured_new": 1,
+    "drop_lost": "gate_failed",
+    "t": 90.0
+   },
+   "next": "gate_wait"
+  },
+  {
+   "id": "gate_failed",
+   "director": "drift_gate",
+   "objective": "NO RESTOCK - HOLD THE GATE",
+   "key": "JUMP MODE - ROUND THE GATE",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "pilot": "fight",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    0,
+    0
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.3,
+     "say",
+     "st_hl_cp_drop_failed"
+    ]
+   ],
+   "until": {
+    "cues": 0.5,
+    "t": 12.0
+   },
+   "next": "gate_wait"
+  },
+  {
+   "id": "gate_wait",
+   "lulls": {
+    "after": 6.0,
+    "soon": 6.0,
+    "calm": 350.0,
+    "roll": 900.0,
+    "say": [
+     {
+      "ids": [
+       "st_hl_bt_c_02",
+       "st_hl_bt_c_03"
+      ]
+     }
+    ]
+   },
+   "director": "drift_gate",
+   "objective": "KEEP THE DRIFT MOUTH OPEN - THE ENGINEERS ARE COMING UP",
+   "key": "JUMP MODE - ROUND THE GATE",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "DRIFT MOUTH",
+   "pilot": "fight",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    0,
+    0
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "allies_note": [
+    "lf_eng",
+    [
+     1735,
+     2300
+    ],
+    "ENGINEERS"
+   ],
+   "cues": [
+    [
+     0.0,
+     "ally_order",
+     "lf_eng",
+     "expose"
+    ],
+    [
+     0.0,
+     "ally_order",
+     "lf_eng",
+     "go",
+     [
+      1735,
+      2300
+     ]
+    ],
+    [
+     0.3,
+     "say",
+     "st_hl_cp_eng_coming"
+    ]
+   ],
+   "until": {
+    "allies_at": [
+     "lf_eng",
+     [
+      1735,
+      2300
+     ],
+     90.0
+    ],
+    "allies_lost": [
+     "lf_eng",
+     "gate_wait2"
+    ],
+    "t": 420.0
+   },
+   "next": "gate_hold"
+  },
+  {
+   "id": "gate_hold",
+   "objective": "HOLD THE DRIFT MOUTH - THE ENGINEERS ARE MARKING THE WAY IN",
+   "key": "JUMP MODE - ROUND THE GATE",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "DRIFT MOUTH",
+   "pilot": "fight",
+   "director": "counter",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    0,
+    0
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "timer": 150.0,
+   "timer_calls": {},
+   "cues": [
+    [
+     0.0,
+     "say",
+     "st_hl_cp_engineers"
+    ],
+    [
+     0.0,
+     "music",
+     "res://audio/music/were_going_under.mp3",
+     0.0,
+     0.0,
+     222.1,
+     -1.0,
+     2.0
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hl_01_engineers"
+    ],
+    [
+     15.0,
+     "relief",
+     [
+      1735,
+      2068
+     ],
+     [
+      0,
+      5650
+     ],
+     "gate_hold"
+    ],
+    [
+     40.0,
+     "say",
+     "st_hl_02_gate_look"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_hl_03_gate_look"
+    ],
+    [
+     45.0,
+     "say",
+     "st_hl_03_counter"
+    ]
+   ],
+   "until": {
+    "timer": true,
+    "allies_lost": [
+     "lf_eng",
+     "gate_wait2"
+    ]
+   },
+   "next": "gate_fort"
+  },
+  {
+   "id": "gate_fort",
+   "director": "gate_quiet",
+   "objective": "KILL THE FORT-CLASS - IT'S GOING FOR THE ENGINEERS",
+   "key": "OUT TO MEET IT - TAKA-1 LEADS",
+   "waypoint": [
+    2200,
+    1480
+   ],
+   "marker": "near",
+   "marker_r": 500.0,
+   "marker_label": "FORT-CLASS",
+   "pilot": "fight",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    2300,
+    1300
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     2200,
+     1480
+    ],
+    "speed": 110.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "fort_go"
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_hl_cp_fort_gate"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hl_01_fort_gate"
+    ]
+   ],
+   "until": {
+    "fort_down": true,
+    "allies_lost": [
+     "lf_eng",
+     "gate_wait2"
+    ],
+    "t": 240.0
+   },
+   "next": "drift_squad"
+  },
+  {
+   "id": "drift_squad",
+   "director": "gate_calm",
+   "objective": "BACK TO THE DRIFT MOUTH",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "DRIFT MOUTH",
+   "pilot": "follow",
+   "start": [
+    2200,
+    1480
+   ],
+   "start_heading": [
+    1735,
+    2068
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 90.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.3,
+     "say_exit",
+     {
+      "t": "",
+      "": "st_hl_cp_fort_down"
+     }
+    ],
+    [
+     5.0,
+     "drift_squad"
+    ],
+    [
+     6.0,
+     "music_out",
+     10.0
+    ]
+   ],
+   "until": {
+    "squad_lost": true,
+    "t": 240.0
+   },
+   "next": "drift_in"
+  },
+  {
+   "id": "drift_in",
+   "director": "gate_calm",
+   "objective": "INTO THE DRIFT - FIND SHIDEN FLIGHT",
+   "key": "DOWN THE TUNNEL - THE FLIGHT IS WITH YOU",
+   "waypoint": "drift_cavern",
+   "marker": "near",
+   "marker_r": 250.0,
+   "marker_label": "SHIDEN FLIGHT",
+   "pilot": "fight",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    0,
+    0
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "until": {
+    "in_drift": true,
+    "t": 300.0
+   },
+   "next": "drift_alpha"
+  },
+  {
+   "id": "drift_alpha",
+   "director": "gate_calm",
+   "objective": "SOMETHING IS IN HERE - KILL IT",
+   "key": "IT DODGES YOUR AIM - CATCH IT AS IT COMES",
+   "waypoint": "drift_cavern",
+   "pilot": "fight",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    0,
+    0
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "until": {
+    "alpha_gone": true,
+    "t": 420.0
+   },
+   "next": "drift_done"
+  },
+  {
+   "id": "drift_done",
+   "objective": "OUT OF THE DRIFT - BACK TO THE GATE",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "pilot": "follow",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    0,
+    12600
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "hunt_done"
+    ],
+    [
+     0.0,
+     "mark_end",
+     "S"
+    ],
+    [
+     8.0,
+     "say",
+     "st_hl_02_done"
+    ]
+   ],
+   "until": {
+    "cues": 1.0,
+    "t": 30.0
+   },
+   "next": "@next"
+  },
+  {
+   "id": "gate_hold_b",
+   "objective": "HOLD THE DRIFT MOUTH - THE ENGINEERS ARE NEARLY THROUGH",
+   "key": "JUMP MODE - ROUND THE GATE",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "DRIFT MOUTH",
+   "pilot": "fight",
+   "director": "gate_calm",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    0,
+    0
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "timer": 150.0,
+   "timer_calls": {},
+   "cues": [
+    [
+     0.3,
+     "say_exit",
+     {
+      "t": "",
+      "": "st_hl_cp_fort_down"
+     }
+    ]
+   ],
+   "until": {
+    "timer": true,
+    "allies_lost": [
+     "lf_eng",
+     "gate_wait2"
+    ]
+   },
+   "next": "gate_done"
+  },
+  {
+   "id": "gate_wait2",
+   "lulls": {
+    "after": 6.0,
+    "soon": 6.0,
+    "calm": 350.0,
+    "roll": 900.0,
+    "say": [
+     {
+      "ids": [
+       "st_hl_bt_c_02",
+       "st_hl_bt_c_03"
+      ]
+     }
+    ]
+   },
+   "director": "drift_gate",
+   "objective": "KEEP THE DRIFT MOUTH OPEN - THE ENGINEERS ARE COMING UP",
+   "key": "JUMP MODE - ROUND THE GATE",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "DRIFT MOUTH",
+   "pilot": "fight",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    0,
+    0
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "allies_note": [
+    "lf_eng_2",
+    [
+     1735,
+     2300
+    ],
+    "ENGINEERS"
+   ],
+   "cues": [
+    [
+     0.0,
+     "ally_order",
+     "lf_eng_2",
+     "expose"
+    ],
+    [
+     0.0,
+     "ally_order",
+     "lf_eng_2",
+     "go",
+     [
+      1735,
+      2300
+     ]
+    ],
+    [
+     0.3,
+     "urgent",
+     "st_hl_cp_eng_lost"
+    ]
+   ],
+   "until": {
+    "allies_at": [
+     "lf_eng_2",
+     [
+      1735,
+      2300
+     ],
+     90.0
+    ],
+    "allies_lost": [
+     "lf_eng_2",
+     "gate_hold3"
+    ],
+    "t": 420.0
+   },
+   "next": "gate_hold2"
+  },
+  {
+   "id": "gate_hold2",
+   "objective": "HOLD THE DRIFT MOUTH - THE SECOND TEAM IS MARKING THE WAY IN",
+   "key": "JUMP MODE - ROUND THE GATE",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "DRIFT MOUTH",
+   "pilot": "fight",
+   "director": "counter",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    0,
+    0
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "timer": 150.0,
+   "timer_calls": {},
+   "cues": [
+    [
+     0.0,
+     "say",
+     "st_hl_cp_eng_second"
+    ],
+    [
+     0.0,
+     "music",
+     "res://audio/music/were_going_under.mp3",
+     0.0,
+     0.0,
+     222.1,
+     -1.0,
+     2.0
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hl_01_engineers"
+    ],
+    [
+     15.0,
+     "relief",
+     [
+      1735,
+      2068
+     ],
+     [
+      0,
+      5650
+     ],
+     "gate_hold"
+    ],
+    [
+     40.0,
+     "say",
+     "st_hl_02_gate_look"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_hl_03_gate_look"
+    ],
+    [
+     45.0,
+     "say",
+     "st_hl_03_counter"
+    ]
+   ],
+   "until": {
+    "timer": true
+   },
+   "next": "gate_done"
+  },
+  {
+   "id": "gate_hold3",
+   "objective": "HOLD THE DRIFT MOUTH - THE ARMY'S SAPPERS ARE GOING IN ON FOOT",
+   "key": "JUMP MODE - ROUND THE GATE",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "marker": "near",
+   "marker_r": 600.0,
+   "marker_label": "DRIFT MOUTH",
+   "pilot": "fight",
+   "director": "counter",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    0,
+    0
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "timer": 150.0,
+   "timer_calls": {},
+   "cues": [
+    [
+     0.0,
+     "say",
+     "st_hl_cp_eng_none"
+    ],
+    [
+     0.0,
+     "music",
+     "res://audio/music/were_going_under.mp3",
+     0.0,
+     0.0,
+     222.1,
+     -1.0,
+     2.0
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hl_01_engineers"
+    ],
+    [
+     15.0,
+     "relief",
+     [
+      1735,
+      2068
+     ],
+     [
+      0,
+      5650
+     ],
+     "gate_hold"
+    ],
+    [
+     40.0,
+     "say",
+     "st_hl_02_gate_look"
+    ],
+    [
+     "+0.3",
+     "say",
+     "st_hl_03_gate_look"
+    ],
+    [
+     45.0,
+     "say",
+     "st_hl_03_counter"
+    ]
+   ],
+   "until": {
+    "timer": true
+   },
+   "next": "gate_done"
+  },
+  {
+   "id": "gate_done",
+   "objective": "THE DRIFT MOUTH IS OURS",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": [
+    1735,
+    2068
+   ],
+   "pilot": "follow",
+   "start": [
+    1735,
+    2068
+   ],
+   "start_heading": [
+    0,
+    12600
+   ],
+   "lead": {
+    "mode": "plan",
+    "to": [
+     1831,
+     2183
+    ],
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "hunt_done"
+    ],
+    [
+     0.0,
+     "mark_end",
+     "S"
+    ],
+    [
+     0.3,
+     "say",
+     "st_hl_cp_done"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hl_01_done"
+    ],
+    [
+     "+0.4",
+     "say",
+     "st_hl_02_done"
+    ],
+    [
+     5.0,
+     "music_out",
+     8.0
+    ]
+   ],
+   "until": {
+    "cues": 0.5,
+    "t": 25.0
+   },
+   "next": "@next"
+  }
+ ]
+}

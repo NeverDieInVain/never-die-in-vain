@@ -1,0 +1,27 @@
+{
+ "about": "The WASHROOM dressed (the Developer: 'rearrange boring rooms', 'nice lived in spaces not just boxes'): pilots trying to stay human between sorties. GPT's plan (adapted: the middle bench and its two seats stay, so no seat moves) in docs/media/rooms3d/showers/rearrange/plan.md. tools/hub3d/dress.py.",
+ "models": "rooms/showers_dress_models.py",
+ "picture": "assets/lounge/washroom_dressed.png",
+ "scale": 3.2,
+ "style_ref": [640, 500, 260, 120],
+ "move": {
+  "plant_se": {"to": [1158, 760]}
+ },
+ "remove": [],
+ "new": [
+  {"name": "mop_bucket", "model": "mop_bucket", "at": [940, 488], "rot": 20, "set": "mop_bucket",
+   "prompt": "cleaning duty abandoned mid-job: a yellow plastic mop bucket on black castors with a grey wringer, a string mop leaning in it, a folded yellow wet-floor warning sign standing beside it, a dark wet patch on the white tiles"},
+  {"name": "changing_kit", "model": "changing_kit", "on_prop": "bench_mid", "at": [690, 540], "set": "bench_mid",
+   "prompt": "left on the wooden bench by someone who changed in a hurry: an olive flight suit draped over the west end of the bench and hanging down its front, a folded white towel with a pale blue one on top, a steel soap tin, dog tags on a ball chain"},
+  {"name": "duffel_boots", "model": "duffel_boots", "at": [612, 605], "rot": 8, "set": "duffel_boots",
+   "prompt": "an open khaki canvas duffel bag on the floor by the bench with a white T-shirt spilling out of it, a pair of black combat boots kicked off beside it, one fallen on its side with loose laces"},
+  {"name": "towel_cart", "model": "towel_cart", "at": [648, 470], "rot": -6, "set": "towel_cart",
+   "prompt": "a narrow steel towel cart on castors: uneven stacks of clean white and pale blue towels on its top shelf, more folded towels below, a round plastic basket hung on its end overflowing with used grey towels, one dropped grey sock on the floor"},
+  {"name": "washkit", "model": "washkit", "at": [1062, 540], "rot": 10, "set": "washkit",
+   "prompt": "near the basins, two mismatched stools (one steel, one wooden): on the steel one a brown leather shaving pouch open with a razor, a shaving brush and a cream tube, a small round hand mirror and a roll of bandage; a white towel thrown over the wooden one; two dented toiletry tins on the floor"},
+  {"name": "laundry_rack", "model": "laundry_rack", "at": [470, 735], "rot": 4, "set": "laundry_rack",
+   "prompt": "the laundry corner: a canvas laundry hamper heaped with grey washing, an orange detergent box and a white enamel mug full of wooden pegs beside it, and a folding steel drying rack with an olive uniform shirt (a small handwritten name tag pinned to it), two white undershirts and socks pegged out to dry"},
+  {"name": "tea_radio", "model": "tea_radio", "at": [860, 700], "rot": -5, "set": "tea_radio",
+   "prompt": "a low olive supply crate used as a tea table: a battered brown transistor radio with its antenna up, three enamel mugs (white, blue, red), a dented grey thermos, an open tin of biscuits; the radio's black cable taped down across the floor with strips of tan tape"}
+ ]
+}

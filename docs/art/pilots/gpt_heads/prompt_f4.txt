@@ -1,0 +1,16 @@
+Edit the FIRST image (a turnaround template) into a character head turnaround sheet. Keep the template's canvas, flat grey background, five panels and panel order exactly; draw one head in each panel: FRONT, 3/4 FRONT, SIDE, 3/4 BACK, BACK. All the turned views face screen LEFT.
+
+WHO: the same young woman in every panel, an adult anime pilot (early twenties), NOT chibi, NOT a child: realistic adult head proportions, a defined jaw and small chin, a small nose, a calm, slightly serious expression. Her hairstyle and colours come from the SECOND image (our current low-res sprite of her, shown front / 3/4 / side / 3/4 back / back): a short brown bob to the jaw with a straight fringe across the forehead and one small curled cowlick on top, blue eyes, light skin. Keep that hairstyle; only the face and proportions grow up.
+
+STYLE: the THIRD image is the art style to match: crisp mature anime pixel art, chunky clean pixels, a dark 1-pixel outline, 3-tone cel shading lit from the upper left, no gradients, no blur, no anti-aliasing, no dithering noise.
+
+COLOURS: use only these flat colours:
+- outline and lashes: #141019
+- skin: #ffecde (light), #f2cdb4 (base), #d6a88c (shade)
+- hair: #8a5a46 (shine), #644034 (base), #4a2e26 (shade), #2e1c18 (deepest)
+- eyes: iris #2a5fd0 with #12285a dark top and #78a0f0 light bottom, eye white #f2eef4, one white #ffffff highlight
+- mouth: #6e2a22
+
+LAYOUT (critical): each head is centred in its panel between the dashed guides; the top of the hair (not counting the cowlick) touches the top guide line; the chin sits on the thin BLUE line; a bare neck goes straight down from under the jaw and STOPS exactly at the short RED line, cut off flat there. Head and neck only: no shoulders, no collar, no clothes. Same head size and height in all five panels.
+
+Do NOT draw: headsets, headbands, ear pieces or any head gear, hair accessories, text, labels, the guide lines themselves, shadows on the background.

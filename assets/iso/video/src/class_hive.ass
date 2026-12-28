@@ -1,0 +1,36 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 288
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Arial,24,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,2,0,2,12,12,6,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.00,0:00:09.60,S,,0,0,0,,{\c&H0060D8FF&}Comrade Captain, these walls... This isn't rock.\NThey're like plates. Like someone laid them here.
+Dialogue: 0,0:00:09.60,0:00:13.92,S,,0,0,0,,{\c&H00FFFFFF&}I see it. Keep the recorders running. Record every\Nmetre.
+Dialogue: 0,0:00:14.00,0:00:17.25,S,,0,0,0,,{\c&H00FFD890&}It's so quiet... Where did they all go?
+Dialogue: 0,0:00:17.20,0:00:20.40,S,,0,0,0,,{\c&H0080FF90&}The flare's burning out. Dropping another one.
+Dialogue: 0,0:00:20.50,0:00:25.02,S,,0,0,0,,{\c&H0060D8FF&}Contact! Tank-class, dead ahead! A lot of them!
+Dialogue: 0,0:00:24.80,0:00:28.22,S,,0,0,0,,{\c&H00FFFFFF&}Fire at will! Conserve your ammunition!
+Dialogue: 0,0:00:28.60,0:00:30.92,S,,0,0,0,,{\c&H0080FF90&}They just keep coming out of the dark!
+Dialogue: 0,0:00:34.80,0:00:39.51,S,,0,0,0,,{\c&H00FFD890&}There's something in the wall... It's moving. The\Nwall...
+Dialogue: 0,0:00:41.40,0:00:44.93,S,,0,0,0,,{\c&H0060D8FF&}Three! Volk-3, answer me! Three!
+Dialogue: 0,0:00:45.00,0:00:49.30,S,,0,0,0,,{\c&H00FFFFFF&}He's gone. Don't stop. Keep moving.
+Dialogue: 0,0:00:49.60,0:00:54.27,S,,0,0,0,,{\c&H0080FF90&}The walls are glowing... Green. Do you see it?
+Dialogue: 0,0:00:54.20,0:00:56.47,S,,0,0,0,,{\c&H0060D8FF&}What is this place...?
+Dialogue: 0,0:00:57.00,0:01:04.94,S,,0,0,0,,{\c&H00FFFFFF&}Halt. That's it. There's no way through. Well,\Ncomrades, congratulations. No human being has ever
+Dialogue: 0,0:01:04.94,0:01:06.41,S,,0,0,0,,{\c&H00FFFFFF&}made it this deep.
+Dialogue: 0,0:01:06.20,0:01:09.10,S,,0,0,0,,{\c&H0060D8FF&}Congratulations... Hah.
+Dialogue: 0,0:01:08.90,0:01:14.83,S,,0,0,0,,{\c&H00FFFFFF&}Volk-4, you've got the most fuel. Take the\Nrecorder data and get back to the surface. That's
+Dialogue: 0,0:01:14.83,0:01:15.41,S,,0,0,0,,{\c&H00FFFFFF&}an order.
+Dialogue: 0,0:01:15.20,0:01:18.75,S,,0,0,0,,{\c&H0080FF90&}Comrade Captain, I'm not leaving you here!
+Dialogue: 0,0:01:18.20,0:01:22.51,S,,0,0,0,,{\c&H00FFFFFF&}Without that recording, all of this was for\Nnothing. Go! Now!
+Dialogue: 0,0:01:23.00,0:01:27.29,S,,0,0,0,,{\c&H0060D8FF&}Side tunnel! They're coming out of it! Hundreds of\Nthem!
+Dialogue: 0,0:01:26.40,0:01:29.68,S,,0,0,0,,{\c&H00FFFFFF&}Hold them! Give the boy time to get away!
+Dialogue: 0,0:01:29.40,0:01:33.71,S,,0,0,0,,{\c&H0060D8FF&}They're on me! Get them off! Get them off!
+Dialogue: 0,0:01:34.80,0:01:39.73,S,,0,0,0,,{\c&H00FFFFFF&}Volk-4... Make it out, son.
+Dialogue: 0,0:01:40.80,0:01:45.85,S,,0,0,0,,{\c&H0080FF90&}I'll make it. I'll make it... I'll make it.

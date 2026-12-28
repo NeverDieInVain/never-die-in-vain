@@ -1,0 +1,126 @@
+{
+ "title": "TRAILER STILL ace_noe",
+ "about": "Ace screaming in low over them, frontal",
+ "zone": "hive_naval",
+ "origin": [
+  0,
+  7880
+ ],
+ "length": 3.0,
+ "fps": 30,
+ "tod": "overcast",
+ "props": false,
+ "actors": [
+  {
+   "id": "ace",
+   "kind": "tsf",
+   "style": "k89",
+   "livery": {
+    "main": "#5e8f3c",
+    "trim": "#27301f",
+    "accent": "#e8c43a",
+    "pattern": "solid",
+    "decals": {
+     "chest": "frog",
+     "l_shoulder": "number"
+    }
+   },
+   "number": 4,
+   "mid": 9,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      6,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 0,
+     "mode": "noe",
+     "pitch": -22
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      6,
+      0
+     ]
+    }
+   ],
+   "sword": "one"
+  },
+  {
+   "id": "tide",
+   "kind": "herd",
+   "beta": "tank",
+   "count": 140,
+   "area": [
+    70,
+    60
+   ],
+   "wander": 4,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": "yaw",
+     "yaw": 180
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      0,
+      6
+     ]
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0.5,
+   "do": "boost",
+   "actor": "ace",
+   "dur": 2.5
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "at": [
+    6,
+    9,
+    -26
+   ],
+   "look": [
+    0,
+    15,
+    0
+   ],
+   "fov": 54,
+   "roll": 0
+  },
+  {
+   "t": 3.0,
+   "at": [
+    6,
+    9,
+    -26
+   ],
+   "look": [
+    0,
+    15,
+    0
+   ],
+   "fov": 54,
+   "roll": 0
+  }
+ ]
+}

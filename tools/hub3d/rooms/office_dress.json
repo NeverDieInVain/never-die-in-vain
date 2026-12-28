@@ -1,0 +1,14 @@
+{
+ "about": "The C.O.'s office: the props audit's one redo (docs/hub3d_match_test.md 'New-standard props: offices, office, classroom, washroom'): the mushy, wall-flattened bookcase replaced by a new-standard one in its place. No rearrangement. tools/hub3d/dress.py; after its finish run rooms/office_dress_fix.py (a remnant of the old bookcase the cabinets carried).",
+ "models": "rooms/office_dress_models.py",
+ "picture": "assets/lounge/office_dressed.png",
+ "scale": 2.6,
+ "style_ref": [990, 570, 260, 240],
+ "windows": [[120, 434, 256, 384, ["bookcase"]]],
+ "move": {},
+ "remove": ["bookcase"],
+ "new": [
+  {"name": "bookcase", "model": "bookcase", "at": [248, 665], "rot": 90, "set": "bookcase",
+   "prompt": "a low dark-wood bookcase standing along the west wall, its shelves facing into the room: rows of books with navy, oxblood, olive and cream spines and a few box files, on its top a framed photograph, a brass desk clock and a grey model aircraft on a stand; polished wood with worn edges, matching the desk's wood"}
+ ]
+}

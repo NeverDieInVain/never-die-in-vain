@@ -1,0 +1,715 @@
+{
+ "room": "hangar",
+ "area": "hangar",
+ "about": "The hub lobby's HANGAR (assets/lounge/hangar.png, round-2 art: the partition gone, the TSF terminal on its own desk). The TSF (MechSprite) stands in the bay at the layout's 'bay' point; the terminal desk is a prop.",
+ "picture": "assets/lounge/hangar.png",
+ "original": "assets/lounge/orig/hangar_orig.png",
+ "layout_file": "assets/lounge/hub/hangar.json",
+ "out": "assets/lounge/rooms3d/hangar",
+ "layout_module": "rooms/hangar_layout.py",
+ "target_sprites": false,
+ "shell_protect": [
+  [
+   150,
+   245,
+   167,
+   285
+  ],
+  [
+   103,
+   420,
+   122,
+   470
+  ],
+  [
+   58,
+   630,
+   80,
+   688
+  ],
+  [
+   1366,
+   247,
+   1383,
+   285
+  ],
+  [
+   1414,
+   420,
+   1431,
+   455
+  ],
+  [
+   1469,
+   632,
+   1494,
+   688
+  ],
+  [
+   1425,
+   600,
+   1458,
+   690
+  ]
+ ],
+ "walk": {
+  "extra_2d": [
+   "TSF"
+  ],
+  "landing": []
+ },
+ "cam_solve": {
+  "tile_m": 1.0,
+  "vp_guess": [
+   768,
+   -3200
+  ],
+  "guess": [
+   6900,
+   13.0,
+   103.0,
+   184.0
+  ],
+  "phase_guess": [
+   20.0,
+   9.0,
+   15.8
+  ],
+  "row_range": [
+   -23,
+   15
+  ],
+  "floor_box": [
+   250,
+   250,
+   1260,
+   745
+  ],
+  "mats": [],
+  "exclude": [
+   [
+    0,
+    0,
+    1536,
+    255
+   ],
+   [
+    395,
+    180,
+    612,
+    605
+   ],
+   [
+    928,
+    180,
+    1145,
+    605
+   ],
+   [
+    895,
+    610,
+    1012,
+    692
+   ],
+   [
+    665,
+    575,
+    875,
+    725
+   ],
+   [
+    1150,
+    635,
+    1262,
+    745
+   ],
+   [
+    388,
+    688,
+    502,
+    750
+   ],
+   [
+    1035,
+    690,
+    1125,
+    750
+   ],
+   [
+    548,
+    625,
+    592,
+    750
+   ],
+   [
+    942,
+    665,
+    990,
+    750
+   ],
+   [
+    590,
+    540,
+    950,
+    565
+   ],
+   [
+    0,
+    0,
+    262,
+    1024
+   ],
+   [
+    1250,
+    0,
+    1536,
+    1024
+   ]
+  ],
+  "seam_runs": [
+   [
+    [
+     640,
+     672
+    ],
+    [
+     277.8,
+     315.7,
+     354.6,
+     392.0
+    ]
+   ],
+   [
+    [
+     640,
+     672
+    ],
+    [
+     1031.0,
+     1072.0,
+     1108.0,
+     1143.5,
+     1179.0
+    ]
+   ],
+   [
+    [
+     690,
+     720
+    ],
+    [
+     610.3,
+     645.2,
+     676.5
+    ]
+   ],
+   [
+    [
+     690,
+     720
+    ],
+    [
+     856.6,
+     888.6,
+     923.6
+    ]
+   ]
+  ],
+  "seg_max_slope": 0.3
+ },
+ "gpt_scene": "a military base's mech hangar (a TSF maintenance bay)",
+ "cam_near": 120.0,
+ "cam_far": 300.0,
+ "shell_poisson": "holes",
+ "hole_grow": 14,
+ "hole_down": 30,
+ "camera_tool": "cam_solve",
+ "picture_marks_cover": "alpha",
+ "picture_marks": [],
+ "marks": [
+  {
+   "name": "under the west plant: floor and lane lines run on from the north (the picture's strip, seam 01)",
+   "mode": "fill",
+   "rect": [
+    200,
+    740,
+    310,
+    935
+   ],
+   "under": true,
+   "with_marks": true,
+   "dir": "depth",
+   "prefer": "north",
+   "src": [
+    190,
+    600,
+    320,
+    935
+   ]
+  },
+  {
+   "name": "under the east plant: floor and lane lines run on from the north (seam 02)",
+   "mode": "fill",
+   "rect": [
+    1215,
+    730,
+    1350,
+    935
+   ],
+   "under": true,
+   "with_marks": true,
+   "dir": "depth",
+   "prefer": "north",
+   "src": [
+    1210,
+    600,
+    1355,
+    935
+   ]
+  },
+  {
+   "name": "south-west floor (GPT's invented diagonal lane, tints, ghost shadows)",
+   "mode": "fill",
+   "rect": [
+    266,
+    790,
+    640,
+    1024
+   ],
+   "under": true,
+   "dir": "depth",
+   "prefer": "north",
+   "src": [
+    240,
+    700,
+    650,
+    1024
+   ]
+  },
+  {
+   "name": "south-east floor",
+   "mode": "fill",
+   "rect": [
+    880,
+    786,
+    1262,
+    1024
+   ],
+   "under": true,
+   "dir": "depth",
+   "prefer": "north",
+   "src": [
+    870,
+    700,
+    1290,
+    1024
+   ]
+  },
+  {
+   "name": "the painted markings in the props' shadow rings",
+   "mode": "keep",
+   "rect": [
+    0,
+    180,
+    1536,
+    940
+   ],
+   "hue": "yellow",
+   "r": 7
+  },
+  {
+   "name": "the gantries' own rails and frames GPT painted over",
+   "mode": "keep",
+   "rect": [
+    0,
+    180,
+    1536,
+    1024
+   ],
+   "hue": "any",
+   "k": 1.0,
+   "groups": [
+    "gantry"
+   ]
+  },
+  {
+   "name": "the hazard-striped strips by the tanks, as painted",
+   "mode": "keep",
+   "rect": [
+    244,
+    404,
+    266,
+    510
+   ],
+   "hue": "any",
+   "k": 1.0
+  },
+  {
+   "name": "the hazard-striped strip by the east tank",
+   "mode": "keep",
+   "rect": [
+    1264,
+    400,
+    1290,
+    512
+   ],
+   "hue": "any",
+   "k": 1.0
+  },
+  {
+   "name": "the east storage arrow as painted (GPT drew a pink blob)",
+   "mode": "keep",
+   "rect": [
+    1312,
+    650,
+    1334,
+    674
+   ],
+   "hue": "any",
+   "k": 1.0
+  },
+  {
+   "name": "the dark service lane beside the west gantry (GPT painted it as plain floor)",
+   "mode": "keep",
+   "rect": [
+    398,
+    330,
+    468,
+    600
+   ],
+   "hue": "any",
+   "k": 1.0,
+   "groups": [
+    "floor"
+   ]
+  },
+  {
+   "name": "... and under the cart there: the lane run on, whole tiles along its own lines",
+   "mode": "fill",
+   "rect": [
+    398,
+    330,
+    468,
+    600
+   ],
+   "under": true,
+   "only_under": true,
+   "src_holes": true,
+   "dir": "depth",
+   "prefer": "north",
+   "src": [
+    398,
+    330,
+    468,
+    600
+   ]
+  },
+  {
+   "name": "the dark service lane beside the east gantry",
+   "mode": "keep",
+   "rect": [
+    1060,
+    330,
+    1138,
+    600
+   ],
+   "hue": "any",
+   "k": 1.0,
+   "groups": [
+    "floor"
+   ]
+  },
+  {
+   "name": "... and under the cart there: the lane run on, whole tiles along its own lines",
+   "mode": "fill",
+   "rect": [
+    1060,
+    330,
+    1138,
+    600
+   ],
+   "under": true,
+   "only_under": true,
+   "src_holes": true,
+   "dir": "depth",
+   "prefer": "north",
+   "src": [
+    1060,
+    330,
+    1138,
+    600
+   ]
+  },
+  {
+   "name": "a ghost crate shadow GPT left by the east wall",
+   "mode": "fill",
+   "rect": [
+    1300,
+    800,
+    1420,
+    870
+   ],
+   "under": true,
+   "dir": "depth",
+   "prefer": "south",
+   "src": [
+    1250,
+    860,
+    1450,
+    1000
+   ]
+  }
+ ],
+ "picture_repairs": [
+  {
+   "name": "w_strip",
+   "win": [
+    140,
+    600,
+    256,
+    384
+   ],
+   "mask": [
+    [
+     211,
+     746,
+     268,
+     918
+    ]
+   ],
+   "ref": "none",
+   "what": "Here the floor between the wall-side storage strip and the plant: plain hangar floor tiles, and the TWO yellow lane lines coming down from the top of the picture continue straight down, at the same slant, width and colour as above the smudge, until they meet the yellow base line at the bottom. No panel, no darker strip, no box."
+  },
+  {
+   "name": "e_strip",
+   "win": [
+    1150,
+    600,
+    256,
+    384
+   ],
+   "mask": [
+    [
+     1262,
+     738,
+     1340,
+     917
+    ],
+    [
+     1338,
+     740,
+     1347,
+     806
+    ]
+   ],
+   "ref": "none",
+   "what": "Here the floor between the plant and the crates by the east wall: plain hangar floor tiles, and the TWO yellow lane lines coming down from the top of the picture continue straight down, at the same slant, width and colour as above the smudge, until they meet the yellow base line at the bottom. No panel, no darker strip, no box."
+  },
+  {
+   "name": "bay_floor",
+   "win": [
+    576,
+    300,
+    384,
+    256
+   ],
+   "mask": [
+    [
+     610,
+     300,
+     926,
+     552
+    ]
+   ],
+   "floor_only": true,
+   "keep_marks": false,
+   "ref": "none",
+   "what": "The mech bay's floor between the two gantries has an ugly, blocky, stepped patch: the middle is lighter and both sides darker, and the border between them is jagged and staircase-shaped. Repaint the bay floor evenly: the same floor tiles and thin grid lines, the middle softly lit, the gantries' shadows along both sides as soft, smooth, straight-edged shading. Keep the diamond emblem, the four stars and the centre line exactly.",
+   "smudge": false,
+   "keep": [
+    [
+     688,
+     440,
+     846,
+     520
+    ],
+    [
+     761,
+     290,
+     773,
+     552
+    ]
+   ]
+  },
+  {
+   "name": "w_row",
+   "win": [
+    264,
+    760,
+    384,
+    256
+   ],
+   "mask": [
+    [
+     268,
+     795,
+     648,
+     960
+    ]
+   ],
+   "smudge": false,
+   "keep_props": false,
+   "ref": "none",
+   "what": "The row of cases and crates along the bottom has editing flaws: a translucent dark band and ghosted copies of crate tops just above the crates, and a hard-edged dark rectangle of shadow round them. Remove those: the crates stay exactly as they are, each with a soft natural contact shadow only, plain floor tiles round them, and the yellow base line under the row stays. IMPORTANT: keep the floor's brightness and colour exactly as it is now (it is a dim, cool grey floor at dusk): do NOT brighten or recolour the picture. An earlier attempt brightened the whole floor and was REJECTED."
+  },
+  {
+   "name": "e_row",
+   "win": [
+    884,
+    760,
+    384,
+    256
+   ],
+   "mask": [
+    [
+     895,
+     795,
+     1268,
+     960
+    ]
+   ],
+   "smudge": false,
+   "keep_props": false,
+   "ref": "none",
+   "what": "The workbench and the cases beside it have editing flaws: a translucent ghost outline / halo frame all round the workbench and the cases, and a hard-edged dark rectangle of shadow round them. Remove those: the workbench, its tools and the cases stay exactly as they are, each with a soft natural contact shadow only, and plain floor tiles round them."
+  },
+  {
+   "name": "w_mid",
+   "win": [
+    312,
+    600,
+    256,
+    256
+   ],
+   "mask": [
+    [
+     385,
+     688,
+     497,
+     745
+    ]
+   ],
+   "smudge": false,
+   "keep_props": false,
+   "ref": "none",
+   "what": "The small group of cases in the middle of the picture is drawn FADED and half-transparent, like a ghost: the floor shows through it. Paint it as solid, crisp cases (same shapes, same place, same size, the same dark steel and olive colours and yellow trim as the other crates in the room) with a soft contact shadow. Keep the floor's brightness and colour exactly as it is: do NOT brighten the picture."
+  },
+  {
+   "name": "e_mid",
+   "win": [
+    952,
+    600,
+    256,
+    256
+   ],
+   "mask": [
+    [
+     1040,
+     688,
+     1120,
+     745
+    ]
+   ],
+   "smudge": false,
+   "keep_props": false,
+   "ref": "none",
+   "what": "The small group of cases in the middle of the picture is drawn FADED and half-transparent, like a ghost: the floor shows through it. Paint it as solid, crisp cases (same shapes, same place, same size, the same dark steel and olive colours and yellow trim as the other crates in the room) with a soft contact shadow. Keep the floor's brightness and colour exactly as it is: do NOT brighten the picture."
+  },
+  {
+   "name": "ghost_sw",
+   "win": [
+    100,
+    768,
+    256,
+    256
+   ],
+   "mask": [
+    [
+     158,
+     945,
+     270,
+     1024
+    ]
+   ],
+   "smudge": false,
+   "keep_props": false,
+   "ref": "none",
+   "what": "At the bottom edge a stack of cases is drawn FADED and half-transparent, like a ghost: the floor shows through it. Paint it as solid, crisp cases (same shapes, same place, same size, the same dark steel and olive colours and yellow trim as the other crates along the bottom edge) with a soft contact shadow. Keep the floor's brightness and colour exactly as it is: do NOT brighten the picture."
+  },
+  {
+   "name": "ghost_se",
+   "win": [
+    1184,
+    768,
+    256,
+    256
+   ],
+   "mask": [
+    [
+     1258,
+     945,
+     1372,
+     1024
+    ]
+   ],
+   "smudge": false,
+   "keep_props": false,
+   "ref": "none",
+   "what": "At the bottom edge a stack of cases is drawn FADED and half-transparent, like a ghost: the floor shows through it. Paint it as solid, crisp cases (same shapes, same place, same size, the same dark steel and olive colours and yellow trim as the other crates along the bottom edge) with a soft contact shadow. Keep the floor's brightness and colour exactly as it is: do NOT brighten the picture."
+  },
+  {
+   "name": "w_strip_foot",
+   "win": [
+    100,
+    700,
+    256,
+    256
+   ],
+   "mask": [
+    [
+     214,
+     820,
+     232,
+     960
+    ],
+    [
+     232,
+     916,
+     262,
+     960
+    ]
+   ],
+   "ref": "none",
+   "what": "Here the floor between the hazard-striped post (keep it) and the yellow lane line, and under the end of the lane line: plain hangar floor tiles with their thin grid lines, evenly lit like the floor around, the yellow lane line ending cleanly at the yellow base line. NO dark smudge, NO blurred shadow column, NO panel."
+  },
+  {
+   "name": "e_strip_edge",
+   "win": [
+    1150,
+    640,
+    256,
+    256
+   ],
+   "mask": [
+    [
+     1333,
+     735,
+     1356,
+     830
+    ]
+   ],
+   "ref": "none",
+   "what": "Here the floor between the yellow lane line and the crate stack: plain hangar floor tiles with their thin grid lines, evenly lit like the floor around. NO dark vertical stripe, NO panel edge."
+  }
+ ]
+}

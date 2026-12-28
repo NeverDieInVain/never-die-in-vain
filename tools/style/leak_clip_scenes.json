@@ -1,0 +1,7 @@
+{
+ "_doc": "Captures of FIREFLIES' Morishita running dry (the Developer 2026-10-18): loaded only with -- --debug-scenes-file=res://tools/style/leak_clip_scenes.json --debug-scene=ff_leak_clip --follow-cam=S2, never on the menu. ff_leak in the chase view (no cockpit frame over the follow camera's picture).",
+ "presets": [
+  {"id": "ff_leak_clip", "category": "MISSIONS / STORY", "name": "FIREFLIES: MORISHITA'S LEAK (CLIP)", "about": "ff_leak, chase view, for --follow-cam captures.", "view": "chase",
+   "story": {"mission": "story_01", "beat": "flee", "from": "leak", "t": 55.5, "start": "leak_at", "start_heading": "r32", "player": "noe", "speed": 150.0, "pre": [[110.0, "music", "res://audio/music/running_out_of_time_2.mp3", 2.78, 23.427, 115.735, 7.0]]}}
+ ]
+}

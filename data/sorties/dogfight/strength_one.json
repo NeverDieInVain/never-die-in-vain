@@ -1,0 +1,10 @@
+{
+ "stage": "strength",
+ "id": "one",
+ "name": "ONE",
+ "about": "1 of them.",
+ "threat": 0,
+ "tsf_fight": {
+  "count": 1
+ }
+}

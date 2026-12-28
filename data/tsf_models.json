@@ -1,0 +1,7 @@
+{
+	"_about": "THE TSF CHOICE (MechModel.style_for): which model a pilot / slot / flight / role flies, over the default (the player's own machine and the hangar: style_default, the SETTINGS pick; every AI: MechModel.AI_STYLE, the Type-77 / F-4J Gekishin 'f4', 2026-12-06). Checked in order pilots > slots > flights > roles. Values: MechModel.STYLES (f4, k89, s94, ...). Empty for now: everyone flies the Gekishin (the Developer 2026-11-11). Flights: wing, other, relief, escort, front, orbital (the UN's orbital divers: the F-15); roles: player, wingman, cutscene, wreck (hangar and lobby displays ask with no who: the default). Co-op: key puppets by slot / flight (the style is not sent on the wire).",
+	"pilots": {},
+	"slots": {},
+	"flights": {"orbital": "f15"},
+	"roles": {}
+}

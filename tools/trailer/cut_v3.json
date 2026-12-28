@@ -1,0 +1,44 @@
+{
+  "_doc": "Trailer v3 cut (tools/trailer/edit.py --cut; captures from shots_v3.sh). The Developer's notes on v2: never the player's own TSF from outside (the exterior shots film the AI wing with --trcam; the player is only seen from the cockpit), the title-screen music up front, new scenes, the eaten pilot in the chosuke voice, and the climax: the cockpit death, black and silence, then the music flaring back in on its staccato riff with the title slamming in on the accents. MUSIC (neverdieinvain2.mp3, 144 BPM, bar lines at 0.065 + k x 1.6638 s; analysed with RMS / onset / band envelopes, tools in the scratchpad): three bar-aligned runs. A: track 0.00-21.69 (the title screen's own opening: the swell in at 1.56, the bass at 6.73, the beat dropping in at 16.71) = edit 0.00-21.69. B: track 126.51-136.49 (the breakdown and riser, its drop at 131.50) = edit 21.69-31.67, the drop at edit 26.68. C: track 154.80-168.15 (the last run up, the riser 166.5 -> the track's bass drop-out at 168.15) = edit 31.67-45.02: the cockpit goes black on 45.02. Then 0.98 s of true silence, and the track's re-entry from 168.42 (edit 46.00): the hit at 168.49 (edit 46.07), da 168.91 / 169.32 / 169.53, DA-DA 169.73 / 170.14, dadadada, DA-DA 170.97 / 171.38, the big hit 173.03; the title's events are those times less 168.42. Cuts on the bar (1.664 s) through the action.",
+  "mix": "front",
+  "game_gain": -13.0,
+  "music_gain": 0.0,
+  "duck": [[0.2, 3.4, -4.0], [23.3, 24.4, -4.0], [34.95, 38.35, -9.0], [40.0, 41.0, -3.0]],
+  "cuts": [
+    ["shot", "brief", 25.9, 3.33, {"zoom": 1.25, "zx": 0.0, "zy": 0.5, "fadein": 0.8, "gain": 14.0}],
+    ["shot", "hands", 0.4, 3.40, {}],
+
+    ["shot", "noechase", 2.6, 3.33, {"flash": true}],
+    ["shot", "noefp", 3.6, 3.33, {}],
+    ["shot", "noeside", 3.8, 3.33, {}],
+
+    ["shot", "leapside", 0.9, 1.66, {"flash": true}],
+    ["shot", "leaporbit", 1.5, 1.66, {}],
+    ["shot", "hands", 7.4, 1.66, {}],
+
+    ["shot", "lasered", 2.4, 2.60, {"gain": 5.0}],
+    ["card", "THE SKY BELONGS TO THEM", 2.39, {"size": 64, "fadein": 0.3, "fadeout": 0.45}],
+
+    ["shot", "dlow", 7.5, 1.66, {"flash": true}],
+    ["shot", "dside", 8.2, 1.66, {}],
+    ["shot", "bombs", 8.45, 1.66, {}],
+
+    ["shot", "captside", 6.0, 1.66, {}],
+    ["shot", "convoy", 12.4, 1.66, {}],
+    ["shot", "eaten", 4.2, 1.66, {"zoom": 1.18, "zx": 0.8, "zy": 0.0, "gain": 10.0}],
+    ["shot", "eaten", 8.45, 1.66, {"zoom": 1.18, "zx": 0.8, "zy": 0.0, "gain": 10.0}],
+    ["card", "NOT EVERYONE COMES HOME", 1.71, {"size": 56, "fadein": 0.1, "fadeout": 0.15}],
+    ["shot", "crush", 4.27, 5.00, {"gain": 5.0}],
+
+    ["black", 0.98],
+    ["titleseq", 10.0, {"events": [[0.073, "word", "NEVER"], [0.486, "word", "DIE", "red"], [0.904, "word", "IN"], [1.107, "word", "VAIN"],
+      [1.310, "slam"], [1.722, "punch"], [2.546, "punch"], [2.959, "punch"], [4.607, "punch"]], "legal_at": 4.6, "fadeout": 2.2}]
+  ],
+  "music": [
+    {"from": 0.0, "len": 21.69, "fadeout": 0.03},
+    {"from": 126.51, "len": 9.98, "fadeout": 0.03},
+    {"from": 154.80, "len": 13.35, "fadeout": 0.02},
+    {"from": null, "len": 0.98},
+    {"from": 168.42, "len": 10.0, "fadeout": 2.2}
+  ]
+}

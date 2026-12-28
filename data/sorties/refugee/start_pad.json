@@ -1,0 +1,166 @@
+{
+ "stage": "start",
+ "id": "pad",
+ "name": "BASE LAUNCH",
+ "about": "Off the airfield's pad: the long run to the town on the deck. The evacuation is already under way when you get there.",
+ "threat": 2,
+ "weight": {
+  "all": 3
+ },
+ "entry": {
+  "mode": "ground"
+ },
+ "exit": {
+  "mode": "noe",
+  "at": "role:town.arrive"
+ },
+ "intro": "board",
+ "service": {
+  "kind": "pad"
+ },
+ "facts": [
+  {
+   "en": "LONG TRANSIT",
+   "ja": "長距離進出",
+   "when": "brief"
+  }
+ ],
+ "points": {
+  "start": "role:start.pad",
+  "start_heading": "role:town.arrive",
+  "home": "role:start.pad"
+ },
+ "briefing": [
+  {
+   "line": "rf_b_pad",
+   "title": "DEPLOY - FROM THE AIRFIELD",
+   "chip": 0,
+   "cam": {
+    "fit": [
+     "role:start.pad",
+     "role:town.c"
+    ],
+    "pad": 900
+   },
+   "do": [
+    {
+     "t": "route",
+     "id": "deploy",
+     "pts": [
+      "role:start.pad",
+      "role:town.via.pad",
+      "role:town.arrive"
+     ],
+     "flight": 4,
+     "label": "NOE - LONG TRANSIT",
+     "label_at": 1,
+     "secs": 2.5,
+     "keep": true
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "start_pad",
+   "objective": "STAND BY ON THE PAD",
+   "key": "WAIT FOR TAKA-1",
+   "waypoint": "start_heading",
+   "pilot": "wait",
+   "lead": {
+    "mode": "hold",
+    "to": "start"
+   },
+   "cues": [
+    [
+     1.0,
+     "say",
+     "st_rf_cp_launch"
+    ],
+    [
+     1.0,
+     "say",
+     "st_rf_01_launch"
+    ],
+    [
+     1.0,
+     "say",
+     "me_copy"
+    ],
+    [
+     "+0.3",
+     "park",
+     false
+    ]
+   ],
+   "until": {
+    "cues": 0.4,
+    "t": 40.0
+   },
+   "next": "start_pad_up"
+  },
+  {
+   "id": "start_pad_up",
+   "objective": "TAKE OFF - FORM ON TAKA-1",
+   "key": "CTRL: NOE FLIGHT",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "lead": {
+    "mode": "route",
+    "to": "start_heading",
+    "via": [
+     "role:town.via.pad"
+    ],
+    "speed": 80.0,
+    "agl": 14.0
+   },
+   "cues": [
+    [
+     0.0,
+     "park",
+     false
+    ]
+   ],
+   "until": {
+    "airborne": true,
+    "t": 25.0
+   },
+   "next": "start_pad_transit"
+  },
+  {
+   "id": "start_pad_transit",
+   "objective": "TRANSIT - TO {town_name}",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "lead",
+   "pilot": "follow",
+   "start": "start",
+   "start_heading": "start_heading",
+   "lead": {
+    "mode": "route",
+    "to": "start_heading",
+    "via": [
+     "role:town.via.pad"
+    ],
+    "speed": 110.0,
+    "agl": 14.0,
+    "pick_up": true
+   },
+   "cues": [
+    [
+     6.0,
+     "say",
+     "st_rf_03_transit"
+    ],
+    [
+     "when:near:start_heading:2600",
+     "say",
+     "st_rf_02_transit"
+    ]
+   ],
+   "until": {
+    "arrive": 450.0
+   },
+   "next": "@next"
+  }
+ ]
+}

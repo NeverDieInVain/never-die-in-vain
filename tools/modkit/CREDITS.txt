@@ -1,0 +1,22 @@
+MODDING KIT - CREDITS AND SHARING
+
+NEVER DIE IN VAIN is an unofficial free fan game, not affiliated with or endorsed by the Muv-Luv rights holders.
+Never sell a mod, or anything made from this kit, and never ask for money for one.
+
+F-4 TSF model (game_files/assets/tsf/f4; reference/tsf_f4_skeleton.glb), the Jian 8 back pylons (f4_pylons.glb),
+the Jian shield and its bracket (assets/tsf/jian, and the Type-92's bracket)
+  by EXcaliburK117, openly released, free to use with credit and a link: https://sketchfab.com/EXcalibur117
+  If you share a mod built on them, credit him and link his page.
+
+Quaternius Universal Animation Library (game_files/assets/quaternius/ual/UAL1_Standard.glb)
+  by Quaternius, CC0 (public domain): License.txt beside it. https://quaternius.com
+
+Fort-Laser class BETA model
+  by depibon. The model file isn't in this kit: a mod that copies "fort_laser" uses the one in the game. If you share a
+  mod built on it, credit depibon.
+
+Everything else here (the lobby pilots, the hand guns, the swords and knife, the Type-92 shield, the eject pod, the
+cockpit arms, the TSF paint tiles) was made for NEVER DIE IN VAIN. Use it for mods of this game, with credit to the game.
+
+Not in this kit, and not to be shared: models from bought asset packs, and models given to the game by their makers for
+the game only.

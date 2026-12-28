@@ -1,0 +1,22 @@
+{
+ "references": [
+  "docs/art/concept/lobby-concept.png"
+ ],
+ "items": [
+  {
+   "name": "lounge_bg",
+   "size": "1536x1024",
+   "prompt": "Redraw the reference image exactly: the same top-down 3/4 view pixel art military pilot lounge with the same layout, walls, numbered room doors 01-08 with their emblems, lockers/gear, mission board, vending/coffee machine, sofas and table, plants, signs (BRIEFING ROOM, LOCKERS / GEAR, MISSION BOARD, VENDING / COFFEE, ROOMS, LOUNGE, HANGAR / SORTIE), the two side rooms at the bottom, lighting and floor markings. BUT completely EMPTY of people: remove every pilot character, leaving the floor and furniture where they stood. crisp 16-bit pixel art, top-down 3/4 view (like a JRPG / the reference image), same palette, lighting, wall style and level of detail as the reference. No characters."
+  },
+  {
+   "name": "briefing_bg",
+   "size": "1536x1024",
+   "prompt": "A military BRIEFING ROOM interior for the same base as the reference, crisp 16-bit pixel art, top-down 3/4 view (like a JRPG / the reference image), same palette, lighting, wall style and level of detail as the reference. A large wall screen across the top wall showing a glowing tactical map with red BETA markers, a lectern/podium to one side of the screen, two neat rows of four chairs facing the screen in the middle of the room, yellow floor markings, wall lights, a flag, a couple of potted plants, a door at the bottom centre. No people."
+  },
+  {
+   "name": "hall_bg",
+   "size": "1536x1024",
+   "prompt": "A solemn HALL OF HEROES memorial room for the same base as the reference, crisp 16-bit pixel art, top-down 3/4 view (like a JRPG / the reference image), same palette, lighting, wall style and level of detail as the reference. The top wall is a long memorial wall with rows of small empty metal name plaques (blank, no text), a national flag and a squadron banner, candles and white flowers on a low shelf below the plaques, a wooden bench facing the wall, dim warm lighting, dark polished floor, a door at the bottom centre. No people."
+  }
+ ]
+}

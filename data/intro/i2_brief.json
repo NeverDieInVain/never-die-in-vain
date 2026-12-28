@@ -1,0 +1,81 @@
+{
+ "_doc": "The new intro (scripts/iso_intro.gd): i2_brief. Written by tools/intro/gen_talks2.py.",
+ "lines": [
+  {
+   "who": "kurenai",
+   "en": "Settle down, all of you. Today you're going to fight each other, and I'm looking forward to it more than I should.",
+   "ja": "全員、静かに。今日はお前たち同士で戦ってもらう。正直、少し楽しみにしている。",
+   "vo": "i2_brief_01",
+   "v4_tag": "[wry]"
+  },
+  {
+   "who": "kurenai",
+   "en": "Four against four in a mock city, over two rounds. Kagari's team faces Shirasagi's. The last side with a machine standing wins, and the losers clean the pods.",
+   "ja": "模擬市街地で四対四、二回戦だ。篝の組と白鷺の組で当たれ。機体が最後まで残った側の勝ち。負けた側はポッドの掃除だ。",
+   "vo": "i2_brief_10",
+   "v4_tag": "[calm]",
+   "say": "模擬市街地で四対四、二回戦だ。かがりの組としらさぎの組で当たれ。機体が最後まで残った側の勝ち。負けた側はポッドの掃除だ。",
+   "slide": "teams"
+  },
+  {
+   "who": "kogarashi",
+   "en": "Captain, is it true the pods can break your neck?",
+   "ja": "大尉、ポッドで首の骨が折れるって本当ですか？",
+   "vo": "i2_brief_11",
+   "say": "たいい、ポッドで首の骨が折れるって本当ですか？"
+  },
+  {
+   "who": "kurenai",
+   "en": "No, Kogarashi. That's only what you've been telling everyone.",
+   "ja": "いいや、小枯。お前がみんなに言いふらしているだけだ。",
+   "vo": "i2_brief_12",
+   "v4_tag": "[wry]",
+   "say": "いいや、こがらし。お前がみんなに言いふらしているだけだ。"
+  },
+  {
+   "who": "kurenai",
+   "en": "Now listen, because cadets always forget this. Past a few hundred metres, a machine gun's rounds just bounce off. Shooting from out there only tells them where you are. Get close, and use the streets to do it.",
+   "ja": "よく聞け、訓練生は必ずこれを忘れる。数百メートルも離れれば、機関砲の弾は弾かれるだけだ。遠くから撃っても居場所を教えるだけ。近づけ。そのために通りを使え。",
+   "vo": "i2_brief_13",
+   "v4_tag": "[firm]",
+   "say": "よく聞け、くんれんせいは必ずこれを忘れる。数百メートルも離れれば、機関砲の弾は弾かれるだけだ。遠くから撃っても居場所を教えるだけ。近づけ。そのために通りを使え。",
+   "slide": "range"
+  },
+  {
+   "who": "hayabusa",
+   "en": "So we just run at them. I knew it.",
+   "ja": "つまり突っ込めってことですね。やっぱり。",
+   "vo": "i2_brief_14"
+  },
+  {
+   "who": "kurenai",
+   "en": "Hayabusa runs at everything. Please don't learn from her.",
+   "ja": "隼は何にでも突っ込む。見習わないように。",
+   "vo": "i2_brief_15",
+   "v4_tag": "[wry]",
+   "say": "はやぶさは何にでも突っ込む。見習わないように。"
+  },
+  {
+   "who": "kurenai",
+   "en": "Each team has two shields with machine guns, one long Support gun that still bites from far off, and one sword. One good cut finishes any machine. Now get to the hangar.",
+   "ja": "各組、盾と機関砲が二機、遠くからでも効く長銃が一機、長刀が一機だ。長刀はまともに一太刀入れば、どの機体も終わる。以上、格納庫へ行け。",
+   "vo": "i2_brief_16",
+   "v4_tag": "[firm]",
+   "say": "かくくみ、たてと機関砲が二機、遠くからでも効く長銃が一機、長刀が一機だ。長刀はまともに一太刀入れば、どの機体も終わる。以上、格納庫へ行け。",
+   "slide": "fits"
+  },
+  {
+   "who": "shirasagi",
+   "en": "Do try to keep up, Kagari. I'd hate for it to look easy.",
+   "ja": "ちゃんとついていらしてね、篝さん。楽勝に見えてしまっては困りますもの。",
+   "vo": "i2_brief_17",
+   "say": "ちゃんとついていらしてね、かがりさん。楽勝に見えてしまっては困りますもの。"
+  },
+  {
+   "who": "kagari",
+   "en": "You say that every time, and then you lose. Come on, everyone.",
+   "ja": "毎回そう言って、毎回負けてるよね。行くよ、みんな。",
+   "vo": "i2_brief_18"
+  }
+ ]
+}

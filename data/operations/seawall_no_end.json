@@ -1,0 +1,15 @@
+{
+	"format": "ndiv.variant.1",
+	"title": "THE SEAWALL: NO END",
+	"base": "seawall",
+	"zone": "seawall",
+	"grade": "B",
+	"seed": "fresh",
+	"changes": {
+		"breach": false,
+		"no_end": true,
+		"endless": true,
+		"lasers": false,
+		"forts": false
+	}
+}

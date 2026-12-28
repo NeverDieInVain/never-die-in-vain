@@ -1,0 +1,27 @@
+{
+ "about": "The OFFICES corridor dressed (the Developer: 'rearrange boring rooms', 'nice lived in spaces not just boxes'): pilots waiting outside the C.O.'s office. GPT's plan (adapted: the bench and its two seats stay, so no seat moves) in docs/media/rooms3d/offices/rearrange/plan.md. tools/hub3d/dress.py.",
+ "models": "rooms/offices_dress_models.py",
+ "picture": "assets/lounge/hub_offices_dressed.png",
+ "scale": 1.8,
+ "style_ref": [615, 700, 405, 150],
+ "move": {
+  "water_cooler": {"to": [552, 816]}
+ },
+ "remove": [],
+ "new": [
+  {"name": "runner", "model": "runner", "at": [770, 520], "rot": 3, "set": "runner",
+   "prompt": "a long worn carpet runner in faded oxblood red with a darker border, laid down the middle of the corridor in front of the doors: threadbare patches where boots wear it, frayed fringed ends, one corner curling up, a brown coffee ring stain"},
+  {"name": "ration_crate", "model": "ration_crate", "at": [586, 742], "rot": 4, "set": "ration_crate",
+   "prompt": "the water and ration stop by the LOUNGE door: an olive-drab supply crate used as a counter, on it three mismatched enamel cups (white, blue, red), a dented grey thermos and torn ration wrappers; beside it a wooden crate of spare plastic water bottles with blue caps"},
+  {"name": "waiting_kit", "model": "waiting_kit", "at": [802, 806], "rot": 0, "set": "waiting_kit",
+   "prompt": "kit dumped on the floor beside the bench: a battered khaki canvas duffel bag with a brown strap, a white flight helmet with a dark visor sitting on top of it, a second olive helmet on the floor, a pair of brown leather gloves"},
+  {"name": "bench_mug", "model": "bench_mug", "on_prop": "bench", "at": [742, 772], "over": true, "set": "bench",
+   "prompt": "a forgotten white enamel mug and a folded navy forage cap on the end of the red bench"},
+  {"name": "footlocker_mail", "model": "footlocker_mail", "at": [905, 738], "rot": 6, "set": "footlocker_mail",
+   "prompt": "a pilot's olive footlocker dragged out to sit on, steel latches, scuffed paint; on its lid letters from home: two envelopes, a half-written letter with a blue pen lying on it, a grey-green maintenance manual and brown gloves; beside it on the floor a small brown transistor radio with its black cable loosely coiled"},
+  {"name": "waiting_chair", "model": "waiting_chair", "at": [958, 662], "rot": -20, "set": "waiting_chair",
+   "prompt": "a grey steel folding chair left at an angle, a brown leather flight jacket slung over its back, a folded newspaper on the seat, a white enamel mug of coffee on the floor beside it"},
+  {"name": "floor_lamp", "model": "floor_lamp", "at": [1014, 622], "rot": 0, "set": "floor_lamp",
+   "prompt": "a scrounged standing lamp: dark round base, thin black pole, a cream fabric shade with a strip of tape over a tear, glowing warm, casting a soft warm pool of light on the floor and the chair round it; its black flex trailing to the wall"}
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "id": "training_cqb",
+ "name": "TSF CLOSE COMBAT (KURENAI'S SIMULATOR)",
+ "name_ja": "戦術機近接格闘訓練",
+ "difficulty": "E",
+ "difficulty_name": "SIMULATOR - OPTIONAL",
+ "simulation": true,
+ "order": 12,
+ "category": "training",
+ "_doc": "Kurenai's simulator, a programme of scripts/training.gd (Training.PROGRAMMES[\"training_cqb\"]): playable any time, solo or with the lobby's humans (each in their own pod, no AI wing).",
+ "description": "Optional, any time, alone or with the others in your lobby. Captain Kurenai on close combat: the loadouts the hangar fits and what each is for, holstering the rifles, the Type-79 sword off its pylon, quick and heavy cuts, the parry, the spin that throws off anything climbing on the hull, the blade braced out in NOE, and then a new fit, STORM VANGUARD, to learn the Type-92 shield. Every target is a static training dummy.",
+ "steps": [
+  "LOADOUTS",
+  "SWORD",
+  "PARRY",
+  "CLINGERS",
+  "NOE BLADE",
+  "SHIELD"
+ ],
+ "slides": [
+  {
+   "step": -1,
+   "title": "SIMULATOR: TSF CLOSE COMBAT",
+   "show": "overview",
+   "lines": [
+    "tr_cq1"
+   ]
+  },
+  {
+   "step": 0,
+   "title": "PROGRAMME",
+   "show": "params",
+   "lines": [
+    "tr_cq2"
+   ]
+  }
+ ],
+ "briefing": [
+  {"line": "tr_cq1", "title": "CLOSE COMBAT", "slide": {"kind": "cover", "head": "CLOSE COMBAT", "sub": "CAPT. KURENAI'S SIMULATOR", "figs": ["stand", "walk"], "points": ["What each loadout is for", "Rifles away, sword out", "Cutting, parrying, shaking them off", "The Type-92 shield"]}},
+  {"line": "tr_cq2", "title": "PROGRAMME", "slide": {"kind": "cards", "head": "WHAT YOU'LL PRACTISE", "cards": [{"pic": "holster", "name": "HOLSTER", "key": "hold H + both clicks"}, {"pic": "sword", "name": "DRAW", "key": "5"}, {"pic": "cut", "name": "CUT", "key": "hold LEFT CLICK, drag, let go"}, {"pic": "parry", "name": "PARRY", "key": "RIGHT CLICK as it lands"}, {"pic": "spin", "name": "THROW-OFF SPIN", "key": "Q + E"}, {"pic": "shield", "name": "SHIELD", "key": "hold LEFT CLICK"}]}}
+ ],
+ "formations": [],
+ "params": [
+  [
+   "MODE",
+   "Simulator: no casualties. Lose the machine and the step restarts"
+  ],
+  [
+   "PROGRAMME",
+   "Loadouts  >  holster  >  draw  >  cuts  >  parry  >  throw-off spin  >  NOE blade  >  the Type-92 shield"
+  ],
+  [
+   "FIT",
+   "AC Type 87 x2, 87-P left pylon, Type-79 right pylon; then STORM VANGUARD (Type-92 shield, left arm)"
+  ],
+  [
+   "TARGETS",
+   "Static training dummies"
+  ]
+ ]
+}

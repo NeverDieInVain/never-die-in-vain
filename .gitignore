@@ -1,0 +1,102 @@
+# Godot's import cache (rebuilt automatically)
+.godot/
+
+# Godot's settings override: the RENDER THREAD setting writes it per checkout (scripts/render_thread.gd)
+override.cfg
+
+# Room tool dependencies
+tools/gpt-room/node_modules/
+
+# Test screenshots
+shots/
+recordings/
+/bugreports/
+.claude/worktrees/
+
+# Build stamp (tools/stamp_version.sh), written before each export
+version_build.gd
+version_build.gd.uid
+
+# Exported builds
+builds/
+sound-inbox/pilotgen/
+deliverables/*
+!deliverables/.gdignore
+sound-inbox/onetake/
+
+# Python bytecode (tools/blender)
+__pycache__/
+*.blend1
+
+# Meshy raw downloads (tools/gpt-room/meshy.mjs): cleaned in Blender before the game sees them
+models-inbox/
+
+# Archived leftovers from removed helper worktrees (2026-10-15): kept on disk, never committed.
+# Except the voice revert archive (tools/voice/revert_voice.py), committed with its own .gdignore.
+archive/*
+!archive/voice_revert_2026-10-20/
+!archive/mothballed/
+archive/voice_revert_2026-10-20/_replaced/
+
+# Voice fingerprint feature cache (tools/voice/voiceprint.py)
+.voiceprint_cache/
+sound-inbox/voice_drift/
+sound-inbox/descriptor_test/
+sound-inbox/drift_demo*/
+
+# The native swarm (docs/native_swarm.md): godot-cpp is fetched by tools/build_native.sh; object files and link
+# leftovers are build outputs. The two dlls in native/swarm/bin are committed (the game and the export load them).
+native/swarm/godot-cpp/
+native/swarm/src/*.obj
+native/swarm/bin/*.lib
+native/swarm/bin/*.exp
+native/swarm/bin/*.pdb
+native/swarm/.sconsign*.dblite
+tools/iso/_raw/
+tools/quaternius/source/*.blend
+
+# Raw inputs, never committed (the Developer 2026-11-20: git history policy). They stay on disk and in the
+# drive backups; the game never loads from them (tools/ may read them locally). Finished work lands in
+# assets/ or audio/ and is committed there.
+art-inbox/
+sound-inbox/
+video-inbox/
+music-inbox/
+inbox/
+voice/
+docs/rooms/**/*.mp3
+
+# Binary assets come from the Releases page (docs/handoff/SETUP.md)
+ASSET_MANIFEST.local.txt
+*.bin
+*.blend
+*.exr
+*.fbx
+*.gif
+*.glb
+*.gltf
+*.hdr
+*.ico
+*.jpeg
+*.jpg
+*.mp3
+*.mp4
+*.npy
+*.npz
+*.obj
+*.ogg
+*.ogv
+*.otf
+*.pdf
+*.png
+*.psd
+*.res
+*.scn
+*.tga
+*.ttf
+*.vrm
+*.wav
+*.webp
+*.zip
+!/native/swarm/bin/*
+!/assets/ui/icon*

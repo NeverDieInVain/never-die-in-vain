@@ -1,0 +1,118 @@
+{
+ "stage": "comp",
+ "id": "bridge",
+ "name": "THE BRIDGE GOES",
+ "about": "A Destroyer-class charge takes the road bridge out: every convoy after it has to take the long detour across the fields, in the open. (By road only; by sea: the Grappler-class in the streets, harder, never easier.)",
+ "threat": 2,
+ "weight": {
+  "all": 2
+ },
+ "needs": "evac_road",
+ "else": "grapplers",
+ "entry": {
+  "mode": "any"
+ },
+ "exit": {
+  "mode": "any",
+  "at": "role:town.routes.alt.2"
+ },
+ "facts": [
+  {
+   "en": "DESTROYER-CLASS CHARGE ON THE BRIDGE",
+   "ja": "突撃級、橋梁へ突進",
+   "when": "beat:comp_br"
+  }
+ ],
+ "formations": [
+  {
+   "group": "br_charge",
+   "at": "role:town.axes.flank.from",
+   "rx": 120.0,
+   "rz": 80.0,
+   "count": 14,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "destroyer": 0.8,
+    "tank": 0.2
+   }
+  },
+  {
+   "group": "br_pack",
+   "at": "role:town.axes.flank.from",
+   "rx": 240.0,
+   "rz": 160.0,
+   "count": 170,
+   "asleep": true,
+   "drift": 0.0,
+   "mix": {
+    "tank": 0.65,
+    "warrior": 0.3,
+    "grappler": 0.05
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "comp_br",
+   "objective": "DESTROYER-CLASS ON THE BRIDGE - COVER THE CONVOYS",
+   "key": "THE CONVOYS MAY HAVE TO TAKE THE FIELD ROAD",
+   "waypoint": "role:town.routes.alt.2",
+   "marker": "near",
+   "marker_r": 500.0,
+   "marker_label": "DETOUR",
+   "pilot": "fight",
+   "start": "role:town.hold",
+   "start_heading": "role:town.routes.alt.2",
+   "lead": {
+    "mode": "fight",
+    "to": "role:town.routes.alt.2",
+    "speed": 45.0
+   },
+   "cues": [
+    [
+     0.0,
+     "wake",
+     "br_charge"
+    ],
+    [
+     0.0,
+     "advance",
+     "br_charge",
+     "role:town.bridge",
+     34.0,
+     1100.0
+    ],
+    [
+     0.5,
+     "urgent",
+     "st_rf_02_bridge"
+    ],
+    [
+     9.0,
+     "evac_bridge",
+     "br_charge",
+     40.0
+    ],
+    [
+     21.0,
+     "wake",
+     "br_pack"
+    ],
+    [
+     21.0,
+     "advance",
+     "br_pack",
+     "role:town.routes.alt.2",
+     18.0,
+     1500.0
+    ]
+   ],
+   "until": {
+    "evac_released": 0.8,
+    "t": 130.0
+   },
+   "next": "@next"
+  }
+ ]
+}

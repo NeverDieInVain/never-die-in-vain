@@ -1,0 +1,89 @@
+STORY 0.0 beat start_post  (kills by slot ; lead 5913 m from hold; player 91 m from lead)
+ORDER 1 0.0 lead hold start (start_post): given (the lines that say it, then 1.2 s, then the flight takes it up)
+RADIOLOG 4.22 text  st_sj_pt_loaded (PT): Fuelled and loaded! You're in plain sight up on that ridge, get down off it!
+RADIOLOG 9.77 text  st_sj_01_launch_post (01): All units, on me. Over the crest and straight down into the valley. Don't show them any sky.
+RADIOLOG 17.15 text  weapons_hold_01 (01): Taka, weapons hold! Nobody fires till I say!
+RADIOLOG 21.32 text  me_copy (ME): Taka-1, this is Taka-4. Copy. On your wing.
+STORY 26.6 beat start_post_up  (kills by slot ; lead 0 m from hold; player 91 m from lead)
+ORDER 1 26.6 lead hold start (start_post): superseded by lead route start_heading (start_post_up) before the flight took it up (merged)
+ORDER 2 26.6 lead route start_heading (start_post_up): given (the lines that say it, then 1.2 s, then the flight takes it up)
+STORY 26.6 beat start_post_down  (kills by slot ; lead 1242 m from route; player 91 m from lead)
+ORDER 2 26.6 lead route start_heading (start_post_up): superseded by lead route  (start_post_down) before the flight took it up (merged)
+ORDER 3 26.6 lead route  (start_post_down): given (the lines that say it, then 1.2 s, then the flight takes it up)
+ORDER 3 27.9 lead route  (start_post_down): RELEASED 1.3 s after it was given (no line went out for it; the beat 1.2 s)
+ORDER 3 27.9 lead route  (start_post_down): the lead takes it up 1.3 s after it was given (0.0 s after the release)
+ORDER 3 28.6 lead route  (start_post_down): 02 takes it up 2.0 s after it was given (0.7 s after the release)
+ORDER 3 29.4 lead route  (start_post_down): 03 takes it up 2.8 s after it was given (1.5 s after the release)
+RADIOLOG 30.65 text  st_sj_02_ridge (02): The ceiling's low up here... the Laser-class up north can see this ridge.
+RADIOLOG 39.28 text  st_sj_03_view (03): And I thought it was a nice view... let's get down, now!
+STORY 64.6 beat front_eng  (kills by slot ; lead 399 m from route; player 484 m from lead)
+RADIOLOG 64.93 text  st_sj_ln_engaged (LN): TSF, do you read?! They're at the wire, they're pushing us back! If you're going over, put some rounds down on the way!
+ORDER 4 67.7 WEAPONS FREE: given (the lines that say it, then 1.8 s, then the flight takes it up)
+RADIOLOG 67.70 text  weapons_free_01 (01): Taka, weapons free! Light them up!
+RADIOLOG 71.50 text  st_sj_01_over (01): Up a little, over the top of them! Don't stop, they'll jump you!
+ORDER 4 73.3 WEAPONS FREE: RELEASED 5.6 s after it was given (its lines (s from the order, on - off): weapons_free_01 0.0-3.8; the beat 1.8 s)
+ORDER 4 73.3 WEAPONS FREE: 01 takes it up 5.6 s after it was given (0.0 s after the release)
+ORDER 4 73.9 WEAPONS FREE: 02 takes it up 6.2 s after it was given (0.5 s after the release)
+ORDER 4 75.0 WEAPONS FREE: 03 takes it up 7.3 s after it was given (1.6 s after the release)
+RADIOLOG 76.82 text  st_sj_03_beg (03): People are dying down there! Just for a minute—!
+STORY 79.3 beat front_eng_out  (kills by slot 1:6 3:4 2:1; lead 299 m from route; player 186 m from lead)
+RADIOLOG 81.55 text  st_sj_02_behind (02): ...Don't look back. Eyes front.
+STORY 101.6 beat push_valley2_0  (kills by slot 1:6 3:5 2:1; lead 899 m from route; player 202 m from lead)
+ORDER 5 101.6 lead route  (push_valley2_0): given (the lines that say it, then 2.0 s, then the flight takes it up)
+RADIOLOG 102.08 text  st_sj_cp_push (CP): Taka, this is CP. Advance waves ahead. Minimum engagement. Punch through and keep moving.
+RADIOLOG 110.85 text  st_sj_02_contact (02): BETA ahead! A lot of them!
+ORDER 5 112.8 lead route  (push_valley2_0): RELEASED 11.2 s after it was given (its lines (s from the order, on - off): st_sj_cp_push 0.5-9.3; the beat 2.0 s)
+ORDER 5 112.8 lead route  (push_valley2_0): the lead takes it up 11.2 s after it was given (0.0 s after the release)
+ORDER 5 113.3 lead route  (push_valley2_0): 02 takes it up 11.8 s after it was given (0.5 s after the release)
+ORDER 5 114.5 lead route  (push_valley2_0): 03 takes it up 12.9 s after it was given (1.7 s after the release)
+RADIOLOG 115.32 text  st_sj_01_through (01): Don't stop, we punch through! Only shoot what's in your way!
+STORY 127.7 beat push_valley2_1  (kills by slot 1:8 3:7 2:2; lead 350 m from route; player 208 m from lead)
+ORDER 6 127.7 lead route  (push_valley2_1): given (the lines that say it, then 1.1 s, then the flight takes it up)
+ORDER 6 128.8 lead route  (push_valley2_1): RELEASED 1.1 s after it was given (no line went out for it; the beat 1.1 s)
+ORDER 6 128.8 lead route  (push_valley2_1): the lead takes it up 1.1 s after it was given (0.0 s after the release)
+ORDER 6 129.3 lead route  (push_valley2_1): 02 takes it up 1.6 s after it was given (0.5 s after the release)
+ORDER 6 130.5 lead route  (push_valley2_1): 03 takes it up 2.8 s after it was given (1.7 s after the release)
+STORY 147.2 beat push_valley2_2  (kills by slot 1:8 3:14 2:2; lead 348 m from route; player 199 m from lead)
+RADIOLOG 150.23 text  st_sj_03_more (03): MORE of them?! How many are there?!
+RADIOLOG 154.70 text  st_sj_01_keepgoing (01): Don't count them! Low, and forward!
+STORY 162.5 beat find_vague  (kills by slot 1:9 3:14 2:3 4:0; lead 348 m from route; player 596 m from lead)
+RADIOLOG 162.77 text  st_sj_cp_sat_vague (CP): Taka, this is CP. The satellite only got a smudge. Sending you a search area: they're somewhere in it. Find them by eye.
+RADIOLOG 172.98 text  st_sj_03_smudge (03): Somewhere?! That's the whole valley!
+RADIOLOG 177.22 text  st_sj_01_spread (01): Fly low and watch your ceiling. Where it suddenly drops, that's where they are.
+STORY 181.4 beat find_vague_found  (kills by slot 1:9 3:14 2:3 4:0; lead 2279 m from route; player 164 m from lead)
+ORDER 7 181.4 lead route  (find_vague_found): given (the lines that say it, then 1.7 s, then the flight takes it up)
+RADIOLOG 181.37 text  st_sj_02_found (02): Got them! Laser-class, confirmed!
+RADIOLOG 184.83 text  st_sj_01_marked (01): Target's marked. All units, on me.
+ORDER 7 186.3 lead route  (find_vague_found): RELEASED 5.0 s after it was given (its lines (s from the order, on - off): st_sj_02_found 0.0-3.3; the beat 1.7 s)
+ORDER 7 186.3 lead route  (find_vague_found): the lead takes it up 5.0 s after it was given (0.0 s after the release)
+ORDER 7 187.0 lead route  (find_vague_found): 02 takes it up 5.6 s after it was given (0.7 s after the release)
+ORDER 7 187.9 lead route  (find_vague_found): 03 takes it up 6.5 s after it was given (1.5 s after the release)
+RADIOLOG 189.28 text  st_sj_cp_firemission_go (CP): Fire mission on the wave, timed to your run! Rounds land just ahead of you. Stay low, keep coming!
+STORY 191.9 beat arty_call  (kills by slot 1:9 3:14 2:3 4:0; lead 599 m from route; player 234 m from lead)
+ORDER 8 191.9 lead route  (arty_call): given (the lines that say it, then 1.3 s, then the flight takes it up)
+ORDER 8 193.2 lead route  (arty_call): RELEASED 1.3 s after it was given (no line went out for it; the beat 1.3 s)
+ORDER 8 193.2 lead route  (arty_call): the lead takes it up 1.3 s after it was given (0.0 s after the release)
+ORDER 8 193.7 lead route  (arty_call): 02 takes it up 1.9 s after it was given (0.6 s after the release)
+ORDER 8 194.9 lead route  (arty_call): 03 takes it up 3.1 s after it was given (1.8 s after the release)
+RADIOLOG 198.20 text  st_sj_fd_shot (FD): Fire direction: shot, over! Rounds on the way!
+RADIOLOG 225.30 text  st_sj_fd_splash (FD): Splash, five seconds!
+STORY 250.3 beat arty_go  (kills by slot 1:9 3:14 2:3 4:0; lead 798 m from route; player 294 m from lead)
+ORDER 9 250.3 lead route  (arty_go): given (the lines that say it, then 1.2 s, then the flight takes it up)
+STORY 250.3 beat kill_in  (kills by slot 1:9 3:14 2:3 4:0; lead 798 m from route; player 293 m from lead)
+ORDER 9 250.3 lead route  (arty_go): superseded by lead ring  (kill_in) before the flight took it up (merged)
+ORDER 10 250.3 lead ring  (kill_in): given (the lines that say it, then 1.0 s, then the flight takes it up)
+RADIOLOG 250.28 text  st_sj_01_gonow (01): They're recharging! NOW! All units, go, go!
+RADIOLOG 255.15 text  me_laser (ME): Laser-class down!
+RADIOLOG 258.38 text  st_sj_01_weapons (01): Jump mode, in we go! Every Laser-class dies!
+RADIOLOG 261.87 text  st_sj_01_lzg_2 (01): One group gone! Two left!
+ORDER 10 264.3 lead ring  (kill_in): RELEASED 14.0 s after it was given (its lines (s from the order, on - off): st_sj_01_gonow 0.0-4.9, st_sj_01_weapons 8.1-11.6, st_sj_cp_kill ?-?; the beat 1.0 s, MAX_WAIT)
+ORDER 10 264.3 lead ring  (kill_in): the lead takes it up 14.0 s after it was given (0.0 s after the release)
+ORDER 10 264.9 lead ring  (kill_in): 02 takes it up 14.6 s after it was given (0.5 s after the release)
+RADIOLOG 265.63 text  st_sj_cp_kill (CP): Taka, this is CP. Twelve Laser-class. Leave none.
+RADIOLOG 265.83 text  grappler (03): Grappler-class closing! Watch your limbs!
+ORDER 10 266.0 lead ring  (kill_in): 03 takes it up 15.7 s after it was given (1.7 s after the release)
+RADIOLOG 270.02 text  me_grappler (ME): Grappler! Get off me!
+RADIOLOG 270.27 text  st_sj_fd_shot (FD): Fire direction: shot, over! Rounds on the way!
+RADIOLOG 290.25 text  downed_01 (01): CP, this is Taka-1. I'm down! I can't move!
+RADIOLOG 296.40 text  react_down_01 (02): One's down! Hold on!
+RADIOLOG 298.05 text  down_01 (CP): Kagari... signal lost.
