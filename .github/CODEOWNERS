@@ -1,0 +1,4 @@
+# Changes to the public server list, or to the address the game uses for it, need the owner's approval.
+/tools/master_server/ @ndivthegame
+/data/master_server.json @ndivthegame
+/.github/CODEOWNERS @ndivthegame
