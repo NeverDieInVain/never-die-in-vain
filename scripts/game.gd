@@ -345,6 +345,8 @@ func set_quality(q: String) -> void:
 	_last_preset = q
 	gfx_sel["look"] = _match_look()
 	_save_gfx()
+	if not _quality_arg:
+		XinbaLighting.choose(XinbaLighting.fits(q))
 	_log_gfx("preset %s" % q)
 	quality_changed.emit()
 	LogBatch.out("GFX change done")

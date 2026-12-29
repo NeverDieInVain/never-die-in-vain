@@ -24,7 +24,7 @@ import { v4Ja } from './v4_text.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 // --set hive: the hive tunnels' lines (2026-12-23, scripts/hive_lines.gd): each voice its own words (a line's "voice": hive_vibe.tsf_m1),
 // 4 a voice, each clip's level matched on its own (a hushed line sits far under a contact call at one drive).
-const SETS = { wing: ['wing_pool_2026-12-21', ['cl_0', 'hh_0', 'in_0', 'ic_0', 'ic_hit_me', 'lc_0', 'sk_0']], hive: ['hive_lines_2026-12-23', ['hive_']], marrow: ['black_marrow_2026-12-25', ['bm_']] };
+const SETS = { wing: ['wing_pool_2026-12-21', ['cl_0', 'hh_0', 'in_0', 'ic_0', 'ic_hit_me', 'lc_0', 'sk_0']], hive: ['hive_lines_2026-12-23', ['hive_']], marrow: ['black_marrow_2026-12-25', ['bm_']], builder: ['builder_pilots_2026-12-28', ['pl_']] };  // (builder: the MISSION BUILDER's PILOT SAYS, scripts/pilot_says.gd)
 const MIN = 0.85;  // (on the homophone-folded text: SAME below)
 const TRIES = 3;
 const argv = process.argv.slice(2);

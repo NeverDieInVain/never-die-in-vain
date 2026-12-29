@@ -1,6 +1,6 @@
 # NEVER DIE IN VAIN: mod reference
 
-Every file a mod can add, replace or patch, and every key the game reads in it, read from the game's code (game version 0.7.10, 113 files, 10195 keys).
+Every file a mod can add, replace or patch, and every key the game reads in it, read from the game's code (game version 0.7.10, 113 files, 10199 keys).
 The guides are [MODDING.md](MODDING.md) and the modding kit's README.txt: start there. This is the full list.
 
 Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference.py --write-md`. Don't edit it by hand: change the JSON, then run that. The full key tables of the 12 largest files are in [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md).
@@ -39,7 +39,7 @@ Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference
 
 | File | Status | Patchable | MP key | Keys | Section |
 |---|---|---|---|---|---|
-| `mod.json` | mod | no | no | 7 | [The mod's manifest](#mod-manifest) |
+| `mod.json` | mod | no | no | 9 | [The mod's manifest](#mod-manifest) |
 | `patches/<mod_id>/data/<path>.json` | mod | no | yes | 4 | [Patch files (change only some keys)](#mod-patches) |
 | `data/equipment/guns/<id>.json` | mod | yes | yes | 87 | [Hand guns](#equipment-guns) |
 | `data/equipment/racks/<id>.json` | mod | yes | yes | 43 | [Pauldron missile racks](#equipment-racks) |
@@ -73,7 +73,7 @@ Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference
 | `data/drift_cavern_kit.json` | content | yes | yes | 15 | [Drift cavern shape](#drift-cavern-kit) |
 | `data/hive_drift_boxes.json` | content | yes | yes | 12 | [Hive drift gate collision boxes](#hive-drift-boxes) |
 | `data/landmarks.json` | content | yes | yes | 17 | [Landmarks](#landmarks) |
-| `data/missions/<id>.json` | content | partly | yes | 1874 | [The game's missions](#missions-mission) |
+| `data/missions/<id>.json` | content | partly | yes | 1875 | [The game's missions](#missions-mission) |
 | `data/sorties/<type>/<stage>_<variant>.json` | content | yes | yes | 846 | [Sortie pieces (stage variants)](#sorties-piece) |
 | `data/sorties/<type>/other_wing.json` | content | yes | yes | 107 | [The other flight](#sorties-other-wing) |
 | `data/sorties/<type>/relief.json` | content | yes | yes | 81 | [The relief flight](#sorties-relief) |
@@ -90,7 +90,7 @@ Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference
 | `data/zones/<id>_spire_shape.json` | content | no | yes | 12 | [Hive spire collision shape](#zones-spire-shape) |
 | `data/custom_missions/<mod_id>/<key>.json` | mod | no | yes | 69 | [OLD MISSION BUILDER plans and mission packs](#mission-builder-plan) |
 | `data/custom_missions/<mod_id>/audio/<file>` | mod | no | yes | 0 | [A mission pack's own audio](#mission-pack-audio) |
-| `data/operations/<id>.json` | mod | yes | yes | 166 | [Game operations (CUSTOM MISSIONS)](#operations-game-operation) |
+| `data/operations/<id>.json` | mod | yes | no | 167 | [Game operations (CUSTOM MISSIONS)](#operations-game-operation) |
 | `audio/mission_cp/<cue_id>.ogg` | content | no | no | 0 | [OLD MISSION BUILDER CP recordings](#mission-builder-cp-recordings) |
 | `data/ndiv_plan_kitayama.json` | content | yes | yes | 20 | [OLD MISSION BUILDER catalogue](#mission-builder-catalogue) |
 | `data/radio_lines_operations.json` | content | yes | yes | 30 | [CP's general lines for operations](#operations-radio-lines) |
@@ -197,6 +197,8 @@ Example:
 | `description` | `string` | `""` | - | One line for the MODS page. Cut at 200 characters. |
 | `game_version` | `string` | required | - | The game version it was made for. Each part given must match the game's ("0.7" loads on 0.7.anything, "0.6" doesn't). Another version: the mod is skipped and MODS says why. |
 | `requires` | `array<id>` | `[]` | at most 32 | Since 0.7.10: the ids of the mods this one needs (one id as a word works too). They load before it whatever the MODS order; ticking it ticks them; without one of them loaded it's skipped and MODS says which. Any version of a named mod counts. Invalid ids and its own id are left out. |
+| `settings` | `array<object>` | `[]` | at most 24 | Since 0.8.0: on/off switches of the mod's own on SETTINGS > MOD SETTINGS. Each {"id", "name" (40 characters), "hint" (300), "default": true or false}. What it switches on sits in `options/<id>/`, laid out like the mod itself, and goes in over the mod's own files at the next launch. One that can't be used is left out and MODS says why. |
+| `missions` | `object` | `{}` | - | Since 0.8.0: {"tab": a name (20 characters), "menu": true or false}. The mod's data/operations/ missions get a tab of that name on the mission board, and with "menu" an entry on the main menu. 3 mods at once, the first in the MODS order. One that can't be used is left out and MODS says why. |
 
 <a id="mod-patches"></a>
 
@@ -2675,7 +2677,7 @@ Example:
 }
 ```
 
-Top-level keys only. The full table (1874 keys): [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md#missions-mission).
+Top-level keys only. The full table (1875 keys): [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md#missions-mission).
 
 | Key | Type | Default | Range | Meaning |
 |---|---|---|---|---|
@@ -3943,7 +3945,7 @@ Not JSON: no keys (audio).
 - **Path:** `data/operations/<id>.json`
 - **Status:** mod
 - **Patchable:** yes
-- **Multiplayer key:** yes
+- **Multiplayer key:** no (Mods.LOCAL_ONLY)
 - **New files:** yes
 - **Read by:** `scripts/custom_missions/variant.gd:load_doc`, `scripts/custom_missions/variant.gd:validate`, `scripts/custom_missions/variant.gd:check`, `scripts/custom_missions/variant.gd:roll_for`, `scripts/custom_missions/variant.gd:apply`, `scripts/custom_missions/variant.gd:files`, `scripts/custom_missions/placements.gd:check_shape`, `scripts/custom_missions/placements.gd:check_targets`, `scripts/custom_missions/placements.gd:check_events`, `scripts/custom_missions/placements.gd:apply`, `scripts/story_events.gd:setup`, `scripts/story_events.gd:tick`, `scripts/story_events.gd:_holds`, `scripts/story_events.gd:_do`, `scripts/op_respawn.gd:setup`, `scripts/pvp_match.gd:setup`, `scripts/op_herds.gd:setup`, `scripts/main_core.gd:_formation_flanks`, `scripts/custom_missions/operations_page.gd:_files`, `scripts/custom_missions/mission_job.gd:check_operation`
 - **Docs:** `tools/mission_kit/OPERATIONS.md`, `tools/mission_kit/kit_README.md`, `tools/mission_kit/kit_AGENTS.md`, `docs/MODDING.md#a-squads-style`
@@ -3956,7 +3958,7 @@ Notes:
 - Checked as the file opens and before each flight (Variant.check): the shape, then every unit id, group, beat and radio line against the compiled mission; the first problem is shown in one line and the operation can't fly. Nothing is clamped silently except hold_s (300-3600) and kill_goal (0-99) at apply.
 - A key the game doesn't know is refused, not ignored: at the top level only _ comments are allowed; place and events next to changes (not inside) are refused too.
 - Which changes a mission offers comes from Variant.capabilities (its sortie packs and `data/sorties/<type>/variant.json`): a change the mission doesn't offer is refused whatever its value. wave_* need a wave director (same as endless).
-- Multiplayer: the host sends the rolled operation in the prime (SortieGen roll variant), so guests don't need the file; a data/operations file from a mod is part of the join key like any data/ file.
+- Multiplayer: the host sends the rolled operation in the prime (SortieGen roll variant), so guests don't need the file, and since 0.8.0 a mod's data/operations files aren't part of the join key. What the mission uses from the mod (BETA, guns, radio lines, a pack's sounds) still is.
 - With respawns 0 and no pvp no FCP is built at all (OpRespawn, the only thing that builds FCPs, only exists with respawns on).
 - Off the record: no campaign progress, awards, XP or pilot deaths. It pays commissary credits by your own kills (`data/sortie_payout.json` "custom") and the drops of its grade for a win; WATCH pays nothing.
 - The mission's own ids (`ally:<name>`, `herd:<n>`, `defence:<n>`), beats, groups, paces, places and voiced lines are listed per mission in `tools/mission_kit/operations/<base>.json` (seed 1).
@@ -3982,6 +3984,7 @@ Notes:
 - Event action music_out: [0] "music_out", [1] fade s (default 4): the track fades and the mission's own music comes back. (scripts/story_events.gd:_do)
 - Event action win/lose: [0] "win" (the mission's own way home) or "lose" (its withdrawal); the first ending fired counts. (scripts/story_events.gd:_do)
 - Event action packsay: [0] "packsay", [1] speaker (CP, @`<id>` for one of changes.radio.speakers or a ready-made one, or a name, 12 letters shown), [2] caption 1-200 letters, [3] `own:<id>` of one of the mission's sounds or a pack clip path (optional), [4] urgent true/false (optional). (scripts/custom_missions/pack_audio.gd:say)
+- Event action pilotsay: [0] "pilotsay", [1] one of the pilots' general lines (data/pilot_pool.json lines `pl_<x>.a`, named without the .a): one of the flight's AI pilots says it. (scripts/pilot_says.gd:say)
 - Event action sound: [0] "sound", [1] pack clip path, [2] place name or [x, z] (none: plays in the cockpit), [3] dB -40 to 12 (default 0); at most 6 at once. (scripts/custom_missions/pack_audio.gd:sound)
 - Event action waves: [0] "waves", [1] one of changes.director.sets, `op_<id>` of a placed generator or "mission" (the mission's own waves), [2] "on" (a set starts afresh: its first wave after its first s, its waves counted again; already running, it runs on) or "off" (nothing new comes from it): from now on, the waves already out go on. The MAP page's SWITCH WAVES. (scripts/wave_director.gd:set_waves)
 
@@ -4038,7 +4041,7 @@ Example:
 }
 ```
 
-Top-level keys only. The full table (166 keys): [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md#operations-game-operation).
+Top-level keys only. The full table (167 keys): [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md#operations-game-operation).
 
 | Key | Type | Default | Range | Meaning |
 |---|---|---|---|---|

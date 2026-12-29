@@ -453,6 +453,15 @@ The sheet lists the beats in order. Those starting with `start_` are the hangar,
 
 **Chance.** `"chance": 50` gives an event 50 chances in 100 (1 to 99) of happening when its moment comes; an event with `every` rolls each time. `"one_of": "AMBUSH"` on two or more events is a group: one of them is picked each flight, evenly, and the others never happen. An event uses one or the other. Every pilot's game has the same luck, and it is rolled anew for each flight, whatever `seed` says. An event `after` one that doesn't happen never happens either, and a `show` for one that won't happen isn't shown. Always leave a way to win and to lose that doesn't go by luck.
 
+**Mission keys.** Every player has four keys for custom missions, MISSION KEY 1 to 4: the numpad's 1 to 4, unless they changed them in SETTINGS > CONTROLS. What they do is up to the mission:
+
+```json
+{"id": "call_tanks", "when": {"key": 1}, "show": "CALL THE TANKS", "do": [["ally_spawn", "op_reserve_tanks"]]},
+{"id": "call_supplies", "when": {"key": 2, "t": 60}, "every": 180, "times": 3, "show": "CALL SUPPLIES", "do": [["supply_drop"]]}
+```
+
+Any pilot can press it, and it happens for everyone. A press before the rest of `when` holds does nothing. With `show`, the row is on the HUD while the key does something, and each pilot sees their own key next to it. One press never sets off two events where one is `after` the other. With a controller or in VR, the key is at the top of the quick menu while it does something. The builder's A KEY IS PRESSED.
+
 To repeat an event, put `"every": 60` and `"times": 5` on the event itself, next to `when` and `do`: after it fires, it fires again 60 seconds later while `when` still holds, 5 times in all (without `times`, for the rest of the mission). The first firing is at its `t`; the repeats count from the one before.
 
 | Condition | Meaning |
@@ -466,12 +475,14 @@ To repeat an event, put `"every": 60` and `"times": 5` on the event itself, next
 | `"superior": "dead"` | BLACK MARROW: the Superior is dead. |
 | `"gates": n` | BLACK MARROW: n of the living gates have been shot open, any of them (13 in all). |
 | `"depth": m` | BLACK MARROW: the deepest of the flight is m metres below the rim. The Superior is about 2,000 m down. |
+| `"key": n` | A pilot presses MISSION KEY n (1 to 4) while the rest of `when` holds. See "Mission keys" below. |
 | `"objectives": "done"` | Every one of your own `objectives` that counts, of those added so far, is done. It holds a moment before the mission is won, so this event can add the next ones. |
 | `"saved": n` / `"civ_dead": n` | THE SEAWALL's evacuation: civilians out / dead. |
 
 | Action | Meaning |
 | --- | --- |
 | `["say", line(, delay s(, expiry s))]`, `["urgent", line]` | A radio line (`say` can wait `delay` seconds, and is dropped if it still hasn't gone out `expiry` seconds after it was due): one of CP's general lines below (any mission), or the mission's own voiced lines (`voiced_lines` in its sheet). No new text. |
+| `["pilotsay", line]` | One of the flight's AI pilots says a short line in their own voice, whoever is flying and has it recorded. The lines are under "Pilots' general lines". With no AI pilot in the flight, nobody says it. |
 | `["objective", "TEXT", [x, z], ring]` | A new objective: its words on the HUD, in capitals like the game's, and the marker at `[x, z]`, with a ring of `ring` metres round it (50 to 3000, 300 if left out). The AI flight lead flies there. |
 | `["objective", "TEXT"(, key line(, note))]` | The words alone: the marker stays where it is. The optional key line and note are shown with it. |
 | `["obj_add", "<id>"]`, `["obj_done", "<id>"]`, `["obj_fail", "<id>"]` | Add one of your `objectives`, or mark it done or failed. See Several objectives. |
@@ -650,7 +661,109 @@ CP (the control officer) has these lines for any operation on any map. The radio
 | `cp_op_withdraw` | `say` | We can't hold this position any longer. Withdraw now. |
 | `cp_op_objective_lost` | `say` | The objective is lost. Pull back to base while the route is still open. |
 | `cp_op_rtb` | `say` | Return to base, and stay low on the way back. |
+| `cp_op_next_waypoint` | `say` | Continue to the next waypoint. |
+| `cp_op_wp_reached` | `say` | We have you at the waypoint. Stand by for further orders. |
+| `cp_op_off_course` | `say` | You're drifting off course. Check your map and get back on the route. |
+| `cp_op_hurry` | `say` | You're behind schedule, so pick up the pace. |
+| `cp_op_wait` | `say` | Wait where you are. We're still confirming the situation ahead. |
+| `cp_op_proceed` | `say` | You're clear to proceed. |
+| `cp_op_regroup` | `say` | Regroup at the marked position before you go any further. |
+| `cp_op_launch` | `say` | You're cleared to launch. |
+| `cp_op_split` | `say` | Split up and cover both of the marked positions. |
+| `cp_op_avoid` | `say` | Go around the marked area. You don't have the numbers to fight what's in there. |
+| `cp_op_stealth` | `say` | They haven't noticed you yet. Don't fire unless you have to. |
+| `cp_op_cross_line` | `say` | You're about to cross the front line. We can't send help to you beyond that point. |
+| `cp_op_leaving_area` | `say` | You're leaving the operation area. Turn back. |
+| `cp_op_route_blocked` | `say` | Your planned route is blocked. Use the new route on your map. |
+| `cp_op_extract` | `say` | Proceed to the marked extraction point. |
+| `cp_op_obj_done` | `say` | That objective is complete. |
+| `cp_op_obj_next` | `say` | Good work. Your next objective is on the map. |
+| `cp_op_obj_one_left` | `say` | You have one objective left. |
+| `cp_op_obj_failed` | `say` | We've lost that objective. Carry on with the others. |
+| `cp_op_obj_optional` | `say` | There's another target nearby. Deal with it if you have the ammunition to spare. |
+| `cp_op_obj_defend` | `say` | Defend the marked position until you're relieved. |
+| `cp_op_obj_destroy` | `say` | Destroy the marked target. |
+| `cp_op_obj_search` | `say` | Search the marked area and tell us what you find. |
+| `cp_op_obj_search_none` | `say` | If there's nothing there, move on to the next area. |
+| `cp_op_obj_rescue` | `say` | A pilot is down near your position. Find them and bring them home. |
+| `cp_op_obj_convoy` | `say` | A convoy is about to pass through your area. Make sure it gets there. |
+| `cp_op_obj_convoy_safe` | `say` | The convoy has arrived safely. |
+| `cp_op_obj_convoy_lost` | `say` | We've lost contact with the convoy. |
+| `cp_op_obj_evac` | `say` | The evacuation is still under way. We need you to buy them more time. |
+| `cp_op_obj_evac_done` | `say` | The last of the evacuees are out. You can withdraw now. |
+| `cp_op_obj_recon` | `say` | We only need to know what's there, so don't start a fight. |
+| `cp_op_contact` | `say` | We're picking up BETA near your position. |
+| `cp_op_contact_lost` | `say` | We've lost track of the herd. Keep your eyes open. |
+| `cp_op_herd_turned` | `say` | The herd has changed direction, and it's now heading for you. |
+| `cp_op_herd_passing` | `say` | The herd is going to pass you by. Let it go. |
+| `cp_op_underground` | `say` | We're picking up vibrations directly below you. They may be tunnelling. |
+| `cp_op_surfaced` | `say` | BETA have come up behind our lines. |
+| `cp_op_all_sides` | `say` | They're closing in on you from every direction. |
+| `cp_op_last_wave` | `say` | This looks like the last wave. |
+| `cp_op_wave_beaten` | `say` | That wave is finished. Another one may follow it. |
+| `cp_op_lasers_dead` | `say` | The Laser-class are gone, and the sky is clear. |
+| `cp_op_lasers_new` | `say` | More Laser-class have just appeared. Get down low. |
+| `cp_op_destroyers` | `say` | A group of Destroyer-class is charging towards you. |
+| `cp_op_forts_moving` | `say` | The Fort-class are on the move. |
+| `cp_op_area_clear` | `say` | We're not detecting any more BETA in the area. |
+| `cp_op_no_data` | `say` | We have no information on that area, so you'll be going in blind. |
+| `cp_op_radio_bad` | `say` | Your signal is breaking up. Say again. |
+| `cp_op_hold_fire` | `say` | Hold your fire until we confirm the target. |
+| `cp_op_cease_fire` | `say` | Cease fire. Friendly units are entering the area. |
+| `cp_op_friendly_down` | `say` | One of our TSFs is down. We're marking its position now. |
+| `cp_op_sup_flight` | `say` | Another flight is on its way to support you. |
+| `cp_op_sup_flight_here` | `say` | The other flight has reached your area. Work with them. |
+| `cp_op_sup_none` | `say` | We have no reinforcements to send. You'll have to manage with what you have. |
+| `cp_op_sup_delayed` | `say` | Your reinforcements have been delayed. |
+| `cp_op_sup_supply_down` | `say` | The supply container is on the ground. Its position is on your map. |
+| `cp_op_sup_supply_none` | `say` | That was the last supply container, so make it count. |
+| `cp_op_sup_arty_ready` | `say` | The artillery is ready and waiting for your target. |
+| `cp_op_sup_arty_out` | `say` | The artillery is out of shells. |
+| `cp_op_sup_arty_done` | `say` | The barrage is over. You can move in. |
+| `cp_op_sup_fleet` | `say` | The fleet is about to open fire. Stay clear of the marked area. |
+| `cp_op_sup_infantry` | `say` | Friendly infantry is operating near you. Watch your fire and your footing. |
+| `cp_op_map_ruins` | `say` | That city was lost some time ago. Don't expect to find survivors. |
+| `cp_op_map_ruins_unstable` | `say` | The buildings there are unstable, so keep your distance from them. |
+| `cp_op_map_hive` | `say` | You're entering the area around the Hive. Expect contact at any time. |
+| `cp_op_map_hive_gate` | `say` | BETA are coming out of the gates. |
+| `cp_op_map_desert` | `say` | There's very little cover ahead of you. Use the ground as best you can. |
+| `cp_op_map_dust` | `say` | Visibility is poor in your area, so rely on your sensors. |
+| `cp_op_map_coast` | `say` | Watch the shoreline. We expect them to land there. |
+| `cp_op_map_wall` | `say` | The wall has to hold. If it falls, everyone behind it is exposed. |
+| `cp_op_map_city` | `say` | The city behind you is still being evacuated. Don't let anything through. |
+| `cp_op_map_mountains` | `say` | The mountains may cut off your signal. If we lose you, carry on with the mission. |
+| `cp_op_map_forest` | `say` | Our sensors can't see much through that forest. |
+| `cp_op_map_night` | `say` | You'll be operating in the dark, so stay close together. |
+| `cp_op_urg_get_out` | `urgent` | Get out of there now! |
+| `cp_op_urg_low` | `urgent` | You're too high! Get down! |
+| `cp_op_urg_breakthrough` | `urgent` | They've broken through the line! |
+| `cp_op_urg_base` | `urgent` | The base is under attack! Return and defend it! |
+| `cp_op_urg_convoy` | `urgent` | The convoy is under attack! |
+| `cp_op_urg_civilians` | `urgent` | They're heading straight for the civilians! Stop them! |
+| `cp_op_urg_time` | `urgent` | You're almost out of time! |
+| `cp_op_urg_incoming` | `urgent` | Artillery is about to land on your position! Move! |
+| `cp_op_end_all_home` | `say` | Every one of you made it back. Well done. |
+| `cp_op_end_losses` | `say` | The mission was a success. We'll remember the ones who didn't come back. |
+| `cp_op_end_failed` | `say` | The mission has failed. Come home while you still can. |
+| `cp_op_end_late` | `say` | You were too late. There's nothing more you can do there. |
+| `cp_op_end_relieved` | `say` | Your relief has arrived. Hand over to them and come home. |
+| `cp_op_end_welcome` | `say` | Welcome back. |
 | `cp_op_wp_<letter>_<number>` | `say` | Head to waypoint Bravo-3. (`cp_op_wp_bravo_3`; letters `alpha` to `zulu` in the NATO alphabet, spelt `juliett` and `xray`; numbers 1 to 5) |
+
+Pilots' general lines, for `pilotsay`:
+
+| Line | They say |
+| --- | --- |
+| `pl_move_next` | Moving to the next waypoint. |
+| `pl_move_objective` | I'm heading for the objective now. |
+| `pl_move_reached` | I'm at the waypoint. |
+| `pl_move_position` | I'm in position. |
+| `pl_ack_moving` | Understood, I'm moving now. |
+| `pl_see_nothing` | I don't see anything out here. |
+| `pl_see_movement` | Something's moving up ahead. |
+| `pl_job_clear` | This area's clear. |
+| `pl_job_need_help` | We need some help over here. |
+| `pl_job_done` | The objective's complete. |
 
 With enemy TSFs of yours on the map, INTERCEPT's own CP lines work too:
 
@@ -685,7 +798,7 @@ With enemy TSFs of yours on the map, INTERCEPT's own CP lines work too:
 | `open_takane` | TAKANE | `takane` | B (B) | weather. An empty map: the flight starts in the open country south of Kamioka's ruins |
 | `open_hive_naval` | THE HIVE (COAST) | `hive_naval` | B (B) | weather. An empty map: the flight starts above the landing beach, 7 km from the monument |
 
-BLACK MARROW is all underground. It takes no `place`, `director`, `insertion`, `takeover` or `active_cap`, and its events can use only `t`, `beat`, `reached`, `kills`, `superior`, `gates`, `depth`, `enter` for `player` or `flight` (measured on the flat, whatever the depth) and `loss` of `flight`, and the actions `say`, `urgent`, `objective` (words only, no place), `music`, `music_out`, `packsay`, `sound`, `surge`, `win` and `lose`.
+BLACK MARROW is all underground. It takes no `place`, `director`, `insertion`, `takeover` or `active_cap`, and its events can use only `t`, `beat`, `reached`, `kills`, `superior`, `gates`, `depth`, `key`, `enter` for `player` or `flight` (measured on the flat, whatever the depth) and `loss` of `flight`, and the actions `say`, `urgent`, `pilotsay`, `objective` (words only, no place), `music`, `music_out`, `packsay`, `sound`, `surge`, `win` and `lose`.
 
 Every other mission also takes `respawns`, `takeover`, `insertion`, `pvp`, `kill_goal`, `squad_style`, `scale_players`, `active_cap`, `director`, `place`, `events` and `radio`, and every one that offers `endless` takes the seven `wave_` changes.
 

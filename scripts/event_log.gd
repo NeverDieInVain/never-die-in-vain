@@ -31,7 +31,8 @@ const POLL_S := 0.25
 ## changes they cause are logged anyway).
 const KEY_ACTIONS := ["stance", "haf", "assist", "jump", "descend", "weapon_toggle", "pintle_auto", "aux_auto", "chase_view", "controls", "tactical_map", "chaff",
 	"safety_arms", "safety_pintles", "fire_mode", "weapons_order", "self_destruct", "eject", "reload", "zoom", "formation",
-	"sys_voice", "embark", "feed", "flashlight", "pause", "walk_toggle", "low_res", "screen_look", "hud_style", "chat", "restart", "music_channel", "music_next"]
+	"sys_voice", "embark", "feed", "flashlight", "pause", "walk_toggle", "low_res", "screen_look", "hud_style", "chat", "restart", "music_channel", "music_next",
+	"mission_key_1", "mission_key_2", "mission_key_3", "mission_key_4"]
 
 static var node: EventLog
 static var _t := PackedInt32Array()  # ms (ticks) of the first of a merged run

@@ -3711,6 +3711,9 @@ func _on_net(kind: String, d: Dictionary, from_slot: int) -> void:
 		"opob":
 			if not authority() and s.events != null and s.events.objs != null:
 				s.events.objs.from_net(d)  # (their several objectives, StoryObjectives: how each stands)
+		"opky":
+			if s.events != null:
+				s.events.key_from_net(d)  # (a MISSION KEY: a guest's press, or the host's word on what one did)
 		"opln":
 			if not authority() and s.events != null:
 				s.events.line_from_net(d)  # (an own radio line of theirs goes out now)

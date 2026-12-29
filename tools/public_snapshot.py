@@ -130,6 +130,9 @@ def main():
     a.add_argument("--forbid", type=Path)
     a.add_argument("--repo-only", action="store_true")
     a.add_argument("--only", help="make only this kind of zip (e.g. extras); needs --old-manifest for the other zips' rows")
+    a.add_argument("--since", help="only the binaries changed since this commit, in an ndiv-assets-update-NN zip (unzipped last, over the "
+                   "others); needs --old-manifest, and --update-no NN for the next one")
+    a.add_argument("--update-no", type=int, default=1)
     a.add_argument("--old-manifest", type=Path)
     a.add_argument("--verify-assets", type=Path)
     o = a.parse_args()
@@ -137,8 +140,8 @@ def main():
         return verify(o.verify_assets)
     if not o.out:
         a.error("--out is needed")
-    if bool(o.only) != bool(o.old_manifest):
-        a.error("--only and --old-manifest go together")
+    if bool(o.only) + bool(o.since) != bool(o.old_manifest):
+        a.error("--old-manifest goes with --only or --since (one of them)")
     if o.out.exists() and any(o.out.iterdir()):
         sys.exit(f"PUBLIC SNAPSHOT: FAIL {o.out} isn't empty")
     words = [w.strip() for w in o.forbid.read_text(encoding="utf-8").splitlines() if w.strip()] if o.forbid else []
@@ -147,6 +150,7 @@ def main():
     unused = [p.strip() for p in re.search(r'exclude_filter="([^"]*)"', preset).group(1).split(",")]
     unused = re.compile("|".join(fnmatch.translate(p) for p in unused if p.startswith("assets/")))
     text, zips, left = [], {"assets": [], "sources": [], "extras": [], **{c: [] for c in CREATORS}}, 0
+    was = {r.split("\t", 1)[1]: r.split()[2] for r in git("ls-tree", "-r", "-z", o.since).decode("utf-8").split("\0") if r} if o.since else {}
     for row in git("ls-tree", "-r", "-l", "-z", o.ref).decode("utf-8").split("\0"):
         if not row:
             continue
@@ -202,6 +206,9 @@ def main():
 
     if not o.repo_only:
         parts = []
+        there = {it[1] for items in zips.values() for it in items}
+        if o.since:
+            zips = {"assets-update": [it for items in zips.values() for it in items if was.get(it[1]) != it[0]]}
         for kind, items in zips.items():
             if o.only and kind != o.only:
                 continue
@@ -214,7 +221,7 @@ def main():
                 size += it[2] + 300
             if cur:
                 parts.append((kind, cur))
-        count = {}
+        count = {"assets-update": o.update_no - 1}
         jobs = []
         for kind, items in parts:
             count[kind] = count.get(kind, 0) + 1
@@ -222,10 +229,13 @@ def main():
         with ThreadPoolExecutor(4) as ex:
             for rows in ex.map(lambda j: make_zip(*j), jobs):
                 manifest += rows
-        if o.only:
+        if o.old_manifest:
+            new = {path for path, _ in manifest}
             for ln in o.old_manifest.read_text(encoding="utf-8").splitlines():
-                if ln and not ln.startswith("#") and not ln.split("  ", 3)[2].startswith(f"ndiv-{o.only}-"):
-                    manifest.append((ln.split("  ", 3)[3], ln))
+                if ln and not ln.startswith("#"):
+                    name, path = ln.split("  ", 3)[2:]
+                    if path in there and path not in new and not (o.only and name.startswith(f"ndiv-{o.only}-")):
+                        manifest.append((path, ln))
         body = "# sha256  bytes  zip  path (made by tools/public_snapshot.py)\n" + "\n".join(r for _, r in sorted(manifest)) + "\n"
         (repo / "ASSET_MANIFEST.txt").write_text(body, encoding="utf-8", newline="\n")
     if hits:

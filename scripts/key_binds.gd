@@ -50,13 +50,15 @@ const GROUPS := [
 	["OTHER", [
 		["embark", "GET OUT / BACK IN"], ["self_destruct", "SELF-DESTRUCT"], ["eject", "EJECT"],
 		["os_terminal", "TSF OS TERMINAL"], ["replay", "FLIGHT RECORDER"], ["pause", "PAUSE (SOLO)"],
-		["skip_debrief", "SKIP TO DEBRIEF (HOST)"], ["restart", "NEW SORTIE (AFTER A SORTIE)"]]],
+		["skip_debrief", "SKIP TO DEBRIEF (HOST)"], ["restart", "NEW SORTIE (AFTER A SORTIE)"],
+		["mission_key_1", "MISSION KEY 1 (CUSTOM MISSIONS)"], ["mission_key_2", "MISSION KEY 2 (CUSTOM MISSIONS)"],
+		["mission_key_3", "MISSION KEY 3 (CUSTOM MISSIONS)"], ["mission_key_4", "MISSION KEY 4 (CUSTOM MISSIONS)"]]],
 ]
 ## Pairs that share a key by design (one works in the machine, the other once the sortie's over, or once you're spectating): no warning.
 const SHARED_OK := [["reload", "restart"], ["low_res", "free_camera"]]
 
 ## Actions added since the release, on keys that were free till then (apply_saved).
-const ADDED := ["music_channel", "music_next", "rack_fire", "radar_zoom", "aux_auto", "free_camera", "flashlight"]
+const ADDED := ["music_channel", "music_next", "rack_fire", "radar_zoom", "aux_auto", "free_camera", "flashlight", "mission_key_1", "mission_key_2", "mission_key_3", "mission_key_4"]
 
 static var _done := false
 static var _short := {}  # action -> its short label (cleared on any change)
@@ -105,6 +107,8 @@ static func defaults() -> Dictionary:
 		"radio_wheel": [KEY_6],  # the RADIO WHEEL: WHO, then WHAT (scripts/radio_wheel.gd)
 		"radar_zoom": [KEY_EQUAL],  # the radar's next range: 12 / 6 / 3 / 1.5 km (Hud.radar_zoom_next, the players' suggestion 2026-12-21; the = / + key, free in every mode)
 		"flashlight": [KEY_8],  # the TSF's flashlight on / off (scripts/flashlight.gd, the Developer 2026-12-24)
+		# THE MISSION KEYS: what they do is the custom mission's own (an event's "when": {"key": 1}, StoryEvents; a modder's request 2026-12-28)
+		"mission_key_1": [KEY_KP_1], "mission_key_2": [KEY_KP_2], "mission_key_3": [KEY_KP_3], "mission_key_4": [KEY_KP_4],
 		"freelook": [KEY_V],  # held: the pilot's head looks about, the TSF flies on
 		"chase_view": [KEY_F3],
 		"free_camera": [KEY_F6],  # spectating: the watched cockpit <-> the free camera (FreeCam.lost); the graphics preset's key, which waits meanwhile

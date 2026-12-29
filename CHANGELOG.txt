@@ -6,11 +6,15 @@ New
 - Xinba's mod is built in: 45 more TSFs, 13 guns, missile racks, tactical orders and a
   research tree (F8 in the hangar). It's on by default. While it's on, the F-15J, Type-94,
   A-10 and AMWS-21 have to be researched too. To turn it off, use SETTINGS > MOD SETTINGS >
-  XINBA'S TECH TREE, then restart. In multiplayer everyone needs the same setting. His
-  lighting costs some FPS: XINBA'S LIGHTING on the same page turns it off by itself, at once.
-  If you already play his mod, take it out of your mods folder first, and delete
+  XINBA'S TECH TREE, then restart. In multiplayer everyone needs the same setting.
+- His lighting starts off, because it costs some FPS. Turn it on with XINBA'S LIGHTING on the
+  same page, or Alt+F7 in a mission. Graphics presets and AUTO-CONFIGURE GRAPHICS set it too:
+  on from MEDIUM up, off below.
+- If you already play his mod, take it out of your mods folder first, and delete
   override.cfg beside NDIV.exe: it starts the old version. Your research and money carry
   over. RENDERER goes back to its default, so set it again.
+- New callsign: XINBA. One of the female pilot voices says it on the radio, calm and urgent.
+  The other voices call that pilot by their number.
 
 Updates
 - Updates are small now. If you have 0.7.13, download the update zip and unzip it over
@@ -26,6 +30,8 @@ Performance
 - THE SEAWALL sends about as many waves as it did in 0.7.10, down from about a third more in
   0.7.12 and 0.7.13. The BETA who used to stand idle under the wall are still gone.
 - Allied TSFs take less CPU time, most of all in big flights.
+- Very big crowds of BETA stutter less. With 30,000 in one mass, the worst stutters are about
+  half as long.
 
 Swords and BETA
 - A sword held at the ready kills Tank-class that leap onto that side of you. With two swords
@@ -111,6 +117,13 @@ MISSION BUILDER
 - ARMOUR and SKILL set how tough and how good they are. ESSENTIAL ones can be hurt and knocked
   down, but are never lost.
 - TSF FLIGHTs have a CALLSIGN you can pick.
+- Custom missions can have keys of their own. Set an event's WHEN to A KEY IS PRESSED, and any
+  pilot can press it to make it happen. There are four MISSION KEYs, numpad 1 to 4, and you
+  can change them in SETTINGS > CONTROLS.
+- CP SAYS has 87 new recorded lines: movement, objectives, what's coming, support, the ground
+  you're flying over, warnings and endings.
+- PILOT SAYS is a new event action. One of the flight's AI pilots says a short line in their own
+  voice, such as "Moving to the next waypoint." There are 10 lines so far.
 - Leaving a name half typed no longer makes rows go missing from the panel.
 
 Mods
@@ -119,6 +132,12 @@ Mods
   settings of any other mod you have on.
 - Modders: a mod can have on/off settings of its own on that page. See settings_example in
   the modding kit.
+- Modders: a mod's custom missions can have their own tab on the mission board and their own
+  entry on the main menu. See "missions" in the modding kit's README.
+- A mod that only adds custom missions no longer stops you joining players who don't have it.
+  They get the mission from whoever starts it.
+- Testing co-op with two copies of the game on one PC: each copy now keeps its own mods and mod
+  settings. They could overwrite each other's before.
 - Starting NDIV.exe with --no-mods now turns every mod off for that run, as the README says. It did
   nothing before.
 - The MODS and CUSTOM PILOTS pages are much bigger, with the list and the buttons side by side.

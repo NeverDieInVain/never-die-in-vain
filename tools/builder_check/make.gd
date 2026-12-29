@@ -111,6 +111,10 @@ func _run() -> void:
 	p.open()
 	await wait(1.0)
 	ed = p.desk
+	await _keys()
+	if args.has("--bc-only-keys"):
+		get_tree().quit(1 if bad else 0)
+		return
 	await _night()
 	await _drop()
 	await _convoy()
@@ -124,6 +128,37 @@ func _run() -> void:
 		await _tunnel()
 	print("BCHECK MAKE: %s" % ("PASS" if bad == 0 else "FAIL (%d)" % bad))
 	get_tree().quit(1 if bad else 0)
+
+
+## The MISSION KEYs: WHEN > A KEY IS PRESSED, its rows and its words. With a window, a picture of it.
+func _keys() -> void:
+	await fresh("open_kitayama", "kitayama")
+	put("START POINT", Vector2(600, 6500), {"face": 0})
+	ed._tab("events")
+	event(60, [["supply_drop"]])
+	ed.events._open(ed.events.list().size() - 1)
+	ed.events._set_when("key")
+	await wait(0.4)
+	var e: Dictionary = ed.events.list().back()
+	ok(e["when"] == {"key": 1} and String(e.get("show", "")) == "PRESS" and ed.events._simple(e), "keys: the event waits for MISSION KEY 1, on the HUD: %s" % JSON.stringify(e))
+	ok(ed.events._sentence(e, 0).contains("When a pilot presses MISSION KEY 1"), "keys: " + ed.events._sentence(e, 0))
+	for l in ed.events.box.find_children("*", "Label", true, false):
+		if l.text == "KEY" and l.get_parent() is HBoxContainer and l.is_visible_in_tree():
+			l.get_parent().get_child(1).pressed.emit()  # (back from 1: round to the last)
+			break
+	await wait(0.4)
+	ok(int(ed.events.list().back()["when"]["key"]) == 4, "keys: KEY's arrow goes round to 4")
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(dir.path_join("keys.png"))
+	var why := ""
+	for bad_key in [0, 5, 1.5, "1"]:
+		var c: Dictionary = p.doc.duplicate(true)
+		c["changes"]["events"][-1]["when"]["key"] = bad_key
+		if not Audit.audit(c).problems.any(func(q): return "MISSION KEY" in str(q)):
+			why += " %s" % str(bad_key)
+	ok(why == "", "keys: 0, 5, 1.5 and \"1\" are refused" + why)
+	await finish("keys", "A KEY OF ITS OWN")
 
 
 ## KITAYAMA, a rainy night: their own CP and speakers with a sound, scaling, minimums, waves, a Fort-class awake, posts, a flight.

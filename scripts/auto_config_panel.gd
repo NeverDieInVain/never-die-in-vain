@@ -75,7 +75,7 @@ func open_intro() -> void:
 	_col.add_child(_label("BEFORE YOU START", 14, CYAN))
 	_col.add_child(_para("1.  Close browsers, other games and anything that's recording.\n2.  If this is a laptop, plug it in.", 14, DIM))
 	_col.add_child(_label("DURING THE TEST", 14, CYAN))
-	_col.add_child(_para("3.  Press START TEST FLIGHT, then leave the mouse and keyboard alone.\n4.  Each flight begins with a warm-up. The first one can take a few minutes and the picture may stop moving. That's normal: leave it running.\n5.  There are up to three flights. %s The last one tries out the settings it picked. ESC cancels at any time." % AutoConfig.pass1_words(p), 14, DIM))
+	_col.add_child(_para("3.  Press START TEST FLIGHT, then leave the mouse and keyboard alone.\n4.  Each flight begins with a warm-up. The first one can take a few minutes and the picture may stop moving. That's normal: leave it running.\n5.  There are up to %s flights. %s The last one tries out the settings it picked. ESC cancels at any time." % ["four" if XinbaLighting.can() else "three", AutoConfig.pass1_words(p)], 14, DIM))
 	_col.add_child(_label("AFTERWARDS", 14, CYAN))
 	_col.add_child(_para("6.  You'll see what it suggests. Press APPLY to use it. Nothing is saved until you do.\nIt never changes your LOOK, VSYNC, FPS CAP, WINDOW MODE or FIELD OF VIEW.", 14, DIM))
 	_col.add_child(_spacer(6))
@@ -125,7 +125,11 @@ func open_results() -> void:
 		for s in tips:
 			_col.add_child(_para("-  " + s, 14, PALE))
 	_col.add_child(_rule())
-	var ch: Array = r["changes"]
+	var ch: Array = []  # [the option, "from  ->  to"]
+	for c in r["changes"]:
+		ch.append([String(Game.GFX[c[0]]["label"]), "%s  ->  %s" % [_choice(c[0], c[1]), _choice(c[0], c[2])]])
+	if AutoConfig.light != AutoConfig.light_own:
+		ch.append([String(SettingsRows.row("xinba_light")["label"]), "ON  ->  OFF" if AutoConfig.light_own else "OFF  ->  ON"])
 	_col.add_child(_label("CHANGES  (%d)" % ch.size() if not ch.is_empty() else "NO CHANGES" if keep else "NO CHANGES: your settings already fit this PC", 15, AMBER))
 	if not ch.is_empty():
 		var two := ch.size() > 9  # (side by side: a long list still fits a small window)
@@ -135,11 +139,13 @@ func open_results() -> void:
 		cg.add_theme_constant_override("v_separation", 0)
 		_col.add_child(cg)
 		for c in ch:
-			cg.add_child(_label(String(Game.GFX[c[0]]["label"]), 12 if two else 14, DIM))
-			cg.add_child(_label("%s  ->  %s" % [_choice(c[0], c[1]), _choice(c[0], c[2])], 12 if two else 14, PALE))
+			cg.add_child(_label(c[0], 12 if two else 14, DIM))
+			cg.add_child(_label(c[1], 12 if two else 14, PALE))
 	var why := PackedStringArray()
 	for s in r["reasons"]:
 		why.append(s)
+	if AutoConfig.light_cut:
+		why.append("Xinba's lighting stays off: with it on, the check flight fell short.")
 	var details := _para("\n".join(why), 12, Color(DIM, 0.75))
 	details.visible = false
 	_col.add_child(details)

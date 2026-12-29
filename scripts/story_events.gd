@@ -34,6 +34,8 @@ extends RefCounted
 ##   "saved": n / "civ_dead": n  the evacuation's civilians out / dead (THE SEAWALL)
 ##   "objectives": "done"        every one of the mission's own objectives that counts is done (SEVERAL OBJECTIVES: story_objectives.gd,
 ##                               whose actions are ["obj_add", id], ["obj_done", id] and ["obj_fail", id]; the host's word)
+##   "key": 1..4                 a pilot presses that MISSION KEY (KeyBinds "mission_key_1", CONTROLS) while everything else here holds. The
+##                               host's word: a guest's press goes to it ("opky" {"k"}), and what it fired comes back ("opky" {"g"})
 ## LUCK: "chance" and "one_of" go by the mission's "op_luck", a number rolled at each launch and carried to every machine with the
 ## sortie's roll (Variant.roll_for), so they all come out the same with nothing sent. One that isn't picked never happens, nor does
 ## anything "after" it.
@@ -43,6 +45,7 @@ extends RefCounted
 ## Every machine runs it, as every machine runs the beats; the world's cues stay the host's (Story._cue, StorySortie.cue_here).
 
 const PackAudio = preload("res://scripts/custom_missions/pack_audio.gd")
+const PilotSays = preload("res://scripts/pilot_says.gd")  # (PILOT SAYS: a generic line in a wingman's own voice)
 const OpTunnels = preload("res://scripts/op_tunnels.gd")
 const StoryObjectives = preload("res://scripts/story_objectives.gd")
 const LINE_LOST := 8.0  # s: a guest that was still loading when the host's word on a line went out says it by its own clock after this
@@ -52,6 +55,7 @@ const MARK_R := 300.0  # m: a mark's ring, unless it says
 const OPEN_END_S := 15.0  # s from a win or a loss to the debrief, on a map with no way home
 const BOARD_MAX := 4  # rows on the HUD at once
 const BOARD_EVERY := 5.0  # s between the host's words on it when nothing in it has changed (at most one a second when it has)
+const KEY_MARK := "#KEY"  # (a board row's MISSION KEY on its way to each machine: "#KEY1")
 const BOARD_HOT := 10  # s left: the clock turns amber
 
 var s  # Story
@@ -73,6 +77,9 @@ var _board_t := -INF
 var _said := {}  # guest: "event action go" -> true: own radio lines the host has given the word for
 var objs  # StoryObjectives: the mission's own objectives, several at a time (null: it has none)
 var own_mark := {}  # the mark an event of the maker's put up (MARK A PLACE, NEW OBJECTIVE with a place): over the objectives' own
+var _keys := {}  # host: MISSION KEY number -> true, pressed since the last look
+var _key_goes := {}  # guest: event id -> how many times the host says its key event has come up
+var _key_t := -INF
 var _lines_due: Array = []  # guest: [its key, the action, mission_t] waiting for that word
 
 
@@ -145,6 +152,12 @@ func tick(dt: float) -> void:
 		return
 	_t = 0.0
 	var now: float = s.m.mission_t
+	var host: bool = s.ss == null or s.ss.authority()
+	if not host:
+		_keys_follow(now)
+		if _ended:
+			_board_set([])
+			return
 	for e in events:
 		var id := String(e["id"])
 		if _over(e):
@@ -153,34 +166,125 @@ func tick(dt: float) -> void:
 			if not (e.get("after", []) as Array).all(func(a): return fired.has(String(a))):
 				continue
 			_since[id] = now
+		if not host and _keyed(e):
+			continue  # (_keys_follow: the host's word)
 		if _tries.has(id) and now - float(_last.get(id, -INF)) < float(e.get("every", INF)):
 			continue
 		if not _holds(e.get("when", {}), now - float(_since[id])):
 			continue
-		var happens := _happens(e)
-		_tries[id] = int(_tries.get(id, 0)) + 1
-		_last[id] = now
-		if not happens:
-			if s._log:
-				LogBatch.out("EVENTS %.1f %s: not this time (%d in 100)" % [now, id, int(e["chance"])])
-			continue
-		fired[id] = int(fired.get(id, 0)) + 1
-		if s._log:
-			LogBatch.out("EVENTS %.1f %s fires (%d): %s" % [now, id, fired[id], JSON.stringify(e.get("do", []))])
-		var acts: Array = e.get("do", [])
-		for j in acts.size():
-			if acts[j] is Array and String(acts[j][0]) == "packsay":
-				_line(events.find(e), j, int(fired[id]))
-			else:
-				_do(acts[j])
-			if _ended:
-				_board_set([])
-				return
+		_go(e, now)
+		if _ended:
+			_board_set([])
+			return
+	_keys.clear()
+	if host:
+		_keys_tell(now)
 	if objs != null:
 		objs.judge()
 		if _ended:
 			return
 	_board_tick(now)
+
+
+## Its moment has come: it happens, unless its luck is out.
+func _go(e: Dictionary, now: float) -> void:
+	var id := String(e["id"])
+	var happens := _happens(e)
+	_tries[id] = int(_tries.get(id, 0)) + 1
+	_last[id] = now
+	if _keyed(e) and (s.ss == null or s.ss.authority()):
+		_keys_tell(now, true)
+	if not happens:
+		if s._log:
+			LogBatch.out("EVENTS %.1f %s: not this time (%d in 100)" % [now, id, int(e["chance"])])
+		return
+	fired[id] = int(fired.get(id, 0)) + 1
+	if s._log:
+		LogBatch.out("EVENTS %.1f %s fires (%d): %s" % [now, id, fired[id], JSON.stringify(e.get("do", []))])
+	var acts: Array = e.get("do", [])
+	for j in acts.size():
+		if acts[j] is Array and String(acts[j][0]) == "packsay":
+			_line(events.find(e), j, int(fired[id]))
+		else:
+			_do(acts[j])
+		if _ended:
+			return
+
+
+# --- the MISSION KEYS ---
+
+static func _keyed(e: Dictionary) -> bool:
+	return e.get("when") is Dictionary and e["when"].has("key")
+
+
+## A pilot of this machine pressed MISSION KEY n (main.gd). Is it one this mission uses?
+func press_key(n: int) -> bool:
+	if _ended or not events.any(func(e): return _keyed(e) and int(e["when"]["key"]) == n):
+		return false
+	if s.ss == null or s.ss.authority():
+		_keys[n] = true
+	else:
+		Net.send_sortie_ev("opky", {"k": n})
+	return true
+
+
+## Would its key do something now? Everything but the press holds.
+func _key_open(e: Dictionary, now: float) -> bool:
+	var id := String(e["id"])
+	if not _since.has(id) or _over(e) or (_tries.has(id) and now - float(_last.get(id, -INF)) < float(e.get("every", INF))):
+		return false
+	var w: Dictionary = (e["when"] as Dictionary).duplicate()
+	w.erase("key")
+	return _holds(w, now - float(_since[id]))
+
+
+## The MISSION KEYS that do something now, with the maker's words for them: [[n, words]] (the controller's and the headset's quick menu).
+func keys_now() -> Array:
+	var out: Array = []
+	for e in events:
+		if _keyed(e) and not _ended and _key_open(e, s.m.mission_t) and not out.any(func(r): return r[0] == int(e["when"]["key"])):
+			out.append([int(e["when"]["key"]), String(e.get("show", "MISSION KEY %d" % int(e["when"]["key"]))).to_upper()])
+	return out
+
+
+## The host: how many times each key event has come up, at once when one does and every BOARD_EVERY s after (a guest may have been loading).
+func _keys_tell(now: float, at_once := false) -> void:
+	if s.ss == null or not Net.online() or not (at_once or now - _key_t >= BOARD_EVERY):
+		return
+	_key_t = now
+	var g := {}
+	for i in events.size():
+		if _keyed(events[i]) and _tries.has(String(events[i]["id"])):
+			g[i] = int(_tries[String(events[i]["id"])])
+	if not g.is_empty():
+		Net.send_sortie_ev("opky", {"g": g})
+
+
+## "opky": a guest's press here on the host, or the host's word there.
+func key_from_net(d: Dictionary) -> void:
+	if s.ss != null and s.ss.authority():
+		if d.get("k") is int and d["k"] >= 1 and d["k"] <= 4:
+			_keys[d["k"]] = true
+		return
+	var g = d.get("g")
+	for i in (g if g is Dictionary else {}):
+		if i is int and i >= 0 and i < events.size() and _keyed(events[i]) and g[i] is int:
+			_key_goes[String(events[i]["id"])] = g[i]
+
+
+## A guest: the key events the host says have come up (one that came up several times while this machine loaded: once).
+func _keys_follow(now: float) -> void:
+	for e in events:
+		var id := String(e["id"])
+		var n := int(_key_goes.get(id, 0))
+		if n <= int(_tries.get(id, 0)):
+			continue
+		_tries[id] = n - 1
+		if not _since.has(id):
+			_since[id] = now
+		_go(e, now)
+		if _ended:
+			return
 
 
 ## Has it had all its goes, or was another of its "one_of" picked this flight?
@@ -270,6 +374,12 @@ func _board_tick(now: float) -> void:
 		elif w.has("t"):
 			ends = float(_since[id]) + float(w["t"])
 		var n := _count(w)
+		if w.has("key"):  # (its key is up while a press would do something; till then its clock and its counts)
+			if _key_open(e, now):
+				ends = -1.0
+				n = ("%s   " % n if n != "" else "") + KEY_MARK + str(int(w["key"]))
+			elif ends <= now:
+				ends = -1.0
 		if ends >= 0.0 or n != "":
 			rows.append([i, ends, n])
 	_board_set(rows)
@@ -343,6 +453,9 @@ func _board_show() -> void:
 	var out: Array = []
 	for r in _board:
 		var v := String(r[2])
+		if v.contains(KEY_MARK):  # (each pilot's own key)
+			for k in range(1, 5):
+				v = v.replace(KEY_MARK + str(k), "[%s]" % KeyBinds.short("mission_key_%d" % k))
 		var hot := false
 		if float(r[1]) >= 0.0:
 			var left := maxi(ceili(float(r[1]) - s.m.mission_t), 0)
@@ -357,6 +470,8 @@ func _holds(w: Dictionary, since: float) -> bool:
 	if w.has("t") and w.has("reached") and _reached.has(String(w["reached"])):
 		since = minf(since, s.m.mission_t - float(_reached[String(w["reached"])]))
 	if w.has("t") and since < float(w["t"]):
+		return false
+	if w.has("key") and not (_keys.has(int(w["key"])) and since > 0.0):  # (a press before it was active is another event's)
 		return false
 	if w.has("beat") and String(s.beat.get("id", "")) != String(w["beat"]):
 		return false
@@ -526,6 +641,9 @@ func _do(c) -> void:
 				s._cue([0.0] + c)
 			elif PackAudio.valid_path(String(c[1])) and s._log:
 				LogBatch.out("EVENTS %.1f music %s: no file, no music" % [s.m.mission_t, String(c[1]).get_file()])
+		"pilotsay":
+			# ["pilotsay", line]: one of the flight's AI pilots says a generic line (scripts/pilot_says.gd)
+			PilotSays.say(String(c[1]))
 		"packsay":
 			# ["packsay", speaker, caption(, clip)]: the maker's own radio line (scripts/custom_missions/pack_audio.gd; an event's goes by _line)
 			PackAudio.say(s, c)

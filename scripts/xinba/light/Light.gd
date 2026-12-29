@@ -3,7 +3,7 @@ extends Node
 const PREFS:="user://xinba_light.cfg"
 const TIERS:=["soft","field","ultra"]
 var supported:=false
-var active:=true
+var active:=false
 var profile:="field"
 var scene
 var sun
@@ -61,7 +61,7 @@ func _ready():
 				get_node("/root/Game").save_setting("gameplay","xinba_light",prefs.get_value("light","enabled",true)==true)
 			prefs.erase_section_key("light","enabled")
 			prefs.save(PREFS)
-	active=get_node("/root/Game").get_setting("gameplay","xinba_light",true)==true
+	active=XinbaLighting.saved()
 	for a in OS.get_cmdline_user_args(): # (tests: --xb-light=off|soft|field|ultra for a run, not saved)
 		if a.begins_with("--xb-light="):
 			active=a.get_slice("=",1)!="off"
@@ -107,6 +107,10 @@ func set_enabled(on:bool):
 	active=on
 	_save()
 	print("LIGHT ",("enabled" if active else "disabled"))
+func trial(on:bool): # (not saved: XinbaLighting.trial)
+	if not supported or on==active:return
+	restore()
+	active=on
 func change(obj,prop:String,value):
 	var original=obj.get(prop)
 	if original==value:return

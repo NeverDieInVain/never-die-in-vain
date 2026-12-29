@@ -58,6 +58,8 @@ His names, so modded players carry on: account `tech:xb_*`, `research.bal` `xb_s
 ## What it costs (2026-12-27, tools/xinba_speed.py, this PC)
 - Off: nothing measurable. On: about 0.7 ms of CPU a frame, spread thin (his flight model 0.16, weapons 0.11, his own steps 0.15), and
   180 MB. Drawn at 1280x720 in the flythrough bench: 122 FPS off, 103 on, 110 on without his lighting.
+- His lighting is off with nothing saved (`XinbaLighting`, scripts/xinba/xinba_lighting.gd). A preset picked, or AUTO-CONFIGURE's
+  APPLY, sets it: on from MEDIUM up. AUTO-CONFIGURE's check flight flies with it, and drops it if the pick falls short that way.
 - His lighting froze the first second of a mission (~140 ms of pipelines, plus late stalls of 40-55 ms). It's now set up before our
   warm-up, behind the loading screen (`XinbaMake.light_up`), and done again seven frames in, his own moment, since the mission sets its
   weather in between. Same values either way (`tools/xinba_sortie.tscn --xb-dump=`, against `--xb-light-late`).

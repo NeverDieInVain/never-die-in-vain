@@ -192,6 +192,7 @@ func _load_lines() -> void:
 		if l.has("t"):
 			SCRIPT.append([float(l["t"]), id, l["speaker"], text])
 	HiveLines.register(EVENTS)
+	preload("res://scripts/pilot_says.gd").register(self)
 	SCRIPT.sort_custom(func(x, y): return x[0] < y[0])
 
 

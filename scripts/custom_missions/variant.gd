@@ -546,7 +546,12 @@ static func mod_files() -> Dictionary:
 
 
 ## The custom missions in the order and under the headings every list shows them: [[heading, [paths]], ...], the empty ones too.
-static func shelves() -> Array:
+## mod: only that mod's (its own tab: Mods.mission_tabs).
+static func shelves(mod := "") -> Array:
+	if mod != "":
+		for t in Mods.mission_tabs:
+			if t["id"] == mod:
+				return [[String(t["tab"]), Mods.mission_files(mod)]]
 	var paths := files()
 	paths.sort_custom(func(a, b): return FileAccess.get_modified_time(a) > FileAccess.get_modified_time(b))
 	var mods := mod_files()

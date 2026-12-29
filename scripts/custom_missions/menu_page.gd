@@ -86,7 +86,7 @@ func build(existing: bool):
 ## should go in developer menu area, and then custom missions option somewhere on main menu"). Making them: DEVELOPER
 ## MENU > MISSION BUILDER.
 func open():
-	menu.get_node("GameOperations").play_open()
+	menu.get_node("GameOperations").play_mod("")
 
 
 ## This page (the old MISSION BUILDER's plans): DEVELOPER MENU > OLD MISSION BUILDER, in the project only (builder_shown).

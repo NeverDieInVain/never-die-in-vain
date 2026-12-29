@@ -86,6 +86,7 @@ mod.json:
       "requires": ["my_core"]           optional: the mods it needs. They load before it, MODS ticks
                                         them with it, and it's skipped (MODS says why) without them.
       "settings": [ ... ]               optional: on/off switches of your own for the player (5g)
+      "missions": { ... }               optional: a mission board tab and a main menu entry of your own (5h)
   }
 
 Then: main menu > MODS > tick it > restart the game. MODS shows each mod's state and, if one is refused, why.
@@ -909,6 +910,24 @@ On, they go in over your mod's own files, as if the options/<id>/ weren't there.
   * A setting that can't be used is left out, and MODS says why under your mod.
   * Needs game version 0.8. Older versions ignore "settings" and options/.
 Example: settings_example/.
+
+
+5h. A tab of your own for your custom missions
+
+In mod.json:
+  "missions": {"tab": "NORTH WATCH", "menu": true}
+The missions in your mod's data/operations/ get a tab of that name on the mission board. With "menu": true they also get an
+entry on the main menu, which opens CUSTOM MISSIONS with only them. They stay under FROM YOUR MODS too.
+  * "tab" up to 20 characters. "menu" is true or false; left out, it's false.
+  * Three mods can have a tab at once, the first three in the MODS order.
+  * Multiplayer: the mission that's primed is sent whole to the others, so they don't need your mod to fly it. If it uses
+    anything else of your mod's under data/ (BETA, guns, radio lines, sounds), they do.
+  * If it can't be used it's left out, and MODS says why under your mod.
+  * Needs game version 0.8. Older versions ignore "missions".
+Example: big_beta_example/.
+
+Making missions with a program of your own: save each as a JSON file in the missions folder (CUSTOM MISSIONS > OPEN MISSIONS
+FOLDER). The game reads the folder each time a list opens, so there's no restart.
 
 
 6. LIMITS AND GOOD MANNERS

@@ -404,6 +404,8 @@ func waiting(e: Dictionary) -> String:
 			parts.append("%s %s" % [String(ev._count({k: w[k]})).replace(" / ", " of ").replace(" M", " m"), "gates open" if k == "gates" else "down"])
 	if w.has("superior") and not ev._holds({"superior": "dead"}, 0.0):
 		parts.append("the Superior is alive")
+	if w.has("key"):
+		parts.append("nobody has pressed MISSION KEY %d while it could happen" % int(w["key"]))
 	if w.has("objectives") and (ev.objs == null or not ev.objs.all_done()):
 		parts.append("the objectives aren't all done")
 	if w.has("saved") or w.has("civ_dead"):

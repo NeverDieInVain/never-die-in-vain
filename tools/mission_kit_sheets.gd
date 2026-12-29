@@ -149,6 +149,10 @@ func _schema(V, P, OD) -> Dictionary:
 	var text := {"type": "string"}
 	var place := {"$ref": "#/$defs/at"}
 	var share := _num([0, P.CLASS_MAX], "share of the whole")
+	var TF = load("res://scripts/custom_missions/tsf_fit.gd")
+	var fit := {}
+	for k in TF.FIT_KEYS:
+		fit[k] = {}
 	var field := {"at": place, "from": {"$ref": "#/$defs/at", "description": "it comes on here and moves to \"at\""}, "type": {"enum": P.ALLY_TYPES}, "prefab": {"enum": P.DEFENCES},
 		"face": {"type": "number", "description": "degrees, 0 north, 90 east"}, "facing": {"type": "number", "description": "degrees, 0 north, 90 east"},
 		"reserve": {"type": "boolean", "description": "not there until an event brings it on (ally_spawn, release, raise or tsf_spawn)"}, "mix": {"enum": P.HERDS.keys()},
@@ -169,6 +173,11 @@ func _schema(V, P, OD) -> Dictionary:
 		"service": {"enum": P.FARP_SERVICE, "description": "full (the default): refuel, repair, rearm and change loadout. none: it only stands there"},
 		"load": {"enum": P.SUPPLY_LOADS, "description": "rifles (the default) or melee: that gear, 4 magazines, pylon rounds and three quarters of a tank. fuel: a fuel tank, two and a half fills"},
 		"refill_s": _num(load("res://scripts/resupply.gd").REFILL_S, "seconds after it is first used until it is full again; left out: used once"),
+		"armour": _num(TF.ARMOUR, "how much they take: 2 is half the damage from every hit, 1 as usual"),
+		"essential": {"type": "boolean", "description": "true: they can be hurt and knocked down, never lost"},
+		"loadout": {"description": "a loadout's name, or the weapon fields of a hangar fit; left out: the usual", "anyOf": [{"type": "string", "minLength": 1, "maxLength": 60},
+			{"type": "object", "additionalProperties": false, "properties": fit}]},
+		"callsign": {"type": "string", "minLength": 1, "maxLength": 12, "description": "the flight's name; left out: one of the game's"},
 		"ramp": {"type": "object", "properties": {"add": _num(P.RAMP_ADD), "every": _num(P.RAMP_EVERY, "seconds"), "max": _num([1, P.HERD_COUNT[1]])}, "required": ["add", "every", "max"], "additionalProperties": false}}
 	var counts := {"ally": P.ALLY_COUNT, "herd": P.HERD_COUNT, "laser": P.LASER_COUNT, "fort": P.FORT_COUNT, "flight": P.FLIGHT_COUNT, "enemy_tsf": [1, P.MAX_TSF], "generator": P.GEN_COUNT}
 	var orders := {"ally": P.ALLY_ORDERS, "herd": P.HERD_ORDERS, "flight": P.FLIGHT_ORDERS, "enemy_tsf": P.TSF_ORDERS}
@@ -178,6 +187,8 @@ func _schema(V, P, OD) -> Dictionary:
 		var props := {}
 		for f in P.fields_of(k):
 			props[f] = {"const": k} if f == "kind" else (_num(counts[k], "", true) if f == "count" else ({"enum": orders[k]} if f == "orders" else field[f]))
+		if k == "flight":
+			props["class"] = {"enum": P.TSF_CLASSES, "description": "how good they are; left out: a VETERAN, two PILOTs and a ROOKIE"}
 		defs[k] = {"type": "object", "description": WHAT[k], "properties": props, "required": ["kind"] + NEED.get(k, ["at"]), "additionalProperties": false}
 		kinds.append({"$ref": "#/$defs/" + String(k)})
 	var set_props := {"classes": field["classes"], "label": {"type": "string", "maxLength": OD.LABEL_MAX}, "start": yes.duplicate(), "mix": field["mix"], "tank": field["tank"], "grappler": share, "warrior": share, "destroyer": share,
@@ -206,9 +217,9 @@ func _schema(V, P, OD) -> Dictionary:
 		"when": {"type": "object", "additionalProperties": false, "description": "every one of these must hold", "properties": {
 			"t": {"type": "number", "minimum": 0, "description": "seconds since the mission started, the \"reached\" beat, or the last of \"after\""},
 			"beat": text, "reached": text, "kills": {"type": "integer", "minimum": 0}, "saved": {"type": "integer", "minimum": 0}, "civ_dead": {"type": "integer", "minimum": 0},
-			"superior": {"const": "dead"}, "objectives": {"const": "done"}, "gates": {"type": "integer", "minimum": 0}, "depth": {"type": "number", "minimum": 0, "description": "metres below the rim"},
+			"superior": {"const": "dead"}, "objectives": {"const": "done"}, "key": {"type": "integer", "minimum": 1, "maximum": P.KEYS, "description": "a pilot presses this MISSION KEY while the rest of \"when\" holds"}, "gates": {"type": "integer", "minimum": 0}, "depth": {"type": "number", "minimum": 0, "description": "metres below the rim"},
 			"enter": {"type": "object", "required": ["at"], "additionalProperties": false, "properties": {"who": {"type": "string", "pattern": "^(player|flight|beta|ally:.+|tsf:op_.+)$"}, "at": place, "r": {"type": "number", "exclusiveMinimum": 0}}},
-			"loss": {"type": "object", "required": ["of"], "additionalProperties": false, "properties": {"of": {"type": "string", "pattern": "^(flight|ally:.+|group:.+|post:op_.+|tsf|tsf:op_.+)$"}, "pct": _num([0, 100])}},
+			"loss": {"type": "object", "required": ["of"], "additionalProperties": false, "properties": {"of": {"type": "string", "pattern": "^(flight|ally:.+|group:.+|post:op_.+|fort:op_.+|heavy:op_.+|tsf|tsf:op_.+)$"}, "pct": _num([0, 100])}},
 			"arrive": {"type": "object", "required": ["of"], "additionalProperties": false, "description": "this much of a convoy is at the end of its route, or of a group of enemy TSFs got away",
 				"properties": {"of": {"type": "string", "pattern": "^(ally:op_.+|tsf|tsf:op_.+)$"}, "pct": _num([1, 100])}}}},
 		"do": {"type": "array", "minItems": 1, "items": {"anyOf": acts}, "description": "actions in order, each a list: its name, then what it needs (OPERATIONS.md, Events)"}}}
@@ -241,7 +252,7 @@ func _schema(V, P, OD) -> Dictionary:
 	ch["objectives"] = {"type": "object", "required": ["list"], "additionalProperties": false, "description": "several objectives at once (OPERATIONS.md, Several objectives)", "properties": {
 		"list": {"type": "array", "minItems": 1, "maxItems": OB.MAX, "items": {"type": "object", "required": ["id", "words"], "additionalProperties": false, "properties": {
 			"id": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,31}$"}, "words": {"type": "string", "minLength": 1, "maxLength": OB.WORDS, "description": "what to do, shown in capitals"},
-			"at": {"description": "its marker; left out: none", "anyOf": [place, {"type": "string", "description": "ally:op_<id>, post:op_<id> or one of the sheet's places"}]},
+			"at": {"description": "its marker; left out: none", "anyOf": [place, {"type": "string", "description": "ally:op_<id>, post:op_<id>, fort:op_<id>, heavy:op_<id> or one of the sheet's places"}]},
 			"ring": _num(P.MARK_R, "the marker's ring in metres, %d if left out" % int(OB.RING)), "optional": {"type": "boolean", "description": "true: never needed to win"},
 			"start": {"type": "boolean", "default": true, "description": "false: an event's [\"obj_add\", id] adds it"}}}},
 		"win": {"enum": OB.WIN, "description": "all (the default): won when every one that counts is done. events: only by a [\"win\"]"},

@@ -101,6 +101,9 @@ func _now() -> Array:
 		out.append([pp.toggle, "HOLSTER THE SIDEARM" if pp.drawn else "DRAW THE SIDEARM"])
 	if m.hud.prompt_text.ends_with("CALL RTB"):
 		out.append([k.call(KEY_O), "CALL RTB"])
+	if m.story != null and m.story.events != null and m.player.alive:
+		for r in m.story.events.keys_now():  # (a custom mission's own keys, while they do something)
+			out.append([m.story.events.press_key.bind(r[0]), r[1]])
 	if SimBout.live != null and SimBout.live.asking:
 		for l in SimBout.live._ask_lbl.text.split("\n"):
 			if l.begins_with("[8]") or l.begins_with("[9]"):

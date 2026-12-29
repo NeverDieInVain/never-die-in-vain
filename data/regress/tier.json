@@ -7,6 +7,8 @@
   "mod_patches": ["boot"],
   "mod_settings": ["boot"],
   "mod_settings_flipped": ["boot"],
+  "mod_missions": ["boot", "missions"],
+  "mission_keys": ["missions"],
   "mission_zip": ["boot", "missions"],
   "mission_academy": ["missions"],
   "dbg_grey_room": ["boot"],

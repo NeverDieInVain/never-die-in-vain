@@ -1,0 +1,154 @@
+{
+ "format": "ndiv.variant.1",
+ "title": "MISSION KEYS CHECK",
+ "base": "open_kitayama",
+ "zone": "kitayama",
+ "grade": "B",
+ "seed": 1,
+ "_note": "A test of the MISSION KEYs (tools/mission_keys_check.py).",
+ "changes": {
+  "respawns": 3,
+  "insertion": "orbital",
+  "place": {
+   "add": {
+    "drop_zone": {
+     "kind": "start",
+     "at": [
+      -250,
+      3300
+     ],
+     "face": 0
+    },
+    "post": {
+     "kind": "fcp",
+     "at": [
+      -150,
+      2300
+     ],
+     "face": 0
+    },
+    "post_guns": {
+     "kind": "defence",
+     "prefab": "strongpoint",
+     "at": [
+      -250,
+      2050
+     ],
+     "facing": 0
+    },
+    "post_tanks": {
+     "kind": "ally",
+     "type": "mbt",
+     "at": [
+      150,
+      2150
+     ],
+     "count": 4,
+     "face": 0,
+     "orders": "hold"
+    },
+    "valley": {
+     "kind": "spawn",
+     "at": [
+      -300,
+      -1400
+     ],
+     "pace": "assault"
+    }
+   }
+  },
+  "director": {
+   "sets": {
+    "assault": {
+     "label": "ASSAULT",
+     "size": 350,
+     "mix": "mixed",
+     "first": 20,
+     "every": 75,
+     "toward": [
+      -150,
+      2300
+     ]
+    }
+   }
+  },
+  "events": [
+   {
+    "id": "orders",
+    "when": {
+     "reached": "deploy",
+     "t": 5
+    },
+    "do": [
+     [
+      "objective",
+      "PRESS THE KEYS"
+     ]
+    ]
+   },
+   {
+    "id": "call",
+    "after": [
+     "orders"
+    ],
+    "when": {
+     "key": 1
+    },
+    "every": 20,
+    "times": 2,
+    "show": "CALL SUPPLIES",
+    "do": [
+     [
+      "supply_drop"
+     ]
+    ]
+   },
+   {
+    "id": "chained",
+    "after": [
+     "call"
+    ],
+    "when": {
+     "key": 1
+    },
+    "do": [
+     [
+      "objective",
+      "THE SECOND PRESS"
+     ]
+    ]
+   },
+   {
+    "id": "late",
+    "after": [
+     "orders"
+    ],
+    "when": {
+     "key": 2,
+     "t": 40
+    },
+    "show": "CALL IT OFF",
+    "do": [
+     [
+      "objective",
+      "TWO"
+     ]
+    ]
+   },
+   {
+    "id": "unpressed",
+    "after": [
+     "orders"
+    ],
+    "when": {
+     "key": 4
+    },
+    "do": [
+     [
+      "lose"
+     ]
+    ]
+   }
+  ]
+ }
+}

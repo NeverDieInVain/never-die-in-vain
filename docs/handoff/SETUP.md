@@ -13,7 +13,7 @@ You only need the first two rows to run the game and change GDScript. The built 
 
 ## First run
 1. Clone the repository.
-2. **Get the assets.** Models, textures, sounds and terrain are not in git: they total many gigabytes. Download every `ndiv-assets-*.zip` and `ndiv-by-*.zip` (one set per outside creator, see [PERMISSIONS.md](../../PERMISSIONS.md)) from the repository's Releases page and unzip them all into the project folder (the `ndiv-sources-*.zip` files are Blender and other source files, only needed to edit models), so `assets/`, `audio/` and `data/` fill up. `ASSET_MANIFEST.txt` lists every file and its SHA-256. The `ndiv-extras-*.zip` files are old models, retired files and progress pictures: skip them unless you want the history.
+2. **Get the assets.** Models, textures, sounds and terrain are not in git: they total many gigabytes. Download every `ndiv-assets-*.zip` and `ndiv-by-*.zip` (one set per outside creator, see [PERMISSIONS.md](../../PERMISSIONS.md)) from the repository's Releases page and unzip them all into the project folder (the `ndiv-sources-*.zip` files are Blender and other source files, only needed to edit models), so `assets/`, `audio/` and `data/` fill up. `ASSET_MANIFEST.txt` lists every file and its SHA-256. Unzip any `ndiv-assets-update-*.zip` last, in number order, and let it replace files: it holds what changed since the big zips were made. The `ndiv-extras-*.zip` files are old models, retired files and progress pictures: skip them unless you want the history.
 3. Check them: `python tools/public_snapshot.py --verify-assets .`
 4. Import once. This takes a long time the first time:
 

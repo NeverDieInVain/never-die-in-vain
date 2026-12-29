@@ -61,8 +61,8 @@ static func load_own() -> void:
 	OwnPilot._shown = -1
 	preload("res://scripts/chase_roll.gd")._on = -1
 	preload("res://scripts/evac_scooter.gd")._shown = -1
-	if _xb_light() != null:
-		_xb_light().set_enabled(Game.get_setting("gameplay", "xinba_light", true) == true)
+	if XinbaLighting.node() != null:
+		XinbaLighting.node().set_enabled(XinbaLighting.saved())
 
 
 ## Every setting back to what a new player has: taken out of the file, then read again as the next start would, so the
@@ -133,11 +133,6 @@ static func _mod_row(id: String) -> Dictionary:
 					"value": func() -> String: return _on(want.call()) + ("" if want.call() == s["on"] else "  (RESTART)"),
 					"step": func(_d: int): Game.save_setting("mod_settings", key, not want.call())}
 	return {"label": key, "hint": "", "value": func() -> String: return "", "step": func(_d: int): pass}
-
-
-## His lighting's node, once his mod runs, else null.
-static func _xb_light() -> Node:
-	return (Engine.get_main_loop() as SceneTree).root.get_node_or_null("XinbaLight")
 
 
 ## Does a GFX row live on one of these pages (and so not under GRAPHICS)?
@@ -348,15 +343,10 @@ static func row(id: String) -> Dictionary:
 				"step": func(_d: int):
 					Game.save_setting("gameplay", "xinba", Game.get_setting("gameplay", "xinba", XinbaContent.DEFAULT) != true)}
 		"xinba_light":  # (also Alt+F7 and the F8 board's LIGHTING, which pick its strength: scripts/xinba/light/Light.gd keeps this setting)
-			return {"label": "XINBA'S LIGHTING", "hint": "Xinba's sunlight, shadows and rain mist in missions. OFF: the game's own lighting, which runs faster. How strong it is: F8 in the hangar.  Applies at once.",
+			return {"label": "XINBA'S LIGHTING", "hint": "Xinba's sunlight, shadows and rain mist in missions. OFF: the game's own lighting, which runs faster. Picking a graphics preset sets this too: ON from MEDIUM up, OFF below. Alt+F7 switches it in a mission. How strong it is: F8 in the hangar.  Applies at once.",
 				"value": func() -> String:
-					var l := _xb_light()
-					return _on(Game.get_setting("gameplay", "xinba_light", true) == true) + ("" if l == null or l.is_supported() else "  (NOT WITH THIS RENDERER)"),
-				"step": func(_d: int):
-					var to: bool = Game.get_setting("gameplay", "xinba_light", true) != true
-					Game.save_setting("gameplay", "xinba_light", to)
-					if _xb_light() != null:
-						_xb_light().set_enabled(to)}
+					return _on(XinbaLighting.saved()) + ("" if XinbaLighting.node() == null or XinbaLighting.can() else "  (NOT WITH THIS RENDERER)"),
+				"step": func(_d: int): XinbaLighting.choose(not XinbaLighting.saved())}
 		"causality":
 			return {"label": "CAUSALITY GLITCH", "hint": "OFF: permadeath. A pilot who dies is gone, yours and your wingmates'. YOU ONLY, WINGMATES ONLY or EVERYONE: those who die in a mission are back alive at the base afterwards, and nobody can quite explain it. In multiplayer the host's setting counts, as it stood when the session was made.",
 				"value": func() -> String: return ("%s (HOST)" % Causality.NAMES[Causality.who()]) if Net.role != "solo" else String(Causality.NAMES[Game.causality]),

@@ -164,6 +164,7 @@ const FORT_WAKE_R := 1200.0  # (a raised Heavy Laser-class's guard's: main_core 
 const FORT_GAP := 140.0
 const HERD_WAKE_R := 1200.0  # m from a placed herd's edge: a pilot this near wakes it (asleep and unseen till then)
 const Waves := preload("res://scripts/custom_missions/waves.gd")  # (clusters: the live cap's warning)
+const PilotSays := preload("res://scripts/pilot_says.gd")  # (PILOT SAYS: a generic line in a wingman's own voice)
 const PackAudio := preload("res://scripts/custom_missions/pack_audio.gd")  # (a pack's own music, lines and sounds)
 
 
@@ -1102,15 +1103,16 @@ static func _mix_name(mix) -> String:
 
 # --- the events (scripts/story_events.gd): a doc's "events" list, checked against the same rules the story runs ---
 
-const WHEN := ["t", "beat", "reached", "enter", "loss", "kills", "saved", "civ_dead", "arrive", "superior", "gates", "depth", "objectives"]
+const WHEN := ["t", "beat", "reached", "enter", "loss", "kills", "saved", "civ_dead", "arrive", "superior", "gates", "depth", "objectives", "key"]
 const TUNNEL_WHEN := ["superior", "gates", "depth"]  # (a tunnel map's: BLACK MARROW, op_tunnels.gd)
-const TUNNEL_DO := ["say", "urgent", "objective", "music", "music_out", "packsay", "sound", "win", "lose", "surge", "obj_add", "obj_done", "obj_fail"]  # (what works with no open ground)
-const COUNTS := ["t", "kills", "saved", "civ_dead", "loss", "arrive", "gates", "depth"]  # (what a "show" row can count)
+const TUNNEL_DO := ["say", "urgent", "pilotsay", "objective", "music", "music_out", "packsay", "sound", "win", "lose", "surge", "obj_add", "obj_done", "obj_fail"]  # (what works with no open ground)
+const COUNTS := ["t", "kills", "saved", "civ_dead", "loss", "arrive", "gates", "depth", "key"]  # (what a "show" row can count, or the key it waits for)
+const KEYS := 4  # (the MISSION KEYs: KeyBinds "mission_key_1" on)
 const WHO := ["player", "flight", "beta"]
 ## The cues an event may fire: the story's own, with what a placed mission can name. Voiced lines only from the mission's bank.
 const DO := {"say": 1, "urgent": 1, "objective": 1, "wake": 1, "advance": 1, "release": 1, "ally_spawn": 1, "ally_order": 2, "supply_drop": 0,
 	"barrage": 0, "bombers": 0, "alarm": 0, "music": 1, "music_out": 0, "win": 0, "lose": 0, "packsay": 2, "sound": 1, "waves": 2, "raise": 1, "mark": 1, "unmark": 0, "tsf_spawn": 1, "teleport": 2, "surge": 0,
-	"obj_add": 1, "obj_done": 1, "obj_fail": 1}  # (obj_*: the mission's own objectives, objectives.gd)
+	"obj_add": 1, "obj_done": 1, "obj_fail": 1, "pilotsay": 1}  # (obj_*: the mission's own objectives, objectives.gd)
 const MARK_R := [50.0, 3000.0]
 const MARK_LABEL := 24
 const SHOW_MAX := 24  # letters of a "show" row's words
@@ -1180,6 +1182,8 @@ static func _event_types(e: Dictionary) -> String:
 			return "%s: \"superior\" must be \"dead\"" % id
 		if w.has("objectives") and not (w["objectives"] is String and w["objectives"] == "done"):
 			return "%s: \"objectives\" must be \"done\"" % id
+		if w.has("key") and not (num.call(w["key"]) and float(w["key"]) == floorf(float(w["key"])) and float(w["key"]) >= 1.0 and float(w["key"]) <= KEYS):
+			return "%s: \"key\" is a MISSION KEY's number, 1 to %d" % [id, KEYS]
 		for k in ["t", "kills", "saved", "civ_dead", "gates", "depth"]:
 			if w.has(k) and not (num.call(w[k]) and float(w[k]) >= 0.0):
 				return "%s: \"%s\" must be a number, 0 or more" % [id, k]
@@ -1214,7 +1218,7 @@ static func _tunnel_events(list: Array, m: Dictionary) -> String:
 	for e in list:
 		var w: Dictionary = e.get("when", {})
 		for k in w:
-			if String(k) != "objectives" and here != (String(k) in TUNNEL_WHEN) and (not here or String(k) in ["saved", "civ_dead", "arrive"]):
+			if not String(k) in ["objectives", "key"] and here != (String(k) in TUNNEL_WHEN) and (not here or String(k) in ["saved", "civ_dead", "arrive"]):
 				return "%s: \"%s\" %s" % [e["id"], k, "has nothing to count on a tunnel map" if here else "is for a tunnel map: BLACK MARROW"]
 		if here and w.get("enter") is Dictionary and not String(w["enter"].get("who", "player")) in ["player", "flight"]:
 			return "%s: on a tunnel map \"enter\" is for player or flight" % e["id"]
@@ -1421,6 +1425,9 @@ static func check_events(list, m: Dictionary, pl: Dictionary = {}) -> String:
 						return "%s: mark's name is at most %d letters" % [id, MARK_LABEL]
 					if c.size() > 3 and not ((c[3] is float or c[3] is int) and float(c[3]) >= MARK_R[0] and float(c[3]) <= MARK_R[1]):
 						return "%s: mark's ring is %d to %d m" % [id, int(MARK_R[0]), int(MARK_R[1])]
+				"pilotsay":
+					if not PilotSays.lines().has(String(c[1])):
+						return "%s: pilotsay has no line %s (%s)" % [id, c[1], ", ".join(PackedStringArray(PilotSays.lines().keys()))]
 				"say", "urgent":
 					if not text.contains("\"%s\"" % String(c[1])) and not _op_lines().has(String(c[1])) and Radio.grid_line(String(c[1])).is_empty() \
 							and not (String(c[1]) in TSF_LINES and not tsfs.is_empty()):

@@ -313,6 +313,11 @@ void fragment() {
 	var operations = preload("res://scripts/custom_missions/operations_page.gd").new()  # (CUSTOM MISSIONS > GAME OPERATIONS)
 	add_child(operations)
 	operations.setup(self, missions.page)
+	for t in Mods.mission_tabs:  # (a mod's own entry: its missions, mod.json "missions")
+		if t["menu"]:
+			var mb := _button(String(t["tab"]), func(): operations.play_mod(String(t["id"])))
+			mb.name = "mod_" + String(t["id"])
+			main.add_child(mb)
 	main.add_child(_button("MULTIPLAYER", func(): _show_page("multi")))
 	main.add_child(_button("PILOTS", func(): pilots_page.open()))  # (who flies the sorties and multiplayer: scripts/pilots_page.gd)
 	main.add_child(_button("PLAYTESTING", func(): _show_page("playtest")))  # (straight into a sortie: _build_playtest_page)
@@ -2680,6 +2685,23 @@ func _run_menu_gfx_test(out: String) -> void:
 			fails.append("%s reloaded as %s, saved %s" % [k, Game.gfx_sel.get(k), want[k]])
 	if Game.quality != "custom":
 		fails.append("reloaded as %s, not CUSTOM" % Game.quality)
+	# XINBA'S LIGHTING (XinbaLighting): off with nothing saved, set by each preset, the player's own choice kept after it
+	DirAccess.remove_absolute(Game._settings_file)
+	Game.load_settings()
+	if XinbaLighting.saved():
+		fails.append("Xinba's lighting is on with nothing saved")
+	for q in Game.QUALITIES:
+		Game.set_quality(q)
+		var lit: bool = q in ["medium", "sharp", "native"]
+		if XinbaLighting.saved() != lit or (XinbaLighting.can() and XinbaLighting.node().is_enabled() != lit):
+			fails.append("%s: Xinba's lighting saved %s, not %s" % [q, XinbaLighting.saved(), lit])
+		SettingsRows.row("xinba_light")["step"].call(1)
+		if XinbaLighting.saved() == lit or (XinbaLighting.can() and XinbaLighting.node().is_enabled() == lit):
+			fails.append("%s: its own row didn't change Xinba's lighting" % q)
+		Game.set_gfx("gore", "minimal")
+		if XinbaLighting.saved() == lit:
+			fails.append("%s: another option changed Xinba's lighting" % q)
+	print("GFX TEST menu: Xinba's lighting drawn too: %s" % XinbaLighting.can())
 	print("GFX TEST menu: %s %s" % ["PASS" if fails.is_empty() else "FAIL", str(fails)])
 	get_tree().quit()
 
@@ -2797,6 +2819,13 @@ func _run_menu_autoconfig_test(out: String, mode: String) -> void:
 	for k in want:
 		if Game.gfx_sel.get(k) != want[k]:
 			_ac_fails.append("APPLY: %s is %s, picked %s" % [k, Game.gfx_sel.get(k), want[k]])
+	if XinbaLighting.can():
+		var lit := AutoConfig.light
+		print("TEST menu: AUTO-CONFIGURE Xinba's lighting: %s at %s%s" % ["on" if lit else "off", AutoConfig.result["tier"], ", dropped by the check" if AutoConfig.light_cut else ""])
+		if XinbaLighting.saved() != lit or XinbaLighting.node().is_enabled() != lit:
+			_ac_fails.append("APPLY: Xinba's lighting saved %s, drawn %s, picked %s" % [XinbaLighting.saved(), XinbaLighting.node().is_enabled(), lit])
+		if lit != (XinbaLighting.fits(String(AutoConfig.result["tier"])) and not AutoConfig.light_cut):
+			_ac_fails.append("Xinba's lighting %s doesn't go with %s" % [lit, AutoConfig.result["tier"]])
 	Game.gfx_sel = {}
 	Game.load_settings()  # (read back from the file)
 	for k in want:
@@ -2812,6 +2841,8 @@ func _run_menu_autoconfig_test(out: String, mode: String) -> void:
 func _ac_check_own(when: String) -> void:
 	if Game.gfx_trial_on():
 		_ac_fails.append("%s: a trial still on" % when)
+	if XinbaLighting.can() and (XinbaLighting.saved() or XinbaLighting.node().is_enabled()):
+		_ac_fails.append("%s: Xinba's lighting is on (the player's: off)" % when)
 	for k in _ac_before:
 		if Game.gfx_sel.get(k) != _ac_before[k]:
 			_ac_fails.append("%s: %s is %s, the player's %s" % [when, k, Game.gfx_sel.get(k), _ac_before[k]])

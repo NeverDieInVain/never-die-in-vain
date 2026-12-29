@@ -9,11 +9,11 @@ extends RefCounted
 const PackAudio = preload("res://scripts/custom_missions/pack_audio.gd")
 const Place = preload("res://scripts/custom_missions/placements.gd")
 const Objectives := preload("res://scripts/custom_missions/objectives.gd")
-const WHENS := ["time", "stage", "kills", "loss", "enter", "arrive", "away", "saved", "civ_dead", "superior", "gates", "depth", "objectives", "start"]
+const WHENS := ["time", "stage", "kills", "loss", "enter", "arrive", "away", "saved", "civ_dead", "superior", "gates", "depth", "objectives", "key", "start"]
 const WHEN_NAMES := {"time": "AT A TIME", "kills": "AFTER KILLS", "loss": "A UNIT IS LOST", "enter": "BETA REACH A POINT",
 	"saved": "CIVILIANS SAVED", "civ_dead": "CIVILIANS LOST", "start": "AT ONCE", "stage": "A STAGE STARTS",
 	"arrive": "A CONVOY ARRIVES", "away": "ENEMY TSFs GET AWAY",
-	"superior": "THE SUPERIOR IS DEAD", "gates": "GATES ARE OPEN", "depth": "THE FLIGHT IS DEEP", "objectives": "ALL OBJECTIVES DONE"}
+	"superior": "THE SUPERIOR IS DEAD", "gates": "GATES ARE OPEN", "depth": "THE FLIGHT IS DEEP", "objectives": "ALL OBJECTIVES DONE", "key": "A KEY IS PRESSED"}
 const TUNNEL_OFF := ["arrive", "away", "saved", "civ_dead"]  # (nothing of these on a tunnel map: BLACK MARROW)
 const DEPTHS := [100, 200, 300, 500, 750, 1000, 1250, 1500, 1750, 2000]
 const EVAC_WHENS := ["saved", "civ_dead"]  # (a mission with an evacuation only: THE SEAWALL's Shiomi)
@@ -22,10 +22,10 @@ const REPEATS := [0, 60, 120, 180, 240, 300, 420, 600, 900]  # (0: once)
 const REPEAT_TIMES := [0, 2, 3, 4, 5, 10]  # (0: no limit, the whole fight)
 const CHANCES := [100, 90, 75, 66, 50, 33, 25, 10]  # (in 100; 100: always, left out of the file)
 const SETS := ["A", "B", "C", "D", "E", "F"]  # PICK ONE OF's groups, as the builder names them
-const SHOW_WORDS := {"time": "TIME LEFT", "kills": "BETA KILLED", "loss": "LOST", "arrive": "ARRIVED", "away": "GOT AWAY", "saved": "SAVED", "civ_dead": "CIVILIANS LOST", "gates": "GATES OPEN", "depth": "DEPTH"}
+const SHOW_WORDS := {"time": "TIME LEFT", "kills": "BETA KILLED", "loss": "LOST", "arrive": "ARRIVED", "away": "GOT AWAY", "saved": "SAVED", "civ_dead": "CIVILIANS LOST", "gates": "GATES OPEN", "depth": "DEPTH", "key": "PRESS"}
 const MAX_ACTS := 4
-const DOS := ["bring_on", "order", "wake", "teleport", "waves", "say", "obj_add", "obj_done", "obj_fail", "objective", "mark", "unmark", "music", "music_out", "packsay", "sound", "supply_drop", "barrage", "bombers", "surge", "win", "lose"]
-const DO_NAMES := {"bring_on": "BRING ON A RESERVE", "order": "ORDER A UNIT", "wake": "WAKE A HERD", "teleport": "MOVE A HERD", "waves": "SWITCH WAVES", "say": "CP SAYS", "objective": "NEW OBJECTIVE",
+const DOS := ["bring_on", "order", "wake", "teleport", "waves", "say", "pilotsay", "obj_add", "obj_done", "obj_fail", "objective", "mark", "unmark", "music", "music_out", "packsay", "sound", "supply_drop", "barrage", "bombers", "surge", "win", "lose"]
+const DO_NAMES := {"bring_on": "BRING ON A RESERVE", "order": "ORDER A UNIT", "wake": "WAKE A HERD", "teleport": "MOVE A HERD", "waves": "SWITCH WAVES", "say": "CP SAYS", "pilotsay": "PILOT SAYS", "objective": "NEW OBJECTIVE",
 	"supply_drop": "SUPPLY DROP", "barrage": "ARTILLERY BARRAGE", "bombers": "BOMBER RUN", "surge": "BETA SURGE", "win": "YOU WIN", "lose": "YOU LOSE",
 	"music": "PLAY MUSIC", "music_out": "MUSIC FADES OUT", "packsay": "OWN RADIO LINE", "sound": "PLAY SOUND",
 	"mark": "MARK A PLACE", "unmark": "CLEAR THE MARK",
@@ -125,10 +125,10 @@ func _simple(e: Dictionary) -> bool:
 	if ed.is_time_when(w):
 		w = {"t": w["t"]}  # (a time in the fight, as the editor writes it)
 	var keys := w.keys()
-	if keys.size() > 1 or (keys.size() == 1 and not keys[0] in ["t", "kills", "loss", "enter", "saved", "civ_dead", "reached", "arrive", "superior", "gates", "depth", "objectives"]):
+	if keys.size() > 1 or (keys.size() == 1 and not keys[0] in ["t", "kills", "loss", "enter", "saved", "civ_dead", "reached", "arrive", "superior", "gates", "depth", "objectives", "key"]):
 		return false
 	return acts.all(func(c): return c is Array and not c.is_empty() and String(c[0]) in ["ally_spawn", "release", "raise", "tsf_spawn", "ally_order", "wake", "teleport", "waves", "say", "urgent",
-		"objective", "supply_drop", "barrage", "bombers", "win", "lose", "music", "music_out", "packsay", "sound", "mark", "unmark", "surge"] + Objectives.ACTS)
+		"objective", "supply_drop", "barrage", "bombers", "win", "lose", "music", "music_out", "packsay", "pilotsay", "sound", "mark", "unmark", "surge"] + Objectives.ACTS)
 
 
 ## The WHENs this mission offers (CIVILIANS SAVED / LOST only with an evacuation, a convoy's and the enemy TSFs' only with one on the map).
@@ -163,7 +163,7 @@ func _when_kind(e: Dictionary) -> String:
 		return "saved"
 	if w.has("civ_dead"):
 		return "civ_dead"
-	for k in Place.TUNNEL_WHEN + ["objectives"]:
+	for k in Place.TUNNEL_WHEN + ["objectives", "key"]:
 		if w.has(k):
 			return k
 	if w.has("reached") and not w.has("t"):
@@ -224,6 +224,10 @@ func _when_rows(e: Dictionary) -> void:
 			box.add_child(ed._wrap(menu._label("When the deepest of your flight is this far down. The Superior is about 2,000 m down.", 13, menu.DIM)))
 		"objectives":
 			box.add_child(ed._wrap(menu._label("When every needed objective so far is done. It comes before the win, so it can add the next ones and the fight goes on.", 13, menu.DIM)))
+		"key":
+			var kn := int(w.get("key", 1))
+			_row("KEY", "MISSION KEY %d" % kn, func(dir): _edit(func(ev): ev["when"]["key"] = posmod(kn - 1 + dir, Place.KEYS) + 1))
+			box.add_child(ed._wrap(menu._label("When any pilot presses it: %s for you now. Everyone can change theirs in CONTROLS, and ON THE HUD shows each pilot their own." % KeyBinds.label("mission_key_%d" % kn), 13, menu.DIM)))
 		"saved", "civ_dead":
 			var n := int(w.get(wk, 1000))
 			_row("CIVILIANS", str(n), func(dir): _edit(func(ev): ev["when"][wk] = _step_in(CIVILIANS, n, dir)))
@@ -286,12 +290,12 @@ func _show_rows(e: Dictionary, wk: String) -> void:
 	if not SHOW_WORDS.has(wk) and int(e.get("every", 0)) <= 0:
 		return
 	var on := e.has("show")
-	_row("ON THE HUD", ("A COUNTDOWN" if wk in ["time", "enter", "start", "stage"] else "A COUNT") if on else "NOT SHOWN", func(_dir): _edit(func(ev):
+	_row("ON THE HUD", ("A COUNTDOWN" if wk in ["time", "enter", "start", "stage"] else ("THE KEY" if wk == "key" else "A COUNT")) if on else "NOT SHOWN", func(_dir): _edit(func(ev):
 		if on:
 			ev.erase("show")
 		else:
 			ev["show"] = _show_word(ev, wk)))
-	sel_tip("Every pilot sees it while this event waits: a countdown to its time, or how many so far of how many it needs.")
+	sel_tip("Every pilot sees it while this event waits: a countdown to its time, or how many so far of how many it needs." if wk != "key" else "Every pilot sees it while the key does something, with their own key next to it.")
 	if not on:
 		return
 	var ed_l: LineEdit = menu._edit(String(e["show"]))
@@ -476,6 +480,11 @@ func _act_rows(c: Array, j: int) -> void:
 					ev["do"][j] = ["say", Radio.GRID_PRE + (String(_cycle(gl.keys(), w[0], dir)) if on else w[0]) + "_" + w[1]]))
 				_row("WAYPOINT NUMBER", w[1] if on else "—", func(dir): _edit(func(ev):
 					ev["do"][j] = ["say", Radio.GRID_PRE + w[0] + "_" + (String(_cycle(gn, w[1], dir)) if on else w[1])]))
+		"pilotsay":
+			var said: Dictionary = Place.PilotSays.lines()
+			var cur := String(c[1]) if c.size() > 1 else ""
+			_row("LINE", "“%s”" % said.get(cur, "—"), func(dir): _edit(func(ev): ev["do"][j] = ["pilotsay", _cycle(said.keys(), cur, dir)]))
+			box.add_child(ed._wrap(menu._label("One of the flight's AI pilots says it, in their own voice. With no AI pilot flying, nobody does.", 13, menu.DIM)))
 		"music":
 			var tracks: Array = Place.music()
 			var cur := String(c[1]) if c.size() > 1 else ""
@@ -776,6 +785,8 @@ func _set_when(kind: String) -> void:
 				w = {"depth": 500}
 			"objectives":
 				w = {"objectives": "done"}
+			"key":
+				w = {"key": 1}
 			"arrive":
 				w = {"arrive": {"of": String(_convoys()[0]), "pct": 50}}
 			"away":
@@ -786,7 +797,9 @@ func _set_when(kind: String) -> void:
 			if not SHOW_WORDS.has(kind) and int(ev.get("every", 0)) <= 0:
 				ev.erase("show")
 			elif String(ev["show"]) == was and SHOW_WORDS.has(kind):
-				ev["show"] = SHOW_WORDS[kind])  # (its own words, not the maker's: they go with what it counts)
+				ev["show"] = SHOW_WORDS[kind]
+		elif kind == "key":
+			ev["show"] = SHOW_WORDS[kind])  # (its own words, not the maker's: they go with what it counts)
 
 
 func _set_do(kind: String, j: int) -> void:
@@ -827,6 +840,8 @@ func _act_of(kind: String) -> Array:
 		"say":
 			var ls := cp_lines()
 			c = [_say_cue(String(ls[0][0])) if not ls.is_empty() else "say", String(ls[0][0]) if not ls.is_empty() else ""]
+		"pilotsay":
+			c = ["pilotsay", String(Place.PilotSays.lines().keys()[0])]
 		"obj_add", "obj_done", "obj_fail":
 			var gs: Array = ed.goals.list()
 			var late := gs.filter(func(o): return not Objectives.from_start(o))
@@ -1143,6 +1158,8 @@ func _sentence(e: Dictionary, i: int) -> String:
 		when = "When %d civilians have died" % int(w["civ_dead"])
 	elif w.has("objectives"):
 		when = "When all objectives are done"
+	elif w.has("key"):
+		when = "When a pilot presses MISSION KEY %d" % int(w["key"])
 	elif w.has("superior"):
 		when = "When the Superior is dead"
 	elif w.has("gates"):
@@ -1216,6 +1233,8 @@ func _act(c: Array) -> String:
 				if l[0] == String(c[1]):
 					return "CP: “%s”" % l[1]
 			return "CP speaks"
+		"pilotsay":
+			return "a pilot: “%s”" % Place.PilotSays.lines().get(String(c[1]), "")
 		"obj_add":
 			return "%s is a new objective" % ed.goals.name_of(String(c[1]))
 		"obj_done":

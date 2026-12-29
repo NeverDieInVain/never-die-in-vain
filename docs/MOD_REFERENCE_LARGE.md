@@ -2003,6 +2003,7 @@ Example:
 | `story.events[].when.enter.at` | `array<number>` | - | - | [x, z] (m). |
 | `story.events[].when.enter.r` | `number` | `250` | at least 0 | Radius (m). |
 | `story.events[].when.enter.who` | `string` | `"player"` | - | player, flight, `tsf:<name>`, `ally:<name>` or beta. |
+| `story.events[].when.key` | `int` | - | 1 to 4 | A pilot presses this MISSION KEY (CONTROLS; the numpad's 1 to 4) while the rest of when holds. |
 | `story.events[].when.kills` | `int` | - | at least 0 | The flight's kills. |
 | `story.events[].when.loss` | `object` | - | - | {of, pct}: at least pct % of it lost. |
 | `story.events[].when.loss.of` | `string` | - | - | `ally:<name>`, `tsf:<name>`, tsf, `post:<name>`, `group:<group>` or flight. |
@@ -6914,7 +6915,7 @@ Example:
 - **Path:** `data/operations/<id>.json`
 - **Status:** mod
 - **Patchable:** yes
-- **Multiplayer key:** yes
+- **Multiplayer key:** no (Mods.LOCAL_ONLY)
 - **New files:** yes
 - **Read by:** `scripts/custom_missions/variant.gd:load_doc`, `scripts/custom_missions/variant.gd:validate`, `scripts/custom_missions/variant.gd:check`, `scripts/custom_missions/variant.gd:roll_for`, `scripts/custom_missions/variant.gd:apply`, `scripts/custom_missions/variant.gd:files`, `scripts/custom_missions/placements.gd:check_shape`, `scripts/custom_missions/placements.gd:check_targets`, `scripts/custom_missions/placements.gd:check_events`, `scripts/custom_missions/placements.gd:apply`, `scripts/story_events.gd:setup`, `scripts/story_events.gd:tick`, `scripts/story_events.gd:_holds`, `scripts/story_events.gd:_do`, `scripts/op_respawn.gd:setup`, `scripts/pvp_match.gd:setup`, `scripts/op_herds.gd:setup`, `scripts/main_core.gd:_formation_flanks`, `scripts/custom_missions/operations_page.gd:_files`, `scripts/custom_missions/mission_job.gd:check_operation`
 - **Docs:** `tools/mission_kit/OPERATIONS.md`, `tools/mission_kit/kit_README.md`, `tools/mission_kit/kit_AGENTS.md`, `docs/MODDING.md#a-squads-style`
@@ -6927,7 +6928,7 @@ Notes:
 - Checked as the file opens and before each flight (Variant.check): the shape, then every unit id, group, beat and radio line against the compiled mission; the first problem is shown in one line and the operation can't fly. Nothing is clamped silently except hold_s (300-3600) and kill_goal (0-99) at apply.
 - A key the game doesn't know is refused, not ignored: at the top level only _ comments are allowed; place and events next to changes (not inside) are refused too.
 - Which changes a mission offers comes from Variant.capabilities (its sortie packs and `data/sorties/<type>/variant.json`): a change the mission doesn't offer is refused whatever its value. wave_* need a wave director (same as endless).
-- Multiplayer: the host sends the rolled operation in the prime (SortieGen roll variant), so guests don't need the file; a data/operations file from a mod is part of the join key like any data/ file.
+- Multiplayer: the host sends the rolled operation in the prime (SortieGen roll variant), so guests don't need the file, and since 0.8.0 a mod's data/operations files aren't part of the join key. What the mission uses from the mod (BETA, guns, radio lines, a pack's sounds) still is.
 - With respawns 0 and no pvp no FCP is built at all (OpRespawn, the only thing that builds FCPs, only exists with respawns on).
 - Off the record: no campaign progress, awards, XP or pilot deaths. It pays commissary credits by your own kills (`data/sortie_payout.json` "custom") and the drops of its grade for a win; WATCH pays nothing.
 - The mission's own ids (`ally:<name>`, `herd:<n>`, `defence:<n>`), beats, groups, paces, places and voiced lines are listed per mission in `tools/mission_kit/operations/<base>.json` (seed 1).
@@ -6953,6 +6954,7 @@ Notes:
 - Event action music_out: [0] "music_out", [1] fade s (default 4): the track fades and the mission's own music comes back. (scripts/story_events.gd:_do)
 - Event action win/lose: [0] "win" (the mission's own way home) or "lose" (its withdrawal); the first ending fired counts. (scripts/story_events.gd:_do)
 - Event action packsay: [0] "packsay", [1] speaker (CP, @`<id>` for one of changes.radio.speakers or a ready-made one, or a name, 12 letters shown), [2] caption 1-200 letters, [3] `own:<id>` of one of the mission's sounds or a pack clip path (optional), [4] urgent true/false (optional). (scripts/custom_missions/pack_audio.gd:say)
+- Event action pilotsay: [0] "pilotsay", [1] one of the pilots' general lines (data/pilot_pool.json lines `pl_<x>.a`, named without the .a): one of the flight's AI pilots says it. (scripts/pilot_says.gd:say)
 - Event action sound: [0] "sound", [1] pack clip path, [2] place name or [x, z] (none: plays in the cockpit), [3] dB -40 to 12 (default 0); at most 6 at once. (scripts/custom_missions/pack_audio.gd:sound)
 - Event action waves: [0] "waves", [1] one of changes.director.sets, `op_<id>` of a placed generator or "mission" (the mission's own waves), [2] "on" (a set starts afresh: its first wave after its first s, its waves counted again; already running, it runs on) or "off" (nothing new comes from it): from now on, the waves already out go on. The MAP page's SWITCH WAVES. (scripts/wave_director.gd:set_waves)
 
@@ -7162,6 +7164,7 @@ Example:
 | `changes.events[].when.arrive.pct` | `number` | `100` | 1 to 100 | Percent of what it set out with. |
 | `changes.events[].when.kills` | `int` | - | at least 0 | The flight has killed this many BETA since the start. |
 | `changes.events[].when.saved` | `int` | - | at least 0 | THE SEAWALL's evacuation: this many civilians out. |
+| `changes.events[].when.key` | `int` | - | 1 to 4 | A pilot presses this MISSION KEY (CONTROLS; the numpad's 1 to 4) while the rest of when holds. |
 | `changes.events[].when.objectives` | `string` | - | one of `done` | Every one of the mission's own objectives that counts, of those added so far, is done. |
 | `changes.events[].when.superior` | `string` | - | one of `dead` | A tunnel map (BLACK MARROW): the Superior is dead. |
 | `changes.events[].when.gates` | `int` | - | at least 0 | A tunnel map: this many living gates are open. |
@@ -7171,7 +7174,7 @@ Example:
 | `changes.events[].when.depth` | `number` | - | at least 0 | A tunnel map: the deepest of the flight is this many metres below the rim. |
 | `changes.events[].when.civ_dead` | `int` | - | at least 0 | THE SEAWALL's evacuation: this many civilians dead. |
 | `changes.events[].do` | `array<any>` | required | - | One or more actions, each a list [action, args...], run in order. |
-| `changes.events[].do[]` | `array` | required | one of `say`, `urgent`, `objective`, `wake`, `advance`, `release`, `ally_spawn`, `ally_order`, `supply_drop`, `barrage`, `bombers`, `alarm`, `music`, `music_out`, `win`, `lose`, `surge`, `surge`, `packsay`, `sound`, `waves`, `raise`, `mark`, `unmark`, `tsf_spawn`, `teleport`, `obj_add`, `obj_done`, `obj_fail` | One action as a list: [0] the action's name, then its arguments in order (each action's positions are in the notes). |
+| `changes.events[].do[]` | `array` | required | one of `say`, `urgent`, `objective`, `wake`, `advance`, `release`, `ally_spawn`, `ally_order`, `supply_drop`, `barrage`, `bombers`, `alarm`, `music`, `music_out`, `win`, `lose`, `surge`, `surge`, `packsay`, `sound`, `waves`, `raise`, `mark`, `unmark`, `tsf_spawn`, `teleport`, `obj_add`, `obj_done`, `obj_fail`, `pilotsay` | One action as a list: [0] the action's name, then its arguments in order (each action's positions are in the notes). |
 | `changes.events[].every` | `number` | - | at least 5 | Fire again every this many s while when still holds. |
 | `changes.events[].times` | `int` | `1` | at least 1 | How many times in all (with every; with every and no times: no limit); without every it can't fire again. |
 | `changes.events[].show` | `string` | `""` | - | Up to 24 letters for every pilot's HUD while the event waits, with the time left (when.t, or every) or the count (kills, loss, arrive, saved, civ_dead); 4 rows at most. |

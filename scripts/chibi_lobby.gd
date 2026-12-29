@@ -3692,6 +3692,19 @@ func _board_reveal_test(dir: String) -> void:
 	var off := t.root.find_child("orders_off_record", true, false)
 	print("BOARD OFF THE RECORD line_cull + 20 MIN: ", (off as Label).text if off is Label else "(none)")
 	await shot.call("reveal_3_operation")
+	for mt in Mods.mission_tabs:  # (a mod's own tab: --mods=example_big_beta)
+		board.set_tab("mod:" + String(mt["id"]))
+		await t.create_timer(0.5).timeout
+		var rows := t.root.find_child("custom_list", true, false)
+		print("BOARD MOD TAB %s: picked %s, %d on the list" % [mt["tab"], MissionBoard.custom.get_file(), rows.find_children("custom_*", "Button", true, false).size() if rows else -1])
+		await shot.call("reveal_4_mod_tab")
+		board.tab_cycle(1)
+		print("BOARD MOD TAB then E: tab %s, shelf '%s'" % [board.tab, MissionBoard.shelf])
+		board.tab_cycle(-1)
+		print("BOARD MOD TAB then Q: tab %s, shelf '%s'" % [board.tab, MissionBoard.shelf])
+		board.set_tab("custom")
+		await t.create_timer(0.5).timeout  # (the board before it is gone)
+		print("BOARD MOD TAB then CUSTOM MISSIONS: shelf '%s', %d on the list" % [MissionBoard.shelf, t.root.find_child("custom_list", true, false).find_children("custom_*", "Button", true, false).size()])
 	t.quit()
 
 

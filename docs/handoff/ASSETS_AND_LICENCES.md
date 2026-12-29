@@ -42,8 +42,9 @@ Also left out:
 
 Old models, retired files and progress pictures are in the `ndiv-extras-*` zips. The game doesn't need them.
 
-## Check before going public: sound effects
-`tools/make_modkit.py` records that most of the game's sound effects contain pieces made with ElevenLabs' sound effects tool, and that its terms (read 2026-12-16) don't allow handing those out as loose audio files. The asset zips hold the sounds as loose files. Read the current terms, and take `audio/sfx/` out of the public zips if they still say so. Sounds inside the built game are a different matter from loose files.
+## Two things to know about
+- **Sound effects:** `tools/make_modkit.py` records that most of the game's sound effects contain pieces made with ElevenLabs' sound effects tool, and that its terms (read 2026-12-16) don't allow handing those out as loose audio files. The asset zips hold them as loose files. The author decided to keep them in (2026-12-29).
+- **Two-handed sword moves:** `assets/anim/ground/2h_a`, `2h_b`, `2h_c` and `2h_fin`, their sources `assets/anim/ground/src/raw/Great_Sword_*`, and `assets/anim/mocap/great_sword_slash.json` were made from Mixamo motion capture (`tools/ground_sword_clips.py`). The one-handed cuts come from Quaternius (CC0); the guards, steps and thrusts are our own.
 
 If you get permission for one of these, add the files, take the entry out of `HELD_BACK` in `tools/public_snapshot.py`, and record the terms here.
 

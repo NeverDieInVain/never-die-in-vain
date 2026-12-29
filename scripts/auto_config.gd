@@ -25,7 +25,8 @@ extends RefCounted
 ## at SHARP; an integrated "Arc(TM) Graphics" froze there, and froze again in the same pass after the restart.
 ## Tests: --autoconfig-pass=<s> (each pass's length), --autoconfig-warm=<s> (the warm-up lock's minimum),
 ## --autoconfig-gpu=integrated|old|mid|strong|discrete (the graphics taken as that; integrated: strong),
-## --autoconfig-ram=<GB>, --autoconfig-vram=<MB>, --autoconfig-state=<file> (the record's file).
+## --autoconfig-ram=<GB>, --autoconfig-vram=<MB>, --autoconfig-state=<file> (the record's file),
+## --autoconfig-lit-short (the check with Xinba's lighting on counts as short).
 
 const SCENE := "bench_flythrough"
 const PASS_S := 45.0
@@ -50,6 +51,11 @@ static var died := {}  # plan()'s: a pass on this graphics card that never ended
 static var integrated := false  # plan()'s
 static var limits := {}  # plan()'s whole answer, this run's
 static var _adapters_seen := {}  # adapters()'s ("read": true once it's been)
+## XINBA'S LIGHTING (XinbaLighting): passes 1 and 2 fly the player's own (off under a ceiling), so its cost is in the measurements;
+## the CHECK flies it as the pick's tier has it. It fell short with it on: off, and the pick is flown once more without it.
+static var light := false  # what the pick has
+static var light_own := false  # the player's when it began
+static var light_cut := false  # the CHECK dropped it
 static var _marked := ""  # the session that marked a pass running in the record's file ("": none yet)
 ## Tests (menu.gd --menu-test=DIR:autoconfig): a windowed run's banner shot goes here; cancel_at: Esc pressed
 ## (a real key event) that many s into pass 1.
@@ -101,6 +107,9 @@ static func begin() -> void:
 	died = p["died"]
 	integrated = p["integrated"]
 	limits = p
+	light_own = XinbaLighting.can() and XinbaLighting.saved()
+	light = light_own
+	light_cut = false
 	LogBatch.out("AUTOCONFIG this PC: %s / %s%s, video memory %s, RAM %.1f GB (%.1f free), %d threads; passes at most %s, probe %s, pick %s%s" % [RenderingServer.get_video_adapter_vendor(),
 		RenderingServer.get_video_adapter_name(), (" (integrated, %s)" % p["cls"]) if integrated else "", ("%.0f MB" % float(p["vram_mb"])) if float(p["vram_mb"]) > 0.0 else "unknown", _ram_gb("physical"),
 		_ram_gb("free"), OS.get_processor_count(), _cap_word(cap), _cap_word(p["probe"]), _cap_word(p["pick"]), ("; Windows also lists %s" % p["other_gpu"]) if p["other_gpu"] != "" else ""])
@@ -125,7 +134,7 @@ static func begin() -> void:
 	else:
 		label = "%s'S GPU SETTINGS AT MOST (YOURS: %s)" % [cap.to_upper(), Game.quality_label()]
 		LogBatch.out("AUTOCONFIG begin: pass 1 of 3 at %s's GPU settings at most, lighter than the player's (%s): %s; %.0f s a pass" % [cap.to_upper(), Game.quality_label(), why, pass_secs()])
-	_select(first)
+	_select(first, light_own and cap == "")
 
 
 ## RUN AGAIN TO VERIFY (the results): one pass at the picks.
@@ -140,12 +149,13 @@ static func begin_verify() -> void:
 	pass_of = 1
 	verified = {}
 	label = "THE NEW SETTINGS (ONE MORE CHECK)"
-	_select(_uncapped(sel))
+	_select(_uncapped(sel), light)
 	LogBatch.out("AUTOCONFIG verify: one pass at the picks")
 
 
-static func _select(sel: Dictionary) -> void:
+static func _select(sel: Dictionary, lit: bool) -> void:
 	Game.gfx_trial(sel)
+	XinbaLighting.trial(lit)
 	DebugScenes.select(SCENE)
 	DebugScenes.menu_page = false
 	_mark_running(sel)
@@ -171,11 +181,18 @@ static func pass_done(bench: Node, summary: Dictionary) -> void:
 	if checking:
 		checking = false
 		var again := AutoConfigLogic.recheck(passes, flown, result, own, Game.PRESETS, env)
+		if light and (not again.is_empty() or "--autoconfig-lit-short" in OS.get_cmdline_user_args()):
+			light = false
+			light_cut = true
+			LogBatch.out("AUTOCONFIG check: the pick fell short with Xinba's lighting on (%.1f fps): flown again without it" % float(summary.get("fps", 0.0)))
+			_check(tree)
+			return
 		if again.is_empty():
 			verified = summary
 			LogBatch.out("AUTOCONFIG check: the pick held (%.1f fps measured)" % float(summary.get("fps", 0.0)))
 		elif again.get("keep", false):
 			result = again
+			light = light_own  # (theirs stays too)
 			stepped = again["stepped"]
 			LogBatch.out("AUTOCONFIG check: the pick flew slower than the player's own settings (%.1f fps, theirs %.1f; waiting %.1f ms a frame): theirs stay" % [
 				float(stepped["fps"]), float(again["before"]["fps"]), float(stepped["stall"])])
@@ -196,7 +213,7 @@ static func pass_done(bench: Node, summary: Dictionary) -> void:
 		if not probe["same"]:
 			pass_n = 2
 			label = String(probe["label"])
-			_select(_uncapped(probe["sel"]))
+			_select(_uncapped(probe["sel"]), light_own and cap == "")
 			tree.paused = false
 			tree.reload_current_scene.call_deferred()
 			return
@@ -210,21 +227,29 @@ static func pass_done(bench: Node, summary: Dictionary) -> void:
 	for r in result["reasons"]:
 		LogBatch.out("AUTOCONFIG   " + r)
 	# The CHECK: the pick itself (RENDER THREAD can't be tried in this run: a pick that changes nothing else was pass 1).
-	var tries := false
+	light = XinbaLighting.can() and XinbaLighting.fits(String(result["tier"]))
+	var tries := light != light_own
 	for c in result["changes"]:
 		tries = tries or String(c[0]) != "renderthread"
 	if tries:
-		checking = true
-		pass_n = passes.size() + 1
-		label = "THE NEW SETTINGS (CHECKING)"
-		var sel := own.duplicate()
-		sel.merge(result["sel"], true)
-		_select(_uncapped(sel))
-		tree.paused = false
-		tree.reload_current_scene.call_deferred()
+		pass_n = passes.size()
+		_check(tree)
 		return
 	state = DONE
 	_to_menu(tree)
+
+
+## The CHECK's flight: the pick, with his lighting as `light` has it.
+static func _check(tree: SceneTree) -> void:
+	checking = true
+	pass_n += 1
+	pass_of = maxi(pass_of, pass_n)
+	label = "THE NEW SETTINGS (CHECKING)"
+	var sel := own.duplicate()
+	sel.merge(result["sel"], true)
+	_select(_uncapped(sel), light)
+	tree.paused = false
+	tree.reload_current_scene.call_deferred()
 
 
 ## Esc in a pass: nothing changed, back to the menu.
@@ -242,6 +267,7 @@ static func abandon() -> void:
 	if active():
 		LogBatch.out("AUTOCONFIG abandoned in pass %d" % pass_n)
 		state = IDLE
+		XinbaLighting.trial(XinbaLighting.saved())
 	Game.gfx_trial_end()
 	_clear_running()
 
@@ -249,6 +275,7 @@ static func abandon() -> void:
 static func _to_menu(tree: SceneTree) -> void:
 	_clear_running()
 	Game.gfx_trial_end()
+	XinbaLighting.trial(XinbaLighting.saved())
 	DebugScenes.clear()
 	DebugScenes.menu_page = false
 	tree.paused = false
@@ -261,6 +288,9 @@ static func apply() -> void:
 	if not result.is_empty():
 		Game.set_gfx_many(result["sel"])
 		LogBatch.out("AUTOCONFIG applied: %s %s" % [Game.quality_label(), result["sel"]])
+		if XinbaLighting.can():
+			XinbaLighting.choose(light)
+			LogBatch.out("AUTOCONFIG Xinba's lighting: %s" % ("on" if light else "off"))
 	state = IDLE
 
 
@@ -277,6 +307,9 @@ static func safe() -> void:
 	stepped = {}
 	checking = false
 	var tier := AutoConfigLogic.lighter_of("low", String(limits["pick"]))
+	light_own = XinbaLighting.can() and XinbaLighting.saved()
+	light = false  # (LOW at most)
+	light_cut = false
 	result = AutoConfigLogic.safe_pick(own, Game.PRESETS, tier, OS.get_processor_count())
 	state = DONE
 	LogBatch.out("AUTOCONFIG safe settings, no test: %s, CPU knob %s, %d change(s)" % [tier.to_upper(), String(result["cpufx"]).to_upper(), (result["changes"] as Array).size()])

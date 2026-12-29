@@ -1443,6 +1443,16 @@ func _process(dt: float) -> void:
 	_shots()
 
 
+## A MISSION KEY (CONTROLS; the numpad's 1 to 4): the custom mission's own events say what it does (StoryEvents.press_key).
+func mission_key(event: InputEvent) -> bool:
+	for n in range(1, 5):
+		if event.is_action_pressed("mission_key_%d" % n):
+			if player.alive and hud.results.is_empty() and story != null and story.events != null and story.events.press_key(n) and not _outside and player.phase == "mech" and not player.downed:
+				cockpit.gesture("order")  # (a switch on the right)
+			return true
+	return false
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if pause_menu and pause_menu.is_open:
 		return  # (multiplayer: the menu is up over the live game; its keys are its own)
@@ -1479,6 +1489,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("flashlight") and not _outside and player.phase == "mech" and not player.downed:
 		cockpit.gesture("order")  # (a switch on the right)
 		flashlight.press()
+	elif mission_key(event):
+		pass
 	elif event.is_action_pressed("feed"):
 		if not _outside and player.phase == "mech":
 			cockpit.gesture("feed")

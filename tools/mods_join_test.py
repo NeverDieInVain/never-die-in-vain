@@ -115,7 +115,7 @@ try:
 finally:
     for p in procs:
         stop(p)
-    for z in glob.glob(os.path.join(os.environ.get("APPDATA", ""), "Godot", "app_userdata", "NDIV", "mods_built", TAG + "_*.zip")):
+    for z in glob.glob(os.path.join(os.environ.get("APPDATA", ""), "Godot", "app_userdata", "NDIV", "mods_built", "*", TAG + "_*.zip")):
         os.remove(z)  # (this run's own, zipped by the game)
 print("MODS JOIN TEST: %s   logs: %s" % ("PASS" if not bad else "%d FAILED" % bad, a.out))
 sys.exit(1 if bad else 0)

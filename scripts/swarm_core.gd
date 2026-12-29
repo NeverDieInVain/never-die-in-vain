@@ -1623,11 +1623,15 @@ func _d_unjam() -> void:
 	if _dall_n != creatures.size():
 		_dall_n = creatures.size()
 		_dall = creatures.filter(func(q): return bkind(q) == "destroyer")
+	# (who is active, by id, once: not _active.has(c), a search of the whole list for each Destroyer-class)
+	var act := {}
+	for c in _active:
+		act[c["id"]] = true
 	for c in _dall:
 		var id: int = c["id"]
 		if _alive[id] == 0:  # (the arrays, not the accessors: a static call per BETA is ~5x a read, perf 2026-12-08)
 			continue
-		if not _active.has(c):
+		if not act.has(id):
 			if ((_fx[c["id"]] & X_DWU) != 0):
 				# (not stepped, dormant or let go: no wind-up held in it, the stall watch's "state"; and it counts as
 				# launched: one let go and woken again pass after pass at the edge of everyone's reach crouched afresh
@@ -1650,6 +1654,11 @@ func _d_unjam() -> void:
 			e[1] = int(e[1]) + 1
 			if int(e[1]) > 2:
 				_dwu_t.erase(id)
+	# (the anchors by square, once a pass, only when one is pressed: each pressed one looked at every anchor, 150 ms a pass
+	# with 30,000 BETA in one mass, the Developer 2026-12-26. Nothing moves during the pass)
+	var reach := D_BODY + 4.0
+	var grid := {}
+	var at := PackedVector2Array()
 	for c in _dact:
 		if not balive(c):
 			continue
@@ -1661,24 +1670,36 @@ func _d_unjam() -> void:
 			_jam_t.erase(id)
 			continue
 		var p: Vector3 = bpos(c)
-		var near_anc := false
-		for o in _danc:
-			if o != c and balive(o) and Vector2(_where_c(o).x - p.x, _where_c(o).z - p.z).length() <= D_BODY + 4.0:
-				near_anc = true
-				break
-		if not near_anc:
+		if at.is_empty():
+			at.resize(_danc.size())
+			for k in _danc.size():
+				var w := _where_c(_danc[k])
+				at[k] = Vector2(w.x, w.z)
+				var sq := Vector2i(floori(w.x / reach), floori(w.z / reach))
+				if not grid.has(sq):
+					grid[sq] = []
+				(grid[sq] as Array).append(k)
+		var by := PackedInt32Array()  # (the anchors within reach, in _danc's order)
+		var gx := floori(p.x / reach)
+		var gz := floori(p.z / reach)
+		for ix in range(gx - 1, gx + 2):
+			for iz in range(gz - 1, gz + 2):
+				for k: int in grid.get(Vector2i(ix, iz), []):
+					if int(_danc[k]["id"]) != id and balive(_danc[k]) and Vector2(at[k].x - p.x, at[k].y - p.z).length() <= reach:
+						by.append(k)
+		by.sort()
+		if by.is_empty():
 			_jam_t.erase(id)
 			continue
 		_jam_t[id] = float(_jam_t.get(id, 0.0)) + ACTIVATE_EVERY
 		if float(_jam_t[id]) <= D_UNJAM_T:
 			continue
 		_jam_t.erase(id)
-		for o in _danc:
-			if o == c or not balive(o) or ((_fl[o["id"]] & F_LATCHED) != 0) or ((_fx[o["id"]] & X_INERT) != 0):
+		for k in by:
+			var o: Dictionary = _danc[k]
+			if ((_fl[o["id"]] & F_LATCHED) != 0) or ((_fx[o["id"]] & X_INERT) != 0):
 				continue
 			var op := _where_c(o)
-			if Vector2(op.x - p.x, op.z - p.z).length() > D_BODY + 4.0:
-				continue
 			if not bdet(o):
 				set_bdet(o, true)
 				set_bpos(o, Vector3(op.x, Terrain.height(op.x, op.z), op.z))

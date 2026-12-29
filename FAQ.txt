@@ -633,6 +633,10 @@ Q: Can I set a mission at night?
 Yes. In the MISSION BUILDER, RULES has TIME OF DAY: DAWN, DAY, DUSK or NIGHT, with any
 weather. It only changes how the map looks. 8 turns on your TSF's flashlight.
 
+Q: What are the MISSION KEYs in CONTROLS for?
+Custom missions. The maker decides what they do, like calling in tanks. They're numpad 1 to
+4 unless you change them. The HUD shows which key to press when one does something.
+
 Q: Can a mission change with how many of us there are?
 Yes. In the MISSION BUILDER, RULES has SCALE TO PLAYERS: say how many it's built for, and
 herds and waves are smaller with fewer players and bigger with more. A unit or a wave set

@@ -178,9 +178,9 @@
 			"properties": {
 				"armour": {
 					"description": "how much they take: 2 is half the damage from every hit, 1 as usual",
-					"type": "number",
+					"maximum": 10.0,
 					"minimum": 0.25,
-					"maximum": 10
+					"type": "number"
 				},
 				"at": {
 					"$ref": "#/$defs/at"
@@ -212,31 +212,31 @@
 					"const": "enemy_tsf"
 				},
 				"loadout": {
-					"description": "a loadout's name, or the weapon fields of a hangar fit; left out: the usual",
 					"anyOf": [
 						{
-							"type": "string",
+							"maxLength": 60,
 							"minLength": 1,
-							"maxLength": 60
+							"type": "string"
 						},
 						{
-							"type": "object",
 							"additionalProperties": false,
 							"properties": {
-								"pintle": {},
-								"shield": {},
-								"shield_side": {},
-								"shield_kind": {},
-								"hand_sword": {},
+								"aux_pylons": {},
 								"hand_empty": {},
-								"rifle": {},
-								"rifle_l": {},
+								"hand_sword": {},
+								"pintle": {},
 								"pylon_guns": {},
 								"rack": {},
-								"aux_pylons": {}
-							}
+								"rifle": {},
+								"rifle_l": {},
+								"shield": {},
+								"shield_kind": {},
+								"shield_side": {}
+							},
+							"type": "object"
 						}
-					]
+					],
+					"description": "a loadout's name, or the weapon fields of a hangar fit; left out: the usual"
 				},
 				"min_players": {
 					"description": "it's only there when at least this many players launched; left out: always",
@@ -515,6 +515,15 @@
 								"type": "array"
 							},
 							{
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "obj_fail"
+									}
+								],
+								"type": "array"
+							},
+							{
 								"minItems": 1,
 								"prefixItems": [
 									{
@@ -548,7 +557,7 @@
 								"minItems": 2,
 								"prefixItems": [
 									{
-										"const": "obj_fail"
+										"const": "pilotsay"
 									}
 								],
 								"type": "array"
@@ -639,6 +648,12 @@
 						},
 						"gates": {
 							"minimum": 0,
+							"type": "integer"
+						},
+						"key": {
+							"description": "a pilot presses this MISSION KEY while the rest of \"when\" holds",
+							"maximum": 4,
+							"minimum": 1,
 							"type": "integer"
 						},
 						"kills": {
@@ -758,18 +773,18 @@
 			"properties": {
 				"armour": {
 					"description": "how much they take: 2 is half the damage from every hit, 1 as usual",
-					"type": "number",
+					"maximum": 10.0,
 					"minimum": 0.25,
-					"maximum": 10
+					"type": "number"
 				},
 				"at": {
 					"$ref": "#/$defs/at"
 				},
 				"callsign": {
 					"description": "the flight's name; left out: one of the game's",
-					"type": "string",
+					"maxLength": 12,
 					"minLength": 1,
-					"maxLength": 12
+					"type": "string"
 				},
 				"class": {
 					"description": "how good they are; left out: a VETERAN, two PILOTs and a ROOKIE",
@@ -798,31 +813,31 @@
 					"const": "flight"
 				},
 				"loadout": {
-					"description": "a loadout's name, or the weapon fields of a hangar fit; left out: the usual",
 					"anyOf": [
 						{
-							"type": "string",
+							"maxLength": 60,
 							"minLength": 1,
-							"maxLength": 60
+							"type": "string"
 						},
 						{
-							"type": "object",
 							"additionalProperties": false,
 							"properties": {
-								"pintle": {},
-								"shield": {},
-								"shield_side": {},
-								"shield_kind": {},
-								"hand_sword": {},
+								"aux_pylons": {},
 								"hand_empty": {},
-								"rifle": {},
-								"rifle_l": {},
+								"hand_sword": {},
+								"pintle": {},
 								"pylon_guns": {},
 								"rack": {},
-								"aux_pylons": {}
-							}
+								"rifle": {},
+								"rifle_l": {},
+								"shield": {},
+								"shield_kind": {},
+								"shield_side": {}
+							},
+							"type": "object"
 						}
-					]
+					],
+					"description": "a loadout's name, or the weapon fields of a hangar fit; left out: the usual"
 				},
 				"min_players": {
 					"description": "it's only there when at least this many players launched; left out: always",

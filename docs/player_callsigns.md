@@ -3,7 +3,7 @@
 The Developer's request: a pilot picks their callsign when they enlist, from a list or typed. Since 0.7.8 a pilot has one callsign, the same offline and online (the Developer 2026-12-17, with the pilot slots: `docs/architecture/05_lobby_and_meta.md` 2). Sortie pilots pick from the whole list; the campaign's own character picks from a short one of the coolest.
 
 ## The two kinds
-- **List callsign:** one of the 272 in `data/pilot_pool.json` (the five Discord mods BOBO, RAT, NEMO, KACO and EXCALIBUR added 2026-12-18). Every AI voice has a name clip for it (`name_<CALLSIGN>` in `audio/pilots/<voice>.wav`), so the generated wingmates say it on the radio: "Reaper, BEHIND YOU!"
+- **List callsign:** one of the 273 in `data/pilot_pool.json` (the five Discord mods BOBO, RAT, NEMO, KACO and EXCALIBUR added 2026-12-18; XINBA 2026-12-28, so far only in the voice tsf_f1, urgent `name_` and calm `namec_`: the other voices call that pilot by slot). Every AI voice has a name clip for it (`name_<CALLSIGN>` in `audio/pilots/<voice>.wav`), so the generated wingmates say it on the radio: "Reaper, BEHIND YOU!"
 - **Custom callsign:** typed by the player. It's sanitised to uppercase letters, digits, hyphens and single spaces, at most 12 characters (`Pilots.clean_callsign`).
   - It's shown as text everywhere (HUD tag, lounge, debrief, memorial, LLM chat).
   - On the radio that pilot is called by their wing slot ("Zero-4, behind you!"). There's never a silence or a broken join: `PilotRadio.build` only uses a name clip that exists in that voice, otherwise it uses the slot clips.

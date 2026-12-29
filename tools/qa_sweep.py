@@ -750,6 +750,12 @@ def jobs(out, full):
                    cmd=[GODOT, "--headless", "--audio-driver", "Dummy", "--path", ROOT, "res://tools/mod_settings_check.tscn", "--", "--xinba=off",
                         "--mods-dir=" + os.path.join(ROOT, "mods_example").replace("\\", "/"), "--mods=example_settings"] + extra,
                    expect="MODSETTINGS PASS"))
+    L.append(J("mod_missions", "static", [], 300, kind="cmd",  # (a mod's own mission board tab and main menu entry; its missions out of the multiplayer key)
+               cmd=[GODOT, "--headless", "--audio-driver", "Dummy", "--path", ROOT, "res://tools/mod_missions_check.tscn", "--", "--xinba=off",
+                    "--mods-dir=" + os.path.join(ROOT, "mods_example").replace("\\", "/"), "--mods=example_big_beta,example_beta_class"],
+               expect="MODMISSIONS PASS"))
+    L.append(J("mission_keys", "static", [], 600, kind="cmd",  # (the MISSION KEYs: a guest's real key presses fire the mission's events on both machines)
+               cmd=[sys.executable, "-B", "tools/mission_keys_check.py"], expect="MISSIONKEYS PASS"))
     L.append(J("mission_zip", "static", [], 480, kind="cmd",
                cmd=[sys.executable, "-B", "tools/mission_kit_smoke.py", "--case", "share", "--godot", GODOT],
                expect="MISSION KIT SMOKE share errors=0"))

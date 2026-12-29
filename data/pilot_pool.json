@@ -1373,6 +1373,11 @@
    "en": "EXCALIBUR",
    "ja": "エクスカリバー",
    "style": "mil"
+  },
+  {
+   "en": "XINBA",
+   "ja": "シンバ",
+   "style": "mil"
   }
  ],
  "playtest_pin": {"voices": ["kaori", "orange", "kontomo"], "_doc": "the Developer 2026-11-19: \"I want her in as a static pilot so I don't keep getting shitters\": every PLAYTESTING start flies a pilot in each of these voices (Orange and Kontomo added 2026-11-19) (PilotGen._playtest_wing)"},
@@ -9099,9 +9104,29 @@
   "hive_hear.tsf_f5": {"tags": "[wry]", "voice": "tsf_f5", "ja": "あら、今の聞こえた？お腹を空かせた子が歯を鳴らしているわね。", "en": "Oh, did you hear that? Some hungry little thing is chattering its teeth.", "v4_tag": "[wry]", "v4_loud": false},
   "hive_hear.tsf_f6": {"tags": "[tense]", "voice": "tsf_f6", "ja": "ねえ、今の音、何？歯がカチカチ鳴るみたいな音。みんな、ちょっと黙って。", "en": "Hey, what was that sound? Like teeth clicking. Everyone, hush a second.", "v4_tag": "[tense]", "v4_loud": false},
   "hive_hear.tsf_f7": {"tags": "[tense]", "voice": "tsf_f7", "ja": "静かに。今、歯の鳴る音がした。全員、周囲を警戒しろ。", "en": "Quiet. I just heard teeth chatter. Everyone, stay alert.", "v4_tag": "[tense]", "v4_loud": false},
-  "hive_hear.tsf_f8": {"tags": "[nervous]", "voice": "tsf_f8", "ja": "ちょっと、今カチカチ鳴らしたの誰？誰でもないなら、もっと嫌なんだけど。", "en": "Hey, who just made that clicking? If it wasn't anyone, that's even worse.", "v4_tag": "[nervous]", "v4_loud": false}
+  "hive_hear.tsf_f8": {"tags": "[nervous]", "voice": "tsf_f8", "ja": "ちょっと、今カチカチ鳴らしたの誰？誰でもないなら、もっと嫌なんだけど。", "en": "Hey, who just made that clicking? If it wasn't anyone, that's even worse.", "v4_tag": "[nervous]", "v4_loud": false},
+  "pl_move_next.a": {"tags": "[calm]", "ja": "次のウェイポイントへ移動する。", "en": "Moving to the next waypoint.", "intensity": "calm", "v4_tag": "[calm]", "v4_loud": false},
+  "pl_move_objective.a": {"tags": "[crisp]", "ja": "これより目標へ向かう。", "en": "I'm heading for the objective now.", "intensity": "calm", "v4_tag": "[crisp]", "v4_loud": false},
+  "pl_move_reached.a": {"tags": "[calm]", "ja": "ウェイポイントに到着した。", "en": "I'm at the waypoint.", "intensity": "calm", "v4_tag": "[calm]", "v4_loud": false},
+  "pl_move_position.a": {"tags": "[crisp]", "ja": "配置についた。", "en": "I'm in position.", "intensity": "calm", "v4_tag": "[crisp]", "v4_loud": false},
+  "pl_ack_moving.a": {"tags": "[crisp]", "ja": "了解、移動を開始する。", "en": "Understood, I'm moving now.", "intensity": "calm", "v4_tag": "[crisp]", "v4_loud": false},
+  "pl_see_nothing.a": {"tags": "[calm]", "ja": "この辺りには何も見えない。", "en": "I don't see anything out here.", "intensity": "calm", "v4_tag": "[calm]", "v4_loud": false},
+  "pl_see_movement.a": {"tags": "[tense]", "ja": "前方で何かが動いている。", "en": "Something's moving up ahead.", "intensity": "calm", "v4_tag": "[tense]", "v4_loud": false},
+  "pl_job_clear.a": {"tags": "[relieved]", "ja": "この区域の敵は排除した。", "en": "This area's clear.", "intensity": "calm", "v4_tag": "[relieved]", "v4_loud": false},
+  "pl_job_need_help.a": {"tags": "[tense]", "ja": "こっちに援護を頼む。", "en": "We need some help over here.", "intensity": "calm", "v4_tag": "[tense]", "v4_loud": false},
+  "pl_job_done.a": {"tags": "[relieved]", "ja": "目標を達成した。", "en": "The objective's complete.", "intensity": "calm", "v4_tag": "[relieved]", "v4_loud": false}
  },
  "map": {
+  "pl_move_next_0{n}": {"cat": "pl_move_next"},
+  "pl_move_objective_0{n}": {"cat": "pl_move_objective"},
+  "pl_move_reached_0{n}": {"cat": "pl_move_reached"},
+  "pl_move_position_0{n}": {"cat": "pl_move_position"},
+  "pl_ack_moving_0{n}": {"cat": "pl_ack_moving"},
+  "pl_see_nothing_0{n}": {"cat": "pl_see_nothing"},
+  "pl_see_movement_0{n}": {"cat": "pl_see_movement"},
+  "pl_job_clear_0{n}": {"cat": "pl_job_clear"},
+  "pl_job_need_help_0{n}": {"cat": "pl_job_need_help"},
+  "pl_job_done_0{n}": {"cat": "pl_job_done"},
   "st_cl_01_drop": {"cat": "cl_01_drop"},
   "st_cl_01_drop_lasers": {"cat": "cl_01_drop_lasers"},
   "st_cl_01_drop_wall": {"cat": "cl_01_drop_wall"},

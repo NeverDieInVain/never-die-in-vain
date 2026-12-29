@@ -28,6 +28,36 @@ Mission Kit's `OPERATIONS.md`, and its `check-operation.cmd` checks a file. The 
 (`data/sorties/<type>/variant.json`) and the operations' radio lines (`data/radio_lines_operations.json`) are ordinary
 data files: a patch changes them.
 
+### A mod's own mission tab
+
+Since 0.8.0. `mod.json`: `"missions": {"tab": "NORTH WATCH", "menu": true}`. The missions in the mod's `data/operations/` get
+a tab of that name on the mission board, under the game's tabs. With `"menu": true` they also get an entry of that name on the
+main menu, which opens CUSTOM MISSIONS with only them. They stay under FROM YOUR MODS too.
+Code: `Mods.mission_tabs`, `MissionBoard.shelf`, `play_mod` in `scripts/custom_missions/operations_page.gd`.
+
+- `tab`: up to 20 characters. `menu`: `true` or `false` (left out: `false`).
+- Three mods can have a tab at once, the first three in the MODS order. The missions of any others are in CUSTOM MISSIONS.
+- One that can't be used is left out, and MODS says why. Older versions of the game ignore it.
+
+The example: `mods_example/example_big_beta` (the kit's `big_beta_example/`).
+<!-- project only -->- **Check:** `res://tools/mod_missions_check.tscn -- --mods-dir=<repo>/mods_example --mods=example_big_beta,example_beta_class`.
+  `MODMISSIONS PASS`.<!-- /project only -->
+
+### Keys of a mission's own
+
+Since 0.8.0. Every player has four MISSION KEYs in SETTINGS > CONTROLS (the numpad's 1 to 4 unless they changed them). A custom
+mission's event says what one does: `"when": {"key": 1}`, with `"show": "CALL THE TANKS"` to put it on the HUD next to each
+pilot's own key. They work for guests too, who need nothing installed. See "Mission keys" in the mission kit's `OPERATIONS.md`.
+A mod can't add keys of another name.
+Code: `KeyBinds` (`mission_key_1` to `mission_key_4`), `StoryEvents.press_key`.
+<!-- project only -->- **Check:** `python tools/mission_keys_check.py`. `MISSIONKEYS PASS`.<!-- /project only -->
+
+### Missions made outside the game
+
+A program of yours can write missions too. Save each as a JSON file in the missions folder (CUSTOM MISSIONS > OPEN MISSIONS
+FOLDER). The game reads the folder each time a list opens and again when a file changes, so there's no restart.
+In multiplayer the mission that's primed goes out whole to the others: nobody else needs the file.
+
 ### A pack's own music, radio lines and sounds
 
 A pack can bring its own audio: put plain `.ogg`, `.mp3` or `.wav` files in `data/custom_missions/<mod_id>/audio/` (ZIP or folder). A mission's events (the `"events"` list of a game operation, `Place.check_events`) can name them by their full path, `res://data/custom_missions/<mod_id>/audio/<file>`:
@@ -67,7 +97,8 @@ example_callsigns.zip
 	"description": "One line for the MODS page.",
 	"game_version": "0.7",
 	"requires": ["other_mod_id"],
-	"settings": [{"id": "big_boom", "name": "BIGGER EXPLOSIONS", "hint": "One line.", "default": true}]
+	"settings": [{"id": "big_boom", "name": "BIGGER EXPLOSIONS", "hint": "One line.", "default": true}],
+	"missions": {"tab": "NORTH WATCH", "menu": true}
 }
 ```
 
@@ -88,6 +119,7 @@ example_callsigns.zip
   - Not a version check: any version of the mod it names counts. In multiplayer the key still matches the data itself.
 
 - `settings` (optional, since 0.8.0): on/off switches for the player. See [A mod's own settings](#a-mods-own-settings).
+- `missions` (optional, since 0.8.0): a tab of its own for the mod's custom missions. See [A mod's own mission tab](#a-mods-own-mission-tab).
 
 The example is `example_callsigns`<!-- project only --> (`mods_example/example_callsigns/`; build it with `python tools/make_mod_zip.py mods_example/example_callsigns`)<!-- /project only -->.
 Every build ships it in `mods/`, switched off.
@@ -121,7 +153,7 @@ For playtesters: see something wrong (a shield held upside down), fix it in a to
 | CLOTHING STUDIO | the prop's hold in the hand (pick a PROP first): only RIGHT-hand holds are used about the base; a hold set on one body is used on every body that has none of its own | `data/prop_holds.json` |
 | COCKPIT POSER | the first-person arms and guns tune | `data/fp_pose_tune.json` |
 
-A folder mod is zipped at launch into `user://mods_built/<id>.zip`, then checked and loaded like any zip. To share
+A folder mod is zipped at launch into `user://mods_built/<process id>/<id>.zip`, then checked and loaded like any zip. To share
 one, zip the folder's contents (`mod.json` at the zip's root). Any folder in `mods/` with a good `mod.json` works the same.
 
 **Pose fixes** (`scripts/pose_offsets.gd`): the game ships `data/pose_offsets.json` empty. Each fix is a part's own
@@ -1491,12 +1523,12 @@ copy). A 120 MB model takes about 5 s to check, once.<!-- /project only -->
   says so.
 - `NDIV.exe -- --no-mods` starts with every mod off.
 - Bug reports (Delete), F8 reports and crash reports list the active mods and their versions: `Mods  id 1.0, ...`.
-- In multiplayer, mods that change files under `data/` (missions, gear, units, lines), whole or by a patch, must match,
+- In multiplayer, mods that change files under `data/` (sorties, gear, units, lines), whole or by a patch, must match,
   or the host turns the joiner away. It's the finished data that's compared: the MODS order matters only where it changes
   that data (two patches on one key, two mods with the same file). Models, textures, sounds, pilots and TSF models aren't compared: each machine draws
   its own. Of the `data/` files a few are left out (`Mods.LOCAL_ONLY`, NDIV-45: the example Short Callsign mod kept
   its player out of every unmodded host's game): `data/player_callsigns.json` (the enlist screen's callsign picks),
-  `data/controls_card.json` (the F1 card's words), `data/mission_builder_manual.txt`, `data/research/`, and the cosmetic-only
+  `data/controls_card.json` (the F1 card's words), `data/mission_builder_manual.txt`, `data/research/`, `data/operations/` (since 0.8.0: the mission that's primed is sent whole), and the cosmetic-only
   files: `data/wardrobe.json` (the clothing catalogue and COMMISSARY prices), `data/prop_holds.json` (the CLOTHING STUDIO's
   hand props), `data/clothing_clip/`, and the retired `data/cosmetics.json` / `data/cosmetics_atlas.json`. A mod that only
   changes what you wear or hold joins an unmodded host: others get your worn item's id only, and a machine without that

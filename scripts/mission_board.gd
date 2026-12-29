@@ -29,6 +29,7 @@ var flight_open := false  # the FLIGHT CALLSIGN's pick list is open on the board
 static var custom := ""
 static var custom_base := ""  # the mission it's made from ("": the file can't be flown)
 static var custom_was := ""  # the last one picked (the tab opens on it again)
+static var shelf := ""  # A MOD'S OWN TAB (Mods.mission_tabs): CUSTOM MISSIONS with that mod's alone, its id; "": the whole list
 var custom_issue := ""  # why the picked file can't be flown
 var _custom_seen := ""  # the pick as it was last checked: the file and its time (edited or replaced since: checked again)
 
@@ -332,18 +333,20 @@ func custom_list(list: VBoxContainer) -> void:
 			b.add_theme_color_override("font_color", Color(1, 0.8, 0.35))
 			b.add_theme_color_override("font_disabled_color", Color(1, 0.8, 0.35))
 		rows.add_child(b)
-	for shelf in Ops.shelves():
-		if shelf[1].is_empty() and shelf[0] != "YOURS":
+	for sh in Ops.shelves(shelf):
+		if sh[1].is_empty() and sh[0] != "YOURS":
 			continue
-		head.call(rows, shelf[0] if shelf[0] != "YOURS" else "YOURS  (made or downloaded)")
-		if shelf[1].is_empty():
+		head.call(rows, sh[0] if sh[0] != "YOURS" else "YOURS  (made or downloaded)")
+		if sh[1].is_empty():
 			var none := _label("None yet. Make one in DEVELOPER MENU > MISSION BUILDER, or put one you've downloaded in the missions folder.", 13, Color(0.75, 0.85, 0.95, 0.8))
 			none.name = "custom_none"
 			none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			none.custom_minimum_size = Vector2(400, 0)
 			rows.add_child(none)
-		for p in shelf[1]:
+		for p in sh[1]:
 			add.call(p, String(Ops.load_doc(p).get("title", p.get_file().get_basename())))
+	if shelf != "":
+		return  # (a mod's own tab: its missions and nothing else)
 	head.call(rows, "OPEN MAPS  (no BETA)")
 	for m in open_maps():
 		add.call("map:" + String(m["id"]), String(m["name"]))
@@ -355,9 +358,9 @@ func custom_list(list: VBoxContainer) -> void:
 ## The tab opened with nothing picked: the last one picked if it's still there, else the first on the list.
 func custom_first() -> String:
 	var keys := []
-	for shelf in Ops.shelves():
-		keys.append_array(shelf[1])
-	for m in open_maps():
+	for sh in Ops.shelves(shelf):
+		keys.append_array(sh[1])
+	for m in (open_maps() if shelf == "" else []):
 		keys.append("map:" + String(m["id"]))
 	return custom_was if keys.has(custom_was) else (String(keys[0]) if not keys.is_empty() else "")
 
@@ -805,7 +808,11 @@ func tab_open(t: String) -> bool:
 	return t in ["story", "training"] if Pilots.campaign else t != "story"
 
 ## The board's tab: picked by a click or Q / E (the board open); remembered.
+## "mod:<id>": a mod's own tab, which is CUSTOM MISSIONS with only its missions.
 func set_tab(t: String) -> void:
+	shelf = t.substr(4) if t.begins_with("mod:") else ""
+	if shelf != "":
+		t = "custom"
 	tab = t
 	tab_last = t
 	if t == "custom" and not flow.primed:
@@ -824,8 +831,10 @@ func set_tab(t: String) -> void:
 
 func tab_cycle(d: int) -> void:
 	var ids: Array = BOARD_TABS.map(func(t): return t[0]).filter(tab_open)
+	if tab_open("custom"):
+		ids.append_array(Mods.mission_tabs.map(func(t): return "mod:" + String(t["id"])))
 	var host_only := Net.online() and not Net.is_host()
-	var i := ids.find(tab)
+	var i := ids.find("mod:" + shelf if tab == "custom" and shelf != "" else tab)
 	for k in ids.size():
 		i = posmod(i + d, ids.size())
 		if not (host_only and ids[i] == "story"):
@@ -889,6 +898,7 @@ func pick_mission(id: String) -> void:
 func view(id: String) -> void:
 	if not flow.primed:
 		custom = ""  # (the sortie itself)
+		shelf = ""
 		if is_open_map(load_mission(id)):
 			_custom_set("map:" + id)
 			open()
@@ -943,6 +953,8 @@ func open() -> void:
 	for m in all:
 		if m["id"] == board_id:
 			shown = m
+	if flow.primed and not flow.is_leader():
+		shelf = ""  # (another pilot's: the whole list, where it's marked if it's here)
 	var in_custom := tab == "custom" if not flow.primed else not custom_doc().is_empty()
 	if in_custom:
 		tab = "custom" if not (flow.primed and tab in BoardWingTabs.TABS) else tab
@@ -969,15 +981,26 @@ func open() -> void:
 		if t[0] in BoardWingTabs.TABS and not "roster_npcs" in L:
 			continue  # (RECRUITMENT / FLIGHT 2 need the lounge's roster pilots: not in the iso base yet)
 		var locked: bool = host_only and t[0] == "story"
-		var tb := _small_button(("> " if tab == t[0] else "") + String(t[1]) + ("  (HOST ONLY)" if locked else ""), set_tab.bind(String(t[0])))
+		var here: bool = tab == t[0] and not (t[0] == "custom" and shelf != "")
+		var tb := _small_button(("> " if here else "") + String(t[1]) + ("  (HOST ONLY)" if locked else ""), set_tab.bind(String(t[0])))
 		tb.name = "tab_" + String(t[0])
 		tb.tooltip_text = "Q / E: the tab before / after"
 		if locked:
 			tb.disabled = true
 			tb.tooltip_text = "Story missions are host only in multiplayer (for now): the lobby owner primes and flies them."
-		elif tab == t[0]:
+		elif here:
 			tb.add_theme_color_override("font_color", Color(1, 0.7, 0.3))
 		tabs.add_child(tb)
+	if tab_open("custom") and not Mods.mission_tabs.is_empty():  # (the mods' own, on a row under the game's)
+		var mods_row := HBoxContainer.new()
+		list.add_child(mods_row)
+		for t in Mods.mission_tabs:
+			var on: bool = tab == "custom" and shelf == t["id"]
+			var tb := _small_button(("> " if on else "") + String(t["tab"]), set_tab.bind("mod:" + String(t["id"])))
+			tb.name = "tab_mod_" + String(t["id"])
+			if on:
+				tb.add_theme_color_override("font_color", Color(1, 0.7, 0.3))
+			mods_row.add_child(tb)
 	if tab in BoardWingTabs.TABS:  # THE TWO-FLIGHT WING: RECRUITMENT / FLIGHT 2 (their content: scripts/board_wing_tabs.gd)
 		BoardWingTabs.build(L, list, tab)
 		var crow := HBoxContainer.new()

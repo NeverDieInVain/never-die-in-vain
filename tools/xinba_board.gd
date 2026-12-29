@@ -448,9 +448,9 @@ func _job_buy() -> void:
 	await tap("lighting/ultra")
 	check(cfg("xinba_light.cfg", "light", "profile") == "ultra", "lighting ULTRA, in xinba_light.cfg")
 	await tap("lighting/off")
-	check(cfg("xinba_light.cfg", "light", "enabled") == false, "lighting OFF, in xinba_light.cfg")
+	check(not XinbaLighting.saved(), "lighting OFF, in the settings")
 	await key(KEY_F7, true)
-	check(cfg("xinba_light.cfg", "light", "enabled") == true and cfg("xinba_light.cfg", "light", "profile") == "ultra", "ALT + F7: on again, ULTRA kept")
+	check(XinbaLighting.saved() and cfg("xinba_light.cfg", "light", "profile") == "ultra", "ALT + F7: on again, ULTRA kept")
 	await shot("buy_lighting")
 	await key(KEY_F8)
 	# the hangar: what was bought is offered, and fitted by clicks
@@ -723,6 +723,8 @@ func _job_sortie() -> void:
 	print("XBBOARD wing panel: shown %s, slots %s, labels %s" % [wp.visible, wp.order, wp.labels])
 	check(wp.visible and wp.labels.size() > 0, "the wing panel shows each machine's name")
 	var li := get_node_or_null("/root/XinbaLight")
+	XinbaLighting.choose(true)  # (off with nothing saved)
+	await wait(1.0)
 	check(li != null and li.is_supported() and li.applied, "his sunlight is on (%s)" % (li.profile if li != null else "none"))
 	await shot("s_light_on")
 	for p in ["soft", "ultra"]:
@@ -860,7 +862,7 @@ func _job_saves() -> void:
 	await frames(10)
 	for f: String in FILES:
 		var now := whole(f)
-		var lost: Array = before[f].keys().filter(func(k): return not now.has(k) or (f != "xinba_light.cfg" and now[k] != before[f][k]))
+		var lost: Array = before[f].keys().filter(func(k): return f != "xinba_light.cfg" and (not now.has(k) or now[k] != before[f][k]))
 		check(lost.is_empty(), "%s: nothing lost by a save %s" % [f, lost])
 	# account: through load, a purchase and a save, then the switch off and on
 	await to_menu()

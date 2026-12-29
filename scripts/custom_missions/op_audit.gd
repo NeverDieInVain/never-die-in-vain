@@ -576,6 +576,8 @@ func _act_allowed(c) -> Array:
 			return _groups()
 		"say", "urgent":
 			return Place._op_lines().keys() + ([] if _foes().is_empty() else Place.TSF_LINES)
+		"pilotsay":
+			return Place.PilotSays.lines().keys()
 		"music":
 			return Place.music().map(func(t): return String(t[0]))
 		"obj_add", "obj_done", "obj_fail":

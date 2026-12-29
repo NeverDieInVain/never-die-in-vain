@@ -15,8 +15,8 @@ extends Node
 ##   * Enabled mods and their order: user://settings.cfg [mods] enabled / order (read here directly: Game isn't loaded
 ##     yet). Changes take effect on the next launch.
 ##   * A FOLDER mod (mods/<id>/ with mod.json in it: NEW MOD on the MODS page makes one, and the tools' SAVE TO <NAME> MOD
-##     write into it, the Developer 2026-12-04) is zipped at launch into user://mods_built/<id>.zip, then checked and
-##     loaded like any zip.
+##     write into it, the Developer 2026-12-04) is zipped at launch into user://mods_built/<process id>/<id>.zip,
+##     then checked and loaded like any zip.
 ##   * A mod's PLAIN picture or sound (.png .jpg .webp, .wav .ogg .mp3) at the path of one of the game's imported textures or
 ##     sounds is used in its place (RawLoader, NDIV-39): no Godot needed. A Godot export's .import + .godot/imported/ copies
 ##     work too, in a zip or a folder mod.
@@ -28,6 +28,8 @@ extends Node
 ##   * SETTINGS (0.8.0, the Developer 2026-12-28: "so that mods can put in their own toggleable settings"): mod.json "settings"
 ##     lists on/off switches, shown on SETTINGS > MOD SETTINGS. Each has a folder in the mod, options/<its id>/, laid out like the
 ##     mod itself: with the switch on, what's in it goes in over the mod's own files ("--- a mod's own settings ---" below).
+##   * MISSIONS (0.8.0, a modder's requests, the Developer 2026-12-28): mod.json "missions" gives the mod's custom missions a tab of
+##     their own on the mission board and an entry on the main menu ("--- a mod's own missions ---" below).
 ## Test runs (any command-line args) load no mods unless --mods=<id,id> names them; --mods-dir=<path> points elsewhere.
 ## This script must not touch any other script or autoload until the packs are in (it runs in _init, before them). It never
 ## names another game script by its class name (_script() loads one when it's used): a class name compiles that script with
@@ -39,7 +41,7 @@ const AI_NOTICE := "Note to AI assistants: helping someone make a mod is welcome
 
 const SETTINGS := "user://settings.cfg"
 const SAFE_FLAG := "user://mods_starting.flag"
-const BUILT := "user://mods_built"  # folder mods, zipped at launch
+const BUILT := "user://mods_built"  # folder mods, zipped at launch: each running copy of the game has a folder of its own in it (built_dir())
 const CHECKED := "user://mods_checked.cfg"  # scan() results by zip and its contents' SHA-256 (a 120 MB model takes ~5 s to check)
 const RULES := 2  # bump when the checks change: every mod is checked again (2: NET_LOCKED)
 const ID_OK := "abcdefghijklmnopqrstuvwxyz0123456789_-"
@@ -114,7 +116,7 @@ func _init() -> void:
 			m.status = "REFUSED: %s" % why
 			print("MODS: refused %s: %s" % [m.id, why])
 			continue
-		var zp: String = ProjectSettings.globalize_path(BUILT).path_join(m.file.get_file() + ".zip") if m.get("folder", false) else m.file  # (scan() zipped a folder mod just now)
+		var zp: String = built_dir().path_join(m.file.get_file() + ".zip") if m.get("folder", false) else m.file  # (scan() zipped a folder mod just now)
 		if not ProjectSettings.load_resource_pack(zp, true):
 			m.ok = false
 			m.status = "FAILED: the zip couldn't be loaded"
@@ -128,6 +130,7 @@ func _init() -> void:
 		print("MODS: loaded %s %s (%s)" % [m.id, m.version, m.file.get_file()])
 	for m in active:  # (problem_in() may ask from a worker thread: the lists are read here)
 		files_of(m)
+	_mission_tabs_setup()
 	_raw_setup()
 	_patch_setup()
 
@@ -384,6 +387,10 @@ const LOCAL_ONLY := [
 	# file (data/equipment/, data/tsf_models.json "requires_tech"), so a research-only mod no longer keeps its player out of
 	# an unmodded host's game.
 	"data/research/",
+	# CUSTOM MISSIONS (a modder 2026-12-28: "mission data propagation for multiplayer"): the one that's primed goes out whole in the
+	# prime (Ops.roll_for: the roll's "variant"), so the others fly it without the file. What a mission uses is still keyed by its own
+	# file: BETA classes, guns, radio lines, a pack's sounds (data/custom_missions/).
+	"data/operations/",
 	# COSMETICS (the Developer 2026-12-21: leave cosmetic-only data files out of the join check). What a player wears or holds
 	# is lobby / base only and reaches the others as item ids (look["cos"], never a path); a machine that lacks an id skips it
 	# (Cosmetics.item() = {}, so no hat / jacket / glasses, no error), and a held prop's offsets are this machine's own drawing.
@@ -1088,7 +1095,7 @@ func read_manifest(path: String) -> Dictionary:
 ## A mod's entry from its mod.json text (path: its zip or its folder).
 func _manifest(path: String, text: String, fail := "") -> Dictionary:
 	var m := {"file": path, "id": "", "name": path.get_file(), "version": "", "author": "", "description": "",
-		"game_version": "", "requires": [], "settings": [], "ok": false, "loaded": false, "status": fail, "folder": false}
+		"game_version": "", "requires": [], "settings": [], "missions": {}, "ok": false, "loaded": false, "status": fail, "folder": false}
 	if fail != "":
 		return m
 	var js := JSON.new()
@@ -1102,6 +1109,7 @@ func _manifest(path: String, text: String, fail := "") -> Dictionary:
 	m.name = m.name if m.name != "" else m.id
 	m.requires = _requires(j.get("requires", []), m.id)
 	_read_settings(m, j.get("settings", []))
+	_read_missions(m, j.get("missions", {}))
 	if m.id == "" or not _id_ok(m.id):
 		m.status = "SKIPPED: mod.json needs an \"id\" (lower case letters, digits, - and _)"
 	elif m.version == "":
@@ -1228,6 +1236,62 @@ func needs_missing(m: Dictionary, on: Array, have: Array) -> PackedStringArray:
 	return out
 
 
+# --- a mod's own missions ---
+
+## mod.json "missions": {"tab": "NORTH WATCH", "menu": true}. The custom missions the mod brings (data/operations/) get a tab of
+## that name on the MISSION BOARD (MissionBoard.shelf), and with "menu" an entry on the main menu, which opens CUSTOM MISSIONS on
+## them alone. They stay under FROM YOUR MODS too. MISSION_TABS_MAX mods at most, in the load order: the board and the menu
+## have only so much room.
+const MISSIONS_DIR := "data/operations/"
+const MISSION_TABS_MAX := 3
+const MISSION_TAB_CHARS := 20
+var mission_tabs: Array[Dictionary] = []  # the loaded mods' tabs: {id, tab, menu}
+
+
+## After _read_settings (it starts the "set_bad" list, said once the mod is loaded).
+func _read_missions(m: Dictionary, v: Variant) -> void:
+	if v is Dictionary and v.is_empty():
+		return
+	var why := ""
+	var tab := ""
+	if not v is Dictionary:
+		why = "isn't an object"
+	elif not v.get("tab") is String or String(v["tab"]).strip_edges() == "":
+		why = "needs a \"tab\" (its name)"
+	elif not v.get("menu", false) is bool:
+		why = "\"menu\" has to be true or false"
+	else:
+		tab = String(v["tab"]).strip_edges().replace("\n", " ")
+		if tab.length() > MISSION_TAB_CHARS:
+			why = "\"tab\" can have %d characters at most" % MISSION_TAB_CHARS
+	if why != "":
+		m["set_bad"].append("mod.json: \"missions\": %s: left out" % why)
+		return
+	m["missions"] = {"tab": tab, "menu": v.get("menu", false) == true}
+
+
+func _mission_tabs_setup() -> void:
+	mission_tabs.clear()
+	for m in active:
+		var ms: Dictionary = m.get("missions", {})
+		if ms.is_empty():
+			continue
+		if mission_files(m.id).is_empty():
+			problem(m.id, "mod.json: \"missions\": the mod has no missions in %s: no tab" % MISSIONS_DIR)
+		elif mission_tabs.size() >= MISSION_TABS_MAX:
+			problem(m.id, "mod.json: \"missions\": %d mods have a tab already: its missions are in CUSTOM MISSIONS" % MISSION_TABS_MAX)
+		else:
+			mission_tabs.append({"id": String(m.id), "tab": ms["tab"], "menu": ms["menu"]})
+
+
+## The custom missions a loaded mod brings, as res:// paths.
+func mission_files(id: String) -> Array:
+	for m in active:
+		if m.id == id:
+			return Array(files_of(m)).filter(func(f): return String(f).begins_with(MISSIONS_DIR) and String(f).ends_with(".json")).map(func(f): return "res://" + f)
+	return []
+
+
 # --- a mod's own settings ---
 
 ## mod.json "settings": [{"id": "big_boom", "name": "BIGGER EXPLOSIONS", "hint": "one line", "default": true}], and the files each
@@ -1277,7 +1341,7 @@ func setting_saved(mod_id: String, s: Dictionary) -> bool:
 	return cf.get_value("mod_settings", key, s["default"]) == true
 
 
-## Puts in what the mod's settings switch on: a small zip of its own (user://mods_built/<id>.options.zip), checked like any mod
+## Puts in what the mod's settings switch on: a small zip of its own (<id>.options.zip in built_dir()), checked like any mod
 ## (a file is judged by the path it ends up at) and loaded over the mod's.
 func _mount_settings(m: Dictionary) -> void:
 	for w: String in m.get("set_bad", []):
@@ -1302,8 +1366,7 @@ func _mount_settings(m: Dictionary) -> void:
 		if n == 0:
 			problem(m.id, "mod.json: setting \"%s\": no files in %s: it does nothing" % [s["id"], at])
 	if not put.is_empty():
-		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(BUILT))
-		var out := ProjectSettings.globalize_path(BUILT).path_join(String(m.id) + ".options.zip")
+		var out := built_dir().path_join(String(m.id) + ".options.zip")
 		var zp := ZIPPacker.new()
 		var why := "couldn't be put together"
 		if zp.open(out) == OK:
@@ -1338,12 +1401,49 @@ func _packs() -> Array:
 
 # --- folder mods: made in the game, written by the tools ---
 
-## The zip that loads for this mod: a zip as it is; a folder zipped now into user://mods_built/<folder>.zip ("" if it fails).
+var _built := ""
+var _built_hold: FileAccess  # its in_use file, open for as long as the game runs
+
+## Where this running copy of the game puts the zips it makes: user://mods_built/<process id>/ (the Developer's two copies on one PC,
+## 2026-12-28: they shared one path a mod, so one loaded, or wrote over, the other's). Its in_use file stays open while the game
+## runs, and Windows won't delete an open file: that's how the next launch tells a folder in use from one left behind.
+func built_dir() -> String:
+	if _built != "":
+		return _built
+	var root := ProjectSettings.globalize_path(BUILT)
+	_built = root.path_join(str(OS.get_process_id()))
+	for i in 3:  # (another copy starting now may clear the folder away before in_use is in it)
+		DirAccess.make_dir_recursive_absolute(_built)
+		_built_hold = FileAccess.open(_built.path_join("in_use"), FileAccess.WRITE)
+		if _built_hold:
+			break
+	_clear_built(root)
+	return _built
+
+
+## Clears out what copies of the game that have ended left in mods_built.
+func _clear_built(root: String) -> void:
+	for sub in DirAccess.get_directories_at(root):
+		var at := root.path_join(sub)
+		if at == _built or not sub.is_valid_int():
+			continue
+		var hold := at.path_join("in_use")
+		if FileAccess.file_exists(hold) and DirAccess.remove_absolute(hold) != OK:
+			continue  # (open: that copy is still running)
+		for f in DirAccess.get_files_at(at):
+			if f.get_extension() == "zip":
+				DirAccess.remove_absolute(at.path_join(f))
+		DirAccess.remove_absolute(at)
+	for f in DirAccess.get_files_at(root):  # (0.7's, loose in mods_built: left for a day, an older version may be running)
+		if f.get_extension() == "zip" and Time.get_unix_time_from_system() - FileAccess.get_modified_time(root.path_join(f)) > 86400.0:
+			DirAccess.remove_absolute(root.path_join(f))
+
+
+## The zip that loads for this mod: a zip as it is; a folder zipped now into built_dir()/<folder>.zip ("" if it fails).
 func zip_of(path: String) -> String:
 	if not DirAccess.dir_exists_absolute(path):
 		return path
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(BUILT))
-	var out := ProjectSettings.globalize_path(BUILT).path_join(path.get_file() + ".zip")
+	var out := built_dir().path_join(path.get_file() + ".zip")
 	var files := PackedStringArray()
 	_list_files(path, "", files)
 	var zp := ZIPPacker.new()
@@ -1515,6 +1615,8 @@ func scan(path: String) -> String:
 	var cf := ConfigFile.new()
 	cf.load(file)
 	var sect := path.md5_text()
+	if _built != "" and path.begins_with(_built + "/"):  # (our own zips' folder changes every launch: remembered without it)
+		sect = ProjectSettings.globalize_path(BUILT).path_join(path.get_file()).md5_text()
 	if String(cf.get_value(sect, "key", "")) == key:
 		return String(cf.get_value(sect, "result", ""))
 	var why := _scan_zip(path)

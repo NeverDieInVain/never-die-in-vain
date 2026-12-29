@@ -168,6 +168,8 @@ func _act(c: Array) -> Array:
 			return ["BETA ADVANCE", RED, 4]
 		"say", "urgent":
 			return ["CP SPEAKS", PALE, 1]
+		"pilotsay":
+			return ["A PILOT SPEAKS", PALE, 1]
 		"packsay":
 			return [ed.radio.who_name(a) + " SPEAKS", PALE, 1]
 		"objective":
@@ -230,6 +232,8 @@ func _waits(e: Dictionary) -> String:
 		out = "%d CIVILIANS LOST" % int(w["civ_dead"])
 	elif w.has("objectives"):
 		out = "ALL OBJECTIVES DONE"
+	elif w.has("key"):
+		out = "MISSION KEY %d" % int(w["key"])
 	elif w.has("superior"):
 		out = "SUPERIOR DEAD"
 	elif w.has("gates"):
