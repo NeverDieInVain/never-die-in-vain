@@ -35,15 +35,15 @@ These are in the released game but held back here. They come from shops and serv
 
 Also left out:
 - Pictures that are, or show, someone else's work: official Muv-Luv art, reference photos, pictures of bought packs.
-- A few old pilot models made from VRoid characters, because the repo doesn't record where those came from.
 - Private chats with AI tools (`docs/gpt/`, `docs/rooms/`).
 - The scanner for players' mods (`tools/mod_review/`): publishing it would show what it looks for.
 - Raw inputs, builds and the git history.
 
 Old models, retired files and progress pictures are in the `ndiv-extras-*` zips. The game doesn't need them.
 
-## Two things to know about
+## Three things to know about
 - **Sound effects:** `tools/make_modkit.py` records that most of the game's sound effects contain pieces made with ElevenLabs' sound effects tool, and that its terms (read 2026-12-16) don't allow handing those out as loose audio files. The asset zips hold them as loose files. The author decided to keep them in (2026-12-29).
+- **Old VRoid pilot models:** `ndiv-vroid-01.zip` holds a few unused pilots made from VRoid characters. Where those characters came from isn't recorded. They are in for now; delete that one zip to take them down.
 - **Two-handed sword moves:** `assets/anim/ground/2h_a`, `2h_b`, `2h_c` and `2h_fin`, their sources `assets/anim/ground/src/raw/Great_Sword_*`, and `assets/anim/mocap/great_sword_slash.json` were made from Mixamo motion capture (`tools/ground_sword_clips.py`). The one-handed cuts come from Quaternius (CC0); the guards, steps and thrusts are our own.
 
 If you get permission for one of these, add the files, take the entry out of `HELD_BACK` in `tools/public_snapshot.py`, and record the terms here.

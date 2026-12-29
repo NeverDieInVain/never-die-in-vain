@@ -35,17 +35,18 @@ CREATORS = {
 INTERNAL = ("docs/gpt/", "docs/rooms/", "tools/mod_review/")
 # Not needed to run or change the game: old models, retired files, progress pictures. They go in the ndiv-extras zips.
 EXTRAS = ("archive/", "mothball/", "deliverables/", "recordings/", "shots/")
-# Pictures that are, or show, someone else's work (official Muv-Luv art, reference photos, bought packs), and models whose source
-# isn't recorded. Looked through by eye, 2026-12-28.
+# Pictures that are, or show, someone else's work (official Muv-Luv art, reference photos, bought packs).
+# Looked through by eye, 2026-12-28.
 NOT_OURS = re.compile(r"""(?xi)^(?:
     docs/beta_store_plan\.pdf
   | docs/(?:ref|excalibur_ref|art/concept|art/beta/refs|art/beta/overhaul|media/char_packs|terminal_docs/pics/photos)/
   | docs/terminal_docs/art/(?:old|spare)_
   | docs/art/(?:apu_|destroyer_|collage_|title_bg_original|tsf/(?:t89_|type89_|v3_type))
-  | assets/pilots/vroid/ | assets/pilots/outfits/[^/]*vroid
   | deliverables/hive_map/(?:naval_spire(?:_v2)?/|.*contact_sheet)
   | (?:docs|deliverables|shots|recordings)/(?:.*[/_.-])?(?:refs?|reference|concepts?|paintover|vs_sheet)(?:[/_.-]|\d).*
 )""")
+# Old, unused pilot models made from VRoid characters: where those came from isn't recorded, so they have a zip of their own.
+VROID = re.compile(r"(?i)assets/pilots/(?:vroid/|outfits/[^/]*vroid)")
 BINARY = set("glb gltf fbx obj blend png jpg jpeg webp gif tga exr hdr psd ico wav mp3 ogg ogv mp4 res scn bin pdf zip vrm "
              "ttf otf npy npz".split())
 KEEP_IN_GIT = ("native/swarm/bin/", "assets/ui/icon")
@@ -108,8 +109,8 @@ def verify(folder):
             have.add(name)
     bad = n = 0
     for name in sorted({r[1] for r in rows} - have):
-        print("NOT UNPACKED", name, "(only needed to edit models)" if name.startswith("ndiv-sources") else "(old work, not needed)" if name.startswith("ndiv-extras") else "(NEEDED)")
-        bad += not name.startswith(("ndiv-sources", "ndiv-extras"))
+        print("NOT UNPACKED", name, "(only needed to edit models)" if name.startswith("ndiv-sources") else "(old work, not needed)" if name.startswith(("ndiv-extras", "ndiv-vroid")) else "(NEEDED)")
+        bad += not name.startswith(("ndiv-sources", "ndiv-extras", "ndiv-vroid"))
     for sha, name, path in rows:
         if name not in have:
             continue
@@ -149,7 +150,7 @@ def main():
     preset = git("show", f"{o.ref}:export_presets.cfg").decode("utf-8")
     unused = [p.strip() for p in re.search(r'exclude_filter="([^"]*)"', preset).group(1).split(",")]
     unused = re.compile("|".join(fnmatch.translate(p) for p in unused if p.startswith("assets/")))
-    text, zips, left = [], {"assets": [], "sources": [], "extras": [], **{c: [] for c in CREATORS}}, 0
+    text, zips, left = [], {"assets": [], "sources": [], "extras": [], "vroid": [], **{c: [] for c in CREATORS}}, 0
     was = {r.split("\t", 1)[1]: r.split()[2] for r in git("ls-tree", "-r", "-z", o.since).decode("utf-8").split("\0") if r} if o.since else {}
     for row in git("ls-tree", "-r", "-l", "-z", o.ref).decode("utf-8").split("\0"):
         if not row:
@@ -163,6 +164,8 @@ def main():
             or (unused.match(path.removesuffix(".import")) and not source)
         if path.startswith(HELD_BACK + INTERNAL) or path == "png" or (binary or extra) and NOT_OURS.match(path):
             left += 1
+        elif VROID.match(path):
+            zips["vroid"].append((sha, path, int(size)))
         elif extra:
             zips["extras"].append((sha, path, int(size)))
         elif binary:
