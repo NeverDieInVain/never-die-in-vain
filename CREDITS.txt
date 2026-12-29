@@ -6,7 +6,7 @@ Muv-Luv and related names belong to their respective owners.
 This is an unofficial, non-commercial fan project.
 Muv-Luv and related intellectual property belong to their respective rights holders.
 Original game code, UI, original assets, writing and other original material © 2026 Cigar-Frog Games.
-All rights reserved. No permission is granted to redistribute, modify, fork, repackage, or create derivative versions of this project without explicit permission.
+You can copy, change and share this game. The code is open source under the GNU GPL (version 3 or later). The original art, sound and writing are free to use with credit, but not to sell (CC BY-NC 4.0). Other people's work keeps its own terms. See LICENSE.txt.
 
 Please don't send money. This game will never accept donations, tips or payments - it's a fan
 project and that would put it at risk. If you enjoy it, play it and tell your friends.

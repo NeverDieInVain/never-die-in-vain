@@ -675,9 +675,10 @@ Yes. Bug reports are the most useful thing. If you can model, animate, write or
 translate, or you know the lore well, leave me a message on the itch.io page.
 
 Q: Can I have the source, or use your models in my own project?
-The source isn't public. Until I make the game open source, please don't decompile it or
-reupload it. Some of the models belong to other people who let me use them, so ask them
-(they're in CREDITS). For anything else, ask me.
+Yes, it's open source. You can use and change the code, as long as your version's code
+stays open too. My own art, sound and writing are free to use with credit, but not to
+sell. Some of the models belong to other people who let me use them, so ask them
+(they're in CREDITS). LICENSE.txt has the details.
 
 Q: When's the next update?
 No date yet.

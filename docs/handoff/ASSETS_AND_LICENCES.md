@@ -1,6 +1,6 @@
 # Assets and licences
 
-**The project's licence covers only what its author made:** the code, original writing and original assets. It can't license other people's work or the Muv-Luv setting. Check this page before reusing anything elsewhere.
+**The project's licence covers only what its author made:** the code (GNU GPL, version 3 or later) and the original writing, art and sound (CC BY-NC 4.0: free with credit, not to sell). `LICENSE.txt` has the terms. It can't license other people's work or the Muv-Luv setting. Check this page before reusing anything elsewhere.
 
 ## The setting
 TSF, BETA and related names belong to the Muv-Luv rights holders. This is an unofficial fan game with no licence from them. Keep it free, keep the disclaimer, and comply promptly if they ask for something to come down. The franchise terms are meant to be replaceable if the game ever needs its own identity.

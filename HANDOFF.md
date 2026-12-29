@@ -16,7 +16,7 @@ A co-op mech combat game in Godot 4.7.2: you fly an 18 m machine (a TSF) against
 ## Who made it
 NEVER DIE IN VAIN was created, designed and directed by **Cigar-Frog Games**, the original author, called "the Developer" in comments and docs. The code was written with AI coding assistants working to the author's direction, and those quoted requests are the author's own words. If you carry the project on, keep the author's credit, say plainly that yours is a continuation, and don't use the Cigar-Frog Games name for your own releases.
 
-**Being able to read this isn't permission to change or reuse it.** `LICENSE.txt` keeps all rights with the author. You need the author's explicit permission to edit, fork or continue the project, and only the author adds people to the repository.
+**You can copy, change and continue this project.** The code is under the GNU GPL (version 3 or later), so a version you pass on has to keep its code open. The author's own art, sound and writing are free to use with credit, but not to sell (CC BY-NC 4.0). `LICENSE.txt` has the terms. Making your own copy doesn't let you change this one: only people invited to the repository can do that.
 
 Other people's models, sounds and scripts are here by their permission, and **they can withdraw it**. Read [PERMISSIONS.md](PERMISSIONS.md) before you publish anything.
 

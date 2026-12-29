@@ -24,7 +24,7 @@
 #     memory in every mission (0xC0000374 at exit here, a crash while loading for a player, 2026-12-12), and only a
 #     release engine does it, so no run from the project shows it. A mod's data, textures and sounds replace the game's
 #     (the example mod; tools/mod_media_check.py's test mods).
-#  5. Adds LICENSE.txt + CREDITS.txt + CHANGELOG.txt + FAQ.txt + README.txt (starting it, SmartScreen, what a bug report holds, mods), the
+#  5. Adds LICENSE.txt + LICENSE-CODE-GPL-3.0.txt + CREDITS.txt + CHANGELOG.txt + FAQ.txt + README.txt (starting it, SmartScreen, what a bug report holds, mods), the
 #     example mod (mods/example_callsigns.zip, off until ticked) and the modding kit (mods/MODDING_KIT/: the game's
 #     models, skeletons and the modders' guide, tools/make_modkit.py; not a mod, the game ignores it), and zips.
 #     Copies the kit's ndiv.pot (the version in its header) beside the zip as ndiv_<version>.pot: translators download it
@@ -268,7 +268,7 @@ ok "no readable source or secret markers in the pack"
 
 if [ "$ZIP" = 1 ]; then
 	echo "== 5. zip"
-	cp LICENSE.txt CREDITS.txt README.txt FAQ.txt CHANGELOG.txt "$OUT_DIR/" || fail "LICENSE.txt / CREDITS.txt / README.txt / FAQ.txt / CHANGELOG.txt"
+	cp LICENSE.txt LICENSE-CODE-GPL-3.0.txt CREDITS.txt README.txt FAQ.txt CHANGELOG.txt "$OUT_DIR/" || fail "LICENSE.txt / CREDITS.txt / README.txt / FAQ.txt / CHANGELOG.txt"
 	cp tools/release/NDIV_VPN_guide.pdf "$OUT_DIR/" || fail "NDIV_VPN_guide.pdf (python tools/vpn_guide.py)"  # (the FAQ points at it)
 	mkdir -p "$OUT_DIR/mods" && python tools/make_mod_zip.py mods_example/example_callsigns "$OUT_DIR/mods/example_callsigns.zip" >/dev/null || fail "the example mod"
 	python tools/make_modkit.py --out builds/modkit >/dev/null || fail "the modding kit (tools/make_modkit.py)"
