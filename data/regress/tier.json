@@ -25,6 +25,7 @@
   "smoke_hive": ["sortie"],
   "smoke_seawall": ["sortie"],
   "xinba_check": ["boot", "xinba"],
+  "xinba_tree": ["xinba"],
   "xinba_play_seawall": ["combat", "xinba"],
   "xinba_fort_duel": ["combat", "xinba"],
   "xinba_heavy_laser": ["combat", "xinba"],

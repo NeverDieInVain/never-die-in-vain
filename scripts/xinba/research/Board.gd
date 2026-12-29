@@ -807,7 +807,7 @@ func _draw_unlock_prompt() -> void:
 		_txt(438,365,_t("200 金鹰购买 50 场，任务失败也计一次。","200 GE for 50 sorties. Failed missions also count."),20,LIGHT,true,624)
 		_txt(438,405,_t("完成任务    生还 200   获救 100   阵亡 50 银狮","Mission success    Survived 200   Rescued 100   KIA 50 SL"),19,SILVER,false,624)
 		_txt(438,439,_t("高级账号    完成奖励 ×2    击杀银狮 +50%    金鹰不变","Premium    Completion ×2    Kill SL +50%    GE unchanged"),19,ACCENT,true,624)
-		_txt(438,487,_t("剩余 %d 场      当前 %d 金鹰","%d sorties left       Balance %d GE") % [n,ac.data.gold],21,GREEN,true,624)
+		_txt(438,487,_t("剩余 %d 场      当前 %d 金鹰","%d sortie left       Balance %d GE" if n==1 else "%d sorties left       Balance %d GE") % [n,ac.data.gold],21,GREEN,true,624)
 		var offer:=_t("确认购买  ·  200 金鹰","Buy for 200 GE") if ready else (_t("生效中","Active") if n else _t("金鹰不足","Insufficient GE"))
 		_button("unlock_cancel",Rect2(438,533,298,50),_t("返回   [Esc]","Back   [Esc]"),LIGHT)
 		_button("unlock_confirm",Rect2(764,533,298,50),offer,AMBER,ready,true)
@@ -1674,7 +1674,7 @@ func _tree() -> void:
 		_txt(x+148,y+37,_label(k),22,LIGHT,true,135)
 		_txt(x+148,y+68,_name_of(k),16,MUTED,false,135)
 		var count: int = ac.fleet.balance.roster[k].perks.size()
-		var extra := _t("   ·   词条 × %d","   ·   %d traits")%count if count else ""
+		var extra := _t("   ·   词条 × %d","   ·   %d trait" if count==1 else "   ·   %d traits")%count if count else ""
 		_txt(x+148,y+99,_role(k)+extra,14,ACCENT if count else MUTED,false,135)
 		if owned: _txt(x+148,y+138,_t("已解锁","Owned"),16,c,true,71)
 		elif ready:

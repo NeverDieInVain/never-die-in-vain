@@ -185,6 +185,7 @@ msgstr ""
 
 #. interface
 #: scripts/ai_key_panel.gd
+#: scripts/custom_missions/operation_events.gd
 #: scripts/tsf_os.gd
 msgid "KEY"
 msgstr ""
@@ -1086,7 +1087,7 @@ msgstr ""
 msgid ""
 "3.  Press START TEST FLIGHT, then leave the mouse and keyboard alone.\n"
 "4.  Each flight begins with a warm-up. The first one can take a few minutes and the picture may stop moving. That's normal: leave it running.\n"
-"5.  There are up to three flights. %s The last one tries out the settings it picked. ESC cancels at any time."
+"5.  There are up to %s flights. %s The last one tries out the settings it picked. ESC cancels at any time."
 msgstr ""
 
 #. interface
@@ -1175,6 +1176,16 @@ msgstr ""
 
 #. interface
 #: scripts/auto_config_panel.gd
+msgid "ON  ->  OFF"
+msgstr ""
+
+#. interface
+#: scripts/auto_config_panel.gd
+msgid "OFF  ->  ON"
+msgstr ""
+
+#. interface
+#: scripts/auto_config_panel.gd
 #, c-format
 msgid "CHANGES  (%d)"
 msgstr ""
@@ -1187,6 +1198,11 @@ msgstr ""
 #. interface
 #: scripts/auto_config_panel.gd
 msgid "NO CHANGES: your settings already fit this PC"
+msgstr ""
+
+#. interface
+#: scripts/auto_config_panel.gd
+msgid "Xinba's lighting stays off: with it on, the check flight fell short."
 msgstr ""
 
 #. interface
@@ -8258,6 +8274,11 @@ msgid "CP SPEAKS"
 msgstr ""
 
 #. interface
+#: scripts/custom_missions/builder_strip.gd
+msgid "A PILOT SPEAKS"
+msgstr ""
+
+#. interface
 #. Part of a longer text: joined to other words in the game.
 #: scripts/custom_missions/builder_strip.gd
 msgid " SPEAKS"
@@ -8418,6 +8439,14 @@ msgstr ""
 #: scripts/custom_missions/builder_strip.gd
 #: scripts/custom_missions/operation_events.gd
 msgid "ALL OBJECTIVES DONE"
+msgstr ""
+
+#. interface
+#: scripts/custom_missions/builder_strip.gd
+#: scripts/custom_missions/operation_events.gd
+#: scripts/story_events.gd
+#, c-format
+msgid "MISSION KEY %d"
 msgstr ""
 
 #. interface
@@ -10904,6 +10933,10 @@ msgstr ""
 #. interface
 #: scripts/custom_missions/operation_editor.gd
 #: scripts/custom_missions/operations_page.gd
+#: data/controls_card.json:caps.mission_key_1.0
+#: data/controls_card.json:caps.mission_key_2.0
+#: data/controls_card.json:caps.mission_key_3.0
+#: data/controls_card.json:caps.mission_key_4.0
 msgid "MISSION"
 msgstr ""
 
@@ -12553,6 +12586,11 @@ msgstr ""
 
 #. interface
 #: scripts/custom_missions/operation_events.gd
+msgid "A KEY IS PRESSED"
+msgstr ""
+
+#. interface
+#: scripts/custom_missions/operation_events.gd
 msgid "TIME LEFT"
 msgstr ""
 
@@ -12588,6 +12626,11 @@ msgstr ""
 
 #. interface
 #: scripts/custom_missions/operation_events.gd
+msgid "PRESS"
+msgstr ""
+
+#. interface
+#: scripts/custom_missions/operation_events.gd
 msgid "BRING ON A RESERVE"
 msgstr ""
 
@@ -12614,6 +12657,11 @@ msgstr ""
 #. interface
 #: scripts/custom_missions/operation_events.gd
 msgid "CP SAYS"
+msgstr ""
+
+#. interface
+#: scripts/custom_missions/operation_events.gd
+msgid "PILOT SAYS"
 msgstr ""
 
 #. interface
@@ -12801,6 +12849,12 @@ msgstr ""
 msgid "When every needed objective so far is done. It comes before the win, so it can add the next ones and the fight goes on."
 msgstr ""
 
+#. interface
+#: scripts/custom_missions/operation_events.gd
+#, c-format
+msgid "When any pilot presses it: %s for you now. Everyone can change theirs in CONTROLS, and ON THE HUD shows each pilot their own."
+msgstr ""
+
 #. interface, radio, mission
 #: scripts/custom_missions/operation_events.gd
 #: data/radio_lines.json:speakers.CV1.name
@@ -12900,6 +12954,11 @@ msgstr ""
 
 #. interface
 #: scripts/custom_missions/operation_events.gd
+msgid "THE KEY"
+msgstr ""
+
+#. interface
+#: scripts/custom_missions/operation_events.gd
 msgid "A COUNT"
 msgstr ""
 
@@ -12911,6 +12970,11 @@ msgstr ""
 #. interface
 #: scripts/custom_missions/operation_events.gd
 msgid "Every pilot sees it while this event waits: a countdown to its time, or how many so far of how many it needs."
+msgstr ""
+
+#. interface
+#: scripts/custom_missions/operation_events.gd
+msgid "Every pilot sees it while the key does something, with their own key next to it."
 msgstr ""
 
 #. interface
@@ -13091,6 +13155,11 @@ msgstr ""
 #. interface
 #: scripts/custom_missions/operation_events.gd
 msgid "WAYPOINT NUMBER"
+msgstr ""
+
+#. interface
+#: scripts/custom_missions/operation_events.gd
+msgid "One of the flight's AI pilots says it, in their own voice. With no AI pilot flying, nobody does."
 msgstr ""
 
 #. interface
@@ -13344,6 +13413,12 @@ msgstr ""
 #. interface
 #: scripts/custom_missions/operation_events.gd
 msgid "When all objectives are done"
+msgstr ""
+
+#. interface
+#: scripts/custom_missions/operation_events.gd
+#, c-format
+msgid "When a pilot presses MISSION KEY %d"
 msgstr ""
 
 #. interface
@@ -14619,7 +14694,8 @@ msgid ""
 "ON THE HUD shows every pilot what an event is waiting for: a countdown, or a count such as 120 / 500, under words of your own. Four at once at most.\n"
 "CHANCE is how likely an event is to happen when its moment comes. PICK ONE OF puts events in a group, and only one of the group happens each flight. Leave a way to win that doesn't go by luck.\n"
 "Times count from the start of the fight, not from the hangar. FROM can start the clock at a later stage instead, such as TOWN HOLD on THE SEAWALL.\n"
-"CP SAYS uses lines CP has already recorded: 43 general ones for any map, plus the mission's own.\n"
+"CP SAYS uses lines CP has already recorded: 130 general ones for any map, plus the mission's own.\n"
+"PILOT SAYS has one of the flight's AI pilots say a short line in their own voice, such as “Moving to the next waypoint.” With no AI pilot flying, nobody says it.\n"
 "PLAY MUSIC picks one of the game's own tracks. It loops until another track takes over, or MUSIC FADES OUT brings the mission's own music back."
 msgstr ""
 
@@ -16062,6 +16138,12 @@ msgstr ""
 #. interface
 #: scripts/custom_missions/placements.gd
 msgid "Every event needs an id"
+msgstr ""
+
+#. interface
+#: scripts/custom_missions/placements.gd
+#, c-format
+msgid "%s: \"key\" is a MISSION KEY's number, 1 to %d"
 msgstr ""
 
 #. interface
@@ -22059,7 +22141,7 @@ msgstr ""
 #. interface
 #: scripts/hive_spire.gd
 #, c-format
-msgid "BLACK MARROW   /   SUPERIOR DESTROYED   %02d:%02d   /   F9 RETRY"
+msgid "BLACK MARROW   /   SUPERIOR DESTROYED   %02d:%02d%s"
 msgstr ""
 
 #. interface
@@ -26032,6 +26114,26 @@ msgstr ""
 
 #. interface
 #: scripts/key_binds.gd
+msgid "MISSION KEY 1 (CUSTOM MISSIONS)"
+msgstr ""
+
+#. interface
+#: scripts/key_binds.gd
+msgid "MISSION KEY 2 (CUSTOM MISSIONS)"
+msgstr ""
+
+#. interface
+#: scripts/key_binds.gd
+msgid "MISSION KEY 3 (CUSTOM MISSIONS)"
+msgstr ""
+
+#. interface
+#: scripts/key_binds.gd
+msgid "MISSION KEY 4 (CUSTOM MISSIONS)"
+msgstr ""
+
+#. interface
+#: scripts/key_binds.gd
 msgid "LEFT MOUSE"
 msgstr ""
 
@@ -26325,6 +26427,12 @@ msgstr ""
 
 #. interface
 #: scripts/kill_doctrine.gd
+#, c-format
+msgid "%s, %s, fuel %.0f, %.0f m/s, room %.0f, crowd %d / %d, hard dash %d%s%s%s%s"
+msgstr ""
+
+#. interface
+#: scripts/kill_doctrine.gd
 msgid "UNCALLED"
 msgstr ""
 
@@ -26520,6 +26628,11 @@ msgstr ""
 #: scripts/lead_orders.gd
 #: data/radio_lines_wheel.json:categories.21.label
 msgid "SPLIT IN TWO"
+msgstr ""
+
+#. interface
+#: scripts/lead_orders.gd
+msgid "ORDERS: NOT INSIDE A HIVE"
 msgstr ""
 
 #. interface
@@ -31050,6 +31163,12 @@ msgstr ""
 #. interface
 #: scripts/melee_ai.gd
 #, c-format
+msgid "GUARD CUT: %s at %.0f m, %d round it"
+msgstr ""
+
+#. interface
+#: scripts/melee_ai.gd
+#, c-format
 msgid "GUARD SPIN: %s at %.0f m, %.0f deg off the nose"
 msgstr ""
 
@@ -31891,6 +32010,12 @@ msgstr ""
 #. interface
 #: scripts/menu.gd
 msgid "ATI "
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
+#, c-format
+msgid "%s: Xinba's lighting is on (the player's: off)"
 msgstr ""
 
 #. interface
@@ -32993,6 +33118,12 @@ msgstr ""
 #. interface
 #: scripts/mods.gd
 #, c-format
+msgid "XINBA'S MOD built in %s"
+msgstr ""
+
+#. interface
+#: scripts/mods.gd
+#, c-format
 msgid " +%d more"
 msgstr ""
 
@@ -33152,6 +33283,76 @@ msgstr ""
 #: scripts/mods.gd
 #, c-format
 msgid "%s (didn't load before it)"
+msgstr ""
+
+#. interface
+#: scripts/mods.gd
+msgid "isn't an object"
+msgstr ""
+
+#. interface
+#: scripts/mods.gd
+msgid "needs a \"tab\" (its name)"
+msgstr ""
+
+#. interface
+#: scripts/mods.gd
+msgid "\"menu\" has to be true or false"
+msgstr ""
+
+#. interface
+#: scripts/mods.gd
+#, c-format
+msgid "\"tab\" can have %d characters at most"
+msgstr ""
+
+#. interface
+#: scripts/mods.gd
+#, c-format
+msgid "mod.json: \"missions\": the mod has no missions in %s: no tab"
+msgstr ""
+
+#. interface
+#: scripts/mods.gd
+#, c-format
+msgid "mod.json: \"missions\": %d mods have a tab already: its missions are in CUSTOM MISSIONS"
+msgstr ""
+
+#. interface
+#: scripts/mods.gd
+msgid "needs an \"id\" (lower case letters, digits, - and _)"
+msgstr ""
+
+#. interface
+#: scripts/mods.gd
+msgid "another one already has this id"
+msgstr ""
+
+#. interface
+#: scripts/mods.gd
+msgid "\"default\" has to be true or false"
+msgstr ""
+
+#. interface
+#: scripts/mods.gd
+#, c-format
+msgid "a mod can have %d at most"
+msgstr ""
+
+#. interface
+#: scripts/mods.gd
+msgid "couldn't be put together"
+msgstr ""
+
+#. interface
+#: scripts/mods.gd
+msgid "couldn't be loaded"
+msgstr ""
+
+#. interface
+#: scripts/mods.gd
+#, c-format
+msgid "its settings' files: %s: every one is off"
 msgstr ""
 
 #. interface
@@ -33586,6 +33787,16 @@ msgstr ""
 
 #. interface
 #: scripts/mods_page.gd
+msgid "HAS SETTINGS: SETTINGS > MOD SETTINGS"
+msgstr ""
+
+#. interface
+#: scripts/mods_page.gd
+msgid "HAS SETTINGS"
+msgstr ""
+
+#. interface
+#: scripts/mods_page.gd
 msgid "SHOW FEWER"
 msgstr ""
 
@@ -33791,6 +34002,16 @@ msgstr ""
 
 #. interface
 #: scripts/net.gd
+msgid "XINBA'S TECH TREE is on for the host and off for you. Turn it on in SETTINGS > MOD SETTINGS, restart the game, then join again."
+msgstr ""
+
+#. interface
+#: scripts/net.gd
+msgid "XINBA'S TECH TREE is off for the host and on for you. Turn it off in SETTINGS > MOD SETTINGS, restart the game, then join again."
+msgstr ""
+
+#. interface
+#: scripts/net.gd
 msgid "the lobby build (H3c)"
 msgstr ""
 
@@ -33815,6 +34036,16 @@ msgstr ""
 #: scripts/net.gd
 #, c-format
 msgid "Version mismatch: host is on %s, you are on %s"
+msgstr ""
+
+#. interface
+#: scripts/net.gd
+msgid "XINBA'S TECH TREE is on for you and off for them."
+msgstr ""
+
+#. interface
+#: scripts/net.gd
+msgid "XINBA'S TECH TREE is off for you and on for them."
 msgstr ""
 
 #. interface
@@ -39814,7 +40045,7 @@ msgstr ""
 
 #. interface
 #: scripts/server_browser.gd
-msgid "You can't join %s: your mods that change the game's data aren't the same as theirs. Ask them which ones they have."
+msgid "You can't join %s: your mods that change the game's data aren't the same as theirs. Ask them which ones they have, and if they have XINBA'S TECH TREE on (SETTINGS > MOD SETTINGS)."
 msgstr ""
 
 #. interface
@@ -40001,6 +40232,21 @@ msgstr ""
 
 #. interface
 #: scripts/settings_rows.gd
+msgid "MOD SETTINGS"
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "Xinba's tech tree and lighting, and the settings of the mods you have on."
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "XINBA'S MOD"
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
 msgid "CONTROLLER"
 msgstr ""
 
@@ -40080,6 +40326,17 @@ msgid "TYPE-89 KAGEROU (OLD TEST)"
 msgstr ""
 
 #. interface
+#. Part of a longer text: joined to other words in the game.
+#: scripts/settings_rows.gd
+msgid "Restart the game after changing it. In multiplayer everyone may need the same setting."
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "  (RESTART)"
+msgstr ""
+
+#. interface
 #: scripts/settings_rows.gd
 msgid "CHECKING..."
 msgstr ""
@@ -40118,6 +40375,16 @@ msgstr ""
 #. interface
 #: scripts/settings_rows.gd
 msgid "Just the voices, under the master volume: the radio, the briefings, the story, the base and your TSF's computer."
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "BASE PA VOLUME"
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "Just the loudspeaker announcements around the base, under the voice volume."
 msgstr ""
 
 #. interface
@@ -40407,6 +40674,31 @@ msgstr ""
 #: scripts/settings_rows.gd
 #, c-format
 msgid "With the reticle close beside a BETA, the guns converge on it. SLIGHT: a hair off still hits. MODERATE: a clear near miss. GENEROUS: a wide one, for a controller's stick. The rounds still scatter as ever. In a sortie, the TSF's console [%s] takes AIM ASSIST ON and AIM ASSIST OFF.  Applies at once."
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "XINBA'S TECH TREE"
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "Xinba's mod, built in: 45 more TSFs, 13 guns, missile racks and a research tree (F8 in the hangar). While it's on, the F-15J, Type-94, A-10 and AMWS-21 have to be researched too. Restart the game after changing it. In multiplayer everyone needs the same setting."
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "XINBA'S LIGHTING"
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "Xinba's sunlight, shadows and rain mist in missions. OFF: the game's own lighting, which runs faster. Picking a graphics preset sets this too: ON from MEDIUM up, OFF below. Alt+F7 switches it in a mission. How strong it is: F8 in the hangar.  Applies at once."
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "  (NOT WITH THIS RENDERER)"
 msgstr ""
 
 #. interface
@@ -41853,6 +42145,11 @@ msgstr ""
 #: scripts/story_endings.gd
 #, c-format
 msgid "PICKED UP BY %s"
+msgstr ""
+
+#. interface
+#: scripts/story_events.gd
+msgid "#KEY"
 msgstr ""
 
 #. interface
@@ -46709,6 +47006,26 @@ msgstr ""
 #. interface
 #: data/controls_card.json:caps.flashlight.0
 msgid "FLASH-"
+msgstr ""
+
+#. interface
+#: data/controls_card.json:caps.mission_key_1.1
+msgid "KEY 1"
+msgstr ""
+
+#. interface
+#: data/controls_card.json:caps.mission_key_2.1
+msgid "KEY 2"
+msgstr ""
+
+#. interface
+#: data/controls_card.json:caps.mission_key_3.1
+msgid "KEY 3"
+msgstr ""
+
+#. interface
+#: data/controls_card.json:caps.mission_key_4.1
+msgid "KEY 4"
 msgstr ""
 
 #. interface
@@ -68378,6 +68695,528 @@ msgstr ""
 msgid "Return to base, and stay low on the way back."
 msgstr ""
 
+#. radio. Speaker: CP
+#. Japanese in the game: 次のウェイポイントへ進め。
+#: data/radio_lines_operations.json:lines.cp_op_next_waypoint.en
+msgid "Continue to the next waypoint."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: ウェイポイント到達を確認。次の指示を待て。
+#: data/radio_lines_operations.json:lines.cp_op_wp_reached.en
+msgid "We have you at the waypoint. Stand by for further orders."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 針路から外れている。マップを確認し、経路に戻れ。
+#: data/radio_lines_operations.json:lines.cp_op_off_course.en
+msgid "You're drifting off course. Check your map and get back on the route."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 予定より遅れている。急げ。
+#: data/radio_lines_operations.json:lines.cp_op_hurry.en
+msgid "You're behind schedule, so pick up the pace."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: その場で待て。前方の状況を確認中だ。
+#: data/radio_lines_operations.json:lines.cp_op_wait.en
+msgid "Wait where you are. We're still confirming the situation ahead."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 前進を許可する。
+#: data/radio_lines_operations.json:lines.cp_op_proceed.en
+msgid "You're clear to proceed."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: これ以上進む前に、指定地点で合流せよ。
+#: data/radio_lines_operations.json:lines.cp_op_regroup.en
+msgid "Regroup at the marked position before you go any further."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 発進を許可する。
+#: data/radio_lines_operations.json:lines.cp_op_launch.en
+msgid "You're cleared to launch."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 二手に分かれ、指定した二地点を両方とも押さえろ。
+#: data/radio_lines_operations.json:lines.cp_op_split.en
+msgid "Split up and cover both of the marked positions."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 指定区域は迂回せよ。その数で戦える相手ではない。
+#: data/radio_lines_operations.json:lines.cp_op_avoid.en
+msgid "Go around the marked area. You don't have the numbers to fight what's in there."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: まだ気づかれていない。必要になるまで撃つな。
+#: data/radio_lines_operations.json:lines.cp_op_stealth.en
+msgid "They haven't noticed you yet. Don't fire unless you have to."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: まもなく前線を越える。その先へは支援を送れない。
+#: data/radio_lines_operations.json:lines.cp_op_cross_line.en
+msgid "You're about to cross the front line. We can't send help to you beyond that point."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 作戦区域を離れつつある。引き返せ。
+#: data/radio_lines_operations.json:lines.cp_op_leaving_area.en
+msgid "You're leaving the operation area. Turn back."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 予定の経路は塞がれている。マップの新しい経路を使え。
+#: data/radio_lines_operations.json:lines.cp_op_route_blocked.en
+msgid "Your planned route is blocked. Use the new route on your map."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 指定の回収地点へ向かえ。
+#: data/radio_lines_operations.json:lines.cp_op_extract.en
+msgid "Proceed to the marked extraction point."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 目標達成を確認した。
+#: data/radio_lines_operations.json:lines.cp_op_obj_done.en
+msgid "That objective is complete."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: よくやった。次の目標はマップに表示してある。
+#: data/radio_lines_operations.json:lines.cp_op_obj_next.en
+msgid "Good work. Your next objective is on the map."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 残る目標は一つだ。
+#: data/radio_lines_operations.json:lines.cp_op_obj_one_left.en
+msgid "You have one objective left."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: その目標は達成不能だ。残りの目標を続行せよ。
+#: data/radio_lines_operations.json:lines.cp_op_obj_failed.en
+msgid "We've lost that objective. Carry on with the others."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 近くに別の目標がある。弾薬に余裕があれば対処せよ。
+#: data/radio_lines_operations.json:lines.cp_op_obj_optional.en
+msgid "There's another target nearby. Deal with it if you have the ammunition to spare."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 交代が来るまで、指定地点を守れ。
+#: data/radio_lines_operations.json:lines.cp_op_obj_defend.en
+msgid "Defend the marked position until you're relieved."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 指定した目標を破壊せよ。
+#: data/radio_lines_operations.json:lines.cp_op_obj_destroy.en
+msgid "Destroy the marked target."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 指定区域を捜索し、見つけたものを報告せよ。
+#: data/radio_lines_operations.json:lines.cp_op_obj_search.en
+msgid "Search the marked area and tell us what you find."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 何もなければ、次の区域へ移れ。
+#: data/radio_lines_operations.json:lines.cp_op_obj_search_none.en
+msgid "If there's nothing there, move on to the next area."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 近くで衛士が一名、機体を失っている。捜索して連れ帰れ。
+#: data/radio_lines_operations.json:lines.cp_op_obj_rescue.en
+msgid "A pilot is down near your position. Find them and bring them home."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: まもなく車列がその区域を通過する。無事に送り届けろ。
+#: data/radio_lines_operations.json:lines.cp_op_obj_convoy.en
+msgid "A convoy is about to pass through your area. Make sure it gets there."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 輸送車列は無事に到着した。
+#: data/radio_lines_operations.json:lines.cp_op_obj_convoy_safe.en
+msgid "The convoy has arrived safely."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 車列との連絡が途絶えた。
+#: data/radio_lines_operations.json:lines.cp_op_obj_convoy_lost.en
+msgid "We've lost contact with the convoy."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 避難はまだ続いている。もう少し時間を稼げ。
+#: data/radio_lines_operations.json:lines.cp_op_obj_evac.en
+msgid "The evacuation is still under way. We need you to buy them more time."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 最後の避難者が脱出した。撤退してよし。
+#: data/radio_lines_operations.json:lines.cp_op_obj_evac_done.en
+msgid "The last of the evacuees are out. You can withdraw now."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 何がいるか分かればいい。戦闘は仕掛けるな。
+#: data/radio_lines_operations.json:lines.cp_op_obj_recon.en
+msgid "We only need to know what's there, so don't start a fight."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: そちらの付近にBETAの反応を捉えた。
+#: data/radio_lines_operations.json:lines.cp_op_contact.en
+msgid "We're picking up BETA near your position."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 群れを見失った。警戒を怠るな。
+#: data/radio_lines_operations.json:lines.cp_op_contact_lost.en
+msgid "We've lost track of the herd. Keep your eyes open."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 群れが向きを変えた。そちらへ向かっている。
+#: data/radio_lines_operations.json:lines.cp_op_herd_turned.en
+msgid "The herd has changed direction, and it's now heading for you."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 群れはそちらを素通りする。行かせておけ。
+#: data/radio_lines_operations.json:lines.cp_op_herd_passing.en
+msgid "The herd is going to pass you by. Let it go."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 真下で振動を感知している。地中を掘り進んでいる可能性がある。
+#: data/radio_lines_operations.json:lines.cp_op_underground.en
+msgid "We're picking up vibrations directly below you. They may be tunnelling."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 防衛線の後方にBETAが出現した。
+#: data/radio_lines_operations.json:lines.cp_op_surfaced.en
+msgid "BETA have come up behind our lines."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 全方位からそちらに迫っている。
+#: data/radio_lines_operations.json:lines.cp_op_all_sides.en
+msgid "They're closing in on you from every direction."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: これが最後の波と思われる。
+#: data/radio_lines_operations.json:lines.cp_op_last_wave.en
+msgid "This looks like the last wave."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: この波は排除した。次が来る可能性がある。
+#: data/radio_lines_operations.json:lines.cp_op_wave_beaten.en
+msgid "That wave is finished. Another one may follow it."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 光線級は全滅した。空は安全だ。
+#: data/radio_lines_operations.json:lines.cp_op_lasers_dead.en
+msgid "The Laser-class are gone, and the sky is clear."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 新たな光線級が出現した。高度を下げろ。
+#: data/radio_lines_operations.json:lines.cp_op_lasers_new.en
+msgid "More Laser-class have just appeared. Get down low."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 突撃級の一団がそちらへ突進している。
+#: data/radio_lines_operations.json:lines.cp_op_destroyers.en
+msgid "A group of Destroyer-class is charging towards you."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 要塞級が動き出した。
+#: data/radio_lines_operations.json:lines.cp_op_forts_moving.en
+msgid "The Fort-class are on the move."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 区域内にBETAの反応はもうない。
+#: data/radio_lines_operations.json:lines.cp_op_area_clear.en
+msgid "We're not detecting any more BETA in the area."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: その区域の情報はない。手探りで進むことになる。
+#: data/radio_lines_operations.json:lines.cp_op_no_data.en
+msgid "We have no information on that area, so you'll be going in blind."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 通信が乱れている。もう一度言え。
+#: data/radio_lines_operations.json:lines.cp_op_radio_bad.en
+msgid "Your signal is breaking up. Say again."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 目標を確認するまで撃つな。
+#: data/radio_lines_operations.json:lines.cp_op_hold_fire.en
+msgid "Hold your fire until we confirm the target."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 撃ち方やめ。友軍がその区域に入る。
+#: data/radio_lines_operations.json:lines.cp_op_cease_fire.en
+msgid "Cease fire. Friendly units are entering the area."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 味方の戦術機が一機、行動不能になった。今、位置を表示する。
+#: data/radio_lines_operations.json:lines.cp_op_friendly_down.en
+msgid "One of our TSFs is down. We're marking its position now."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 別の小隊が支援に向かっている。
+#: data/radio_lines_operations.json:lines.cp_op_sup_flight.en
+msgid "Another flight is on its way to support you."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 別の小隊がそちらの区域に到着した。協力して当たれ。
+#: data/radio_lines_operations.json:lines.cp_op_sup_flight_here.en
+msgid "The other flight has reached your area. Work with them."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 送れる増援はない。今ある戦力で何とかしてくれ。
+#: data/radio_lines_operations.json:lines.cp_op_sup_none.en
+msgid "We have no reinforcements to send. You'll have to manage with what you have."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 増援の到着が遅れている。
+#: data/radio_lines_operations.json:lines.cp_op_sup_delayed.en
+msgid "Your reinforcements have been delayed."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 補給コンテナが着地した。位置はマップに表示した。
+#: data/radio_lines_operations.json:lines.cp_op_sup_supply_down.en
+msgid "The supply container is on the ground. Its position is on your map."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 今のが最後の補給コンテナだ。有効に使え。
+#: data/radio_lines_operations.json:lines.cp_op_sup_supply_none.en
+msgid "That was the last supply container, so make it count."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 砲兵は準備を終え、目標の指示を待っている。
+#: data/radio_lines_operations.json:lines.cp_op_sup_arty_ready.en
+msgid "The artillery is ready and waiting for your target."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 砲兵隊は弾薬を使い果たした。
+#: data/radio_lines_operations.json:lines.cp_op_sup_arty_out.en
+msgid "The artillery is out of shells."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 砲撃は終了した。突入してよし。
+#: data/radio_lines_operations.json:lines.cp_op_sup_arty_done.en
+msgid "The barrage is over. You can move in."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: まもなく艦隊が砲撃を開始する。指定区域から離れていろ。
+#: data/radio_lines_operations.json:lines.cp_op_sup_fleet.en
+msgid "The fleet is about to open fire. Stay clear of the marked area."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 近くで友軍の歩兵が行動中だ。射線と足元に注意しろ。
+#: data/radio_lines_operations.json:lines.cp_op_sup_infantry.en
+msgid "Friendly infantry is operating near you. Watch your fire and your footing."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: その街はかなり前に陥落した。生存者は期待するな。
+#: data/radio_lines_operations.json:lines.cp_op_map_ruins.en
+msgid "That city was lost some time ago. Don't expect to find survivors."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: そこの建物は崩れやすい。距離を取れ。
+#: data/radio_lines_operations.json:lines.cp_op_map_ruins_unstable.en
+msgid "The buildings there are unstable, so keep your distance from them."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: まもなくハイヴの周辺に入る。いつ接敵してもおかしくない。
+#: data/radio_lines_operations.json:lines.cp_op_map_hive.en
+msgid "You're entering the area around the Hive. Expect contact at any time."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: ゲートからBETAが出てきている。
+#: data/radio_lines_operations.json:lines.cp_op_map_hive_gate.en
+msgid "BETA are coming out of the gates."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: この先、遮蔽物はほとんどない。地形をうまく使え。
+#: data/radio_lines_operations.json:lines.cp_op_map_desert.en
+msgid "There's very little cover ahead of you. Use the ground as best you can."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: その区域は視界が悪い。センサーを頼りにしろ。
+#: data/radio_lines_operations.json:lines.cp_op_map_dust.en
+msgid "Visibility is poor in your area, so rely on your sensors."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 海岸線を警戒しろ。奴らはそこに上陸してくるはずだ。
+#: data/radio_lines_operations.json:lines.cp_op_map_coast.en
+msgid "Watch the shoreline. We expect them to land there."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 壁は必ず守り抜け。崩れれば、後ろの者たちは無防備になる。
+#: data/radio_lines_operations.json:lines.cp_op_map_wall.en
+msgid "The wall has to hold. If it falls, everyone behind it is exposed."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 後方の街はまだ避難の最中だ。一体も通すな。
+#: data/radio_lines_operations.json:lines.cp_op_map_city.en
+msgid "The city behind you is still being evacuated. Don't let anything through."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 山で通信が途切れるかもしれない。その場合も任務を続行せよ。
+#: data/radio_lines_operations.json:lines.cp_op_map_mountains.en
+msgid "The mountains may cut off your signal. If we lose you, carry on with the mission."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: あの森の中は、こちらのセンサーではほとんど見えない。
+#: data/radio_lines_operations.json:lines.cp_op_map_forest.en
+msgid "Our sensors can't see much through that forest."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 暗闇での作戦になる。互いに離れるな。
+#: data/radio_lines_operations.json:lines.cp_op_map_night.en
+msgid "You'll be operating in the dark, so stay close together."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 今すぐそこから離れろ！
+#: data/radio_lines_operations.json:lines.cp_op_urg_get_out.en
+msgid "Get out of there now!"
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 高度が高すぎる。すぐに下げろ！
+#: data/radio_lines_operations.json:lines.cp_op_urg_low.en
+msgid "You're too high! Get down!"
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 防衛線が突破された！
+#: data/radio_lines_operations.json:lines.cp_op_urg_breakthrough.en
+msgid "They've broken through the line!"
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 基地が攻撃を受けている。戻って守れ！
+#: data/radio_lines_operations.json:lines.cp_op_urg_base.en
+msgid "The base is under attack! Return and defend it!"
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 車列が攻撃を受けている！
+#: data/radio_lines_operations.json:lines.cp_op_urg_convoy.en
+msgid "The convoy is under attack!"
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 奴らが民間人へ向かっている。何としても止めろ！
+#: data/radio_lines_operations.json:lines.cp_op_urg_civilians.en
+msgid "They're heading straight for the civilians! Stop them!"
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: もう時間がない！
+#: data/radio_lines_operations.json:lines.cp_op_urg_time.en
+msgid "You're almost out of time!"
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: そちらの位置に砲撃が着弾する。退避しろ！
+#: data/radio_lines_operations.json:lines.cp_op_urg_incoming.en
+msgid "Artillery is about to land on your position! Move!"
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 全員の無事な帰投を確認した。よくやった。
+#: data/radio_lines_operations.json:lines.cp_op_end_all_home.en
+msgid "Every one of you made it back. Well done."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 任務は成功だ。戻らなかった者たちのことは、忘れない。
+#: data/radio_lines_operations.json:lines.cp_op_end_losses.en
+msgid "The mission was a success. We'll remember the ones who didn't come back."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 任務は失敗した。戻れるうちに帰ってこい。
+#: data/radio_lines_operations.json:lines.cp_op_end_failed.en
+msgid "The mission has failed. Come home while you still can."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 間に合わなかった。そこでできることは、もう何もない。
+#: data/radio_lines_operations.json:lines.cp_op_end_late.en
+msgid "You were too late. There's nothing more you can do there."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: 交代の部隊が到着した。引き継いで帰投せよ。
+#: data/radio_lines_operations.json:lines.cp_op_end_relieved.en
+msgid "Your relief has arrived. Hand over to them and come home."
+msgstr ""
+
+#. radio. Speaker: CP
+#. Japanese in the game: よく戻った。
+#: data/radio_lines_operations.json:lines.cp_op_end_welcome.en
+msgid "Welcome back."
+msgstr ""
+
 #. radio
 #. Japanese in the game: ウェイポイントへ向かえ。
 #: data/radio_lines_operations.json:grid.head.en
@@ -88815,6 +89654,66 @@ msgstr ""
 #. Japanese in the game: ちょっと、今カチカチ鳴らしたの誰？誰でもないなら、もっと嫌なんだけど。
 #: data/pilot_pool.json:lines.hive_hear.tsf_f8.en
 msgid "Hey, who just made that clicking? If it wasn't anyone, that's even worse."
+msgstr ""
+
+#. character
+#. Japanese in the game: 次のウェイポイントへ移動する。
+#: data/pilot_pool.json:lines.pl_move_next.a.en
+msgid "Moving to the next waypoint."
+msgstr ""
+
+#. character
+#. Japanese in the game: これより目標へ向かう。
+#: data/pilot_pool.json:lines.pl_move_objective.a.en
+msgid "I'm heading for the objective now."
+msgstr ""
+
+#. character
+#. Japanese in the game: ウェイポイントに到着した。
+#: data/pilot_pool.json:lines.pl_move_reached.a.en
+msgid "I'm at the waypoint."
+msgstr ""
+
+#. character
+#. Japanese in the game: 配置についた。
+#: data/pilot_pool.json:lines.pl_move_position.a.en
+msgid "I'm in position."
+msgstr ""
+
+#. character
+#. Japanese in the game: 了解、移動を開始する。
+#: data/pilot_pool.json:lines.pl_ack_moving.a.en
+msgid "Understood, I'm moving now."
+msgstr ""
+
+#. character
+#. Japanese in the game: この辺りには何も見えない。
+#: data/pilot_pool.json:lines.pl_see_nothing.a.en
+msgid "I don't see anything out here."
+msgstr ""
+
+#. character
+#. Japanese in the game: 前方で何かが動いている。
+#: data/pilot_pool.json:lines.pl_see_movement.a.en
+msgid "Something's moving up ahead."
+msgstr ""
+
+#. character
+#. Japanese in the game: この区域の敵は排除した。
+#: data/pilot_pool.json:lines.pl_job_clear.a.en
+msgid "This area's clear."
+msgstr ""
+
+#. character
+#. Japanese in the game: こっちに援護を頼む。
+#: data/pilot_pool.json:lines.pl_job_need_help.a.en
+msgid "We need some help over here."
+msgstr ""
+
+#. character
+#. Japanese in the game: 目標を達成した。
+#: data/pilot_pool.json:lines.pl_job_done.a.en
+msgid "The objective's complete."
 msgstr ""
 
 #. character, mission

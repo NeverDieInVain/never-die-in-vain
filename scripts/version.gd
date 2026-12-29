@@ -40,6 +40,9 @@ static func short() -> String:
 ## What a client sends the host when it joins (see Net._hello).
 static func wire() -> Dictionary:
 	var d := {"v": number(), "b": build(), "p": Net.NET_PROTOCOL, "lm": Landmarks.enabled(), "lobby": LobbyLayout.wire(), "eq": Mods.mp_key()}  # (lm: the landmarks' hard collision must match; lobby: the same lobby, LobbyLayout.variant; eq: the same gameplay mods, Mods.mp_key: data/ files and modded equipment)
+	var xb: String = preload("res://scripts/xinba/xinba_content.gd").wire()
+	if xb != "":
+		d["xb"] = xb  # (Xinba's built-in mod on or off: a refusal over it says so, Net.xinba_mismatch_text; "eq" is still the check)
 	if Mods.code_mod() != "":
 		d["cm"] = 1  # (a game running scripts that aren't the game's, Mods.code_mod: the host is told, Net._apply_hello; the Developer 2026-12-19)
 	return d

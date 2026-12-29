@@ -118,6 +118,18 @@ static func equipment_mismatch_text() -> String:
 	return "Mods differ: everyone needs the same mods that change the game's data (MODS in the menu). The host's: %s." % Mods.mp_names()
 
 
+## The mods differ because Xinba's built-in mod is on here and off on the joiner's (or the other way round): "" when it isn't that. It
+## isn't in MODS, so the line above sent them looking where there's nothing to change. theirs: the joiner's Version.wire.
+static func xinba_mismatch_text(theirs: Dictionary) -> String:
+	var here: String = preload("res://scripts/xinba/xinba_content.gd").wire()
+	var there := str(theirs.get("xb", ""))
+	if here == "" or not there in ["on", "off"] or there == here:
+		return ""
+	if here == "on":
+		return "XINBA'S TECH TREE is on for the host and off for you. Turn it on in SETTINGS > MOD SETTINGS, restart the game, then join again."
+	return "XINBA'S TECH TREE is off for the host and on for you. Turn it off in SETTINGS > MOD SETTINGS, restart the game, then join again."
+
+
 static func lobby_mismatch_text(theirs: String) -> String:
 	var nm := {"hub": "the original hub", "h3c": "the lobby build (H3c)", "iso": "the iso base"}
 	return "Lobby differs: the host runs %s, you run %s (MULTIPLAYER > LOBBY in the menu, or --lobby=iso|hub|h3c)." % [
@@ -483,7 +495,11 @@ func _auth_host(id: int, data: PackedByteArray) -> void:
 		return
 	if String(d.get("eq", "")).substr(0, 16) != Mods.mp_key():
 		var guest := ModsDiff.clean(d)
-		if guest.is_empty():
+		var xb := xinba_mismatch_text(d)
+		if xb != "":
+			_auth_reject(id, xb, {}, "XINBA'S TECH TREE is on for you and off for them." if str(d.get("xb")) == "off" else
+				"XINBA'S TECH TREE is off for you and on for them.")  # (no lists: this first, and any other difference the next time they try)
+		elif guest.is_empty():
 			_auth_reject(id, equipment_mismatch_text())
 		else:
 			_auth_reject(id, equipment_mismatch_text(), ModsDiff.wire(), ModsDiff.host_line(guest))
@@ -989,7 +1005,7 @@ func _apply_hello(name: String, info: Dictionary, id: int) -> void:
 		return
 	var eq_bad := String(info.get("eq", "")).substr(0, 16) != Mods.mp_key()  # (THE EQUIPMENT REGISTRY and every data/ file mods change: Mods.mp_key)
 	if bool(info.get("lm", false)) != Landmarks.enabled() or String(info.get("lobby", "h3c")) != LobbyLayout.wire() or eq_bad:
-		var lm_msg := Landmarks.mismatch_text(bool(info.get("lm", false))) if bool(info.get("lm", false)) != Landmarks.enabled() else (equipment_mismatch_text() if eq_bad else lobby_mismatch_text(String(info.get("lobby", "h3c"))))
+		var lm_msg := Landmarks.mismatch_text(bool(info.get("lm", false))) if bool(info.get("lm", false)) != Landmarks.enabled() else ((equipment_mismatch_text() if xinba_mismatch_text(info) == "" else xinba_mismatch_text(info)) if eq_bad else lobby_mismatch_text(String(info.get("lobby", "h3c"))))
 		_send("lobby", true, id, &"_rejected", [lm_msg])
 		peer_rejected.emit(lm_msg)
 		LogBatch.out("NET rejected a pilot: " + lm_msg)

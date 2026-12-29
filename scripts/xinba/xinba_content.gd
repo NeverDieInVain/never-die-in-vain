@@ -46,6 +46,12 @@ static func _asked() -> bool:
 	return wanted()
 
 
+## The join check's word on it (Version.wire "xb"; Net.xinba_mismatch_text): "on" or "off"; "" while his own mod is what keeps it
+## off (then the list of mods says it: ModsDiff).
+static func wire() -> String:
+	return "on" if on() else ("" if _mod_loaded() else "off")
+
+
 ## The setting as saved (MOD SETTINGS > XINBA'S TECH TREE): what the next start will do.
 static func wanted() -> bool:
 	var cf := ConfigFile.new()

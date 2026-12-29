@@ -767,6 +767,9 @@ def jobs(out, full):
     # classes bound: THE SEAWALL's BETA, a Fort-class, a Heavy Laser-class. Off in every other job, unless NDIV_XINBA=on.
     L.append(J("xinba_check", "static", [], 300, kind="cmd", cmd=[GODOT, "--headless", "--audio-driver", "Dummy", "--path", ROOT, "res://tools/xinba_check.tscn", "--", "--xinba=on"],
                expect="XINBATEST PASS"))
+    # (his whole tree from an empty account, by the F8 board and by our TSF-NET page, in random orders: nothing can be stranded)
+    L.append(J("xinba_tree", "static", [], 300, kind="cmd", cmd=[GODOT, "--headless", "--audio-driver", "Dummy", "--path", ROOT, "res://tools/xinba_tree.tscn", "--", "--xinba=on"],
+               expect="XBTREE PASS"))
     for sc, tsf in [("play_seawall", "su47e"), ("fort_duel", "t94p3"), ("heavy_laser", "su37ub")]:
         L.append(J("xinba_" + sc, "combat", [], 300, kind="cmd", cmd=[GODOT, "--headless", "--audio-driver", "Dummy", "--path", ROOT, "res://tools/xinba_sortie.tscn", "--",
                                                                       "--xinba=on", "--debug-scene=" + sc, "--xb-tsf=" + tsf, "--xb-secs=20"], expect="XBSORTIE PASS"))

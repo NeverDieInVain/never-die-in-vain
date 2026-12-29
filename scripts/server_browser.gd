@@ -846,7 +846,7 @@ func _knock(e: Dictionary, pw: String) -> void:
 func _no_way(e: Dictionary, bad: String) -> void:
 	turned_back = bad if bad != "" else "shut"
 	_status({"gone": "%s has stopped hosting. REFRESH to check.", "busy": "Couldn't ask %s's game to let you in. Wait a minute, then try again.",
-		"mods": "You can't join %s: your mods that change the game's data aren't the same as theirs. Ask them which ones they have.",
+		"mods": "You can't join %s: your mods that change the game's data aren't the same as theirs. Ask them which ones they have, and if they have XINBA'S TECH TREE on (SETTINGS > MOD SETTINGS).",
 		"limit": "Couldn't get through to %s's game: too many tries through the relay. Wait an hour, then try again."}.get(bad,
 		"Couldn't get through to %s's game. See the FAQ, MULTIPLAYER.") % e["name"], true)
 

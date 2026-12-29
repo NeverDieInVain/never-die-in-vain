@@ -179,11 +179,12 @@ func _look(m: Node) -> void:
 	check(_is(m.shield, "performance/Shield.gd"), "the shield is Shield (bound: %s)" % m.shield.xb_bound)
 	for n in ["SpecialWeapons", "J20Link", "J20Net", "WingFit", "TacInput", "TacOrders", "Cocoon", "Foil", "SovietRack"]:
 		check(h.get_node_or_null(n) != null, "%s runs" % n)
+	var bonus: bool = not h.attack_bonus.gains.is_empty() or not h.attack_bonus.melee.is_empty()  # (nobody with one, e.g. the BMPT alone: never bound, AttackBonus.tick)
 	var forts := 0
 	for f in m.find_children("*", "", true, false):
 		if f is FortClass or f is HeavyLaser:
 			forts += 1
-			check((_is(f, "research/Xb_fort_class.gd") or _is(f, "research/Xb_heavy_laser.gd")) and f.xb_bonus == h.attack_bonus, "%s is his, bound" % f.name)
+			check((_is(f, "research/Xb_fort_class.gd") or _is(f, "research/Xb_heavy_laser.gd")) and (f.xb_bonus == h.attack_bonus or not bonus), "%s is his%s" % [f.name, ", bound" if bonus else ""])
 			if forts >= 3:
 				break
 	print("XBSORTIE speed figures: ", p.get("_abm") if p.get("_abm") != null else "(none)")

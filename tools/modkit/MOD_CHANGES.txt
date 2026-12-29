@@ -7,8 +7,202 @@ MODS in the main menu lists what the game left out of each mod you have on.
 
 0.8.0-alpha (since 0.7.13-alpha)
 --------------------------------
-No file or key a mod can use was taken out, moved or renamed.
+What the game reads (MOD_REFERENCE.md)
+  mod.json
+    + settings: Since 0.8.0: on/off switches of the mod's own on SETTINGS > MOD SETTINGS. Each {"id", "name" (40 cha
+    + missions: Since 0.8.0: {"tab": a name (20 characters), "menu": true or false}. The mod's data/operations/ miss
+  data/servo_strain.json
+    + two_swords_k: A special move's strain times this with a sword in each hand (1: the same as with one).
+    + noe_k: A special move's strain times this in NOE (1: the same as on foot).
+  data/missions/<id>.json
+    + story.events[].when.key: A pilot presses this MISSION KEY (CONTROLS; the numpad's 1 to 4) while the rest of when holds.
+  data/operations/<id>.json
+    + changes.events[].when.key: A pilot presses this MISSION KEY (CONTROLS; the numpad's 1 to 4) while the rest of when holds.
+    ~ changes.events[].do[]: enum ["say", "urgent", "objective", "wake", "advance", "releas... -> ["say", "urgent", "objective", "wake", "advance", "releas...
 
 Values changed in the game's data files (a mod with its own whole copy keeps the old ones)
   data/controls_card.json
     ~ caps.laser_cam: ["LASER-", "CLASS", "CAMERA"] -> ["LASER-CLASS", "CAMERA"]
+    + caps.mission_key_1: ["MISSION", "KEY 1"]
+    + caps.mission_key_2: ["MISSION", "KEY 2"]
+    + caps.mission_key_3: ["MISSION", "KEY 3"]
+    + caps.mission_key_4: ["MISSION", "KEY 4"]
+  data/pa_lines.json
+    + lines.pa_amb_01.db: -4.5
+    + lines.pa_amb_03.db: -3.5
+    + lines.pa_amb_05.db: -4.6
+    + lines.pa_amb_07.db: -5.8
+    + lines.pa_amb_09.db: -2.9
+    + lines.pa_amb_11.db: -4.7
+  data/pilot_pool.json
+    ~ callsigns: [{"en": "DOGE", "ja": "ドージ", "style": "meme", "head": "do... -> [{"en": "DOGE", "ja": "ドージ", "style": "meme", "head": "do...
+    + lines.pl_move_next.a: {"tags": "[calm]", "ja": "次のウェイポイントへ移動する。", "en": "Moving...
+    + lines.pl_move_objective.a: {"tags": "[crisp]", "ja": "これより目標へ向かう。", "en": "I'm headi...
+    + lines.pl_move_reached.a: {"tags": "[calm]", "ja": "ウェイポイントに到着した。", "en": "I'm at t...
+    + lines.pl_move_position.a: {"tags": "[crisp]", "ja": "配置についた。", "en": "I'm in positi...
+    + lines.pl_ack_moving.a: {"tags": "[crisp]", "ja": "了解、移動を開始する。", "en": "Understoo...
+    + lines.pl_see_nothing.a: {"tags": "[calm]", "ja": "この辺りには何も見えない。", "en": "I don't ...
+    + lines.pl_see_movement.a: {"tags": "[tense]", "ja": "前方で何かが動いている。", "en": "Somethin...
+    + lines.pl_job_clear.a: {"tags": "[relieved]", "ja": "この区域の敵は排除した。", "en": "This ...
+    + lines.pl_job_need_help.a: {"tags": "[tense]", "ja": "こっちに援護を頼む。", "en": "We need so...
+    + lines.pl_job_done.a: {"tags": "[relieved]", "ja": "目標を達成した。", "en": "The objec...
+    + map.pl_move_next_0{n}: {"cat": "pl_move_next"}
+    + map.pl_move_objective_0{n}: {"cat": "pl_move_objective"}
+    + map.pl_move_reached_0{n}: {"cat": "pl_move_reached"}
+    + map.pl_move_position_0{n}: {"cat": "pl_move_position"}
+    + map.pl_ack_moving_0{n}: {"cat": "pl_ack_moving"}
+    + map.pl_see_nothing_0{n}: {"cat": "pl_see_nothing"}
+    + map.pl_see_movement_0{n}: {"cat": "pl_see_movement"}
+    + map.pl_job_clear_0{n}: {"cat": "pl_job_clear"}
+    + map.pl_job_need_help_0{n}: {"cat": "pl_job_need_help"}
+    + map.pl_job_done_0{n}: {"cat": "pl_job_done"}
+  data/radio_lines_operations.json
+    + lines.cp_op_next_waypoint: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_wp_reached: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_off_course: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_hurry: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_wait: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_proceed: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_regroup: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_launch: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_split: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_avoid: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_stealth: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_cross_line: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_leaving_area: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_route_blocked: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_extract: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_done: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_next: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_one_left: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_failed: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_optional: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_defend: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_destroy: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_search: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_search_none: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_rescue: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_convoy: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_convoy_safe: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_convoy_lost: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_evac: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_evac_done: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_obj_recon: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_contact: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_contact_lost: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_herd_turned: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_herd_passing: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_underground: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_surfaced: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_all_sides: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_last_wave: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+    + lines.cp_op_wave_beaten: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
+      and 47 more
+  data/servo_strain.json
+    + two_swords_k: 0.8
+    + noe_k: 1.3
+  data/sorties/black_marrow/sortie.json
+    + mission.tunnels.swarm.forts: [{"at": "spire_basin", "r": 70, "yaw": 0, "wake_r": 230},...
+  data/sorties/seawall/sortie.json
+    ~ director.pace.town.max_total: 950 -> 700
+    ~ director.pace.lull.max_total: 800 -> 600
+    ~ director.pace.surge.max_total: 1150 -> 600
+    ~ director.pace.city.max_total: 800 -> 420
+    ~ director.pace.last.max_total: 750 -> 370
+
+New files
+  + audio/briefing/names/xinba.ogg
+  + audio/radio/body/cp_op_all_sides.wav
+  + audio/radio/body/cp_op_area_clear.wav
+  + audio/radio/body/cp_op_avoid.wav
+  + audio/radio/body/cp_op_cease_fire.wav
+  + audio/radio/body/cp_op_contact.wav
+  + audio/radio/body/cp_op_contact_lost.wav
+  + audio/radio/body/cp_op_cross_line.wav
+  + audio/radio/body/cp_op_destroyers.wav
+  + audio/radio/body/cp_op_end_all_home.wav
+  + audio/radio/body/cp_op_end_failed.wav
+  + audio/radio/body/cp_op_end_late.wav
+  + audio/radio/body/cp_op_end_losses.wav
+  + audio/radio/body/cp_op_end_relieved.wav
+  + audio/radio/body/cp_op_end_welcome.wav
+  + audio/radio/body/cp_op_extract.wav
+  + audio/radio/body/cp_op_forts_moving.wav
+  + audio/radio/body/cp_op_friendly_down.wav
+  + audio/radio/body/cp_op_herd_passing.wav
+  + audio/radio/body/cp_op_herd_turned.wav
+  + audio/radio/body/cp_op_hold_fire.wav
+  + audio/radio/body/cp_op_hurry.wav
+  + audio/radio/body/cp_op_lasers_dead.wav
+  + audio/radio/body/cp_op_lasers_new.wav
+  + audio/radio/body/cp_op_last_wave.wav
+  + audio/radio/body/cp_op_launch.wav
+  + audio/radio/body/cp_op_leaving_area.wav
+  + audio/radio/body/cp_op_map_city.wav
+  + audio/radio/body/cp_op_map_coast.wav
+  + audio/radio/body/cp_op_map_desert.wav
+  + audio/radio/body/cp_op_map_dust.wav
+  + audio/radio/body/cp_op_map_forest.wav
+  + audio/radio/body/cp_op_map_hive.wav
+  + audio/radio/body/cp_op_map_hive_gate.wav
+  + audio/radio/body/cp_op_map_mountains.wav
+  + audio/radio/body/cp_op_map_night.wav
+  + audio/radio/body/cp_op_map_ruins.wav
+  + audio/radio/body/cp_op_map_ruins_unstable.wav
+  + audio/radio/body/cp_op_map_wall.wav
+  + audio/radio/body/cp_op_next_waypoint.wav
+  + audio/radio/body/cp_op_no_data.wav
+  + audio/radio/body/cp_op_obj_convoy.wav
+  + audio/radio/body/cp_op_obj_convoy_lost.wav
+  + audio/radio/body/cp_op_obj_convoy_safe.wav
+  + audio/radio/body/cp_op_obj_defend.wav
+  + audio/radio/body/cp_op_obj_destroy.wav
+  + audio/radio/body/cp_op_obj_done.wav
+  + audio/radio/body/cp_op_obj_evac.wav
+  + audio/radio/body/cp_op_obj_evac_done.wav
+  + audio/radio/body/cp_op_obj_failed.wav
+  + audio/radio/body/cp_op_obj_next.wav
+  + audio/radio/body/cp_op_obj_one_left.wav
+  + audio/radio/body/cp_op_obj_optional.wav
+  + audio/radio/body/cp_op_obj_recon.wav
+  + audio/radio/body/cp_op_obj_rescue.wav
+  + audio/radio/body/cp_op_obj_search.wav
+  + audio/radio/body/cp_op_obj_search_none.wav
+  + audio/radio/body/cp_op_off_course.wav
+  + audio/radio/body/cp_op_proceed.wav
+  + audio/radio/body/cp_op_radio_bad.wav
+    and 28 more
+
+Pictures, sounds and models changed (a mod's own still replace them)
+  ~ audio/pilots/tsf_f1.json
+  ~ audio/pilots/tsf_f1.wav
+  ~ audio/pilots/tsf_f2.json
+  ~ audio/pilots/tsf_f2.wav
+  ~ audio/pilots/tsf_f3.json
+  ~ audio/pilots/tsf_f3.wav
+  ~ audio/pilots/tsf_f4.json
+  ~ audio/pilots/tsf_f4.wav
+  ~ audio/pilots/tsf_f5.json
+  ~ audio/pilots/tsf_f5.wav
+  ~ audio/pilots/tsf_f6.json
+  ~ audio/pilots/tsf_f6.wav
+  ~ audio/pilots/tsf_f7.json
+  ~ audio/pilots/tsf_f7.wav
+  ~ audio/pilots/tsf_f8.json
+  ~ audio/pilots/tsf_f8.wav
+  ~ audio/pilots/tsf_m1.json
+  ~ audio/pilots/tsf_m1.wav
+  ~ audio/pilots/tsf_m2.json
+  ~ audio/pilots/tsf_m2.wav
+  ~ audio/pilots/tsf_m3.json
+  ~ audio/pilots/tsf_m3.wav
+  ~ audio/pilots/tsf_m4.json
+  ~ audio/pilots/tsf_m4.wav
+  ~ audio/pilots/tsf_m5.json
+  ~ audio/pilots/tsf_m5.wav
+  ~ audio/pilots/tsf_m6.json
+  ~ audio/pilots/tsf_m6.wav
+  ~ audio/pilots/tsf_m7.json
+  ~ audio/pilots/tsf_m7.wav
+  ~ audio/pilots/tsf_m8.json
+  ~ audio/pilots/tsf_m8.wav

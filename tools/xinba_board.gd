@@ -839,6 +839,10 @@ func _job_saves() -> void:
 		before[f] = whole(f)
 		check(not before[f].is_empty(), "%s: the seed parses" % f)
 	var acc0 := disk()
+	var lit := get_node_or_null("/root/XinbaLight")  # (it sits on the root, so restart() leaves it: a new start of the game reads its file again)
+	if lit != null:
+		get_tree().root.remove_child(lit)
+		lit.free()
 	await restart()
 	# read
 	check(h.hulls.saved("bmpt").size() == 1, "Marks: read")

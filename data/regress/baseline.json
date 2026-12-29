@@ -1,156 +1,176 @@
 {
- "commit": "e8a6a0699785b4ccfbe476f2f37b63806da28c32",
- "date": "2026-12-28 00:56",
+ "commit": "6347e21139eced7233f98e03da54c18c6714ffed",
+ "date": "2026-12-29 04:39",
  "jobs": {
   "audit_radio_audio": {
-   "commit": "980d9d9f5",
-   "date": "2026-12-26 12:41",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "audit_story_lines": {
-   "commit": "980d9d9f5",
-   "date": "2026-12-26 12:41",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "briefing-story_01": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "bugnote-lounge": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "chatround-menu": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "dbg_city_lab": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "dbg_ff_first_fight": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "dbg_grey_room": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "dbg_gun_range_t87sword": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "dbg_sword_duel": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "iso_net": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "lounge-cancel": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "menu": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "menu-gfx": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "mission_academy": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
+   "result": "OK"
+  },
+  "mission_keys": {
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "mission_zip": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
+   "result": "OK"
+  },
+  "mod_missions": {
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "mod_patches": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
+   "result": "OK"
+  },
+  "mod_settings": {
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
+   "result": "OK"
+  },
+  "mod_settings_flipped": {
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "mp_sortie_alone": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "mp_sortie_together": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "pause-lounge": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "pause-mission": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "perf_guard": {
-   "commit": "980d9d9f5",
-   "date": "2026-12-26 12:41",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "FAIL",
    "since": "efe0f462d"
   },
   "radio_wheel": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "recorder_wall": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "romance-ask": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "smoke_hive": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "smoke_horde": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "smoke_line": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "smoke_ljv2": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "smoke_seawall": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "smoke_snd": {
@@ -159,18 +179,43 @@
    "result": "OK"
   },
   "smoke_story_02": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "swarm_dcrowd": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   },
   "tacmap-lj": {
-   "commit": "e8a6a0699",
-   "date": "2026-12-28 00:56",
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
+   "result": "OK"
+  },
+  "xinba_check": {
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
+   "result": "OK"
+  },
+  "xinba_fort_duel": {
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
+   "result": "OK"
+  },
+  "xinba_heavy_laser": {
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
+   "result": "OK"
+  },
+  "xinba_play_seawall": {
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
+   "result": "OK"
+  },
+  "xinba_tree": {
+   "commit": "6347e2113",
+   "date": "2026-12-29 04:39",
    "result": "OK"
   }
  }
