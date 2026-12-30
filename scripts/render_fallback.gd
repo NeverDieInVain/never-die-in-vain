@@ -141,6 +141,8 @@ static func after_crash(info: Dictionary, end: Dictionary) -> void:
 ## lock's "doing" and "amd_before" (AMD's Vulkan driver has had its one switch back); prev: the renderer that session ran; now: this start's; file: _file_now's; both: the record that both
 ## renderers have failed ("" = not).
 static func decide(end: Dictionary, prev: String, now: String, gpu: String, file: Dictionary, both: String) -> Array:
+	if OS.get_name() != "Windows":
+		return ["", "Linux: Vulkan only, no renderer switching"]
 	if String(end.get("froze", "")) == "" and String(end.get("record", "")) == "" and not end.get("card_lost", false):
 		return ["", "not a renderer failure"]
 	if String(end.get("doing", "")).contains("closing the game"):

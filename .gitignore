@@ -100,3 +100,6 @@ ASSET_MANIFEST.local.txt
 *.zip
 !/native/swarm/bin/*
 !/assets/ui/icon*
+
+# Native extension object files (Linux build)
+*.os

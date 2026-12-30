@@ -92,6 +92,8 @@ func _build(col: VBoxContainer) -> void:
 	right.add_child(_label("DISPLAY  (the presets leave these)", 12, Color(CYAN, 0.8)))
 	_chain = [pr]
 	var shown: Array = Game.GFX_ORDER.filter(func(k): return not SettingsRows.on_a_page(k))
+	if OS.get_name() != "Windows":  # (Linux: Vulkan only, and the single render thread this port ships with)
+		shown = shown.filter(func(k): return k != "renderer" and k != "renderthread")
 	var l_keys: Array = shown.filter(func(k): return not Game.GFX[k].get("display", false) and not k in CPU_ROWS) + GPU_SIDE + CPU_ROWS + CPU_SIDE
 	var d_keys: Array = DISPLAY_ROWS.filter(func(k): return k in shown)
 	var s_keys: Array = shown.filter(func(k): return Game.GFX[k].get("display", false) and not k in DISPLAY_ROWS and not k in CPU_SIDE and not k in GPU_SIDE) + SettingsRows.EXTRA_GFX

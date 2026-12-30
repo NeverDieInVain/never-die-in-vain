@@ -830,7 +830,7 @@ void SwarmCore::set_lift(Dictionary &c, double lift) {
 	}
 	double claw_x = 0.1 * double(clw[id]) + vf(dget(c, K_dmx, 0.0)) + vf(dget(c, K_ax, 0.0));
 	double cy = (lift > 0.05 || !dhas(c, K_rxy)) ? lift : vf(dat(c, K_rxy));
-	Color data(float(claw_x), float(cy), float(gzs[id]), static_cast<float>(phs[id]));
+	Color data(static_cast<float>(claw_x), static_cast<float>(cy), static_cast<float>(gzs[id]), static_cast<float>(phs[id]));
 	q_cd(id, data, 3); // (its chunk's MultiMesh, with _cdm, and the far one)
 }
 
@@ -856,7 +856,7 @@ void SwarmCore::g_turn(Dictionary &c, double rate, bool force) {
 		double claw_x = 0.1 * double(clw[cid(c)]) + vf(dget(c, K_dmx, 0.0)) + vf(dget(c, K_ax, 0.0));
 		double lift = lft[cid(c)];
 		double cy = (lift > 0.05 || !dhas(c, K_rxy)) ? lift : vf(dat(c, K_rxy));
-		Color gd(float(claw_x), float(cy), float(z), static_cast<float>(phs[cid(c)]));
+		Color gd(static_cast<float>(claw_x), static_cast<float>(cy), static_cast<float>(z), static_cast<float>(phs[cid(c)]));
 		q_cd(cid(c), gd, 1); // (its chunk's MultiMesh, with _cdm)
 	}
 }

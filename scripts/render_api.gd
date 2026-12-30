@@ -15,6 +15,11 @@ extends RefCounted
 
 const IDS := ["vulkan", "d3d12"]
 const KEY := "rendering_device/driver"
+
+## Which renderers this platform has. Linux has Vulkan only: DirectX 12 is Windows-only.
+static func ids() -> Array:
+	return ["vulkan"] if OS.get_name() != "Windows" else IDS
+
 ## Why the override file's RENDERER is what it is (0.7.9, RenderFallback's "Renderer pick" in the crash reports): its
 ## [ndiv] section keeps the pick the game last wrote there ("renderer_set", "" after RESET TO DEFAULTS) and why, with
 ## when ("renderer_why"). The engine reads them as two project settings nothing uses. A RENDERER the game didn't write
@@ -36,7 +41,7 @@ static func chosen() -> String:
 	var cf := ConfigFile.new()
 	if cf.load(RenderThread.file_path()) == OK and cf.has_section_key("rendering", KEY + ".template"):
 		var id := String(cf.get_value("rendering", KEY + ".template"))
-		return id if id in IDS else running()
+		return id if id in ids() else running()
 	return running()
 
 
@@ -53,7 +58,7 @@ static func on_opengl() -> bool:
 ## SETTINGS > RESET TO DEFAULTS: no pick, so project.godot's own from the next start (DIRECTX 12 in an exported build).
 static func reset() -> void:
 	RenderThread._clear([KEY + ".windows", KEY + ".template"])
-	_picked = "d3d12" if OS.has_feature("template") else running()
+	_picked = "d3d12" if (OS.has_feature("template") and OS.get_name() == "Windows") else running()
 	var cf := ConfigFile.new()
 	if cf.load(RenderThread.file_path()) == OK:  # (no file: nothing to say)
 		cf.set_value(WHY_SECTION, "renderer_set", "")
@@ -64,7 +69,7 @@ static func reset() -> void:
 ## Pick one: written to the override file at once, used from the next start. `why` is kept beside it (the settings page:
 ## picked in SETTINGS; RenderFallback: the switch after a crash). The save's result: not OK, nothing changes.
 static func choose(id: String, why := "picked in SETTINGS") -> Error:
-	if not id in IDS:
+	if not id in ids():
 		return ERR_INVALID_PARAMETER
 	var path := RenderThread.file_path()
 	var cf := ConfigFile.new()
