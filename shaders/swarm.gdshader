@@ -553,7 +553,7 @@ varying flat vec2 lod_v; // x the fade (0: its LOD, 1: the far stand-in), y 1 on
 
 varying vec3 vcol;
 varying vec3 lit_n;  // the normal the vertex was lit by: longer than 1 in a pixel shaded outside its triangle (EDGE PIXELS, fragment)
-varying float eye_red;  // 1 on a pure red vertex (the old eyes that glow): decided per vertex, not off the interpolated colour (EDGE PIXELS, fragment)
+varying vec2 eye_tex;  // x: 1 on a pure red vertex (the old eyes that glow): decided per vertex, not off the interpolated colour (EDGE PIXELS, fragment); y: 1 when the Tank-class v2's (or Laser-class v2's) texture is this vertex's colour
 varying float dead;
 // The dead colour's fade-in (0 alive, 1 fully dead), from the time since the fall (z; settled, z 0:
 // done): x the flesh darkening and drying, the blood going brown, the gloss and the light through it
@@ -577,8 +577,7 @@ const float DETAIL_NEAR = 14.0; // tiles away: full detail inside, gone past DET
 const float DETAIL_FAR = 28.0;
 varying vec4 dpos; // rest-pose object position; w: the surface (UV.y)
 varying vec3 dnrm;
-varying vec3 tv2; // the Tank-class v2: its texture's uv, 1 where the vertex colour is the colour
-varying float tex_on; // 1: the Tank-class v2's (or Laser-class v2's) texture is this vertex's colour
+varying vec2 tv2; // the Tank-class v2: its texture's uv (the third component was never read)
 varying float lglow; // the Laser-class v2 irradiating: its eyes' flare (0..1)
 varying vec4 skn; // the new look: x thin (translucency), y low on the legs (mud), z near the mouth or claws (blood), w the individual (0..1)
 // ---- The individual's circumstances (the Developer 2026-10-17: lore-identical units, varied by what they've been
@@ -1489,13 +1488,13 @@ void vertex() {
 		NORMAL.x = -NORMAL.x;
 		mir = 1.0;
 	}
-	tv2 = vec3(CUSTOM0.xy, CUSTOM0.w);
-	tex_on = ((tank_v2 > 0.5 || laser_v2 > 0.5 || soldier_v2 > 0.5 || g_tex > 0.5 || d_tex > 0.5) && CUSTOM0.x + CUSTOM0.y > 0.0 && CUSTOM0.w < 0.5) ? 1.0 : 0.0;  // (the far block: no uv; gore: its colour)
+	tv2 = CUSTOM0.xy;
+	eye_tex.y = ((tank_v2 > 0.5 || laser_v2 > 0.5 || soldier_v2 > 0.5 || g_tex > 0.5 || d_tex > 0.5) && CUSTOM0.x + CUSTOM0.y > 0.0 && CUSTOM0.w < 0.5) ? 1.0 : 0.0;  // (the far block: no uv; gore: its colour)
 	lglow = 0.0;
 	float rw = CUSTOM0.z;
 	bool tvat = tank_v2 > 0.5 && vat_vertex(UV2);
 	vcol = pow(COLOR.rgb, vec3(2.2));
-	eye_red = vcol.r > 0.8 && vcol.g < 0.1 ? 1.0 : 0.0;
+	eye_tex.x = vcol.r > 0.8 && vcol.g < 0.1 ? 1.0 : 0.0;
 	chitin = step(COLOR.a, 0.75);
 	wound = step(COLOR.a, 0.3);
 	dpos = vec4(VERTEX, UV.y);
@@ -2462,7 +2461,7 @@ void fragment() {
 	// far past on a far creature's sliver triangles: a colour under 0 (pow of it is NaN, and NaN x 0 is still NaN) or a deep
 	// red over 0.8 (read as a glowing eye), and the glow blooms the one pixel into an orb. Held to what a vertex can say.
 	vec3 vc = clamp(vcol, vec3(0.0), vec3(1.0));
-	float tex_c = clamp(tex_on, 0.0, 1.0);
+	float tex_c = clamp(eye_tex.y, 0.0, 1.0);
 	vec4 sk4 = clamp(skn, vec4(0.0), vec4(1.0));
 	if (!(dot(NORMAL, NORMAL) > 0.25)) {
 		NORMAL = VIEW;  // (two normals cancelling out between their vertices: NaN once normalised, and the sky's light with it)
@@ -2870,7 +2869,7 @@ void fragment() {
 	if (tooth_glow > 0.0 && tooth > 0.5) {
 		e += c * tooth_glow * 0.7;  // (HatchCam's close-up: they read from inches away, ivory not white)
 	}
-	if (dead_k.y < 1.0 && eye_red > 0.5) {
+	if (dead_k.y < 1.0 && eye_tex.x > 0.5) {
 		e = mix(e, vec3(1.0, 0.1, 0.05) * 2.0, 1.0 - dead_k.y);
 	}
 	// The Laser-class irradiating: its eyes light in steps (lglow: a third, two thirds, full), red, then
