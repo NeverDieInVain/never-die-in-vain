@@ -12,8 +12,8 @@
  },
  "facts": [
   {
-   "en": "EXIT: THE WALL FALLS. WITHDRAW SOUTH",
-   "ja": "撤収：防潮壁陥落、南へ撤退",
+   "en": "IF THE WALL FALLS, WITHDRAW SOUTH",
+   "ja": "防潮壁陥落時は南へ撤退",
    "when": "brief"
   }
  ],

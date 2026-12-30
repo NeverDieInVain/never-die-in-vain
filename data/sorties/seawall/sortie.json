@@ -1,5 +1,5 @@
 {
- "_doc": "THE SEAWALL (docs/missions/seawall_design.md): hold the wall over Shiomi while its people go south down the expressway; it always falls. Built on REFUGEE EXTRACTION (\"base\": its evacuation, story and lines). Written by tools/sortie/gen_seawall.py: edit that and re-run it.",
+ "_doc": "THE SEAWALL (docs/missions/seawall_design.md): hold the wall over Shiomi while its people go south down the expressway; it falls only if the BETA break it. Built on REFUGEE EXTRACTION (\"base\": its evacuation, story and lines). Written by tools/sortie/gen_seawall.py: edit that and re-run it.",
  "id": "seawall",
  "base": "refugee",
  "stages": [
@@ -2509,7 +2509,7 @@
     "active_cap": 200,
     "first": 6.0,
     "every": 30.0,
-    "waves": 20,
+    "waves": 30,
     "max_alive": 1100,
     "max_total": 600,
     "wave_room": 150,

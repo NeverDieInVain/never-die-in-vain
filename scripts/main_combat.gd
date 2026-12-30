@@ -565,6 +565,10 @@ func _prop_code(id: int, dir: Vector3) -> int:
 
 
 func _on_prop_broken(code: int) -> void:
+	if code & Landmarks.WIRE_BIT:  # (a power line's span torn off its pylons: Landmarks.cut_wires)
+		if props.landmarks != null and props.landmarks.cut_wires(code) and Net.is_host():
+			Net.send_prop_break(code)
+		return
 	var d := Props.net_decode(code)
 	var id: int = d[0]
 	var fresh: bool = props.break_prop(id, d[1], 0.0, d[2])
@@ -1591,7 +1595,7 @@ func _sword_fp() -> void:
 		fp_arms.sword2_view(false, Transform3D.IDENTITY, Vector3.ZERO)
 	var on_pylon := held and ps != null and (ps as Node3D).visible and pm.hand_sword == 0  # (a hand-carried sword: the pylon's spare isn't coming over)
 	var dh := pm.sword_draw_hand  # (the free other hand reaching across for it, the Developer 2026-11-18; -1 the pylon's side's)
-	fp_arms.py_i = dh if dh >= 0 else 1
+	fp_arms.py_i = dh if dh >= 0 else MechV3.sword_home(pm)  # (the arm on the sword's own side: a sword on the left pylon took the right hand off its shield. A player on 0.7.13, NDIV-9H)
 	fp_arms.pylon_view(on_pylon, (ps as Node3D).global_transform if on_pylon else Transform3D.IDENTITY,
 		pm.rifles[dh if dh >= 0 else MechV3.sword_home(pm)].global_position if on_pylon else Vector3.ZERO)  # (the hand on its pylon's side: the left's when the only sword's there)
 	var in_hand := held and sw != null and sw.visible

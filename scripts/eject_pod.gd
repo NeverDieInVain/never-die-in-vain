@@ -123,7 +123,7 @@ static func state(pl: Dictionary, t: float) -> Array:
 ## The ground under p: the heightmap's, or inside a Hive the floor of the level p is on. (Hive review 2026-12-26: the heightmap
 ## there is a bed far under the rock, and every pod sank through the floor to it.)
 static func _floor(p: Vector3) -> float:
-	return Terrain.interior.floor_at(p) if Terrain.interior != null else Terrain.height(p.x, p.z)
+	return Terrain.ground(p)  # (THE SEAWALL's walkway, decks and roofs too: a pod off the wall's top sank into the concrete, a player's report on 0.7.13, NDIV-8Q)
 
 
 const WAY_UP := 10.0  # m over the feet: the height the way out is looked along

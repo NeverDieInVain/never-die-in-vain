@@ -2,6 +2,7 @@ extends RefCounted
 ## Previews use private geometry. Only an explicit reset commits the paint to NDIV.
 const FILE := "user://Xinba_OriginalPaint_400.cfg"
 const PAINT := {
+	"m78":{"lt":"9aa0ab","dk":"40434f","fr":"181822","amber":"db7c35","red":"db0515","visor":"00aaaa","glow":"aa6914","groove":"000000","nose":"8a8e9d","intake":"4f5052","lo":"9aa0ab"},
 	"f15actv":{"lt": "bca789", "lo": "9c876d", "dk": "554338", "fr": "342b29", "groove": "191519", "intake": "32282a", "red": "bf2217", "glow": "ffbb57", "visor": "fc7426"},
 	"f47":{"lt": "3b424c", "lo": "56585f", "dk": "56585f", "fr": "212831", "red": "aa4e27", "glow": "00a5aa", "visor": "00a5aa"},
 	"su57_022":{"lt": "41414a", "dk": "2c2c34", "fr": "212129", "groove": "111115", "red": "c9ab83", "intake": "61616c", "glow": "ff6b28", "visor": "ff9456", "lamp": "e7e4db", "amber": "e6c695"},
@@ -189,9 +190,13 @@ func _restore(m) -> void:
 	if not is_instance_valid(m) or not m.has_meta(META): return
 	for record in m.get_meta(META):
 		var n = record[0].get_ref()
-		if is_instance_valid(n) and n.mesh == record[2]:
+		if not is_instance_valid(n): continue
+		# The first brush stroke can replace the mesh before we release the
+		# Phase 3 atlas. Restore only the bindings we still own, independently.
+		if n.mesh == record[2]:
 			n.mesh = record[1]
-			if record.size()>3:n.material_override=record[3]
+		if record.size() > 4 and n.material_override == record[4]:
+			n.material_override = record[3]
 	m.remove_meta(META)
 
 func update(host, scene: Node) -> void:

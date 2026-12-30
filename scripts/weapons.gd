@@ -1107,6 +1107,8 @@ func _swap_barrel(g: Dictionary) -> void:
 			g.erase(k)
 	for k in other:
 		g[k] = other[k]
+	if float(mine.get("reload", 0.0)) > 0.0:  # (the magazine on its way in goes back on the rack: it was lost with the reload. A player on 0.7.11, NDIV-97)
+		mine["spare"] = int(mine.get("spare", 0)) + 1
 	g["reload"] = 0.0
 	mine["reload"] = 0.0
 	g["alt"] = mine

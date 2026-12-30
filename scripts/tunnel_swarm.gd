@@ -136,6 +136,7 @@ var _stale := PackedByteArray()  # (a client: 1, nothing from the host on it lat
 var _seen_t := PackedFloat32Array()  # (a client: when the host last told it where this one was)
 var _tgt := PackedVector3Array()  # (a client: where it's eased toward, and how fast that moves; its up and facing)
 var _tvel := PackedVector3Array()
+var _tlast := PackedVector3Array()  # (a client: where the host last said it was; _tgt runs on ahead of that)
 var _tup := PackedVector3Array()
 var _tfwd := PackedVector3Array()
 var _dead_t := PackedFloat32Array()  # (the host: when it died; a falling body's sent on a while)
@@ -284,6 +285,7 @@ func _ready() -> void:
 		_seen_t.resize(n)
 		_tgt.resize(n)
 		_tvel.resize(n)
+		_tlast.resize(n)
 		_tup.resize(n)
 		_tfwd.resize(n)
 		Net.tun_snapshot.connect(apply_snapshot)
@@ -2013,8 +2015,9 @@ func apply_snapshot(d: PackedByteArray) -> void:
 			_tvel[i] = Vector3.ZERO
 		else:
 			var gap := _t - _seen_t[i]
-			_tvel[i] = (p - _tgt[i]) / gap if gap > 0.03 and gap < 0.5 else Vector3.ZERO
+			_tvel[i] = (p - _tlast[i]) / maxf(gap, SNAP_EVERY) if gap < 0.5 else Vector3.ZERO  # (from the host's last word, not from _tgt, run on ahead since: that made it v, 0, v, 0, and backwards after a late snapshot; one come early still covers SNAP_EVERY. A player 2026-12-26, NDIV-7V: "wiggling back and forth")
 		_tgt[i] = p
+		_tlast[i] = p
 		_tup[i] = up_n
 		_tfwd[i] = fw_n
 		_seen_t[i] = _t

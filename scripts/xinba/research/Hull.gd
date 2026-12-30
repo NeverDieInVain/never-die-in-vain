@@ -16,7 +16,9 @@ var editor_script=load("res://scripts/xinba/research/MarkEditor.gd")
 var paints:=ConfigFile.new()
 var native_marks:bool=load("res://scripts/tsf_paint.gd").has_method("own_split")
 func local_marks(k:String)->bool:
-	return (k=="bmpt" or not native_marks) and profiles.has(k)
+	# Height compensation is optional. A-10C has its own ID and paint even
+	# though its inherited A-10K rig needs no camera-height adjustment.
+	return k=="bmpt" or (not native_marks and (profiles.has(k) or k=="a10c"))
 
 const FILE:="user://Xinba_Marks_400.cfg"
 func init(table:Dictionary)->void:
@@ -87,16 +89,22 @@ func editor(ref:WeakRef)->void:
 	if ed.dec.get_script().resource_path!="res://scripts/decal_editor.gd":return
 	var customized=editor_script.new(ed)
 	customized.hulls=self
+	if ed.tree_exiting.is_connected(ed.dec.leave):ed.tree_exiting.disconnect(ed.dec.leave)
 	ed.dec=customized
+	ed.tree_exiting.connect(customized.leave)
+	if ed.tab=="decals" and is_instance_valid(ed.mech):ed.refresh()
 func _apply(m,local:=false)->void:
 	if not m.is_node_ready() or not is_instance_valid(m.get("head")):return
 	_fit_ready(m,local,m.style_id())
 
 func _fit_ready(m,local:bool,k:String)->void:
+	if m.custom!="" and k!="bmpt" and profiles.has(k):
+		preload("res://scripts/xinba/research/HeadLights.gd").fit(m,k)
 	var rack_id:String=m.livery.get("rack","")
 	var external:bool=rack_id in RACK_PAINT.EXTERNAL
 	# Never skip the restore when a missile case is released or swapped.
 	if (k=="mig29" or k=="f47") and (external or m.has_meta(MOVED_SWEEP)):_clear_pods(m,k)
+	if XB_TRIM_MODELS.has(k):_xb_trim(m)
 	if rack_id=="phenix" and m.get_meta("xb_rack_head",0)!=m.head.get_instance_id():
 		var children=m.find_children("Missile1","Node3D",true,false)
 		if children.size()==2:
@@ -276,3 +284,53 @@ func _clear_pods(m,k:String)->void:
 			side.merge(original,true)
 			base.remove_meta(CLEAR_SWEEP)
 	if not fits and m.has_meta(MOVED_SWEEP):m.remove_meta(MOVED_SWEEP)
+
+# Only the 43 models measured with the F-4 two-handed stance on 0.7.13.
+# The -0.7 rad torso twist otherwise exceeds the original 32 degree servo
+# travel even at zero aim. The overhead yoke is inverted, so the local
+# rotation uses the same sign as the stance. Do not alter slot limits, FCS,
+# hand placement, native bones or stowed transforms.
+const XB_TRIM_MODELS:={
+	"m78":true,
+	"ef2000":true,"f14":true,"f15e":true,"f15us":true,"f16w":true,"f18e":true,
+	"f22a":true,"f4":true,"f47":true,"f4usa":true,"f5":true,"fc31":true,
+	"fck1":true,"j10":true,"j10b":true,"j10x":true,"j11":true,"j16od":true,
+	"j20":true,"j36":true,"j8":true,"j8f":true,"j9":true,"jf17":true,
+	"lavi":true,"mig21":true,"mig23":true,"mig29":true,"mig29ovt":true,"rafale":true,
+	"su27":true,"su37m2":true,"su37ub":true,"su47e":true,"su57_022":true,"t941c":true,
+	"t94p3":true,"t97":true,"type00a":true,"type00f":true,"xfj01":true,"yf23":true,
+}
+const XB_TRIM:=&"xb_two_hand_yoke"
+
+func _xb_trim(m)->void:
+	var k:=smoothstep(0.,1.,float(m._two_k))*smoothstep(.78,.98,float(m.pintle_deploy.x))
+	if k<=0. and not m.has_meta(XB_TRIM):return
+	var turn:float=float(m.rig.get("two_twist",0.))*k
+	var active:=not is_zero_approx(turn)
+	if active:
+		if not m.has_meta(XB_TRIM):m.set_meta(XB_TRIM,true)
+	elif m.has_meta(XB_TRIM):m.remove_meta(XB_TRIM)
+	var sides:Array=m.style_state.get("v3_pint",[])
+	for i in mini(2,sides.size()):
+		var side:Dictionary=sides[i]
+		if side.get("jian")!="gun" or not side.has("yoke_q"):continue
+		if not active:
+			if side.has(XB_TRIM):
+				side.yoke_q=side[XB_TRIM]
+				side.erase(XB_TRIM)
+			continue
+		if not side.has(XB_TRIM):side[XB_TRIM]=side.yoke_q
+		# A manual forward sweep (including the missile-box clearance path)
+		# uses an upright grip. AUTO uses the inverted overhead slots even
+		# on the same arm. Follow the actual side as it folds, not a saved
+		# livery preference that may describe the other sweep.
+		var angle:=turn
+		if side.get("mode")=="fwd" and not side.get("auto_direct",false):
+			angle*=lerpf(-1.,1.,smoothstep(.20,.80,float(m.pyl_slot_k[i])))
+		# On the right, rotating just about Y lifts the second AUTO slot
+		# too high to follow a target at 45 degrees. Scale the measured
+		# local pitch and yaw with the actual motion through the fold.
+		if i==1 and angle<0.:
+			side.yoke_q=side[XB_TRIM]*Quaternion(Vector3.RIGHT,-angle*(.165/.7))*Quaternion(Vector3.UP,angle*(.61/.7))
+		else:
+			side.yoke_q=side[XB_TRIM]*Quaternion(Vector3.UP,angle)

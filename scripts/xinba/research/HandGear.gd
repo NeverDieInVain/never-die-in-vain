@@ -3,6 +3,8 @@ extends RefCounted
 ## owns the hold gesture, reach, permission, handoff and removal of the item.
 const Ground=preload("res://scripts/gear_ground.gd")
 const WeaponSet=preload("res://scripts/weapons.gd")
+const V3=preload("res://scripts/mech_v3.gd")
+const RACK_RIFLE:="type87v3"
 const FIXED=["a10","a10c","a10k","bmpt","su30t4"]
 var pending:Dictionary={}
 var waiting:Dictionary={}
@@ -60,6 +62,38 @@ func _livery(m,side:int,id:String,two:bool,right:String,left:String)->Dictionary
 	next.rifle_l=id if side==0 or m.rifle_two_hand or two else left
 	if next.has("rifle_r"):next.rifle_r=next.rifle
 	return next
+
+# The supply rack issues a Type 87, regardless of which rifle was dropped.
+# The support hand of a two-handed weapon is only free after the right gun falls.
+func rack_loadout(m,side:int)->Dictionary:
+	if not is_instance_valid(m) or m.style_id() in FIXED or side not in [0,1]:return {}
+	if m.rifles.size()<2 or not m.gun_dropped[1 if m.gun_two_hand else side]:return {}
+	if V3.hand_item(m,side)!="" or m._carry[side] or m.holstering() or m.knife_hand==side:return {}
+	var right:String=m.livery.get("rifle",RACK_RIFLE)
+	var left:String=m.livery.get("rifle_l",right)
+	if left.is_empty():left=right
+	if m.gun_two_hand:
+		right=RACK_RIFLE
+		left=RACK_RIFLE
+	elif (left if side==0 else right)==RACK_RIFLE:return {}
+	return _livery(m,side,RACK_RIFLE,false,right,left)
+
+func issue_rack(xp,sc,m,slot:int,side:int)->void:
+	var next:=rack_loadout(m,side)
+	if next.is_empty():return
+	var paired:bool=m.gun_two_hand
+	m.livery=next
+	if paired:
+		# Both hands must still be empty when the original grant counts drops.
+		m.gun_dropped[0]=true
+		m.holster_hand(0,true,false)
+	if slot==sc.player.slot:
+		_equip(xp,sc,sc.weapons,m,side,{"gun":RACK_RIFLE})
+	else:
+		var donor=m.get_script().new(Color.WHITE,Color.BLACK,false,next,slot,m.style_id())
+		_exterior(m,donor,side)
+		if paired:_exterior(m,donor,1-side)
+		donor.free()
 
 func prepare(xp,sc,w,dt:float)->void:
 	if not is_instance_valid(w) or not sc.is_node_ready():return
@@ -127,31 +161,41 @@ func _equip(xp,sc,w,m,side:int,it:Dictionary)->void:
 	var g:Dictionary=d.guns.arms[side]
 	xp.fit.apply(xp.account,m.style_id(),it.gun,g)
 	g.spare=0
-	d.hand_rounds(side,int(it.l),int(it.a))
+	# Ground items own their ammunition. The rack fills only the granted hand
+	# through the original take_rack_rifle after installing this instance.
+	if it.has("l"):d.hand_rounds(side,int(it.l),int(it.a))
+	if w.alt_mode:w._swap_barrel(g)
 	w.mission_rifle=d.mission_rifle
 	w.mission_rifle_l=d.mission_rifle_l
 	w._own=d._own
 	w._own_h=d._own_h
 	w._mixed=d._mixed
 	w.guns.arms[side]=g
-	if m.rifle_two_hand and not donor.rifle_two_hand:
-		m.gun_dropped[0]=true
-		w.guns.arms[0]=d.guns.arms[0]
-		for arm in [w.guns.arms[0],w.guns.arms[0].get("alt",{})]:
+	var slots:=[side]
+	if m.gun_two_hand and not donor.gun_two_hand:
+		var other:=1-side
+		slots.append(other)
+		m.gun_dropped[other]=true
+		m.holster_hand(other,true,false)
+		var empty:Dictionary=d.guns.arms[other]
+		w.guns.arms[other]=empty
+		empty.ammo=0
+		for arm in [empty,empty.get("alt",{})]:
 			if not arm.is_empty():
-				arm.ammo=0
 				arm.left=0
 				arm.spare=0
-	_exterior(m,donor,side)
+		if w.alt_mode:w._swap_barrel(empty)
+	for i in slots:_exterior(m,donor,i)
 	var fp=sc.get("fp_arms")
 	if is_instance_valid(fp):
 		var hands=fp.get_script().new()
 		hands.rifle_type=l.rifle
 		hands.rifle_type_l=l.rifle_l
 		hands._ready()
-		_mesh(fp._rifle[side],hands._rifle[side])
-		for field in ["_tip","_tip2","_port"]:
-			fp.get(field)[side]=hands.get(field)[side]
+		for i in slots:
+			_mesh(fp._rifle[i],hands._rifle[i])
+			for field in ["_tip","_tip2","_port","_hand_h"]:
+				fp.get(field)[i]=hands.get(field)[i]
 		for field in ["rifle_type","rifle_type_l","_two_gun","_two_support"]:
 			fp.set(field,hands.get(field))
 		hands.free()
@@ -160,10 +204,12 @@ func _equip(xp,sc,w,m,side:int,it:Dictionary)->void:
 	donor.free()
 
 func _exterior(m,donor,side:int)->void:
+	m._build_holsters()
+	donor._build_holsters()
 	_mesh(m.rifles[side],donor.rifles[side])
 	_mesh(m._holster_mi[side],donor._holster_mi[side])
 	m._rflash_mi[side].transform=donor._rflash_mi[side].transform
-	for field in ["_rifle_muzzle","_rifle_muzzle2","_rifle_mag","_rifle_port"]:
+	for field in ["_rifle_muzzle","_rifle_muzzle2","_rifle_mag","_rifle_port","_wrist"]:
 		m.get(field)[side]=donor.get(field)[side]
 	for field in ["rifle_two_hand","gun_two_hand","_two_support","_two_butt","_two_palm","_two_at"]:
 		m.set(field,donor.get(field))

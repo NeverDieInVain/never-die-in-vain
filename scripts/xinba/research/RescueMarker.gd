@@ -2,6 +2,7 @@ extends RefCounted
 ## Stock PodPickup retains sole ownership of the capsule HUD and the I action.
 ## Its drawing path only accepts grabbable pods. Project an escaped pilot via
 ## the same HUD camera and range without presenting a false pod to the game.
+const XT := preload("res://scripts/xinba/xinba_text.gd")
 static func contact(slot:int):
 	var pilot=PodCarry.pilot(slot)
 	if not is_instance_valid(pilot) or pilot.get("hostile")==true or pilot.get("alive")!=true:
@@ -39,7 +40,7 @@ static func track(canvas,hud,player,row:Dictionary,xf:Transform2D)->void:
 		return
 	var f:Font=hud.get("_font_over")
 	if not f:f=canvas.font
-	var label:String=("PILOT " if canvas.en else "卫士 ")+hud._dist_text(d)
+	var label:String=(XT.shown("PILOT")+" " if canvas.en else "卫士 ")+hud._dist_text(d)
 	const PX:=14
 	var width:float=f.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,PX).x
 	var xy:Vector2=pt-Vector2(roundf(width*.5),13.)

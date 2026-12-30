@@ -2183,6 +2183,8 @@ func _seat_mates(snap := false) -> void:
 		if w == null and follow != null:
 			w = follow.release_walker(mid)  # (with you: she goes from where she is)
 		if w == null:
+			w = _from_other_hands(mid)
+		if w == null:
 			var mem: Dictionary = def.get("member", PilotGen.by_id(mid))
 			w = add_walker(def["look"], plate(String(mem.get("rank", def.get("rank", ""))), String(def["name"])), mid)
 			w.position = Vector3(22.0, 0, 16.0)  # (in from the lobby)
@@ -2192,6 +2194,24 @@ func _seat_mates(snap := false) -> void:
 			seat_walker(w, si, not snap)
 		_mates[s] = w
 	Game.ai_wing = _mates.keys()
+
+
+## Roster pilot `id`'s walker out of the captain's ceremony, flight 2's muster or a visit to you, or null: the briefing room takes that
+## one. It made a second of them before: the flight home in the ceremony in hardsuits, and again in casual clothes on its way to
+## the briefing room (the Developer 2026-12-29, a picture of two CAPT. PENSIONs). --home-dup-test --dup-prime.
+func _from_other_hands(id: String) -> IsoWalker:
+	var w: IsoWalker = null
+	var cer := get_node_or_null("AwardsCeremony") as AwardsCeremony
+	if cer != null:
+		w = cer.let_go(id)
+	if w == null and muster != null:
+		w = muster.let_go(id)
+	if w == null and romance != null and romance.holds(id):
+		w = romance._w  # (as IsoFollow.start takes her)
+		romance._w = null
+		romance._her = null
+		romance._walk_t = -1.0
+	return w
 
 
 ## A walker seen again after walking (and sitting down) out of sight: the renderer still had the body where it last saw
@@ -4628,6 +4648,10 @@ func _home_dup_test() -> void:
 		return twice
 	await t.create_timer(6.0).timeout  # (the flight fallen in before the captain)
 	var during: Array = list.call("in the ceremony")
+	if "--dup-prime" in OS.get_cmdline_user_args():  # (a sortie picked while it runs: its wingmates called to the briefing room)
+		_seat_mates()
+		await t.create_timer(1.0).timeout
+		during += list.call("a sortie picked in the ceremony")
 	var waited := 0.0
 	while get_node_or_null("AwardsCeremony") != null and waited < 120.0:
 		await t.create_timer(1.0).timeout

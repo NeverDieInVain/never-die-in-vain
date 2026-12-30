@@ -1,6 +1,8 @@
 extends RefCounted
 const MK=preload("res://scripts/xinba/research/Mk57.gd")
 const P3_AUTO=preload("res://scripts/xinba/research/P3Aux.gd")
+const FIXED_FEEDS=preload("res://scripts/xinba/research/CarryWeight.gd").FIXED
+const XAMWS_120_CAPACITY:=7
 
 func _connect_p3(aux)->void:
 	if aux.get_script()==P3_AUTO:aux.xb_bound=true
@@ -49,24 +51,25 @@ func stats(ac,frame:String,id:String,provided:Variant=null)->Dictionary:
 		s.xb_damage*=NGAD_DAMAGE
 		s.xb_spread*=.40
 	elif s.xb_eo:s.xb_spread*=.8
-	# Shared spares go on the gun once. The native two-hand pool already counts both hips.
-	# Older JF-120 fits could contain a duplicate magazine. Bound even
-	# explicitly provided loadouts, without changing the other spare pools.
-	var magazines:=picks.count("magazine")
-	if id=="jf120":magazines=mini(magazines,1)
-	s.xb_extra=magazines+int(spec.get("shared_spares",0))
+	# Each physical gun gets one signed adjustment. The stock two-hand pool
+	# counts both hips already. Remote damage reconstruction has no local load.
+	var delta:int=ac.carry_delta(id) if provided==null else 0
+	s.xb_extra=delta+int(spec.get("shared_spares",0))
 	s.xb_id=id
 	s.xb_frame=frame
 	s.dmg*=s.xb_damage
 	s.rate*=s.xb_rate
 	s.spread*=s.xb_spread
-	s.spares+=s.xb_extra
+	s.spares=maxi(0,int(s.spares)+int(s.xb_extra))
 	for prop in ["pen","speed","bloom_rounds"]:s[prop]*=1.+r
 	for prop in ["kick","sway","bloom","reload"]:s[prop]*=1.-r
 	s.bloom=maxf(1.,s.bloom)
 	return s
 
 func apply(ac,frame:String,id:String,gun:Dictionary,flags:int=-1)->void:
+	# Only integrated P100s replace hand guns. A-10 rotaries live on
+	# the fixed pylon bank, which sync() excludes separately below.
+	if frame in FIXED_FEEDS or gun.get("xb_t4",false):return
 	if gun.is_empty() or not ac.gun_defs.has(id) or not ac.gun_defs[id].has("slots"):return
 	var slug:bool=gun.get("slug",false)
 	var g:Dictionary=gun.get("alt",NO_STATS) if slug else gun
@@ -91,11 +94,16 @@ func apply(ac,frame:String,id:String,gun:Dictionary,flags:int=-1)->void:
 	for p in ["rate","dmg","spread","pen"]:
 		if id in ["oth1200","rail99"] and p=="dmg":continue
 		g[p]=s[p]
-	if s.xb_extra>0 and not src.has("xb_id") and g.get("ammo",0)>0 and g.get("left",-1)==g.get("mag",0) and id!="rail99":
-		g.spare+=s.xb_extra
-		g.ammo+=s.xb_extra*g.mag
+	if s.xb_extra!=0 and not src.has("xb_id") and g.get("ammo",0)>0 and id!="rail99":
+		_carry(g,s,gun.get("xb_transferred",false))
 	var alt:Dictionary=gun if slug else gun.get("alt",NO_STATS)
 	if alt.is_empty() or not alt.get("slug",false):return
+	# Hands inherit the native six-round secondary. Resize its instance once.
+	# Ground pickups restore their own remaining rounds after fitting.
+	if id=="yf23ac" and alt.mag!=XAMWS_120_CAPACITY:
+		if alt.left==alt.mag:alt.left=XAMWS_120_CAPACITY
+		alt.mag=XAMWS_120_CAPACITY
+		alt.ammo=XAMWS_120_CAPACITY
 	alt.rate=.8*s.xb_rate
 	alt.dmg=60.*s.xb_damage
 	alt.spread=.001875*s.xb_spread
@@ -105,11 +113,29 @@ func apply(ac,frame:String,id:String,gun:Dictionary,flags:int=-1)->void:
 		"rate":alt.rate,"dmg":alt.dmg,"pen":alt.pen,"reload":2.8*(1.-s.xb_bonus),"kick":1.-s.xb_bonus,
 		"bloom":1.,"bloom_rounds":1,"mag":alt.mag,"spares":0,"pellets":1,"sway":0.}
 
+# New barrels receive their initial reserve once. Transfers, recovered rounds
+# and already loaded guns only change their capacity, never gain free rounds.
+func _carry(g:Dictionary,s:Dictionary,transferred:bool)->void:
+	var extra:=int(s.xb_extra)
+	if not g.has("mag"):
+		# Original Type 87-P uses a continuous 4000-round feed on some frames.
+		if s.xb_id!="type87v3":return
+		var feed_full:=not transferred and int(g.left)==int(g.ammo)
+		g.ammo=maxi(1,int(g.ammo)+extra*int(s.mag))
+		g.left=int(g.ammo) if feed_full else mini(int(g.left),int(g.ammo))
+		return
+	var mag:=maxi(1,int(g.mag))
+	var base:=maxi(0,int(g.ammo)/mag-1)
+	var cap:=maxi(0,base+extra) if not transferred else maxi(0,int(s.spares))
+	var full:=not transferred and int(g.left)==mag and int(g.spare)==base and float(g.get("reload",0.))<=0.
+	g.spare=cap if full else clampi(int(g.spare),0,cap)
+	g.ammo=mag*(1+cap)
+
 # Keep the native magazine, cooldown and pylon mechanism. A modded pylon
 # in 0.7.10 has no second barrel until a 120 mm dictionary is attached.
 func _add_barrel(g:Dictionary,id:String)->void:
 	if g.has("alt") or g.get("slug",false):return
-	var n:=7 if id=="yf23ac" else 6
+	var n:=XAMWS_120_CAPACITY if id=="yf23ac" else 6
 	g.alt={"name":"AC 120mm APFSDS","rate":.8,"ammo":n,"cal":2.4,"dmg":60.,"pen":1.,
 		"slug":true,"spread":.001875,"sound":"ap_cannon","mag":n,"single":true,
 		"left":n,"spare":0,"reload":0.}
@@ -157,7 +183,7 @@ func sync(xp,sc,w)->void:
 		if id=="":id=l.get("rifle","type87v3")
 		if frame=="bmpt":id="type87v3"
 		xp.ammunition.bind_shell(g,xp.account.data.en)
-		if frame in ["su30t4","bmpt","a10","a10c","a10k"] or g.get("xb_t4",false):
+		if frame in ["su30t4","bmpt"] or g.get("xb_t4",false):
 			_fixed_spread(g,"eo_pod" in perks)
 		if frame=="su30t4" or g.get("xb_t4",false):continue
 		if g.get("ammo",0)>0:
@@ -277,7 +303,7 @@ func _extra_shot(host,i:int,auto_index:=-1)->void:
 		g.left-=1
 		g.xb_next=time+ceili(float(Engine.physics_ticks_per_second)/maxf(g.rate,.01))
 		w.fx.heavy("slug120b",-2.,2.4,i)
-		w.slug_fx.muzzle(p,dir,1.,carry,true)
+		w.xb_inner_muzzle(j,p,dir,carry)
 		mount.flash=.1
 		if online:return
 		# Supply the listener a scoped view of this barrel only. Do not

@@ -156,6 +156,7 @@ static func prepare_crush(ck: Cockpit) -> void:
 	if not on(ck) or _task >= 0 or _ready_ck == ck:
 		return
 	_jobs = []
+	Crash.note_step("cockpit_lore_wreck.gd: the walls read back")  # (it waits for the render thread)
 	for mi: MeshInstance3D in _walls(ck):
 		var src: Mesh = _orig.get(mi, mi.mesh)
 		_jobs.append({"mi": mi, "arr": src.surface_get_arrays(0), "xf": _to_root(ck, mi), "seed": randi()})
@@ -227,6 +228,7 @@ static func _take(ck: Cockpit) -> bool:
 		return false
 	WorkerThreadPool.wait_for_task_completion(_task)
 	_task = -1
+	Crash.note_step("cockpit_lore_wreck.gd: the buckled walls taken up")
 	var t0 := Time.get_ticks_usec()
 	for j: Dictionary in _jobs:
 		if not is_instance_valid(j["mi"]) or not j.has("shapes"):

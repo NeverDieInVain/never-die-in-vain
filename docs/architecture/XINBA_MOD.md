@@ -1,7 +1,8 @@
 # Xinba's mod, built in
 
-Xinba's v4.1.6 (49 TSFs, 14 weapons, 7 racks, the F8 research board, co-op weapons) as part of the game. Ported as it was,
-nothing changed (tag `xinba-port-like-for-like`), then its bugs fixed for 0.8.0 (the Developer 2026-12-27). Balance is still his:
+Xinba's v4.1.7 (50 TSFs, 14 weapons, 7 racks, the F8 research board, co-op weapons) as part of the game: the mod's final version. Ported
+from 4.1.6 as it was (tag `xinba-port-like-for-like`), then its bugs fixed for 0.8.0 (the Developer 2026-12-27); 4.1.7 merged over that
+on 2026-12-29 with our fixes kept. Balance is still his:
 change it only when asked.
 
 ## The switch
@@ -15,10 +16,11 @@ started by an `override.cfg` beside the .exe: `XinbaContent.left_behind`) and in
 | | |
 |---|---|
 | `xinba/` | his data, models, art, sounds, laid out like `res://` (`xinba/tsf`, `xinba/data`, `xinba/patches` ...) |
-| `scripts/xinba/research, performance, sonic, light` | his scripts. Tag `xinba-original` has them as he wrote them (paths aside): `git diff xinba-original -- scripts/xinba` is every change made since |
+| `scripts/xinba/research, performance, sonic, light` | his scripts. Tag `xinba-original-4.1.7` has them as they came (paths aside; `xinba-original` is 4.1.6): `git diff xinba-original-4.1.7 -- scripts/xinba` is every change of ours |
 | `scripts/xinba/xinba_content.gd` | the switch, and the second place our loaders look: TsfCustom, Research, Equipment, TsfStats, Mods, Sfx |
 | `scripts/xinba/xinba_boot.gd` | autoload `Xinba`: starts his two controllers, `XinbaResearch` (Pilot.gd) and `FrameStats` (Flight.gd) |
 | `scripts/xinba/xinba_make.gd` | makes the sortie's machine, weapons, BETA, lasers, shield, smoke, supplies as his classes |
+| `scripts/xinba/xinba_text.gd` | his English in the player's language, where it's drawn |
 | `tools/xinba/import_mod.py` | how `xinba/` was made from his ZIP (hash-checked). `--scripts` would overwrite the edits above |
 
 ## New code: ask XinbaMake
@@ -28,6 +30,12 @@ they return the game's own. Cutscenes, the bombardment scene and display figures
 His classes extend ours, so a changed signature in `swarm.gd`, `weapons.gd`, `pilot_mech.gd` ... can break them:
 `tools/quick_check.sh` parses his scripts too, and the regression tier has four jobs with it on (`xinba_*`). Two differ from his mod for that reason: `Tuning._land` (default argument) and
 `Shield.cover_laser`, left out (ours is static, so his was never called).
+
+## Languages
+His text is Chinese and English side by side: `_t("中文", "English")`, `"English" if en else "中文"`, tables called `*_EN`. The English is in
+`localisation/ndiv.pot` ("TSF research"; make_template.py `xinba_shown`), and drawn text goes through `XT.shown(text, en)`; Labels and
+Buttons translate by themselves. New drawn text: measure it after `XT.shown`, and give `_txt` a width so a longer word shrinks. Chinese
+stays Xinba's own, whatever a zh.po says. The guide (NOTICE_EN.txt) is in the template by paragraph; the patch notes stay English.
 
 ## Saves
 His names, so modded players carry on: account `tech:xb_*`, `research.bal` `xb_sl` / `xb_ge`, `xinba_400`, `xinba_j8_tree`; files
@@ -55,6 +63,12 @@ His names, so modded players carry on: account `tech:xb_*`, `research.bal` `xb_s
 - `XinbaMake.board_open()`: the hangar, quarters and equipment picker leave the keys to the open F8 board. A new scene with an `_input` of
   its own under the board asks it too.
 
+## Fixed with 4.1.7 (2026-12-29)
+- `WingPanel.gd`: the cockpit's blackout and red-out at high G read a `paused` the mission doesn't have, and failed every tick, in the
+  mod's own release too. It shows now.
+- `Pilot.gd`: the start checks for Sonic.gd and Light.gd are out: an exported build has no .gd files, so both would have stayed off.
+- `NOTICE_*.txt`: the R6 paragraph stood above the guide's title.
+
 ## What it costs (2026-12-27, tools/xinba_speed.py, this PC)
 - Off: nothing measurable. On: about 0.7 ms of CPU a frame, spread thin (his flight model 0.16, weapons 0.11, his own steps 0.15), and
   180 MB. Drawn at 1280x720 in the flythrough bench: 122 FPS off, 103 on, 110 on without his lighting.
@@ -65,7 +79,7 @@ His names, so modded players carry on: account `tech:xb_*`, `research.bal` `xb_s
   weather in between. Same values either way (`tools/xinba_sortie.tscn --xb-dump=`, against `--xb-light-late`).
 
 ## Left as they are
-- jf120: its listed 27 damage and 1510 m/s never apply, as every 120 mm AP round is set to 75 at 1100 (may be meant).
+- jf120: its listed 27 damage and 1510 m/s never apply, as every 120 mm AP round is set to 82.5 at 1100 (may be meant).
 - Leaving a practice range takes back what was earned there, which can include an unrelated gain.
 - Co-op trusts what each player's machine says it owns, as ours does. Its handshake keeps asking a machine that never answers; his orders
   stay off for that match, nothing hangs.

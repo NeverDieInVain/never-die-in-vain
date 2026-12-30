@@ -45,7 +45,9 @@ static func attach(gun,body,key:String)->void:
 	if not builtin:
 		obj._dropper=gun.get_node("/root/Xinba/XinbaResearch").rack_ui.pods.missiles
 		obj._dropper.bind_stage(gun.get_tree().current_scene)
-	if obj.id=="xb_r77":obj.p100=preload("res://scripts/xinba/research/P100Stage.gd").new()
+	if obj.id=="xb_r77":
+		obj.p100=preload("res://scripts/xinba/research/P100Stage.gd").new()
+		obj.p100.on_mount(obj)
 	if obj.id in Heavy.TYPES:
 		var seeker=Heavy.new(gun)
 		seeker.begin(gun.get_node("/root/Xinba/XinbaResearch"),gun.get_tree().current_scene)

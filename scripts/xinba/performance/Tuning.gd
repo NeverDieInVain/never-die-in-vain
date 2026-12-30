@@ -31,6 +31,14 @@ var _xb_fitted:=false
 func _xb_pod_factor()->float:
 	return 1.0-0.05*clampi(int(get_meta(&"xb_pod_count",0)),0,2)
 
+# Flight also works without the research mod. Its local pilot gets a live
+# (endurance, handling) pair only while carrying a non-standard gun load.
+func _xb_carry_scales()->Vector2:
+	return get_meta(&"xb_carry",Vector2.ONE)
+
+func _xb_handling_factor()->float:
+	return _xb_pod_factor()*_xb_carry_scales().y
+
 # Only a Type 99 charge or discharge owned by this pilot restricts tracking.
 const XB_RAIL_GAIN := 0.2
 func _xb_emitting()->bool:
@@ -253,7 +261,8 @@ func _abm_local() -> bool:
 	return _abm_id not in ["a10","a10k"] and is_instance_valid(_abm_net) and (_abm_coop or _abm_net.call("online") == false) and phase == "mech"
 
 # NDIV tests >=24 m/s after it integrates the final gravity step.
-# A J-36 already too fast before that step never gets the allowance.
+# The inclusive thresholds use the same airframe data as the F8 panel.
+# An aircraft already too fast before this step never gets the allowance.
 var _xb_touch_margin:=0.
 func step(dt: float) -> void:
 	var carry_heavy := false
@@ -266,7 +275,7 @@ func step(dt: float) -> void:
 			carry_heavy = _xb_heavy_carried()
 	# Heavy weapon speed limits are separate from missile pod handling.
 	var factor:=minf(1.,0.5+float(_gen_rates.get("heavy_delta",_xb_tsa_relief))) if carry_heavy else 1.
-	var pods:=_xb_pod_factor() if controlled else 1.
+	var pods:=_xb_handling_factor() if controlled else 1.
 	# Restore the previous native velocity, even on the first frame after
 	# jettison. Preserve impulses written by the game in the meantime.
 	if _abm_scaled_step and controlled:
@@ -311,8 +320,11 @@ func step(dt: float) -> void:
 	if rail_drag:
 		mv_ground_turn=base_ground*XB_RAIL_GAIN
 		mv_noe_turn=base_noe*XB_RAIL_GAIN
-	if _abm_id=="j36" and controlled and not was_grounded and y0<0. and -y0<=400./3.6+.00001:
-		_xb_touch_margin=clampf(10.*dt,0.,1./3.6)
+	if _abm_id in ["j36","f47"] and controlled and not was_grounded and y0<0.:
+		if -y0<=LAND_SAFE*float(_gen_rates.get("landing",1.))+.00001:
+			# F-47 still gains nearly a full gravity tick at 200 km/h.
+			# Preserve the existing J-36 allowance at its higher speed.
+			_xb_touch_margin=clampf((G if _abm_id=="f47" else 10.)*dt,0.,1./3.6)
 	super.step(dt)
 	_xb_touch_margin=0.
 	_xb_evasion_attitude(dt)
@@ -330,7 +342,7 @@ func step(dt: float) -> void:
 		_xb_kinematics(dt,xb_previous_vel)
 		_gen_motion(dt,yaw0,y0,was_grounded)
 		_gen_thermal(heat_before,was_locked,dt)
-	if pods<1. and controlled and alive and phase=="mech" and blast==0 and latched<=0 and hd_phase==0 and pivot_t<0. and formation.is_empty() and dt>0.:
+	if not is_equal_approx(pods,1.) and controlled and alive and phase=="mech" and blast==0 and latched<=0 and hd_phase==0 and pivot_t<0. and formation.is_empty() and dt>0.:
 		_xb_pod_accel(dt,xb_previous_vel,pods)
 	if factor<1.0 and controlled and alive and phase == "mech" and blast == 0 and latched <= 0 and dt > 0.0:
 		var dxz := Vector2(pos.x,pos.z) - before_xz
@@ -359,14 +371,14 @@ func _base_thrust() -> float:
 	return super._base_thrust() * (_abm_thrust if _abm_local() else 1.0)
 
 func _load_agility() -> float:
-	var pods:=_xb_pod_factor() if _abm_local() or _xb_tsa_component() else 1.
+	var pods:=_xb_handling_factor() if _abm_local() or _xb_tsa_component() else 1.
 	if not _gen_rates.is_empty() and _abm_local() and not haf:
 		# Native move.noe_turn is capped at 2x. Apply only the missing fraction in NOE.
 		var residual:=float(_gen_rates.get("noe_turn_residual",1.)) if noe and not grounded else 1.
 		return super._load_agility()*_gen_turn*pods*residual
 	return super._load_agility() * (_abm_turn if _abm_local() or _xb_tsa_component() else 1.0)*pods
 
-# Reduce the speed gained this step only. The old whole-velocity multiplier
+# Scale the speed gained this step only. The old whole-velocity multiplier
 # also cut top speed. Keep braking, knockback, gravity and jump impulses intact.
 func _xb_pod_accel(dt:float,before:Vector3,pods:float)->void:
 	var flat:=Vector2(vel.x,vel.z)
@@ -388,7 +400,7 @@ func _burn(amount: float) -> void:
 		if not noe or haf:
 			# The generation-specific fuel-efficiency bonus was NOE-only.
 			amount *= .0005/float(_gen_rates.get("generation_burn",_gen_rates.burn))
-	super._burn(amount/_abm_tank)
+	super._burn(amount/(_abm_tank*_xb_carry_scales().x))
 
 var _xb_impact_factor:=1.
 var _xb_crashing:=false
@@ -588,7 +600,7 @@ func _gen_motion(dt:float,old_yaw:float,old_y:float,was_grounded:bool)->void:
 				vel.y=maxf(vel.y-maxf(0.,sink-80.)*6.75*dt*smoothstep(65.,75.,-vel.y),-sink)
 	if grounded or noe:
 		var arc:=angle_difference(old_yaw,yaw)
-		var cap:=deg_to_rad(float(_gen_rates.ground_turn if grounded else _gen_rates.air_turn))*_gen_turn*_xb_pod_factor()
+		var cap:=deg_to_rad(float(_gen_rates.ground_turn if grounded else _gen_rates.air_turn))*_gen_turn*_xb_handling_factor()
 		if absf(arc)>cap*dt and absf(arc)<.11:
 			yaw=old_yaw+clampf(arc,-cap*dt,cap*dt)
 			yaw_rate=clampf(yaw_rate,-cap,cap)
@@ -604,8 +616,8 @@ func _gen_motion(dt:float,old_yaw:float,old_y:float,was_grounded:bool)->void:
 # Scale the impact sent to the native landing logic, never the airspeed tape.
 func _land(vn:float,hurt:float=-1.0)->void: # (below 0: judged by vn, as the game's)
 	var safe:=float(_gen_rates.get("landing",1.)) if _abm_local() else 1.
-	if _abm_id=="j36" and safe>1. and maxf(vn,hurt)<=24.*safe+_xb_touch_margin+.00001:
-		super._land(minf(23.9999,vn/safe),minf(23.9999,hurt/safe))
+	if _abm_id in ["j36","f47"] and safe>1. and maxf(vn,hurt)<=LAND_SAFE*safe+_xb_touch_margin+.00001:
+		super._land(minf(LAND_SAFE-.0001,vn/safe),minf(LAND_SAFE-.0001,hurt/safe))
 		return
 	super._land(vn/safe,hurt/safe)
 

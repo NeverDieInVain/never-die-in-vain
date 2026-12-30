@@ -1419,7 +1419,7 @@ func _evac_panel(f: Font, w: float, blink: bool) -> void:
 	var segs := [[int(e.get("saved", 0)), CYAN, ""], [int(e.get("road", 0)), AMBER, "ABOARD" if sea else "ON THE ROAD"],
 		[int(e.get("waiting", 0)), Color(0.85, 0.85, 0.8, 0.8), "ON THE QUAY" if sea else "WAITING"],
 		[int(e.get("in_town", 0)), Color(0.55, 0.55, 0.55, 0.9), "IN TOWN"], [int(e.get("dead", 0)), RED, "KILLED"],
-		[int(e.get("left", 0)), EVAC_LEFT_COL, "LEFT BEHIND"]]
+		[int(e.get("left", 0)), CYAN_DIM if e.get("held", false) else EVAC_LEFT_COL, "SAFE" if e.get("held", false) else "LEFT BEHIND"]]  # (held: Evac.held, the wall still up)
 	var bar := Rect2(r.position + Vector2(10, 24), Vector2(r.size.x - 20, 10))
 	_ci.draw_rect(bar, Color(0, 0, 0, 0.5))
 	var x := bar.position.x
@@ -1458,7 +1458,7 @@ func _evac_ledger(f: Font, x: float, y: float) -> float:
 	_ci.draw_rect(bar, Color(0, 0, 0, 0.6))
 	# (#20 2026-11-28: the rest of the total by the bar's own colours, in its order; they add up to it with the evacuated)
 	var segs := [[saved, CYAN, ""], [int(e.get("road", 0)), AMBER, "STILL ON THE ROAD OUT, NOT YET SAFE"], [int(e.get("dead", 0)), RED, "KILLED"],
-		[int(e.get("left", 0)), EVAC_LEFT_COL, "LEFT BEHIND"]]
+		[int(e.get("left", 0)), EVAC_LEFT_COL, "LEFT BEHIND"], [int(e.get("held", 0)), CYAN_DIM, "SAFE BEHIND THE WALL"]]
 	var bx := bar.position.x
 	for sg in segs:
 		var bw := bar.size.x * float(sg[0]) / float(total)

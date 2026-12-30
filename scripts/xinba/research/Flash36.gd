@@ -179,7 +179,7 @@ func local(w,slot:String,i:int,level:int):
 	if is_instance_valid(w.fx) and w.fx._lights.size()>j:light(w.fx._lights[j],level)
 	if is_instance_valid(w.cockpit):light(w.cockpit._gun_light,level)
 	# Never modify w.model. The external model shares the native world layer.
-	if rack and is_instance_valid(w.fp) and w.fp.pintles.size()>i and is_instance_valid(w.fp.pintles[i]):
+	if rack and is_instance_valid(w.fp) and w.fp.pintles.size()>i and w.fp.pintles[i] is Node3D and is_instance_valid(w.fp.pintles[i]):
 		paint(w.fp.pintles[i].get_node_or_null("gun/barrel/flash"),level)
 
 func inner(w,i:int,slug:=false):

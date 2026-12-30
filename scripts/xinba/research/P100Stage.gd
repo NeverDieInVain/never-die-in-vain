@@ -25,7 +25,34 @@ func _drop(r,side:int,root:Node3D)->void:
 	var v:Vector3=sc.player.vel+pose.basis.orthonormalized()*Vector3(side_x*5.3,3.7,6.1)
 	debris.append([pivot,pivot.position,v,pivot.basis,side_x])
 
-func _deploy(r)->void:
+# A service or an editor refit rebuilds the model and the stock launcher.
+# Weapons lasts for the sortie. Compare native respawn counts on mount only.
+func on_mount(r)->void:
+	var post=preload("res://scripts/op_respawn.gd").live
+	if not is_instance_valid(post):return
+	var prior:Array=r.w.get_meta(&"xb_t4_rack",[])
+	r.w.set_meta(&"xb_t4_rack",[post.respawned,r])
+	if prior.size()!=2 or prior[0]!=post.respawned:return
+	var old=prior[1]
+	if not is_instance_valid(old) or old.p100==null:return
+	if old.p100.detached:
+		_deploy(r,true)
+		if not detached:
+			r.left=0
+			r._load(false)
+			return
+	r.left=old.left
+	r._used=old._used.duplicate()
+	r._next=old._next
+	for side in r._cells.size():
+		for i in r._cells[side].size():
+			var cell=r._cells[side][i]
+			if is_instance_valid(cell):cell.visible=i>=r._used[side]
+	if not detached:
+		if r.left==0:r.fired_at=r.clock
+		r.xb_draw()
+
+func _deploy(r,restoring:=false)->void:
 	if r.nodes.size()!=2:return
 	var spec:Dictionary=load("res://scripts/equipment.gd").rack("pod16")
 	if spec.is_empty() or spec.get("pj")==null:return
@@ -33,7 +60,12 @@ func _deploy(r)->void:
 		if not is_instance_valid(root):return
 	for side in 2:
 		var root:Node3D=r.nodes[side]
-		_drop(r,side,root)
+		if restoring:
+			var pad=root.get_meta("r77_pad",null)
+			if is_instance_valid(pad):
+				var removed=Parts.jettison(pad)
+				if is_instance_valid(removed):removed.free()
+		else:_drop(r,side,root)
 		var cells:Array[Node3D]=[]
 		for j in PER:
 			var cell:=root.get_node_or_null("Missile"+str(j+1)) as Node3D

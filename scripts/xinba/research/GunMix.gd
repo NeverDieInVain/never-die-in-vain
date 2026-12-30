@@ -11,23 +11,33 @@ var trace:=false
 var shots:Dictionary={}
 var _path_keys:Dictionary={}
 
-# 0.7.11 uses 0 dB inside and +6 dB outside on this bus. Put the
-# difference after its native filters. Never overwrite a volume slider,
-# a randomized gun sample, a sibling bus, or another effect.
-const _GUN_BUS := &"OwnGun"
-const _EXTERIOR_DB := 6.0
-var _boost:AudioEffectAmplify
+# OwnGunL/R feed OwnGun. Correct their parent once. The native rifle mix
+# also adds radio and kill attenuation to that bus, so its live fader is
+# not an indicator of which camera profile is active.
+const _OWN_PROFILE=preload("res://scripts/rifle_fx.gd")
+const _OTHER_PROFILE=preload("res://scripts/gun_audio.gd")
 var _source:WeakRef
+var _amps:Dictionary={}
+var _camera_bits:=-1
+var _verify_at:=-1
+var _bus_count:=-1
 
-func _release_seat()->void:
-	if not _boost:return
-	var bus:=AudioServer.get_bus_index(_GUN_BUS)
+func _remove_gain(key:StringName)->void:
+	var effect=_amps.get(key)
+	if effect==null:return
+	var bus:=AudioServer.get_bus_index(key)
 	if bus>=0:
 		for n in AudioServer.get_bus_effect_count(bus):
-			if AudioServer.get_bus_effect(bus,n)==_boost:
+			if AudioServer.get_bus_effect(bus,n)==effect:
 				AudioServer.remove_bus_effect(bus,n)
 				break
-	_boost=null
+	_amps.erase(key)
+
+func _release_seat()->void:
+	for key in _amps.keys():_remove_gain(key)
+	_camera_bits=-1
+	_verify_at=-1
+	_bus_count=-1
 
 func _unbind()->void:
 	_release_seat()
@@ -36,31 +46,47 @@ func _unbind()->void:
 		old.tree_exiting.disconnect(_unbind)
 	_source=null
 
+func _camera_gain(key:StringName,db:float)->void:
+	if is_zero_approx(db):
+		_remove_gain(key)
+		return
+	var bus:=AudioServer.get_bus_index(key)
+	if bus<0:return
+	var effect:AudioEffectAmplify=_amps.get(key)
+	if effect!=null:
+		for n in AudioServer.get_bus_effect_count(bus):
+			if AudioServer.get_bus_effect(bus,n)==effect:return
+	else:
+		effect=AudioEffectAmplify.new()
+		effect.volume_db=db
+		_amps[key]=effect
+	# Keep filter, EQ, panning, limiter, sample and user gains in place.
+	AudioServer.add_bus_effect(bus,effect)
+
 func _seat(sc)->void:
 	var w=_source.get_ref() if _source else null
 	if not is_instance_valid(w) or not w.is_inside_tree():return
-	if w.get_tree().current_scene!=sc or sc.get("weapons")!=w:return
-	var pilot=sc.get("player")
-	var spectator=sc.get("spectate")
-	var chase=sc.get("chase_view")
-	var outside:bool=sc.get("chase")!=false or (is_instance_valid(chase) and chase.visible)
-	var watching:bool=is_instance_valid(spectator) and spectator.active
-	if outside or watching or not is_instance_valid(pilot) or not pilot.alive or pilot.phase!="mech":
-		_release_seat()
+	if not is_instance_valid(sc) or w.get_tree().current_scene!=sc or sc.get("weapons")!=w:
+		if not _amps.is_empty():_release_seat()
 		return
-	var bus:=AudioServer.get_bus_index(_GUN_BUS)
-	if bus<0:return
-	# Camera state and the native bus may switch on different ticks.
-	if not is_zero_approx(AudioServer.get_bus_volume_db(bus)):
-		_release_seat()
-		return
-	if _boost:
-		# Settings changes can rebuild the audio layout without a new TSF.
-		for n in AudioServer.get_bus_effect_count(bus):
-			if AudioServer.get_bus_effect(bus,n)==_boost:return
-	_boost=AudioEffectAmplify.new()
-	_boost.volume_db=_EXTERIOR_DB
-	AudioServer.add_bus_effect(bus,_boost)
+	var game=w.get_node_or_null("/root/Game")
+	var other=game.get("gun_audio") if is_instance_valid(game) else null
+	var own_in:bool=is_instance_valid(w.fx) and w.fx.inside and w.fx._space_set
+	var others_in:bool=is_instance_valid(other) and other.inside
+	var bits:=int(own_in)+2*int(others_in)
+	var tick:=Engine.get_physics_frames()
+	# A layout can be rebuilt during a sortie. Check by resource identity.
+	if bits==_camera_bits and AudioServer.bus_count==_bus_count and tick<_verify_at:return
+	_camera_bits=bits
+	_verify_at=tick+30
+	_bus_count=AudioServer.bus_count
+	var own:float=_OWN_PROFILE.SPACE[false][1]-_OWN_PROFILE.SPACE[true][1] if own_in else 0.
+	var world:float=_OTHER_PROFILE.OUTSIDE_DB-_OTHER_PROFILE.SEAT_DB if others_in else 0.
+	_camera_gain(&"OwnGun",own)
+	for i in _OTHER_PROFILE.BUSES:_camera_gain("Guns%d"%i,world)
+	for i in _OTHER_PROFILE.EMP_VOICES:_camera_gain("GunsE%d"%i,world)
+	_camera_gain(&"GunsMany",world)
+
 
 func bind(w:Node)->void:
 	_unbind()

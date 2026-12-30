@@ -130,6 +130,8 @@ var _hit_log_t := 0
 var _sp_a := PackedVector3Array()  # the span's towers (bases)
 var _sp_b := PackedVector3Array()
 var _sp_next := PackedInt64Array()  # (strike: not again before, ms)
+var _sp_down := PackedByteArray()  # 1: its wires torn off (cut_wires)
+var _sp_mm := {}  # span -> [its wires' MultiMesh, its instance]
 var _dgrid := {}  # decks the vehicles drive on
 var _dk_c := PackedVector2Array()
 var _dk_h := PackedVector2Array()
@@ -807,6 +809,7 @@ func _span(a: Vector3, b: Vector3) -> void:
 	_sp_a.append(a)
 	_sp_b.append(b)
 	_sp_next.append(0)
+	_sp_down.append(0)
 	var a2 := Vector2(a.x, a.z)
 	var b2 := Vector2(b.x, b.z)
 	var n := maxi(1, ceili(a2.distance_to(b2) / 25.0))
@@ -925,7 +928,7 @@ func obstacle_top(from: Vector3, d: Vector3, ahead: float, lateral: float) -> fl
 					top = c.y + h.y
 				else:
 					var k := -1 - id
-					if seen.has(k):
+					if seen.has(k) or _sp_down[k] != 0:
 						continue
 					seen[k] = true
 					var a3 := _sp_a[k]
@@ -966,11 +969,11 @@ func deck_y(x: float, z: float, ground: float) -> float:
 	return ground
 
 
-## The player's machine flying into a power line's wires (main._prop_strikes): nothing breaks and
-## nothing stops it dead (that's the pylons: hard, Props.collide), the wires whip across it. Damage
-## as a tree strike of a heavy tree (main's STRIKE_* rules: the closing speed across the wires), to
-## the parts at the wires' height: under the bundle the torso and arms, over it the legs. Once per
-## span per 1.5 s. Only the local machine (each machine handles its own pilot): nothing is sent.
+## The player's machine flying into a power line's wires (main._prop_strikes): it tears the whole span off its pylons
+## (cut_wires, on every machine) and flies on, with a knock and a scrape: light damage, never the last of a part (the
+## Developer 2026-12-29: "id just have it rip the wires off or something with a sound effect, light damage maybe"; it was a
+## heavy tree's strike, both legs at full speed). The parts at the wires' height: under the bundle the torso and arms, over
+## it the legs. The pylons are as hard as ever (Props.collide). Only the local machine: the others are sent the cut span.
 func strike(m, pl) -> void:
 	if _sp_a.is_empty() or pl == null or not pl.alive or pl.downed:
 		return
@@ -990,7 +993,7 @@ func strike(m, pl) -> void:
 				if id >= 0:
 					continue
 				var k := -1 - id
-				if _sp_next[k] > now:
+				if _sp_down[k] != 0 or _sp_next[k] > now:
 					continue
 				var a2 := Vector2(_sp_a[k].x, _sp_a[k].z)
 				var b2 := Vector2(_sp_b[k].x, _sp_b[k].z)
@@ -1004,46 +1007,94 @@ func strike(m, pl) -> void:
 				if pos.y > hi or pos.y + top < lo:
 					continue
 				_sp_next[k] = now + 1500
-				_cable_hit(m, pl, a2, b2, lo, hi, top)
+				_cable_hit(m, pl, u, a2, b2, lo, hi, top)
 				return
 
 
-func _cable_hit(m, pl, a2: Vector2, b2: Vector2, lo: float, hi: float, top: float) -> void:
+const WIRE_DMG := 10.0  # total damage at main's STRIKE_FULL closing speed and over (nothing under STRIKE_SAFE)
+const WIRE_BIT := 1 << 30  # a torn span among the broken props' codes (Net.send_prop_break): this, and where it was cut (x, z in 2 m
+# steps, 15 bits each: a place, not the span's number, which two machines needn't agree on)
+const WIRE_HEAR := 1500.0
+
+
+func _cable_hit(m, pl, u: float, a2: Vector2, b2: Vector2, lo: float, hi: float, top: float) -> void:
 	var hv := Vector3(pl.vel.x, 0.0, pl.vel.z)
 	var sd := (b2 - a2).normalized()
 	var nrm := Vector3(-sd.y, 0.0, sd.x)
 	var v := maxf(maxf(absf(hv.dot(nrm)), hv.length() * 0.35), absf(float(pl.vel.y)) * 0.8)
-	var k := clampf((v - float(m.STRIKE_SAFE)) / (float(m.STRIKE_FULL) - float(m.STRIKE_SAFE)), 0.0, 1.4)
-	var mass := 0.75
-	var keep := 1.0 - 0.12 * minf(k, 1.0)
+	var k := clampf((v - float(m.STRIKE_SAFE)) / (float(m.STRIKE_FULL) - float(m.STRIKE_SAFE)), 0.0, 1.0)
+	var keep := 1.0 - 0.05 * k
 	pl.vel.x *= keep
 	pl.vel.z *= keep
-	var dmg := 0.0
+	pl.jolt.emit(0.25 + 0.35 * k)
+	if m.cockpit != null:
+		m.cockpit.trauma = maxf(m.cockpit.trauma, 0.25 + 0.3 * k)
+	var cut_at := a2.lerp(b2, u)
+	var code := WIRE_BIT | (((roundi(cut_at.x * 0.5) + 16384) & 32767) << 15) | ((roundi(cut_at.y * 0.5) + 16384) & 32767)
+	cut_wires(code)
+	Net.send_prop_break(code)
+	var pos: Vector3 = pl.pos
+	if Game.gore != null:
+		for i in 14:
+			Game.gore.spark(pos + Vector3(randf_range(-3, 3), clampf((lo + hi) * 0.5 - pos.y, 1.0, top) + randf_range(-2, 2), randf_range(-3, 3)),
+				hv * 0.5 + Vector3(randf_range(-14, 14), randf_range(-4, 14), randf_range(-14, 14)))
+	var dmg := WIRE_DMG * k
 	var hit := []
-	if k <= 0.0:
-		pl.jolt.emit(0.25)
-	else:
-		dmg = float(m.STRIKE_DMG) * pow(k, 1.3) * mass
+	if dmg > 0.0:
 		var right: Vector3 = pl.flat_right()
 		var s := "r" if right.dot(nrm) > 0.0 else "l"
 		var o := "l" if s == "r" else "r"
-		var pos: Vector3 = pl.pos
 		var mid := (lo + hi) * 0.5
 		if pos.y + top * 0.4 > mid:
-			hit = [[s + "_leg", 0.5], [o + "_leg", 0.35], [s + "_jump", 0.15]]  # skimming over: the wires take the legs
+			hit = [[s + "_leg", 0.5], [o + "_leg", 0.35], [s + "_jump", 0.15]]
 		elif pos.y + top * 0.85 < lo + 2.0:
-			hit = [["torso", 0.45], [s + "_arm", 0.3], [o + "_arm", 0.25]]  # under them: across the chest and the arms
+			hit = [["torso", 0.45], [s + "_arm", 0.3], [o + "_arm", 0.25]]
 		else:
-			hit = [[s + "_leg", 0.3], [s + "_jump", 0.35], ["torso", 0.35]]  # into the bundle
-		pl.jolt.emit(clampf(0.35 + k * mass, 0.35, 1.3))
-		if m.cockpit != null:
-			m.cockpit.trauma = maxf(m.cockpit.trauma, 0.4 + 0.6 * minf(k, 1.0))
-		if m.sfx != null:
-			m.sfx.play("metal_twist", lerpf(-4.0, 3.0, minf(k, 1.0)), 0.08)
+			hit = [[s + "_leg", 0.3], [s + "_jump", 0.35], ["torso", 0.35]]
 		for h in hit:
-			pl.take_damage(h[0], dmg * float(h[1]), "CABLE STRIKE")
+			var d := minf(dmg * float(h[1]), float(pl.parts.get(h[0], 0.0)) - 1.0)
+			if d > 0.0:
+				pl.take_damage(h[0], d, "CABLE STRIKE")
 	if _log or String(m.shots_dir) != "":
-		LogBatch.out("STRIKE cables at %.0f km/h (closing %.0f) k=%.2f dmg=%.0f %s alive=%s" % [hv.length() * 3.6, v * 3.6, k, dmg, str(hit), pl.alive])
+		LogBatch.out("STRIKE cables at %.0f km/h (closing %.0f) k=%.2f dmg=%.1f %s alive=%s" % [hv.length() * 3.6, v * 3.6, k, dmg, str(hit), pl.alive])
+
+
+## The span of `code` (WIRE_BIT) torn off its pylons: here by the player's machine, or by another player's from the network.
+## at_rest: down already, for a pilot who joins later (JoinRun). false: no such span, or down before.
+func cut_wires(code: int, at_rest := false) -> bool:
+	var q := Vector2(((code >> 15) & 32767) - 16384, (code & 32767) - 16384) * 2.0
+	var k := -1
+	var near := 6.0
+	for i in _sp_a.size():
+		var off := _seg_dist(q, Vector2(_sp_a[i].x, _sp_a[i].z), Vector2(_sp_b[i].x, _sp_b[i].z))
+		if off < near:
+			near = off
+			k = i
+	if k < 0 or _sp_down[k] != 0:
+		return false
+	_sp_down[k] = 1
+	LogBatch.out("WIRES span %d of %d torn off at (%.0f, %.0f)%s" % [k, _sp_a.size(), q.x, q.y, " (before this pilot joined)" if at_rest else ""])
+	if JoinRun.host_live != null:
+		JoinRun.host_live.wires(code)
+	var a := _sp_a[k]
+	var b := _sp_b[k]
+	var u := clampf(_seg_u(q, Vector2(a.x, a.z), Vector2(b.x, b.z)), 0.02, 0.98)
+	if _sp_mm.has(k):
+		var mm: MultiMesh = _sp_mm[k][0]
+		mm.set_instance_transform(_sp_mm[k][1], Transform3D(Basis().scaled(Vector3.ONE * 0.0001), a))
+		mm.reset_instance_physics_interpolation(_sp_mm[k][1])
+	var wf := WireFall.new()
+	wf.material_override = PropDetail.vc("metal", 2.0)
+	wf.visibility_range_end = CABLE_FAR
+	add_child(wf)
+	wf.setup(_wire_list(), a, b, u, at_rest)
+	if not at_rest and Game.sfx != null and Game.player != null:
+		var at := a.lerp(b, u)
+		at.y = _span_y(k, u, false)
+		var d := (Game.player.pos as Vector3).distance_to(at)
+		if d < WIRE_HEAR:
+			Game.sfx.play("wire_snap", 0.0, 0.08, 0.0 if d < 40.0 else d)
+	return true
 
 
 # --- drawing -----------------------------------------------------------------------------
@@ -1086,7 +1137,9 @@ func _flush() -> void:
 
 
 ## MultiMeshes of one mesh, one per chunk (2 km unless said) of the instances.
-func _mm_chunks(mesh: Mesh, xfs: Array, mat: Material, begin: float, end: float, customs: Array = [], chunk := CHUNK) -> void:
+func _mm_chunks(mesh: Mesh, xfs: Array, mat: Material, begin: float, end: float, customs: Array = [], chunk := CHUNK) -> Array:
+	var where := []  # each transform's [MultiMesh, instance]
+	where.resize(xfs.size())
 	var groups := {}
 	for i in xfs.size():
 		var o: Vector3 = (xfs[i] as Transform3D).origin
@@ -1108,6 +1161,7 @@ func _mm_chunks(mesh: Mesh, xfs: Array, mat: Material, begin: float, end: float,
 		for n in idx.size():
 			var xf: Transform3D = xfs[idx[n]]
 			mm.set_instance_transform(n, xf)
+			where[idx[n]] = [mm, n]
 			if not customs.is_empty():
 				mm.set_instance_custom_data(n, customs[idx[n]])
 			bb = (xf * ma) if n == 0 else bb.merge(xf * ma)
@@ -1125,6 +1179,7 @@ func _mm_chunks(mesh: Mesh, xfs: Array, mat: Material, begin: float, end: float,
 		add_child(mmi)
 		n_meshes += 1
 		n_tris += mesh.get_faces().size() / 3 * idx.size()
+	return where
 
 
 ## A box along a to b (its top-centre line, ground points with heights), w wide, from `bot` to `top`
@@ -2250,6 +2305,7 @@ func _build_power(tw: Array) -> void:
 		_cable = _cable_mesh()
 	var xfs: Array = []
 	var cxf: Array = []
+	var sp0 := _sp_a.size()
 	for i in tw.size():
 		var t: Vector3 = tw[i]
 		var din := Vector2.ZERO
@@ -2285,7 +2341,9 @@ func _build_power(tw: Array) -> void:
 	var metal := PropDetail.vc("metal", 2.0)
 	_mm_chunks(_tower_near, xfs, metal, 0.0, PY_NEAR)
 	_mm_chunks(_tower_far, xfs, metal, PY_NEAR, PY_FAR, [], 6000.0)
-	_mm_chunks(_cable, cxf, metal, 0.0, CABLE_FAR, [], 3000.0)
+	var where := _mm_chunks(_cable, cxf, metal, 0.0, CABLE_FAR, [], 3000.0)
+	for i in where.size():
+		_sp_mm[sp0 + i] = where[i]
 
 
 ## A substation beyond a line's last pylon (or beside it): a gravel yard behind a fence, the
@@ -2393,6 +2451,17 @@ static func _py_w(y: float) -> float:
 	return lerpf(1.6, 1.1, (y - 34.0) / (PY_H - 34.0))
 
 
+## A span's wires: [x across, y at the pylon, sag, half width] each.
+static func _wire_list() -> Array:
+	var wires := []
+	for arm in PY_ARMS:
+		for sg: float in [-1.0, 1.0]:
+			wires.append([sg * float(arm[1]), float(arm[0]) - PY_DROP - 0.2, PY_SAG, 0.16])
+	for sg: float in [-1.0, 1.0]:
+		wires.append([sg * PY_EARTH, PY_H, 7.0, 0.1])
+	return wires
+
+
 ## One span's wires (local: from the near pylon's base at the origin, the instance's z column the
 ## whole span to the far one's base, x across): six conductors off the arms' insulators, two earth
 ## wires off the peak, each a cross of two ribbons so it reads from any side.
@@ -2400,12 +2469,7 @@ func _cable_mesh() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var col := Color(0.12, 0.12, 0.12)
-	var wires := []
-	for arm in PY_ARMS:
-		for sg: float in [-1.0, 1.0]:
-			wires.append([sg * float(arm[1]), float(arm[0]) - PY_DROP - 0.2, PY_SAG, 0.16])
-	for sg: float in [-1.0, 1.0]:
-		wires.append([sg * PY_EARTH, PY_H, 7.0, 0.1])
+	var wires := _wire_list()
 	var segs := 10
 	for wv in wires:
 		var x: float = wv[0]

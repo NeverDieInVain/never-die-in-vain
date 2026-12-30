@@ -1,5 +1,6 @@
 extends RefCounted
 ## Each installed gun uses a normal 87-P pylon. The choice of variant is saved per TSF.
+const XT := preload("res://scripts/xinba/xinba_text.gd")
 var host
 var launch_cue
 var pods
@@ -113,7 +114,7 @@ func _translate_rack(ed)->void:
 		var t:Array=titles[key]
 		var text:String=t[en+2]
 		row.e.name=t[en]
-		row.shown=t[en]
+		row.shown=XT.shown(t[en],en==1)
 		row.e.about=text
 		row.tile.tooltip_text=text
 		var extra:=str(row.e.also)
@@ -136,7 +137,7 @@ func _current_tag(picker,row:Dictionary,en:int)->void:
 	var tag=row.get("tx",{}).get("tag")
 	if tag is TextLine:
 		var font:Font=row.tile.get_theme_font("font")
-		var txt:=_t("已装备","FITTED")
+		var txt:=XT.shown(_t("已装备","FITTED"),en==1)
 		var size:=10
 		while size>7 and font.get_string_size(txt,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x>32.:size-=1
 		tag.clear()
@@ -144,7 +145,7 @@ func _current_tag(picker,row:Dictionary,en:int)->void:
 		row.tile.queue_redraw()
 
 func _rack_label(label,value:String)->void:
-	label.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
+	label.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_ALWAYS if Lang.on and host.account.data.en and not Lang.code.begins_with("zh") else Node.AUTO_TRANSLATE_MODE_DISABLED
 	label.text=value
 
 const Hatch=preload("res://scripts/xinba/research/Hatch.gd")

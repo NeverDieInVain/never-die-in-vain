@@ -48,10 +48,10 @@ func _on() -> void:
 			var same: bool = not got.is_empty() and got["cost"].size() == nd["cost"].size() and nd["cost"].keys().all(func(c): return int(got["cost"].get(c, -1)) == int(nd["cost"][c]))
 			if not same or got["requires"] != nd["requires"] or not String(got["broken"]) in ["", "xb_rank"]:
 				wrong.append("%s %s" % [nd["id"], got])
-	check(n == 65 and wrong.is_empty(), "65 nodes, each with his price and what it needs: %d, wrong %s" % [n, wrong])
+	check(n == 66 and wrong.is_empty(), "66 nodes, each with his price and what it needs: %d, wrong %s" % [n, wrong])
 	# every machine: registered, its model read, its stats his
 	var ids := Array(DirAccess.get_directories_at(TOP + "tsf"))
-	check(ids.size() == 45, "45 machine folders: %d" % ids.size())
+	check(ids.size() == 46, "46 machine folders: %d" % ids.size())
 	var bad: Array = []
 	for id: String in ids:
 		if not FileAccess.file_exists(TOP + "tsf/%s/tsf.json" % id):
@@ -76,7 +76,7 @@ func _on() -> void:
 				figures += 1
 				if absf(float(got.get(k, -99)) - float(r[b][k])) > 0.00001:
 					bad.append("%s %s %s: %s, his %s" % [r["id"], b, k, got.get(k), r[b][k]])
-	check(want.size() == 49 and bad.is_empty(), "49 machines, %d armour, movement and drag figures as in his mod: %s" % [figures, bad])
+	check(want.size() == 50 and bad.is_empty(), "50 machines, %d armour, movement and drag figures as in his mod: %s" % [figures, bad])
 	# every gun and rack
 	bad = []
 	for f in DirAccess.get_files_at(TOP + "data/equipment/guns"):

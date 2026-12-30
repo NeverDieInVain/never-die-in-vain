@@ -2750,7 +2750,8 @@ func _nx_d_hit(id: int, p, pos: Vector3, yaw: float, v: float, top: float, along
 	if _spire_hides(pos, p.sim_pos):
 		_cd[id] = 0.5
 		return
-	if absf((p.sim_pos as Vector3).y - pos.y) > float(info["h"]) + 1.0:
+	var lift := PilotMech.HOVER_HEIGHT * 1.5 * float(p.mech_hover) + float(p.mech_lift) if p.get("mech_lift") != null else 0.0  # (an A-10 up on its units: its height's only drawn, its sim_pos on the ground; a player 2026-12-27, NDIV-8Q)
+	if absf((p.sim_pos as Vector3).y + lift - pos.y) > float(info["h"]) + 1.0:
 		if _dlog:
 			LogBatch.out("DESTROYER contact slot %d: %.0f m over it, out of reach" % [p.slot, (p.sim_pos as Vector3).y - pos.y])
 		_cd[id] = 0.5  # (not asked again every frame while it butts the wall under it)

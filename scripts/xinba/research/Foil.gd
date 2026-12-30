@@ -1,6 +1,7 @@
 extends Control
 ## T50-1: only expose charges through NDIV's own chaff magazine. The native
 ## chaff action, deploy(), replication and all cloud effects stay untouched.
+const XT := preload("res://scripts/xinba/xinba_text.gd")
 const CAPACITY:=5
 const INTERVAL:=1.0
 var pilot
@@ -87,6 +88,7 @@ func _draw()->void:
 	elif cooldown>0.:
 		text+="   %.1f s"%(ceili(cooldown*10.)*.1)
 		color=Color("ffb65c")
+	text=XT.shown(text,en)
 	draw_rect(b,Color("061722bf"))
 	draw_rect(Rect2(b.position,Vector2(b.size.x*remaining/CAPACITY,2.*u)),color)
 	draw_string(pilot.board.bold,b.position+Vector2(0,21)*u,text,HORIZONTAL_ALIGNMENT_CENTER,b.size.x,roundi(16*u),color)

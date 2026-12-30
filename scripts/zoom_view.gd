@@ -84,6 +84,7 @@ var _basis := Basis()
 var _clock := 0.0
 var _level_at := 0.0  # (_clock) when the pilot's own level last changed: press()'s dwell
 var _was_on := false
+var _snow: ColorRect  # (the damaged head sensor's static over the inset: update)
 var shown := false  # the inset is up this frame (tests, prof)
 var _prof := "--prof" in OS.get_cmdline_user_args()
 var _zlog := "--zoomlog" in OS.get_cmdline_user_args()  # (tests: the slaved feed's force / Z lines)
@@ -119,6 +120,13 @@ func setup(main, world: World3D, layer: CanvasLayer) -> void:
 	tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tex.visible = false
 	add_child(tex)
+	_snow = ColorRect.new()
+	_snow.material = ShaderMaterial.new()
+	(_snow.material as ShaderMaterial).shader = load("res://shaders/zoom_static.gdshader")
+	_snow.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_snow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_snow.visible = false
+	tex.add_child(_snow)
 	_over = Control.new()
 	_over.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_over.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -479,6 +487,10 @@ func update(dt: float) -> void:
 	var r := inset_rect()
 	tex.position = r.position
 	tex.size = r.size
+	var st: float = c.static_amount if c != null and not chase_z else 0.0  # (the same head sensor as the main view: its static too; a chase view has none. A player on 0.7.12, NDIV-7Y)
+	_snow.visible = st > 0.001
+	if _snow.visible:
+		(_snow.material as ShaderMaterial).set_shader_parameter(&"amount", st)
 	if _atest:
 		_aim_test()
 	_over.queue_redraw()

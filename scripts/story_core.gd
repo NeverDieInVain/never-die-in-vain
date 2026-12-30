@@ -399,6 +399,12 @@ func _advisory_tick() -> void:
 func _start_end() -> void:
 	if not _the_end.is_empty() or not p.alive:
 		return
+	if _sd_armed and Game.last_resort != null and Game.last_resort.sd_t > 0.0:
+		# (his own countdown's already running: the blast is the end. Begun over it, the end's no_death swallowed the blast
+		# and then waited for it for good: a player 2026-12-29, NDIV-9G, K at 3.8 s before down_b's "the_end")
+		if _log:
+			LogBatch.out("STORY %.1f the end waits for the self-destruct (%.1f s to go)" % [m.mission_t, Game.last_resort.sd_t])
+		return
 	_the_end = {"t": 0.0, "stage": 1, "reg": radio.t}
 	# (K stays his to the last: armed while they're at the hatch, the end holds the hull for the
 	# blast: _end_tick. The Developer: "I should be allowed to self destruct at any point".)

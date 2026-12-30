@@ -13,6 +13,7 @@ class InnerView extends Node3D:
 	var sources := [null, null]
 	var bodies := [null, null]
 	var racks := [{}, {}]
+	var lay := [Vector2.ZERO, Vector2.ZERO]
 	var previous_sweep
 	var previous_forward
 	var stamp := -1
@@ -24,27 +25,34 @@ class InnerView extends Node3D:
 		sources[i] = null
 		bodies[i] = null
 		racks[i] = {}
+		lay[i] = Vector2.ZERO
 
-	# The articulated donor is hidden with the pilot's exterior. Only mirror
-	# its geometry, in the same local grip frame as the cockpit weapon.
-	func sync_rack(i:int, gun:Node3D, rig:Dictionary) -> void:
-		var ref:Node3D = rig.gear[i] if rig.has("gear") else null
+	# Sample the open linkage once per donor. Its exterior fold runs on
+	# another clock; replaying it on the FP rail would fold the braces twice.
+	func sync_rack(i:int, gun:Node3D, rig:Dictionary, carriage:Transform3D) -> void:
+		var ref = rig.gear[i] if rig.has("gear") else null
 		var rack:Dictionary = racks[i]
-		if not rack.is_empty() and (not is_instance_valid(ref) or rack.ref != ref):
-			rack.root.free()
+		if not rack.is_empty() and (not is_instance_valid(ref) or not is_instance_valid(rack.ref) or rack.ref != ref):
+			if is_instance_valid(rack.root):
+				rack.root.free()
 			rack.clear()
-		if not is_instance_valid(ref) or not ref.is_inside_tree():
+		if not is_instance_valid(ref) or not ref.is_inside_tree() or ref.is_queued_for_deletion():
 			return
 		if rack.is_empty():
-			var base:Node3D = rig.parts[i].base
+			if actor.pintles_deployed() < .999:
+				return
+			var base = rig.parts[i].base
+			if not is_instance_valid(base) or not base.is_inside_tree():
+				return
+			var to_grip:Transform3D = ref.global_transform.affine_inverse()
 			var root := Node3D.new()
 			root.name = "HighMount"
 			gun.add_child(root)
-			var parts := []
-			var links := base.find_children("*", "MeshInstance3D", true, false)
-			links.append_array(rig.braces[i])
+			var links:Array = base.find_children("*", "MeshInstance3D", true, false)
+			# The long braces bridge to the external torso. Only the short
+			# linkage belongs on the cockpit rail, which has no torso anchor.
 			for src in links:
-				if ref.is_ancestor_of(src) or src.mesh == null:
+				if not is_instance_valid(src) or ref.is_ancestor_of(src) or src.mesh == null:
 					continue
 				var part := MeshInstance3D.new()
 				if not src.name.begins_with("@"):
@@ -53,17 +61,13 @@ class InnerView extends Node3D:
 				part.material_override = src.material_override
 				part.layers = 2
 				part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				part.visible = src.visible
+				part.transform = to_grip * src.global_transform
 				root.add_child(part)
-				parts.append([src, part])
 			rack.ref = ref
 			rack.root = root
-			rack.parts = parts
-		var to_grip := ref.global_transform.affine_inverse()
-		for pair in rack.parts:
-			var src:MeshInstance3D = pair[0]
-			var part:MeshInstance3D = pair[1]
-			part.visible = src.visible
-			part.transform = to_grip * src.global_transform
+		# Share the gun's lifetime and visibility, never its tracking rotation.
+		rack.root.transform = gun.transform.affine_inverse() * carriage
 
 	func bind_gun(i:int, source:Node3D) -> void:
 		clear_slot(i)
@@ -103,31 +107,28 @@ class InnerView extends Node3D:
 		var peer := yoke.get_node_or_null(^"pylon_t87") as Node3D
 		return peer if is_instance_valid(peer) and peer.is_visible_in_tree() else null
 
-	func pose(fp, i:int, source:Node3D, peer:Node3D, progress:float, tracking:bool) -> Transform3D:
-		var inv:Transform3D = fp.global_transform.affine_inverse()
-		# Follow the first-person carriage through walk, aim and recoil. Using
-		# the torso as a second parent here doubles the walking oscillation.
-		var seat := Transform3D(Basis(Vector3.BACK, PI), Vector3(-1.90 if i == 0 else 1.90, 3.666, -5.435))
-		if is_instance_valid(peer):
-			seat = inv * peer.global_transform
-			seat.origin.x /= 3.0
-			if not tracking or progress < .99:
-				return seat
-		# Each AUTO arm can track a different target. Preserve the seat's
-		# roll convention on a level gun, including an empty outer slot.
-		# Read the native pitch joint before the exterior yoke's grip transform.
-		var raw:Transform3D = inv * source.get_parent().global_transform
-		seat.basis = raw.basis.orthonormalized() * Basis(Vector3.BACK, PI)
-		var sweep := smoothstep(.42, .99, progress)
-		if sweep >= 1.0:
-			return seat
-		var tip:Vector3 = source.get_meta("muzzle", Vector3.ZERO)
-		var folded := raw
-		folded.basis = raw.basis.scaled(Vector3.ONE * .69)
-		folded.origin = raw * tip - folded.basis * (tip + GRIP_SHIFT)
-		return folded.interpolate_with(seat, sweep)
+	# The outer AUTO mount can travel off screen or be absent altogether.
+	# Keep one local overhead rail per AUX slot throughout deployment.
+	func rail(i:int, progress:float) -> Transform3D:
+		var grip := Vector3(-1.90 if i == 0 else 1.90, 3.666, -5.435)
+		grip.z += 6.8 * (1.0 - smoothstep(.42, 1.0, progress))
+		var fold := lerpf(45.0, 1.5, smoothstep(0.0, .55, progress))
+		return Transform3D(Basis(Vector3.RIGHT, deg_to_rad(fold)) * Basis(Vector3.BACK, PI), grip)
 
-	func _process(_dt:float) -> void:
+	func aim(fp, i:int, arm:Dictionary, tracking:bool, dt:float) -> Basis:
+		var want := Vector2.ZERO
+		var pivot = arm.get("pitch_n")
+		if tracking and is_instance_valid(pivot) and pivot.is_inside_tree():
+			# Same overhead viewing limits and damping as the native FP guns.
+			# The live AUX pivot is read only and still fires over its full arc.
+			var d:Vector3 = (fp.global_basis.orthonormalized().inverse() * -pivot.global_basis.z).normalized()
+			want.x = clampf(atan2(-d.x, -d.z), deg_to_rad(-18.0), deg_to_rad(18.0))
+			want.y = clampf(asin(clampf(d.y, -1.0, 1.0)), deg_to_rad(-20.0), deg_to_rad(20.0))
+		var angle:Vector2 = (lay[i] as Vector2).lerp(want, 1.0 - exp(-11.0 * dt))
+		lay[i] = angle
+		return Basis(Vector3.UP, angle.x) * Basis(Vector3.RIGHT, angle.y)
+
+	func _process(dt:float) -> void:
 		var fp = get_parent()
 		if not is_instance_valid(actor) or not is_instance_valid(weapons) or actor.style_id() != "t94p3" or Engine.get_process_frames() - stamp > 1:
 			if previous_sweep != null:
@@ -138,7 +139,15 @@ class InnerView extends Node3D:
 			queue_free()
 			return
 		var aux = weapons.get("aux")
-		visible = is_instance_valid(aux) and not actor.is_visible_in_tree() and fp.is_visible_in_tree()
+		# A refit replaces the model before AuxPylons.make binds its live
+		# arms. Identity is safe to check even if the old nodes are freed.
+		if actor.is_queued_for_deletion() or not is_instance_valid(aux) or not is_same(aux.arms, actor.style_state.get("aux")):
+			hide()
+			for i in 2:
+				if is_instance_valid(guns[i]):
+					clear_slot(i)
+			return
+		visible = not actor.is_visible_in_tree() and fp.is_visible_in_tree()
 		if not visible:
 			return
 		var mask := 0
@@ -148,22 +157,28 @@ class InnerView extends Node3D:
 			var i:int = arm.side
 			if i not in [0, 1] or arm.get("kind", "none") in ["none", "bare", "empty"]:
 				continue
-			var source := arm.get("yoke") as Node3D
-			if not is_instance_valid(source) or not source.is_inside_tree():
+			# Validate the untyped reference before any Node3D conversion.
+			var source = arm.get("yoke")
+			if not is_instance_valid(source) or not source.is_inside_tree() or source.is_queued_for_deletion():
+				continue
+			var base = arm.get("base")
+			if not is_instance_valid(base) or not base.is_inside_tree() or not actor.is_ancestor_of(source):
 				continue
 			mask |= 1 << i
-			if sources[i] != source or not is_instance_valid(guns[i]):
+			if not is_instance_valid(sources[i]) or sources[i] != source or not is_instance_valid(guns[i]):
 				bind_gun(i, source)
 			var gun:Node3D = guns[i]
-			var peer := outer_gun(fp, i)
-			var progress:float = actor.pintles_deployed() if is_instance_valid(peer) else arm.get("k", 0.0)
-			gun.visible = progress > .001 and source.visible and arm.base.visible
+			var progress:float = arm.get("k", 0.0)
+			gun.visible = progress > .001 and source.visible and base.visible
 			if not gun.visible:
+				lay[i] = Vector2.ZERO
 				continue
-			var tracking:bool = weapons.pintle_auto and j < aux.tgt.size() and not aux.tgt[j].is_empty()
-			gun.transform = pose(fp, i, source, peer, progress, tracking)
-			sync_rack(i, gun, rig)
+			var carriage := rail(i, progress)
+			var tracking:bool = progress >= .99 and weapons.pintle_auto and j < aux.tgt.size() and not aux.tgt[j].is_empty()
+			gun.transform = Transform3D(aim(fp, i, arm, tracking, dt) * carriage.basis, carriage.origin)
+			sync_rack(i, gun, rig, carriage)
 			if is_instance_valid(bodies[i]):
+				var peer := outer_gun(fp, i)
 				var slide := peer.get_node_or_null(^"gun") as Node3D if is_instance_valid(peer) else null
 				bodies[i].transform = slide.transform if is_instance_valid(slide) else Transform3D.IDENTITY
 		for i in 2:
@@ -180,9 +195,14 @@ func update(sc, m, w) -> void:
 		view = InnerView.new()
 		view.name = "Phase3Cockpit"
 		view.process_priority = 997
+		view.hide()
 		view.previous_sweep = fp.get("_sweep_over")
 		view.previous_forward = fp.get("_sweep_fwd")
 		fp.add_child(view)
+	elif not is_instance_valid(view.actor) or view.actor != m or view.weapons != w:
+		view.hide()
+		for i in 2:
+			view.clear_slot(i)
 	if view.previous_sweep != null:
 		fp._sweep_over = true
 	if view.previous_forward != null:

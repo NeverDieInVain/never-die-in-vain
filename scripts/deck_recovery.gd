@@ -279,14 +279,21 @@ func _physics_process(dt: float) -> void:
 				if ship.elevator_k(e) <= 0.001 and not ship.elevator_moving(e):
 					_go(b, "hangar")
 					if b["w"] == null and _done_t < 0.0:
-						_done_t = clock
-						LogBatch.out("DECK RECOVERY the player's down in the hangar at %.1f s" % clock)
-						if Net.online() and not Net.is_host():
-							Net.send_sortie_ev("deck", {})
+						_down()
 			"hangar":
 				_pose(b, _hangar_pos(b), fleet.ship_yaw(), true, dt)
 				if b["w"] == null and _done_t < 0.0:
-					_done_t = clock
+					_down()
+
+
+## The player's machine is down in the hangar, flown in or skipped there: a guest tells the host, who waits for it (_guests_down).
+## (A guest who skipped never said so: with the host dead nothing else ended the beat but its long time limit, everyone stuck on
+## the carrier. Players 2026-12-27 / 29, NDIV-8S, NDIV-9F.)
+func _down() -> void:
+	_done_t = clock
+	LogBatch.out("DECK RECOVERY the player's down in the hangar at %.1f s%s" % [clock, " (skipped)" if _skipped else ""])
+	if Net.online() and not Net.is_host():
+		Net.send_sortie_ev("deck", {})
 
 
 func _hangar_pos(b: Dictionary) -> Vector3:

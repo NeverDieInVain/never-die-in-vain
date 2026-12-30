@@ -18,6 +18,53 @@ var xb_full_knees:Dictionary={}
 var xb_scene
 const BLAST=preload("res://scripts/xinba/research/BlastParts.gd")
 
+# Main applies the native body response before the additional four-blade
+# contacts. Record only the local pilot's actual contact, before the next
+# wingman's body_push replaces push_c. Never suppress the native collision.
+var _xb_contact:Dictionary={}
+func body_push(p:Vector3,r:float,top:float,no_g:bool=false)->bool:
+	var pushed:=super.body_push(p,r,top,no_g)
+	if not pushed or not is_instance_valid(xb_scene):return pushed
+	var me=xb_scene.player
+	if not is_instance_valid(me) or me.pos!=p:return pushed
+	_xb_contact={}
+	if no_g or not me.noe or me.pivot_t<0. or absf(me.pivot_turn)<TAU-.001 or bkind(push_c)!="grappler":return pushed
+	if not is_instance_valid(xb_scene.player_model) or xb_scene.player_model.style_id()!="j20":return pushed
+	var n:=push_out.normalized()
+	var closing:float=-me.vel.dot(n)
+	if closing<=0. or xb_scene._g_skims(me,bpos(push_c),closing):return pushed
+	var yaw:=float(byaw(push_c))
+	var claw:bool=n.dot(Vector3(-sin(yaw),0.,-cos(yaw)))>xb_scene.G_CLAW_COS and not bfx(push_c,X_DN,"dn")
+	var k:float=xb_scene.CLAW_BOUNCE if claw else xb_scene.G_BOUNCE
+	_xb_contact={"frame":Engine.get_physics_frames(),"id":int(push_c.id),"n":n,"closing":closing,
+		"out":closing*k,"turn":me.pivot_count,"model":xb_scene.player_model.get_instance_id()}
+	return pushed
+
+func xb_spin_contact()->Dictionary:
+	if _xb_contact.get("frame",-1)!=Engine.get_physics_frames():return {}
+	if not is_instance_valid(xb_scene) or not is_instance_valid(xb_scene.player):return {}
+	# A skim, a stun, or a second impulse is not a normal rebound.
+	if absf(xb_scene.player.vel.dot(_xb_contact.n)-float(_xb_contact.out))>.02:return {}
+	return _xb_contact
+
+func xb_finish_spin(contact:Dictionary,victim:int)->bool:
+	if contact.is_empty() or not is_same(contact,_xb_contact) or contact.id!=victim:return false
+	var sc=xb_scene
+	if not is_instance_valid(sc) or not is_instance_valid(sc.player) or not is_instance_valid(sc.player_model):return false
+	var me=sc.player
+	if not me.alive or me.downed or me.pinned or me.phase!="mech" or me.pivot_count!=contact.turn:return false
+	if sc.player_model.get_instance_id()!=contact.model:return false
+	var age:int=Engine.get_physics_frames()-int(contact.frame)
+	if age<0 or age>12 or (age>0 and (me.pivot_t<0. or not me.noe)):return false
+	var out:float=me.vel.dot(contact.n)
+	if out<=0. or out>contact.out+.02:return false
+	# Undo just the reflected normal component. Retain current drag, slide,
+	# vertical motion, collision separation, damage and hit cooldowns.
+	var speed:float=contact.closing if age==0 else contact.closing*minf(1.,out/contact.out)
+	me.vel-=contact.n*(out+speed)
+	_xb_contact={}
+	return true
+
 func splash_hit(at:Vector3,radius:float,dmg:float,by:int=0)->void:
 	var contact:={"xb_heavy":true} if PAYLOAD.profile(radius,dmg) else {}
 	xb_splash(at,radius,dmg,by,contact,Vector3.FORWARD)

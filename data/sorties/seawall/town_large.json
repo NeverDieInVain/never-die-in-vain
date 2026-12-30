@@ -290,6 +290,7 @@
     "agl": 14.0,
     "end": "post"
    },
+   "timer": 480.0,
    "cues": [
     [
      0.0,
@@ -470,18 +471,61 @@
       -9600
      ],
      5000.0
-    ],
-    [
-     300.0,
-     "breach_force",
-     "@front"
     ]
    ],
    "until": {
     "breach_to": "town_breach",
-    "t": 330.0
+    "t": 480.0
    },
-   "next": "town_breach"
+   "next": "town_wall_held"
+  },
+  {
+   "id": "town_wall_held",
+   "objective": "THE WALL HELD",
+   "key": "SHIOMI IS SAFE - STAND BY",
+   "waypoint": "@front",
+   "no_mark": true,
+   "pilot": "fight",
+   "start": "role:town.wall",
+   "start_heading": "@front",
+   "lead": {
+    "mode": "plan",
+    "to": "@front",
+    "speed": 130.0,
+    "agl": 14.0,
+    "end": "post"
+   },
+   "cues": [
+    [
+     0.0,
+     "wall_breakable",
+     false
+    ],
+    [
+     0.0,
+     "evac_close",
+     true
+    ],
+    [
+     0.0,
+     "hunt_done"
+    ],
+    [
+     0.0,
+     "mark_end",
+     "L"
+    ],
+    [
+     0.5,
+     "urgent",
+     "st_sw_cp_held"
+    ]
+   ],
+   "until": {
+    "all_cues": true,
+    "t": 14.0
+   },
+   "next": "rtb_held"
   },
   {
    "id": "town_breach",

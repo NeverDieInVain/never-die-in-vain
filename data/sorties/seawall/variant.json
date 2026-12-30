@@ -1,5 +1,5 @@
 {
- "_doc": "How THE SEAWALL is varied by a GAME OPERATION (scripts/custom_missions/variant.gd). HOLD OUT: no scripted breach; THE WALL and THE SURGE share the hold time (60 / 40), its countdown on the HUD; Shiomi's evacuation is ordered as the hold starts and paced to finish with a minute to spare, so holding the whole time is what gets the town away; then THE WALL HELD (the evacuation closed, CP's 'well done') and RTB with the evacuation's verdict. No grief line on the way home. At least 10 minutes: Shiomi's evacuation needs about the stock mission's 450 s to get the town onto the buses. Kept by hand (tools/sortie/gen_seawall.py doesn't write it). NO END (\"no_end\": true): THE WALL runs its stock 8 minutes, then THE SURGE never ends; the flight's withdrawal or its deaths end it.",
+ "_doc": "How THE SEAWALL is varied by a GAME OPERATION (scripts/custom_missions/variant.gd). HOLD OUT: no scripted breach; THE WALL and THE SURGE share the hold time (60 / 40), its countdown on the HUD; Shiomi's evacuation is ordered as the hold starts and runs all the way (the buses get only part of the town out in that time); then THE WALL HELD (the evacuation closed with the town held: whoever's still in it is safe behind the wall, CP's st_sw_cp_held) and RTB with the evacuation's verdict. No grief line on the way home. At least 10 minutes: Shiomi's evacuation needs about the stock mission's 450 s to get the town onto the buses. Kept by hand (tools/sortie/gen_seawall.py doesn't write it). NO END (\"no_end\": true): THE WALL runs its stock 8 minutes, then THE SURGE never ends; the flight's withdrawal or its deaths end it.",
  "breach": {
   "beats": [
    "town_breach",
@@ -11,7 +11,7 @@
   ],
   "steps": {
    "THE BREACH": "THE WALL HELD",
-   "THE WITHDRAWAL": "SHIOMI AWAY"
+   "THE WITHDRAWAL": "SHIOMI SAFE"
   }
  },
  "hold": {
@@ -73,12 +73,13 @@
   "end": {
    "id": "town_held",
    "objective": "THE WALL HELD",
-   "key": "SHIOMI IS AWAY - STAND BY",
+   "key": "SHIOMI IS SAFE - STAND BY",
    "pilot": "fight",
    "cues": [
     [
      0.0,
-     "evac_close"
+     "evac_close",
+     true
     ],
     [
      0.0,
@@ -92,7 +93,7 @@
     [
      0.5,
      "urgent",
-     "st_sw_cp_rtb"
+     "st_sw_cp_held"
     ]
    ],
    "until": {
@@ -110,7 +111,7 @@
   },
   "no_end_steps": {
    "THE WALL HELD": "THE LAST STAND",
-   "SHIOMI AWAY": "THE WITHDRAWAL"
+   "SHIOMI SAFE": "THE WITHDRAWAL"
   }
  },
  "orbital": {

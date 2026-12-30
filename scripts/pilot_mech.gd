@@ -1193,6 +1193,9 @@ func _pivot_cancel() -> void:
 	if blend or flurry:
 		blend = false
 		flurry = false
+		# (its throw isn't kept: up over a Destroyer-class it climbs at 160 m/s, and Q + E in it threw the TSF 550 m up. tools/destroyer_fling_test)
+		var fl := Vector3(vel.x, 0.0, vel.z).limit_length(DASH_V)
+		vel = Vector3(fl.x, clampf(vel.y, -HOP_UP, HOP_UP), fl.z)
 	hop_crouch = 0.0
 	_hop_spin_up = false
 	_hop_spin_land = -1.0
@@ -1648,6 +1651,27 @@ func ground_ahead() -> float:
 	# (THE SEAWALL's wall is never climbed for, the Developer 2026-12-05: "terrain assist should not accommodate the wall as
 	# its too intrusive to the players controls": the walkway counts only once you're up at its level, ground_h)
 	return maxf(ahead, Terrain.deck_ahead(pos, hv, 3.0, 9.0, false))
+
+
+## Inside a Hive: the highest the feet may be held, under the rock over the machine now and a little ahead along its flight (as far
+## as the way there is clear); INF outside one, or with no roof within ROOF_LOOK m. (NOE's look ahead took another level's floor for
+## rising ground, and flew up into the rock: a player's report 2026-12-26, NDIV-7V.)
+const ROOF_LOOK := 300.0
+const NOE_ROOF_DEC := 25.0  # m/s/s
+const NOE_CARVE_FREE := 165.0  # m/s (594 km/h): the NOE turn makes no speed past this
+func _roof_cap() -> float:
+	if Terrain.interior == null:
+		return INF
+	var cap := INF
+	var from := pos + Vector3(0, 5.0, 0)
+	for t in [0.0, 0.4, 0.8, 1.2]:
+		var q: Vector3 = from + Vector3(vel.x, 0.0, vel.z) * t
+		if t > 0.0 and (Terrain.interior.ray(from, q) as Vector3).is_finite():
+			break
+		var hit: Vector3 = Terrain.interior.ray(q, q + Vector3(0, ROOF_LOOK, 0))
+		if hit.is_finite():
+			cap = minf(cap, hit.y - LaserNet.body_top(stance) - 4.0)
+	return maxf(cap, ground_h + 3.0)
 
 
 ## The ground an auto-catch aims to stop over: the highest terrain along the path until it would
@@ -3880,6 +3904,8 @@ func set_noe(on: bool) -> void:
 		vel += nf * push_room(sqrt(mv_noe_thrust / noe_drag()), Vector3(vel.x, 0.0, vel.z).dot(nf), 12.0)
 		noe_agl = clampf(maxf(agl, 6.0), 3.0, 60.0)
 		cruise = maxf(cruise, 0.5)
+		_still_t = -1.5  # (time to get going, as off a wall latch: from a slow hover it was dropped back to jump mode in NOE_SLOW_T, a player's report 2026-12-27, NDIV-8X)
+		_slow_t = -1.5
 		jolt.emit(0.5)
 	else:
 		jolt.emit(0.7)  # violent flare back upright
@@ -4180,7 +4206,13 @@ func step(dt: float) -> void:
 		if lat.length() > 0.01 and absf(side_in) < 0.1 and _slide_t <= 0.0 and blast == 0 and not (noe_ride and pivot_t >= 0.0):
 			var carve := minf(lat.length(), mv_noe_carve * (1.0 + BANK_GRIP * _bank_k()) * dt)
 			vel -= lat.normalized() * carve
-			vel += ff * carve * 0.75 * (1.0 if hvel.dot(ff) >= 0.0 else -1.0)
+			var along := hvel.dot(ff)
+			var gain := carve * 0.75
+			if hvel.length() > NOE_CARVE_FREE:
+				# (past the cruise top speed never more than the turn itself: at small angles 0.75 of it is new speed, so a wiggled mouse flew past
+				# the cap and kept gaining; a player, NDIV-7W. Slower than that, turns are as they were)
+				gain = minf(gain, sqrt(maxf(hvel.length_squared() - pow(lat.length() - carve, 2.0), 0.0)) - absf(along))
+			vel += ff * gain * (1.0 if along >= 0.0 else -1.0)
 		var climb := climb_key
 		a += _noe_moves(dt, side_raw, side_in, fwd_in, dodge, fr)
 		if dodge_by_jump and absf(side_in) > 0.5 and _dodge_cd <= 0.0 and pivot_t < 0.0:
@@ -4536,7 +4568,11 @@ func step(dt: float) -> void:
 
 	if (blend or flurry) and pivot_t >= 0.0 and alive and not downed and not pinned:  # (THE BLENDER / THE FLURRY: the path flown as written)
 		a = Vector3.ZERO
-		vel = (_blend_at(clampf(pivot_t / pivot_len, 0.0, 1.0)) - pos) / maxf(dt, 0.001)
+		# (the speed is the path's own. Worked out from where it stood, a Destroyer-class pushing it out of its side read as up to 760 m/s, and a
+		# blow was weighed by that: players 2026-12-29, "it will send you flying quite far and high")
+		var bl_at := _blend_at(clampf(pivot_t / pivot_len, 0.0, 1.0))
+		vel = (bl_at - _blend_at(clampf((pivot_t - dt) / pivot_len, 0.0, 1.0))) / maxf(dt, 0.001)
+		pos = bl_at - vel * dt  # (on the path at the end of this tick, as ever)
 	vel += a * dt
 	var prev_ground := ground_h
 	var prev_pos := pos
@@ -5415,7 +5451,8 @@ func _noe_attitude(dt: float, roll_in: float, up3: Vector3, climb: bool, sink: b
 			noe_agl = minf(noe_agl, agl) - 90.0 * dt  # drop from where you are, not from the setting (hard)
 		noe_agl = clampf(noe_agl, 3.0, 1500.0)  # no artificial ceiling: the lasers are the ceiling
 		var ahead := ground_ahead()
-		var e := pos.y - (ahead + noe_agl)  # above the hold
+		var cap := _roof_cap()
+		var e := pos.y - minf(ahead + noe_agl, cap)  # above the hold
 		# (THE PULL-UP, 2026-11-05: a mountainside well above the hold (NOE_PULLUP_E) climbs at up to NOE_PULLUP_V, not
 		# the usual 45: a 40-plus degree slope at speed, the climb to THE SEAWALL's lift pad, flown into otherwise)
 		var want_vy := clampf(-e * 2.6, -85.0 if sink else -45.0, NOE_PULLUP_V if e < -NOE_PULLUP_E else 45.0)
@@ -5423,6 +5460,8 @@ func _noe_attitude(dt: float, roll_in: float, up3: Vector3, climb: bool, sink: b
 		# the height that's left (less what the thrust's lag eats): it flares onto the deck.
 		var room := maxf(e - maxf(-vel.y, 0.0) * NOE_FLARE_LAG, 0.0)
 		want_vy = maxf(want_vy, -sqrt(2.0 * NOE_FLARE_DEC * room))
+		if cap < INF:
+			want_vy = minf(want_vy, sqrt(2.0 * NOE_ROOF_DEC * maxf(cap - pos.y - maxf(vel.y, 0.0) * NOE_FLARE_LAG, 0.0)))  # (and never up faster than it can stop under the rock)
 		# (the lift banked into the turn is lift the assist hasn't got to hold you up with)
 		return bank + Vector3(0, clampf(G + (want_vy - vel.y) * 6.0, -65.0 if sink else -35.0, G + 40.0 - side * BANK_SINK) - side * BANK_SINK * 0.25, 0)
 	# (THE AIR'S GRIP, the Developer's playtest 2026-11-21, THE SEAWALL: "NOE assist off, pressed space once, now i just endlessly climb

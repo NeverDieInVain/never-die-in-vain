@@ -505,9 +505,18 @@
       "requires": []
     },
     {
+      "id": "xb_tsf_m78",
+      "name": "EX / M78",
+      "desc": "第3代  ·  M78  ·  联合研发 / Joint Research  ·  3 词条 / Traits (F8)  ·  600 金鹰 / GE",
+      "cost": {
+        "xb_ge": 600
+      },
+      "requires": []
+    },
+    {
       "id": "xb_tsf_bmpt",
       "name": "EX / BMPT",
-      "desc": "第3代  ·  终结者 2  /  BMPT  ·  Requires the rest of the fleet / 解锁其余全部机体后开放  ·  联合研发 / Joint Research  ·  600 金鹰 / GE",
+      "desc": "第3代  ·  终结者 2  /  BMPT  ·  Requires the original 48 TSFs (M78 optional) / 需原有 48 架前置机体，无需 M78  ·  联合研发 / Joint Research  ·  600 金鹰 / GE",
       "cost": {
         "xb_ge": 600
       },

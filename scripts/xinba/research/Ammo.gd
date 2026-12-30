@@ -2,7 +2,13 @@ extends RefCounted
 ## The selection belongs to this local NDIV profile, independent of campaigns.
 const FILE := "user://Xinba_Shell_400.cfg"
 const SPEED := 1100.0
-const AP_DAMAGE := 75.0
+const AP_DAMAGE := 82.5
+const AP_PEN := 100.0
+
+static func arm_ap(_host,t:Dictionary,gain:float)->void:
+	t.xb_ap120=true
+	t.pen=AP_PEN
+	t.dmg=AP_DAMAGE*gain
 const RADIUS := 28.0
 const HE_DAMAGE := 40.0
 const MODES := ["AP","HE","CAN"]
@@ -91,7 +97,7 @@ func convert_round(host,gun:Dictionary,t:Dictionary,station:int)->void:
 		native_ap(t)
 	var gain:=float(gun.get("gs",{}).get("xb_damage",1.))
 	var bonus:=float(gun.get("gs",{}).get("xb_bonus",0.))
-	if mode=="AP":t.dmg=AP_DAMAGE*gain
+	if mode=="AP":arm_ap(host,t,gain)
 	var damage:float=PELLET_DAMAGE*gain if mode=="CAN" else (HE_DAMAGE*gain if mode=="HE" else t.dmg)
 	if host.verbose:print("SHELL120 ",mode," ","aux" if station>=4 else w.last_slot," ",idx," damage=",damage," speed=",t.vel.length()," radius=",RADIUS if mode=="HE" else 0.0," slug=",t.slug," name=",gun.name)
 	if mode=="AP":
@@ -346,7 +352,7 @@ func trail_step(host)->void:
 
 func native_ap(t:Dictionary)->void:
 	t.vel=t.vel.normalized()*SPEED
-	t.merge({"slug":true,"cal":2.4,"heavy":true,"dmg":AP_DAMAGE,"pen":1.0,"splash":0.0,"sc":1.56,"life":2.2,"max":2.2,"big":false,"blown":false},true)
+	t.merge({"slug":true,"cal":2.4,"heavy":true,"dmg":AP_DAMAGE,"pen":AP_PEN,"splash":0.0,"sc":1.56,"life":2.2,"max":2.2,"big":false,"blown":false},true)
 
 func blast(host,a:Dictionary,res:Dictionary,dir:Vector3)->void:
 	preload("res://scripts/xinba/research/HiveContact.gd").apply(res)

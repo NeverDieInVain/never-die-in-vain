@@ -73,3 +73,13 @@ func _tank(c:Dictionary,slot:int,dir:Vector3,at:Vector3)->void:
 	sw.hit_point=at
 	sw.hit(c,amount,at-dir*2.,slot,at)
 	sw.hit_point=saved
+
+func _flash_node(k:float)->Node3D:
+	var unit:=super._flash_node(k)
+	for part in unit.get_children():
+		if part is OmniLight3D:
+			part.light_energy*=.5
+		elif part is MeshInstance3D and part.material_override is BaseMaterial3D:
+			part.material_override=part.material_override.duplicate()
+			part.material_override.albedo_color.a*=.5
+	return unit

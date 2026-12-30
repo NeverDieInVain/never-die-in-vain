@@ -1,5 +1,5 @@
 {
-  "version": "4.1.6",
+  "version": "4.1.7",
   "generations": {
     "1": {
       "leg": 1.0,
@@ -2768,13 +2768,69 @@
       "arm_hp": 110,
       "back_hp": 110,
       "generation_burn": 0.0004,
-      "landing": 1.25,
+      "landing": 2.314814814814815,
       "braking": 1.0,
       "vertical_accel": 1.08,
       "acceleration": 1.1,
       "lateral": 1.25,
       "heavy_delta": 0.0,
       "noe_turn_residual": 1.038375
+    },
+    "trait_m78": {
+      "leg": 1.0,
+      "thrust": 1.0,
+      "turn": 1.25,
+      "fuel": 1.13,
+      "armor": 1.0,
+      "heat_gain": 1.0,
+      "cooling": 1.1,
+      "noe_cruise": 292.77777777777777,
+      "noe_boost": 533.3333333333334,
+      "haf_cruise": 347.2222,
+      "haf_boost": 431.666679,
+      "noe_acc": 50.794,
+      "noe_wet_acc": 115.74,
+      "haf_acc": 60.794,
+      "haf_wet_acc": 135.74,
+      "rise": 35.0,
+      "sink": 87.0,
+      "ground_turn": 160.0,
+      "air_turn": 90.0,
+      "half": 1.125,
+      "circle": 2.25,
+      "keep_speed": 0.9962066283,
+      "burn": 0.0004,
+      "wet_burn": 0.002,
+      "endurance": 2825.0,
+      "boost_seconds": 8.333333333333334,
+      "gain": 0.12,
+      "dissipate": 0.25,
+      "recover": 2.5,
+      "hull": 200.0,
+      "reduction": 0.5,
+      "front": 400.0,
+      "side": 200.0,
+      "unit_hp": 150,
+      "leg_loss": 0.35,
+      "walk_mps": 15.6,
+      "run_mps": 30.0,
+      "jump_mps": 18.0,
+      "skim_mps": 120.0,
+      "hover_mps": 116.64,
+      "hover_boost_mps": 137.6352,
+      "hover_acc": 66.0,
+      "hover_wet_acc": 264.0,
+      "leg_hp": 120.0,
+      "head_hp": 110,
+      "arm_hp": 110,
+      "back_hp": 110,
+      "generation_burn": 0.0004,
+      "landing": 1.0,
+      "braking": 1.0,
+      "vertical_accel": 1.0,
+      "acceleration": 1.0,
+      "lateral": 1.0,
+      "heavy_delta": 0.0
     }
   },
   "prices": {
@@ -3523,6 +3579,19 @@
       "price": 10000,
       "rules": "trait_f47",
       "price_currency": "xb_sl"
+    },
+    "m78": {
+      "generation": 3,
+      "nation": "EX",
+      "hidden": false,
+      "perks": [
+        "hyper_accelerator",
+        "eo_pod",
+        "advanced_fcs"
+      ],
+      "price": 600,
+      "rules": "trait_m78",
+      "price_currency": "xb_ge"
     }
   },
   "stock_f4": {
@@ -3742,6 +3811,13 @@
       "price": 0,
       "desc_zh": "手持和挂架枪炮伤害 +10%，散布 −60%。配备专属挂架火控。",
       "desc_en": "Hand and pylon guns deal 10% more damage with 60% less spread. Dedicated pylon fire control."
+    },
+    "hyper_accelerator": {
+      "zh": "超加速器",
+      "en": "Hyper Accelerator",
+      "price": 0,
+      "desc_zh": "贴地巡航与加力速度提升至歼-36 水平，分别为 1054 和 1920 km/h。加速度和高空速度保持第三代标准。",
+      "desc_en": "Matches J-36 NOE speeds at 1054 km/h in cruise and 1920 km/h with boost. Acceleration and high-altitude speeds stay at Gen 3 values."
     }
   },
   "tsa_special": {

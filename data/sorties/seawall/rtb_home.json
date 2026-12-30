@@ -57,6 +57,43 @@
    "next": "rtb_end"
   },
   {
+   "id": "rtb_held",
+   "objective": "RTB - THE REAR FARP",
+   "key": "FOLLOW TAKA-1",
+   "waypoint": "home",
+   "pilot": "follow",
+   "start": "@prev_exit",
+   "start_heading": "home",
+   "lead": {
+    "mode": "plan",
+    "to": "home",
+    "speed": 140.0,
+    "agl": 12.0,
+    "end": "land",
+    "via": [
+     "role:rtb.this.back"
+    ]
+   },
+   "cues": [
+    [
+     0.0,
+     "supply_watch",
+     false
+    ],
+    [
+     1.0,
+     "winddown",
+     30.0,
+     45.0
+    ]
+   ],
+   "until": {
+    "winddown": true,
+    "t": 120.0
+   },
+   "next": "rtb_end"
+  },
+  {
    "id": "rtb_end",
    "objective": "RTB - THE REAR FARP",
    "key": "FOLLOW TAKA-1",

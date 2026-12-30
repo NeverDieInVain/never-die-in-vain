@@ -1603,6 +1603,8 @@ const HAND_NOTE := "TYPE-79 IN HAND: NO PYLON TO STOW IT ON"
 ## The hand-carried sword(s) in hand at rest, drawn (the launch; again after a forced stow once back in the machine).
 func fit_hand() -> void:
 	_manual_single = false
+	if knife != null and knife.hand >= 0:
+		knife.drop()  # (the Type-65 back in its sheath first: with a carried sword in a hand 5 can't put it away, and its hand couldn't let the sword go. A player on 0.7.13, NDIV-8Q)
 	MechV3.hold_hand_swords(model)
 	drawn = true
 	_pending = ""

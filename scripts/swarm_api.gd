@@ -155,6 +155,20 @@ func dormant_burst(at: Vector3, radius: float, dmg: float, by := 0) -> void:
 	hit_cause = was
 
 
+## Host: a formation's dormant ones back into its mass where they stand (THE PUT-BACK): they roll on with it (WaveDirector._regather).
+func dormant_home(b: Dictionary) -> int:
+	var n := 0
+	for i in range(_dormant.size() - 1, -1, -1):
+		var c: Dictionary = _dormant[i]
+		var id: int = c["id"]
+		if _alive[id] == 0 or not is_same(blobs[_bl[id]], b):
+			continue
+		_dormant.remove_at(i)
+		_put_back(c)
+		n += 1
+	return n
+
+
 func lasers_alive() -> int:
 	var n := 0
 	for c in lasers:

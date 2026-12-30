@@ -49,6 +49,14 @@ static func _pylon_reload_time(g:Dictionary)->float:
 	return preload("res://scripts/weapons.gd")._pylon_reload_time(g)
 
 func shoot_aux(j:int,g:Dictionary,from:Vector3,bore:Vector3,auto_s:bool,prof:Dictionary)->void:
+	# The 120 mm insert has its own validated muzzle transaction below.
+	var reduced:bool=not g.get("xb_feed120",false) and xb_world.standard(g,xb_flash.matches(g))
+	if not g.get("xb_feed120",false):xb_world.aux_mount(self,j,reduced)
+	if reduced:xb_world.begin(self)
+	_xb_shoot_aux(j,g,from,bore,auto_s,prof)
+	if reduced:xb_world.finish(self)
+
+func _xb_shoot_aux(j:int,g:Dictionary,from:Vector3,bore:Vector3,auto_s:bool,prof:Dictionary)->void:
 	if g.get("mod","")=="amws120":
 		_xb_support_aux(j,g,from,bore,auto_s,prof)
 		return
@@ -89,22 +97,55 @@ func _take_turn(c:Array,side:int)->void:
 # The kit's kick setting controls both view and arm feedback. Change only the
 # local cockpit shot, never the shared gun profile or the next camera view.
 var xb_flash=preload("res://scripts/xinba/research/Flash36.gd").new()
+var xb_world=preload("res://scripts/xinba/research/WorldFlash.gd").new()
 
+func shoot_a10(i:int,g:Dictionary,at:Vector3=Vector3.INF)->void:
+	xb_world.rotary(self,i)
+	xb_world.begin(self)
+	super.shoot_a10(i,g,at)
+	xb_world.finish(self)
+
+func xb_inner_muzzle(j:int,p:Vector3,dir:Vector3,carry:Vector3)->void:
+	xb_world.aux_mount(self,j,true)
+	xb_world.begin(self)
+	slug_fx.muzzle(p,dir,1.,carry,true)
+	xb_world.finish(self)
+
+func ai_fire(from:Vector3,dir:Vector3,gun:Dictionary,slot:int,port:Array=[],carry:Vector3=Vector3.ZERO)->void:
+	var reduced:=xb_world.peer(self,slot,from,float(gun.cal),gun,true)
+	if reduced:xb_world.begin(self)
+	super.ai_fire(from,dir,gun,slot,port,carry)
+	if reduced:xb_world.finish(self)
+
+
+var xb_before_special:=-1
 func _shoot(slot:String,i:int,g:Dictionary)->void:
 	if xb_manual_blocked(slot,i):return
+	var heavy:bool=slot=="arms" and g.get("calibre","") in ["1200mm","EM-99"]
+	if heavy:
+		# A service transfer can create a gun between normal fit and fire.
+		# Resolve its placeholder before the native projectile selector runs.
+		if not g.get("gs",NO_STATS).has("xb_id") and is_instance_valid(xb_pilot) and is_instance_valid(model):
+			xb_pilot.fit.apply(xb_pilot.account,model.style_id(),"oth1200" if g.calibre=="1200mm" else "rail99",g)
+		xb_before_special=_tracers.size()
 	# The stock cartridge drives the counter and fired signal. Only the
 	# Type 99's charge transaction should not animate a rifle discharge.
 	if slot=="arms" and i in [0,1] and g.get("calibre","")=="EM-99" and int(g.get("mag",0))==1:
 		_xb_rail_trigger(slot,i,g)
+		xb_before_special=-1
 		return
 	xb_primary_120=g.get("gs",{}).get("xb_id","")=="amws120" or g.get("mod","")=="amws120"
 	var prior=xb_flash.kind
 	var rifle:bool=xb_flash.matches(g)
 	var first:int=_puffs.size()
-	xb_flash.kind=xb_flash.grade(self,rifle)
-	xb_flash.local(self,slot,i,xb_flash.kind)
+	var reduced:=xb_world.standard(g,rifle)
+	xb_flash.kind=xb_flash.grade(self,rifle and not reduced)
+	xb_world.own(self,slot,i,reduced)
+	if not reduced:xb_flash.local(self,slot,i,xb_flash.kind)
 	if xb_flash.kind==xb_flash.NORMAL:
+		if reduced:xb_world.begin(self)
 		_xb_ballistics(slot,i,g)
+		if reduced:xb_world.finish(self)
 	else:
 		# Short seat bursts bypass _rifle_flash. Allocate both paths in the
 		# correct pool at creation so each particle releases its own slot.
@@ -116,6 +157,7 @@ func _shoot(slot:String,i:int,g:Dictionary)->void:
 		_xb_seat_36(slot,i,g)
 		_flash_pool=old_fire
 		_star_pool=old_star
+	if heavy:xb_before_special=-1
 	xb_primary_120=false
 	xb_flash.kind=prior
 	if xb_flash.trace:xb_flash.sample(self,first,"local36" if rifle else "other")
@@ -336,6 +378,14 @@ func marksman()->bool:
 func melee_hand(i:int)->bool:
 	return false if XB_FIXED.active(model) or XB_FIXED.T4.mounted(model) else super.melee_hand(i)
 
+# The stock controller reserves both triggers for manually deployed pylons
+# even when the two mounts hold Type-79 blades. Keep the T deployment state
+# and all SwordCqb checks, including the normal controls on mixed gun racks.
+func pintles_over_melee()->bool:
+	if pintle_load=="dualsword" and is_instance_valid(model) and model.style_id()=="j20":
+		return false
+	return super.pintles_over_melee()
+
 func toggle_alt()->String:
 	if XB_FIXED.active(model) or XB_FIXED.T4.mounted(model):return ""
 	return super.toggle_alt()
@@ -352,7 +402,9 @@ func _spawn(start:Vector3,vel:Vector3,dmg:float,splash:float,cal:float,mine:bool
 func remote_shot(from:Vector3,vel:Vector3,cal:float,splash:float,slot:int=0,port:Array=[],own:Dictionary={})->void:
 	var prior=xb_flash.kind
 	var first:int=_puffs.size() if xb_flash.trace else 0
-	var level=xb_flash.watched(self,slot,xb_flash.remote_round(cal,own))
+	var reduced:=xb_world.peer(self,slot,from,cal,own,false)
+	var level=xb_flash.NORMAL if reduced else xb_flash.watched(self,slot,xb_flash.remote_round(cal,own))
+	if reduced:xb_world.begin(self)
 	# Stock remote shots can allocate puffs directly. Swap both pools
 	# for just this call and leave the native per-shot branch unscaled.
 	var fire_bank=_flash_pool
@@ -366,13 +418,20 @@ func remote_shot(from:Vector3,vel:Vector3,cal:float,splash:float,slot:int=0,port
 	_flash_pool=fire_bank
 	_star_pool=star_bank
 	xb_flash.kind=prior
+	if reduced:xb_world.finish(self)
 	if xb_flash.trace:xb_flash.sample(self,first,"remote36" if xb_flash.remote_round(cal,own) else "remote_other")
 
 func xb_inner_flash(at:Vector3,dir:Vector3,slug:bool,vel:Vector3,remote:=false,owner_slot:=0)->void:
 	var first:int=_puffs.size() if xb_flash.trace else 0
 	var prior=xb_flash.kind
-	xb_flash.kind=xb_flash.watched(self,owner_slot,not slug) if remote else xb_flash.grade(self,not slug)
-	_rifle_flash(at,dir,2.4 if slug else 1.,vel)
+	if slug:
+		xb_flash.kind=xb_flash.NORMAL
+		xb_world.begin(self)
+		_rifle_flash(at,dir,2.4,vel)
+		xb_world.finish(self)
+	else:
+		xb_flash.kind=xb_flash.watched(self,owner_slot,true) if remote else xb_flash.grade(self,true)
+		_rifle_flash(at,dir,1.,vel)
 	xb_flash.kind=prior
 	if xb_flash.trace and remote:xb_flash.sample(self,first,"remote_inner120" if slug else "remote_inner36")
 
@@ -388,8 +447,43 @@ func _rifle_flash(at:Vector3,dir:Vector3,k:float,vel:Vector3=Vector3.ZERO)->void
 	_flash_pool=old_fire
 	_star_pool=old_star
 
-# The native hip pool clamps the reserve to the unmodified equipment record each tick.
-# Only a paid magazine can exceed this ceiling. Never recreate a consumed magazine.
+# Rack swaps rebuild the Type 87 instead of moving its dictionary. Even a
+# completely full chamber is a transfer, not a freshly issued gun.
+func _pylon_of(rounds:int,r120:int)->Dictionary:
+	var g:=super._pylon_of(rounds,r120)
+	g.xb_transferred=true
+	if g.has("mag") and is_instance_valid(xb_pilot):
+		var delta:int=xb_pilot.account.carry_delta("type87v3")
+		if delta!=0:
+			var parts:=_split_mags(rounds,int(g.mag),maxi(0,PYLON_SPARES+delta))
+			g.left=parts.x
+			g.spare=parts.y
+	return g
+
+func _xb_extra(g:Dictionary)->int:
+	return int(g.get("gs",NO_STATS).get("xb_extra",0))
+
+# A mixed pair owns one hip apiece. A single remaining gun can use both
+# original hips, plus its own signed adjustment exactly once.
+func _xb_limit(g:Dictionary,i:int,held:int)->int:
+	var base:=hip_mags(i) if _mixed else hip_mags()*(2 if held==1 else 1)
+	return maxi(0,base+_xb_extra(g))
+
+func _fill_hand(i:int,rounds:int,r120:int)->void:
+	var g:=main_barrel(guns.arms[i])
+	var old:=int(g.get("spare",0))
+	super._fill_hand(i,rounds,r120)
+	if _xb_extra(g)==0 or int(g.get("mag",0))<=0 or g.get("calibre","")=="EM-99":return
+	# A pylon can carry more than the original _fill_hand permits. Split
+	# only the rounds actually transferred and retain existing hip stock.
+	var room:=_xb_limit(g,i,1 if hand_gun_out(1-i) else 2)-old
+	var parts:=_split_mags(rounds,int(g.mag),maxi(0,room))
+	g.left=parts.x
+	g.spare=old+parts.y
+
+# The stock controller recomputes capacity every tick. Use its original
+# implementation for a stock load, and apply signed caps before any clamp
+# for an adjusted load. Never reissue spent magazines.
 func _pool_hip_mags()->void:
 	# The two integral feeds have separate reserves. Do not redistribute
 	# their magazines through the stock rifle's shared hip pool.
@@ -398,29 +492,49 @@ func _pool_hip_mags()->void:
 	if arms.size()!=2:
 		super._pool_hip_mags()
 		return
-	var l:Dictionary=arms[0].get("alt",{}) if arms[0].get("slug",false) else arms[0]
-	var r:Dictionary=arms[1].get("alt",{}) if arms[1].get("slug",false) else arms[1]
+	var l:=main_barrel(arms[0])
+	var r:=main_barrel(arms[1])
 	# A two-handed EM-99 has one chamber and one finite reserve.
 	# Never redistribute its cells through the stock three-per-hip pool.
-	for g in [l,r]:
+	var pair:=[l,r]
+	for g in pair:
 		if g.get("calibre","")=="EM-99" and int(g.get("mag",0))==1 and int(g.get("ammo",0))>0:return
-		if g.get("gs",{}).get("xb_id","")=="amws120":return
-	var le:bool=l.has("gs") and l.gs.get("xb_extra",0)>0 and l.gs.get("xb_id","")!="rail99"
-	var re:bool=r.has("gs") and r.gs.get("xb_extra",0)>0 and r.gs.get("xb_id","")!="rail99"
-	if not le and not re:
+	if _xb_extra(l)==0 and _xb_extra(r)==0:
+		for g in pair:
+			if g.get("gs",NO_STATS).get("xb_id","")=="amws120":return
 		super._pool_hip_mags()
 		return
-	var lcap:=int(l.get("ammo",0))
-	var rcap:=int(r.get("ammo",0))
-	var ls:=int(l.get("spare",0))
-	var rs:=int(r.get("spare",0))
-	super._pool_hip_mags()
-	if le and lcap>l.get("ammo",0):
-		l.ammo=lcap
-		l.spare=ls
-	if re and rcap>r.get("ammo",0):
-		r.ammo=rcap
-		r.spare=rs
+	var keep:=[false,false]
+	var held:=0
+	for i in 2:
+		if pair[i].has("mag") and not pair[i].get("single",false) and not hand_gun_out(i):
+			keep[i]=true
+			held+=1
+	if held==0:return
+	var loose:=0
+	for i in 2:
+		var g:Dictionary=pair[i]
+		if not g.has("mag") or g.get("single",false):continue
+		var cap:=_xb_limit(g,i,held) if keep[i] or _mixed else 0
+		var total:=int(g.mag)*(cap+1) if keep[i] else 0
+		if int(g.ammo)!=total:
+			g.ammo=total
+			_racks_synced=false
+		if int(g.spare)>cap:
+			loose+=int(g.spare)-cap
+			g.spare=cap
+			_racks_synced=false
+		if not keep[i] and (int(g.left)>0 or float(g.reload)>0.):
+			g.left=0
+			g.reload=0.
+			_racks_synced=false
+	if _mixed or loose==0:return
+	for i in 2:
+		if keep[i] and loose>0:
+			var g:Dictionary=pair[i]
+			var moved:=mini(loose,_xb_limit(g,i,held)-int(g.spare))
+			g.spare+=moved
+			loose-=moved
 
 
 # Stock missile guns and ordinary paired launchers share this controller.

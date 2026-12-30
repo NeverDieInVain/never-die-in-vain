@@ -38,6 +38,16 @@ func holds(id: String) -> bool:
 	return _holds.has(id)
 
 
+## One of them wanted for the player's own sortie (ChibiLobby._from_other_hands): their walker, no longer the muster's, or null.
+func let_go(id: String) -> IsoWalker:
+	for c in crew:
+		var w = c[1]
+		if is_instance_valid(w) and (w as IsoWalker).id == id:
+			c[1] = null
+			return w
+	return null
+
+
 ## The player's own sortie has the briefing room.
 func _room_taken() -> bool:
 	return L.flow.primed or String(L.flow.phase) != "idle"

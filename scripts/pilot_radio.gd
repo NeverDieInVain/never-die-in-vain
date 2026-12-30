@@ -1264,6 +1264,8 @@ func _when_ok(w: Dictionary, c: Dictionary, a: int, b: int) -> bool:
 			return false
 	if w.has("lasers") and bool(w["lasers"]) != lasers_seen():
 		return false  # (report #16: "we wiped out the Laser-class" on a SEARCH AND DESTROY that had none)
+	if w.has("bombers") and bool(w["bombers"]) != BarkContext.bombers_coming():
+		return false  # (a player, NDIV-97: "the bombers are coming" 40 s after they'd been)
 	if not _grief_ok(String(w.get("grief", "")), c):
 		return false
 	if w.has("kills_a") and int(Game.stats.get(a, {}).get("kills", 0)) < int(w["kills_a"]):

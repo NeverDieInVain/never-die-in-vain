@@ -414,7 +414,7 @@ static func laser_fired_ago() -> float:
 
 static func bombers_coming() -> bool:
 	var bo = Game.bombing
-	return bo != null and is_instance_valid(bo) and bool(bo.active)
+	return bo != null and is_instance_valid(bo) and bool(bo.active) and not bo.is_done()  # (active stays on after the run)
 
 
 ## The gate (Radio): may `id` go out now? where: "queued" (Radio.say), "air" (the queue's front, over the top).

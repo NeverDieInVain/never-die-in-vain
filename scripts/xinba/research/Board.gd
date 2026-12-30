@@ -1,5 +1,6 @@
 extends Control
 ## One responsive canvas. All coordinates below are in the artboard's space.
+const XT := preload("res://scripts/xinba/xinba_text.gd")
 const MK=preload("res://scripts/xinba/research/Mk57.gd")
 const W := 1500.0
 const H := 880.0
@@ -27,7 +28,7 @@ var MAP := [
 	[[0,0],[0,1],[0,2],[0,3],[0,4],[2,1],[2,2],[2,3],[1,3],[2,4],[1,4],[1,5],[1,2]],
 	[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[1,4],[1,5],[1,6]],
 	[[0,0],[0,1],[0,2],[0,3],[0,4],[2,1],[2,2],[2,3],[1,2],[1,3]],
-	[[0,0],[1,0],[0,1],[1,1]]]
+	[[0,0],[1,0],[2,0],[0,1],[1,1]]]
 const ZH_PART := ["燃料与散热","移动速度","转向速度","机体耐久"]
 const EN_PART := ["Fuel & heat","Move speed","Turn rate","Durability"]
 const BLURB := ["增加燃料续航和连续加力时间","提高步行、跑步、跳跃与飞行速度","提高地面和空中的转向速度","提升等效耐久，降低部件受损"]
@@ -35,6 +36,7 @@ const BLURB_EN := ["More fuel and longer boost time","Faster walking, running, j
 # The research ID remains stable across languages. A variant or generation
 # identifies machines whose model release gives no separate callsign.
 const TSF_EN := {
+	"m78":["M78","Multirole","Third generation"],
 	"f15actv":["F-15 ACTV","Active Control","Heavy NOE fighter"],
 	"f47":["F-47","4th generation","Fourth-generation fighter"],
 	"t94p3":["Type 94 P3", "Shiranui Phase 3", "Mobile assault"],
@@ -360,12 +362,34 @@ func _mk57_ready()->bool:
 func _draw_mk57_ammo(code:int)->void:
 	var h:=MK.kind(code)
 	var ready:=_mk57_ready()
-	_txt(1082,536,_t("弹种","Ammunition"),17,ACCENT,true,160)
-	_txt(1243,536,MK.label(code),16,LIGHT,true,204,HORIZONTAL_ALIGNMENT_RIGHT)
+	_txt(1082,490,_t("弹种","Ammunition"),17,ACCENT,true,160)
+	_txt(1243,490,MK.label(code),16,LIGHT,true,204,HORIZONTAL_ALIGNMENT_RIGHT)
 	var labels:=[_t("穿甲 AP","AP"),_t("穿甲榴 APHE","APHE"),_t("高爆 HE","HE")]
 	for i in 3:
-		_button("mk57/ammo/"+str(i),Rect2(1082+124*i,548,117,43),labels[i],ACCENT,ready,i==h)
-	_txt(1082,616,_t("装药 %d   /   弹体强度 %d","Charge %d   /   Casing strength %d")%[h,2-h],15,MUTED,false,365,HORIZONTAL_ALIGNMENT_CENTER)
+		_button("mk57/ammo/"+str(i),Rect2(1082+124*i,500,117,38),labels[i],ACCENT,ready,i==h)
+	_txt(1082,558,_t("装药 %d   /   弹体强度 %d","Charge %d   /   Casing strength %d")%[h,2-h],15,MUTED,false,365,HORIZONTAL_ALIGNMENT_CENTER)
+
+func _carry_pct(scale:float)->String:
+	var value:=snappedf((scale-1.0)*100.0,0.1)
+	return ("+" if value>0. else ("−" if value<0. else ""))+String.num(absf(value),1)+"%"
+
+func _reserves(s:Dictionary)->int:
+	if weapon=="rail99":return 5+int(s.xb_extra)
+	if ac.gun_defs[weapon].two:return _two_hand_reserve(s)
+	return int(s.spares)
+
+func _draw_carry(s:Dictionary)->void:
+	var delta:int=ac.carry_level()
+	var mags:=_reserves(s)
+	_line(Vector2(1082,570),Vector2(1447,570))
+	_txt(1082,595,_t("携弹数量","Ammo load"),17,ACCENT,true,115)
+	_txt(1197,595,_t("全部枪炮   ·   备用 %d 匣","All guns   ·   %d spare")%mags,16,LIGHT,true,250,HORIZONTAL_ALIGNMENT_RIGHT)
+	var names:=["−1",_t("标准","Stock"),"+1","+2"]
+	for i in 4:
+		_button("carry/"+str(i-1),Rect2(1082+93*i,605,86,38),names[i],ACCENT,not ac.read_only,i-1==delta)
+	var col:=GREEN if delta<0 else (AMBER if delta>0 else MUTED)
+	_txt(1082,666,_t("燃油续航 ","Endurance ")+_carry_pct(host.carry.fuel(delta)),16,col,true,196)
+	_txt(1280,666,_t("机动 ","Agility ")+_carry_pct(host.carry.agility(delta)),16,col,true,167,HORIZONTAL_ALIGNMENT_RIGHT)
 
 func _draw_mk57_fit()->void:
 	var code:=MK.active(ac)
@@ -415,30 +439,26 @@ func _draw_fit(def:Dictionary)->void:
 	FIELD.corners(self,Rect2(488,168,552,624),MUTED,10.)
 	_txt(510,211,_t("武器升级","Weapon upgrades"),25,LIGHT,true,332)
 	_txt(826,210,_t("已开槽  ","Unlocked  ")+"%d / %d"%[paid,cap],19,GREEN,true,191,HORIZONTAL_ALIGNMENT_RIGHT)
-	_txt(510,249,_t("JF120 额外弹匣限装 1 次，其余升级最多 2 次。","JF120 allows one extra magazine. Other upgrades stack twice.") if weapon=="jf120" else _t("同型号共享升级，拆装免费。每项最多两次。","Shared by model. Free refits. Limit two per upgrade."),17,MUTED,false,510)
-	var labels:=[_t("强化弹芯","Projectile"),_t("供弹机构","Feeder"),_t("枪管校准","Calibration"),_t("额外弹匣","Extra magazine")]
-	var effects:=[_t("伤害 +5%","Damage +5%"),_t("射速 +10%","Fire rate +10%"),_t("散布 −10%","Spread −10%"),_t("备用弹匣 +1","Spare magazine +1")]
-	for i in 4:
+	_txt(510,249,_t("同型号共享配置。下列三项强化各可装两次。","Shared by model. Free refits. Limit two per upgrade."),17,MUTED,false,510)
+	var labels:=[_t("强化弹芯","Projectile"),_t("供弹机构","Feeder"),_t("枪管校准","Calibration")]
+	var effects:=[_t("伤害 +5%","Damage +5%"),_t("射速 +10%","Fire rate +10%"),_t("散布 −10%","Spread −10%")]
+	for i in 3:
 		var attr:String=ac.OPTIONS[i]
 		var count:=list.count(attr)
 		var lim:int=ac.upgrade_limit(weapon,attr)
-		var y:=277+99*i
-		_box(Rect2(507,y,514,86),TILE,LINE)
-		_txt(524,y+34,labels[i],20,LIGHT,true,175)
-		_txt(524,y+64,effects[i],16,ACCENT,false,183)
-		_txt(710,y+51,"%d/%d"%[count,lim],18,GREEN if count>0 else MUTED,true,45)
-		_button("upgrade/remove/"+attr,Rect2(768,y+21,54,45),"−",LIGHT,count>0)
+		var y:=277+117*i
+		_box(Rect2(507,y,514,103),TILE,LINE)
+		_txt(524,y+42,labels[i],20,LIGHT,true,175)
+		_txt(524,y+72,effects[i],16,ACCENT,false,183)
+		_txt(710,y+59,"%d/%d"%[count,lim],18,GREEN if count>0 else MUTED,true,45)
+		_button("upgrade/remove/"+attr,Rect2(768,y+29,54,45),"−",LIGHT,count>0)
 		var how:="equip" if free else "buy"
 		var title:=_t("装配","Fit") if free else _t("开槽  50 金鹰","Unlock  50 GE")
-		_button("upgrade/"+how+"/"+attr,Rect2(835,y+21,168,45),title,ACCENT if free else GOLD,count<lim and list.size()<cap and (free or ac.data.gold>=ac.COST),true)
-	_txt(510,704,_t("已装配 %d 项    空槽 %d","Fitted %d    Free slots %d")%[list.size(),paid-list.size()],18,GREEN,true,508)
-	if weapon=="jf120":
-		_txt(510,740,_t("1 个额外弹匣增加 36 发备弹，已购空槽可免费改装。","One extra magazine adds 36 rounds. Unused slots stay unlocked."),16,MUTED,false,507)
-	elif weapon=="rail99":
-		_txt(510,740,_t("每个额外弹匣增加 1 发备弹。判定间隔固定为 0.25 秒。","Each extra magazine adds one spare. Hit interval stays at 0.25 s."),16,MUTED,false,507)
-	else:
-		_txt(510,740,(_t("每个额外弹匣增加 6 发 120 mm 备弹。","Each spare magazine adds six 120 mm rounds.") if weapon=="amws120" else _t("双管炮只增加 36 mm 备用弹匣。","Extra magazines on dual cannons apply only to 36 mm.")),16,MUTED,false,507)
-	_txt(510,768,_t("升级在下次出击生效。","Changes apply on your next sortie."),16,MUTED,false,507)
+		_button("upgrade/"+how+"/"+attr,Rect2(835,y+29,168,45),title,ACCENT if free else GOLD,count<lim and list.size()<cap and (free or ac.data.gold>=ac.COST),true)
+	_line(Vector2(510,637),Vector2(1018,637))
+	_txt(510,678,_t("已装配 %d 项    空槽 %d","Fitted %d    Free slots %d")%[list.size(),paid-list.size()],18,GREEN,true,508)
+	_txt(510,719,_t("右侧携弹数量适用于所有枪炮，导弹不变。","Ammo load applies to all guns. Missiles are unaffected."),16,MUTED,false,508)
+	_txt(510,749,_t("免费调整，不占强化槽。下次出击生效。","Free of charge. No slot required. Applies next sortie."),16,MUTED,false,508)
 
 func _two_hand_reserve(s:Dictionary)->int:
 	return 2*int(s.spares)-int(s.xb_extra)
@@ -455,11 +475,10 @@ func _draw_weapon_profile(def: Dictionary, effective: Dictionary) -> void:
 	_txt(510,500,_t(def.role,def.role_en),23,ACCENT,true,508)
 	var summary := _t(def.line,def.line_en)
 	var detail := _t(def.trait,def.trait_en)
-	if weapon in ["aim54cpp","r376m"]:
-		summary = _t("直击或完全覆盖普通要塞，每膝至少 120 点伤害。","Direct or full hit on a Fort. At least 120 per knee.")
-		detail = _t("单次爆炸。105 米处伤害 120，边缘正常衰减。","One blast. 120 at 105 m. Normal edge falloff.")
-	elif weapon=="phenix":
+	if weapon=="phenix":
 		detail = _t("分裂为 12 枚子弹体，每枚 75 伤害，按常规规则判定。","12 bomblets, 75 damage each. Normal damage rules.")
+	elif weapon=="amws120":
+		summary=_t("单手 / 背挂   ·   6 发 × %d 匣   ·   换弹 3 秒","Hand / pylon   ·   6 × %d rounds   ·   3 s reload")%(1+int(effective.spares))
 	elif weapon=="jf120":
 		var loaded:=int(effective.mag)
 		var reserve:=_two_hand_reserve(effective)
@@ -483,7 +502,11 @@ func _draw_weapon_profile(def: Dictionary, effective: Dictionary) -> void:
 		_weapon_field(620,_t("前置装备","Requires"),prev_name)
 	if _weapon_tab()==MISSILE_TAB:
 		_weapon_field(667,_t("肩挂","Mount"),_t("机库 → 肩部兵装，左右成对","Hangar → Pauldron racks"))
-		_weapon_field(714,_t("补给","Resupply"),_t("在补给架内站立补弹","Stand in a reloading frame."))
+		var cost:int=preload("res://scripts/xinba/research/TacEffects.gd").Delivery.RACK_COST[weapon]
+		var refill:=_t("每组 %d 份，空投箱、车队和指挥所均可补给","%d unit per refill · Airdrops, convoys or posts")
+		if cost>1:
+			refill=_t("每组 %d 份，限车队或指挥所，空投箱无法补给","%d units per refill · Convoys or posts only")
+		_weapon_field(714,_t("补给","Resupply"),refill%cost)
 		_weapon_field(761,_t("转向和加速度","Turn / accel."),_t("每舱 −5%，极速不变","−5% per pod, top speed unchanged"))
 		return
 	var fire := _t("双手   ·   右键瞄准，Z 变倍","Two hands   ·   RMB aim, Z zoom") if def.two else (_t("单手   ·   G 切换 36 / 120 mm","One hand   ·   G swaps 36 / 120 mm") if def.dual else _t("单手   ·   精确直射","One hand   ·   Precision fire"))
@@ -507,7 +530,7 @@ func _draw_missile_stats() -> void:
 	var values := [
 		[_t("每侧载弹量","Missiles per side"),str(int(spec[0]))],
 		[_t("单发基础伤害","Base damage"),str(int(spec[2]))],
-		[_t("爆炸半径","Blast radius"),"%d m"%int(spec[1])],
+		[_t("爆炸半径","Blast radius"),str(spec[1]).trim_suffix(".0")+" m"],
 		[_t("最大锁定距离","Acquisition range"),"%d m"%int(spec[4])],
 		[_t("最高弹速","Top speed"),"%d m/s"%int(spec[3])],
 		[_t("最短发射间隔","Min. firing interval"),"%.2f s"%float(missiles.gaps[weapon])],
@@ -539,27 +562,23 @@ func _draw_gun_stats(s: Dictionary) -> void:
 		[_t("基础散布（mrad）","Spread (mrad)"),"%.2f"%(float(s.spread)*1000.0)],
 		[_t("穿透系数","Penetration"),"%.2f"%float(s.pen)],
 		[_t("弹匣容量","Magazine"),str(int(s.mag))],
-		[_t("每侧备用弹匣","Spares per hip"),str(int(s.spares))],
+		[_t("单枪携弹量（发）","Rounds per gun"),str(int(s.mag)*(1+_reserves(s)))],
 		[_t("换弹（秒）","Reload (s)"),"%.2f"%float(s.reload)],
 		[_t("后坐力","Recoil"),"%.2f"%float(s.kick)],
 		[_t("连射散布上限","Max spread multiplier"),"%.2f ×"%float(s.bloom)]
 	]
 	if ac.gun_defs[weapon].get("dual",false) and not ac.gun_defs[weapon].two:
 		values[9]=[_t("连射散布上限","Max spread (mrad)"),"%.2f mrad"%(1000.*float(s.spread)*float(s.bloom))]
-	if ac.gun_defs[weapon].two and weapon!="rail99":
-		values[6]=[_t("备用弹匣合计","Total spare magazines"),str(_two_hand_reserve(s))]
 	if weapon in ["j36l","rail99"]:
 		values[2]=[_t("贯穿距离","Piercing range"),"1000 m" if weapon=="rail99" else "2200 m"]
 	elif weapon=="oth1200":
 		values[4]=[_t("爆炸半径","Blast radius"),"210 m"]
 	if weapon=="rail99":
-		var extra:=clampi(int(s.xb_extra),0,2)
 		values[0]=[_t("命中 BETA","Effect on BETA"),_t("立即摧毁","Instant kill")]
 		values[1]=[_t("蓄力时间","Charge time"),"2 s"]
 		values[3]=[_t("伤害判定直径","Hit diameter"),"51 m"]
 		values[4]=[_t("持续照射","Beam duration"),"5 s"]
 		values[5]=[_t("每次装填","Rounds per load"),_t("1 发","1")]
-		values[6]=[_t("备用弹药合计","Total spare rounds"),str(5+extra)]
 		values[7]=[_t("每发换弹","Reload after each shot"),"10 s"]
 		values[8]=[_t("蓄力与照射时转速","Turn (charge / fire)"),"20%"]
 		values[9]=[_t("命中间隔 × 判定次数","Hit interval × checks"),"0.25 s × 20"]
@@ -573,34 +592,34 @@ func _draw_gun_stats(s: Dictionary) -> void:
 	if weapon in ["jf120","amws120"]:
 		values[0][1]="%.2f"%(s.xb_damage*(host.ammunition.HE_DAMAGE if he else host.ammunition.AP_DAMAGE))
 		values[2][1]="1100"
-		values[4]=[_t("爆炸半径","Blast radius"),"%d m"%int(host.ammunition.RADIUS)] if he else [_t("穿透系数","Penetration"),"1.00"]
+		values[4]=[_t("爆炸半径","Blast radius"),"%d m"%int(host.ammunition.RADIUS)] if he else [_t("穿透系数","Penetration"),"%.2f"%host.ammunition.AP_PEN]
 		if can:
 			values[0]=[_t("弹丸数 × 单丸基础伤害","Pellets × damage"),"%d × %.1f"%[host.ammunition.PELLET_COUNT,host.ammunition.PELLET_DAMAGE*s.xb_damage]]
 			values[2]=[_t("弹丸速度（m/s）","Pellet speed (m/s)"),str(int(host.ammunition.PELLET_SPEED))]
 			values[4]=[_t("100 米处弹群半径","Radius at 100 m"),"≈ 5 m"]
 	for i in values.size():
-		var y := 216+31*i
+		var y := 216+26*i
 		_txt(1082,y,values[i][0],18,MUTED,false,261)
 		_txt(1341,y,values[i][1],19,LIGHT,true,105,HORIZONTAL_ALIGNMENT_RIGHT)
-	_line(Vector2(1082,510),Vector2(1447,510))
+	_line(Vector2(1082,465),Vector2(1447,465))
 	if weapon=="mk57":
 		_draw_mk57_ammo(int(s.xb_mk))
 		return
-	_txt(1082,536,_t("120 mm 弹种","120 mm ammo"),17,ACCENT,true,160)
+	_txt(1082,490,_t("120 mm 弹种","120 mm ammo"),17,ACCENT,true,160)
 	var gain:float=s.xb_damage if ac.gun_defs[weapon].dual or weapon in ["jf120","amws120"] else 1.
 	var brief:=_t("高爆 %.1f  ·  %d m","%.1f DMG  ·  %d m")%[host.ammunition.HE_DAMAGE*gain,int(host.ammunition.RADIUS)] if he else (_t("钢针  ·  %.1f 伤害","APFSDS  ·  %.1f DMG")%(host.ammunition.AP_DAMAGE*gain))
 	if can:brief="%.1f / %dm  %d×%.1f"%[host.ammunition.CARRIER_DAMAGE*gain,host.ammunition.OPEN_AT,host.ammunition.PELLET_COUNT,host.ammunition.PELLET_DAMAGE*gain]
-	_txt(1243,536,brief,16,LIGHT,true,204,HORIZONTAL_ALIGNMENT_RIGHT)
-	_button("shell/AP",Rect2(1082,548,117,43),_t("穿甲弹 AP","AP"),ACCENT,true,not he and not can)
-	_button("shell/HE",Rect2(1206,548,117,43),_t("高爆弹 HE","HE"),AMBER,true,he)
-	_button("shell/CAN",Rect2(1330,548,117,43),_t("霰弹 CAN","Canister"),GREEN,true,can)
+	_txt(1243,490,brief,16,LIGHT,true,204,HORIZONTAL_ALIGNMENT_RIGHT)
+	_button("shell/AP",Rect2(1082,500,117,38),_t("穿甲弹 AP","AP"),ACCENT,true,not he and not can)
+	_button("shell/HE",Rect2(1206,500,117,38),_t("高爆弹 HE","HE"),AMBER,true,he)
+	_button("shell/CAN",Rect2(1330,500,117,38),_t("霰弹 CAN","Canister"),GREEN,true,can)
 	var ammo_hint := _t("手持、全部背炮及枭龙   ·   单机及合作","Hands, all pylons and JF-120  ·  Solo / co-op")
 	if not ac.gun_defs[weapon].dual and weapon not in ["jf120","amws120"]:
 		ammo_hint = _t("仅设置其他武器的 120 mm 弹种","Sets the ammo for your other 120 mm guns")
 	if host.rack_ui.online():
 		var special=host.get_node_or_null("SpecialWeapons")
 		ammo_hint = _t("合作已同步   ·   房主判伤","Co-op active  ·  Host resolves damage") if is_instance_valid(special) and special.coop.active else _t("原版判伤   ·   出击后全员同版启用","Stock damage until all pilots sync in flight")
-	_txt(1082,616,ammo_hint,15,MUTED,false,365,HORIZONTAL_ALIGNMENT_CENTER)
+	_txt(1082,558,ammo_hint,15,MUTED,false,365,HORIZONTAL_ALIGNMENT_CENTER)
 
 func _draw_armory() -> void:
 	_draw_weapon_tabs()
@@ -630,8 +649,11 @@ func _draw_armory() -> void:
 		_txt(1306,172,_t("固定武装","Fixed weapons") if host.last_machine=="su30t4" else title,16,ACCENT,true,141,HORIZONTAL_ALIGNMENT_RIGHT)
 	_line(Vector2(1082,189),Vector2(1447,189))
 	if missile: _draw_missile_stats()
-	else: _draw_gun_stats(effective)
-	_line(Vector2(1082,634),Vector2(1447,634))
+	else:
+		_draw_gun_stats(effective)
+		_draw_carry(effective)
+	var divider:=634 if missile else 679
+	_line(Vector2(1082,divider),Vector2(1447,divider))
 	var remain := maxi(0,int(def.price)-int(ac.data.silver))
 	var installed: bool = ac.gun_installed.has(weapon)
 	var unlocked: bool = not ac.gun_locked(weapon)
@@ -643,15 +665,15 @@ func _draw_armory() -> void:
 	elif unlocked: message = _t("可在机库手持或背挂选装","Equip in hand or on a pylon") if ac.fits_pylon(weapon) else _t("请在机库的手持武器列表中选装","Equip in the hangar loadout menu")
 	elif not ac.gun_available(weapon): message = _t("请先解锁  ","Unlock first  ")+_gun_name(def.parent)
 	elif remain: message = _t("还需 %d 银狮","Need %d more SL")%remain
-	_txt(1082,672,message,18,GREEN if unlocked and installed else AMBER,true,365,HORIZONTAL_ALIGNMENT_CENTER)
+	_txt(1082,672 if missile else 705,message,18 if missile else 16,GREEN if unlocked and installed else AMBER,true,365,HORIZONTAL_ALIGNMENT_CENTER)
 	var button_label := _t("解锁    %d 银狮","Unlock    %d SL")%int(def.price)
 	if unlocked and not missile and installed:
 		var caption:=_t("返回武器资料","Weapon overview") if gunfit else (_t("升级    %d / %d","Upgrades    %d / %d")%[ac.data.gun_parts.get(weapon,[]).size(),def.slots])
 		if weapon=="mk57" and not gunfit:caption=_t("口径与弹种","Calibre & ammo")
-		_button("gunfit",Rect2(1082,702,365,65),caption,ACCENT,true,true)
+		_button("gunfit",Rect2(1082,720,365,52),caption,ACCENT,true,true)
 		return
 	if unlocked: button_label = _t("已解锁","Owned")
-	_button("buy_gun",Rect2(1082,702,365,65),button_label,AMBER,ac.gun_available(weapon) and not unlocked and remain==0 and ac.issue=="",true)
+	_button("buy_gun",Rect2(1082,702,365,65) if missile else Rect2(1082,720,365,52),button_label,AMBER,ac.gun_available(weapon) and not unlocked and remain==0 and ac.issue=="",true)
 
 func _ready() -> void:
 	ac = host.account
@@ -772,7 +794,7 @@ func _draw_unlock_prompt() -> void:
 		var can_buy:bool=key=="j20" and parts and ac.allowed(key) and not ac.locked(key) and not ac.j20_blades_unlocked() and ac.data.gold>=cost and ac.issue=="" and not ac.read_only
 		_txt(438,319,_t("歼-20   /   四刀联动    ·    单机与联机","J-20   /   Four-Blade Link    ·    Solo & co-op"),25,AMBER,true,624)
 		_txt(438,352,_t("流光随判定距离延长，单刀伤害与机体速度不变。","Trails match the longer reach. Damage per blade and speed are unchanged."),16,LIGHT,true,624)
-		_txt(438,381,_t("双刀    NOE 平举 +20%    ·    Q+D / E+A 转身斩 +25%","Two blades    NOE reach +20%    ·    Q+D / E+A pivot +25%"),17,ACCENT,true,624)
+		_txt(438,381,_t("双刀    NOE 原握姿，判定 +20%    ·    Q+D / E+A 转身斩 +25%","Twin NOE    Stock grip, reach +20%    ·    Q+D / E+A pivot +25%"),17,ACCENT,true,624)
 		_txt(438,410,_t("四刀    NOE X 形 +20%    ·    Q+D / E+A 转身斩 +40%","Four blades    NOE X stance +20%    ·    Q+D / E+A pivot +40%"),17,ACCENT,true,624)
 		_txt(438,439,_t("Alt 冲刺和双刀特殊动作会带动背刀。","The back blades follow Alt dashes and special twin-blade moves."),16,LIGHT,false,624)
 		_txt(438,466,_t("永久解锁，不占普通槽位。联机时由房主判定命中。","Permanent, no slot required. The host resolves co-op hits."),16,MUTED,false,624)
@@ -815,7 +837,7 @@ func _draw_unlock_prompt() -> void:
 
 # Local display preference only. Neither the research ledger nor pilot saves
 # are written when reading, dismissing or opting out of these notes.
-const MOD_VERSION := "v4.1.6"
+const MOD_VERSION := "v4.1.7"
 const NEWS_FILE := "user://Xinba_ResearchNews_400.cfg"
 var news_visible := false
 var traits:=false
@@ -894,7 +916,7 @@ func _draw_news() -> void:
 	_txt(161,50,_t("更新公告","Patch notes"),27,LIGHT,true,244)
 	_txt(431,48,"Xinba    /    "+MOD_VERSION,21,ACCENT,true,500)
 	_txt(991,47,"NDIV     "+str(ProjectSettings.get_setting("application/config/version")),16,MUTED,true,296,HORIZONTAL_ALIGNMENT_RIGHT)
-	_button("news_language",Rect2(1312,18,158,43),_t("English","中文"),ACCENT)
+	_button("news_language",Rect2(1312,18,158,43),_t(XT.language(),"中文"),ACCENT)
 	_guide_page()
 	_box(Rect2(30,806,1440,59),BASE,LINE)
 	hits.news_hide = Rect2(45,809,430,52)
@@ -936,7 +958,7 @@ func _wrap_reader(s: String) -> void:
 		if n<s.length():
 			if ac.data.en:
 				var boundary := s.left(n+1).rfind(" ")
-				if boundary > 0: n = boundary
+				if boundary > (n/2 if Lang.on else 0): n = boundary  # (a language written without spaces: cut where the line is full)
 			elif n>1:
 				var chars := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789./_%+-°"
 				if s[n] in "，。；！、）”》」：": n -= 1
@@ -958,7 +980,9 @@ func _load_guide() -> void:
 	var source := ""
 	if FileAccess.file_exists(path):
 		source = FileAccess.get_file_as_string(path).trim_prefix("\ufeff").replace("\r","").strip_edges()
-	var lines := _reader_names(source).split("\n")
+	var lines := source.split("\n")
+	for i in lines.size():  # (whole paragraphs, before they are cut into lines)
+		lines[i] = _reader_names(XT.shown(lines[i].strip_edges(),ac.data.en))
 	guide_title = _t("更新公告","Patch notes") if news_visible else _t("游玩须知","Player Guide")
 	guide_meta = ""
 	if lines.size() < 3:
@@ -1247,6 +1271,11 @@ func _action(id: String) -> void:
 				if (part=="bore" and choice==str(MK.bore(code))) or (part=="ammo" and choice==str(MK.kind(code))):return
 				if MK.tune(ac,part,choice):note=""
 				else:_notify(_t("无法保存 MK57 配置，保留原选择。","Could not save MK57 settings. Previous selection retained."))
+		elif _weapon_tab()!=MISSILE_TAB and id.begins_with("carry/"):
+			var step:=id.get_slice("/",1)
+			if step not in ["-1","0","1","2"]:return
+			if ac.set_carry(int(step)):note=""
+			else:_notify(_t("携弹数量未能保存，已保留原配置。","Ammo load not saved. Previous setting kept."))
 		elif gunfit and id.begins_with("upgrade/"):
 			var how:=id.get_slice("/",1)
 			if ac.gun_upgrade(weapon,id.get_slice("/",2),how):
@@ -1299,6 +1328,7 @@ func _action(id: String) -> void:
 	queue_redraw()
 
 func _txt(x: float, y: float, s: String, sz: int=18, c: Color=LIGHT, strong: bool=false, width: float=-1.0, align: int=HORIZONTAL_ALIGNMENT_LEFT) -> void:
+	s = XT.shown(s,ac.data.en)
 	var f: Font = bold if strong else font
 	var fs := sz
 	if width>0:
@@ -1396,7 +1426,7 @@ func _draw() -> void:
 	_box(Rect2(30,18,109,43),ACCENT)
 	_txt(42,50,"NDIV",29,INK,true)
 	if parts or guide:
-		_txt(159,49,(_t("光影设置","LIGHTING") if lighting_page else _t("游玩须知","PLAYER GUIDE")) if guide else _t("战术机研发","TSF RESEARCH"),26,LIGHT,true,248)
+		_txt(159,49,(_t("光影设置","SHADER") if lighting_page else _t("游玩须知","PLAYER GUIDE")) if guide else _t("战术机研发","TSF RESEARCH"),26,LIGHT,true,248)
 		_txt(425,47,"XINBA",16,MUTED,true)
 	else:
 		var titles:=[_t("战术机研发","TSF research"),_t("远程武器","Ranged"),_t("近战武器","Melee")]
@@ -1412,7 +1442,7 @@ func _draw() -> void:
 		_button("premium",Rect2(611,18,107,43),title,GOLD,true,ac.remaining()>0)
 	if guide:
 		if not lighting_page:
-			_button("lighting",Rect2(493,18,122,43),_t("光影设置","Lighting"),ACCENT)
+			_button("lighting",Rect2(493,18,122,43),_t("光影设置","Shader"),ACCENT)
 		_button("guide_back",Rect2(626,18,190,43),_t("←  游玩须知","←  Guide") if lighting_page else _t("←  返回","←  Back"),ACCENT)
 	else:
 		_button("guide",Rect2(724,18,96,43),_t("须知 · 光影","Guide · FX"),ACCENT)
@@ -1420,7 +1450,7 @@ func _draw() -> void:
 	_txt(867,46,ac.balance_text()+_t("  银狮","  SL"),20,SILVER,true,122)
 	_coin(1010,39,true,14)
 	_txt(1031,46,str(int(ac.data.gold))+_t("  金鹰","  GE"),20,GOLD,true,96)
-	_button("en",Rect2(1133,18,88,43),_t("English","中文"),ACCENT,true,true)
+	_button("en",Rect2(1133,18,88,43),_t(XT.language(),"中文"),ACCENT,true,true)
 	_button("close",Rect2(1231,18,86,43),_t("关闭  ×","Close  ×"),LIGHT)
 	_box(Rect2(1331,16,145,47),FIELD.BADGE,GREEN)
 	_box(Rect2(1331,16,47,47),GREEN)
@@ -1570,7 +1600,7 @@ func _guide_page() -> void:
 
 func _position(i: int) -> Rect2:
 	var xy: Array = MAP[tab][i]
-	return Rect2((218 if tab==4 and not legacy_tsf else 53)+330*xy[0],239+180*xy[1]-offset_y,293,162)
+	return Rect2(53+330*xy[0],239+180*xy[1]-offset_y,293,162)
 
 func _max_scroll() -> float:
 	var rows := 0
@@ -1597,15 +1627,14 @@ func _route(points: Array, col: Color) -> void:
 	var side := Vector2(-dir.y,dir.x)*5
 	draw_colored_polygon(PackedVector2Array([p,p-dir*9+side,p-dir*9-side]),col)
 
-# Only visible after every other unlockable TSF, including all four
-# original Joint Research machines. The fifth card occupies the free third row.
+# The last slot is reserved for the original BMPT prerequisite check.
 func _sync_bmpt() -> void:
 	var ids: Array = bands[4]
 	var shown: bool = ac.allowed("bmpt")
 	if shown == ids.has("bmpt"): return
 	if shown:
 		ids.append("bmpt")
-		MAP[4].append([0,2])
+		MAP[4].append([2,1])
 	else:
 		ids.erase("bmpt")
 		MAP[4].pop_back()
@@ -1616,7 +1645,7 @@ func _sync_bmpt() -> void:
 
 func _bmpt_info() -> void:
 	_txt(548,616,_t("特殊机体","SPECIAL VEHICLE"),20,ACCENT,true,467)
-	_txt(548,646,_t("已解锁其余全部战术机","All other TSFs unlocked"),17,LIGHT,true,467)
+	_txt(548,646,_t("已解锁全部 48 架前置机体","All 48 prerequisites unlocked"),17,LIGHT,true,467)
 	_txt(548,676,_t("等效耐久 ×5，飞行性能为标准值。","5× effective durability. Standard flight performance."),16,MUTED,false,467)
 	_txt(548,702,_t("双 36 mm 机炮，左右各两枚 AIM-54CPP。","Two 36 mm cannons. Two AIM-54CPPs per side."),16,MUTED,false,467)
 	_txt(548,728,_t("导弹使用原版肩架发射键，开盖 0.5 秒。","Stock rack action · 0.5 s to open."),16,MUTED,false,467)
@@ -1660,7 +1689,7 @@ func _tree() -> void:
 		hits["select/"+k]=r.intersection(Rect2(42,228,973,558))
 		_box(r,bg.lightened(.08) if hot else bg,ACCENT if key==k or hot else LINE)
 		draw_rect(Rect2(x,y,4,162),c)
-		FIELD.machine(self,r,key==k,ac.slots(k) if owned else -1,key==k and bold.get_string_size(_label(k),HORIZONTAL_ALIGNMENT_LEFT,-1,22).x>108)
+		FIELD.machine(self,r,key==k,ac.slots(k) if owned else -1,key==k and bold.get_string_size(XT.shown(_label(k),ac.data.en),HORIZONTAL_ALIGNMENT_LEFT,-1,22).x>108)
 		if not ready:
 			for j in range(0,289,12):draw_rect(Rect2(x+j,y,6,2),MUTED)
 		if ac.classified(k):
@@ -1697,9 +1726,9 @@ func _tree() -> void:
 	elif tab==4:
 		_line(Vector2(52,585),Vector2(1028,585))
 		_txt(55,630,_t(NAMES[4],EN[4]),27,LIGHT,true,962)
-		_txt(55,675,_t("经国、幼狮、阵风、台风可以任意顺序购买。","F-CK-1, Lavi, Rafale and EF-2000 can be purchased in any order."),20,MUTED)
+		_txt(55,675,_t("经国、幼狮、阵风、台风和 M78 可以任意顺序购买。","Buy F-CK-1, Lavi, Rafale, EF-2000 and M78 in any order."),20,MUTED)
 		_txt(55,715,_t("全线不限军衔。经国、幼狮各 300 金鹰，其他机体各 600 金鹰，已含词条。","No rank gate. F-CK-1 and Lavi cost 300 GE each. Others cost 600 GE, traits included."),18,GOLD)
-		_txt(55,750,_t("解锁其余全部机体后，BMPT 才会出现。","BMPT appears after you own all other TSFs."),18,MUTED)
+		_txt(55,750,_t("解锁原有 48 架前置机体后，BMPT 才会出现。无需购买 M78。","BMPT requires the original 48 TSFs. M78 is optional."),18,MUTED)
 	# Clip artwork at the scroll boundary before painting the fixed header and footer.
 	_box(Rect2(25,-1600,1035,1768),INK)
 	_box(Rect2(25,790,1035,1700),INK)
@@ -1708,20 +1737,20 @@ func _tree() -> void:
 	if _max_scroll()>0:
 		_box(Rect2(1032,237,6,538),INK)
 		_box(_handle(),ACCENT if dragging else MUTED)
-		_txt(53,206,_t("主线","Main line"),19,LIGHT,true)
-		_txt(173,205,_t("向下滚动  ↓","Scroll down  ↓"),16,ACCENT)
-		_txt(383,206,_t("支线","Branches"),19,LIGHT,true)
+		_txt(53,206,_t("主线","Main line"),19,LIGHT,true,116)
+		_txt(173,205,_t("向下滚动  ↓","Scroll down  ↓"),16,ACCENT,false,202)
+		_txt(383,206,_t("支线","Branches"),19,LIGHT,true,150)
 		if legacy_tsf: _txt(628,205,_t("按箭头解锁，虚线机型可跳过","Follow the arrows. Skip dashed cards."),16,MUTED,false,375,HORIZONTAL_ALIGNMENT_RIGHT)
 		if not legacy_tsf: _txt(540,206,_t(NAMES[tab],EN[tab]),20,ACCENT,true,484,HORIZONTAL_ALIGNMENT_RIGHT)
 	else:
 		if tab==4 and ids.has("bmpt"):
 			_txt(53,206,_t("经国、幼狮 300 金鹰  ·  其余 600 金鹰","F-CK-1 and Lavi 300 GE  ·  Others 600 GE"),18,GOLD,true,480)
-		else: _txt(53,206,_t("独立购买，无路线前置要求","Independent purchases. No prerequisites."),18,MUTED)
+		else: _txt(53,206,_t("独立购买，无路线前置要求","Independent purchases. No prerequisites."),18,MUTED,false,480)
 		if not legacy_tsf: _txt(540,206,_t(NAMES[tab],EN[tab]),20,ACCENT,true,484,HORIZONTAL_ALIGNMENT_RIGHT)
 
 func _equipment() -> void:
-	_txt(52,211,_t("插件装配","MODIFICATIONS"),24,LIGHT,true)
-	_txt(260,209,_t("每件 +5%    /    每项最多 4 件（+20%）    /    仅限本机","+5% per module    /    Max 4 per stat (+20%)    /    This TSF only"),17,MUTED)
+	_txt(52,211,_t("插件装配","MODIFICATIONS"),24,LIGHT,true,204)
+	_txt(260,209,_t("每件 +5%    /    每项最多 4 件（+20%）    /    仅限本机","+5% per module    /    Max 4 per stat (+20%)    /    This TSF only"),17,MUTED,false,618)
 	_txt(884,209,_t("已购槽位  ","Slots paid  ")+str(int(ac.data.air_slots.get(key,0)))+"/12",16,ACCENT,true,145,HORIZONTAL_ALIGNMENT_RIGHT)
 	_txt(54,270,_t("已安装","Equipped")+"    %d / 12" % ac.slots(key),18,GREEN,true)
 	var idx := 0
@@ -1785,7 +1814,7 @@ func _equipment() -> void:
 		_box(Rect2(51,721,980,57),INK,tone)
 		_txt(68,745,_t("特殊升级   /   四刀联动","Four-Blade Link"),18,tone,true,230)
 		_txt(68,766,_t("单机与联机   ·   不占普通槽","Solo & co-op   ·   No slot"),15,MUTED,false,230)
-		_txt(307,744,_t("判定距离与流光长度    NOE +20%    Q+D / E+A +25% / +40%","Reach and trails    NOE +20%    Q+D / E+A +25% / +40%"),15,LIGHT,true,473)
+		_txt(307,744,_t("双刀仅判定 +20%   四刀 NOE +20%    Q+D / E+A +25% / +40%","Twin hit reach +20%   Four +20%    Q+D / E+A +25% / +40%"),15,LIGHT,true,473)
 		_txt(307,766,_t("Alt 冲刺和双刀特殊动作联动背刀，伤害与速度不变。","Back blades join Alt dashes and special twin-blade moves."),15,MUTED,false,473)
 		if paid:_txt(788,756,_t("已永久解锁","Unlocked"),19,GREEN,true,224,HORIZONTAL_ALIGNMENT_CENTER)
 		else:_button("buy_j20_blades",Rect2(791,729,224,41),_t("解锁   %d 金鹰","Unlock   %d GE")%ac.J20_BLADES_COST,GOLD,ac.allowed(key) and not ac.locked(key) and ac.issue=="" and not ac.read_only)
@@ -1864,7 +1893,7 @@ func _trait_sheet() -> void:
 		var price := int(item.price)
 		var label := _t("参考价  %d 银狮","List price  %d SL")%price if issued else _t("+%d 银狮","+%d SL")%price
 		if joint or list[i]=="ngad": label=_t("已含在总价内","Included in price")
-		var title:=_t(item.zh,item.en)
+		var title:=XT.shown(_t(item.zh,item.en),ac.data.en)
 		var block:=minf(h,54. if bold.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,18).x<=202 else 80.)
 		var top:=y+(h-block)*.5
 		_trait_text(bold,title,Rect2(71,top+1,202,block-21),ACCENT,18)
@@ -1872,6 +1901,7 @@ func _trait_sheet() -> void:
 		_trait_text(font,_t(item.desc_zh,item.desc_en),Rect2(299,y,715,h),LIGHT,18)
 
 func _trait_text(face: Font, text: String, bounds: Rect2, color: Color, size_px: int) -> void:
+	text = XT.shown(text,ac.data.en)
 	var fmt := HORIZONTAL_ALIGNMENT_LEFT
 	var flags := TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
 	var h:=face.get_multiline_string_size(text,fmt,bounds.size.x,size_px,-1,flags).y
@@ -2188,14 +2218,14 @@ func _light_draw() -> void:
 		_t("自动调节渲染精度，目标 70 帧。","Adapts rendering quality to target 70 FPS."),
 		_t("延长远景阴影，增加间接光照。","Extends distant shadows and adds indirect lighting.")
 	]
-	var status := _t("选择任一档位即可开启。关闭后保留档位。","Select a preset to enable lighting. Switching it off keeps your preset.")
+	var status := _t("选择任一档位即可开启。关闭后保留档位。","Select a preset to enable the shader. Switching it off keeps your preset.")
 	if not service:
-		status = _t("光影模块未加载或版本不兼容。","The lighting module is missing or out of date.")
+		status = _t("光影模块未加载或版本不兼容。","The shader module is missing or out of date.")
 	elif not ready_fx:
-		status = _t("当前渲染模式或启动设置不支持光影。","Lighting is unavailable with the current renderer or startup options.")
+		status = _t("当前渲染模式或启动设置不支持光影。","The shader is unavailable with the current renderer or startup options.")
 	_box(Rect2(30,98,1440,144),BASE,LINE)
 	FIELD.corners(self,Rect2(30,98,1440,144),MUTED,10.)
-	_txt(62,157,_t("战场光影","Battlefield lighting"),30,LIGHT,true,760)
+	_txt(62,157,_t("战场光影","Battlefield Shader"),30,LIGHT,true,760)
 	_txt(63,202,status,20,MUTED if ready_fx else AMBER,false,975)
 	_button("lighting/off",Rect2(1096,140,160,60),_t("关闭","Off"),ACCENT,ready_fx,not enabled)
 	_button("lighting/on",Rect2(1268,140,160,60),_t("开启","On"),ACCENT,ready_fx,enabled)

@@ -1,6 +1,6 @@
 extends Node
-## Companion to the 0.7.12 data mod. Never activate without its native stats.
-const DATA_VERSION := "4.1.6"
+## Companion to the 0.7.13 data mod. Never activate without its native stats.
+const DATA_VERSION := "4.1.7"
 const PACK_ID := "ndiv_performance"
 const MEMBER := "xinba/data/ndiv_performance/profiles.json"
 const REQUIRED := ["leg", "thrust", "turn", "fuel", "armor"]

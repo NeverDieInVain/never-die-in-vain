@@ -104,10 +104,12 @@ func _accept(c,slot:int,seq:int,kind:int,i:int,p:Vector3,v:Vector3,flags:=0)->bo
 	if not slug or (kind==c.AP and slot==c.net.my_slot):
 		var n:int=w._tracers.size()
 		var dmg:float=c.ammo.AP_DAMAGE*stats.xb_damage if slug else float(stats.get("dmg",1.5))
-		var pen:float=1.+stats.xb_bonus if slug else float(stats.get("pen",0.))
+		var pen:float=c.ammo.AP_PEN if slug else float(stats.get("pen",0.))
 		w._spawn(p,v,dmg,0.,2.4 if slug else 1.,true,slot,Color.TRANSPARENT,2.2,pen,slug)
 		if w._tracers.size()<=n:return false
-		if slug:w._tracers.back().xb_soil=c._ap_ground.bind(slot,seq,4+i,c.epoch)
+		if slug:
+			c.ammo.arm_ap(c.host,w._tracers.back(),stats.xb_damage)
+			w._tracers.back().xb_soil=c._ap_ground.bind(slot,seq,4+i,c.epoch)
 	if slug:
 		c.host.prepare_fx()
 		c._resolve(slot,seq,kind,4+i,p,v,stats)

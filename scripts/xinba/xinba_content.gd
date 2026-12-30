@@ -1,7 +1,7 @@
 class_name XinbaContent
 extends RefCounted
 ## XINBA'S MOD, BUILT IN (the Developer 2026-12-27: "porting the mod over as is, not changing anything"): his data, models and
-## textures in res://xinba/, as his v4.1.6 packs have them (tools/xinba/import_mod.py), read by the game's own loaders as a second
+## textures in res://xinba/, as his v4.1.7 packs have them (tools/xinba/import_mod.py), read by the game's own loaders as a second
 ## place to look: TsfCustom (tsf/), Research (data/research/), Equipment (data/equipment/), TsfStats (data/tsf_stats/) and Mods'
 ## patches (patches/<pack>/data/). No override.cfg, no script swapped.
 ##
@@ -15,7 +15,7 @@ extends RefCounted
 ## This script names no other game script: Mods reads it before any of them (mods.gd's header).
 
 const ROOT := "res://xinba"
-const VERSION := "4.1.6"
+const VERSION := "4.1.7"
 const PACKS := "ndiv_"  # his mod's packs' ids begin with it
 const AUTOLOADS := ["XinbaResearch", "FrameStats"]  # what his own mod's override.cfg starts, from folders beside the .exe
 

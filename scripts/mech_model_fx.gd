@@ -151,7 +151,7 @@ func _spark_tick(sp: MeshInstance3D, at: Vector3, spread: Vector3, hurt: float, 
 func sync_style_pose() -> void:
 	if is_v3(style):
 		MechV3.pose_extra(self)  # (its pauldrons follow the arms just posed)
-	elif not style_state.is_empty():
+	elif style_state.has("skel"):  # (t89n's own; any other old style only carries the pylon guns' marks, and posing it closed the game. A player's crash, 120 mm on the TYPE-89 OLD TEST)
 		MechT89N.pose_extra(self)
 
 

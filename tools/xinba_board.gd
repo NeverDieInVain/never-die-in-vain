@@ -366,7 +366,7 @@ func _job_buy() -> void:
 	await key(KEY_F8)
 	check(b.news_visible, "the patch notes come first")
 	await key(KEY_SPACE)
-	check(cfg("Xinba_ResearchNews_400.cfg", "updates", "hidden_version") == "v4.1.6", "SPACE: not shown again, in Xinba_ResearchNews_400.cfg")
+	check(cfg("Xinba_ResearchNews_400.cfg", "updates", "hidden_version") == "v4.1.7", "SPACE: not shown again, in Xinba_ResearchNews_400.cfg")
 	await key(KEY_ENTER)
 	await key(KEY_F8)
 	await key(KEY_F8)
@@ -553,7 +553,7 @@ func _job_hangar() -> void:
 	await to_hangar()
 	var n := _machines().size()
 	print("XBBOARD hangar machines: %d %s" % [n, _machines()])
-	check(n == 49, "all 49 machines are listed: %d" % n)
+	check(n == 50, "all 50 machines are listed: %d" % n)
 	var sc := chip("f4").get_parent().get_parent() as ScrollContainer
 	check(sc != null and sc.size.y < 200, "in his scrolling list: %s" % (sc.size if sc != null else "none"))
 	await shot("h_list")
@@ -801,7 +801,7 @@ const FILES := {
 	"Xinba_PartPaint_400.cfg": "[hulls]\n\nbmpt={\n\"areas\": [{\n\"at\": [0.0, 0.0, 0.0],\n\"c\": 2,\n\"k\": \"lt\",\n\"p\": \"hull0\",\n\"z\": \"part\"\n}],\n\"colors\": [\"d8dce6\", \"2a3a5a\", \"b8332e\", \"b4281f\", \"e0a020\", \"2a5fd0\", \"f0f0f0\", \"202020\"]\n}\n",
 	"Xinba_Pods_400.cfg": "[j20]\n\nl=\"phenix\"\nr=\"pod16\"\nopen_l=true\n",
 	"Xinba_Quad_400.cfg": "[t94p3]\n\nleft=\"type82\"\nright=\"amws21\"\n",
-	"Xinba_ResearchNews_400.cfg": "[updates]\n\nhidden_version=\"v4.1.6\"\n",
+	"Xinba_ResearchNews_400.cfg": "[updates]\n\nhidden_version=\"v4.1.7\"\n",
 	"Xinba_Shell_400.cfg": "[ammo]\n\nmode=\"CAN\"\n",
 	"xinba_light.cfg": "[light]\n\nenabled=false\nprofile=\"soft\"\n",
 }
@@ -818,7 +818,8 @@ func whole(file: String) -> Dictionary:
 
 
 func _job_saves() -> void:
-	account(777, 88, all_nodes(), {"en": true, "air_slots": {"j20": 5}, "premium": 12, "xb_unknown_key": [1, 2]})
+	account(777, 88, all_nodes(), {"en": true, "air_slots": {"j20": 5}, "premium": 12, "xb_unknown_key": [1, 2],
+			"gun_slots": {"j11ac": 2}, "gun_parts": {"j11ac": ["magazine", "cadence"]}})  # (a 4.1.6 account: magazines were an upgrade of one gun)
 	var d := disk()
 	d["someone_elses_key"] = {"a": 1}
 	d["xinba_j8_tree"] = true
@@ -847,6 +848,10 @@ func _job_saves() -> void:
 	# read
 	check(h.hulls.saved("bmpt").size() == 1, "Marks: read")
 	check(h.blades.selected == "B14", "Melee: read")
+	var ac = h.account
+	check(ac.data.gun_parts.get("j11ac") == ["cadence"] and ac.data.get("legacy_magazine_fits", {}).get("j11ac") == ["magazine", "cadence"] and ac.carry_level() == 0,
+			"a 4.1.6 magazine upgrade: set aside and kept, the rest stays: %s" % [ac.data.gun_parts])
+	check(int(ac.data.gun_slots.get("j11ac", 0)) == 2 and bal() == [777, 88], "its slots and the money as they were")
 	check(h.original_paint.active("su27") and not h.original_paint.active("j20"), "OriginalPaint: read, on and off")
 	check(h.detail_paint.data("bmpt").get("areas", []).size() == 1, "PartPaint: read")
 	var pods = h.rack_ui.pods

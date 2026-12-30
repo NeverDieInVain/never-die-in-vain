@@ -1,5 +1,6 @@
 
 extends Control
+const XT := preload("res://scripts/xinba/xinba_text.gd")
 # Read the original sortie state. Character instances and player slots come
 # from the lobby, not the slot order in the tactical flight.
 var shown:Dictionary={}
@@ -71,7 +72,7 @@ func _draw()->void:
 	if shown.is_empty() or not is_instance_valid(host) or not is_instance_valid(host.board):return
 	var face:Font=host.board.bold
 	if not is_instance_valid(face):return
-	var label:="READY" if english else "准备完毕"
+	var label:=XT.shown("READY") if english else "准备完毕"
 	var extent:=face.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,size_px)
 	var box:=Vector2(ceilf(extent.x+size_px*1.05),ceilf(extent.y+size_px*.28))
 	var lift:=(face.get_ascent(size_px)-face.get_descent(size_px))*.5

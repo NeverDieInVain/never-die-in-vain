@@ -1,6 +1,7 @@
 extends RefCounted
 ## Native seeker: dashed search ring, tracking diamond, confirmed squares and lock count.
 ## Vector strokes stay sharp at HUD resolution, even with a downscaled 3D viewport.
+const XT := preload("res://scripts/xinba/xinba_text.gd")
 const INK:=Color(.015,.05,.075,.85)
 
 # Keep both the launcher and the overlay on the native weapon sight.
@@ -59,7 +60,7 @@ static func paint(lock,hud,font,size:Vector2,scene,rack)->void:
 				hud.draw_arc(pos,r+3.*unit,-PI*.5,TAU*progress-PI*.5,48,INK,3.25*unit,true)
 				hud.draw_arc(pos,r+3.*unit,-PI*.5,TAU*progress-PI*.5,48,tone,1.55*unit,true)
 	if not font is Font:return
-	var text:="LOCK %d / %d"%[count,mini(lock.cap,rack.left)]
+	var text:=XT.shown("LOCK %d / %d"%[count,mini(lock.cap,rack.left)])
 	var px:=roundi(15.*unit)
 	var span:=160.*unit
 	var start:=center+Vector2(-span*.5,radius+39.*unit)

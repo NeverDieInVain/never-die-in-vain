@@ -1,5 +1,5 @@
 extends "res://scripts/weapons.gd"
-## AP uses NDIV penetration & hits. Only a ground contact is different.
+## Keep native collision, movement and score attribution. Only the marked 120 AP can pierce a crest.
 var xb_ground:=0
 var xb_burst:=0
 func xb_ap_dust(at:Vector3,v:Vector3,owner:int)->void:
@@ -37,6 +37,26 @@ func xb_he_fx(at:Vector3,v:Vector3)->void:
 # Only attribute actors that actually died during this exact native step.
 # No second ray, no change to damage, no client-side scoring.
 var xb_tally
+func _penetrate(t:Dictionary,np:Vector3,v:Vector3,c:Dictionary)->bool:
+	if not t.get("xb_ap120",false):return super._penetrate(t,np,v,c)
+	var sw:Swarm=get_node("/root/Game").swarm
+	var axis:=v.normalized()
+	var at:Vector3=sw.hit_point
+	var kind:=Swarm.bkind(c)
+	var before:=float(Swarm.bhp(c))
+	var energy:=float(t.pen)
+	t.n+=1
+	t.s1=t.s0
+	t.s0=int(c.id)
+	t.pen=0.
+	# AP penetrates armour at first contact. Retain normal hit credit and
+	# wound effects, with no exit wound, second trace or actor override.
+	sw.hit(c,t.dmg,Vector3.ZERO,t.by,Vector3.INF)
+	_pen_note(t,c,t.dmg,energy,before,at)
+	_slug_wound(at,at+axis*2.,axis,kind,true,false)
+	if player:flesh.hit(kind,at.distance_to(player.pos),not Swarm.balive(c),true)
+	return true
+
 func _tracer_step(i:int,t:Dictionary,dt:float,swarm:Swarm,hs:bool)->bool:
 	if not xb_tally or not t.get("mine",false) or t.get("dmg",0.)<=0.:
 		return super._tracer_step(i,t,dt,swarm,hs)

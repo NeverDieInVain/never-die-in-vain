@@ -21,12 +21,33 @@ What the game reads (MOD_REFERENCE.md)
     ~ changes.events[].do[]: enum ["say", "urgent", "objective", "wake", "advance", "releas... -> ["say", "urgent", "objective", "wake", "advance", "releas...
 
 Values changed in the game's data files (a mod with its own whole copy keeps the old ones)
+  data/briefing_lines.json
+    + lines.hh_b_horde.say: "はまにBETAが、およそせん。一つのかたまりではない。はまから平原のふちまで散らばっている。正面からのかいせんだ...
+    + lines.hh_b_frames.say: "はまを取れば、陸軍が上がってくる。戦車、ほう、そして、エフオービーの補給フレーム。補給は命令ではない。だが、時間...
+    ~ lines.hh_b_heavy.ja: "艦隊は沖にいる。ハイヴが艦隊を狙ってきたら、それを止めるのも君たちの仕事だ。西の採掘溝はクレーターの縁まで続いて... -> "艦隊は沖にいる。ハイヴが艦隊を狙ってきたら、それを止めるのもお前たちの仕事だ。西の採掘溝はクレーターの縁まで続い...
+    + lines.hh_b_heavy.say: "艦隊はおきにいる。ハイヴが艦隊を狙ってきたら、それを止めるのもお前たちの仕事だ。西のさいくつこうは、クレーターの...
+    ~ lines.hh_b_push.ja: "最後に、陸軍のドリフトの入口への前進を支援しろ。トンネルから流れてくる連中を抑え、近くの要塞級を潰せ。陸軍が陣地... -> "最後に、陸軍のドリフトの入口への前進を支援しろ。トンネルから流れてくる連中を抑え、近くの要塞級を潰せ。陸軍が陣地...
+    + lines.hh_b_push.say: "最後に、陸軍の、ドリフトの入口への前進を支援しろ。トンネルから流れてくる連中を抑え、近くのようさいきゅうを潰せ。...
+    - lines.sk_b_s.unvoiced: true
+    + lines.sk_b_s.say: "侵入は南の丘陵から、谷の真ん中をのぼる。かみおかの廃墟の横を通る。"
+    - lines.ic_b_job.unvoiced: true
+    - lines.ic_b_warn.unvoiced: true
+    + lines.ic_b_warn.say: "相手はBETAではない。訓練を受けた、えいしだ。遮蔽物を使い、側面を突き、退いてはまた来る。BETAと同じつもり...
+    - lines.ic_b_beta.unvoiced: true
+    + lines.ic_b_beta.say: "谷はBETAの土地だ。この経路にむれの報告はないが、銃声は遠くまで届く。"
+    - lines.ic_b_close.unvoiced: true
+    - lines.lc_b_open.unvoiced: true
+    + lines.lc_b_open.say: "さかいがわ防衛線だ。西からたいぐんが線に向かって動いている。線のほうは、この数をそのままでは止めきれない。爆撃隊...
+    - lines.lc_b_kill.unvoiced: true
+    + lines.lc_b_kill.say: "目標は撃破数だ。両小隊とほうの戦果を合わせて、にせん。たいぐんは線からさんキロまで来ている。線のほうが届く距離で...
   data/controls_card.json
     ~ caps.laser_cam: ["LASER-", "CLASS", "CAMERA"] -> ["LASER-CLASS", "CAMERA"]
     + caps.mission_key_1: ["MISSION", "KEY 1"]
     + caps.mission_key_2: ["MISSION", "KEY 2"]
     + caps.mission_key_3: ["MISSION", "KEY 3"]
     + caps.mission_key_4: ["MISSION", "KEY 4"]
+  data/missions/seawall.json
+    ~ description: "The BETA are coming out of the sea at Shiomi's wall. Lau... -> "The BETA are coming out of the sea at Shiomi's wall. Lau...
   data/pa_lines.json
     + lines.pa_amb_01.db: -4.5
     + lines.pa_amb_03.db: -3.5
@@ -56,6 +77,7 @@ Values changed in the game's data files (a mod with its own whole copy keeps the
     + map.pl_job_clear_0{n}: {"cat": "pl_job_clear"}
     + map.pl_job_need_help_0{n}: {"cat": "pl_job_need_help"}
     + map.pl_job_done_0{n}: {"cat": "pl_job_done"}
+    ~ banter: [{"a": "n_drinks", "b": "reply_on"}, {"a": "n_drinks", "b... -> [{"a": "n_drinks", "b": "reply_on"}, {"a": "n_drinks", "b...
   data/radio_lines_operations.json
     + lines.cp_op_next_waypoint: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
     + lines.cp_op_wp_reached: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
@@ -98,20 +120,51 @@ Values changed in the game's data files (a mod with its own whole copy keeps the
     + lines.cp_op_last_wave: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
     + lines.cp_op_wave_beaten: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
       and 47 more
+  data/radio_lines_seawall.json
+    + lines.st_sw_cp_held: {"speaker": "CP", "tags": "[stern] [crisp]", "v4_tag": "[...
   data/servo_strain.json
     + two_swords_k: 0.8
     + noe_k: 1.3
   data/sorties/black_marrow/sortie.json
     + mission.tunnels.swarm.forts: [{"at": "spire_basin", "r": 70, "yaw": 0, "wake_r": 230},...
+  data/sorties/seawall/exit_fallback.json
+    ~ facts: [{"en": "EXIT: THE WALL FALLS. WITHDRAW SOUTH", "ja": "撤収... -> [{"en": "IF THE WALL FALLS, WITHDRAW SOUTH", "ja": "防潮壁陥落...
+  data/sorties/seawall/rtb_home.json
+    + beats.rtb_held: {"id": "rtb_held", "objective": "RTB - THE REAR FARP", "k...
   data/sorties/seawall/sortie.json
     ~ director.pace.town.max_total: 950 -> 700
     ~ director.pace.lull.max_total: 800 -> 600
+    ~ director.pace.surge.waves: 20 -> 30
     ~ director.pace.surge.max_total: 1150 -> 600
     ~ director.pace.city.max_total: 800 -> 420
     ~ director.pace.last.max_total: 750 -> 370
+  data/sorties/seawall/town_large.json
+    ~ beats.town_surge.cues: [[0.0, "convoy_call"], [0.0, "ow_hold", false], [0.0, "ow... -> [[0.0, "convoy_call"], [0.0, "ow_hold", false], [0.0, "ow...
+    ~ beats.town_surge.until.t: 330.0 -> 480.0
+    ~ beats.town_surge.next: "town_breach" -> "town_wall_held"
+    + beats.town_surge.timer: 480.0
+    + beats.town_wall_held: {"id": "town_wall_held", "objective": "THE WALL HELD", "k...
+  data/sorties/seawall/variant.json
+    ~ breach.steps.THE WITHDRAWAL: "SHIOMI AWAY" -> "SHIOMI SAFE"
+    ~ hold.end.key: "SHIOMI IS AWAY - STAND BY" -> "SHIOMI IS SAFE - STAND BY"
+    ~ hold.end.cues: [[0.0, "evac_close"], [0.0, "hunt_done"], [0.0, "mark_end... -> [[0.0, "evac_close", true], [0.0, "hunt_done"], [0.0, "ma...
+    - hold.no_end_steps.SHIOMI AWAY: "THE WITHDRAWAL"
+    + hold.no_end_steps.SHIOMI SAFE: "THE WITHDRAWAL"
 
 New files
+  + audio/briefing/hh_b_frames.wav
+  + audio/briefing/hh_b_heavy.wav
+  + audio/briefing/hh_b_horde.wav
+  + audio/briefing/hh_b_push.wav
+  + audio/briefing/ic_b_beta.wav
+  + audio/briefing/ic_b_close.wav
+  + audio/briefing/ic_b_job.wav
+  + audio/briefing/ic_b_warn.wav
+  + audio/briefing/lc_b_kill.wav
+  + audio/briefing/lc_b_open.wav
+  + audio/briefing/names/tung_tung.ogg
   + audio/briefing/names/xinba.ogg
+  + audio/briefing/sk_b_s.wav
   + audio/radio/body/cp_op_all_sides.wav
   + audio/radio/body/cp_op_area_clear.wav
   + audio/radio/body/cp_op_avoid.wav
@@ -159,19 +212,7 @@ New files
   + audio/radio/body/cp_op_obj_destroy.wav
   + audio/radio/body/cp_op_obj_done.wav
   + audio/radio/body/cp_op_obj_evac.wav
-  + audio/radio/body/cp_op_obj_evac_done.wav
-  + audio/radio/body/cp_op_obj_failed.wav
-  + audio/radio/body/cp_op_obj_next.wav
-  + audio/radio/body/cp_op_obj_one_left.wav
-  + audio/radio/body/cp_op_obj_optional.wav
-  + audio/radio/body/cp_op_obj_recon.wav
-  + audio/radio/body/cp_op_obj_rescue.wav
-  + audio/radio/body/cp_op_obj_search.wav
-  + audio/radio/body/cp_op_obj_search_none.wav
-  + audio/radio/body/cp_op_off_course.wav
-  + audio/radio/body/cp_op_proceed.wav
-  + audio/radio/body/cp_op_radio_bad.wav
-    and 28 more
+    and 45 more
 
 Pictures, sounds and models changed (a mod's own still replace them)
   ~ audio/pilots/tsf_f1.json

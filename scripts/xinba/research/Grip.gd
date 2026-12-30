@@ -25,7 +25,11 @@ func fit(sc)->void:
 	reset()
 	if not is_instance_valid(sc) or not sc.is_inside_tree():return
 	var fp=sc.get("fp_arms")
-	if not is_instance_valid(fp) or not fp.is_visible_in_tree() or not fp.get("_two_gun"):return
+	if not is_instance_valid(fp) or not fp.is_visible_in_tree():return
+	if is_instance_valid(sc.get("sword")) and sc.sword.drawn and sc.sword.dual():
+		_fit_j20_handles(sc,fp)
+		return
+	if not fp.get("_two_gun"):return
 	var model=sc.get("player_model")
 	if not is_instance_valid(model):return
 	var key:String=str(model.livery.get("rifle",""))
@@ -93,6 +97,7 @@ func _pose_link(n:Node3D,xf:Transform3D)->void:
 # The shoulder contacts are in the moving torso's coordinate system.
 # Stock coordinates are in the weapon mesh, including the two stock-sized supports.
 const REST:={
+	"m78":Vector3(2.4147,2.6055,-0.186),
 	"f47":Vector3(2.9307,2.6406,-0.2243),
 	"f15actv":Vector3(2.9480,2.7999,-0.2863),
 	"su57_022":Vector3(3.5379,2.9085,-0.0977),
@@ -222,14 +227,15 @@ func _single(m,id:String)->void:
 		var palm:=inv*hand.global_transform
 		var bore:=inv*gun.global_transform
 		var reach:=palm.origin-elbow.origin
-		if code=="a97m2b":
+		var support:=code=="amws120" and id=="t94p3" and gun.has_node("finger_hand")
+		if code=="a97m2b" or support:
 			# The parked hand of a Workshop mesh can be on the opposite side.
 			# Measure this arm against its own rigid rifle mount instead.
 			reach=bore.origin-elbow.origin
 		if reach.length()<.5 or reach.length()>8.:continue
 		var side:=1. if i==1 else -1.
 		var dir:=(-bore.basis.x*side).normalized()
-		if dir.x*side>-.28 or (bore.origin.x if code=="a97m2b" else palm.origin.x)*side<1.:continue
+		if dir.x*side>-.28 or (bore.origin.x if code=="a97m2b" or support else palm.origin.x)*side<1.:continue
 		var gap:=clampf(reach.length()*.093,.23,.39)
 		if id in ["ef2000","yf23","f15us","fck1"]:gap+=.075
 		var bend:=gap*.48
@@ -239,8 +245,13 @@ func _single(m,id:String)->void:
 			# the travel with the elbow. Keep the muzzle axis and forearm length.
 			lateral=1.00
 			bend=.50
+		if support:
+			# Move the receiver outside the cuff. Keep the barrel parallel.
+			lateral=-.60
+			bend=-.09
 		var end:=(reach+dir*bend).normalized()*reach.length()
 		var shift:=end-reach+dir*lateral
+		if support:shift-=bore.basis.y.normalized()*.15
 		elbow.basis=Basis(Quaternion(reach.normalized(),end.normalized()))*elbow.basis
 		palm.origin+=shift
 		bore.origin+=shift
@@ -250,6 +261,7 @@ func _single(m,id:String)->void:
 		_pose_link(fore,root*elbow)
 		_pose_link(hand,root*palm)
 		_pose_link(gun,root*bore)
+		if support and is_instance_valid(glove):_support_hand(gun,glove,side)
 		if code=="a97m2b":_a97_socket(fore,root*bore,side)
 		if is_instance_valid(glove) and glove.is_visible_in_tree() and not gun.is_ancestor_of(glove) and not hand.is_ancestor_of(glove):
 			_pose_link(glove,gun.global_transform*relative)
@@ -364,10 +376,17 @@ func _limit_pad(rel:Transform3D,weight:float)->Transform3D:
 
 func brace(m)->void:
 	if not is_instance_valid(m) or not m.is_visible_in_tree() or not m.has_method("style_id"):return
+	_support_visuals(m)
 	_brace_arms(m)
 	# This also covers rigs without a custom stock contact in REST.
-	if not m.rifle_two_hand or not m.gun_two_hand or m._two_armless or m._two_k<=.001:return
 	if not is_instance_valid(m.torso) or m.style_id()=="bmpt":return
+	# Only seat an existing plate. Keep both elbow and weapon transforms intact.
+	var fit_in:=0.
+	match m.style_id():
+		"f18e":fit_in=.47
+		"mig29ovt":fit_in=.28
+	var two:bool=m.rifle_two_hand and m.gun_two_hand and not m._two_armless and m._two_k>.001
+	if not two and fit_in==0.:return
 	var pads:Array=m.style_state.get("v3_pads",[])
 	var root:Transform3D=m.torso.global_transform
 	var inv:=root.affine_inverse()
@@ -377,8 +396,9 @@ func brace(m)->void:
 		if not is_instance_valid(pad) or not pad.is_visible_in_tree():continue
 		if i<m.arms.size() and is_instance_valid(m.arms[i]) and pad.is_ancestor_of(m.arms[i]):continue
 		var pose:=inv*pad.global_transform
-		var fixed:=_limit_pad(pose,weight)
-		if not fixed.basis.is_equal_approx(pose.basis):_pose_link(pad,root*fixed)
+		var fixed:=_limit_pad(pose,weight) if two else pose
+		if fit_in>0. and m.arms.size()>i and is_instance_valid(m.arms[i]):fixed.origin.x=(inv*m.arms[i].global_position).x+(fit_in if i==0 else -fit_in)
+		if fit_in>0. or not fixed.basis.is_equal_approx(pose.basis):_pose_link(pad,root*fixed)
 
 func _brace_arms(m)->void:
 	var id:String=m.style_id()
@@ -496,7 +516,9 @@ func _brace_arms(m)->void:
 	_pose_link(gun,root*aim)
 	# The visible trigger glove rides on the weapon on the current rig.
 	# A glove parented to the wrist already moved with its solved link.
-	if compact:
+	var j8_wrist:=id=="j8" and key=="jf120"
+	if j8_wrist:wrist_delta=Vector3(.032,-.026,.009)
+	if compact or j8_wrist:
 		var glove:=gun.get_node_or_null(^"finger_hand") as Node3D
 		if is_instance_valid(glove) and glove.is_visible_in_tree():
 			var pose:=glove.global_transform
@@ -517,3 +539,78 @@ func models(host,stage)->void:
 				var model=other.get("model")
 				if not is_instance_valid(model):model=other.get("mech")
 				if is_instance_valid(model) and model!=stage.get("player_model"):brace(model)
+
+# The native untextured gun loader copies the surfaces, but overrides all
+# of them with material 0. Only restore this gun's two dedicated meshes.
+var _support_src:Mesh
+func _support_finish(mi:MeshInstance3D)->void:
+	if not is_instance_valid(mi) or not mi.mesh or mi.material_override==null:return
+	var wm=load("res://scripts/weapon_meshes.gd")
+	if not wm.known("amws120"):return
+	if mi.mesh!=wm.mesh("amws120",false,false) and mi.mesh!=wm.mesh("amws120",false,true):return
+	if not _support_src:
+		var scene=load("res://assets/mods/ndiv_amws120/amws120.glb")
+		if not scene is PackedScene:return
+		var root:Node=scene.instantiate()
+		var parts:=root.find_children("*","MeshInstance3D",true,false)
+		if not parts.is_empty():_support_src=parts[0].mesh
+		root.free()
+	if not _support_src or _support_src.get_surface_count()!=mi.mesh.get_surface_count():return
+	if not mi.mesh.has_meta(&"xb_receiver"):
+		for index in _support_src.get_surface_count():
+			mi.mesh.surface_set_material(index,_support_src.surface_get_material(index))
+		mi.mesh.set_meta(&"xb_receiver",true)
+	mi.material_override=null
+
+func _support_visuals(m)->void:
+	for i in mini(2,m.rifles.size()):
+		var key:String=m.livery.get("rifle_l" if i==0 else "rifle_r","")
+		if key=="":key=m.livery.get("rifle","")
+		if key=="amws120" and is_instance_valid(m.rifles[i]):
+			_support_finish(_body(m.rifles[i]))
+	if m.style_state.has("v3_t87"):
+		for yoke in m.style_state.v3_t87:
+			if is_instance_valid(yoke) and yoke.get_meta(&"mod","")=="amws120":
+				_support_finish(yoke.get_node_or_null("gun/t87mi"))
+	if m.style_state.has("aux"):
+		for arm in m.style_state.aux:
+			if arm.get("mod","")=="amws120" and is_instance_valid(arm.get("yoke")):
+				_support_finish(arm.yoke.get_node_or_null("gun/t87mi"))
+
+func _support_hand(gun:Node3D,glove:Node3D,side:float)->void:
+	var mi:=_body(gun)
+	if not mi or not gun.is_ancestor_of(glove):return
+	var pb:=mi.global_basis.orthonormalized()
+	var at:=mi.to_global(Vector3(0,.82,-.2))
+	var gg:=glove.global_transform
+	# Follow the actual grip rake and bring the wrist back to its cuff.
+	var axis:=pb*Basis(Vector3.RIGHT,-.26).y
+	var spin:=Basis(axis,deg_to_rad(-side*29.))*Basis(pb.x,deg_to_rad(-7.))
+	_pose_link(glove,Transform3D(spin*gg.basis,at+spin*(gg.origin-at)))
+
+# The cockpit has its own hands and blade axes. Match a point within the grip
+# to the corresponding exterior palm, retaining each original basis.
+const J20_HANDLE := Vector3(0.,.50,0.)
+func _fit_j20_handles(sc,fp)->void:
+	var m=sc.get("player_model")
+	if not is_instance_valid(m) or m.style_id()!="j20" or not m.sword_held or not m.sword2_held:return
+	var p=sc.get("player")
+	if not is_instance_valid(p) or not p.noe or p.grounded or p.hover or p.haf or p.hd_phase==2:return
+	if sc.sword.act!="" or sc.sword.act2!="" or fp._own_hand.size()!=2:return
+	for side in 2:
+		var view=fp._sw2_mi if side==0 else fp._sw_mi
+		if not is_instance_valid(view) or not view.is_visible_in_tree():continue
+		var hand=fp._own_hand[side]
+		if not hand is Array or hand.is_empty():continue
+		var palm=hand[0]
+		if not is_instance_valid(palm) or not palm.is_visible_in_tree():continue
+		var blade=m.sword2_node() if side==0 else m.sword_node()
+		if not is_instance_valid(blade) or blade==view or not blade.is_inside_tree():continue
+		var reference=blade.get_parent().get_node_or_null(^"finger_hand/fingers/hand")
+		if not is_instance_valid(reference) or not reference.visible:continue
+		var local:Vector3=reference.to_local(blade.to_global(J20_HANDLE))
+		var offset:Vector3=palm.to_global(local)-view.to_global(J20_HANDLE)
+		if not offset.is_finite() or offset.length_squared()>.25 or offset.length_squared()<.00000001:continue
+		var pose:Transform3D=view.global_transform
+		pose.origin+=offset
+		_apply(view,pose)

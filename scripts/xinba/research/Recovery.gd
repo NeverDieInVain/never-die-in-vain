@@ -26,7 +26,9 @@ var elapsed:=0.
 var sid:=0
 var english:=false
 var local_stock:=Vector2i(-1,-1)
+var reported_key:=""
 var reports:Dictionary={}
+const NO_REPORT:={}
 var pending:Dictionary={}
 var last_sent:Dictionary={}
 var applied:Dictionary={}
@@ -54,6 +56,7 @@ func reset()->void:
 	request=0
 	awaiting=0
 	local_stock=Vector2i(-1,-1)
+	reported_key=""
 	last_pos=Vector3.INF
 
 func _inside(p,at:Vector3)->bool:
@@ -129,7 +132,9 @@ func receive(co,sender:int,b:PackedByteArray)->void:
 	var op:=int(b[12])
 	var slot:=int(b[13])
 	var seq:=b.decode_u32(8)
-	var key:="%s:%d:%d:wreck"%["peer" if b[15] else "wing",b[14],b.decode_u16(36)]
+	var life:=b.decode_u16(36)
+	if b[15]>1 or life==0:return
+	var key:="%s:%d:%d:wreck"%["peer" if b[15] else "wing",b[14],life]
 	var n:=Vector2i(b.decode_u32(28),b.decode_u32(32))
 	if n.x<0 or n.y<0 or n.x>50000 or n.y>1000:return
 	var at:=Vector3(b.decode_float(16),b.decode_float(20),b.decode_float(24))
@@ -141,18 +146,25 @@ func receive(co,sender:int,b:PackedByteArray)->void:
 	if co.net.is_host():
 		if co.members.get(slot)!=sender or co.net.slot_of_peer(sender)!=slot:return
 		if op==REPORT and slot==b[14] and b[15]==1:
-			if not reports.has(slot) or not stock.has(key):
-				reports[slot]=n
-				if stock.has(key) and not opened.has(key):stock[key]=n
-			if seq==1:
-				var remote=sc.remotes.get(slot)
-				# The reliable ejection snapshot can beat the stock pose update.
-				# Do not expose its position until the host also sees a wreck.
-				if is_instance_valid(remote) and (remote.phase!="mech" or not remote.alive or remote.pos.distance_to(at)<200.):
-					reports[key]=at
-					if positions.has(key):
-						positions[key]=at
-						_sync(co,key,true)
+			var remote=sc.remotes.get(slot)
+			var current_life:=track.peer_life(slot)
+			if not is_instance_valid(remote) or seq!=1 or life<current_life or life>current_life+1:return
+			# The reliable snapshot can beat the native death/respawn packet.
+			# Reports alone never create a hull or replenish a spent inventory.
+			# Keep the count if the last live pose is stale. In that case the
+			# game's confirmed wreck, not the reported point, supplies position.
+			var located:bool=not remote.alive or remote.phase!="mech" or remote.pos.distance_to(at)<200.
+			if reports.has(key):
+				# An ejected hull can keep falling. Move the hull only, never
+				# restore rounds from another copy of its original snapshot.
+				if located:reports[key].at=at
+				return
+			reports[key]={"count":n}
+			if located:reports[key].at=at
+			if stock.has(key) and not opened.has(key):
+				stock[key]=n
+				if located:positions[key]=at
+				_sync(co,key,true)
 			return
 		if not stock.has(key) or not positions.has(key):return
 		var token:=Vector2i(slot,seq)
@@ -197,16 +209,19 @@ func receive(co,sender:int,b:PackedByteArray)->void:
 				_send(co,RECEIPT,key,taken,at,seq,1)
 
 func _report(sc,co,p)->void:
-	var down:bool=not p.alive or p.phase!="mech"
+	# No living pilot's reserve or position needs to be broadcast. Freeze
+	# one count per lost TSF, even if it falls away from the ejected pilot.
+	var key:=track.local_wreck
+	if track.retired.has(key):return
+	var first:=reported_key!=key
 	var pos:Vector3=p.pos
 	if p.phase!="mech" and p.get("mech_pos") is Vector3 and p.mech_pos.is_finite():pos=p.mech_pos
-	var n:=local_stock if down and local_stock.x>=0 else Ammo.available(sc.weapons)
-	var changed:=local_stock!=n
+	if not first and last_pos.distance_squared_to(pos)<.04:return
+	var n:=Ammo.available(sc.weapons) if first else local_stock
+	if not co.net.is_host() and not _send(co,REPORT,key,n,pos,1,1):return
+	reported_key=key
 	local_stock=n
-	if co.net.is_host():return
-	if changed or (down and last_pos.distance_squared_to(pos)>.04):
-		_send(co,REPORT,"peer:%d:1:wreck"%p.slot,n,pos,1 if down else 0,1)
-		if down:last_pos=pos
+	last_pos=pos
 
 func tick(sc,dt:float,co,en:bool)->void:
 	if not is_instance_valid(sc.get("weapons")) or not is_instance_valid(sc.get("player_model")):return
@@ -227,6 +242,7 @@ func tick(sc,dt:float,co,en:bool)->void:
 		awaiting=0
 		waiting_key=""
 		local_stock=Vector2i(-1,-1)
+		reported_key=""
 		last_pos=Vector3.INF
 	Ammo.tick(sc.weapons)
 	clock+=dt
@@ -241,26 +257,32 @@ func tick(sc,dt:float,co,en:bool)->void:
 			if clock+.00001>=deadlines[key]:_retire(key,co if linked and authority else null)
 	var poll:=clock>=next_poll
 	if poll:next_poll=clock+.1
-	if linked and (poll or (p.phase!="mech" and last_pos==Vector3.INF)):_report(sc,co,p)
+	var tracked:=track.tick(sc,dt)
+	for old in track.replaced:
+		_retire(old,co if linked and authority else null)
+	if linked and not track.local_wreck.is_empty() and (poll or track.local_wreck!=reported_key):_report(sc,co,p)
 	var best:=""
 	var d2:=INF
 	var room:=Vector2i(-1,-1)
 	rows=[]
-	for row in track.tick(sc,dt):
+	for row in tracked:
 		var k:String=row.id
 		if row.kind=="wreck":
 			if not deadlines.has(k):deadlines[k]=clock+WRECK_LIFE
 			if authority:
-				positions[k]=reports.get(k,row.pos)
+				var report:Dictionary=reports.get(k,NO_REPORT)
+				positions[k]=report.get("at",row.pos)
 				if not stock.has(k):
 					var count:=Vector2i(row.reserve36,row.reserve120)
-					if row.source=="peer":count=local_stock.max(Vector2i.ZERO) if row.slot==p.slot else reports.get(row.slot,Vector2i.ZERO)
+					if row.source=="peer":
+						count=local_stock.max(Vector2i.ZERO) if row.slot==p.slot else report.get("count",Vector2i.ZERO)
 					stock[k]=count
 				if linked and poll:_sync(co,k)
 			if positions.has(k):row.pos=positions[k]
 			if row.slot==p.slot:continue
 			var have:Vector2i=stock.get(k,Vector2i.ZERO)
-			if have!=Vector2i.ZERO and not awaiting and _ready_to_take(p) and _inside(p,row.pos):
+			if have==Vector2i.ZERO:continue
+			if not awaiting and _ready_to_take(p) and _inside(p,row.pos):
 				if room.x<0:room=Ammo.room(sc.weapons)
 				var off:Vector3=p.pos-row.pos
 				var sq:=off.x*off.x+off.z*off.z

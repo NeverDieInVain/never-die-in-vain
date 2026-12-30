@@ -1220,10 +1220,18 @@ func _regather(step: float) -> void:
 		if e["state"] == "out" and bool(e.get("chase", false)):
 			_chase(e, bi)
 			continue
-		if e["state"] != "out" or not e.has("roll") or s._advancing.has(bi):
+		if e["state"] != "out" or not e.has("roll"):
 			continue
 		var b: Dictionary = s.swarm.blobs[bi]
+		# (THE SEAWALL: a mass is held further off the wall than the 60 m that ends its roll, so it was "rolling" for good and its hunters
+		# left out on the beach were never fetched: they stood there, and took the room of the next waves. Players on 0.7.13, 2026-12-29:
+		# "waves stop moving". Emptied at the wall, it counts as stopped)
+		var walled: bool = SeawallSite.current != null and bool(b.get("walled", false))
+		if s._advancing.has(bi) and not walled:
+			continue
 		var hd := _heads(b)
+		if walled and int(hd[3]) > 0:
+			continue
 		var n: int = hd[0]
 		var hn: int = hd[1]
 		var hc: Vector3 = hd[2]
@@ -1234,6 +1242,9 @@ func _regather(step: float) -> void:
 		if FlightNav.flat(hc, b["pos"]) < REGATHER_D:
 			continue
 		s.swarm.move_formation(b, Vector3(hc.x, 0.0, hc.z))
+		if walled:
+			b["walled"] = false
+			s.swarm.dormant_home(b)
 		s._advancing[bi] = [e["roll"], float(cfg.get("speed", 15.0)) * s.swarm.speed_k, false, 0.0]
 		if _log:
 			LogBatch.out("DIRECTOR %.1f regather: formation %d (%s), %d of its %d off hunting round (%.0f, %.0f): its mass back to them, on for (%.0f, %.0f)" % [

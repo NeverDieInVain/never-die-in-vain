@@ -1,5 +1,6 @@
 extends Control
 ## Read the player's live rack. The stock input, lock list and ammo pool stay authoritative.
+const XT := preload("res://scripts/xinba/xinba_text.gd")
 const YELLOW:=Color("ffda52")
 const GREEN:=Color("6aff9b")
 const STATES_ZH:=["","开盖中","搜索中","可发射","发射中","无余弹","禁止发射","锁定中"]
@@ -90,6 +91,7 @@ func combined()->String:
 	return shortcut+("  MISSILES  " if english else "  导弹合计  ")+"%d / %d"%[rounds[0]+rounds[1],per*2]
 
 func _label(at:Vector2,s:String,width:float,px:int,tone:Color,align:=HORIZONTAL_ALIGNMENT_CENTER,shadow:=false)->void:
+	s=XT.shown(s,english)
 	while px>10 and text_font.get_string_size(s,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>width:px-=1
 	if shadow:draw_string_outline(text_font,at,s,align,width,px,2,Color(.015,.05,.075,.68))
 	draw_string(text_font,at,s,align,width,px,tone)
@@ -134,6 +136,7 @@ func _ring(i:int)->void:
 	draw_rect(Rect2(x,y,264.,34.),Color(.018,.07,.103,.57))
 	draw_rect(Rect2(x,y,264.,34.),tone,false,2. if state else 1.)
 	var badge:=("MSL" if english else "导弹") if state==0 else status
+	badge=XT.shown(badge,english)
 	var bw:=clampf(text_font.get_string_size(badge,HORIZONTAL_ALIGNMENT_LEFT,-1,11).x+12.,70.,150.)
 	var bx:=x+264.-bw if i==0 else x
 	draw_rect(Rect2(bx,y-13.,bw,13.),tone)

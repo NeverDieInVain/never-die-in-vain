@@ -219,6 +219,17 @@ func _process(_d: float) -> void:
 	_face_mates()
 
 
+## One of the flight called away in the middle of it (a sortie picked: ChibiLobby._from_other_hands): their walker, no longer the
+## ceremony's, or null.
+func let_go(id: String) -> IsoWalker:
+	for w in _mates:
+		if is_instance_valid(w) and w.id == id:
+			_mates.erase(w)
+			AwardsSalute.put_on(w.chibi, false)
+			return w
+	return null
+
+
 func _face_mates() -> void:
 	for w in _mates:
 		if is_instance_valid(w) and not w.walking():

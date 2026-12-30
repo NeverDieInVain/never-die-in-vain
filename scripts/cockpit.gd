@@ -774,6 +774,8 @@ func update(dt: float, p: PilotMech, lasers: LaserNet) -> void:
 	# (NOE's drill / buzzsaw: the view rolls and cartwheels with the machine, as the model does (SwordMoves.spin_xf, about
 	# its own pivot), the Developer 2026-11-08: "yes, realism and immersion")
 	var spin := SwordMoves.spin_xf(model) if model != null and p.phase == "mech" and vr == null else Transform3D.IDENTITY  # (never in VR: a view that cartwheels while the head is still makes the player ill)
+	if model != null and p.phase == "mech" and vr == null and spin == Transform3D.IDENTITY:
+		spin = preload("res://scripts/spin_view.gd").turn(model, dt)  # (SWORD SPIN VIEW: the 360 slash's turn, if the player wants it)
 	var body_world := p.render_basis() * spin.basis
 	var jitter := Basis.from_euler(Vector3(_n(4), _n(5), _n(6)) * (rumble * 0.012 + trauma * trauma * 0.02) * k) if vr == null else Basis()  # (VR: the world never shakes about a still head; the controllers buzz instead)
 	flash = maxf(flash - dt * 2.5, 0.0)

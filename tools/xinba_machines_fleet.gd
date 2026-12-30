@@ -1,5 +1,5 @@
 extends Node
-## XINBA'S MOD, BUILT IN: every one of his 49 machine ids flown in a light debug scene, one process: on the legs with the triggers
+## XINBA'S MOD, BUILT IN: every one of his 50 machine ids flown in a light debug scene, one process: on the legs with the triggers
 ## held, a leg jump, then low flight with boost. Checks the machine is the one asked for, on his classes and with his figures, and
 ## prints a marker per machine so an error in the log can be pinned to it. Run (tools/xinba_machines.sh fleet):
 ##   godot --headless --fixed-fps 60 --audio-driver Dummy --path . res://tools/xinba_machines_fleet.tscn -- --xinba=on \

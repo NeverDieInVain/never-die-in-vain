@@ -21,6 +21,50 @@ class Cover:
 class Delivery:
 	extends "res://scripts/resupply.gd"
 	var map_volley:=false
+	const RackModel=preload("res://scripts/mech_model.gd")
+
+	# Retry only the original loadout rejection. The stock rack still checks
+	# the machine, arm, sword and hand restrictions against the issued rifle.
+	func _gear_block(mo:RackModel,g:String)->String:
+		var why:=super._gear_block(mo,g)
+		if g not in ["rifle_l","rifle_r"] or why not in ["YOUR LOADOUT USES ANOTHER GUN","NOT WITH A TWO-HANDED GUN"]:return why
+		var xp=get_node_or_null("/root/Xinba/XinbaResearch")
+		if not is_instance_valid(xp):return why
+		var next:Dictionary=xp.handgear.rack_loadout(mo,0 if g=="rifle_l" else 1)
+		if next.is_empty():return why
+		var old:Dictionary=mo.livery
+		var two:bool=mo.gun_two_hand
+		mo.livery=next
+		mo.gun_two_hand=false
+		why=super._gear_block(mo,g)
+		mo.gun_two_hand=two
+		mo.livery=old
+		return why
+
+	func _gear_grant(slot:int,i:int,g:String)->void:
+		# Recheck the live pilot at grant time, including a network request
+		# or a panel left open while moving away from the pod.
+		if g in ["rifle_l","rifle_r"]:
+			var pilot=m.player if slot==m.player.slot else m.remotes.get(slot)
+			if is_instance_valid(pilot):
+				if i<0 or i>=drops.size() or drops[i].is_empty():return
+				var box:Dictionary=drops[i]
+				if not pilot.alive or pilot.phase!="mech" or pilot.downed or pilot.pinned:return
+				if s._flat(pilot.pos,box.pos)>=OPEN_R or Vector2(pilot.vel.x,pilot.vel.z).length()>=STILL:return
+				# 0.7.11 lacks the 0.7.12 on_feet helper. Both versions
+				# expose _still with the same native pilot row.
+				if rack_kind(box)!="guns" or _rack_why(box,_still([slot,pilot.pos,pilot.vel,pilot.agl,true,pilot]))!="":return
+		super._gear_grant(slot,i,g)
+
+	func _gear_apply(slot:int,g:String,h:int)->void:
+		# Both host and peers run this once, after the host spends one rifle.
+		# Keep the vanilla swap, visual effects and ammo grant in one place.
+		if g in ["rifle_l","rifle_r"] and h in [0,1]:
+			var xp=get_node_or_null("/root/Xinba/XinbaResearch")
+			if is_instance_valid(xp) and (slot==m.player.slot or xp.net.is_human(slot)):
+				xp.handgear.issue_rack(xp,m,_pilot_model(slot),slot,h)
+		super._gear_apply(slot,g,h)
+
 	# 0.7.11 accounts for the two native pylons only. A Phase 3 support
 	# cannon consumes a standard pylon fraction, never a 36 mm hip magazine.
 	func _support_feeds()->Array:

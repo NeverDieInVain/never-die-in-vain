@@ -1,8 +1,9 @@
 extends RefCounted
 const Rescue=preload("res://scripts/xinba/research/RescueMarker.gd")
-## NDIV 0.7.10. Operates on simulation coordinates, before any render-origin shift.
+## Operates on simulation coordinates, before any render-origin shift.
 ## The owner of the inventory handles deductions. Never edit the wingman's guns.
 var local_wreck := ""
+var replaced:Array[String]=[]
 var rows:Array = []
 var _scene_id := 0
 var _seats:Dictionary = {}
@@ -13,6 +14,7 @@ const HIDDEN:=&"_xb_expired_wreck"
 
 func reset() -> void:
 	local_wreck = ""
+	replaced.clear()
 	rows = []
 	_seats.clear()
 	retired.clear()
@@ -39,7 +41,7 @@ func wing_ammo(w) -> Vector2i:
 
 func _row(seat:Dictionary, kind:String, pos:Vector3, counts:Vector2i) -> void:
 	rows.append({"id":seat.id+":"+kind,"slot":seat.slot,"source":seat.source,"kind":kind,
-		"pos":pos,"label":seat.label,"reserve36":counts.x,"reserve120":counts.y})
+		"pos":pos,"label":seat.label,"enemy":seat.enemy,"reserve36":counts.x,"reserve120":counts.y})
 
 func hide_hull(w,hull=null)->void:
 	# Keep the mission actor alive. Its pilot, ejection capsule and rescue
@@ -60,8 +62,11 @@ func retire(key:String)->void:
 	for seat in _seats.values():
 		if seat.down and seat.id+":wreck"==key:hide_hull(seat.get("actor"))
 
+func peer_life(slot:int)->int:
+	return int(_seats.get(slot,NO_SEAT).get("serial",0))
+
 func _visit(w,slot:int,source:String,local_ai:bool,visited:Dictionary,own_model=null) -> void:
-	if not is_instance_valid(w) or slot<0 or visited.has(slot) or w.get("hostile")==true:
+	if not is_instance_valid(w) or slot<0 or visited.has(slot):
 		return
 	var pos = w.get("sim_pos")
 	if not pos is Vector3:pos=w.get("pos")
@@ -74,10 +79,16 @@ func _visit(w,slot:int,source:String,local_ai:bool,visited:Dictionary,own_model=
 	var phase = w.get("phase")
 	var pod:bool = phase=="pod"
 	var on_foot:bool = phase=="foot" or phase=="scooter"
+	# A voluntary exit has no destroyed hull. Replicas omit the dismounted
+	# flag, but a pilot leaving a pod already has a tracked wreck.
+	if on_foot and w.alive and not seat.get("down",false) and (w.get("dismounted")==true or w is RemotePilot):
+		return
+	if w.get("locked_out")==true and not seat.get("down",false):return
 	var disabled:bool = not w.alive or pod or on_foot or w.get("_mech_dead")==true
 	# A rescued / dead pilot can leave the pod. The old hull stays where it fell.
 	if not seat.is_empty() and seat.down and phase!="mech":disabled=true
 	if seat.is_empty() or (seat.down and not disabled):
+		if not seat.is_empty():replaced.append(seat.wreck)
 		if not disabled:
 			var hull=own_model if own_model!=null else w.get("model")
 			if not hull is Node3D:hull=w.get("mech")
@@ -89,14 +100,20 @@ func _visit(w,slot:int,source:String,local_ai:bool,visited:Dictionary,own_model=
 		var label = w.get("label")
 		if not label is String or label.is_empty():label=w.get("callsign")
 		if not label is String or label.is_empty():label="%02d"%slot
-		seat={"source":source,"slot":slot,"id":tag+":"+str(serial),"serial":serial,
+		seat={"source":source,"slot":slot,"id":tag+":"+str(serial),"serial":serial,"enemy":false,
 			"label":label,"down":false,"pos":pos,"escaped":false,"counts":Vector2i.ZERO}
+		seat.wreck=seat.id+":wreck"
 		_seats[index]=seat
 	if not disabled:
 		seat.pos=pos
 		return
 	if not seat.down:
 		seat.down=true
+		# Use the game's own team/FFA and enemy-wing rules, including client
+		# replicas that have a slot but no Wingman.hostile property.
+		seat.enemy=own_model==null and (w.get("hostile")==true or TsfFight.is_hostile(w))
+		if seat.enemy and seat.label=="UNKNOWN" and w.get("callsign") is String and not w.callsign.is_empty():
+			seat.label=w.callsign
 		if local_ai:seat.counts=wing_ammo(w)
 	if pod:seat.was_pod=true
 	if pod or on_foot:seat.escaped=true
@@ -108,14 +125,14 @@ func _visit(w,slot:int,source:String,local_ai:bool,visited:Dictionary,own_model=
 	else:
 		seat.pos=pos
 	seat.actor=w
-	if own_model!=null:local_wreck=seat.id+":wreck"
-	if retired.has(seat.id+":wreck"):
+	if own_model!=null:local_wreck=seat.wreck
+	if retired.has(seat.wreck):
 		hide_hull(w,own_model)
 	else:
 		_row(seat,"wreck",seat.pos,seat.counts)
 	# Slot accuracy matters when Game.wing and remotes refer to the same seat.
 	# A live foot actor can leave a fully visible, empty capsule behind.
-	if own_model!=null or not (pod or on_foot):return
+	if own_model!=null or seat.enemy or not (pod or on_foot):return
 	var person=Rescue.contact(slot)
 	if not is_instance_valid(person):return
 	var live=Rescue.location(person)
@@ -134,6 +151,7 @@ func tick(sc,_dt:float) -> Array:
 		reset()
 		_scene_id=sc.get_instance_id()
 	rows=[]
+	replaced.clear()
 	var visited:=_seen
 	visited.clear()
 	var op=sc.get_node_or_null("K21Sortie")

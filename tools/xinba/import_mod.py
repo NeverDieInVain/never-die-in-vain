@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""XINBA'S MOD, BUILT IN: brings his v4.1.6 into the project.
+"""XINBA'S MOD, BUILT IN: brings his v4.1.7 (R9) into the project.
 
   python -I tools/xinba/import_mod.py <the mod's .zip> <Codex's folder>             his data, models, pictures, sounds -> xinba/
   python -I tools/xinba/import_mod.py <the mod's .zip> <Codex's folder> --scripts   his scripts -> scripts/xinba/ (ONCE: it writes
                                                                                     over what has been changed there since)
 
-Nothing in the ZIP is run. The ZIP and every file taken must match the hashes of the version that was reviewed (2026-12-27).
+Nothing in the ZIP is run. The ZIP and every file taken must match the hashes of the version that was reviewed (2026-12-29).
+Left out: his shared loader (XinbaModules.gd; the game starts his parts itself) and AGENTS.md (his notes to an AI).
 The mod's folders keep their names under xinba/: the packs' tsf/, data/, patches/<pack>/, assets/, mod_assets/, audio/, and what
 stood beside the game's .exe (NDIV_Research/, NDIV_SonicBoom/, XinbaLight/).
 What changes in a file's text is only where things are:
@@ -17,12 +18,12 @@ What changes in a file's text is only where things are:
 """
 import hashlib, io, json, pathlib, posixpath, re, struct, sys, zipfile
 
-ZIP_SHA = "70d6334500bd3ceff370fbf93da7616acaa08ebc97969e87c5674b3ddbf2173e"
+ZIP_SHA = "89eb0806fc359fbcd5b2770fd2d33a9ab2d8672fb8869222cfc27c29648839f4"
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "xinba"
 KEEP = ("tsf/", "data/", "patches/", "assets/", "mod_assets/", "audio/")
 LOOSE = ("NDIV_Research/", "NDIV_SonicBoom/", "XinbaLight/")
-SKIP = ("NDIV_Research/Guide/",)  # (the pages for a web browser, made from the board)
+SKIP = ("NDIV_Research/Guide/", "NDIV_Research/AGENTS.md")  # (the pages for a web browser, made from the board)
 CODE = {"NDIV_Research": "research", "NDIV_Performance": "performance", "NDIV_SonicBoom": "sonic", "XinbaLight": "light"}
 RAW = '[remap]\n\nimporter="keep"\n'  # read raw at run time, exported as it is
 TEX = '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=0\nmipmaps/generate=true\ndetect_3d/compress_to=0\n'
@@ -63,7 +64,7 @@ def main():
     known = {}
     for l in open(codex / "file_map.jsonl", encoding="utf-8"):
         if l.strip():
-            r = json.loads(l); known[r["source"]] = r["sha256"]
+            r = json.loads(l); known[r["path"]] = r["sha256"]
     for l in open(codex / "security_scripts.jsonl", encoding="utf-8"):
         if l.strip():
             r = json.loads(l); known[r["path"]] = r["sha256"]
@@ -92,7 +93,7 @@ def main():
     if "--scripts" in sys.argv:
         n = 0
         for f in outer.namelist():
-            if not f.endswith((".gd", ".gdshader")):
+            if not f.endswith((".gd", ".gdshader")) or f == "XinbaModules.gd":
                 continue
             t = take(outer, f, f).decode("utf-8-sig").replace("\r\n", "\n")
             top, name = f.split("/", 1)

@@ -106,6 +106,7 @@ var clock := -1.0
 var complete := false
 var abandoned := false
 var closed := false
+var held := false  # (the town was held: whoever was still in it as the evacuation closed is safe, not left behind; every machine, by its own cue)
 
 var routes := {}  # name -> PackedVector3Array (on the ground): the roads out as driven (EvacPaths.route)
 var paths: EvacPaths  # the town's ground plan: where people walk and buses drive (scripts/evac_paths.gd)
@@ -4432,7 +4433,7 @@ func _hud() -> void:
 	_hud_ok = true
 	if _crowd_snd != null and _crowd_snd.playing and not closed:
 		_crowd_snd.volume_db = lerpf(-24.0, 0.0, clampf(float(_hud_wq if stops != null and m.player != null else waiting) / 600.0, 0.0, 1.0))
-	m.hud.evac = {"town": town_name, "total": total, "saved": saved, "dead": dead, "left": left, "road": _hud_road, "waiting": waiting, "in_town": in_town + _hud_walk,
+	m.hud.evac = {"town": town_name, "total": total, "held": held, "saved": saved, "dead": dead, "left": left, "road": _hud_road, "waiting": waiting, "in_town": in_town + _hud_walk,
 		"clock": clock, "alert": alert_text if m.mission_t - alert_t < 6.0 else "", "alert_t": m.mission_t - alert_t, "closed": closed, "abandoned": abandoned,
 		"ships": _ships_state, "next": _next_convoy(), "board": _last_called and not _last_rolling and _last_mode != "ships" and not closed,
 		"sea": by_sea, "sea_line": _hud_sea, "where": sq_name(), "lull": pressure.lull_left if pressure != null and not closed else 0.0}
@@ -4485,7 +4486,7 @@ func _hud_old() -> void:
 			_crowd_snd.position = stops.focus(m.player.pos) + Vector3(0, 3, 0)
 			wq = stops.near(_crowd_snd.position, 30.0)
 		_crowd_snd.volume_db = lerpf(-24.0, 0.0, clampf(float(wq) / 600.0, 0.0, 1.0))
-	m.hud.evac = {"town": town_name, "total": total, "saved": saved, "dead": dead, "left": left, "road": road, "waiting": waiting, "in_town": in_town + _walking_people(),
+	m.hud.evac = {"town": town_name, "total": total, "held": held, "saved": saved, "dead": dead, "left": left, "road": road, "waiting": waiting, "in_town": in_town + _walking_people(),
 		"clock": clock, "alert": alert_text if m.mission_t - alert_t < 6.0 else "", "alert_t": m.mission_t - alert_t, "closed": closed, "abandoned": abandoned,
 		"ships": _ships_state, "next": _next_convoy(), "board": _last_called and not _last_rolling and _last_mode != "ships" and not closed,
 		"sea": by_sea, "sea_line": sea_line() if by_sea else "", "where": sq_name(), "lull": pressure.lull_left if pressure != null and not closed else 0.0}
@@ -4652,6 +4653,8 @@ func cue(c: Array) -> bool:
 			if net != null:
 				net.last(String(c[2]))
 		"evac_close":
+			# [t, "evac_close"(, true)]: true: the town was held (THE SEAWALL's wall still up): those still in it are safe
+			held = c.size() > 2 and bool(c[2]) and not closed
 			_close(false)
 		"evac_abandon":
 			_close(true)
@@ -4799,6 +4802,8 @@ func _verdict(kind: String) -> void:
 			if abandoned:
 				return
 			var f := float(saved + _road_aboard()) / maxf(float(total), 1.0)  # (those still on the road: on their way)
+			if held and f < 0.8:
+				return  # (the rest are safe behind the wall: "we hardly saved anyone" isn't true)
 			_say("st_rf_ev_v_good" if f >= 0.8 else ("st_rf_ev_v_mixed" if f >= 0.5 else "st_rf_ev_v_bad"))
 
 
@@ -4819,7 +4824,7 @@ func town_away(min_saved: float) -> bool:
 
 func objective_short(min_saved: float) -> String:
 	var out := float(saved + (_road_aboard() if authority else _road_n))  # (the road's: evacuated too, as debrief())
-	if not objective_done(min_saved) or out >= min_saved * float(total):
+	if held or not objective_done(min_saved) or out >= min_saved * float(total):
 		return ""
 	return "%d%% SAVED" % roundi(100.0 * out / maxf(float(total), 1.0))
 
@@ -4832,6 +4837,9 @@ func debrief() -> Dictionary:
 	var d := {"town": town_name, "total": total, "saved": saved + road, "dead": dead, "left": left + (in_town + waiting + _walking_people() if not closed else 0),
 		"road": 0, "convoys_out": _out_convoys, "convoys_lost": _convoys_lost(), "convoys_burned": _convoys_burned(), "lost_all": lost_all,
 		"convoys": convoys.size() if stops == null else stops.buses.size(), "last": _last_fate, "ships": _ships_state, "abandoned": abandoned, "complete": complete}
+	if held:
+		d["held"] = int(d["left"])
+		d["left"] = 0
 	return d
 
 

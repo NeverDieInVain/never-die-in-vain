@@ -26,6 +26,7 @@ void fragment(){
   vec3 stripe=mix(accent,glow,smoothstep(.54,.93,c.b));
   c=mix(shaded,stripe*max(.28,c.b),smoothstep(.045,.22,c.b-max(c.r,c.g*.82)));
  }
+ if(recolor && COLOR.a < .1) { c=glow; blue=1.; }
  ALBEDO = c;
  ROUGHNESS = mix(.43,.57,pale);
  METALLIC = mix(.46,.14,pale);
@@ -77,6 +78,7 @@ func load_body()->bool:
 			var ix:=stream(raw,doc,pr.indices).to_int32_array()
 			var color:Array=doc.materials[pr.material].pbrMetallicRoughness.baseColorFactor
 			var c:=Color(color[0],color[1],color[2])
+			if doc.materials[pr.material].name in ["visor","glow","lamp"]:c.a=0.
 			var count:=int(pos.size()/3)
 			if ns.size()!=pos.size() or tex.size()!=count*2:return false
 			for i in count:
@@ -140,9 +142,10 @@ func bind(m,original:bool,override:Dictionary)->Array:
 		var mesh:ArrayMesh=parts[id]
 		var bound:AABB=mi.mesh.get_aabb()
 		if bound.position.distance_to(mesh.get_aabb().position)>.003 or bound.size.distance_to(mesh.get_aabb().size)>.003:continue
-		swaps.append([weakref(mi),mi.mesh,mesh,mi.material_override])
+		var finish:ShaderMaterial=finishes[1 if id in ["hips","thighl","thighr","shinl","shinr","footl","footr"] else 0]
+		swaps.append([weakref(mi),mi.mesh,mesh,mi.material_override,finish])
 		mi.mesh=mesh
-		mi.material_override=finishes[1 if id in ["hips","thighl","thighr","shinl","shinr","footl","footr"] else 0]
+		mi.material_override=finish
 	if OS.has_feature("debug") or OS.get_cmdline_user_args().has("--pod-log"):
 		print("PHASE3 atlas=",swaps.size(),"/",parts.size()," native=",names.size()," original=",original)
 	return swaps

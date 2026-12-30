@@ -33,7 +33,7 @@ No Agility SDK: the game uses the Direct3D 12 that comes with Windows.
 
 ## Building it
 
-Source (0.8.0: `godot-ndiv-devicelost`; 0.7.12 and 0.7.13: `godot-ndiv-dx12`; 0.7.11: `godot-ndiv-guard`; all below): `C:/Claude Code/godot-src/godot-ndiv-d3d12` (branch `ndiv-4.7.2-d3d12`, the same source as `ndiv-4.7.2`).
+Source (0.8.0: `godot-ndiv-matfree`; 0.7.12 and 0.7.13: `godot-ndiv-dx12`; 0.7.11: `godot-ndiv-guard`; all below): `C:/Claude Code/godot-src/godot-ndiv-d3d12` (branch `ndiv-4.7.2-d3d12`, the same source as `ndiv-4.7.2`).
 `godot-ndiv` beside it is the build without Direct3D 12 that 0.7.1 and 0.7.2 used, `godot` the unpatched one 0.7.0 and
 earlier used. From `godot-ndiv-d3d12`, in Git Bash (the key is read from its file, never typed or printed):
 
@@ -125,6 +125,19 @@ Checked: a test build that drops the card on purpose (the line comes first, once
 files, seven missions headless, and HIVE BEACH: HORDE in a window on DirectX 12, exit code 0. On Vulkan in a window it closed badly twice in
 19 runs (one crash, one hang, both after the mission had ended), the engine before it 0 in 17. The added code never runs on Vulkan, and both
 engines log `finalize can only be called from the render thread` as they close: probably an older fault there, not proven.
+
+## For 0.8.0: the render thread looping for good
+
+The Developer 2026-12-29: "do B and C". `material-free.patch`: df8a9e6, branch `ndiv-matfree` in `C:/Claude Code/godot-src/godot-ndiv-matfree`,
+one commit on top of 542daea (still in `godot-ndiv-devicelost`). Build it from that folder with the recipe above.
+
+A material freed while it still waits for its update was taken off the engine's list without the list's lock, while a loading thread put
+another on. The list broke, and the render thread went round it for ever: `p_elem->_root != this` and `p_elem->_root` over and over in the
+log, the picture and the game stopped. Godot #125309, fixed upstream by PR #126394; it's in every 4.7.2 until then. With the render thread
+SAFE it's much rarer.
+
+Checked with a project of our own (threads making StandardMaterial3Ds, asking for their RIDs, setting a colour and dropping them, 400 a
+frame, DirectX 12, 20 s): the engine before it froze in 6 of 12 runs with those two errors, this one in 0 of 12.
 
 ## For 0.7.7: less video memory on DirectX 12
 

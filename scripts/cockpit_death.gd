@@ -760,6 +760,7 @@ func _process(dt: float) -> void:
 	if kind == "":
 		return
 	t += dt
+	Crash.note_step("cockpit_death.gd: %s, stage %d%s" % [kind, _stage, ", black" if _black_t >= 0.0 else ""])  # (a freeze in here named only the file: NDIV-8W, 2026-12-28)
 	if _black_t >= 0.0:
 		_hold_black(dt)
 		return
@@ -1175,6 +1176,7 @@ func _deform() -> void:
 
 
 func _build() -> void:
+	Crash.note_step("cockpit_death.gd: %s, the wreck being built" % kind)
 	var c: Cockpit = m.cockpit
 	c.retinal_quiet = true  # (LORE: the projection comes and goes without the switch's light and sound from here on)
 	if kind != "crush" or crush_by != "superior":  # The Superior splits the wall mesh instead.
@@ -1480,6 +1482,7 @@ func _to_seat() -> void:
 
 
 func reset() -> void:
+	Crash.note_step("cockpit_death.gd: %s, put back" % kind)
 	_unmute()
 	if is_instance_valid(_black):
 		_black.queue_free()

@@ -1,4 +1,30 @@
 extends RefCounted
+const XT := preload("res://scripts/xinba/xinba_text.gd")
+
+const MAX_WRECK_MARKERS:=3
+
+# Select once for both HUD and tactical map. Rescue cues have their own
+# priority. Do not sort or truncate the recovery inventory or network list.
+static func marker_rows(all:Array, origin:Vector3)->Array:
+	if all.size()<=MAX_WRECK_MARKERS:return all
+	var visible_rows:=[]
+	var nearest:=[]
+	for row in all:
+		if row.kind!="wreck":
+			visible_rows.append(row)
+			continue
+		var d2:=origin.distance_squared_to(row.pos)
+		var i:=0
+		while i<nearest.size():
+			var other:Dictionary=nearest[i]
+			var prev:=origin.distance_squared_to(other.pos)
+			if d2<prev or (d2==prev and row.id<other.id):break
+			i+=1
+		if i>=MAX_WRECK_MARKERS:continue
+		nearest.insert(i,row)
+		if nearest.size()>MAX_WRECK_MARKERS:nearest.pop_back()
+	visible_rows.append_array(nearest)
+	return visible_rows
 
 # All positions are in mission space. The tactical map uses local pixels inside
 # its clipped chart, while the cockpit camera has a separate render viewport.
@@ -83,8 +109,10 @@ class RecoveryOverlay extends Control:
 	func _mark(row: Dictionary, point: Vector2, bounds: Rect2, on_map: bool) -> void:
 		var pod: bool = row.kind in ["pod","pilot"]
 		var title := ("POD" if en else "逃生舱") if pod else ("WRECK" if en else "残骸")
+		if not pod and row.get("enemy",false):title="ENEMY WRECK" if en else "敌机残骸"
 		if row.kind=="pilot":title="PILOT" if en else "卫士"
 		var label := str(row.get("label","")).strip_edges().left(22)
+		title=XT.shown(title,en)
 		if not label.is_empty():
 			title += "  " + label
 		if not on_map and is_instance_valid(scene.get("player")):
@@ -134,6 +162,7 @@ class RecoveryOverlay extends Control:
 		if progress >= 0.:
 			title = ("RECOVERING AMMO" if en else "回收弹药") + "  %d%%" % floori(progress*100.)
 			fade = 1.
+		title=XT.shown(title,en)
 		var wide := maxf(214.*unit,font.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x+20.*unit)
 		# Clear the stock WEAPONS HOLD banner and sit above the weapon HUD.
 		var top := Vector2((size.x-wide)*.5,size.y*.67).round()
@@ -183,7 +212,7 @@ func tick(sc, rows: Array, progress: float, en: bool) -> void:
 		layer.add_child(overlay)
 		overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.en = en
-	overlay.rows = rows
+	overlay.rows = marker_rows(rows,sc.player.pos)
 	overlay.progress = minf(progress,1.)
 	overlay.message = message
 	overlay.expires = expires

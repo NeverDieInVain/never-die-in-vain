@@ -3,6 +3,8 @@ extends Node
 ## hand animations during attacks, and all existing blade hits.
 const TIP := Vector3(0.,9.0421,2.0182)
 const CHORD := -0.219603
+const ARC=preload("res://scripts/xinba/research/J20Arc.gd")
+var _arc:=0
 var _saved:=[]
 var _swords:=[]
 var _unit:=0
@@ -54,6 +56,7 @@ func _reset():
 	_arm_pose=[]
 	_body_pose=[]
 	_four=false
+	_arc=ARC.NONE
 	_rear_combo=false
 	_ground_turn=false
 	_reach=1.
@@ -139,9 +142,23 @@ func _detect(sc)->Array:
 	if p.noe and not p.grounded and not p.hover and not p.haf and right in ["","brace","noe"] and left in ["","brace","noe"]:return ["noe",0,0.]
 	return ["",-1,0.]
 
+func _spin_arc(sc,action:String)->int:
+	var p=sc.player
+	var s=sc.sword
+	if action=="skill" and s.act=="ground" and s.act2=="ground" and s.spin_turning():
+		return ARC.GROUND if s.vari==5 else ARC.LOOP
+	# A real large rotation is distinct from a Q+D / E+A half-turn,
+	# the short double-tap flurry, and leftover state after cancellation.
+	if p.pivot_t<0. or absf(p.pivot_turn)<TAU-.001 or p.flurry or p.blend:return ARC.NONE
+	if action=="skill" and s.act=="levi" and s.act2=="levi" and s._kills(s.act):return ARC.AIR
+	if action=="noe" and not p.pirou and s._edge()>0.:return ARC.ROLL
+	return ARC.NONE
+
 func _step(sc,action:String,seq:int,u:float,dt:float):
 	var m=sc.player_model
 	var quad=_quad(sc)
+	# Keep both edges attached to the unmodified wrists in cruise.
+	if not quad and action=="noe" and _motion!="noe":_ribbon.reset()
 	var attacking=action=="skill" or action=="spin" or action=="dash"
 	var cruise=action=="noe" or action=="dash"
 	if action!=_motion or seq!=_seq or _four!=quad:
@@ -151,12 +168,15 @@ func _step(sc,action:String,seq:int,u:float,dt:float):
 		if _four!=quad:_ribbon.reset()
 	_clock+=dt
 	_four=quad
+	_arc=ARC.NONE
 	_open=move_toward(_open,1. if quad and (cruise or attacking) else 0.,dt*(8.5 if attacking else 3.4))
 	_hands=move_toward(_hands,1. if cruise else 0.,dt*4.8)
 	if attacking and not cruise:_hands=move_toward(_hands,0.,dt*16.)
 	if sc.player.noe and action=="spin" and u>.82:_hands=smoothstep(.82,1.,u)
 	if sc.player.noe and action=="" and sc.sword.act2=="levi":_hands=1.
-	if not quad:_open=0.
+	if not quad:
+		_open=0.
+		if action=="noe":_hands=0.
 	if not quad and not cruise and action!="spin" and _hands<=0.:
 		segments.clear()
 		if _hits:_hits.reset()
@@ -166,6 +186,7 @@ func _step(sc,action:String,seq:int,u:float,dt:float):
 	if action=="spin":reach=1.4 if quad else 1.25
 	elif cruise and sc.player.noe:reach=1.2
 	var active=cruise or (attacking and m.sword_cutting())
+	if active and quad:_arc=_spin_arc(sc,action)
 	var phase=u
 	_rear_combo=action=="skill" and sc.sword.act=="ground" and sc.sword.vari==3
 	if _rear_combo:
@@ -182,9 +203,10 @@ func _step(sc,action:String,seq:int,u:float,dt:float):
 		_sim_pose=Transform3D(Basis(Vector3.UP,sc.player.yaw),sc.player.pos)
 		_sample(segments,_sim_pose*m.global_transform.affine_inverse())
 	_unpose()
-	if _hits and (not _source.net.online() or _source.net.is_host()):_hits.tick(sc,segments,action,seq,dt)
+	if _hits and (not _source.net.online() or _source.net.is_host()):_hits.tick(sc,segments,action,seq,dt,0,_arc,_sim_pose)
 
 func _pose(m):
+	if _motion=="noe" and not _four:return
 	# Remote pilots otherwise keep varying stock NOE pitch during a ground
 	# slash. Move the pelvis together with the torso so pins never detach.
 	if _body_pose.size()==3:
@@ -222,6 +244,7 @@ func _process(dt):
 	_render(m,sc.world_root,dt,sc.sword.get("_trail_mi"))
 
 func _render(m,world,dt,local_trail=null):
+	if _motion=="noe" and not _four:return
 	if not is_instance_valid(world) or not m.is_inside_tree():return
 	if not _four and _motion=="" and _open<=0. and _hands<=0. and not is_instance_valid(_ribbon.node):return
 	if not _four and _motion=="skill" and _hands<=0.:return

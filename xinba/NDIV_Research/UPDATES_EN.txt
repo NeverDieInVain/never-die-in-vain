@@ -1,5 +1,49 @@
-NDIV  4.1.6   Patch notes
+NDIV  4.1.7   Patch notes
 Xinba   /   Built into NDIV   /   Use the same version for every player in co-op.
+
+4.1.7   R9
+M78 joins Joint Research for 600 GE with no prerequisites. Its Hyper Accelerator trait matches the J-36 in NOE flight at 1,054 km/h in cruise and 1,920 km/h with boost. Other base performance stays at Gen 3. Both foot nozzles light up in NOE flight. The plumes are cosmetic. BMPT retains its original 48 prerequisites.
+
+4.1.7   R7
+The F-14 now uses a dedicated contoured mount for each three-cell Phenix launcher. The upper cell sits over the shoulder and the other two wrap around its outer edge. Capacity, lid motion, launch sequence and weapon stats are unchanged. Other aircraft keep their existing mounts.
+
+4.1.7   R6
+AIM-54CPP, R-376M and fixed BMPT missiles now deal 290 base damage, up from 240. OTH remains at 240. Phenix and R-77 are unchanged. Heavy missile target priority. Laser Fort → Heavy Laser → Laser → Artillery → Spitter → Tunneler → Fort → Reaver → Brute → Alpha → Destroyer → Grappler → Tank → nearest other visible target. Range, line of sight, acquisition time and one missile per target are unchanged.
+
+4.1.7   R5
+Positive or negative load along the seat axis dims or reddens the cockpit view. The strongest effect requires a fast turn. The central view stays clear.
+J-20 twin blades keep the original grip and trails in NOE cruise. Hit reach extends 20% beyond the tips. Four-blade moves, dashes and spins retain their settings.
+The cockpit grip now aligns the handles with the original palms during twin-blade NOE cruise.
+120 mm AP has 82.5 base damage and 100 penetration and stops at the first Destroyer. Standard Fort damage applies. A single hit on a leg joint can sever it. Mk.57 HE radii remain 14, 22 and 48 m for 57, 105 and 220 mm.
+Removed extra arm supports and refitted adjacent armour where needed. Rig and mount locations are preserved.
+
+4.1.7   R4
+Testing sorties no longer pay mod currency. The left HUD G meter uses the final velocity change each physics step. Flight physics are unchanged. The graphics option is now called Shader.
+A-10K and A-10C hand weapons use the selected caliber, ammunition type and load. The fixed Avenger drums have no spare magazines. Replenish them at a supply point.
+120 mm AP now has 100 penetration. It can pierce a Destroyer head-on and sever a Fort leg with a direct hit. After a refit, the OTH and EM-99 use independent firing timers and retain their special effects and damage.
+Project100 keeps the remaining R-77s or internal missiles through refits. Service cannot replace discarded pods or replenish either missile type. Fuel and arm cannons remain eligible.
+Recentered deployed back guns on 42 TSFs when holding a two-handed weapon. The original traverse limits, turn rates and deployment paths remain in place.
+Corrected ankle, shoulder, wrist and jump-unit fit on affected TSFs. Existing parts and rig pivots are preserved.
+
+4.1.7   R3
+Fixed the Shiranui Phase 3 cockpit obstruction. The long braces stay on the exterior rig. All four guns and their short mounts remain visible from the cockpit. Gun positions, firing arcs and the external view are unchanged.
+
+4.1.7   R2
+Paint presets retain the current loadout on every TSF. The Soviet Tier 2 97M2B builds sustained-fire bloom at one third of its previous rate. Base rounds to full bloom increased from 27 to 81. Initial and maximum spread are unchanged.
+
+4.1.7   J-20
+The J-20 now uses the stock grip and hit detection when cruising in NOE flight with two swords. Four-blade X stance, spins and trails are unchanged. Twin-blade pivot attacks and Alt dashes remain available. Use the same revision on all peers.
+
+4.1.7   Windows 0.7.13-alpha
+Stock Laser-class defenses can intercept research missiles. Four eligible checks give about 50% cumulative risk for light missiles and 25% for heavy missiles. Each check has about 15.91% or 6.94% probability respectively. Exposure time, masking and shooter availability matter. Type 92, MLTMS-18 and the internal Project100 missiles are light. Phenix, AIM-54CPP, R-376M, integral BMPT missiles and R-77 are heavy. An intercepted Phenix releases no bomblets. Split charges receive no further checks.
+Halved previously untuned muzzle flashes and Project100 arm cannon flashes across views. Existing 36 mm tuning and custom effects stay in place. Gun volume retains distance, radio ducking and user settings without the cockpit camera penalty.
+
+4.1.6   Paint, markings and shoulder missiles
+The J-10 keeps its star. The yellow J-10X 01 stencil now appears on the J-10X in the hangar and research preview.
+The Lights swatch now colours modded TSF head sensors and eyes. Advanced paint follows the stock regions. Intakes stay fixed. The A-10C decal page works again.
+Phenix pods sit closer to the shoulders. Lid movement, launches and jettison are unchanged.
+AIM-54CPP carries 8 missiles across both shoulders, reaches 575 m/s and has a 210 m blast radius. R-376M carries 12, reaches 460 m/s and has a 157.5 m blast radius. Both lock at 3 km.
+A full reload costs 1 unit per small missile group or 2 per large group. Only convoys and forward command posts supply large missiles.
 
 4.1.6   Su-57 (T50-1) exhausts
 Both exhaust plumes now follow their own nozzle axes as the jump units pivot in cruise and afterburner. Performance, weapon mounts and paint are unchanged.
@@ -7,7 +51,7 @@ Both exhaust plumes now follow their own nozzle axes as the jump units pivot in 
 4.1.5   Large BETA hits, J-36 landing
 Fixed missed hits on Mission Builder's large BETA for all nine Mk.57 loads, the Type 99 railgun, 120 mm HE and unsplit canister rounds, and the 1200 mm cannon. Weapon stats and part armour are unchanged.
 Fixed J-36L beams passing through targets such as the Reaver. Only missed contacts within the original beam path receive damage.
-The J-36 can now land safely at up to 400 km/h vertical speed. Other aircraft, map support fire and lighting are unchanged.
+The J-36 can now land safely at up to 400 km/h vertical speed. Other aircraft, map support fire and the shader are unchanged.
 Fixed direct hits that failed to register on the Superior in BLACK MARROW.
 
 4.1.4   J-20 & F-47
@@ -17,4 +61,4 @@ The F-47 Command Override Datalink costs 200 GE to unlock permanently. It raises
 The F-15 ACTV gets a rebuilt head, twin back nozzles, two redesigned jump units and a sand-coloured factory livery.
 Phenix triple pods now align with their supports. On 11 airframes the pods and upper brackets sit higher while the three mounting feet stay in place.
 Added a service bar at forward command posts and a fallback for convoys and crates when the stock bar is missing.
-Reduced duplicate airframe, mount and weapon checks at sortie start and during combat. Missile pods load their lid animations separately. Lighting and graphics settings are unchanged.
+Reduced duplicate airframe, mount and weapon checks at sortie start and during combat. Missile pods load their lid animations separately. Shader and graphics settings are unchanged.

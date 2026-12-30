@@ -2203,7 +2203,7 @@ func _kill_calls() -> void:
 		if d < hd:
 			hd = d
 			herd = b
-	if herd >= 0:
+	if herd >= 0 and not s.detour.has("pt"):  # (the lead's off to the resupply: the marker's on that, and read LASER-CLASS over the canisters; a player, NDIV-8X)
 		m.hud.set_marker("near", 120.0, false, "LASER-CLASS x%d" % int(per[herd]))
 		if herd != _lz_blob:
 			if _lz_blob >= 0 and m.hud.marker != null:
@@ -3368,8 +3368,9 @@ func _fire_tick() -> void:
 ## The wave has reached the line (Story's march): the line is under attack. CP and the line call it.
 func wave_at_line() -> void:
 	_reveal("THE WAVE HAS REACHED THE LINE")
-	s._say("st_sj_cp_wave_line", true)
-	s._queue.append([m.mission_t + 0.5, "st_sj_ln_engaged", false])
+	if not hunt_done:  # (both hurry the flight on: not once the job's done; a player, NDIV-97)
+		s._say("st_sj_cp_wave_line", true)
+		s._queue.append([m.mission_t + 0.5, "st_sj_ln_engaged", false])
 	if _log:
 		LogBatch.out("SORTIE %.1f the Laser-class wave has reached the line: it's under attack" % m.mission_t)
 

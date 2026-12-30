@@ -71,6 +71,9 @@ func active(p)->bool:
 
 func show_jet(m,on:bool,dt:float)->void:
 	if not is_instance_valid(m) or not m.has_method("style_id") or not is_instance_valid(m.torso):return
+	if m.style_id()=="m78":
+		preload("res://scripts/xinba/research/M78Jets.gd").display(self,m,on)
+		return
 	if m.style_id()=="f15actv":
 		ACTV.display(self,m,on)
 		return
@@ -93,7 +96,7 @@ func tick(sc,co,dt:float)->void:
 	var m=sc.get("player_model")
 	var p=sc.get("player")
 	if not is_instance_valid(m) or not is_instance_valid(p):return
-	var lit:bool=ACTV.active(p) if m.style_id()=="f15actv" else m.style_id()=="j36" and active(p)
+	var lit:bool=ACTV.active(p) if m.style_id() in ["f15actv","m78"] else m.style_id()=="j36" and active(p)
 	show_jet(m,lit,dt)
 	if not co.active:return
 	co.sync_center(lit)

@@ -128,7 +128,7 @@ static func apply(m: MechModel, s: Dictionary, w: float, armed := false) -> void
 		m.hips.position.y += (want_y - low) * w
 	if MechModel.is_v3(m.style):
 		MechV3.pose_extra(m)  # (its pauldrons, hip guards and knee guards follow the limbs just posed)
-	elif not m.style_state.is_empty():
+	elif m.style_state.has("skel"):  # (t89n's own: MechModel)
 		MechT89N.pose_extra(m)
 
 ## THE SAME CLIPS ON A PILOT (the Developer 2026-12-15: "some female pilots in the new hardsuit doing the various mixamo

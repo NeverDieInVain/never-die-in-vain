@@ -204,7 +204,14 @@ func build(path: String) -> void:
 		push_warning("Set4Pilot: no model " + path)
 		path = DIR + "master_bob.glb"
 	_path = path
-	model = (CustomPilots.scene(path) if own else load(path) as PackedScene).instantiate()
+	var ps: PackedScene = CustomPilots.scene(path) if own else load(path) as PackedScene
+	if ps == null:  # (in the pack but damaged, so exists() passed: calling a null scene closed the game, NDIV-9B, 2026-12-29)
+		push_warning("Set4Pilot: the model can't be read, a damaged game file? " + path)
+		own = false
+		path = DIR + "master_bob.glb"
+		_path = path
+		ps = load(path) as PackedScene
+	model = ps.instantiate()
 	add_child(model)
 	_model_at = model.position
 	rotation.y = PI  # (glTF: her front is +Z; a Chibi's is -Z)

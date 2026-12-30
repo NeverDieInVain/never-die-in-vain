@@ -1,13 +1,18 @@
-NDIV TSF and weapon research    v4.1.6
+NDIV TSF and weapon research    v4.1.7
 Xinba    /    Built into NDIV    /    TSF-NET + F8
 
+4.1.7   Windows 0.7.13-alpha
+4.1.7 R6   AIM-54CPP, R-376M and fixed BMPT missiles now deal 290 base damage, up from 240. OTH remains at 240. Phenix and R-77 are unchanged. Heavy missile target priority. Laser Fort → Heavy Laser → Laser → Artillery → Spitter → Tunneler → Fort → Reaver → Brute → Alpha → Destroyer → Grappler → Tank → nearest other visible target. Range, line of sight, acquisition time and one missile per target are unchanged.
+Stock Laser-class defenses can intercept research missiles. Four eligible checks give about 50% cumulative risk for light missiles and 25% for heavy missiles. Each check has about 15.91% or 6.94% probability respectively. Exposure time, masking and shooter availability matter. Type 92, MLTMS-18 and the internal Project100 missiles are light. Phenix, AIM-54CPP, R-376M, integral BMPT missiles and R-77 are heavy. An intercepted Phenix releases no bomblets. Split charges receive no further checks.
+Halved previously untuned muzzle flashes and Project100 arm cannon flashes across views. Existing 36 mm tuning and custom effects stay in place. Gun volume retains distance, radio ducking and user settings without the cockpit camera penalty.
+
 Overview
-The pack includes 49 TSFs, 17 TSF guns (13 new and four stock), five interchangeable missile pods, nine melee skins and the CAWS sidearm. Stock 0.7.10 account balances and purchases carry over. Use matching game and pack versions in co-op. K21 and XG-70D remain separate. Lighting is included. Go to F8 → Guide · FX → Lighting to choose Light, Balanced (default), Ultra or Off. Alt+F7 toggles the effects. Each co-op player can choose a local preset. Rainfall controls volumetric fog. Balanced and Ultra add wet surface reflections. Lighting requires Forward+ and is disabled in VR.
+The pack includes 50 TSFs, 17 TSF guns (13 new and four stock), five interchangeable missile pods, nine melee skins and the CAWS sidearm. Stock 0.7.10 account balances and purchases carry over. Use matching game and pack versions in co-op. K21 and XG-70D remain separate. The shader is included. Go to F8 → Guide · FX → Shader to choose Light, Balanced (default), Ultra or Off. Alt+F7 toggles the effects. Each co-op player can choose a local preset. Rainfall controls volumetric fog. Balanced and Ultra add wet surface reflections. The shader requires Forward+ and is disabled in VR.
 F8 gets a tactical palette. The research tree keeps its layout and controls. TSF previews use stock paint.
 
 Special upgrades   /   J-20 and F-47
 Research the airframe, select it in F8 and open its upgrades. Four-Blade Link and Command Override Datalink each cost 200 GE to unlock permanently. Neither uses a regular slot.
-Equip a long sword in each hand on the J-20. Add two rear swords for the four-blade stance. NOE extends reach by 20%. Q+D / E+A pivot slashes gain 25% with two blades or 40% with four. These bonuses do not stack. The mounts swing with the back blades during Alt dashes and twin-blade combos. The host resolves the extra contacts in co-op.
+Equip a long sword in each hand on the J-20. Add two rear swords for the four-blade stance. Twin NOE cruise keeps the stock grip and trails with 20% extra hit reach. Four swords gain 20% reach in NOE flight. Q+D / E+A pivot slashes gain 25% with two blades or 40% with four. These bonuses do not stack. The mounts swing with the back blades during Alt dashes and twin-blade combos. The host resolves the extra contacts in co-op.
 The F-47 includes NGAD Integrated Avionics and a dedicated PINTLE AUTO profile (default key 3). It scans every 0.1 s and turns at 240°/s. Automatic fire adds 0.001 radians of spread. Closing Tank- and Grappler-class units score higher within 300 m. Laser-class units firing at you gain 200 priority points. Hand and pylon guns gain 10% damage and 60% less spread, including automatic fire. The bonus excludes missiles and melee.
 The datalink equips on purchase. Remove or refit it for free. While a human flies an equipped F-47, allied AI wingmen gain one temporary skill rank. Kensei pilots gain an additional boost. Losing the link restores their previous skills. Roster ranks and experience stay intact.
 The host or a client can provide the link. Multiple links do not stack. Only the host issues orders. With 0, 1, 2 or 3+ other humans, one command point takes about 300, 225, 180 or 150 seconds. Changes preserve recharge progress.
@@ -35,7 +40,7 @@ Fixed explosions sometimes missing Fort-class legs and Heavy Lasers. The missile
 
 Research and missions
 The J-8 starts the Chinese line. Existing owners keep the J-8F. The J-8 leads to both the J-8F and J-9. The J-8F leads to the J-10. Own both the J-9 and J-10 to research the JF-17, then the Gen 3 FC-31. The F-CK-1 and Lavi are Gen 2 and cost 300 GE each.
-The Su-37UB leads to the Su-47E and then T50-1. The Su-37M2 leads to Project100. Stock A-10 and A-10K share one unlock. Research the A-10C separately. Regular Gen 3 requires 1st Lt. Joint Research has no rank gate. Classified projects require ACE. BMPT requires all other TSFs. Existing owners regain access after unlocking the F-15 ACTV and F-47 without buying BMPT again.
+The Su-37UB leads to the Su-47E and then T50-1. The Su-37M2 leads to Project100. Stock A-10 and A-10K share one unlock. Research the A-10C separately. Regular Gen 3 requires 1st Lt. Joint Research has no rank gate. Classified projects require ACE. BMPT requires the original 48 TSFs. M78 is optional. Existing owners regain access after unlocking the F-15 ACTV and F-47 without buying BMPT again.
 Cocoon costs 200 GE per aircraft on the Su-37UB and Su-47E and uses no regular slot. Earn 100 personal kills, then 200 after use, then 300 per charge for the rest of the sortie. The red HUD marks one ready charge. Kills while ready do not count. A successful dodge or block spends it. No timer or extra fuel cost. Laser dodges include a roll. Protection lasts until that beam ends. Other beams can still hit.
 Testing missions retain the debrief but award no pack SL or GE and consume no premium uses. Regular missions keep their own end conditions and pay once per personal report.
 
@@ -53,10 +58,10 @@ Shiranui P3 manual fire restored. Press T to deploy. LMB fires the three guns on
 Pilots can buy the CAWS 20×70 (model by delanke stuke) at Commissary → Equipment → Sidearms for 2,000 credits. It carries 12 slugs plus two spare magazines. One hit kills a Soldier and two kill a Tank. On foot, press 5 to draw, left click to fire and R to reload with the default controls.
 The hangar shoulder rack labels, rounds per side, range and missile speed follow the F8 language setting. Co-op hits on Forts and Heavy Lasers use the shooter's damage bonuses.
 The J-8F moves to Gen 1. The J-10, J-10B, J-11, J-10X, JF-17, Su-37M2, Su-37UB and F-CK-1 move to Gen 2. Gen 2 has no rank gate. Standard Gen 3 needs First Lieutenant. Project100 keeps Gen 3 performance, ACE and its 7,000 SL price.
-F-CK-1 and Lavi cost 300 GE each. Rafale, EF-2000 and BMPT cost 600 GE each. Existing purchases carry over. Light retains its top speed bonus and loses both turn bonuses. The stats panel shows safe vertical landing speed in km/h.
+F-CK-1 and Lavi cost 300 GE each. Rafale, EF-2000, M78 and BMPT cost 600 GE each. Existing purchases carry over. Light retains its top speed bonus and loses both turn bonuses. The stats panel shows safe vertical landing speed in km/h.
 Heavy missiles now pick up distant targets in solo and co-op. Within 3 km and 5° either side of aim, visible Heavy Lasers take priority over Lasers, then Forts, then the nearest enemy. The new lock marker is yellow while preparing and green when ready or firing.
 Each pod reduces turning and acceleration by 5% without affecting top speed. Empty pods drop off. Ordinary pods use separate missile supplies. Project100 loses the penalty when its large pods drop. Neither missile type can be resupplied. P3 carries two hand guns and four pylons with no missiles.
-JF-120 accepts one extra magazine of 36 rounds. Duplicate upgrades leave a free slot. Fixed missing co-op APFSDS tracers, dropped client Project100 shots and missed splash kill credit on the 1200 mm OTH.
+JF-120 carries four spare magazines of 36 rounds by default. Choose three to six. Purchased slots remain available. Fixed missing co-op APFSDS tracers, dropped client Project100 shots and missed splash kill credit on the 1200 mm OTH.
 The F-5, A-10 and A-10C branch moves to the right. A-10C supports custom paint. AMWS-21 is black. The larger 97M2B has a revised grip. TSF previews are 30% larger with a closer camera. The R&D bar moves to the lower left in co-op outside the hangar.
 
 Research
@@ -65,8 +70,8 @@ F8 and TSF-NET → RESEARCH on the base computer use Kage’s built-in research 
 New accounts start with 0 SL and 0 GE. The J-8, US F-4, Type 77 Gekishin and MiG-21 are issued with the Type 87 and Type 87 Support guns.
 The J-8 leads to both the J-8F and J-9. The J-8F costs 2250 SL and stays unlocked on existing mod accounts. The J-10 requires the J-8F. Both the J-9 and J-10 unlock research for the JF-17, followed by the FC-31 for 6500 SL.
 Gen 1, 2 and 3 base prices are 1,000, 2,500 and 4,000 SL. Gen 2 has no rank gate. Standard Gen 3 requires First Lieutenant. Follow the arrows, then pay the displayed price.
-Black question marks indicate classified gear. Reach Ace pilot class to see and research it. Existing purchases carry over. BMPT appears once you own all other TSFs.
-The fifth branch is now Joint Research. F-CK-1, Lavi, Rafale, EF-2000 and BMPT have no rank gate. F-CK-1 and Lavi cost 300 GE each. The other three cost 600 GE each. All traits are included. Buy the first four in any order. BMPT still requires all other TSFs.
+Black question marks indicate classified gear. Reach Ace pilot class to see and research it. Existing purchases carry over. BMPT appears once you own its original 48 prerequisites.
+The fifth branch is now Joint Research. F-CK-1, Lavi, Rafale, EF-2000, M78 and BMPT have no rank gate. F-CK-1 and Lavi cost 300 GE each. The other four cost 600 GE each. All traits are included. Buy the first five in any order. BMPT keeps its previous requirements.
 
 Performance
 Research now shows speeds in km/h, separates cruise and boost, and lists turning, acceleration and survival data. Each generation shares a baseline before traits and modules.
@@ -80,8 +85,8 @@ Hold Q / E to roll, use E+A or Q+D to half-turn, or double-tap Q or E during NOE
 Side travel, fuel costs, cooldowns and sword spins stay unchanged. The J-36 TSF keeps its base roll rate.
 
 Airframes and traits
-48 of 49 airframes have built-in traits. BMPT has none. Traits apply automatically and use no upgrade slots.
-Standard TSFs cost the base price in SL plus the sum of their trait prices. All four starters are free. F-CK-1 and Lavi cost 300 GE each. The other three Joint Research TSFs cost 600 GE each, including all traits. No SL is charged. Existing owners pay nothing extra.
+49 of 50 airframes have built-in traits. BMPT has none. Traits apply automatically and use no upgrade slots.
+Standard TSFs cost the base price in SL plus the sum of their trait prices. All four starters are free. F-CK-1 and Lavi cost 300 GE each. The other four Joint Research TSFs cost 600 GE each, including all traits. No SL is charged. Existing owners pay nothing extra.
 Select a TSF in F8 → TSF research and click View traits. The left panel lists names, prices and effects. The right compares performance with the stock F-4J. All seven traits on the YF-23 and P3 fit on one page in either language.
 250 SL each   ·   Light, Medium, TSA, Close combat enhancement
 500 SL each   ·   Gen 1.5, Carrier-based, Ballistic computer compatibility, Side thrusters
@@ -113,7 +118,7 @@ The Chinese Type 82 → J-11 → J-36 line favors damage per hit. The US line ru
 The Soviet tier 2 97M2B costs 500 SL and has two slots. Its 36 mm gun has 2,850 rounds plus a spare magazine, fires 2,160 rpm and deals about 0.9467 damage per hit. The upper barrel fires 120 mm shells.
 XAMWS-24 carries 2,600 rounds per magazine and Chinese guns carry 1,700. A 36 mm burst starts tight and spreads. At 86° FOV with no bonuses, the J-36 gun reaches about half the reticle radius and A-97 reaches its edge. Each mount tracks spread independently.
 Each airframe or weapon slot costs 50 GE. Refit an open slot free for the next sortie. Guns of the same model share upgrades across hands and racks. The one-handed Type 87 has four slots, other dual guns have one to three by tier, and AMWS-21/120 has three. Mk.57 has a separate free refit. Other guns have two slots. Missiles have none.
-JF-120 accepts one extra magazine. Other upgrades stack twice. Cores add 5% damage, feeders add 10% fire rate, calibration cuts spread by 10% and extra magazines add one reserve. Dual guns get extra 36 mm magazines only.
+Cores add 5% damage, feeders add 10% fire rate and calibration cuts spread by 10%. Each stacks twice. Ammo load is free. One fewer magazine gives +5% endurance and +2.5% handling. Each extra reverses that bonus, up to two extras. Set it once below the ammo selector for all guns. The effect applies once per TSF. Missiles and secondary barrels are excluded. Old fits are archived and default to Stock.
 Matching a one-handed dual gun to its nation gives a 4% bonus. Joint Research gets 2% with any nation instead. Damage, rate, spread, recoil and reload are calculated per gun. Ammo stays unchanged. Support and heavy guns receive no faction bonus.
 
 Pylons and shells
@@ -131,12 +136,12 @@ Fit both shoulder pods as a pair in the hangar. The stock rack binding defaults 
 Tap for one missile. Hold to acquire separate targets, up to six or the remaining round count. Release to fire one per target, 0.3 s apart. Standard racks use separate missile supplies.
 Opening and locking start together. The first launch takes at least 0.5 s. The lids stay open through follow-up shots and for 0.5 s after the last missile, then close over 0.5 s.
 Heavy missiles including Phenix search 3 km within 5° either side. They prioritize visible Heavy Lasers, Lasers, Forts and then the nearest enemy. They skip tracked targets and spend no ammo without a target. Standard light pods use stock targeting.
-Phenix splits into 12 submunitions, each dealing 75 damage within 42 m. AIM-54CPP, R-376M and the BMPT’s built-in AIM-54CPP detonate once on contact with a 210 m blast radius. Damage falls from 240 at the centre to 120 at 105 m, measured to the hit surface. On a direct hit or full coverage, knee hits deal at least 120 damage until the Fort falls. Partial coverage uses normal falloff and affects only parts in range.
+Phenix splits into 12 submunitions, each dealing 75 damage within 42 m. AIM-54CPP and the BMPT’s built-in variant have a 210 m blast radius. R-376M has a 157.5 m radius. Each detonates once on contact. Damage falls from 290 at the centre to 145 at half radius (105 m and 78.75 m respectively), measured to the hit surface. On a direct hit or full coverage, knee hits deal at least 145 damage until the Fort falls. Partial coverage uses normal falloff and affects only parts in range.
 
 Fixed weapons
 The US branch runs F-5 → A-10 → A-10C. The stock A-10 replaces the workshop A-10W at 1,250 SL. The A-10C costs 5,500 SL and wears two-tone US grey with a dark nose.
 Both use the stock twin 30 mm rotary controls and damage. The A-10 supports low-speed NOE without boost and carries 7,800 rounds per gun. The A-10C handles the same on the ground, can fly NOE and at altitude, and carries 5,850 per gun.
-BMPT guns and twin launchers are fixed to the hull. A previous purchase is retained and becomes available again when all other airframes, including the A-10C, are owned.
+BMPT guns and twin launchers are fixed to the hull. A previous purchase is retained and becomes available again when all 48 original prerequisites, including the A-10C, are owned.
 Project100 branches from Su-37M2 at 7,000 SL. Model by 异种武御雷. Configuration 3 keeps its silhouette without the dangling belt. The built-in weapons are fixed and cannot be upgraded. Airframe upgrades still work.
 Each arm has a fully automatic 120 mm cannon using the F8 shell selection. Each fires at 60 rpm and reloads in 6 s. Each arm carries one loaded 60-round magazine and one spare. That gives 120 rounds per arm and 240 total. Each press of R reloads one side.
 Both six-round R-77 pods drop away 0.5 s after the last launch. The same key then fires 32 small missiles per side. Type 92 guidance searches 1 km within 10° of either side. Field resupply restores neither type.
@@ -145,7 +150,7 @@ Special weapons
 The heavy line runs AMWS-21 Support → Mk.57 → JF-120. The special branch starts with J-36L, whose beam pierces up to 2,200 m.
 The 1200 mm OTH holds 5 rounds per magazine with 3 spares and fires every 3.03 s with a 210 m radius. It deals 240 damage at the centre and 120 at 105 m, with no minimum knee damage or forced kills. It and the railgun require both hands, reduce look speed by 30% and halve running and horizontal flight speeds.
 The Type 99 railgun charges for 2 s and pierces instantly. The 5 s beam destroys BETA on contact, with 20 checks at 0.25 s intervals. Its reach is 1 km, diameter 51 m. Terrain blocks it. Turn speed drops to 20% during charge and fire.
-Start with one loaded and five in reserve. Each extra magazine adds one spare. Reloading takes 10 s. Five soft rings shrink along the yellow-white beam, with updated muzzle light, electrical arcs, dust and firing audio.
+Start with one loaded and five in reserve. Each ammo load step changes the reserve by one shot. Reloading takes 10 s. Five soft rings shrink along the yellow-white beam, with updated muzzle light, electrical arcs, dust and firing audio.
 
 Rescue and rewards
 The stock orange diamond marks occupied pods awaiting rescue within 3 km. It follows the pilot after egress and clears after rescue or death. Green tactical map markers remain for occupied pods, pilots and wrecks.

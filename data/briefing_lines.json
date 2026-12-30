@@ -2087,6 +2087,7 @@
       "speaker": "HQ",
       "tags": "[grim] [firm]",
       "ja": "浜にBETAがおよそ千。一つの塊ではない。浜から平原の縁まで散らばっている。正面からの会戦だ。数を減らせ。全部を倒す必要はない。上陸部隊が上がれるだけでいい。",
+      "say": "はまにBETAが、およそせん。一つのかたまりではない。はまから平原のふちまで散らばっている。正面からのかいせんだ。数を減らせ。全部を倒す必要はない。上陸部隊が上がれるだけでいい。",
       "en": "There are about a thousand BETA on that beach. Not in one mass: spread from the strand to the edge of the plain. This is a pitched battle. Thin them out. You don't have to kill every one, only enough for the landing force to get ashore."
     },
     {
@@ -2094,20 +2095,23 @@
       "speaker": "HQ",
       "tags": "[measured]",
       "ja": "浜を取れば、陸軍が上がってくる。戦車、砲、そしてFOBの補給フレーム。補給は命令ではない。だが時間があるなら使え。",
+      "say": "はまを取れば、陸軍が上がってくる。戦車、ほう、そして、エフオービーの補給フレーム。補給は命令ではない。だが、時間があるなら使え。",
       "en": "Once the beach is ours, the army comes ashore: the tanks, the guns, and the FOB with its reloading frames. Rearming there isn't an order. But if you get the time, use it."
     },
     {
       "id": "hh_b_heavy",
       "speaker": "HQ",
       "tags": "[grim]",
-      "ja": "艦隊は沖にいる。ハイヴが艦隊を狙ってきたら、それを止めるのも君たちの仕事だ。西の採掘溝はクレーターの縁まで続いている。覚えておけ。",
+      "ja": "艦隊は沖にいる。ハイヴが艦隊を狙ってきたら、それを止めるのもお前たちの仕事だ。西の採掘溝はクレーターの縁まで続いている。覚えておけ。",
+      "say": "艦隊はおきにいる。ハイヴが艦隊を狙ってきたら、それを止めるのもお前たちの仕事だ。西のさいくつこうは、クレーターのふちまで続いている。覚えておけ。",
       "en": "The fleet will be sitting offshore. If the Hive goes for the ships, stopping it is your job too. The west trench runs all the way up to the crater rim. Remember that."
     },
     {
       "id": "hh_b_push",
       "speaker": "HQ",
       "tags": "[firm]",
-      "ja": "最後に、陸軍のドリフトの入口への前進を支援しろ。トンネルから流れてくる連中を抑え、近くの要塞級を潰せ。陸軍が陣地を固めれば、君たちは帰れる。",
+      "ja": "最後に、陸軍のドリフトの入口への前進を支援しろ。トンネルから流れてくる連中を抑え、近くの要塞級を潰せ。陸軍が陣地を固めれば、お前たちは帰れる。",
+      "say": "最後に、陸軍の、ドリフトの入口への前進を支援しろ。トンネルから流れてくる連中を抑え、近くのようさいきゅうを潰せ。陸軍が陣地を固めれば、お前たちは帰れる。",
       "en": "Last, support the army's push to the drift mouth. Keep the streams coming out of the tunnels off them, and kill any Fort-class nearby. Once the army has dug in, you can come home."
     },
     {
@@ -2211,8 +2215,8 @@
       "speaker": "HQ",
       "tags": "[cold] [measured] [stern]",
       "ja": "侵入は南の丘陵から、谷の真ん中を上る。上岡の廃墟の横を通る。",
-      "en": "You go in over the south hills, straight up the middle of the valley, past the ruins of Kamioka.",
-      "unvoiced": true
+      "say": "侵入は南の丘陵から、谷の真ん中をのぼる。かみおかの廃墟の横を通る。",
+      "en": "You go in over the south hills, straight up the middle of the valley, past the ruins of Kamioka."
     },
     {
       "id": "sk_b_sw",
@@ -2347,48 +2351,46 @@
       "speaker": "HQ",
       "tags": "[cold] [measured] [stern]",
       "ja": "追いつき、識別し、着陸を命じろ。従わなければ止めろ。向こうが撃ってきたら、応戦を許可する。",
-      "en": "Catch them up, identify them and order them down. If they won't land, stop them. If they fire on you, you're cleared to return fire.",
-      "unvoiced": true
+      "en": "Catch them up, identify them and order them down. If they won't land, stop them. If they fire on you, you're cleared to return fire."
     },
     {
       "id": "ic_b_warn",
       "speaker": "HQ",
       "tags": "[cold] [measured] [stern]",
       "ja": "相手はBETAではない。訓練を受けた衛士だ。遮蔽物を使い、側面を突き、退いてはまた来る。BETAと同じつもりで飛ぶな。",
-      "en": "These aren't BETA. They're trained pilots. They'll use cover, go for your flanks, pull back and come again. Don't fly this the way you'd fly against BETA.",
-      "unvoiced": true
+      "say": "相手はBETAではない。訓練を受けた、えいしだ。遮蔽物を使い、側面を突き、退いてはまた来る。BETAと同じつもりで飛ぶな。",
+      "en": "These aren't BETA. They're trained pilots. They'll use cover, go for your flanks, pull back and come again. Don't fly this the way you'd fly against BETA."
     },
     {
       "id": "ic_b_beta",
       "speaker": "HQ",
       "tags": "[cold] [measured] [stern]",
       "ja": "谷はBETAの土地だ。この経路に群れの報告はないが、銃声は遠くまで届く。",
-      "en": "The valley is BETA ground. There's no herd reported on their route, but gunfire carries a long way.",
-      "unvoiced": true
+      "say": "谷はBETAの土地だ。この経路にむれの報告はないが、銃声は遠くまで届く。",
+      "en": "The valley is BETA ground. There's no herd reported on their route, but gunfire carries a long way."
     },
     {
       "id": "ic_b_close",
       "speaker": "HQ",
       "tags": "[cold] [measured] [stern]",
       "ja": "誰なのかは、まだ分からない。分かるのは、そこにいてはいけないということだけだ。全員で帰ってこい。",
-      "en": "We don't know who they are yet. All we know is they shouldn't be there. Bring everyone home.",
-      "unvoiced": true
+      "en": "We don't know who they are yet. All we know is they shouldn't be there. Bring everyone home."
     },
     {
       "id": "lc_b_open",
       "speaker": "HQ",
       "tags": "[cold] [measured] [stern]",
       "ja": "境川防衛線だ。西から大群が線に向かって動いている。線の砲は、この数をそのままでは止めきれない。爆撃隊は今日は別の戦区にいる。だから、お前たちが数を減らす。",
-      "en": "This is the Sakaigawa line. A wave is moving on it from the west, and the line's guns can't stop that many as they are. The bombers are in another sector today. So you are going to thin it out.",
-      "unvoiced": true
+      "say": "さかいがわ防衛線だ。西からたいぐんが線に向かって動いている。線のほうは、この数をそのままでは止めきれない。爆撃隊は、今日は別のせんくにいる。だから、お前たちが数を減らす。",
+      "en": "This is the Sakaigawa line. A wave is moving on it from the west, and the line's guns can't stop that many as they are. The bombers are in another sector today. So you are going to thin it out."
     },
     {
       "id": "lc_b_kill",
       "speaker": "HQ",
       "tags": "[cold] [measured]",
       "ja": "目標は撃破数だ。両小隊と砲の戦果を合わせて二千。大群は線から三キロまで来ている。線の砲が届く距離でその先頭を叩き、倒しながら押し戻せ。レーザー級は群れの中にまだいる。狙う必要はないが、頭を上げれば撃たれる。数に達したら、線の後ろへ戻れ。",
-      "en": "The objective is the count: two thousand, between the two flights and the guns. The wave is three kilometres from the line. Hit its front where the line's guns can reach, and push it back as you kill. The Laser-class are still inside it. You don't have to hunt them, but they will shoot you if you climb. When you've made the count, come back behind the line.",
-      "unvoiced": true
+      "say": "目標は撃破数だ。両小隊とほうの戦果を合わせて、にせん。たいぐんは線からさんキロまで来ている。線のほうが届く距離でその先頭を叩き、倒しながら押し戻せ。レーザーきゅうはむれの中にまだいる。狙う必要はないが、頭を上げれば撃たれる。数に達したら、線の後ろへ戻れ。",
+      "en": "The objective is the count: two thousand, between the two flights and the guns. The wave is three kilometres from the line. Hit its front where the line's guns can reach, and push it back as you kill. The Laser-class are still inside it. You don't have to hunt them, but they will shoot you if you climb. When you've made the count, come back behind the line."
     },
   {"id": "lh_b_open", "tags": "[commanding]", "v4_tag": "[commanding]", "ja": "全員、注目。タカ小隊、BETAの大群が防衛線へ向けて南下中。その中にレーザー級がいる。奴らを排除するまで航空支援は望めない。地表すれすれで突入し、レーザー級を潰しなさい。", "en": "Eyes front, Taka Flight. A BETA wave is rolling south on our line, and there are Laser-class inside it. Until they're dead, we have no air support. You're going in at ground level to kill them.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},
   {"id": "lh_b_intel_light", "tags": "[firm]", "v4_tag": "[firm]", "ja": "今回の群れは比較的薄い。薄いだけで、少ないわけではない。甘く見ないこと。", "en": "It's a thinner wave than most. Thin, not small. Don't treat it lightly.", "_doc": "LASERJAGD: HORDE, Kurenai (2026-12-01)"},

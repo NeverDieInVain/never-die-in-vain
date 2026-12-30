@@ -7,7 +7,8 @@
                                                         English in the game isn't translatable yet (--lang=fr --lang-dir=<dir>)
   python tools/localisation/make_template.py --audit    also writes what it left out, and why, to recordings/localisation_audit.txt
 
-Two sources: the string literals in scripts/*.gd, and named fields of the JSON files in data/ (DATA_RULES).
+Two sources: the string literals in scripts/*.gd, and named fields of the JSON files in data/ and xinba/ (DATA_RULES).
+Xinba's mod (scripts/xinba, xinba/) has its Chinese and its English side by side: the English is taken (xinba_shown).
 Reads only; the game itself doesn't use the template. Repeated texts are one entry with every place listed.
 The English text is the key, as in Godot's own gettext import, so no ids are needed in the game's files.
 """
@@ -119,7 +120,7 @@ def literals(src):
             yield ln, "".join(parts), {
                 "prev": prev[1], "next": nxt[1], "calls": calls, "index": bool(stack and stack[-1][1]),
                 "stmt": " ".join(t[1] for t in toks[stmt:i] if t[0] != "nl")[-400:],
-                "func": func, "format": nxt[1] == "%", "joined": nxt[1] == "+" or prev[1] in ("+", "+="),
+                "head": " ".join(t[1] for t in toks[stmt:stmt + 3]), "func": func, "format": nxt[1] == "%", "joined": nxt[1] == "+" or prev[1] in ("+", "+="),
             }
             i = j
         i += 1
@@ -199,10 +200,13 @@ LOWER = {"main": "", "operation_editor": r"^%d [a-zB]", "lore_graphic": "", "poo
          "server_browser": "", "hosting": "router", "key_binds_page": "", "settings_rows": "", "pad_input": "", "controls_card": "", "mission_board": "slot if they",
          "awards": "", "awards_display": "sortie", "training": "", "chibi_lobby": r"casual clothes|^\*c", "hud": "return to lobby", "char_chat": r"%d left", "bug_quit": "more"}
 # Shown, but built so that no rule sees it.
-EXTRA = [("scratch", "pool: the cue ball went in"), ("offline", "a server that can't be reached"), ("DATING", "your standing with a pilot"), ("1ST LT.", "rank"), ("2ND LT.", "rank"), ("CAPT.", "rank"), ("COL.", "rank"), ("CAPTAIN", "rank"), ("CADET", "rank"),
+EXTRA = [("scratch", "pool: the cue ball went in"), ("Whatever the left pylon carries", "the hangar: an extra pylon arm"), ("Whatever the right pylon carries", "the hangar: an extra pylon arm"),
+         ("36 mm, 4,000 rounds", "the hangar: an extra pylon arm's gun"), ("Armour-piercing, 120 rounds", "the hangar: an extra pylon arm's gun"), ("Nothing on this arm", "the hangar: an extra pylon arm"),
+         ("offline", "a server that can't be reached"), ("DATING", "your standing with a pilot"), ("1ST LT.", "rank"), ("2ND LT.", "rank"), ("CAPT.", "rank"), ("COL.", "rank"), ("CAPTAIN", "rank"), ("CADET", "rank"),
          ("issued", "the base shop: free, every pilot has it"), ("%d objects", "the archive: how many documents are in a folder"),
          ("ON", "a setting's value"), ("NO", "an answer"), ("DO", "the Mission Builder: over the list of what an event does"), ("Yours.", "the Mission Builder: a unit the player put there, not the mission's own")]
 # The Mission Builder's friendly vehicles, counted ("%d %s" in the script): PLURALS has both ends.
+EXTRA += [(t, "TSF research") for t in ("Europe", "Cluster", "Six-cell")]
 EXTRA += [(t, "the Mission Builder: friendly vehicles (never BETA)") for t in ("%d TANK%s", "%d IFV%s", "%d SP GUN%s", "%d HOWITZER%s", "%d ROCKET LAUNCHER%s", "%d TRUCK%s", "%d JEEP%s")]
 
 
@@ -235,11 +239,34 @@ def is_choice(c):
     return "const " in c["stmt"] or "return" in c["stmt"] or c["prev"] in ("else", "[", ",", "(") or c["next"] in ("if", "]")
 
 
+# XINBA'S MOD (moistbobo 2026-12-29: TSF research for the translators). _t("中文", "English"), "English" if en else "中文", tables called
+# *_EN or *EN: his text for the player. What's outside of these: only words his Board plainly draws.
+HAN = re.compile(r"[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]")
+XINBA_PAIR = re.compile(r"\bif (not )?(\w+ \. )*(en|english|zh)$|\bif [\w .]*\. en else$")
+XINBA_TABLE = re.compile(r"(const|var) (\w*EN(_\w+)?|LABELS|RACKS|ITEMS)\b")
+XINBA_EXTRA = {"Mk57", "LockSight", "Shoulder"}  # (these write English with no Chinese beside it)
+XINBA_NOT = {"OFPFree", "Cigar-Frog Games", "Xinba", "XINBA", "UPDATES_", "NOTICE_", "ZH", "EN", "ID", "XBLAB", "InnerLeft", "InnerRight", "Crossmember", "Saddle", "Pods", "SFX", "ACTV", "Microsoft YaHei", "Microsoft YaHei UI", "Noto Sans CJK SC"}
+
+
+def xinba_shown(text, c, name):
+    t = text.strip()
+    if HAN.search(text):
+        return "Xinba's Chinese"
+    if not re.search(r"[A-Za-z]{2}", re.sub(r"%[-+0-9.*]*[a-z]", " ", t)):
+        return "no words"
+    if t in XINBA_NOT or re.search(r"^[a-z0-9_/]+$|^(res|user)://|\.(gd|json|txt|png|wav)$|^#[0-9a-f]+$|;|#$", t):
+        return "id"
+    if c["prev"] in ("==", "!=") or c["next"] in ("==", "!=") or c["index"] or c["next"] == ":":
+        return "key"
+    if c["calls"][-1:] == ["_t"] or XINBA_PAIR.search(c["stmt"]) or c["next"] == "if" or XINBA_TABLE.match(c["head"]):
+        return ""
+    return why_not(text, c, name) or ("" if name in XINBA_EXTRA else "Xinba's, not a pair")
+
+
 def from_scripts(add, skip):
-    for p in sorted((ROOT / "scripts").rglob("*.gd")):
-        if "xinba" in p.parts:  # (Xinba's mod, built in: it carries its own English and Chinese)
-            continue
+    for p in sorted((ROOT / "scripts").rglob("*.gd"), key=lambda p: ("xinba" in p.parts, p)):  # (his last: a word the game has too stays the game's)
         name = p.stem
+        xinba = "xinba" in p.parts
         if any(fnmatch.fnmatch(name, g) for g in SKIP_SCRIPTS):
             continue
         rel = p.relative_to(ROOT).as_posix()
@@ -247,7 +274,7 @@ def from_scripts(add, skip):
         loggers = {m[1] for m in LOGGER.finditer(src)}
         for ln, text, c in literals(src):
             c["loggers"] = loggers
-            r = why_not(text, c, name)
+            r = xinba_shown(text, c, name) if xinba else why_not(text, c, name)
             if r == "lower case, not shown" and name in LOWER and re.search(LOWER[name], text) and re.search(r"[a-z]{3}", text) and " " in text.strip() and not re.search(r"--|px\)|loads as", text):
                 r = ""
             if text.startswith("# ") and text.isupper():  # (settings_rows.gd: "# " marks a heading, it isn't drawn)
@@ -260,8 +287,10 @@ def from_scripts(add, skip):
                 if r not in ("no words", "id"):
                     skip(r, f"{rel}:{ln}", text)
                 continue
+            if xinba and not text.rstrip().endswith(":"):  # (joined to other columns: "   /   Cocoon" is looked up as "Cocoon")
+                text = text.strip(" /·")
             ctx = next((v[0] for k, v in CONTEXTS.items() if k[:2] == (name, text) and (len(k) < 3 or k[2] in c["stmt"])), "")
-            add(text, f"{rel}:{ln}", "interface", fmt=c["format"], part=c["joined"], ctx=ctx)
+            add(text, f"{rel}:{ln}", "TSF research" if xinba else "interface", fmt=c["format"], part=c["joined"], ctx=ctx)
 
 
 # ---------------------------------------------------------------- data
@@ -305,6 +334,9 @@ DATA_RULES = [
     ("data/allies.json", ["name"], "interface"), ("data/orbital_divers.json", ["/note"], "interface"),
     ("data/cutscenes/news_*.json", "text items title sub".split(), "television"),
     ("data/cutscenes/frog_squad_ep1_alt.json", ["text", "who"], "television"),
+    ("xinba/NDIV_Research/fleet.json", ["en", "desc_en"], "TSF research"),
+    ("xinba/NDIV_Research/weapons.json", "en short_en role_en line_en trait_en".split(), "TSF research"),
+    ("xinba/data/equipment/racks/*.json", ["name", "about"], "TSF research"), ("xinba/mod_assets/ndiv_xinba/caws.json", ["name"], "TSF research"),
 ]
 # Upper-case ids the rules' fields also hold (speaker slots, key names).
 IDS = re.compile(r"[A-Z]{1,2}\d?|ESCAPE|QUOTELEFT|BRACKETLEFT|CAPSLOCK|COMMA|PERIOD|SLASH|BACKSLASH|SEMICOLON|res://.*|#[0-9a-f]{6}")
@@ -316,7 +348,7 @@ def retired(d):
 
 
 def from_data(add, skip):
-    files = subprocess.run(["git", "ls-files", "data"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout.splitlines()
+    files = subprocess.run(["git", "ls-files", "data", "xinba"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout.splitlines()
     for rel in sorted(f for f in files if f.endswith(".json")):
         rule = next((r for r in DATA_RULES if fnmatch.fnmatch(rel, r[0])), None)
         if rule is None or not rule[1]:
@@ -365,6 +397,22 @@ def from_data(add, skip):
         walk(doc, [], {})
 
 
+def from_xinba_guide(add):
+    """F8 > GUIDE, Xinba's player guide: a paragraph is one text. (Its patch notes stay English: they change with every version.)"""
+    p = ROOT / "xinba/NDIV_Research/NOTICE_EN.txt"
+    for ln in p.read_text(encoding="utf-8-sig").splitlines():
+        if re.search(r"[A-Za-z]{2}", ln):
+            add(ln.strip(), "xinba/NDIV_Research/NOTICE_EN.txt", "TSF research guide")
+    for p in sorted((ROOT / "xinba/data/equipment/guns").glob("*.json")):  # (as WeaponGate.gd _description() makes it: the English half of each pair)
+        about = str(json.loads(p.read_text(encoding="utf-8-sig")).get("about", ""))
+        out = []
+        for f in about.split(" · "):
+            zh, _, en = f.partition(" / ")
+            out.append(("F8 " if zh.startswith("F8 ") else "") + en if en and not zh.isdigit() else f)
+        if about and not HAN.search(" · ".join(out)):
+            add(" · ".join(out), p.relative_to(ROOT).as_posix(), "TSF research")
+
+
 # ---------------------------------------------------------------- the template
 
 def quote(s):
@@ -375,7 +423,7 @@ def quote(s):
 
 
 CTX = "\x04"  # between a context and its text in `entries`, as gettext has it
-AREAS = ["interface", "mission", "place name", "briefing", "radio", "intro", "dialogue", "chat", "character"]
+AREAS = ["interface", "mission", "place name", "briefing", "radio", "intro", "dialogue", "chat", "character", "TSF research", "TSF research guide"]
 HEADER = """# NEVER DIE IN VAIN: every English text in the game, for translators.
 # Made by tools/localisation/make_template.py. Don't edit this file: run the tool again.
 # To translate: open it in Poedit (or any .po editor), make a new translation, save it as your language's code (fr.po, de.po).
@@ -410,6 +458,7 @@ def build():
     for text in [t for t in entries if re.search(r"(FOLLOW|HOLD ON) [A-Z]+-1\b", t)]:  # (the player leads: StoryCore._you_lead_tick's words)
         t = re.sub(r"HOLD ON [A-Z]+-1\b", "YOU LEAD: HOLD HERE", re.sub(r"FOLLOW [A-Z]+-1\b", "YOU LEAD", text))
         add(t, "scripts/story_core.gd", "mission")
+    from_xinba_guide(add)
     for text, what in EXTRA:
         add(text, "tools/localisation/make_template.py", what, fmt="%" in text)
     for what, gone in (("CONTEXTS", [k[1] for k, c in CONTEXTS.items() if c[0] + CTX + k[1] not in entries]), ("PLURALS", [t for t in PLURALS if not any(e.split(CTX)[-1] == t for e in entries)])):

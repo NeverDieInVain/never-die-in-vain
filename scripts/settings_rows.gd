@@ -20,7 +20,7 @@ const PAGES := [
 	["view", "CAMERA", "Field of view and camera shake. The speed effects are on the GRAPHICS page.",
 		["fov", "camshake", "cmotion", "chase_roll"]],
 	["looks", "AESTHETICS", "How your TSF looks and moves. Looks only: nothing here changes how it flies or fights.",
-		["# POSES", "ground_skate", "retro_pose", "# TSF", "tsftex", "casings", "# RADIO", "pilot_comms", "# COCKPIT", "camshake", "lore_seat", "hit_glitch", "death_scenes", "# SCOOTER", "scooter_style"]],
+		["# POSES", "ground_skate", "retro_pose", "# TSF", "tsftex", "casings", "# RADIO", "pilot_comms", "# COCKPIT", "camshake", "spin_view", "lore_seat", "hit_glitch", "death_scenes", "# SCOOTER", "scooter_style"]],
 	["mods", "MOD SETTINGS", "Xinba's tech tree and lighting, and the settings of the mods you have on.",
 		["# XINBA'S MOD", "xinba", "xinba_light"]],
 	["pad", "CONTROLLER", "Untested: here for you to experiment with. The sticks, and which button does what.",
@@ -60,6 +60,7 @@ static func load_own() -> void:
 	OtherWing.roster_each_cache = -1
 	OwnPilot._shown = -1
 	preload("res://scripts/chase_roll.gd")._on = -1
+	preload("res://scripts/spin_view.gd")._on = -1
 	preload("res://scripts/evac_scooter.gd")._shown = -1
 	if XinbaLighting.node() != null:
 		XinbaLighting.node().set_enabled(XinbaLighting.saved())
@@ -412,6 +413,10 @@ static func row(id: String) -> Dictionary:
 			return {"label": "CHASE CAMERA ROLL", "hint": "Third person only. HORIZON: the view keeps the horizon level. FOLLOW TSF: the view rolls with your TSF, so upside down it stays the right way up on screen and the world turns over instead. The cockpit is the same either way.  Applies at once.",
 				"value": func() -> String: return "FOLLOW TSF" if preload("res://scripts/chase_roll.gd").on() else "HORIZON",
 				"step": func(_d: int): preload("res://scripts/chase_roll.gd").set_on(not preload("res://scripts/chase_roll.gd").on())}
+		"spin_view":
+			return {"label": "SWORD SPIN VIEW", "hint": "First person only. STEADY: the cockpit keeps facing your aim during the Q+E sword spin. SPINS WITH TSF: the view goes round with your TSF, which can make you feel sick. Always steady in VR.  Applies at once.",
+				"value": func() -> String: return "SPINS WITH TSF" if preload("res://scripts/spin_view.gd").on() else "STEADY",
+				"step": func(_d: int): preload("res://scripts/spin_view.gd").set_on(not preload("res://scripts/spin_view.gd").on())}
 		"fp_marker":
 			return {"label": "FLIGHT PATH MARKER", "hint": "ON: a small winged circle on the HUD shows where your TSF is actually going, apart from where it points and aims. A crossed circle: you're flying backwards. Only when flying or jumping at speed.  Applies at once.",
 				"value": func() -> String: return _on(Game.fp_marker),

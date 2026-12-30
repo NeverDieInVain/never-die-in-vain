@@ -213,6 +213,13 @@
    "ja": "最後の車列が町を出た。よくやった、基地へ帰投しろ。",
    "en": "The last convoy is out of the town. Well done, return to the rear FARP."
   },
+  "st_sw_cp_held": {
+   "speaker": "CP",
+   "tags": "[stern] [crisp]",
+   "v4_tag": "[relieved]",
+   "ja": "防衛線を守り抜いた。区域は確保された。帰投せよ。",
+   "en": "You held the line, and the area is secure. Return to base."
+  },
   "st_sw_sd_launch": {
    "speaker": "SD",
    "tags": "[tense] [urgent]",

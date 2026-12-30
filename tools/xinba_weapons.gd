@@ -396,7 +396,7 @@ func _report_alt(w) -> void:
 		print("XBW %-9s %-9s '%s' rounds %d  rate %.2f (g.rate %.2f)  g.dmg %.2f tracer dmg %.2f life %.2f  spread %.6f  speed %.0f  left %d/%d" % [id, k, g.name, q.f.size(), 1.0 / gap if gap > 0 else 0.0, g.rate, g.dmg, q.tr.get("dmg", -1), q.tr.get("life", -1), g.spread, q.sp, g.left, g.mag])
 		if want.is_empty() or host().ammunition.mode != "AP" or id == "j36l" or _auto(k):
 			continue
-		check(near(q.tr.get("dmg", 0), 75.0 * want.k), "%s %s AP 75 x %.3f" % [id, k, want.k])
+		check(near(q.tr.get("dmg", 0), 82.5 * want.k), "%s %s AP 82.5 x %.3f" % [id, k, want.k])
 		if id != "amws120" and id != "jf120":
 			check(near(g.rate, 0.8 * want.rate / _want(id).rate * (want.rate / json_rate(id))), "%s %s 120 mm rate" % [id, k])
 			check(near(q.sp, 1100.0 * (1 + want.r)), "%s %s 120 mm speed" % [id, k])

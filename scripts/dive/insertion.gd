@@ -178,6 +178,14 @@ func setup(main) -> void:
 			group.asleep = true
 			parked_groups.append(group)
 
+## The player's MUSIC CHANNEL (MyMusic; a player 2026-12-28: "it overwrites the custom track as soon as it starts"): with their own music, the
+## station or none on, the drop's track plays unheard, and theirs carries on. main.gd, which asks for it each frame, is stopped here.
+func _own_music() -> void:
+	MyMusic.sortie(m, m.MUSIC_DB-(7. if radio.playing else 0.), false)
+	var bus := Game.music_bus() if MyMusic.on_air("mission")=="game" else MyMusic.sortie_bus()
+	if score.bus!=bus:
+		score.bus = bus
+
 func _sound(dt: float) -> void:
 	var list: Array = RADIO if words.is_empty() else words
 	while call_index<list.size() and clock>=list[call_index][0]:
@@ -240,6 +248,7 @@ func _process(dt: float) -> void:
 		gameplay_layer.visible = false
 		m.set_process(false)
 		m.world_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_own_music()
 	if held:
 		_readout()
 		return

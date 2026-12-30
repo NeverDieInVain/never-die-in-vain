@@ -184,6 +184,7 @@ const FP_RACK_K := 1.0
 const SWEEP_FWD_READY := Vector3(3.7, -4.8, -3.4)  # (the Developer's paint-over 2026-11-11, art-inbox/kagerou/cockpitsweeperview.png: lower, out by the hand guns)  # (the yoke: the gun hangs ~2.6 below and its mesh origin ~3.2 ahead of it at this scale, MechV3.JIAN_GUN_AT)
 const SWEEP_FWD_BEHIND := Vector3(3.7, -4.8, 7.5)
 const SWEEP_FWD_K := 1.0 / MechV3.PYLON_T87_K
+const FWD_MUZZLE_BEHIND := -1.8  # (stowed, a pylon gun's muzzle no further ahead of the eye than this: a mod's longer gun is parked further back)
 ## The F-4's OVERHEAD (the top pintle, MechV3._pose_jian_over): the guns in the top corners as the other machines' overhead guns,
 ## but upside down on their clamps, the clamp and the arm's end below them (rail_pylons). Turned over about the yoke the gun would
 ## stand ~1.6 m higher than an upright one hanging from it: dropped that far so it sits in the corner where the old ones did.
@@ -779,7 +780,10 @@ func follow(xf: Transform3D, p: PilotMech, sway: Vector3, dt: float, pintles_sel
 		if pp.has("t87") and _fp_fwd[i]:  # (the F-4's forward layout: lined up behind, run in forward, level)
 			var sw_e := MechModel.servo_ease(deploy.x)
 			var fr := Vector3(SWEEP_FWD_READY.x, SWEEP_FWD_READY.y * (1.0 + _fwd_down), SWEEP_FWD_READY.z * (1.0 - _fwd_back))
-			(pp["root"] as Node3D).position = (SWEEP_FWD_BEHIND * flip).lerp(fr * flip, smoothstep(0.55, 1.0, sw_e)) + sway * 0.3
+			var mz: Vector3 = (pp["t87"] as Node3D).get_meta("muzzle", Vector3.ZERO)
+			var bh := SWEEP_FWD_BEHIND
+			bh.z = maxf(bh.z, FWD_MUZZLE_BEHIND - T87_FP.z - mz.z * SWEEP_FWD_K)  # (a long gun's muzzle showed under the arm while stowed. A player on 0.7.13, NDIV-9J)
+			(pp["root"] as Node3D).position = (bh * flip).lerp(fr * flip, smoothstep(0.55, 1.0, sw_e)) + sway * 0.3
 			fold_pitch = 1.5
 			swing = 1.0
 		elif pp.has("t87"):  # (a pylon gun: out, the swing up into the corner as in third person; stowing, back out of view first)

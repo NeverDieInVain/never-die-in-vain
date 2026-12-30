@@ -26,6 +26,7 @@ var net
 var config: Dictionary
 var game
 var fit = preload("res://scripts/xinba/research/GunFit.gd").new()
+var carry = preload("res://scripts/xinba/research/CarryWeight.gd").new()
 var handgear = preload("res://scripts/xinba/research/HandGear.gd").new()
 var last_machine := "f4"
 var editors: Array[WeakRef] = []
@@ -222,6 +223,12 @@ func _added(n: Node) -> void:
 		else:
 			for item in n.pressed.get_connections():
 				var cb: Callable = item.callable
+				if cb.get_method() == &"_preset" and cb.get_bound_arguments_count() == 1:
+					var ed = cb.get_object()
+					if ed is Control and ed.get_script() == preload("res://scripts/loadout_editor.gd"):
+						n.pressed.disconnect(cb)
+						n.pressed.connect(_paint_preset.bind(ed, cb.get_bound_arguments()[0]))
+						break
 				if str(cb.get_method()) == "_pick_machine" and cb.get_bound_arguments_count() == 1:
 					var k := str(cb.get_bound_arguments()[0])
 					if account.entries.has(account.key_for(k)):
@@ -552,6 +559,7 @@ func _physics_process(_delta: float) -> void:
 		rack_ui.tick(sc)
 		handgear.finish(self,sc,w)
 		fit.sync(self,sc,w)
+		carry.sync(self,sc,w)
 		handgear.prepare(self,sc,w,_delta)
 		quad.physics(sc,_delta)
 		if sc.is_node_ready() and is_instance_valid(sc.get("player")):
@@ -648,3 +656,14 @@ func _boot_light() -> void:
 	light.name="XinbaLight"
 	light.process_mode=Node.PROCESS_MODE_PAUSABLE
 	get_tree().root.add_child(light)
+
+# Native presets rebuild the livery from scratch and lose pylon_guns.
+# Use the live fit at click time so the editor, preview and save all receive
+# the same loadout in the one native _apply call.
+func _paint_preset(ed, index: int) -> void:
+	var coat: Dictionary = ed.liv.duplicate(true)
+	var preset: Dictionary = Livery.normalize(Livery.PRESETS[index][1])
+	for key in ["main", "trim", "accent", "pattern", "decals"]:
+		coat[key] = preset[key]
+	ed._apply(coat)
+

@@ -1,4 +1,5 @@
 extends RefCounted
+const Cradle=preload("res://scripts/xinba/research/F14Cradle.gd")
 const FILE:="user://Xinba_Pods_400.cfg"
 # Research order is independent of Coop.RACK_IDS, which is fixed on the wire.
 const IDS:=["pod16","mltms18","phenix","aim54cpp","r376m"]
@@ -27,16 +28,12 @@ const RESEARCH:={
 	"aim54cpp":{
 		"zh":"AIM-54CPP 四联装","en":"AIM-54CPP Quad","price":2950,"code":"AIM-54CPP",
 		"short":"高速突击","short_en":"High speed",
-		"role":"重型导弹箱 · 高速打击","role_en":"Heavy pod · High-speed strike",
-		"line":"单击发射一枚，最高弹速 575 米/秒。","line_en":"One per click. Top speed is 575 m/s.",
-		"trait":"左右各 5°，优先锁定重光线级。","trait_en":"±5°, Heavy Laser first."
+		"role":"AIM-54CPP 四联装重型导弹箱","role_en":"AIM-54CPP · 4-cell heavy missile pod"
 	},
 	"r376m":{
 		"zh":"R-376M","en":"R-376M","price":3500,"code":"R-376M",
 		"short":"重型六联","short_en":"Six-cell",
-		"role":"重型导弹箱 · 区域打击","role_en":"Heavy pod · Area strike",
-		"line":"左右各 5°，爆炸半径 210 米。","line_en":"±5° search, 210 m blast radius.",
-		"trait":"重光线级 → 光线级 → 要塞级 → 最近可见。","trait_en":"Heavy Laser → Laser → Fort → nearest."
+		"role":"R-376M 六联装重型导弹箱","role_en":"R-376M · 6-cell heavy missile pod"
 	}
 }
 const LENGTH:={"phenix":7.55,"aim54cpp":6.75,"pod16":8.35,"mltms18":7.55,"r376m":7.2}
@@ -71,8 +68,17 @@ func _register_research()->void:
 	var previous:=""
 	for row in IDS.size():
 		var id:String=IDS[row]
-		var count:int=missiles.SPECS[id][0]
+		var spec:Array=missiles.SPECS[id]
+		var count:int=spec[0]
 		var d:Dictionary=RESEARCH[id].duplicate()
+		if id in ["aim54cpp","r376m"]:
+			# The card describes the equipped pair. The rack label still counts one side.
+			var loadout:=[2*count,int(spec[3])]
+			var ranges:=[str(float(spec[4])/1000.0).trim_suffix(".0"),str(spec[1]).trim_suffix(".0")]
+			d.line="双肩共 %d 枚  ·  最高弹速 %d 米/秒"%loadout
+			d.line_en="%d missiles across both shoulders  ·  Top speed %d m/s"%loadout
+			d.trait="最大锁距 %s 公里  ·  爆炸半径 %s 米"%ranges
+			d.trait_en="Lock range %s km  ·  Blast radius %s m"%ranges
 		d.merge({"pod":true,"col":3,"row":row,"parent":previous,"starter":false,
 			"dual":false,"two":false,"speed_factor":0.9,"stats":{},"label":"× %d"%count,
 			"native":false,"sha":"","dps":0.0})
@@ -220,18 +226,23 @@ func _make(pad:Node3D,k:String,i:int,id:String,start:bool):
 	colors.warning=colors.accent.duplicate()
 	colors.warning.albedo_color=Color("e58921")
 	var h:float=pos[3]
-	if k=="f14" and id=="phenix":
-		# Wrap the separate L-shaped cells around the pad. Keep the gun
-		# pylon and the shell-local directions and round sockets.
-		var sg:float=1. if i==1 else -1.
-		var bracket:=Node3D.new()
-		bracket.name="Saddle"
-		root.add_child(bracket)
-		for j in 2:
-			var clip:=BoxMesh.new()
-			clip.size=Vector3(.84,.62,1.28)
-			var lug=_piece(bracket,clip,"Lug"+str(j),colors.frame)
-			lug.position=Vector3(-.21*sg,1.68,-.82+1.64*j)
+	var tomcat:=k=="f14" and id=="phenix"
+	var sg:=1. if i==1 else -1.
+	var casing:ArrayMesh
+	if tomcat:
+		# Legacy external preview. Reuse the same carrier and remove the
+		# original solid island without touching the cached source mesh.
+		var cradle:=Cradle.mesh(self)
+		for row in arr:
+			if row[1]=="phenix_frame":casing=Cradle.frame(row[0],0,Vector3.ZERO)
+		if not cradle or not casing:
+			root.free()
+			return null
+		var bracket:=_piece(root,cradle,"Saddle",null)
+		bracket.transform=root.transform.affine_inverse()*Cradle.seat(sg)
+		bracket.set_surface_override_material(0,colors.armor)
+		bracket.set_surface_override_material(1,colors.trim)
+		bracket.set_surface_override_material(2,colors.frame)
 	else:_coupler(root,colors,pos,k+"/"+id+"/"+str(i))
 	var shell:=Node3D.new()
 	shell.name="Container"
@@ -240,8 +251,11 @@ func _make(pad:Node3D,k:String,i:int,id:String,start:bool):
 	var b:=Basis.from_scale(Vector3(-length if i==0 else length,length,length))
 	shell.transform=Transform3D(b,Vector3(0,h,0)-b*SOCKET[id])
 	var moving:=[]
+	if tomcat:
+		shell.transform=root.transform.affine_inverse()*Cradle.cell(sg)*Transform3D(b,Vector3.ZERO)
 	for row in arr:
-		var obj:=_piece(shell,row[0],row[1],colors[row[2]])
+		var skin:Mesh=casing if tomcat and row[1]=="phenix_frame" else row[0]
+		var obj:=_piece(shell,skin,row[1],colors[row[2]])
 		if row[3].size()>1:moving.append([obj,row[3]])
 	root.set_meta("pod",id)
 	root.set_meta("joints",moving)

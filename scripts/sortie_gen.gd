@@ -3847,7 +3847,7 @@ static func check(m: Dictionary, def: Dictionary) -> Array:
 		if b.has("next"):
 			outs.append(String(b["next"]))
 		for k in b.get("until", {}):
-			if k in ["downed", "recalled", "found_to"]:
+			if k in ["downed", "recalled", "found_to", "breach_to"]:
 				outs.append(String(b["until"][k]))
 			elif k == "slip":
 				outs.append(String(b["until"][k].get("to", "")))

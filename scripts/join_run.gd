@@ -640,6 +640,7 @@ const CORPSES_MAX := 1500
 const CORPSES_PIECE := 250
 
 var _log: Array = []  # (host) what brought something into the world since the launch, in order: ["ally", group, spec], ["cue", cue], ["strain", unit, net id]
+var _wires := PackedInt32Array()  # (host) the power lines' torn spans (Landmarks.WIRE_BIT codes)
 var _codes := {}  # (host) prop id -> how it broke (Props.net_code)
 var _cuts: Array = []  # (host) the big blocks that lost their tops, likewise
 var _broke0 := PackedByteArray()  # (host) what was down at the launch: a ruin on every machine
@@ -650,6 +651,11 @@ var _drops := {}  # (host) formation -> [where it was last put (BetaDrop), {id: 
 
 func broke(id: int, dir: Vector3, shatter: bool) -> void:
 	_codes[id] = Props.net_code(id, dir, shatter)
+
+
+## A power line's span torn off its pylons (Landmarks.cut_wires).
+func wires(code: int) -> void:
+	_wires.append(code)
 
 
 func cut(id: int, dir: Vector3) -> void:
@@ -730,6 +736,7 @@ func _give_props() -> Array:
 			if id >= _broke0.size() or _broke0[id] == 0:
 				ids.append(int(_codes.get(id, Props.net_code(id, Vector3.BACK))))
 			id = b.find(1, id + 1)
+	ids.append_array(_wires)
 	var out := []
 	for i in range(0, ids.size(), PIECE_BYTES / 4):
 		out.append({"c": ids.slice(i, i + PIECE_BYTES / 4)})
@@ -752,6 +759,11 @@ func _take_props(d: Dictionary) -> bool:
 	var i := int(d.get("at", 0))
 	var t0 := Time.get_ticks_usec()
 	while i < c.size() and Time.get_ticks_usec() - t0 < TAKE_US:
+		if c[i] & Landmarks.WIRE_BIT:
+			if m.props.landmarks != null:
+				m.props.landmarks.cut_wires(c[i], true)
+			i += 1
+			continue
 		var x := Props.net_decode(c[i])
 		m.props.break_silent(int(x[0]), x[1], bool(x[2]))
 		i += 1

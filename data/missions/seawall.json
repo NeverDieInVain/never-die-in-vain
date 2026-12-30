@@ -8,7 +8,7 @@
  "simulation": false,
  "order": 6,
  "category": "sortie",
- "_doc": "THE SEAWALL (docs/missions/seawall_design.md): hold the wall over Shiomi while its people go south; it always falls. Its grade is rolled and hidden. Written by tools/sortie/gen_seawall.py.",
+ "_doc": "THE SEAWALL (docs/missions/seawall_design.md): hold the wall over Shiomi while its people go south; it falls only if the BETA break it. Its grade is rolled and hidden. Written by tools/sortie/gen_seawall.py.",
  "sortie": "seawall",
  "zone": "seawall",
  "zones": {
@@ -28,5 +28,5 @@
    "grief_01b"
   ]
  },
- "description": "The BETA are coming out of the sea at Shiomi's wall. Launch from the mountain, hold the wall as long as it stands, and buy the people on the expressway every minute you can. The wall will fall."
+ "description": "The BETA are coming out of the sea at Shiomi's wall. Launch from the mountain, hold the wall as long as it stands, and buy the people on the expressway every minute you can. The wall may not hold."
 }

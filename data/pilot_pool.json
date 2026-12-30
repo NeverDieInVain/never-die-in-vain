@@ -1378,6 +1378,11 @@
    "en": "XINBA",
    "ja": "シンバ",
    "style": "mil"
+  },
+  {
+   "en": "TUNG-TUNG",
+   "ja": "トゥントゥン",
+   "style": "meme"
   }
  ],
  "playtest_pin": {"voices": ["kaori", "orange", "kontomo"], "_doc": "the Developer 2026-11-19: \"I want her in as a static pilot so I don't keep getting shitters\": every PLAYTESTING start flies a pilot in each of these voices (Orange and Kontomo added 2026-11-19) (PilotGen._playtest_wing)"},
@@ -11054,7 +11059,8 @@
    "b": "bt_m_bombers_b",
    "when": {
     "fact": "BOMBING RUN",
-    "hunt_done": true
+    "hunt_done": true,
+    "bombers": true
    }
   },
   {

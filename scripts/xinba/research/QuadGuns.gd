@@ -1,4 +1,5 @@
 extends RefCounted
+const XT := preload("res://scripts/xinba/xinba_text.gd")
 const InnerSlots = preload("res://scripts/xinba/research/InnerSlots.gd")
 ## Read-only instruments for native auxiliary guns and asymmetric missile fits.
 const FRAME := "t94p3"
@@ -140,6 +141,7 @@ class InnerReadout extends Control:
 		_fit_name(font,Vector2(caption+137.,y+25.),"[3] "+c[8],73.,13,state,HORIZONTAL_ALIGNMENT_CENTER)
 
 	func _fit_name(font:Font,at:Vector2,s:String,width:float,px:int,ink:Color,align:int):
+		s=XT.shown(s,en)
 		while px>8 and font.get_string_size(s,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>width-1.:px-=1
 		draw_string(font,at,s,align,width,px,ink)
 

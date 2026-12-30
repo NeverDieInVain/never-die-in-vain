@@ -1,6 +1,7 @@
 extends Control
 ## One instance belongs to the local pilot, across remounts. Discard its
 ## per-sortie state only when NDIV changes the mission scene.
+const XT := preload("res://scripts/xinba/xinba_text.gd")
 const Sensor := preload("res://scripts/xinba/research/CocoonSense.gd")
 var sensor := Sensor.new()
 var owner_pilot
@@ -8,8 +9,33 @@ var sid := 0
 var active_id := ""
 var fitted := false
 var active := false
-var tint_target:CanvasItem
-var tint_original:=Color.WHITE
+var _hud:Control
+var _lore:=false
+const READY_TINT:=Color(3.1,.23,.26)
+var _instruments:Dictionary={}
+# Two native draw lists mix flight/weapons with damage and fuel. Tint the
+# commands in those lists only, keeping the game's colours inside the gauges.
+const PANEL_SHADER:="""
+shader_type canvas_item;
+uniform vec2 extent;
+uniform vec4 status_box;
+uniform vec4 extra_box;
+uniform vec3 tint;
+bool in_box(vec2 p, vec4 box) {
+	return all(greaterThanEqual(p, box.xy)) && all(lessThan(p, box.zw));
+}
+void fragment() {
+	vec2 p = SCREEN_UV * extent;
+	if (!in_box(p, status_box) && !in_box(p, extra_box)) {
+		COLOR.rgb *= tint;
+	}
+}
+"""
+var _masks:Dictionary={}
+var _panel_shader:Shader
+var _layout:=Vector3.ZERO
+var _map:Control
+var _map_open:=false
 var fuel_target:Node
 var last_sample := 0.0
 var dashed := 0
@@ -72,25 +98,117 @@ func _local_strike(site:Vector3)->void:
 			if block_beam(p,site,false):return
 	_strike_callback.call(site)
 
+func _instrument(layer:CanvasItem)->void:
+	if not is_instance_valid(layer) or _instruments.has(layer):return
+	_instruments[layer]=layer.modulate
+	layer.modulate*=READY_TINT
+
+func _draw_glow()->void:
+	# The old wash belongs behind the HUD, never over the radio image.
+	if active and visible and not _map_open and is_instance_valid(_hud):
+		_hud.draw_rect(Rect2(Vector2.ZERO,_hud.size),Color(1.,.04,.04,.025))
+
+func _panel(layer:Control,part:int)->void:
+	if not is_instance_valid(layer) or layer.material!=null:return
+	if _panel_shader==null:
+		_panel_shader=Shader.new()
+		_panel_shader.code=PANEL_SHADER
+	var mat:=ShaderMaterial.new()
+	mat.shader=_panel_shader
+	mat.set_shader_parameter("tint",Vector3(READY_TINT.r,READY_TINT.g,READY_TINT.b))
+	_masks[part]=[layer,mat]
+	layer.material=mat
+
+func _layout_panels()->void:
+	if _masks.is_empty():return
+	var w:=_hud.size.x
+	var h:=_hud.size.y
+	var fan:bool=_hud.get("fan")==true
+	var lore:bool=_hud.get("lore")==true
+	var layout:=Vector3(w,h,2.0 if lore else (1.0 if fan else 0.0))
+	if _layout==layout:return
+	_layout=layout
+	# Coordinates in 0.7.12 HUD units, following _gauges(), right_col()
+	# and DamageHolo.panel_rect(). Standard and FAN use different corners.
+	for part in _masks:
+		var mat:ShaderMaterial=_masks[part][1]
+		var box:=Vector4.ZERO
+		var extra:=Vector4.ZERO
+		if part==0:
+			if fan:
+				var y:=344.0 if lore else 216.0
+				box=Vector4(w-405.,28. if lore else y-17.,w,y+50.)
+				extra=Vector4(w-257.,y+143.,w-127.,y+179.)
+			else:
+				box=Vector4(48.,h*.5+67.,420.,h*.5+133.)
+		else:
+			box=Vector4(w-418.,24.,w,292. if lore else 202.) if fan else Vector4(w-346.,h-201.,w,h-20.)
+			extra=Vector4(w*.5-310.,h-182.,w*.5+310.,h-52.)
+		mat.set_shader_parameter("extent",_hud.size)
+		mat.set_shader_parameter("status_box",box)
+		mat.set_shader_parameter("extra_box",extra)
+
+func _ready_hud(hud:Control)->void:
+	_hud=hud
+	hud.draw.connect(_draw_glow)
+	_map=hud.get("tac") as Control
+	if is_instance_valid(_map):_map.visibility_changed.connect(_map_changed)
+	_map_changed()
+
+func _map_changed()->void:
+	if not is_instance_valid(_hud):return
+	# TacMap stays visible through its closing animation. Suspend only
+	# the display, without touching the charge or the strike interceptor.
+	_map_open=is_instance_valid(_map) and _map.visible
+	_clear_colors()
+	if not _map_open:
+		var panels=_hud.get("_statics")
+		if panels is Array and panels.size()==4:
+			for i in [0,3]:_panel(panels[i],i)
+		_layout_panels()
+		for key in [&"_over",&"card"]:_instrument(_hud.get(key))
+	_hud.queue_redraw()
+	queue_redraw()
+
+func _clear_colors()->void:
+	for entry in _masks.values():
+		var layer=entry[0]
+		if is_instance_valid(layer) and layer.material==entry[1]:layer.material=null
+	_masks.clear()
+	_layout=Vector3.ZERO
+	for layer in _instruments:
+		if not is_instance_valid(layer):continue
+		# The native controls card can animate its opacity during a charge.
+		var original:Color=_instruments[layer]
+		var current:Color=layer.modulate
+		if current.is_equal_approx(Color(original*READY_TINT,current.a)):
+			layer.modulate=Color(original,current.a)
+	_instruments.clear()
+
 func _clear_effect(exhausted:=false)->void:
 	# An already launched dodge can still cancel its own beam.
 	if not exhausted:_pending_beams.clear()
 	if _pending_beams.is_empty():_restore_strike()
-	if is_instance_valid(tint_target):tint_target.modulate=tint_original
+	if is_instance_valid(_map) and _map.visibility_changed.is_connected(_map_changed):
+		_map.visibility_changed.disconnect(_map_changed)
+	_map=null
+	_map_open=false
+	if is_instance_valid(_hud) and _hud.draw.is_connected(_draw_glow):
+		_hud.draw.disconnect(_draw_glow)
+		_hud.queue_redraw()
+	_clear_colors()
 	if is_instance_valid(fuel_target):fuel_target.remove_meta(&"xb_cocoon_active")
-	tint_target=null
+	_hud=null
 	fuel_target=null
 
 func _apply_effect(hud,p)->void:
-	if not is_instance_valid(tint_target) or tint_target!=hud or fuel_target!=p:
+	if not is_instance_valid(_hud) or _hud!=hud or fuel_target!=p:
 		# A fresh charge or replacement HUD can overlap the previous beam.
 		_clear_effect(fuel_target==null or fuel_target==p)
 		fuel_target=p
 		p.set_meta(&"xb_cocoon_active",true)
-		if hud is CanvasItem:
-			tint_target=hud
-			tint_original=hud.modulate
-			tint_target.modulate=Color(3.1,0.23,0.26,tint_original.a)
+		if hud is Control:_ready_hud(hud)
+	_layout_panels()
 	# Bind at activation, including unshielded aircraft and pilots who
 	# cannot dash. If a repair replaces the receiver, bind that one too.
 	var sc=p.get_parent()
@@ -108,7 +226,8 @@ func _stop(exhausted:=false)->void:
 	prior_dash=-1
 	sensor.reset()
 	set_process_input(false)
-	hide()
+	# spend() redraws the blue counter immediately, without a blank frame.
+	if not exhausted:hide()
 
 func _ready_mech(sc,p)->bool:
 	return not owner_pilot.results and not get_tree().paused and is_instance_valid(p) and p.alive and p.phase=="mech" and p.input_enabled and not p.locked_out and not sc.get("paused") and not owner_pilot.board.expanded
@@ -221,7 +340,14 @@ func _physics_process(dt:float)->void:
 	if not active and _pending_beams.is_empty() and is_instance_valid(_strike_source):_restore_strike()
 	var ready:=_ready_mech(sc,p)
 	var hud=sc.get("hud")
-	visible=ready and not sc.get("_no_hud") and is_instance_valid(hud) and hud.is_visible_in_tree()
+	var lore:bool=is_instance_valid(hud) and hud.get("lore")==true
+	if lore!=_lore:
+		_lore=lore
+		queue_redraw()
+	var show_hud:bool=ready and not sc.get("_no_hud") and is_instance_valid(hud) and hud.is_visible_in_tree()
+	if visible!=show_hud:
+		visible=show_hud
+		if is_instance_valid(_hud):_hud.queue_redraw()
 	if not active:return
 	_apply_effect(hud,p)
 	last_sample+=dt
@@ -335,7 +461,7 @@ func _evade(p,dir:Vector3)->bool:
 	return true
 
 func _draw()->void:
-	if not visible:return
+	if not visible or _map_open:return
 	var unit:=clampf(minf(size.y/900.,size.x/1440.),.66,2.5)
 	# Radio subtitles span the upper HUD. Stay in the same lower strip in
 	# standby and while active, below the weapon rows and above the footer.
@@ -343,16 +469,21 @@ func _draw()->void:
 	var extent:=Vector2(320.,32.)*unit
 	var x:=maxf(604.,(size.x-extent.x)*.5)
 	var bottom:=size.y-clampf(60.*unit,42.,62.)
-	if x+extent.x>size.x-200.:
+	if _lore:
+		# Leave the compass and heading unobstructed. On compact displays
+		# NDIV lifts its compass above the weapon panels, freeing the footer.
+		x=(size.x-extent.x)*.5
+		bottom=size.y-(90. if size.x>=1200. else 32.)
+	elif x+extent.x>size.x-200.:
 		x=(size.x-extent.x)*.5
 		bottom=minf(bottom,size.y-109.)
 	var box:=Rect2(Vector2(x,bottom-extent.y).round(),extent)
 	var color:=Color("ff565f") if active else Color("88d7ee")
 	var en:bool=owner_pilot.account.data.en
 	var message:="COCOON   %d / %d   %s"%[progress,goal,"KILLS" if en else "击杀"]
-	if active:message="COCOON   " + ("READY   1 / 1" if en else "已充能   1 / 1")
+	if active:message="COCOON   READY   1 / 1" if en else "茧系统就绪   1 / 1"
+	message=XT.shown(message,en)
 	if active:
-		draw_rect(Rect2(Vector2.ZERO,size),Color(1.,.04,.04,.025))
 		draw_rect(Rect2(Vector2.ZERO,size),Color(1.,.1,.14,.6),false,3.*unit)
 	draw_rect(box,Color("39060be0") if active else Color("061722bf"))
 	draw_rect(Rect2(box.position,Vector2(box.size.x*float(progress)/float(goal),2.*unit)),color)

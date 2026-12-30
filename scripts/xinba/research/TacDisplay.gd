@@ -1,5 +1,6 @@
 extends Control
 ## This strip uses the stock map's cyan / amber / green symbology.
+const XT := preload("res://scripts/xinba/xinba_text.gd")
 const CYAN:=Color("#60dafa")
 const WHITE:=Color("#d4f7ff")
 const MUTED:=Color("#86aebd")
@@ -64,6 +65,7 @@ func hit(p:Vector2)->int:
 	return -1
 
 func _label(node:Control,box:Rect2,value:String,fs:float,col:Color,align:=HORIZONTAL_ALIGNMENT_LEFT,heavy:=false)->void:
+	value=XT.shown(value,o.en)
 	var font:Font=bold if heavy else f
 	var n:=maxi(9,roundi(ui*fs))
 	while n>9 and font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,n).x>box.size.x:n-=1
@@ -176,6 +178,7 @@ func _ring(pixel:Vector2,kind:int,due:float,preview:bool)->void:
 	if not preview and kind!=4:
 		if due>o.clock+.00001:msg+="   T−"+str(ceili(due-o.clock-.00001))+" s"
 		elif kind==1:msg+="   "+_timer(due+120.-o.clock)
+	msg=XT.shown(msg,o.en)
 	var width:=bold.get_string_size(msg,HORIZONTAL_ALIGNMENT_LEFT,-1,maxi(9,roundi(14.*ui))).x+16.*ui
 	var box:=Rect2(p+Vector2(12.,-32.)*ui,Vector2(width,23.*ui))
 	if box.end.x>area.size.x:box.position.x=p.x-box.size.x-12.*ui

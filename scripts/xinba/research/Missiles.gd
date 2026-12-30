@@ -7,7 +7,6 @@ var SPECS:={}
 var gaps:={}
 const INTEGRAL:={"r77":"xb_r77","bmpt54":"xb_bmpt54"}
 const PAYLOAD=preload("res://scripts/xinba/research/HeavyBlast.gd")
-const SPECIAL_BLAST:={"aim54cpp":PAYLOAD.PROFILE,"bmpt54":PAYLOAD.PROFILE,"r376m":PAYLOAD.PROFILE}
 const CHILD_COUNT:=12
 var host
 var sc
@@ -37,13 +36,20 @@ func _observe_replica(node:Node)->void:
 	var script=node.get_script()
 	if not script:return
 	var path:String=script.resource_path
-	if path.ends_with("fort_class.gd") or path.ends_with("heavy_laser.gd"):
+	if path.ends_with("fort_class.gd") or path.ends_with("heavy_laser.gd") or node.has_meta("big_beta"):
 		_client_actors.append(node)
 
-func _seek_actors()->Array:
+func _seek_actors(big:=false)->Array:
 	# Host tally deliberately excludes client replicas. A client may aim at
 	# them locally without taking over hits, health, score or AI updates.
-	if not online or host.net.is_host():return host.tally.live_actors()
+	if not online or host.net.is_host():
+		var live:Array=host.tally.live_actors()
+		if big:
+			# Reuse the existing mission registry. Never scan the scene tree
+			# per lock, and never add the new targets to the score table.
+			live.append_array(host.tally.variants.forts)
+			live.append_array(host.tally.variants.actors)
+		return live
 	for i in range(_client_actors.size()-1,-1,-1):
 		var f=_client_actors[i]
 		if not is_instance_valid(f) or not f.is_inside_tree():_client_actors.remove_at(i)
@@ -57,8 +63,10 @@ func _init(pilot):
 		var item:Dictionary=eq.rack(id)
 		if item.is_empty() or item.get("pj")==null:continue
 		var pj=item.pj
-		var blast:Array=SPECIAL_BLAST.get(key,[pj.radius,pj.damage])
-		SPECS[key]=[int(item.missiles),float(blast[0]),float(blast[1]),float(pj.speed),float(pj.lock_range)]
+		var heavy:bool=id in PAYLOAD.IDS
+		var radius:float=PAYLOAD.radius_for(id) if heavy else pj.radius
+		var damage:float=PAYLOAD.POWER if heavy else pj.damage
+		SPECS[key]=[int(item.missiles),radius,damage,float(pj.speed),float(pj.lock_range)]
 		gaps[key]=float(item.gap)
 	host=pilot
 	round_model=load("res://scripts/xinba/research/PodRound.gd").new()
@@ -282,7 +290,16 @@ func _fire(slot:int,side:int,view:Dictionary)->bool:
 
 func _aim(t:Dictionary)->Vector3:
 	if t.has("actor"):
-		return t.actor.body_at() if t.kind=="fort" else t.actor.eye_world()
+		if t.kind in ["fort","fort_laser"]:return t.actor.body_at()
+		if t.kind=="heavy_laser":return t.actor.eye_world()
+		if t.kind in ["aberrant_alpha","aberrant_brute"]:return t.actor.pos+Vector3.UP*3.3*t.actor.size
+		if t.kind=="reaver":return t.actor.pos+Vector3.UP*10.5
+		var parts:Array=t.actor.parts()
+		if parts.is_empty():return t.actor.pos
+		var center=parts[0]
+		for part in parts:
+			if part[1]>center[1]:center=part
+		return center[0]
 	var sw=sc.swarm
 	var foot:Vector3=sw.bpos(t.body)
 	if not sw.bdet(t.body):
@@ -294,7 +311,11 @@ func _alive(t:Dictionary)->bool:
 	if t.is_empty():return false
 	if t.has("actor"):
 		if not is_instance_valid(t.actor) or not t.actor.is_inside_tree():return false
-		return not t.actor.dead and not t.actor.submerged if t.kind=="fort" else t.actor.hp>0.
+		if t.actor.get_parent()!=sc.world_root or t.actor.get("asleep")==true:return false
+		if t.kind in ["fort","fort_laser"]:return not t.actor.dead and not t.actor.submerged
+		if t.kind=="heavy_laser":return t.actor.hp>0.
+		if t.actor.dead or t.actor.hp<=0.:return false
+		return not t.actor.has_method("can_be_hit") or t.actor.can_be_hit()
 	return not t.body.is_empty() and t.body.get("id") == t.uid and sc.swarm.balive(t.body)
 
 func _in_sight(eye:Vector3,at:Vector3)->bool:
@@ -305,13 +326,17 @@ func _in_sight(eye:Vector3,at:Vector3)->bool:
 		if p.y<terrain.ground(p):return false
 	return true
 
-# Heavy launchers share three preferred classes. Every other visible BETA
-# competes on distance alone, measured from the firing tube, not the camera.
-const NEAREST:=3
+# Long-range missiles only. Mission IDs are assigned by the operation
+# spawner. Ignore unknown scripted enemies without known aim geometry.
+const BIG_TARGETS:=["fort_laser","artillery","spitter","tunneler","reaver","aberrant_brute","aberrant_alpha"]
+const NEAREST:=13
 const HORIZONTAL_LIMIT:=tan(deg_to_rad(5.))
 const LOCK_ORDER:={
-	"heavy_laser":0,"heavy":0,"heavy laser":0,"h_laser":0,"laser_heavy":0,
-	"laser":1,"fort":2,"fortress":2
+	"fort_laser":0,
+	"heavy_laser":1,"heavy":1,"heavy laser":1,"h_laser":1,"laser_heavy":1,
+	"laser":2,"artillery":3,"spitter":4,"tunneler":5,
+	"fort":6,"fortress":6,"reaver":7,"aberrant_brute":8,"aberrant_alpha":9,
+	"destroyer":10,"grappler":11,"tank":12
 }
 
 func _acquire(id:String,p:Vector3,view:Dictionary)->Dictionary:
@@ -335,13 +360,20 @@ func _acquire(id:String,p:Vector3,view:Dictionary)->Dictionary:
 	var sw=sc.swarm
 	# Use the reticle, independent of the tube's own launch orientation.
 	var candidates:=[]
-	for f in _seek_actors():
+	for f in _seek_actors(big):
+		if not is_instance_valid(f) or not f.is_inside_tree():continue
 		var uid:int=-f.get_instance_id()
 		if reserved.has(uid) or previous.has(uid):continue
-		var fort:bool=f.get_script().resource_path.ends_with("fort_class.gd")
-		if fort and (f.dead or f.submerged):continue
-		if not fort and f.hp<=0.:continue
-		candidates.append({"uid":uid,"kind":"fort" if fort else "heavy_laser","actor":f})
+		var kind:String=str(f.get_meta("big_beta",""))
+		if kind!="":
+			if not big or kind not in BIG_TARGETS:continue
+		else:
+			var path:String=f.get_script().resource_path
+			if path.ends_with("fort_class.gd"):kind="fort"
+			elif path.ends_with("heavy_laser.gd"):kind="heavy_laser"
+			else:continue
+		var entry:={"uid":uid,"kind":kind,"actor":f}
+		if _alive(entry):candidates.append(entry)
 	for body in sw.near(p,max_dist):
 		if not body is Dictionary or not body.has("id") or reserved.has(body.id) or previous.has(body.id) or not sw.balive(body):continue
 		var rel:Vector3=sw.bpos(body)-eye
@@ -572,7 +604,7 @@ func _blast(key:Vector3i,a:Dictionary,p:Vector3):
 		var hp:=0.
 		if direct:
 			if t.has("actor") and t.kind=="heavy_laser":contact={"direct_heavy":t.actor,"heavy_part":"hide"}
-			elif t.has("actor") and t.kind=="fort":contact={"direct_fort":t.actor,"fort_part":{"hide":true}}
+			elif t.has("actor") and t.kind in ["fort","fort_laser"]:contact={"direct_fort":t.actor,"fort_part":{"hide":true}}
 			elif t.has("body"):hp=sw.bhp(t.body)
 		BLAST.splash(sc,p,r,damage,key.x,contact,a.d)
 		if direct and hp>0. and _alive(t) and sw.bhp(t.body)==hp:

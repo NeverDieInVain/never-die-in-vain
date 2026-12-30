@@ -1342,5 +1342,29 @@
     "name": "F-47 四代战术机",
     "role": "第4代",
     "generation": "第4代"
+  },
+  "m78": {
+    "name": "M78",
+    "generation": "第3代",
+    "role": "第3代",
+    "leg": 1.0,
+    "thrust": 1.0,
+    "turn": 1.25,
+    "fuel": 1.13,
+    "armor": 1.0,
+    "heat_gain": 1.0,
+    "cooling": 1.1,
+    "noe_cruise": 292.77777777777777,
+    "noe_boost": 533.3333333333334,
+    "haf_cruise": 347.2222,
+    "haf_boost": 431.666679,
+    "walk_mps": 15.6,
+    "run_mps": 30.0,
+    "jump_mps": 18.0,
+    "skim_mps": 120.0,
+    "hover_mps": 116.64,
+    "hover_boost_mps": 137.6352,
+    "hover_acc": 66.0,
+    "hover_wet_acc": 264.0
   }
 }

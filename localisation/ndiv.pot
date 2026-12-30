@@ -23,9 +23,10 @@ msgstr ""
 msgid "BEHIND"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/a10_guns.gd
 #: scripts/pintle_cam.gd
+#: scripts/xinba/research/LaunchCue.gd
 msgid "FIRING"
 msgstr ""
 
@@ -1342,7 +1343,7 @@ msgstr ""
 msgid "57 MM AUTOCANNON"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/aux_pylons.gd
 #: scripts/loadout_editor.gd
 #: scripts/pilots_page.gd
@@ -1366,7 +1367,7 @@ msgstr ""
 msgid "EXTRA %s  %s"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/aux_pylons.gd
 #: scripts/equipment.gd
 #: scripts/game.gd
@@ -2128,7 +2129,7 @@ msgstr ""
 msgid "\"classes\" must be an object: a BETA class's id and its share, 0 to 1"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/beta_classes.gd
 #: scripts/cockpit_pinup.gd
 #: scripts/custom_missions/operation_editor.gd
@@ -3540,13 +3541,13 @@ msgid ""
 "  Mission time: %s (%.1f s)   kills %s   weapons %s (the wing)\n"
 msgstr ""
 
-#. interface, mission
+#. interface, TSF research, mission
 #: scripts/bug_note.gd
 #: scripts/custom_missions/operation_editor.gd
 #: scripts/custom_missions/operations_page.gd
 #: scripts/quick_menu.gd
 #: scripts/weapons_order.gd
-#: data/missions/story_01.json:story.plan_labels.inc1_hold
+#: scripts/xinba/research/LaunchCue.gd
 msgid "HOLD"
 msgstr ""
 
@@ -3849,7 +3850,7 @@ msgstr ""
 msgid "<0.5 km"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/bug_note.gd
 #: scripts/callsign_picker.gd
 #: scripts/equipment_picker.gd
@@ -5033,7 +5034,7 @@ msgstr ""
 msgid "the PEEPMASTER and its COFEFE"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #. Japanese in the game: 衛士
 #: scripts/chat_log.gd
 #: scripts/custom_missions/operation_editor.gd
@@ -6433,10 +6434,11 @@ msgstr ""
 msgid "LATCH"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/cockpit_dress.gd
 #: scripts/resupply.gd
 #: scripts/tsf_os.gd
+#: scripts/xinba/research/Recovery.gd
 msgid "FUEL"
 msgstr ""
 
@@ -6565,7 +6567,7 @@ msgstr ""
 msgid "GRAPPLER-CLASS"
 msgstr ""
 
-#. interface, archive
+#. interface, TSF research, archive
 #: scripts/collision_warn.gd
 #: scripts/custom_missions/operations_page.gd
 #: scripts/lore_graphic.gd
@@ -6605,10 +6607,11 @@ msgstr ""
 msgid "OBSTACLE"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/collision_warn.gd
 #: scripts/mech_model_falls.gd
 #: scripts/pilot_mech.gd
+#: scripts/xinba/performance/Tuning.gd
 msgid "COLLISION"
 msgstr ""
 
@@ -6674,21 +6677,23 @@ msgstr ""
 msgid "TURN / AIM"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/controls_card.gd
 #: scripts/cqb_knife.gd
 #: scripts/hud.gd
 #: scripts/key_binds.gd
 #: scripts/sword_cqb.gd
+#: scripts/xinba/research/PodFX.gd
 msgid "LMB"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/controls_card.gd
 #: scripts/cqb_knife.gd
 #: scripts/hud.gd
 #: scripts/key_binds.gd
 #: scripts/sword_cqb.gd
+#: scripts/xinba/research/PodFX.gd
 msgid "RMB"
 msgstr ""
 
@@ -7879,8 +7884,9 @@ msgstr ""
 msgid "Zoom in to see individual unit positions"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/custom_missions/builder.gd
+#: scripts/xinba/research/Board.gd
 msgid "Fit"
 msgstr ""
 
@@ -10185,8 +10191,9 @@ msgstr ""
 msgid "Apply event"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/custom_missions/mission_tools.gd
+#: scripts/xinba/research/WingFit.gd
 msgid "Cancel"
 msgstr ""
 
@@ -11056,9 +11063,10 @@ msgstr ""
 msgid "BETA SPAWN"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/custom_missions/operation_editor.gd
 #: scripts/custom_missions/operations_page.gd
+#: scripts/xinba/performance/Shield.gd
 msgid "HEAVY LASER"
 msgstr ""
 
@@ -12609,8 +12617,9 @@ msgstr ""
 msgid "GOT AWAY"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/custom_missions/operation_events.gd
+#: scripts/xinba/research/Account.gd
 msgid "SAVED"
 msgstr ""
 
@@ -12818,9 +12827,10 @@ msgstr ""
 msgid "When the objective changes to %s."
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/custom_missions/operation_events.gd
 #: scripts/hud.gd
+#: scripts/xinba/research/Cocoon.gd
 msgid "KILLS"
 msgstr ""
 
@@ -15162,8 +15172,9 @@ msgstr ""
 msgid "FIXED"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/custom_missions/operations_page.gd
+#: scripts/xinba/research/LaunchCue.gd
 msgid "OPENING"
 msgstr ""
 
@@ -15823,7 +15834,7 @@ msgstr ""
 msgid "a bad CHUNK"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #. Japanese in the game: 新兵
 #: scripts/custom_missions/placements.gd
 #: scripts/menu.gd
@@ -15834,7 +15845,7 @@ msgstr ""
 msgid "ROOKIE"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #. Japanese in the game: 古参
 #: scripts/custom_missions/placements.gd
 #: scripts/drift_ambush.gd
@@ -15845,22 +15856,23 @@ msgstr ""
 msgid "VETERAN"
 msgstr ""
 
-#. interface, television. Speaker: ACE
+#. interface, TSF research, television. Speaker: ACE
 #. Japanese in the game: エース
 #: scripts/custom_missions/placements.gd
 #: scripts/kill_doctrine.gd
 #: scripts/orbital_divers.gd
 #: scripts/wingman.gd
-#: data/cutscenes/frog_squad_ep1_alt.json:events.28.who
-#: data/cutscenes/frog_squad_ep1_alt.json:events.59.who
+#: scripts/xinba/research/Account.gd
+#: scripts/xinba/research/TacOrders.gd
 msgid "ACE"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #. Japanese in the game: 剣聖
 #: scripts/custom_missions/placements.gd
 #: scripts/kill_doctrine.gd
 #: scripts/wingman.gd
+#: scripts/xinba/research/TacOrders.gd
 #: data/pilot_ranks.json:classes.4.name
 msgid "KENSEI"
 msgstr ""
@@ -18107,8 +18119,9 @@ msgstr ""
 msgid "SOLDIER BITE"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/death_log.gd
+#: scripts/xinba/performance/Tuning.gd
 msgid "RAMMED"
 msgstr ""
 
@@ -18629,12 +18642,13 @@ msgstr ""
 msgid "YOUR TSF  %d m"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/equipment.gd
 #: scripts/os_config.gd
 #: scripts/tsf_os.gd
 #: scripts/weapons.gd
 #: scripts/zoom_view.gd
+#: scripts/xinba/research/Mk57.gd
 msgid "SEMI"
 msgstr ""
 
@@ -18779,24 +18793,28 @@ msgstr ""
 msgid "BLADE"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/equipment_picker.gd
+#: scripts/xinba/research/RackController.gd
 msgid "CLOSE  [ESC]"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/equipment_picker.gd
+#: scripts/xinba/research/RackController.gd
 msgid "search: name, description or id"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/equipment_picker.gd
+#: scripts/xinba/research/RackController.gd
 msgid "NOTHING MATCHES"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/equipment_picker.gd
 #: scripts/loadout_editor.gd
+#: scripts/xinba/research/RackController.gd
 msgid "FITTED"
 msgstr ""
 
@@ -18810,8 +18828,9 @@ msgstr ""
 msgid "CLOSE  [%s]"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/equipment_picker.gd
+#: scripts/xinba/research/RackController.gd
 msgid "CLICK / ENTER  fit      STAR / F  favourite      TAB  filter      ARROWS  move      TYPE  search      ESC  close"
 msgstr ""
 
@@ -20945,8 +20964,9 @@ msgstr ""
 msgid "LOW (20 HZ)"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/game.gd
+#: scripts/xinba/research/TacOrders.gd
 msgid "MAX"
 msgstr ""
 
@@ -23145,6 +23165,11 @@ msgstr ""
 #. interface
 #: scripts/hud.gd
 msgid "STILL ON THE ROAD OUT, NOT YET SAFE"
+msgstr ""
+
+#. interface
+#: scripts/hud.gd
+msgid "SAFE BEHIND THE WALL"
 msgstr ""
 
 #. interface
@@ -27069,9 +27094,11 @@ msgstr ""
 msgid "COULDN'T LOAD. CLOSE THE GAME AND START IT AGAIN."
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/loading_screen.gd
 #: scripts/lore_graphic.gd
+#: scripts/xinba/research/LaunchCue.gd
+#: scripts/xinba/research/PodFX.gd
 msgid "READY"
 msgstr ""
 
@@ -27151,8 +27178,9 @@ msgstr ""
 msgid "PYLON GUN LAYOUT"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/loadout_editor.gd
+#: scripts/xinba/research/RackController.gd
 msgid "PAULDRON RACKS"
 msgstr ""
 
@@ -27590,13 +27618,15 @@ msgstr ""
 msgid "CURRENT PHOTO"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/loadout_editor.gd
+#: scripts/xinba/research/RackController.gd
 msgid "CLOSE  ^"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/loadout_editor.gd
+#: scripts/xinba/research/RackController.gd
 msgid "CHANGE  >"
 msgstr ""
 
@@ -27820,11 +27850,12 @@ msgstr ""
 msgid "BASIN %d"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/lobby_layout.gd
 #: scripts/lore_graphic.gd
 #: scripts/settings_rows.gd
 #: scripts/tsf_os.gd
+#: scripts/xinba/research/WingFit.gd
 msgid "TSF"
 msgstr ""
 
@@ -32280,8 +32311,9 @@ msgstr ""
 msgid "MISSILE LOCK"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/missile_lock.gd
+#: scripts/xinba/research/LockSight.gd
 #, c-format
 msgid "LOCK %d / %d"
 msgstr ""
@@ -34304,8 +34336,9 @@ msgstr ""
 msgid "%s: RESERVE PILOT %s IN A FRESH TSF"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/op_respawn.gd
+#: scripts/xinba/research/RecoveryUI.gd
 msgid "RESERVE"
 msgstr ""
 
@@ -36173,8 +36206,9 @@ msgstr ""
 msgid "SLAMMED INTO THE GROUND"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/pilot_mech.gd
+#: scripts/xinba/performance/Tuning.gd
 msgid "FALL"
 msgstr ""
 
@@ -36661,8 +36695,10 @@ msgstr ""
 msgid "NOT ON THE WATER - FIND LAND OR A DECK"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/pod_pickup.gd
+#: scripts/xinba/research/QuadGuns.gd
+#: scripts/xinba/research/RecoveryUI.gd
 msgid "POD"
 msgstr ""
 
@@ -40084,8 +40120,9 @@ msgstr ""
 msgid "Low pigtails"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/set4_pilot.gd
+#: xinba/NDIV_Research/fleet.json:balance.traits.mid.en
 msgid "Medium"
 msgstr ""
 
@@ -40839,6 +40876,27 @@ msgstr ""
 
 #. interface
 #: scripts/settings_rows.gd
+msgid "SWORD SPIN VIEW"
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "First person only. STEADY: the cockpit keeps facing your aim during the Q+E sword spin. SPINS WITH TSF: the view goes round with your TSF, which can make you feel sick. Always steady in VR.  Applies at once."
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "SPINS WITH TSF"
+msgstr ""
+
+#. interface, radio
+#: scripts/settings_rows.gd
+#: data/radio_lines_wheel.json:categories.6.label
+msgid "STEADY"
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
 msgid "FLIGHT PATH MARKER"
 msgstr ""
 
@@ -41079,6 +41137,14 @@ msgstr ""
 #. interface
 #: scripts/settings_rows.gd
 msgid "  You have no key yet, so there's nothing to share."
+msgstr ""
+
+#. interface
+#: scripts/shader_notice.gd
+msgid ""
+"PREPARING GRAPHICS FOR FSR 2 / TAA\n"
+"The game can stop for a few minutes here, longer on a slow PC. It hasn't crashed: please don't close it.\n"
+"This only happens the first time."
 msgstr ""
 
 #. interface
@@ -41621,9 +41687,10 @@ msgstr ""
 msgid "%s FOUND"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/sortie_hunt.gd
 #: scripts/story_route.gd
+#: scripts/xinba/research/LaunchCue.gd
 msgid "SEARCH"
 msgstr ""
 
@@ -46401,9 +46468,10 @@ msgstr ""
 msgid "AC TYPE 87"
 msgstr ""
 
-#. interface, loadout
+#. interface, loadout, TSF research
 #: scripts/weapon_meshes.gd
 #: data/equipment/guns/amws21.json:name
+#: xinba/NDIV_Research/weapons.json:amws21.en
 msgid "AMWS-21"
 msgstr ""
 
@@ -46459,8 +46527,9 @@ msgstr ""
 msgid "AUTOGUN 57mm"
 msgstr ""
 
-#. interface
+#. interface, TSF research
 #: scripts/weapons.gd
+#: scripts/xinba/research/Ammo.gd
 msgid "AC 120mm APFSDS"
 msgstr ""
 
@@ -48795,7 +48864,7 @@ msgstr ""
 
 #. mission
 #: data/missions/seawall.json:description
-msgid "The BETA are coming out of the sea at Shiomi's wall. Launch from the mountain, hold the wall as long as it stands, and buy the people on the expressway every minute you can. The wall will fall."
+msgid "The BETA are coming out of the sea at Shiomi's wall. Launch from the mountain, hold the wall as long as it stands, and buy the people on the expressway every minute you can. The wall may not hold."
 msgstr ""
 
 #. mission
@@ -55075,9 +55144,9 @@ msgid "KUNINAKA RESERVE PAD"
 msgstr ""
 
 #. mission
-#. Japanese in the game: 撤収：防潮壁陥落、南へ撤退
+#. Japanese in the game: 防潮壁陥落時は南へ撤退
 #: data/sorties/seawall/exit_fallback.json:facts.0.en
-msgid "EXIT: THE WALL FALLS. WITHDRAW SOUTH"
+msgid "IF THE WALL FALLS, WITHDRAW SOUTH"
 msgstr ""
 
 #. mission
@@ -55103,16 +55172,17 @@ msgstr ""
 #. mission
 #: data/sorties/seawall/rtb_home.json:beats.0.objective
 #: data/sorties/seawall/rtb_home.json:beats.1.objective
+#: data/sorties/seawall/rtb_home.json:beats.2.objective
 msgid "RTB - THE REAR FARP"
 msgstr ""
 
 #. mission
-#: data/sorties/seawall/rtb_home.json:beats.2.objective
+#: data/sorties/seawall/rtb_home.json:beats.3.objective
 msgid "WITHDRAW - SHIOMI IS ABANDONED"
 msgstr ""
 
 #. mission
-#: data/sorties/seawall/rtb_home.json:beats.3.objective
+#: data/sorties/seawall/rtb_home.json:beats.4.objective
 msgid "FALL BACK - SHIOMI IS LOST"
 msgstr ""
 
@@ -55133,7 +55203,7 @@ msgstr ""
 #. mission
 #: data/sorties/seawall/sortie.json:story.plan_labels.sw_breach
 #: data/sorties/seawall/sortie.json:mission.steps.3
-#: data/sorties/seawall/town_large.json:beats.3.marker_label
+#: data/sorties/seawall/town_large.json:beats.4.marker_label
 msgid "THE BREACH"
 msgstr ""
 
@@ -55387,11 +55457,23 @@ msgstr ""
 
 #. mission
 #: data/sorties/seawall/town_large.json:beats.3.objective
-msgid "THEY'RE THROUGH - INTO THE CITY"
+#: data/sorties/seawall/variant.json:hold.end.objective
+msgid "THE WALL HELD"
 msgstr ""
 
 #. mission
 #: data/sorties/seawall/town_large.json:beats.3.key
+#: data/sorties/seawall/variant.json:hold.end.key
+msgid "SHIOMI IS SAFE - STAND BY"
+msgstr ""
+
+#. mission
+#: data/sorties/seawall/town_large.json:beats.4.objective
+msgid "THEY'RE THROUGH - INTO THE CITY"
+msgstr ""
+
+#. mission
+#: data/sorties/seawall/town_large.json:beats.4.key
 msgid "KEEP THEM OFF THE PEOPLE"
 msgstr ""
 
@@ -55399,16 +55481,6 @@ msgstr ""
 #. Japanese in the game: 市民避難完了まで{min}分間、防潮壁を死守せよ
 #: data/sorties/seawall/variant.json:hold.fact.en
 msgid "HOLD THE WALL FOR {min} MINUTES WHILE SHIOMI EVACUATES"
-msgstr ""
-
-#. mission
-#: data/sorties/seawall/variant.json:hold.end.objective
-msgid "THE WALL HELD"
-msgstr ""
-
-#. mission
-#: data/sorties/seawall/variant.json:hold.end.key
-msgid "SHIOMI IS AWAY - STAND BY"
 msgstr ""
 
 #. mission
@@ -58136,13 +58208,13 @@ msgid "Once the beach is ours, the army comes ashore: the tanks, the guns, and t
 msgstr ""
 
 #. briefing. Speaker: HQ
-#. Japanese in the game: 艦隊は沖にいる。ハイヴが艦隊を狙ってきたら、それを止めるのも君たちの仕事だ。西の採掘溝はクレーターの縁まで続いている。覚えておけ。
+#. Japanese in the game: 艦隊は沖にいる。ハイヴが艦隊を狙ってきたら、それを止めるのもお前たちの仕事だ。西の採掘溝はクレーターの縁まで続いている。覚えておけ。
 #: data/briefing_lines.json:lines.271.en
 msgid "The fleet will be sitting offshore. If the Hive goes for the ships, stopping it is your job too. The west trench runs all the way up to the crater rim. Remember that."
 msgstr ""
 
 #. briefing. Speaker: HQ
-#. Japanese in the game: 最後に、陸軍のドリフトの入口への前進を支援しろ。トンネルから流れてくる連中を抑え、近くの要塞級を潰せ。陸軍が陣地を固めれば、君たちは帰れる。
+#. Japanese in the game: 最後に、陸軍のドリフトの入口への前進を支援しろ。トンネルから流れてくる連中を抑え、近くの要塞級を潰せ。陸軍が陣地を固めれば、お前たちは帰れる。
 #: data/briefing_lines.json:lines.272.en
 msgid "Last, support the army's push to the drift mouth. Keep the streams coming out of the tunnels off them, and kill any Fort-class nearby. Once the army has dug in, you can come home."
 msgstr ""
@@ -68674,6 +68746,7 @@ msgstr ""
 #. radio. Speaker: CP
 #. Japanese in the game: 防衛線を守り抜いた。区域は確保された。帰投せよ。
 #: data/radio_lines_operations.json:lines.cp_op_success_held.en
+#: data/radio_lines_seawall.json:lines.st_sw_cp_held.en
 msgid "You held the line, and the area is secure. Return to base."
 msgstr ""
 
@@ -77381,11 +77454,6 @@ msgstr ""
 #. radio
 #: data/radio_lines_wheel.json:categories.5.label
 msgid "I'M HIT"
-msgstr ""
-
-#. radio
-#: data/radio_lines_wheel.json:categories.6.label
-msgid "STEADY"
 msgstr ""
 
 #. radio
@@ -89883,11 +89951,6 @@ msgid "Asaka TSF training school"
 msgstr ""
 
 #. character
-#: data/two_flight_wing.json:recruitment.origins.jp
-msgid "Japan"
-msgstr ""
-
-#. character
 #: data/two_flight_wing.json:recruitment.origins.kr
 msgid "Korea"
 msgstr ""
@@ -90145,6 +90208,4565 @@ msgstr ""
 #. character
 #: data/two_flight_wing.json:talk.out.2.1
 msgid "Enjoy it while it lasts, {a}."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/performance/Tuning.gd
+msgid "FORT"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/A10CAirframe.gd
+msgid "A-10C  ·  USE CUSTOM PAINT"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/A10CAirframe.gd
+msgid "A-10C  ·  TWO-TONE GREY"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Account.gd
+msgid "RESCUED"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Actv.gd
+msgid "Back mount in use"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Ammo.gd
+msgid "CAN"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Ammo.gd
+msgid "APFSDS"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Ammo.gd
+#: scripts/xinba/research/Board.gd
+#: scripts/xinba/research/Mk57.gd
+msgid "HE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Ammo.gd
+msgid "AC 120mm HE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Ammo.gd
+msgid "AC 120mm CAN"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/BackJets.gd
+msgid "Left"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Blades.gd
+msgid "Type 74 Longsword"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Blades.gd
+msgid "Type 77 / J-series Saber"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Blades.gd
+msgid "Type 79 Close Combat Blade"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Blades.gd
+msgid "BWS Longsword"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Blades.gd
+msgid "Type 96 Curved Blade"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Blades.gd
+msgid "BWS-3 Greatsword"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Blades.gd
+msgid "R-60 Saber"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Blades.gd
+msgid "Forcate Hook Blade"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Blades.gd
+msgid "Reverse-edge Longsword"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/BMPT.gd
+msgid "FIXED LAUNCHERS"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/BMPT.gd
+msgid "Rack salvo · 0.5 s covers"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/BMPT.gd
+msgid "120 MM AUTO CANNON"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/BMPT.gd
+msgid "Per arm  ·  60 loaded + 60 spare"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/BMPT.gd
+msgid "36 MM AUTO CANNON"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/BMPT.gd
+msgid "Fixed to the hull: cannon only"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/BMPT.gd
+msgid "R-77 × 6 → MICRO × 32"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/BMPT.gd
+msgid "Fixed to the hull: missiles only"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Third Unified Front"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "United States of America"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Japanese Empire"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Soviet Union"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Joint Research"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "TUF"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "USA"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "USSR"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Fuel & heat"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Move speed"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Turn rate"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Durability"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "More fuel and longer boost time"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Faster walking, running, jumps and flight"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Faster ground and air turns"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Reduce incoming damage"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Multirole"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Third generation"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "F-15 ACTV"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Active Control"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Heavy NOE fighter"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "4th generation"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Fourth-generation fighter"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Type 94 P3"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Shiranui Phase 3"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Mobile assault"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "BMPT"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Terminator 2"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Airborne support"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Jian-8"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Close combat"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "FC-31"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Gyrfalcon"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Stealth carrier fighter"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "1st generation"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Fast interceptor"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "High-altitude pursuit"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Base model"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Light dogfighter"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Vigorous Dragon"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Close-range agility"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "2nd generation"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Heavy air superiority"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Lurking Dragon"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Heavy multirole"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Mighty Dragon"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "High-speed cruise"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Long-range air superiority"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Experimental"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Light sprint fighter"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "JF-17"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Thunder"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Light, long endurance"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Phantom II"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Armored close support"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Super Hornet"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Carrier multirole"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Tomcat"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Long-range interceptor"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Eagle"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "High-speed air superiority"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Fighting Falcon"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "YF-23"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Black Widow II"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Close air combat"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Raptor"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "High-speed interceptor"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Freedom Fighter"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Light interceptor"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Thunderbolt II"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Armored ground support"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Flight capable"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Strike Eagle"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Heavy ground attack"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Gekishin"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Armored defense"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Kagerou"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Air superiority"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Type 94"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Shiranui"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Balanced close combat"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Type 97"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Fubuki"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Agile dogfighter"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Type 00A"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Takemikazuchi"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Close assault"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Type 00F"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Enhanced assault"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Type 94-1C"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Air superiority upgrade"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "XFJ-01"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Shiranui II · 01"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Agile multirole"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "MiG-21"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Su-27"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Heavy interceptor"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Su-37M2"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Heavy sprint fighter"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Stealth fighter"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Su-47E"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Berkut"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Forward-swept fighter"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "MiG-23"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Cheburashka"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Fast assault"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "MiG-29"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Lastochka"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Close-range dogfighter"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "MiG-29OVT"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "2nd gen. upgrade"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Thrust vectoring"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Project100"
+msgstr ""
+
+#. TSF research, TSF research guide
+#: scripts/xinba/research/Board.gd
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Fixed weapons"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+#: scripts/xinba/research/WingFit.gd
+msgid "Fixed armament"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Su-37UB"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Twin-seat"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Long endurance"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "F-CK-1"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Ching-Kuo"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Light air defense"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Lavi"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Israel"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "EF-2000"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Typhoon"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Rafale"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "France"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Multirole air superiority"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Dual cannons"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Heavy guns"
+msgstr ""
+
+#. TSF research, TSF research guide
+#: scripts/xinba/research/Board.gd
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Special weapons"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Missiles"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Tier %d   ·   %d slot   ·   %.1f DPS"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Tier %d   ·   %d slots   ·   %.1f DPS"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "%.2f DMG   /   %.0f RPM"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "%d rounds   /   %.2f mrad"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "120 mm AP"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "36 mm base"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Revealed at ACE class"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Not loaded"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Owned"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Starter"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Tier"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Available"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Locked"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Ammunition"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+#: scripts/xinba/research/Mk57.gd
+msgid "AP"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+#: scripts/xinba/research/Mk57.gd
+msgid "APHE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Charge %d   /   Casing strength %d"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Ammo load"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "All guns   ·   %d spare"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Stock"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Endurance"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Agility"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Calibre & ammo"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Free refit"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Calibre is independent. Charge and casing share two points."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Calibre"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "%d rounds"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Charge"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Casing strength"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Wider blast radius"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "More armour penetration"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Allocated  2 / 2"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Bypasses armour. Hits up to %d targets. No blast."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Bypasses armour. Detonates on the first target."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "HE detonates on impact. Larger calibres have a wider blast."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Blast radius %s m"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Select a round on the right to assign both points."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Saved automatically for your next sortie."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Weapon upgrades"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Unlocked"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Shared by model. Free refits. Limit two per upgrade."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Projectile"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Feeder"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Calibration"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Damage +5%"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Fire rate +10%"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Spread −10%"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Unlock  50 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Fitted %d    Free slots %d"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Ammo load applies to all guns. Missiles are unaffected."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Free of charge. No slot required. Applies next sortie."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "12 bomblets, 75 damage each. Normal damage rules."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Hand / pylon   ·   6 × %d rounds   ·   3 s reload"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "%d loaded plus %d spares, %d total."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Two hands. M1A2 gun recording."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "No prerequisite"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Standard issue"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Requires"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Mount"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Hangar → Pauldron racks"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "%d unit per refill · Airdrops, convoys or posts"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "%d units per refill · Convoys or posts only"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Resupply"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Turn / accel."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "−5% per pod, top speed unchanged"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Two hands   ·   RMB aim, Z zoom"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "One hand   ·   G swaps 36 / 120 mm"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "One hand   ·   Precision fire"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Two hands   ·   G swaps calibre, Z zooms"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Handheld only"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Hangar → Left / Right pylon   ·   T deploy, G calibre"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "One hand   ·   120 mm only"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Either side   ·   AUTO tracks and fires"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Handling"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Pylons"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Run and horizontal flight −50%"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "No penalty"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Movement"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Missiles per side"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Base damage"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Blast radius"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Acquisition range"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Top speed"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Min. firing interval"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Lock time"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "%.1f s / target"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Fire mode"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Tap / 6 locks"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Bomblets × damage"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Radius per bomblet"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Tap"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Hold"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Open and fire one"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Release for one per lock"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "No target, no launch"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Rack salvo · Mouse 5 / backtick"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Rounds / min"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Speed (m/s)"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Spread (mrad)"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Penetration"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Magazine"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Rounds per gun"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Reload (s)"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Recoil"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Max spread multiplier"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Max spread (mrad)"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Piercing range"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Effect on BETA"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Instant kill"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Charge time"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Hit diameter"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Beam duration"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Rounds per load"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Reload after each shot"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Turn (charge / fire)"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Hit interval × checks"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Direct damage"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Max targets"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Pellets × damage"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Pellet speed (m/s)"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Radius at 100 m"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "120 mm ammo"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "%.1f DMG  ·  %d m"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "APFSDS  ·  %.1f DMG"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Canister"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Hands, all pylons and JF-120  ·  Solo / co-op"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Sets the ammo for your other 120 mm guns"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Co-op active  ·  Host resolves damage"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Stock damage until all pilots sync in flight"
+msgstr ""
+
+#. TSF research, TSF research guide
+#: scripts/xinba/research/Board.gd
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Shoulder missiles"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Primary weapon"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "National +4%"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Joint +2%"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "No bonus"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Missing launcher files. Check installation."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Enable this weapon pack and restart"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Fixed weapons. For other TSFs only."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "F-14 shoulders keep all four guns"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Equip the pair in Pauldron Racks."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Equip in hand or on a pylon"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Equip in the hangar loadout menu"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Unlock first"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Need %d more SL"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Unlock    %d SL"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Weapon overview"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Upgrades    %d / %d"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Gen %d"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Datalink fitted    −200 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "No purchase. Check the TSF and balance."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Chaff upgrade unlocked    −200 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "No purchase. Check the airframe, balance and upgrade status."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Four-Blade Link unlocked    −%d GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Cocoon unlocked    −200 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Speed damage unlocked    −200 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Premium active for 50 sorties."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Check your remaining sorties and GE."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "F-47    /    Formation · Command Override Datalink"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Wing AI fight one class higher. Kensei reach peak skill and retain style."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "CP recovery +33.3% per other human pilot, up to +100%."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Only the host spends CP. No stacking or permanent promotions."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Permanent unlock. Free refits, no regular slot used."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Balance %d GE    /    After purchase %d GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Cancel   [Esc]"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Unlock & fit    200 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Chaff upgrade"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Carry 5 chaff loads per sortie. 1 s between shots."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Use the chaff key (default Y). No field refills."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Permanent. Cannot be removed. Uses no regular slots."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Unlock    200 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "J-20   /   Four-Blade Link    ·    Solo & co-op"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Trails match the longer reach. Damage per blade and speed are unchanged."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Twin NOE    Stock grip, reach +20%    ·    Q+D / E+A pivot +25%"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Four blades    NOE X stance +20%    ·    Q+D / E+A pivot +40%"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "The back blades follow Alt dashes and special twin-blade moves."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Permanent, no slot required. The host resolves co-op hits."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Unlock    %d GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+#: xinba/NDIV_Research/fleet.json:balance.traits.cocoon.en
+msgid "Cocoon"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Charge after 100, then 200, then every 300 personal kills."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "One charge. No progress while ready. A dodge or block resets the count."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "J-36   /   Speed damage"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Above 700 km/h, each full 10 km/h adds 1% to all damage."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Updates every 0.5 s. At 900 km/h the bonus is 20%."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Premium account"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "200 GE for 50 sorties. Failed missions also count."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Mission success    Survived 200   Rescued 100   KIA 50 SL"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Premium    Completion ×2    Kill SL +50%    GE unchanged"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "%d sortie left       Balance %d GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "%d sorties left       Balance %d GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Buy for 200 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Active"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Insufficient GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Back   [Esc]"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Patch notes"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Hide until next update    [Space]"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Could not save this preference. Try again."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Reopen these notes from the Player Guide."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Back    [Enter]"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Research    [Enter]"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Player Guide"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Check file"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Locked   [F8]"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Need %d more GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Datalink fitted"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Datalink removed"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Could not load or save this skin. Selection unchanged."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Could not save MK57 settings. Previous selection retained."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Ammo load not saved. Previous setting kept."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Weapon slot fitted   −50 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Check slots, repeat limit and GE."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Save failed. Previous shell retained."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Saved for all 120 mm guns, including inner pylons."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Unlocked for other TSFs."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Unlocked. Equip in the hangar."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Selected"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Original paint restored"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Paint preference not saved"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Slot unlocked and fitted   −50 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "SHADER"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "PLAYER GUIDE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "TSF RESEARCH"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "TSF research"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Ranged"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Melee"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Premium"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Pro %d"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Shader"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "←  Guide"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "←  Back"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Guide · FX"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "SL"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Close  ×"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "← →  Change branch      ↑ ↓  Select weapon      Follow the arrows to unlock with SL. No TSF required."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "← →  Branch     Q / E  Nation     ↑ ↓  Weapon     Base stats on left. Upgrades and affinity on right."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Remaining  %d SL"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "China"
+msgstr ""
+
+#. TSF research, character
+#: scripts/xinba/research/Board.gd
+#: data/two_flight_wing.json:recruitment.origins.jp
+msgid "Japan"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Soviet"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Joint"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Last sortie"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Validation mode. Research is read-only. No legacy import."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Account save failed. Check the account file and backup."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "SL   Soldier 0.2 / Tank 1 / Grappler 2 / Destroyer 5     GE   Fort 1 / Laser 1 / Heavy Laser 5"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Contents"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Read"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Wheel   /   Up and Down"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Page Up   /   Page Down"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Esc  Back     /     F8  Close research"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "SPECIAL VEHICLE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "All 48 prerequisites unlocked"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "5× effective durability. Standard flight performance."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Two 36 mm cannons. Two AIM-54CPPs per side."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Stock rack action · 0.5 s to open."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "%d trait"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "%d traits"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Planned"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Skip"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "In use"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "1st Lt."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Ready"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "JOINT RESEARCH"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "F-CK-1, Lavi and Rafale can be purchased in any order."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "These aircraft do not change progress on any national branch."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Buy F-CK-1, Lavi, Rafale, EF-2000 and M78 in any order."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "No rank gate. F-CK-1 and Lavi cost 300 GE each. Others cost 600 GE, traits included."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "BMPT requires the original 48 TSFs. M78 is optional."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Main line"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Scroll down  ↓"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Branches"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Follow the arrows. Skip dashed cards."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "F-CK-1 and Lavi 300 GE  ·  Others 600 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Independent purchases. No prerequisites."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "MODIFICATIONS"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "+5% per module    /    Max 4 per stat (+20%)    /    This TSF only"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Slots paid"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Equipped"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Fuel"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Speed"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Turn"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Armor"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Fitted"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Use + for free slot"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "New slot    50 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Wing"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Command Override Link"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Wing AI +1 class. Kensei reach peak skill."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "CP regen +33.3% per human teammate, max +100%."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Unlock   200 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Fitted    /    Remove"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Fit for free"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Special   /   Chaff"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "5 chaff loads per sortie. 1 s cooldown."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Default Y. No field refills. Uses no regular slot."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Four-Blade Link"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Solo & co-op   ·   No slot"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Twin hit reach +20%   Four +20%    Q+D / E+A +25% / +40%"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Back blades join Alt dashes and special twin-blade moves."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Unlock   %d GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Special   /   Cocoon"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "100, then 200, then every 300 personal kills."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "No stacking. A dodge or block resets progress."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Special   /   Speed damage"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Above 700 km/h, +1% damage per full 10 km/h."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Permanent, non-removable. No normal slot required."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Special slot"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "No special upgrade"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Unlock a slot to fit a module. Refit for free. Applies on your next sortie."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Airframe traits"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "←  Back to tree"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "TSF total   %d SL"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Starter · No charge"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "%d GE · No extra fees"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Leg HP %.1f"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Safe landing speed"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Braking distance"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Climb acceleration"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Heavy load speed %+.0f pp"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "List price  %d SL"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "+%d SL"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Included in price"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Walk / run"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Takeoff"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Hover / boost"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "NOE / boost"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "HAF / boost"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Turn G / NOE °/s"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Fuel capacity"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Hull HP"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Front resist."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Front EHP"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Side EHP"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Speed km/h"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Stock F-4J"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Unavailable"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Planned nodes cost nothing and are skipped."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Enable this model in MODS and restart."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "%d GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Solo & co-op"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Removed"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "200 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "AI +1  /  Faster CP"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Chaff upgraded"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Chaff   200 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "5 loads per sortie"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "1 s cooldown"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Cocoon unlocked"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Cocoon   200 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "100 / 200 / 300 kills"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "1 auto charge"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Speed damage active"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Special upgrade   200 GE"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Above 700 km/h"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "+1% damage per 10 km/h"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+#: xinba/NDIV_Research/fleet.json:balance.traits.tsa.en
+msgid "TSA"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Flight"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Independent"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Needs"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Requires  %d / %d"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "View traits × %d  ›"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Back to tree"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Modifications"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Original paint"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Performance pack off"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Select aircraft"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Select after returning"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Ready for purchase"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "First Lieutenant rank required"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Longsword skins    /    All free"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Equip the Type 79 in the hangar to use this skin on both hands and racks across all TSFs."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Skin"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Name"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Apply    ›"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Skin preview"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Default"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Preview unavailable"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Hover to preview, click to apply"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Previewing"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Cosmetic only. Reach, damage and attack speed stay the same."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "↑ ↓  Select     Enter  Apply     Esc  Back"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+#: xinba/NDIV_Research/fleet.json:balance.traits.light.en
+msgid "Light"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Balanced"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Ultra"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Shorter dynamic shadows for large battles."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Adapts rendering quality to target 70 FPS."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Extends distant shadows and adds indirect lighting."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Select a preset to enable the shader. Switching it off keeps your preset."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "The shader module is missing or out of date."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "The shader is unavailable with the current renderer or startup options."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Battlefield Shader"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Off"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "On"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Quality preset"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Effects"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "GPU load"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Volumetric rain fog"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Rain adds grey volumetric fog. Balanced and Ultra add wet reflections. Targeting and hit detection are unchanged."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Board.gd
+msgid "Esc  Back to guide     /     F8  Close research"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/CAWS.gd
+msgid "Slugs · 12 + 2 mags · Soldier 1 hit, Tank 2 hits · Model by %s"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Cocoon.gd
+msgid "COCOON   READY   1 / 1"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Foil.gd
+msgid "CHAFF   %d / %d"
+msgstr ""
+
+#. TSF research
+#. Part of a longer text: joined to other words in the game.
+#: scripts/xinba/research/GunFit.gd
+#: scripts/xinba/research/QuadGuns.gd
+msgid "AMWS-21/120"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/GunFit.gd
+#: scripts/xinba/research/QuadGuns.gd
+#: xinba/NDIV_Research/weapons.json:jf120.en
+msgid "JF-120"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/LaunchCue.gd
+msgid "LOCKING"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/LaunchCue.gd
+#: scripts/xinba/research/QuadGuns.gd
+msgid "Phenix"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/LaunchCue.gd
+#: scripts/xinba/research/Shoulder.gd
+#: xinba/data/equipment/racks/xb_bmpt54.json:name
+msgid "AIM-54CPP"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/LaunchCue.gd
+#: scripts/xinba/research/Shoulder.gd
+msgid "TYPE 92"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/LaunchCue.gd
+msgid "MLTMS-18"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/LaunchCue.gd
+#: scripts/xinba/research/LidRack.gd
+msgid "MICRO"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/LaunchCue.gd
+msgid "MSL"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/LaunchCue.gd
+msgid "MISSILES"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Pilot.gd
+msgid "F8   Unlock in Research"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Pilot.gd
+msgid "Dual guns only"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/PodFX.gd
+#: scripts/xinba/research/QuadGuns.gd
+msgid "MOVING"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/PodFX.gd
+msgid "3 ARM"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/PodFX.gd
+msgid "3 OPEN"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/PodFX.gd
+msgid "NO LOCK"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/PodKeys.gd
+#: scripts/xinba/research/WorldFlash.gd
+msgid "EM-99"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/QuadGuns.gd
+msgid "IN"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/QuadGuns.gd
+msgid "MAG"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/QuadGuns.gd
+msgid "RLD"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/QuadGuns.gd
+msgid "CLOSED"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/QuadGuns.gd
+msgid "OPEN"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/RackController.gd
+msgid "GAU-8"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/RackController.gd
+msgid "Type 87-P"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/RackController.gd
+msgid "SALVO: "
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/RecoveryUI.gd
+msgid "WRECK"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/RecoveryUI.gd
+msgid "ENEMY WRECK"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/RecoveryUI.gd
+msgid "RECOVERING AMMO"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "Type 92 · 16-cell"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "Rapid fire"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "Light pod · Short-range support"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "Lock in 0.2 s. Salvo gap 0.3 s."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "10° cone, Laser-class first."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "High cap."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "Light pod · Sustained fire"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "18 missiles per side, up to 6 locks."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "Faster than the Type 92, with a smaller blast."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "Phenix Triple"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "Heavy pod · Area saturation"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "±5° search within 3,000 m."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "Splits in flight into 12 bomblets, each dealing 75 damage."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "AIM-54CPP Quad"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "High speed"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "AIM-54CPP · 4-cell heavy missile pod"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+msgid "R-376M · 6-cell heavy missile pod"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+#, c-format
+msgid "%d missiles across both shoulders  ·  Top speed %d m/s"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/Shoulder.gd
+#, c-format
+msgid "Lock range %s km  ·  Blast radius %s m"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "Artillery"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "AL cover"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "Airdrop"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "Follow"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "Defend"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "10 s · 1 km"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "20 s · once"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "AI diamond"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "AI hold"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "CP"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "Synchronizing"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "Click map to mark  ·  RMB cancel"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "F-47  ·  AI +1"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "CP +"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "Host only"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "Host commands only"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "AL 3 CP  ·  Others 1 CP  ·  120 s cooldown"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "Used"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/TacDisplay.gd
+msgid "CD"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/WingFit.gd
+msgid "Twin 87-P"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/WingFit.gd
+msgid "87-P left  ·  Type-79 right"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/WingFit.gd
+msgid "Type-79 left  ·  87-P right"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/WingFit.gd
+msgid "87-P left"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/WingFit.gd
+msgid "87-P right"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/WingFit.gd
+msgid "Twin Type-79"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/WingFit.gd
+msgid "Bare"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/WingFit.gd
+msgid "AI wingmate"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/WingFit.gd
+msgid "Apply"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/WingFit.gd
+msgid "Hand weapon"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/WingFit.gd
+msgid "Shoulder pylons"
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/research/WingFit.gd
+msgid ""
+"Host research only. AI uses standard rounds.\n"
+"Mission-issued equipment takes priority."
+msgstr ""
+
+#. TSF research
+#: scripts/xinba/xinba_content.gd
+msgid "HIS OWN MOD IS STILL INSTALLED"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.stealth.en
+msgid "Stealth"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.stealth.desc_en
+msgid "Recover 10% fuel on resupply once per wreck. Burn −10%, safe landing speed +15%, ground turn +5%. Enemy missiles need 6 s to lock on."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.g15.en
+msgid "Gen 1.5"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.g15.desc_en
+msgid "NOE boost acceleration +10%, ground and NOE turn +10%, frontal resistance +2 pts, boost heat −5%."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.g25.en
+msgid "Gen 2.5"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.g25.desc_en
+msgid "NOE cruise and boost speed +3%, acceleration +6%, ground and NOE turn +5%, frontal resistance +2 pts, safe landing speed +8%."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.all.en
+msgid "Full thrusters"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.all.desc_en
+msgid "Acceleration +10%, lateral maneuvering and NOE turn +15%, fuel burn −2%, vertical acceleration +8%. Top speed unchanged."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.local.en
+msgid "Theater specialist"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.local.desc_en
+msgid "Fuel capacity +15%, ground turn +10%, flight speed +5%, NOE turn +2%, frontal resistance +10 pts, safe landing speed +10%, melee damage +15%."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.naval.en
+msgid "Carrier-based"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.naval.desc_en
+msgid "Safe landing speed +30%, braking distance −20%, frontal resistance −10 pts."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.light.desc_en
+msgid "Top speed +7%, hull HP and fuel burn −5%, heat gain −2%, frontal resistance −2.5 pts. Heavy load penalty +2 pts."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.mid.desc_en
+msgid "Tank +5%, leg durability +15%."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.heavy.en
+msgid "Heavy"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.heavy.desc_en
+msgid "Top speed and hull HP +20%, ground and NOE turn −5%, burn +10%, fuel capacity +30%, leg HP +25%, frontal resistance +3 pts. Heavy load penalty −2 pts."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.advanced_fcs.en
+msgid "Advanced fire control"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.advanced_fcs.desc_en
+msgid "Auto pylons search and track 20% faster. Extra spread in AUTO is halved."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.eo_pod.en
+msgid "Ballistic computer compatibility"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.eo_pod.desc_en
+msgid "Hand and back gun spread −20%. All weapon damage +10%."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.side.en
+msgid "Side thrusters"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.side.desc_en
+msgid "Lateral maneuvering +15%."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.burst.en
+msgid "ACTV back thruster"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.burst.desc_en
+msgid "Acceleration +20%, top speed +2%, NOE turn +15%. Back mounts unavailable."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.cocoon.desc_en
+msgid "Separate Su-47E and Su-37UB unlocks. Hold MMB 0.5 s to toggle. 300 s per sortie. Active evasion doubles fuel use. Each auto-dodge costs 20 s. Manual stop costs 10 s."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.tsa.desc_en
+msgid "Acceleration and top speed −5%, NOE turn −2%, fuel burn +5%. Heavy load penalty −3 pts."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.contact.desc_en
+msgid "Melee +10%. Arm contact inflicts a knife hit once per BETA per dash. Collision and landing damage −10%."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.contact.en
+msgid "Close combat enhancement"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.carbon_blade.en
+msgid "Integrated carbon blades"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.carbon_blade.desc_en
+msgid "Melee +10%. Arm or leg contact deals one knife hit per BETA per dash. Impact and landing damage −25%."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.ngad.en
+msgid "NGAD Integrated Avionics"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.ngad.desc_en
+msgid "Hand and pylon guns deal 10% more damage with 60% less spread. Dedicated pylon fire control."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.hyper_accelerator.en
+msgid "Hyper Accelerator"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/fleet.json:balance.traits.hyper_accelerator.desc_en
+msgid "Matches J-36 NOE speeds at 1054 km/h in cruise and 1920 km/h with boost. Acceleration and high-altitude speeds stay at Gen 3 values."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:type87v3.en
+msgid "Type 87"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:type87v3.short_en
+msgid "JP · Precision"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:type87v3.role_en
+msgid "JP · Precision  ·  Tier 1"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:type87v3.line_en
+msgid "36 mm   1080 rpm   ·   1.67 DMG   ·   2000 rounds"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:type87v3.trait_en
+#: xinba/NDIV_Research/weapons.json:amws21.trait_en
+msgid "30.1 base DPS, plus a 120 mm barrel."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:amws21.short_en
+msgid "US · General purpose"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:amws21.role_en
+msgid "US · General purpose  ·  Tier 1"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:amws21.line_en
+msgid "36 mm   1050 rpm   ·   1.72 DMG   ·   2000 rounds"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:type82.en
+msgid "Type 82"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:type82.short_en
+msgid "CN · High impact"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:type82.role_en
+msgid "CN · High impact  ·  Tier 1"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:type82.line_en
+msgid "36 mm   900 rpm   ·   2.00 DMG   ·   1700 rounds"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:type82.trait_en
+#: xinba/NDIV_Research/weapons.json:gws9.trait_en
+msgid "30.0 base DPS, plus a 120 mm barrel."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:gws9.en
+msgid "GWS-9"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:gws9.short_en
+msgid "EU · Fast reload"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:gws9.role_en
+msgid "EU · Fast reload  ·  Tier 1"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:gws9.line_en
+msgid "36 mm   1170 rpm   ·   1.54 DMG   ·   1600 rounds"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:j11ac.en
+msgid "J-11 AC"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:j11ac.short_en
+msgid "CN · Improved impact"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:j11ac.role_en
+msgid "CN · Improved impact  ·  Tier 2"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:j11ac.line_en
+msgid "36 mm   954 rpm   ·   2.15 DMG   ·   1700 rounds"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:j11ac.trait_en
+msgid "34.2 base DPS, plus a 120 mm barrel."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:a97.short_en
+msgid "SU · High cyclic rate"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:a97.role_en
+msgid "SU · High cyclic rate  ·  Tier 1"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:a97.line_en
+msgid "36 mm   1350 rpm   ·   1.34 DMG   ·   1900 rounds"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:a97.trait_en
+msgid "30.2 base DPS, plus a 120 mm barrel."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:yf23ac.en
+msgid "XAMWS-24"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:yf23ac.short_en
+msgid "US · Sustained fire"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:yf23ac.role_en
+msgid "US · Sustained fire  ·  Tier 2"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:yf23ac.line_en
+msgid "36 mm   1125 rpm   ·   1.82 DMG   ·   2600 rounds"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:yf23ac.trait_en
+msgid "34.1 base DPS, plus a 120 mm barrel."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:amws120.en
+msgid "AMWS-21/120 Support"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:amws120.short_en
+msgid "US · 120 mm"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:amws120.role_en
+msgid "US · 120 mm support  ·  Tier 3"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:amws120.line_en
+msgid "One hand / pylon   ·   6 × 9 rounds   ·   3 s reload"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:amws120.trait_en
+msgid "120 mm only. AUTO tracks and fires. Resuppliable."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:j36ac.en
+msgid "J-36 AC"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:j36ac.short_en
+msgid "CN · Heavy penetrator"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:j36ac.role_en
+msgid "CN · Heavy penetrator  ·  Tier 3"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:j36ac.line_en
+msgid "36 mm   1008 rpm   ·   2.28 DMG   ·   1700 rounds"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:j36ac.trait_en
+msgid "38.3 base DPS, plus a 120 mm barrel."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:t87s.en
+msgid "Type 87 Support"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:t87s.short_en
+msgid "Support"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:t87s.role_en
+msgid "Standard support cannon"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:t87s.line_en
+msgid "Two-handed standard issue."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:t87s.trait_en
+msgid "High velocity, no secondary barrel."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:amws21s.en
+msgid "AMWS-21 Support"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:amws21s.short_en
+msgid "Dual support"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:amws21s.role_en
+msgid "US support cannon"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:amws21s.line_en
+msgid "Two hands, one gun. No pylons."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:amws21s.trait_en
+msgid "More accurate than the Type 87 Support."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:mk57.en
+msgid "Mk.57"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:mk57.short_en
+msgid "Modular support"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:mk57.role_en
+msgid "Modular support cannon"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:mk57.line_en
+msgid "57 / 105 / 220 mm. Select AUTO or SEMI."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:mk57.trait_en
+msgid "Two points split between charge and casing."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:jf120.short_en
+msgid "Heavy support"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:jf120.role_en
+msgid "TUF heavy support"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:jf120.line_en
+msgid "A two-handed cannon from the JF-17."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:jf120.trait_en
+msgid "36 loaded plus 4 spares, 180 total."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:j36l.short_en
+msgid "Laser"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:j36l.role_en
+msgid "Directed energy"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:j36l.line_en
+msgid "The blue beam pierces enemies in line."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:j36l.trait_en
+msgid "Range 2200 m, blocked by terrain."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:oth1200.en
+msgid "1200 mm OTH"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:oth1200.short_en
+msgid "Blast"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:oth1200.role_en
+msgid "Heavy artillery trial"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:oth1200.line_en
+msgid "210 m blast. 240 at the centre, 120 at 105 m."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:oth1200.trait_en
+msgid "Standard HE. No knee minimum or forced kill."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:rail99.en
+msgid "Type 99 EM"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:rail99.short_en
+msgid "Railgun"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:rail99.role_en
+msgid "Railgun trials"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:rail99.line_en
+msgid "Charge for 2 s, then pierce instantly and fire for 5 s."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:rail99.trait_en
+msgid "Destroys Effect on BETA. Terrain blocks the beam."
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:a97m2b.short_en
+msgid "SU · Rapid fire"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:a97m2b.role_en
+msgid "SU · Rapid fire  ·  Tier 2"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:a97m2b.line_en
+msgid "36 mm   2160 rpm   ·   ~0.9467 DMG   ·   2850 rounds"
+msgstr ""
+
+#. TSF research
+#: xinba/NDIV_Research/weapons.json:a97m2b.trait_en
+msgid "34.08 DPS, 79.17 s per magazine. 120 mm secondary."
+msgstr ""
+
+#. TSF research
+#: xinba/data/equipment/racks/aim54cpp.json:name
+msgid "AIM-54CPP x4"
+msgstr ""
+
+#. TSF research
+#: xinba/data/equipment/racks/aim54cpp.json:about
+msgid "4 per side | 3000 m | 575 m/s"
+msgstr ""
+
+#. TSF research
+#: xinba/data/equipment/racks/mltms18.json:name
+msgid "MLTMS-18 x18"
+msgstr ""
+
+#. TSF research
+#: xinba/data/equipment/racks/mltms18.json:about
+msgid "18 per side | 1000 m | 420 m/s"
+msgstr ""
+
+#. TSF research
+#: xinba/data/equipment/racks/phenix.json:name
+msgid "Phenix x3"
+msgstr ""
+
+#. TSF research
+#: xinba/data/equipment/racks/phenix.json:about
+msgid "3 per side | 3000 m | 510 m/s"
+msgstr ""
+
+#. TSF research
+#: xinba/data/equipment/racks/pod16.json:name
+msgid "Type 92 x16"
+msgstr ""
+
+#. TSF research
+#: xinba/data/equipment/racks/pod16.json:about
+msgid "16 per side | 1000 m | 370 m/s"
+msgstr ""
+
+#. TSF research
+#: xinba/data/equipment/racks/r376m.json:about
+msgid "6 per side | 3000 m | 460 m/s"
+msgstr ""
+
+#. TSF research
+#: xinba/data/equipment/racks/xb_bmpt54.json:about
+msgid "Integral launcher"
+msgstr ""
+
+#. TSF research
+#: xinba/data/equipment/racks/xb_r77.json:about
+msgid "Project100 | 6 per side | 3000 m | 370 m/s"
+msgstr ""
+
+#. TSF research
+#: xinba/mod_assets/ndiv_xinba/caws.json:name
+msgid "CAWS 20×70"
+msgstr ""
+
+#. TSF research
+#: xinba/data/equipment/guns/amws120.json
+msgid "Hand or pylon · 120 mm · 6 × 9"
+msgstr ""
+
+#. TSF research
+#: tools/localisation/make_template.py
+msgid "Europe"
+msgstr ""
+
+#. TSF research
+#: tools/localisation/make_template.py
+msgid "Cluster"
+msgstr ""
+
+#. TSF research
+#: tools/localisation/make_template.py
+msgid "Six-cell"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "NDIV TSF and weapon research    v4.1.7"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Xinba    /    Built into NDIV    /    TSF-NET + F8"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "4.1.7   Windows 0.7.13-alpha"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "4.1.7 R6   AIM-54CPP, R-376M and fixed BMPT missiles now deal 290 base damage, up from 240. OTH remains at 240. Phenix and R-77 are unchanged. Heavy missile target priority. Laser Fort → Heavy Laser → Laser → Artillery → Spitter → Tunneler → Fort → Reaver → Brute → Alpha → Destroyer → Grappler → Tank → nearest other visible target. Range, line of sight, acquisition time and one missile per target are unchanged."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Stock Laser-class defenses can intercept research missiles. Four eligible checks give about 50% cumulative risk for light missiles and 25% for heavy missiles. Each check has about 15.91% or 6.94% probability respectively. Exposure time, masking and shooter availability matter. Type 92, MLTMS-18 and the internal Project100 missiles are light. Phenix, AIM-54CPP, R-376M, integral BMPT missiles and R-77 are heavy. An intercepted Phenix releases no bomblets. Split charges receive no further checks."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Halved previously untuned muzzle flashes and Project100 arm cannon flashes across views. Existing 36 mm tuning and custom effects stay in place. Gun volume retains distance, radio ducking and user settings without the cockpit camera penalty."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Overview"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The pack includes 50 TSFs, 17 TSF guns (13 new and four stock), five interchangeable missile pods, nine melee skins and the CAWS sidearm. Stock 0.7.10 account balances and purchases carry over. Use matching game and pack versions in co-op. K21 and XG-70D remain separate. The shader is included. Go to F8 → Guide · FX → Shader to choose Light, Balanced (default), Ultra or Off. Alt+F7 toggles the effects. Each co-op player can choose a local preset. Rainfall controls volumetric fog. Balanced and Ultra add wet surface reflections. The shader requires Forward+ and is disabled in VR."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "F8 gets a tactical palette. The research tree keeps its layout and controls. TSF previews use stock paint."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Special upgrades   /   J-20 and F-47"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Research the airframe, select it in F8 and open its upgrades. Four-Blade Link and Command Override Datalink each cost 200 GE to unlock permanently. Neither uses a regular slot."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Equip a long sword in each hand on the J-20. Add two rear swords for the four-blade stance. Twin NOE cruise keeps the stock grip and trails with 20% extra hit reach. Four swords gain 20% reach in NOE flight. Q+D / E+A pivot slashes gain 25% with two blades or 40% with four. These bonuses do not stack. The mounts swing with the back blades during Alt dashes and twin-blade combos. The host resolves the extra contacts in co-op."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The F-47 includes NGAD Integrated Avionics and a dedicated PINTLE AUTO profile (default key 3). It scans every 0.1 s and turns at 240°/s. Automatic fire adds 0.001 radians of spread. Closing Tank- and Grappler-class units score higher within 300 m. Laser-class units firing at you gain 200 priority points. Hand and pylon guns gain 10% damage and 60% less spread, including automatic fire. The bonus excludes missiles and melee."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The datalink equips on purchase. Remove or refit it for free. While a human flies an equipped F-47, allied AI wingmen gain one temporary skill rank. Kensei pilots gain an additional boost. Losing the link restores their previous skills. Roster ranks and experience stay intact."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The host or a client can provide the link. Multiple links do not stack. Only the host issues orders. With 0, 1, 2 or 3+ other humans, one command point takes about 300, 225, 180 or 150 seconds. Changes preserve recharge progress."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Tactical map and squad"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Hold Tab to open the map. Release to close it. Keep flying with the keyboard while the mouse controls the map. Scroll to zoom, left-click to pick an order and its target, or right-click to cancel targeting. Esc cancels a pending order or closes the map if no order is selected."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "In solo play or as host, pick an order at the bottom of the map and click a location. Artillery and AL coverage arrive in 10 seconds. An airdrop arrives in 20 seconds and is available once per sortie. Map drops replace radio requests. Scripted deliveries still run."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Follow recalls AI wingmen immediately. For Defend, click the destination after selecting the order. Before launch, click an AI wingman's TSF on the mission board to choose an airframe the host has unlocked. Custom AI loadouts allow only unlocked stock guns and stock pylon combinations. Mission gear and fixed armament take priority."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The team starts with two command points and recovers one every five minutes. AL cover costs three points. Each other order costs one. Each has a two-minute cooldown. Everyone sees points, cooldowns and marked zones. Artillery kills give no personal credit."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Full and fragmented AL clouds and map AL coverage now spread out in dark clouds after the airburst. Stock laser interference still applies. You can still be hit inside a cloud. Press Y for chaff. The T50-1 chaff upgrade allows five releases per sortie, one second apart. Supplies do not refill chaff."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Each airdrop crate holds one missile supply unit, each convoy two and each forward command post six. The team shares these reserves for the sortie. A refill costs one unit for light missiles (Type 92, MLTMS-18) or two for heavy missiles (Phenix, AIM-54CPP, R-376M). Crates cannot pool units and only refill light racks. Missile refills use no gun magazines. Project100 cannot reload its built-in missiles in the field."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Research Type 92 (1,300 SL), MLTMS-18 (1,850 SL), Phenix Triple (2,400 SL), AIM-54CPP Quad (2,950 SL) and R-376M Six-cell (3,500 SL) in that order. Existing purchases carry over."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Research F-15 ACTV after F-15E for 6,250 SL. This heavy TSF carries two hand guns and shoulder missiles. Twin NOE engines occupy the back mounts. F-47 follows YF-23 for 10,000 SL and requires ACE. This fourth-generation TSF has Medium, Theater specialist, Stealth, Close combat enhancement, Full thrusters and NGAD Integrated Avionics."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Updated models or attachment points for the US F-15, F-15E, F-22A, US F-4, YF-23 and MiG-29. Both Eagles share the revised model and retain separate mounts and performance profiles."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "On the MiG-29 and F-47, rear guns swing forward while shoulder missile pods are fitted. Your saved sweep preference stays intact. The MiG-29, F-47 and F-15 ACTV have exhaust plumes fitted to their respective nozzles."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Dropping a heavy gun removes its penalty. Pick up compatible, unlocked weapons with a free hand. Personal reports reconcile missing GE once per sortie."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Weapons and pylons"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Shiranui P3 now uses four high pylons by default, all visible from the cockpit. Press T to deploy. In manual forward fire, left and right click fire the three guns on the corresponding side. Press both for all six. Press 3 for AUTO and set each mount's automatic calibre in the stock OS. Soviet TSFs get dedicated racks and deployment animations."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Research AMWS-21/120 after XAMWS-24 for 1,250 SL. Use it in one hand, on a standard pylon or on a P3 inner pylon. It fires only 120 mm rounds and follows the F8 AP, HE or CAN selection. It has six rounds, eight spare magazines, a three-second reload and three upgrade slots."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Open F8 → Ranged → Mk.57 → Calibre & ammo. Once researched, you can refit it for free. Calibre and round type are independent of each other and use no generic slots. The 57 / 105 / 220 mm options hold 90 / 46 / 20 rounds per magazine. All three fire at 120 rounds per minute. Tap for accuracy. Sustained fire increases spread."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Charge and shell strength share exactly two points. Two strength points give AP, which can pass through up to four targets without exploding. One point each gives APHE, which bypasses armour and bursts inside the first target with a 4 m radius. It cannot pass through to the next target. APHE deals 28 / 42 / 83 on impact, enough for 3 / 2 / 1 frontal hits against an 82.5 HP Destroyer. Two charge points give HE. Blast radii for 57 / 105 / 220 mm are 14 / 22 / 48 m respectively."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Standard 120 mm HE now has a 28 m blast radius. Base damage remains 40."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Fixed explosions sometimes missing Fort-class legs and Heavy Lasers. The missile lock ring and search axis follow the weapon sight in third person and in flight. Light missiles take 0.2 s per lock and heavy missiles take 0.4 s."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Research and missions"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The J-8 starts the Chinese line. Existing owners keep the J-8F. The J-8 leads to both the J-8F and J-9. The J-8F leads to the J-10. Own both the J-9 and J-10 to research the JF-17, then the Gen 3 FC-31. The F-CK-1 and Lavi are Gen 2 and cost 300 GE each."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The Su-37UB leads to the Su-47E and then T50-1. The Su-37M2 leads to Project100. Stock A-10 and A-10K share one unlock. Research the A-10C separately. Regular Gen 3 requires 1st Lt. Joint Research has no rank gate. Classified projects require ACE. BMPT requires the original 48 TSFs. M78 is optional. Existing owners regain access after unlocking the F-15 ACTV and F-47 without buying BMPT again."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Cocoon costs 200 GE per aircraft on the Su-37UB and Su-47E and uses no regular slot. Earn 100 personal kills, then 200 after use, then 300 per charge for the rest of the sortie. The red HUD marks one ready charge. Kills while ready do not count. A successful dodge or block spends it. No timer or extra fuel cost. Laser dodges include a roll. Protection lasts until that beam ends. Other beams can still hit."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Testing missions retain the debrief but award no pack SL or GE and consume no premium uses. Regular missions keep their own end conditions and pay once per personal report."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Airframes and equipment"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "T50-1 is a Gen 3 TSF. Requires the Su-47E, Ace pilot class and 9,000 SL. Included traits are Heavy, Stealth, Full thrusters, Side thrusters, Theater specialist, Integrated carbon blades. Original model by Noah. The permanent chaff upgrade costs 200 GE and uses no regular slots. It grants 5 releases per sortie with a 1 s cooldown. Resupply does not refill chaff."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Project100 uses a dual-gun stance. Fire the left cannon with LMB and the right with RMB by default, or press both together. Each arm carries 60 rounds plus 60 in reserve."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Type 92, MLTMS-18 and Project100 MICRO missiles lock in 0.2 s per target. Heavy missiles still take 0.4 s."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Light missiles launch vertically and pitch over. Heavy missiles clear the rail, climb and dive. Phenix splits into 12 charges on descent and retains the wider spread. Each launch plays an ignition sound."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The Type 99 disables double-tap Q/E rolls during charge and discharge. Rolls are available again as soon as the beam stops."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "J-36 base cruise / boost in km/h is 1054 / 1600 at NOE and 1700 / 2000 at altitude. With the six fixed traits, the pairs are 1054 / 1920 and 1700 / 2400. Other handling values use 3.5.1 as the baseline."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Type 99 retains its charge cue. Its firing sound has less background music and peaks at beam onset. Preview all nine blades by hovering or using the arrow keys. Click or press Enter to equip."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "In the co-op briefing room, a READY tag appears above each ready pilot and disappears when they cancel."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The game or mission author determines when a sortie ends. Regular missions pay once per personal debrief. Testing awards no pack currency."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Shiranui P3 manual fire restored. Press T to deploy. LMB fires the three guns on the left, RMB the three on the right. Press both for all six. G switches 36 / 120 mm, 3 toggles AUTO, and 1 and 2 control hand and pylon safeties respectively."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Pilots can buy the CAWS 20×70 (model by delanke stuke) at Commissary → Equipment → Sidearms for 2,000 credits. It carries 12 slugs plus two spare magazines. One hit kills a Soldier and two kill a Tank. On foot, press 5 to draw, left click to fire and R to reload with the default controls."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The hangar shoulder rack labels, rounds per side, range and missile speed follow the F8 language setting. Co-op hits on Forts and Heavy Lasers use the shooter's damage bonuses."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The J-8F moves to Gen 1. The J-10, J-10B, J-11, J-10X, JF-17, Su-37M2, Su-37UB and F-CK-1 move to Gen 2. Gen 2 has no rank gate. Standard Gen 3 needs First Lieutenant. Project100 keeps Gen 3 performance, ACE and its 7,000 SL price."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "F-CK-1 and Lavi cost 300 GE each. Rafale, EF-2000, M78 and BMPT cost 600 GE each. Existing purchases carry over. Light retains its top speed bonus and loses both turn bonuses. The stats panel shows safe vertical landing speed in km/h."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Heavy missiles now pick up distant targets in solo and co-op. Within 3 km and 5° either side of aim, visible Heavy Lasers take priority over Lasers, then Forts, then the nearest enemy. The new lock marker is yellow while preparing and green when ready or firing."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Each pod reduces turning and acceleration by 5% without affecting top speed. Empty pods drop off. Ordinary pods use separate missile supplies. Project100 loses the penalty when its large pods drop. Neither missile type can be resupplied. P3 carries two hand guns and four pylons with no missiles."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "JF-120 carries four spare magazines of 36 rounds by default. Choose three to six. Purchased slots remain available. Fixed missing co-op APFSDS tracers, dropped client Project100 shots and missed splash kill credit on the 1200 mm OTH."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The F-5, A-10 and A-10C branch moves to the right. A-10C supports custom paint. AMWS-21 is black. The larger 97M2B has a revised grip. TSF previews are 30% larger with a closer camera. The R&D bar moves to the lower left in co-op outside the hangar."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Research"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The 3.8.2 balances, research and upgrades are incompatible with the new account. The pack leaves legacy files in place and does not import them."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "F8 and TSF-NET → RESEARCH on the base computer use Kage’s built-in research tree, purchases and wallet. Purchases carry across both screens. Existing 0.7.10 progress stays intact."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "New accounts start with 0 SL and 0 GE. The J-8, US F-4, Type 77 Gekishin and MiG-21 are issued with the Type 87 and Type 87 Support guns."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The J-8 leads to both the J-8F and J-9. The J-8F costs 2250 SL and stays unlocked on existing mod accounts. The J-10 requires the J-8F. Both the J-9 and J-10 unlock research for the JF-17, followed by the FC-31 for 6500 SL."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Gen 1, 2 and 3 base prices are 1,000, 2,500 and 4,000 SL. Gen 2 has no rank gate. Standard Gen 3 requires First Lieutenant. Follow the arrows, then pay the displayed price."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Black question marks indicate classified gear. Reach Ace pilot class to see and research it. Existing purchases carry over. BMPT appears once you own its original 48 prerequisites."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The fifth branch is now Joint Research. F-CK-1, Lavi, Rafale, EF-2000, M78 and BMPT have no rank gate. F-CK-1 and Lavi cost 300 GE each. The other four cost 600 GE each. All traits are included. Buy the first five in any order. BMPT keeps its previous requirements."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Performance"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Research now shows speeds in km/h, separates cruise and boost, and lists turning, acceleration and survival data. Each generation shares a baseline before traits and modules."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "These values are for Gen 1, 2 and 3 before traits and upgrades. The A-10, A-10C and J-36 TSF use their own base stats."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Hull HP and side effective HP are 150 / 200 / 200. Frontal reduction is 25% / 35% / 50%, giving about 200 / 308 / 400 effective HP."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Head HP is 100 / 110 / 110 and back HP is 150 / 110 / 110. Per side, arm HP is 150 / 105 / 110, leg HP is 150 / 100 / 120 and jump unit HP is 150 / 100 / 150."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Ground turn rates are 105 / 135 / 160 degrees per second. NOE yaw is 57 / 70 / 90 degrees per second. Boost generates 20% / 16% / 12% heat per second."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Walk, run, jump cruise and jump acceleration use 100% / 110% / 120% of stock F-4J values. Gen 3 jump boost is 18% faster than cruise before top-speed bonuses."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Gen 3 NOE cruise and boost rose 10% to about 704 and 1,375 km/h. High-altitude boost rose 11% across the three generations to about 1,055 / 1,388 / 1,554 km/h."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Hold Q / E to roll, use E+A or Q+D to half-turn, or double-tap Q or E during NOE flight. Gen 1 keeps the stock rate, Gen 2 rolls 10% faster and Gen 3 rolls 20% faster."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Side travel, fuel costs, cooldowns and sword spins stay unchanged. The J-36 TSF keeps its base roll rate."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Airframes and traits"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "49 of 50 airframes have built-in traits. BMPT has none. Traits apply automatically and use no upgrade slots."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Standard TSFs cost the base price in SL plus the sum of their trait prices. All four starters are free. F-CK-1 and Lavi cost 300 GE each. The other four Joint Research TSFs cost 600 GE each, including all traits. No SL is charged. Existing owners pay nothing extra."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Select a TSF in F8 → TSF research and click View traits. The left panel lists names, prices and effects. The right compares performance with the stock F-4J. All seven traits on the YF-23 and P3 fit on one page in either language."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "250 SL each   ·   Light, Medium, TSA, Close combat enhancement"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "500 SL each   ·   Gen 1.5, Carrier-based, Ballistic computer compatibility, Side thrusters"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "750 SL each   ·   Gen 2.5, Heavy, Advanced fire control, Integrated carbon blades"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "1,000 SL each   ·   Stealth, Full thrusters, Theater specialist, ACTV back thruster"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Generation sets the baseline. Gen 1.5 and Gen 2.5 are upgrade traits. The J-8F is Gen 1 with the Gen 1.5 trait."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The A-10, A-10C and J-36 TSF apply traits on top of their own base stats. Both A-10s have TSA. The A-10C also has Ballistic computer compatibility and Advanced fire control."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Full thrusters count once each on the J-20 and J-36 TSF. Project100 keeps its back weapons and uses Full thrusters."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The MiG-23 is a Gen 1.5 medium at 1,750 SL. The MiG-29OVT is a Gen 2.5 light with full thrusters and close combat enhancement at 4,750 SL. These are improvement traits over Gen 1 and Gen 2 baselines."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The F-14 is a heavy carrier TSF at 5,000 SL. The YF-23 is a medium specialist with stealth and full thrusters at 8,750 SL. Enemy missiles need 6 seconds to lock a stealth TSF. Its own locks are unchanged."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "See F8 for trait details. Bonuses to the same stat and safe landing speed add up. Frontal reduction changes in percentage points. Each TSF has 12 slots for 5% modules, up to four per stat."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The J-36 TSF can buy a permanent speed-based damage bonus in the special upgrade slot for 200 GE. It cannot be removed and uses none of the 12 regular slots."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Once unlocked, the bonus updates every 0.5 s. All attacks gain 1% damage per full 10 km/h above 700 km/h. At 900 km/h the bonus is 20%."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Advanced fire control speeds up AUTO search and tracking by 20% and halves extra AUTO spread. Ballistic computer compatibility replaces the EO pod label. Gun spread is reduced by 20% and all weapons deal 10% more damage. Locking is unchanged."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "NOE turn bonuses are separate. MiG-23, MiG-29OVT, F-14 and YF-23 turn at 62.7, 84, 66.5 and 105.3°/s in NOE. Full thrusters add 15% lateral acceleration and reduce burn by 2%."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Side thrusters add 15% lateral acceleration. ACTV uses the back mounts for 20% more acceleration, 2% more top speed and 15% faster NOE turning. TSA cuts acceleration and top speed by 5% and NOE turning by 2%. Burn rises 5% and heavy load costs 3 points less. Both A-10s use TSA. No TSF currently uses ACTV."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "15 TSFs have Close combat enhancement. Arm contact during a dash deals a knife hit to a BETA. Impact damage and leg damage from high-speed landings drop by 10%."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "11 TSFs have Integrated carbon blades. Both arms and legs can deal the knife hit during a dash. Impact damage and leg damage from high-speed landings drop by 25%."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Both traits add 10% melee damage. A dash can deal only one contact hit per target, even if several limbs hit it."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Free melee skins"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "F8 separates airframes, ranged weapons and melee weapons. Click a skin or use Up / Down and Enter. All TSFs share your selection. Switching costs nothing."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Choose Type 74, Type 77, the original Type 79, BWS, Type 96, BWS-3, R-60, Forcate or the B27 reverse-edge longsword."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "All nine skins are free, with no research required. Equip a Type 79 in the hangar. The skin applies to either hand and the racks. Reach, damage, hit detection and attack speed stay the same."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Ranged and upgrades"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Ranged has four branches. Use Left / Right to switch between dual cannons, heavy guns, special weapons and missiles. Press Q / E for a nation and Up / Down for a weapon. Compare base values on the left with fitted values on the right."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The Chinese Type 82 → J-11 → J-36 line favors damage per hit. The US line runs AMWS-21 → XAMWS-24 → AMWS-21/120 (single barrel). Japan’s Type 87 favors accuracy, Soviet A-97 → 97M2B favors rate of fire and Europe’s GWS-9 reloads quickly."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The Soviet tier 2 97M2B costs 500 SL and has two slots. Its 36 mm gun has 2,850 rounds plus a spare magazine, fires 2,160 rpm and deals about 0.9467 damage per hit. The upper barrel fires 120 mm shells."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "XAMWS-24 carries 2,600 rounds per magazine and Chinese guns carry 1,700. A 36 mm burst starts tight and spreads. At 86° FOV with no bonuses, the J-36 gun reaches about half the reticle radius and A-97 reaches its edge. Each mount tracks spread independently."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Each airframe or weapon slot costs 50 GE. Refit an open slot free for the next sortie. Guns of the same model share upgrades across hands and racks. The one-handed Type 87 has four slots, other dual guns have one to three by tier, and AMWS-21/120 has three. Mk.57 has a separate free refit. Other guns have two slots. Missiles have none."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Cores add 5% damage, feeders add 10% fire rate and calibration cuts spread by 10%. Each stacks twice. Ammo load is free. One fewer magazine gives +5% endurance and +2.5% handling. Each extra reverses that bonus, up to two extras. Set it once below the ammo selector for all guns. The effect applies once per TSF. Missiles and secondary barrels are excluded. Old fits are archived and default to Stock."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Matching a one-handed dual gun to its nation gives a 4% bonus. Joint Research gets 2% with any nation instead. Damage, rate, spread, recoil and reload are calculated per gun. Ammo stays unchanged. Support and heavy guns receive no faction bonus."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Pylons and shells"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Standard pylons accept nine one-handed dual guns, AMWS-21/120, stock pylon guns and swords. Either P3 inner pylon can take a one-handed dual gun or AMWS-21/120, or stay empty. AMWS-21 Support needs both hands. Press G to change barrels, RMB to aim a two-handed gun and Z to zoom."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "F-14 can carry two hand guns, two pylon guns and paired Phenix pods. The HUD shows all four guns and missiles, leaving room for ammo. The inner jump-unit fins now meet the side rails."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The US F-4 has a replacement model. XAMWS-24 proportions and both muzzle positions were corrected around the grip."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The four P3 guns deploy at even intervals and stay together while running. T deploys the racks, 3 toggles AUTO and G changes barrels. Manual forward fire links each hand gun to both pylons on its side."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Both inner guns can sustain 120 mm fire in AUTO. All four use stock fire control, aim independently and follow the F8 shell selection."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Wreck salvage now includes inner 36 mm spare magazines and 120 mm rounds. Every mount draws from the same stock. Unused ammunition stays in the wreck."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Choose AP, HE or CAN for 120 mm in F8 → Ranged. The HUD and all compatible hand, outer, inner, automatic and fixed guns follow the choice. Darts have a visible trail."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The 120 mm HE blast radius is 18 m. Base damage remains 40. Other shells keep their radius. Both cockpit shake and gun recoil are halved for 120 mm."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Fit both shoulder pods as a pair in the hangar. The stock rack binding defaults to Mouse 5 or backtick and can be rebound. Key 3 still controls pylon mode."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Tap for one missile. Hold to acquire separate targets, up to six or the remaining round count. Release to fire one per target, 0.3 s apart. Standard racks use separate missile supplies."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Opening and locking start together. The first launch takes at least 0.5 s. The lids stay open through follow-up shots and for 0.5 s after the last missile, then close over 0.5 s."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Heavy missiles including Phenix search 3 km within 5° either side. They prioritize visible Heavy Lasers, Lasers, Forts and then the nearest enemy. They skip tracked targets and spend no ammo without a target. Standard light pods use stock targeting."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Phenix splits into 12 submunitions, each dealing 75 damage within 42 m. AIM-54CPP and the BMPT’s built-in variant have a 210 m blast radius. R-376M has a 157.5 m radius. Each detonates once on contact. Damage falls from 290 at the centre to 145 at half radius (105 m and 78.75 m respectively), measured to the hit surface. On a direct hit or full coverage, knee hits deal at least 145 damage until the Fort falls. Partial coverage uses normal falloff and affects only parts in range."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The US branch runs F-5 → A-10 → A-10C. The stock A-10 replaces the workshop A-10W at 1,250 SL. The A-10C costs 5,500 SL and wears two-tone US grey with a dark nose."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Both use the stock twin 30 mm rotary controls and damage. The A-10 supports low-speed NOE without boost and carries 7,800 rounds per gun. The A-10C handles the same on the ground, can fly NOE and at altitude, and carries 5,850 per gun."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "BMPT guns and twin launchers are fixed to the hull. A previous purchase is retained and becomes available again when all 48 original prerequisites, including the A-10C, are owned."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Project100 branches from Su-37M2 at 7,000 SL. Model by 异种武御雷. Configuration 3 keeps its silhouette without the dangling belt. The built-in weapons are fixed and cannot be upgraded. Airframe upgrades still work."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Each arm has a fully automatic 120 mm cannon using the F8 shell selection. Each fires at 60 rpm and reloads in 6 s. Each arm carries one loaded 60-round magazine and one spare. That gives 120 rounds per arm and 240 total. Each press of R reloads one side."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Both six-round R-77 pods drop away 0.5 s after the last launch. The same key then fires 32 small missiles per side. Type 92 guidance searches 1 km within 10° of either side. Field resupply restores neither type."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The heavy line runs AMWS-21 Support → Mk.57 → JF-120. The special branch starts with J-36L, whose beam pierces up to 2,200 m."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The 1200 mm OTH holds 5 rounds per magazine with 3 spares and fires every 3.03 s with a 210 m radius. It deals 240 damage at the centre and 120 at 105 m, with no minimum knee damage or forced kills. It and the railgun require both hands, reduce look speed by 30% and halve running and horizontal flight speeds."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The Type 99 railgun charges for 2 s and pierces instantly. The 5 s beam destroys BETA on contact, with 20 checks at 0.25 s intervals. Its reach is 1 km, diameter 51 m. Terrain blocks it. Turn speed drops to 20% during charge and fire."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Start with one loaded and five in reserve. Each ammo load step changes the reserve by one shot. Reloading takes 10 s. Five soft rings shrink along the yellow-white beam, with updated muzzle light, electrical arcs, dust and firing audio."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Rescue and rewards"
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The stock orange diamond marks occupied pods awaiting rescue within 3 km. It follows the pilot after egress and clears after rescue or death. Green tactical map markers remain for occupied pods, pilots and wrecks."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "The research and earnings bar moved down outside the hangar to clear relationship messages. The hangar layout stays the same."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Kills give 0.2 / 1 / 2 / 5 SL for Soldiers, Tanks, Grapplers and Destroyers. Forts, Lasers and Heavy Lasers give 1 / 1 / 5 GE. The full pack carries fractional pay forward and adds survival and rescue rewards after stock payout."
+msgstr ""
+
+#. TSF research guide
+#: xinba/NDIV_Research/NOTICE_EN.txt
+msgid "Successful sorties pay 200 SL for survival, 100 for rescue and 50 for a fallen pilot. Premium costs 200 GE for 50 results, including losses. It doubles completion pay and adds 50% to kill SL. GE is unchanged."
 msgstr ""
 
 #. award, archive
@@ -94393,6 +99015,31 @@ msgstr ""
 #. pool: the cue ball went in
 #: tools/localisation/make_template.py
 msgid "scratch"
+msgstr ""
+
+#. the hangar: an extra pylon arm
+#: tools/localisation/make_template.py
+msgid "Whatever the left pylon carries"
+msgstr ""
+
+#. the hangar: an extra pylon arm
+#: tools/localisation/make_template.py
+msgid "Whatever the right pylon carries"
+msgstr ""
+
+#. the hangar: an extra pylon arm's gun
+#: tools/localisation/make_template.py
+msgid "36 mm, 4,000 rounds"
+msgstr ""
+
+#. the hangar: an extra pylon arm's gun
+#: tools/localisation/make_template.py
+msgid "Armour-piercing, 120 rounds"
+msgstr ""
+
+#. the hangar: an extra pylon arm
+#: tools/localisation/make_template.py
+msgid "Nothing on this arm"
 msgstr ""
 
 #. a server that can't be reached

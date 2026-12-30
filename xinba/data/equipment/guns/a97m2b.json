@@ -60,7 +60,7 @@
     "spares": 1,
     "sway": 0.047,
     "kick": 0.987,
-    "bloom_rounds": 27,
+    "bloom_rounds": 81,
     "bloom": 9.25714286,
     "pellets": 1
   },

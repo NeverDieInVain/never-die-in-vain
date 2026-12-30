@@ -55,5 +55,12 @@ static func fit(m)->void:
 		else:
 			for j in saddle.mesh.get_surface_count():
 				var src=saddle.mesh.surface_get_material(j)
-				if src is BaseMaterial3D:saddle.set_surface_override_material(j,_material(src,colours[1],secondary))
+				if src is BaseMaterial3D:
+					var tone:Color=colours[1]
+					if saddle.mesh is ArrayMesh:
+						match saddle.mesh.surface_get_name(j):
+							"f14_armor":tone=colours[0]
+							"f14_trim":tone=colours[1].lerp(colours[0],.48)
+							"f14_frame":tone=colours[1].darkened(.30)
+					saddle.set_surface_override_material(j,_material(src,tone,secondary))
 		rack.set_meta(STAMP,[id,colours[0],colours[1],mesh_id])

@@ -3,7 +3,7 @@ extends Node
 ## Single-player Type 99 has its own beam timer and reserve. NDIV animates each reload.
 const IDS := {"EM-99":"rail99","1200mm":"oth1200"}
 const RADIUS := 210.0
-const OTH_DAMAGE := preload("res://scripts/xinba/research/HeavyBlast.gd").POWER
+const OTH_DAMAGE := 240.0
 const RAIL_INTERVAL := 0.25
 const RAIL_CHARGE := 2.0
 const RAIL_CUE_DB := 5.72
@@ -157,6 +157,9 @@ func _shoot(_calibre: float) -> void:
 	# Native auxiliary primaries do not change last_slot. Never treat their
 	# ordinary 36 mm rounds as the last hand weapon's special projectile.
 	if guns.get("xb_aux_in_flight")==true:return
+	# A special shot must never consume an earlier same-frame tracer.
+	var previous= guns.get("xb_before_special")
+	if previous!=null and previous>=0 and guns._tracers.size()<=previous:return
 	if mk.intercept(self,_calibre):return
 	if guns.get("xb_primary_120")!=true and not guns._tracers.is_empty() and is_equal_approx(_calibre,1.):
 		var tr:Dictionary=guns._tracers.back()
@@ -226,7 +229,7 @@ func _rail_equip() -> void:
 			continue
 		if rail_stock.has(i) and is_same(g,rail_stock[i].gun) and int(g.mag)==1:continue
 		var fresh:bool=int(g.mag)>1 and g.left==g.mag and g.reload<=0.0
-		var limit:int=RAIL_SPARES+clampi(get_parent().account.data.gun_parts.get("rail99",[]).count("magazine"),0,2)
+		var limit:=maxi(0,RAIL_SPARES+int(get_parent().account.carry_delta("rail99")))
 		g.gs=g.gs.duplicate(true)
 		g.gs.snd_fire="res://xinba/NDIV_Research/rail_trigger.wav"
 		g.gs.mag=1
@@ -257,7 +260,10 @@ func _rail_stock_sync() -> void:
 		rec.loading=g.reload>0.0
 
 func _process(_delta: float) -> void:
-	if is_instance_valid(guns) and guns.has_method("xb_inner_flash"):guns.xb_flash.after_pose()
+	if is_instance_valid(guns) and guns.has_method("xb_inner_flash"):
+		guns.xb_flash.after_pose()
+		guns.xb_world.after_frame()
+		gun_mix._seat(sc)
 	# NDIV restores local hull visibility on the render tick, even after ejection.
 	var recovery=get_parent().recovery
 	if recovery and not recovery.track.local_wreck.is_empty() and is_instance_valid(sc) and recovery.sid==sc.get_instance_id():

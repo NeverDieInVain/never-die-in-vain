@@ -22,7 +22,9 @@ func tick(xp,ed):
 		if ed.adv.get_script().resource_path!="res://scripts/paint_editor.gd":return
 		var brush=Workshop.new(ed)
 		brush.owner_paint=self
+		if ed.tree_exiting.is_connected(ed.adv.leave):ed.tree_exiting.disconnect(ed.adv.leave)
 		ed.adv=brush
+		ed.tree_exiting.connect(brush.leave)
 		if ed.tab=="advanced":ed._show_tab("advanced")
 	apply_model(xp,ed.mech)
 
@@ -83,8 +85,8 @@ func _paint_part(m,id:String,part:String,rows:Array,colors:Array,changes:Array):
 	m.style=old
 	var base:ArrayMesh=mi.mesh
 	if g.is_empty() or base.get_surface_count()!=1 or g.n*3!=base.get_faces().size():return
-	# Workshop meshes may use unregistered colours (role 255). Retain native
-	# brush topology and paint a private, unshared corner array for those too.
+	# Mirror NDIV's restrictions even for paint saved by older versions.
+	# Retain the saved list but never paint over sensors or intakes.
 	var st:=SurfaceTool.new()
 	st.create_from(base,0)
 	st.deindex()
@@ -95,7 +97,7 @@ func _paint_part(m,id:String,part:String,rows:Array,colors:Array,changes:Array):
 	var atlas:=base.resource_name.begins_with("Phase3_")
 	for row in rows:
 		var t:=int(row.get("tri",-1))
-		if t<0 or t>=g.n:continue
+		if t<0 or t>=g.n or g.roles[t]==255:continue
 		var col:Color=colors[row.c]
 		if atlas:col=col.srgb_to_linear()
 		for face in PAINT.area(g,t,row.z):
@@ -121,7 +123,7 @@ func _paint_vehicle(m,k:String,list:Array,colors:Array,changes:Array):
 		var i=int(row.p.trim_prefix("hull"))
 		if i<0 or i>=body.get_child_count():continue
 		var mi=body.get_child(i)
-		if not mi is MeshInstance3D or mi.mesh==null:continue
+		if not mi is MeshInstance3D or not mi.mesh or mi.mesh.get_surface_count()==0:continue
 		var mat=mi.get_active_material(0)
 		if not mat is BaseMaterial3D:continue
 		var own=mat.duplicate()
@@ -345,6 +347,7 @@ class Workshop:
 		for target in hits:
 			var g=TsfPaint.seg(m,target[0])
 			if g.is_empty() or target[1]<0 or target[1]>=g.n:continue
+			if g.roles[target[1]]==255:continue
 			var faces=TsfPaint.area(g,target[1],size)
 			if faces.is_empty():continue
 			var key:int=faces[0]
@@ -365,6 +368,12 @@ class Workshop:
 			return
 		var hit=_ray(p)
 		if hit.is_empty():return
+		if not hit.has("tri"):
+			E._say_note("PAINT GOES ON THE TSF, NOT ITS WEAPONS OR HANDS")
+			return
+		if _mod()!="bmpt" and int(hit.get("role",255))==255:
+			E._say_note("LIGHTS AND INTAKES DON'T TAKE PAINT")
+			return
 		var result=_brushed(_list().duplicate(true),hit.part,hit.tri)
 		if result==_list() or result.size()>120:return
 		_remember()
@@ -377,11 +386,12 @@ class Workshop:
 			super._pick_up(p)
 			return
 		var hit=_ray(p)
-		if hit.is_empty():return
+		if not hit.has("tri"):return
 		if k=="bmpt":
 			for r in _list():
 				if r.p==hit.part:take(r.c)
 			return
+		if int(hit.get("role",255))==255:return
 		var m=E.mech
 		var st=m.style
 		m.custom=""
@@ -455,10 +465,14 @@ class Workshop:
 		var near:=INF
 		for i in body.get_child_count():
 			var mi=body.get_child(i)
-			if not mi is MeshInstance3D or mi.mesh==null:continue
+			# Missile sockets are also children of the rigid hull. They have
+			# no surface and must never become part of its paint selection.
+			if not mi is MeshInstance3D or not mi.mesh or not mi.is_visible_in_tree():continue
 			if not _vehicle_mesh.has(i):
+				var faces:PackedVector3Array=mi.mesh.get_faces()
+				if faces.is_empty() or faces.size()%3:continue
 				var tri:=TriangleMesh.new()
-				tri.create_from_faces(mi.mesh.get_faces())
+				tri.create_from_faces(faces)
 				_vehicle_mesh[i]=tri
 			var at=_vehicle_mesh[i].intersect_ray(mi.to_local(a),mi.global_basis.inverse()*dir)
 			if not at is Dictionary or at.is_empty():continue

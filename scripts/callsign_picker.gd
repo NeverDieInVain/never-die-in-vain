@@ -2,7 +2,7 @@ class_name CallsignPicker
 extends VBoxContainer
 ## The callsign chooser (docs/player_callsigns.md), used by the lounge's enlist step and the main
 ## menu's PILOTS page.
-##   a sortie pilot         (whole = true):  the whole pool (data/pilot_pool.json, 273), filterable by style and
+##   a sortie pilot         (whole = true):  the whole pool (data/pilot_pool.json, 274), filterable by style and
 ##                                           searchable
 ##   the campaign character (whole = false): the curated picks, data/player_callsigns.json, under their headings
 ## Either way: RANDOM, and a box to type your own (a CUSTOM callsign: shown everywhere as text, but

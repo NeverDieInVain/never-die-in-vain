@@ -3,12 +3,12 @@ extends RefCounted
 const MK=preload("res://scripts/xinba/research/Mk57.gd")
 const ATTR := ["endurance","speed","turn","armor"]
 const COST := 50
-const OPTIONS := ["damage","cadence","accuracy","magazine"]
+const OPTIONS := ["damage","cadence","accuracy"]
 const PREMIUM_PRICE := 200
 const PREMIUM_RUNS := 50
 const FINISH_SL := {"lost":50,"rescued":100,"alive":200}
 const MAX_SLOTS := 12
-var data := {"version":2,"air_slots":{},"gun_slots":{},"gun_parts":{},"silver":0,"gold":0,"owned":{},"parts":{},"last":{},"count":0,"en":false}
+var data := {"version":2,"air_slots":{},"gun_slots":{},"gun_parts":{},"carry_delta":0,"silver":0,"gold":0,"owned":{},"parts":{},"last":{},"count":0,"en":false}
 var fleet: Dictionary
 var entries: Dictionary = {}
 var parent: Dictionary = {}
@@ -84,7 +84,7 @@ func _valid(d: Variant) -> bool:
 		var choices:Variant=d.gun_parts[id]
 		if not choices is Array or choices.size()>d.gun_slots.get(id,0):return false
 		for attr in choices:
-			if not attr in OPTIONS or choices.count(attr)>2:return false
+			if (attr!="magazine" and attr not in OPTIONS) or choices.count(attr)>2:return false
 	return true
 
 # Companion data shares the account save transaction with the game's ledger.
@@ -189,11 +189,7 @@ func bind_native(owner:Node, folder:String)->bool:
 		if legacy and not cur.owned.has("j8f"):
 			pilots.grant_unlock(_tech("j8f","tsf"))
 			_pull(cur)
-	# Older saves could use both sockets for spare magazines. Keep the
-	# purchased capacity and return just the invalid duplicate to an empty slot.
-	if cur.gun_parts.get("jf120",[]).count("magazine")>1:
-		cur.gun_parts.jf120.remove_at(cur.gun_parts.jf120.rfind("magazine"))
-	# Never invalidate an older account due to an unusable new fit.
+	_migrate_carry(cur)
 	data=cur
 	native=true
 	issue=""
@@ -380,8 +376,41 @@ func part(k: String, attr: String, action: String) -> bool:
 	next.parts[k][attr]=[on,on]
 	return _commit(next)
 
-func upgrade_limit(id:String,attr:String)->int:
-	return 1 if id=="jf120" and attr=="magazine" else 2
+# Signed adjustments to stock reserves. Never treat a shoulder pod as a gun.
+func carry_supported(id:String)->bool:
+	return gun_defs.has(id) and gun_defs[id].has("stats") and gun_defs[id].has("slots") and not gun_defs[id].get("pod",false) and not tech_ids.get("racks",{}).has(id)
+
+func _carry_valid(v:Variant)->bool:
+	return (v is int or v is float) and is_finite(v) and v>=-1 and v<=2 and v==floor(v)
+
+func _migrate_carry(cur:Dictionary)->void:
+	# Archive the previous fits in the account copy only. The first normal
+	# save persists the archive. Never infer a global load from a single gun.
+	if not _carry_valid(cur.get("carry_delta")):cur.carry_delta=0
+	for id in cur.gun_parts:
+		var parts:Array=cur.gun_parts[id]
+		var extras:=parts.count("magazine")
+		if extras==0:continue
+		if not cur.get("legacy_magazine_fits") is Dictionary:cur.legacy_magazine_fits={}
+		if not cur.legacy_magazine_fits.has(id):cur.legacy_magazine_fits[id]=parts.duplicate()
+		for i in extras:parts.erase("magazine")
+
+func carry_level()->int:
+	var value:Variant=data.get("carry_delta",0)
+	return int(value) if _carry_valid(value) else 0
+
+func carry_delta(id:String)->int:
+	return carry_level() if carry_supported(id) else 0
+
+func set_carry(delta:int)->bool:
+	if read_only or not native or issue!="" or not _carry_valid(delta):return false
+	if delta==carry_level():return true
+	var next:=data.duplicate(true)
+	next.carry_delta=delta
+	return _commit(next)
+
+func upgrade_limit(_id:String,attr:String)->int:
+	return 2 if attr in OPTIONS else 0
 
 func gun_upgrade(id:String, attr:String, action:String)->bool:
 	if id=="mk57":return false

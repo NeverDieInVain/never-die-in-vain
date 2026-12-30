@@ -67,7 +67,7 @@ func after(rack,_k:int,ok:bool)->void:
 				if prop.usage&PROPERTY_USAGE_SCRIPT_VARIABLE:
 					individual.set(prop.name,p.pk.get(prop.name))
 			if rack.id in PAYLOAD.IDS:
-				individual.radius=PAYLOAD.RADIUS
+				individual.radius=PAYLOAD.radius_for(rack.id)
 				individual.damage=PAYLOAD.POWER
 				# One stock burst. Do not create an inner explosion.
 				individual.falloff=0.
@@ -75,6 +75,7 @@ func after(rack,_k:int,ok:bool)->void:
 			individual.turn=0.
 			individual.accel=0.
 			p.pk=individual
+			preload("res://scripts/xinba/research/BeamContact.gd").xb_tag_missile(p,str(rack.id))
 			var rec:={"p":p,"id":rack.id,"mid":p.mid,"d":axis,"speed":48.,"age":0.,"phase":0.}
 			if not contact_target.is_empty():
 				rec.contact=contact_target
@@ -171,6 +172,8 @@ func _guide(sc,a:Dictionary,goal:Vector3,dt:float)->void:
 				end.y=sc.get_node("/root/Terrain").ground(goal)-1.
 		var step:Vector3=end-p.pos
 		if a.id=="phenix" and t>=SPLIT and step.y<0. and p.gone>=p.pk.arm:
+			# The stock centre charge is now one of twelve children.
+			p.set_meta(&"xb_intercept_rate",0.0)
 			_split(sc,p,goal)
 			a.separated=packs.back()
 			flight_skin.retire(a)

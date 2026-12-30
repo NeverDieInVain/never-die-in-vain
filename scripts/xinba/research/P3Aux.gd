@@ -14,6 +14,12 @@ func tick(dt:float,held:Array,live:bool)->void:
 	if not xb_bound:
 		super.tick(dt,held,live)
 		return
+	# The bay replaces the actor on a render frame. Until Weapons binds
+	# the new AuxPylons, even the native stowed pose touches the old nodes.
+	if not is_instance_valid(model) or model.is_queued_for_deletion() or not model.is_inside_tree():
+		return
+	if not is_instance_valid(w) or not is_instance_valid(w.model) or w.model!=model or not is_same(arms,model.style_state.get("aux")):
+		return
 	w.aux_mode="auto" if w.pintle_auto else "fwd"
 	if not w.xb_inner(0) and not w.xb_inner(1):
 		super.tick(dt,held,live)

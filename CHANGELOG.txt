@@ -3,7 +3,7 @@ NEVER DIE IN VAIN: CHANGELOG
 0.8.0
 -----
 New
-- Xinba's mod is built in: 45 more TSFs, 13 guns, missile racks, tactical orders and a
+- Xinba's mod (4.1.7) is built in: 46 more TSFs, 13 guns, missile racks, tactical orders and a
   research tree (F8 in the hangar). It's on by default. While it's on, the F-15J, Type-94,
   A-10 and AMWS-21 have to be researched too. To turn it off, use SETTINGS > MOD SETTINGS >
   XINBA'S TECH TREE, then restart. In multiplayer everyone needs the same setting.
@@ -13,8 +13,10 @@ New
 - If you already play his mod, take it out of your mods folder first, and delete
   override.cfg beside NDIV.exe: it starts the old version. Your research and money carry
   over. RENDERER goes back to its default, so set it again.
-- New callsign: XINBA. Wingmates call it out on the radio, and Kurenai says it when she
-  welcomes you.
+- New callsigns: XINBA and TUNG-TUNG. Wingmates call them out on the radio, and Kurenai says
+  yours when she welcomes you.
+- Col. Kuze now speaks 11 briefing lines that were subtitles only, in HIVE BEACH: HORDE,
+  CULLING OPERATION: THE LINE and DOGFIGHT ARENA.
 
 Updates
 - Updates are small now. If you have 0.7.13, download the update zip and unzip it over
@@ -48,6 +50,24 @@ Swords and BETA
   body and legs far less.
 - Dragged over by Tank-class and then shot clear, your TSF gets back up once nothing is near it,
   as your wingmates' do. With both legs gone it still can't.
+- Breaking off the sword vault with Q+E no longer throws your TSF hundreds of metres up when a
+  Destroyer-class is close.
+- A Destroyer-class no longer runs down an A-10 hovering over it.
+- THE SEAWALL: BETA who lost their target on the beach go back to attacking the wall. They used
+  to stand there for good, and fewer new waves came.
+- THE SEAWALL can be won. The wall now falls only if the BETA break it. Hold the last push for
+  8 minutes, with the time left on your HUD, and the wall has held and you go home.
+  Everyone still behind it counts as safe, in HOLD OUT too.
+- Changing a gun's barrel in the middle of a reload no longer loses the magazine.
+- The Type-65 knife no longer stops your hand letting go of a carried sword.
+
+Flying
+- Switching to NOE from a slow hover no longer drops you back to jump mode before you can pick
+  up speed.
+- Turning or wiggling the mouse in NOE no longer takes you past your TSF's top speed.
+- Ejecting from the top of THE SEAWALL no longer puts your pod inside the concrete.
+- Flying into a power line rips the wires off the pylons and does only light damage. It could
+  take both your legs off before.
 
 Allied TSFs
 - They read the ground better. With a ridge, a building or smoke in the way they jump up for a
@@ -97,6 +117,9 @@ Hive tunnels and BLACK MARROW
 - BLACK MARROW: Tank-class on your hull let go when the Superior dies.
 - Ejected pods and wreckage land on the tunnel's floor, and a sealer breaking open is heard at
   its true distance.
+- In NOE your TSF keeps under the roof far more often, where terrain assist used to climb into
+  the rock.
+- Co-op: BETA no longer wiggle back and forth on a guest's screen.
 - Co-op: if the host dies, their wingmen follow the nearest player still flying. A BETA you
   thought you'd killed no longer bites on unseen, an ejected guest is hunted as an ejected host
   is, and turret kills go to whoever got them.
@@ -109,6 +132,8 @@ Co-op
 - Guests can call supplies near Laser-class, as the host can. If a supply call is refused,
   they're told why.
 - Another player's second sword no longer goes missing from their hand.
+- A guest who skips the carrier landing no longer holds up everyone else.
+- A TSF waiting in the carrier's hangar no longer shows up on the deck for other players.
 - Rearming frames stand where they should for guests in HIVE BEACH: HORDE.
 
 MISSION BUILDER
@@ -155,6 +180,8 @@ Translations
   and more show in your language.
 - BETA names that are also ordinary words (TANK, SOLDIER, DESTROYER) can be translated
   separately. Translators: use the new template.
+- TSF research (F8) can be translated too: about 900 new texts in the template. Its Chinese
+  is Xinba's own.
 - Translators: SETTINGS > GAMEPLAY > TRANSLATION CHECK shows how much of the game your file
   translates, and lists every line with a mistake and why.
 
@@ -165,9 +192,28 @@ Sound, screen and crashes
   a sound device set above 48 kHz.
 - A crowd of BETA at THE SEAWALL, or galloping close by, no longer keeps the screen
   shaking.
+- SETTINGS > AESTHETICS > SWORD SPIN VIEW: in first person, choose whether the view goes round
+  with your TSF in the Q+E sword spin. It stays steady unless you change it, as the spin can
+  make you feel sick.
+- Your own music or the station keeps playing through an orbital drop, instead of two tracks at
+  once.
+- A damaged head sensor's static shows in the zoom window too.
+- First person: a stowed long gun no longer pokes out under your arm, and a sword on the
+  left pylon is reached for with the left hand, not the one holding your shield.
+- The radio no longer says the bombers are coming after they've been, or that the wave has
+  reached the line once the job is done.
+- FIREFLIES no longer gets stuck if you arm the self-destruct just before the ending.
+- Furniture can go where the computer was in your quarters.
+- Base: picking a sortie during an award ceremony no longer puts the wingmates in it in the
+  base twice, once in a hardsuit and once in casual clothes.
+- Fixed a rare fault that could freeze the game for good, mostly while a mission loads.
+- Fixed crashes: a damaged pilot model in the base, and 120 mm pylon guns on the old test TSFs.
 - The game no longer switches your RENDERER after a crash that had nothing to do with it.
 - Crash reports say why the graphics card dropped out on DIRECTX 12, to help track down the
   Intel Arc crashes.
+- The first time you use FSR 2 or TAA, the game stops for a minute or more to prepare its
+  graphics, longer on a slow PC. It looked like a crash. It now tells you first: leave it
+  running and it won't happen again until the next version.
 
 0.7.13
 ------

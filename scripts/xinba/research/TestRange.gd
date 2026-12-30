@@ -39,6 +39,10 @@ func start(scene)->void:
 func observe(scene,force:=false)->bool:
 	if skip:return true
 	if not is_instance_valid(scene):return false
+	# Latch on entry. Leaving the test field can clear the preset before the HUD pays.
+	if not KIT.current.is_empty():
+		skip=true
+		return true
 	var m=scene.get("mission_data")
 	if scene.get("training")!=null:skip=true
 	if not m is Dictionary or m.is_empty():return skip
@@ -46,5 +50,9 @@ func observe(scene,force:=false)->bool:
 	if force or checked!=id:
 		checked=id
 		skip=skip or is_range(m)
+		# Normal custom operations also use debug_flight. Leave those eligible.
+		if not skip and not m.has("game_operation") and scene is Node and scene.is_inside_tree():
+			var game=scene.get_node_or_null("/root/Game")
+			if game!=null and game.get("debug_flight")==true:skip=true
 	return skip
 

@@ -7,6 +7,7 @@ const HELLO := 1
 const READY := 2
 const J20_POSE:=36
 const J20_EDGE:=37
+const J20_CONTACT:=38
 var j20_peers:Dictionary={}
 var j20_enabled:=false
 const START := 3
@@ -385,6 +386,10 @@ func _receive(sender:int,b:PackedByteArray)->void:
 		if verbose:print("COOP active client ",net.my_slot)
 		return
 	if not active or not members.has(slot):return
+	if op==J20_CONTACT:
+		if sender==1 and not net.is_host() and j20_enabled and slot==net.my_slot:
+			host.get_parent().get_node("J20Net").confirm_contact(b.decode_u32(8),b.decode_u32(16))
+		return
 	if op in [J20_POSE,J20_EDGE]:
 		host.get_parent().get_node("J20Net").receive(sender,slot,b)
 		return
@@ -514,6 +519,10 @@ func _accept(slot:int,seq:int,kind:int,hand:int,p:Vector3,v:Vector3)->bool:
 		k=slot*4 # one and only one two-handed channel
 		min_gap=.80*60./MK.RPM
 	else:min_gap=0.62/RATE[kind] if kind!=RAIL else RAIL_TIME+host.RAIL_CHARGE
+	# FARP can replace the gun on the same hand between two shots.
+	# Never let a previous shell start the newly mounted heavy gun's timer.
+	var group:=AP if kind in [AP,HE,CAN] else (MK.REGISTER if MK.on_wire(kind) else kind)
+	k=k*8+group
 	if ticks-float(last.get(k,-90.0))<min_gap:return false
 	if kind==RAIL and beams.has(slot):return false
 	seen[slot]=seq
@@ -534,6 +543,13 @@ func fire()->void:
 	if kind==0:return
 	if kind==AP and ammo.mode=="HE":kind=HE
 	if kind==AP and ammo.mode=="CAN":kind=CAN
+	# In a negotiated game even a rejected heavy shot is not a live
+	# rifle bullet. The accepted request alone produces the damaging round.
+	if kind in [OTH,RAIL]:
+		t.life=0.
+		t.dmg=0.
+		t.pen=0.
+		t.splash=0.
 	var hand:=idx+(2 if w.last_slot=="pintles" else 0)
 	var p:Vector3=t.start
 	var v:Vector3=t.vel
@@ -564,7 +580,7 @@ func fire()->void:
 	# and shot counter. Only the server may retain a live projectile.
 	if kind==AP and net.is_host():
 		if not slug:ammo.native_ap(t)
-		t.dmg=ammo.AP_DAMAGE*gain
+		ammo.arm_ap(host,t,gain)
 		ammo.needle(host,t)
 		t.xb_soil=_ap_ground.bind(net.my_slot,sent,hand,epoch)
 	else:
@@ -602,9 +618,10 @@ func _resolve(slot:int,seq:int,kind:int,hand:int,p:Vector3,v:Vector3,modifiers:D
 			tip=p+dir*clampf(v.length(),500.,1700.)
 			if slot!=net.my_slot:
 				var previous:int=host.guns._tracers.size()
-				host.guns._spawn(p,dir*clampf(v.length(),500.,1700.),ammo.AP_DAMAGE*gain,0.,2.4,true,slot,Color.TRANSPARENT,2.2,1.+bonus,true)
+				host.guns._spawn(p,dir*clampf(v.length(),500.,1700.),ammo.AP_DAMAGE*gain,0.,2.4,true,slot,Color.TRANSPARENT,2.2,ammo.AP_PEN,true)
 				if host.guns._tracers.size()>previous:
 					var slug:Dictionary=host.guns._tracers.back()
+					ammo.arm_ap(host,slug,gain)
 					ammo.needle(host,slug)
 					slug.xb_soil=_ap_ground.bind(slot,seq,hand,epoch)
 		HE,OTH:

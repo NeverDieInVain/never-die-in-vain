@@ -1909,7 +1909,7 @@ func _pose_tail(delta: float, se: float, p: PackedFloat32Array, td: Vector3, psk
 		hq = Hitch.lap2("mdl.hands", hq)
 		MechV3.pose_sheathes(self)  # (the forearm knives: hidden from the hand that holds one)
 		MechV3.pose_rcs(self, delta)  # (its RCS jets: puffs on kicks, blasts, rolls and pivots)
-	elif not style_state.is_empty():
+	elif style_state.has("skel"):  # (t89n's own; any other old style only carries the pylon guns' marks, and posing it closed the game. A player's crash, 120 mm on the TYPE-89 OLD TEST)
 		MechT89N.pose_extra(self)  # (its shoulder blocks and hip guards follow the limbs just posed)
 	if carry_pose != null:
 		carry_pose.last(self)

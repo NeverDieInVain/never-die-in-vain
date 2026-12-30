@@ -775,6 +775,8 @@ func _physics_process(dt: float) -> void:
 	if _world_stop_at >= 0.0 and mission_t >= _world_stop_at:
 		_stopped_tick(dt)
 		return
+	if not _wire_run.is_empty():
+		_wire_run_tick(dt)
 	if not _warp_herd.is_empty():
 		_warp_herd_tick(dt)  # (tests: --warp-herd)
 	if embark.holding():

@@ -393,4 +393,7 @@ class CarrierDeck:
 		if walk and not shaft and feet < CarrierShip.DECK_Y - 2.5 and absf(l.x) < float(hangar[0]) + 2.0 \
 				and l.z > float(hangar[1]) - 2.0 and l.z < float(hangar[2]) + 2.0:
 			top = CarrierShip.HANGAR_Y  # (in the hangar, under the deck)
+		elif not walk and not shaft and feet < CarrierShip.HANGAR_Y + 3.0 and absf(l.x) < 4.0 \
+				and l.z > float(CarrierShip.ELEV_Z[0]) and l.z < float(CarrierShip.ELEV_Z[4]) + CarrierShip.BAY_DZ + 4.0:
+			top = CarrierShip.HANGAR_Y  # (waiting in a bay for its lift: CarrierStart holds it there, but the other PCs were sent it up on the deck, before that; a player 2026-12-27, NDIV-8J)
 		return maxf(xf.origin.y + top, under)

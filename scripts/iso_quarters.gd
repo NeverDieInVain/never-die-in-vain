@@ -26,7 +26,7 @@ const SidearmT = preload("res://scripts/sidearm.gd")  # (the EQUIPMENT tab's SID
 const ITEMS := "res://assets/lounge/bedroom/items/%s.glb"
 const MEMORIAL := "res://assets/iso/props/memorial.glb"
 const SNAP := 0.25
-const DOOR_KEEP := 1.1  # m in from the west wall, the doorway's z span: kept clear
+const DOOR_KEEP := 1.1  # m in from the south wall, the doorway's x span: kept clear
 const WALL_DIR := "res://assets/lounge/hub_bedroom/"  # (the wall's pictures: items/<id>.png pieces, posters/<id>.png)
 const WALL_X := [0.95, 2.15, 4.6, 5.45]  # m along the back wall: the four places (the lamp's at 3.4)
 const WALL_Y := 1.6
@@ -722,7 +722,7 @@ func _fits(n: Node3D) -> bool:
 	var fp: Rect2 = L.prop_foot(n)
 	if not room.encloses(fp):
 		return false
-	var door := Rect2(ir.position.x, ir.position.z + 1.0, DOOR_KEEP, 2.0)
+	var door := Rect2(ir.position.x + 1.0, ir.position.z + float(sz[1]) - DOOR_KEEP, 2.0, DOOR_KEEP)
 	if fp.intersects(door):
 		return false
 	for m in ir.props:

@@ -20,7 +20,8 @@ eating and levelling it (if destroyers)"):
   THE LAUNCH (the tubes) -> THE WALL: LANDFALL (the Destroyer-class ram) and THE SIEGE (the waves build; one Fort-class
   mid-way when two or more are rolled) -> THE DIVERT (SHIDEN holds the wall, TAKA lands on the lift pad and goes through
   the frames: "frame_all"; a lull) -> BACK OUT -> THE SURGE (the waves at their worst, the rest of the Fort-class, the
-  first carrying the Laser-class, the Heavy Laser-class let loose; the wall breached by ~5 min at the latest) ->
+  first carrying the Laser-class, the Heavy Laser-class let loose; 8 min) -> the wall still up: THE WALL HELD, and home;
+  the wall broken through by the BETA (never by force):
   THE BREACH (the BETA pour through the hole into Shiomi: SeawallSite.pour; the Destroyer-class level it: EvacPressure's
   raze; the rest kill and feed on the crowds) -> THE WITHDRAWAL (a last minute for the convoys, then south) -> RTB.
 The convoys run down the expressway the whole time (Evac's road evacuation): the score is who got out.
@@ -282,7 +283,7 @@ def grade(g):
 
 sortie = {
     "_doc": "THE SEAWALL (docs/missions/seawall_design.md): hold the wall over Shiomi while its people go south down the expressway; "
-            "it always falls. Built on REFUGEE EXTRACTION (\"base\": its evacuation, story and lines). Written by tools/sortie/gen_seawall.py: edit that and re-run it.",
+            "it falls only if the BETA break it. Built on REFUGEE EXTRACTION (\"base\": its evacuation, story and lines). Written by tools/sortie/gen_seawall.py: edit that and re-run it.",
     "id": "seawall",
     "base": "refugee",
     "stages": [
@@ -295,7 +296,8 @@ sortie = {
     # (THE HUD, the Developer 2026-11-04: "Only hud markers are for rearming, and then where a wall is being attacked": no
     # flight plan drawn, no Fort-class / Heavy Laser-class marks; SeawallSite marks the wall where it's attacked)
     "story": {"plan_labels": {"@front": "THE WALL", "sw_city": "SHIOMI", "sw_breach": "THE BREACH"}, "flightplan": False, "strain_marks": False,
-              "sortie_park": {"1": [-15.0, 0.0], "2": [-45.0, 0.0], "3": [15.0, 0.0], "4": [45.0, 0.0]},  # (the launch tubes' four bores, 30 m apart)
+              "sortie_park": {"1": [-15.0, 0.0], "2": [-45.0, 0.0], "3": [15.0, 0.0], "4": [45.0, 0.0],
+                              "5": [-15.0, 35.0], "6": [-45.0, 35.0], "7": [15.0, 35.0], "8": [45.0, 35.0]},  # (the launch tubes' four bores, 30 m apart)
               "ceiling_fall": {"group": "lz", "c": [0, -8800], "far": 4000.0, "near": 900.0, "top": 100.0, "low": 30.0}},
     "grades": dict({"order": GRADES, "default": "B"}, **{g: grade(g) for g in GRADES}),
     # THE ROLLED GRADE: hidden, as LASERJAGD's and REFUGEE EXTRACTION's (one shared table).
@@ -324,24 +326,24 @@ sortie = {
             # ("active_cap", the Developer 2026-11-22 "Yes, try that": at most 200 BETA broken off and fighting at once (the game's 320),
             # the rest of each pack pressing behind in its mass till there's room; the last 100 places still kept for those
             # nearest a human (Swarm.HUMAN_RESERVE), so it's the wall's far fights that wait. The frame's cost is the fighters.)
-            "town": {"first": 8.0, "every": 25.0, "waves": 40, "max_alive": 1300, "max_total": 950, "wave_room": 150, "toward": "ring", "active_cap": 200,
+            "town": {"first": 8.0, "every": 25.0, "waves": 40, "max_alive": 1300, "max_total": 700, "wave_room": 150, "toward": "ring", "active_cap": 200,
                      "arrive": [1150.0, 1350.0], "ramp": [0, 1, 0, 1, 6, 1, 2, 2, 6, 2, 2, 3, 6, 2, 3],
                      "every_ramp": [6.0, 8.0, 26.0, 26.0, 25.0, 24.0, 24.0, 23.0, 22.0],
                      "charge": 22.0, "charge_to": 150.0, "stream": STRAYS},
             # THE DIVERT's lull: thin waves SHIDEN and the wall's guns can hold
-            "lull": {"first": 30.0, "every": 75.0, "waves": 4, "max_alive": 500, "max_total": 800, "toward": "ring",
+            "lull": {"first": 30.0, "every": 75.0, "waves": 4, "max_alive": 500, "max_total": 600, "toward": "ring",
                      "arrive": [1150.0, 1350.0], "ramp": [0], "charge": 22.0, "charge_to": 150.0, "stream": STRAYS},
             # THE SURGE: everything at once
             # (active_cap 200 here and in the breach's "city" / "last", as the hold: the whole-mission run 2026-12-05 had 230-400 fighting
             # there, 15-16.5 ms CPU frames, 22-38% of them over 16.7 ms; the packs as big, the rest pressing behind in their masses)
-            "surge": {"active_cap": 200, "first": 6.0, "every": 30.0, "waves": 20, "max_alive": 1100, "max_total": 1150, "wave_room": 150, "toward": "ring", "held_tiers": [4, 5],
+            "surge": {"active_cap": 200, "first": 6.0, "every": 30.0, "waves": 30, "max_alive": 1100, "max_total": 600, "wave_room": 150, "toward": "ring", "held_tiers": [4, 5],
                       "arrive": [1150.0, 1350.0], "ramp": [2, 3, 6, 3, 3, 6, 3, 3, 6, 3], "every_ramp": [30.0, 27.0, 25.0, 23.0, 22.0],
                       "charge": 24.0, "charge_to": 150.0, "stream": STRAYS},
             # THE BREACH: they keep coming up the beach while the first are in the streets
             # (a third of them at the holes, SeawallSite.POUR_FOCUS; the rest along a wide stretch of the standing wall: "focus_wide" of its length either way of the middle)
-            "city": {"active_cap": 200, "first": 6.0, "every": 22.0, "waves": 14, "max_alive": 1100, "max_total": 800, "wave_room": 150, "toward": "ring", "focus_wide": 0.14,
+            "city": {"active_cap": 200, "first": 6.0, "every": 22.0, "waves": 14, "max_alive": 1100, "max_total": 420, "wave_room": 150, "toward": "ring", "focus_wide": 0.14,
                      "arrive": [1150.0, 1350.0], "ramp": [4, 5], "charge": 24.0, "charge_to": 150.0, "stream": dict(STRAYS, strays=[0.25, 0.75])},  # (the Developer's playtest 2026-11-09: "too much happening on teh wall edges")
-            "last": {"active_cap": 200, "first": 5.0, "every": 22.0, "waves": 8, "max_alive": 1100, "max_total": 750, "wave_room": 150, "toward": "ring", "focus_wide": 0.14,
+            "last": {"active_cap": 200, "first": 5.0, "every": 22.0, "waves": 8, "max_alive": 1100, "max_total": 370, "wave_room": 150, "toward": "ring", "focus_wide": 0.14,
                      "arrive": [1150.0, 1350.0], "ramp": [5], "charge": 24.0, "charge_to": 150.0},
         },
     },
@@ -502,6 +504,7 @@ XFADE_S = 2.5  # (Story.MUSIC_XFADE: the hold's track fading out before Siege Pu
 EVAC_EARLY = [[0.0, "evac_start"], [0.0, "evac_alerts", True], [0.2, "evac_cam", "muster", "EVAC CONTROL - SHIOMI", "THE WALL IS FAILING - THE SHELTERS ARE OPENING"],
               [3.0, "urgent", "st_sw_ev_start"], [20.0, "civ_cars", 6], [32.0, "say", "st_sw_cp_hold"]]
 BREACH_S = SIEGE_S + XFADE_S - 60.0  # (THE BREACH, then the last minute: the withdrawal starts as Siege Pulse ends)
+SURGE_S = 480.0  # (THE SURGE's length: the wall still up then has held. The buses can't clear 15,000 in any hold, ~14 % by then: a held wall keeps the rest safe where they are)
 WALL_LOST_CITY = 6  # (THE BREACH ends when this many segments are down, the town's empty, or its time's up)
 town["beats"] = [
     {"id": "town_arrive", "objective": "ON TO THE WALL", "key": "FOLLOW TAKA-1 - LAND ON THE WALKWAY",
@@ -525,11 +528,13 @@ town["beats"] = [
      "until": {"t": 480.0, "breach_to": "town_breach"}, "next": "town_surge"},
     # (THE DIVERT to the lift pad and BACK OUT dropped, the Developer 2026-11-08: the trucks come to the wall instead)
     # THE SURGE: the waves at their worst, the rest of the Fort-class (the first carrying the Laser-class), the Heavy
-    # Laser-class let loose; the wall breached by 5 min at the latest (the weakest segment by the front: "breach_force").
+    # Laser-class let loose. The wall falls only if the BETA bring it down (from 2 min in); still up after SURGE_S and it has
+    # HELD (the Developer 2026-12-29: "Add a held ending. BETA must break it themselves; survive to a set time and you win"; it was
+    # breached by force at 5 min before that). The countdown on the HUD is that set time.
     {"id": "town_surge", "objective": "HOLD THE WALL", "key": "THEY'RE ALL COMING - HOLD",
      "waypoint": FRONT, "no_mark": True, "pilot": "fight",
      "director": "surge", "start": "role:town.wall", "start_heading": FRONT,
-     "lead": plan(FRONT),
+     "lead": plan(FRONT), "timer": SURGE_S,
      # (THE EVACUATION ordered here, the waves at their worst: "evac_start", control's call, the alerts, the cars out)
      # (the wall can go 2 min in: the segments cracked to the floor in THE HOLD went in the surge's first 5 s otherwise)
      "cues": [[0.0, "convoy_call"], [0.0, "ow_hold", False], [0.0, "ow_mode", "hunt"], [120.0, "wall_breakable", True], [0.5, "urgent", "st_sw_cp_surge"], [8.0, "say", "st_sw_01_surge"],
@@ -541,13 +546,19 @@ town["beats"] = [
               [0.0, "fort_go", "", 1, True], [0.0, "fort_keep", 3, 40.0], [20.0, "fort_keep", 4, 35.0], [60.0, "fort_keep", 5, 30.0], [140.0, "fort_keep", 6, 25.0],
               [61.0, "say", "st_sw_cp_fleet_forts"], [120.0, "fleet_aim", "forts", [0, -10000], 5000.0],
               [180.0, "fleet_aim", "forts", [0, -9800], 5000.0], [240.0, "fleet_aim", "forts", [0, -9600], 5000.0],
-              [210.0, "say", "st_sw_bat_out"], [300.0, "breach_force", FRONT],
+              [210.0, "say", "st_sw_bat_out"],
               # (THE EVACUATION ORDERED WHEN THE WALL'S FAILING, the Developer 2026-11-22: "start the evac sooner, when it's looking clear
               # that the defence isn't going well": 0 of 4,800 got out when the order waited for the breach, the shelters 1.2-2.6 km
               # from the square; GPT: 2 segments under 40 %, the convoys' timetable 360 s; armed once the surge's calls are said, 70 s
               # at the latest: armed at 125 s it fired at 130 s and the wall broke 9 s on, 0 saved again)
               [10.0, "evac_when", 2, 0.4, 60.0, EVAC_EARLY]],
-     "until": {"breach_to": "town_breach", "t": 330.0}, "next": "town_breach"},
+     "until": {"breach_to": "town_breach", "t": SURGE_S}, "next": "town_wall_held"},
+    # THE WALL HELD: HOLD OUT's (variant.json "hold"."end"; its own id, so the two never meet), then
+    # the way home without THE WITHDRAWAL or 01's "we still couldn't hold it" (rtb_held). The wall can't go once it's won.
+    {"id": "town_wall_held", "objective": "THE WALL HELD", "key": "SHIOMI IS SAFE - STAND BY",
+     "waypoint": FRONT, "no_mark": True, "pilot": "fight", "start": "role:town.wall", "start_heading": FRONT, "lead": plan(FRONT),
+     "cues": [[0.0, "wall_breakable", False], [0.0, "evac_close", True], [0.0, "hunt_done"], [0.0, "mark_end", "L"], [0.5, "urgent", "st_sw_cp_held"]],
+     "until": {"all_cues": True, "t": 14.0}, "next": "rtb_held"},
     # THE BREACH: they pour through the hole into Shiomi; the Destroyer-class level it as they go, the rest kill and feed
     # on the crowds; the flight down off the wall into the streets to keep them off the people and the road out.
     {"id": "town_breach", "objective": "THEY'RE THROUGH - INTO THE CITY", "key": "KEEP THEM OFF THE PEOPLE",  # (no "follow": Taka-1 may be gone by now, the Developer 2026-11-08 "instructions unclear at this point")
@@ -570,7 +581,7 @@ exit_fb = json.load(open(os.path.join(ROOT, "data", "sorties", "refugee", "exit_
 for k in ("formations", "weight", "threat", "needs", "else", "briefing"):
     exit_fb.pop(k, None)
 exit_fb["about"] = "The wall's lost: hold a last minute for the convoys still on the road, then the withdrawal south down the expressway, Shiomi left to them."
-exit_fb["facts"] = [{"en": "EXIT: THE WALL FALLS. WITHDRAW SOUTH", "ja": "撤収：防潮壁陥落、南へ撤退", "when": "brief"}]
+exit_fb["facts"] = [{"en": "IF THE WALL FALLS, WITHDRAW SOUTH", "ja": "防潮壁陥落時は南へ撤退", "when": "brief"}]
 exit_fb["exit"] = {"mode": "any", "at": "role:town.exit"}
 exit_fb["beats"] = [
     {"id": "exit_wall_last", "objective": "THE CITY IS FALLING - ONE MORE MINUTE", "key": "THE LAST CONVOYS ARE ON THE ROAD",
@@ -602,6 +613,10 @@ rtb_home = {
          "cues": [[0.0, "supply_watch", False], [1.0, "evac_verdict"],
                   ["+1.0", "say", "st_sw_01_grief"], ["+0.5", "winddown", 30.0, 45.0]],
          "until": {"winddown": True, "t": 120.0}, "next": "rtb_end"},
+        {"id": "rtb_held", "objective": "RTB - THE REAR FARP", "key": "FOLLOW TAKA-1", "waypoint": "home", "pilot": "follow",
+         "start": "@prev_exit", "start_heading": "home", "lead": HOME,  # (THE WALL HELD: rtb_home without 01's grief or the evacuation's verdict: the town's safe)
+         "cues": [[0.0, "supply_watch", False], [1.0, "winddown", 30.0, 45.0]],
+         "until": {"winddown": True, "t": 120.0}, "next": "rtb_end"},
         {"id": "rtb_end", "objective": "RTB - THE REAR FARP", "key": "FOLLOW TAKA-1", "waypoint": "home", "pilot": "follow",
          "start": "@prev_exit", "start_heading": "home", "lead": HOME, "cues": [[0.0, "end_sortie", 1.0]]},
         {"id": "rtb_abort", "objective": "WITHDRAW - SHIOMI IS ABANDONED", "key": "FOLLOW TAKA-1 - NOE, HOME", "waypoint": "home", "pilot": "follow",
@@ -625,14 +640,14 @@ template = {
     "board_art": "res://assets/board/seawall.png",  # (its own card art, lore accurate, Lobby report 2026-12-01 #15: "Redo the artwork for each mission": bce2303ce)
     "name_ja": "防潮壁防衛",
     "difficulty": "B", "difficulty_name": "HARD", "simulation": False, "order": 6, "category": "sortie",
-    "_doc": "THE SEAWALL (docs/missions/seawall_design.md): hold the wall over Shiomi while its people go south; it always falls. "
+    "_doc": "THE SEAWALL (docs/missions/seawall_design.md): hold the wall over Shiomi while its people go south; it falls only if the BETA break it. "
             "Its grade is rolled and hidden. Written by tools/sortie/gen_seawall.py.",
     "sortie": "seawall",
     "zone": "seawall", "zones": {"seawall": 1},
     "player_wing": "TAKA",
     "radio_alias": {"cp_down_four": ["cp_down_four_{flight}", "cp_down_four_taka"], "signal_lost_04": ["signal_lost_04_{flight}", "signal_lost_04_taka"], "grief_01a": ["grief_01b"]},
     "description": "The BETA are coming out of the sea at Shiomi's wall. Launch from the mountain, hold the wall as long as it stands, "
-                   "and buy the people on the expressway every minute you can. The wall will fall.",
+                   "and buy the people on the expressway every minute you can. The wall may not hold.",
 }
 
 

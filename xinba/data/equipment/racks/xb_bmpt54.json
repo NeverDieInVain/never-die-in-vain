@@ -38,7 +38,7 @@
     "lock_range": 3000,
     "lock_cone": 5,
     "radius": 60,
-    "damage": 240,
+    "damage": 290,
     "falloff": 0.0,
     "smoke": true
   }

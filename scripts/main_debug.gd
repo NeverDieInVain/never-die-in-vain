@@ -212,6 +212,9 @@ func _parse_args() -> void:
 		elif a.begins_with("--break="):
 			for s in a.substr(8).split(","):
 				_breaks.append(s)  # part[@seconds][:slot]   e.g. l_jump@3  or  legs@4:2
+		elif a.begins_with("--wire-run="):  # (tests: --wire-run=<m/s>[,<m over the lowest wire>]: through the nearest power line, then a look back)
+			var rv := a.substr(11).split(",")
+			_wire_run = [float(rv[0]), float(rv[1]) if rv.size() > 1 else 0.0, -1.0]
 		elif a.begins_with("--warp-herd="):  # (tests: --warp-herd=<s>,<alt m>: then into the densest herd's middle, that high; WARPHERD lines)
 			var wv := a.substr(12).split(",")
 			_warp_herd = PackedFloat64Array([float(wv[0]), float(wv[1]), float(wv[2]) if wv.size() > 2 else 0.0, float(wv[3]) if wv.size() > 3 else 0.0])
@@ -434,6 +437,50 @@ var _pop_n := {}  # what it did -> [how many, the furthest, how many within 400 
 var _pop_t := 0.0
 var _herd_fly := []  # [direction, speed, height, the next line's time]
 var _warp_log_t := 0.0
+
+
+var _wire_run := []
+
+
+## (tests, --wire-run: the power lines, Landmarks.cut_wires): at 8 s 150 m short of the middle of the nearest span with a clear run at it, carried through
+## its wires at that speed, then stood beside its first pylon looking at it; WIRERUN lines: the parts before and after.
+func _wire_run_tick(dt: float) -> void:
+	var lm = props.landmarks
+	if mission_t < 8.0 or lm == null or lm._sp_a.is_empty():
+		return
+	if float(_wire_run[2]) < 0.0:
+		var k := -1
+		for i in lm._sp_a.size():
+			var o: Vector3 = lm._sp_a[i].lerp(lm._sp_b[i], 0.5)
+			var w: Vector3 = lm._sp_b[i] - lm._sp_a[i]
+			var clear := true
+			for q in [-150.0, -100.0, -50.0, 0.0, 40.0, 70.0]:
+				var g: Vector3 = o + Vector3(-w.z, 0, w.x).normalized() * float(q)
+				clear = clear and Terrain.surface(g.x, g.z) < lm._span_y(i, 0.5, false) + float(_wire_run[1]) - 8.0
+			if clear and (k < 0 or lm._sp_a[i].distance_squared_to(player.pos) < lm._sp_a[k].distance_squared_to(player.pos)):
+				k = i
+		if k < 0:
+			return
+		var d: Vector3 = (lm._sp_b[k] - lm._sp_a[k]) * Vector3(1, 0, 1)
+		var at: Vector3 = lm._sp_a[k].lerp(lm._sp_b[k], 0.5)
+		at.y = lm._span_y(k, 0.5, false) + float(_wire_run[1])
+		_wire_run = [_wire_run[0], _wire_run[1], 0.0, at, Vector3(-d.z, 0, d.x).normalized(), -150.0, lm._sp_a[k], d.normalized()]
+		LogBatch.out("WIRERUN span %d of %d, before: %s" % [k, lm._sp_a.size(), _parts_str()])
+	var past := float(_wire_run[5]) < 70.0
+	if past:
+		_wire_run[5] = float(_wire_run[5]) + float(_wire_run[0]) * dt
+		if float(_wire_run[5]) >= 70.0:
+			LogBatch.out("WIRERUN after, at %.2f s: %s" % [mission_t, _parts_str()])
+	var dir: Vector3 = _wire_run[4]
+	player.pos = (_wire_run[3] as Vector3) + dir * float(_wire_run[5])
+	if not past:
+		player.pos = (_wire_run[6] as Vector3) + dir * 95.0 + (_wire_run[7] as Vector3) * 45.0
+		player.pos.y = Terrain.surface(player.pos.x, player.pos.z) + 22.0
+	player.prev_pos = player.pos
+	player.vel = dir * float(_wire_run[0]) if past else Vector3.ZERO
+	var f := dir if past else -dir - (_wire_run[7] as Vector3) * 0.15
+	player.yaw = atan2(-f.x, -f.z)
+	player.yaw_target = player.yaw
 
 
 func _herd_fly_tick(dt: float) -> void:

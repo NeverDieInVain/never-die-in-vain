@@ -645,9 +645,9 @@ BRIEF = {
                    "There are about a thousand BETA on that beach. Not in one mass: spread from the strand to the edge of the plain. This is a pitched battle. Thin them out. You don't have to kill every one, only enough for the landing force to get ashore."),
     "hh_b_frames": ("[measured]", "浜を取れば、陸軍が上がってくる。戦車、砲、そしてFOBの補給フレーム。補給は命令ではない。だが時間があるなら使え。",
                     "Once the beach is ours, the army comes ashore: the tanks, the guns, and the FOB with its reloading frames. Rearming there isn't an order. But if you get the time, use it."),
-    "hh_b_heavy": ("[grim]", "艦隊は沖にいる。ハイヴが艦隊を狙ってきたら、それを止めるのも君たちの仕事だ。西の採掘溝はクレーターの縁まで続いている。覚えておけ。",
+    "hh_b_heavy": ("[grim]", "艦隊は沖にいる。ハイヴが艦隊を狙ってきたら、それを止めるのもお前たちの仕事だ。西の採掘溝はクレーターの縁まで続いている。覚えておけ。",
                    "The fleet will be sitting offshore. If the Hive goes for the ships, stopping it is your job too. The west trench runs all the way up to the crater rim. Remember that."),
-    "hh_b_push": ("[firm]", "最後に、陸軍のドリフトの入口への前進を支援しろ。トンネルから流れてくる連中を抑え、近くの要塞級を潰せ。陸軍が陣地を固めれば、君たちは帰れる。",
+    "hh_b_push": ("[firm]", "最後に、陸軍のドリフトの入口への前進を支援しろ。トンネルから流れてくる連中を抑え、近くの要塞級を潰せ。陸軍が陣地を固めれば、お前たちは帰れる。",
                   "Last, support the army's push to the drift mouth. Keep the streams coming out of the tunnels off them, and kill any Fort-class nearby. Once the army has dug in, you can come home."),
 }
 

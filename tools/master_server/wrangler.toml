@@ -4,7 +4,7 @@ compatibility_date = "2026-11-01"
 
 # The newest release players can download: the game says so when theirs is older. Change it after each upload, then deploy.
 [vars]
-LATEST = "0.7.13-alpha"
+LATEST = "0.8.0-alpha"
 
 [[durable_objects.bindings]]
 name = "REGISTRY"

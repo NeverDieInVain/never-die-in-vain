@@ -24,6 +24,8 @@ func _apply_quality() -> void:
 	var win := UiScale.win_px(self)
 	var res: Dictionary = Game.gfx("res")
 	var aa: Dictionary = Game.gfx("aa")
+	if (int(res.get("fsr", 0)) == 2 or bool(aa.get("taa", false))) and preload("res://scripts/shader_notice.gd").hold(self, _building):
+		return  # (the first FSR 2 / TAA stops the game for a minute or more: said first, then this again)
 	var scale := float(res["scale"])
 	var size: Vector2i = res["size"]
 	if scale > 0.0 and win.y > 0:
