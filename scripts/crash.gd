@@ -80,6 +80,10 @@ var gpu_lost := false
 const FIRSTS_MS := 1500  # reading a crashed session's logs for its first errors stops after this long
 const GPU_LOST := ["0x887a0005", "0x887a0006", "0x887a0007", "0x887a0020", "Vulkan device was lost"]
 
+## A file of the game's own that couldn't be read ("" none): the engine's error for it (_capture, any thread) or
+## GameFiles.scene. The main menu says so (Menu.NOTICE_DAMAGED; NDIV-AQ, 2026-12-31).
+var damaged_file := ""
+const DAMAGED := "Can't open encrypted pack-referenced file \""  # (FileAccessPack; only the game's own packs are encrypted)
 var _logger: _CrashLogger
 var _mutex := Mutex.new()
 var _errors: Array[String] = []  # ring
@@ -794,6 +798,8 @@ func _capture(text: String, is_error: bool) -> void:
 		own = first.contains("NDIV: ") and _firsts.engine(first)
 		if is_error and not own:
 			_firsts.error(first, text.get_slice("\n", 1))
+		if damaged_file == "" and first.contains(DAMAGED):
+			damaged_file = first.get_slice("\"", 1)
 	_errors.append(text)
 	if _errors.size() > RING:
 		_errors.pop_front()
@@ -809,6 +815,19 @@ func _capture(text: String, is_error: bool) -> void:
 		_pending_lines.append(text)
 	if is_error:
 		_new_errors += 1
+	_mutex.unlock()
+
+
+## A crash report's session couldn't read one of the game's files: read it again, and _capture hears if it still can't be.
+func _reread_damaged(txt: String) -> void:
+	if txt.contains(DAMAGED):
+		FileAccess.open(txt.get_slice(DAMAGED, 1).get_slice("\"", 0), FileAccess.READ)
+
+
+func note_damaged(path: String) -> void:
+	_mutex.lock()
+	if damaged_file == "":
+		damaged_file = path
 	_mutex.unlock()
 
 
@@ -1109,6 +1128,7 @@ func _check_previous() -> void:
 		elif not FileAccess.file_exists(own):
 			txt += "\n--- Log ---\n(not found)\n"
 		gpu_lost = gpu_lost or GPU_LOST.any(func(t): return txt.contains(t))
+		_reread_damaged(txt)
 		var out := dir.path_join("report_%s.txt" % _stamp())
 		var n := 1
 		while FileAccess.file_exists(out):

@@ -305,7 +305,7 @@ func _skin_mat(tex: String, uv_scale: Vector3, rough: float) -> StandardMaterial
 
 
 func _place(path: String, e: Dictionary) -> Node3D:
-	var n: Node3D = (load(path) as PackedScene).instantiate()
+	var n: Node3D = preload("res://scripts/game_files.gd").model(path)  # (a damaged file: an empty prop, not a crash)
 	var at: Array = e["at"]
 	n.position = Vector3(float(at[0]), float(e.get("y", 0.0)), float(at[1]))
 	n.rotation.y = deg_to_rad(float(e.get("yaw", 0.0)))

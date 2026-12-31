@@ -6835,6 +6835,11 @@ msgstr ""
 
 #. interface
 #: scripts/crash.gd
+msgid "Can't open encrypted pack-referenced file \""
+msgstr ""
+
+#. interface
+#: scripts/crash.gd
 msgid "ERROR"
 msgstr ""
 
@@ -32660,6 +32665,13 @@ msgid ""
 "%s couldn't be loaded.\n"
 "Close the game, start it again and try once more.\n"
 "If it keeps happening, send a report from SETTINGS > LOGS / BUG REPORTS."
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
+msgid ""
+"Some of the game's files are damaged, so parts of the game may be missing or crash.\n"
+"Download the game again and unzip all of it. Your saves are kept."
 msgstr ""
 
 #. interface
