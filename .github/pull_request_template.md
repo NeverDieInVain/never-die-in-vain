@@ -39,4 +39,5 @@ Fixes #
 - [ ] RPCs, lounge messages or guest input follow `docs/architecture/NET_RULES.md`, and `NET_PROTOCOL` is bumped.
 - [ ] A mirrored `swarm.gd` function is changed in `swarm_core.cpp` too, rebuilt and parity-tested.
 - [ ] Added, removed or re-described scripts: `python tools/script_index.py` was run.
+- [ ] New or changed models, textures or sounds: `python tools/assets.py put` was run, and `ASSET_MANIFEST.txt` and the `.import` files are committed.
 - [ ] Third-party content is covered by `PERMISSIONS.md`.

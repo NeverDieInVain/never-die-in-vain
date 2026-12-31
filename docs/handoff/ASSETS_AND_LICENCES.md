@@ -51,7 +51,7 @@ If you get permission for one of these, add the files, take the entry out of `HE
 ## Adding assets
 Record who made it, where it came from and its licence on this page in the same change. If you can't, don't add it.
 
-Binary assets are ignored by git and shipped as zips on the Releases page. To add or change one:
+Binary assets are ignored by git and shipped as zips on the Releases page. [ASSET_SYNC.md](ASSET_SYNC.md) has every command. To add or change one:
 1. Tell the others which model or sound you're working on: two people's changes to one can't be merged.
 2. Put the file in place and open the project in Godot once, so that it gets its `.import` file.
 3. `python tools/assets.py put` lists what you added or changed, asks, uploads it in a new zip and updates `ASSET_MANIFEST.txt`. Name a file or folder after `put` to send only that.

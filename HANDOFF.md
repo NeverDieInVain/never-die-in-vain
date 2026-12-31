@@ -28,6 +28,7 @@ Other people's models, sounds and scripts are here by their permission, and **th
 5. [docs/handoff/STATE_AND_KNOWN_ISSUES.md](docs/handoff/STATE_AND_KNOWN_ISSUES.md): what's unfinished, unproven or broken.
 
 When you need them:
+- [docs/handoff/ASSET_SYNC.md](docs/handoff/ASSET_SYNC.md): downloading and sharing models, textures and sounds, one command each.
 - [docs/architecture/SCRIPT_INDEX.md](docs/architecture/SCRIPT_INDEX.md): every script and what it says it does. Search this first.
 - [docs/handoff/ASSETS_AND_LICENCES.md](docs/handoff/ASSETS_AND_LICENCES.md): whose assets these are, and which aren't in the public repo.
 - [PERMISSIONS.md](PERMISSIONS.md): who let the project use what, and how to take it out if they change their mind.
