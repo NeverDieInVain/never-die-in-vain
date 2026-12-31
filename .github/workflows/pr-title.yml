@@ -1,4 +1,4 @@
-# Its own workflow, so that editing a title doesn't run the Godot job again. main requires this check too.
+# Its own workflow, so that editing a title doesn't run the Godot job again. main and release branches require this check too.
 name: PR title
 
 on:
