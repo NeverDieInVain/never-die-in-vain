@@ -18,7 +18,7 @@ assignees: ''
 ## Steps to reproduce (bugs only)
 
 <!-- Name the mission, operation or debug scene (data/debug_scenes*.json), the build,
-     and solo / co-op host / co-op guest, flat / VR, mods. -->
+     and solo / co-op host / co-op guest, desktop / VR, mods. -->
 
 1.
 2.
