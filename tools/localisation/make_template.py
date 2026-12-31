@@ -220,7 +220,9 @@ CONTEXTS = {("paint_editor", "FACE"): ("paint brush", "How much the brush paints
             ("hud", "%d SOLDIER%s"): ("beta", "The BETA Soldier-class, a monster, not a person. How many are at the hatch."),
             ("tsf_os", "SOLDIER"): ("beta", "The BETA Soldier-class, a monster, not a person."),
             ("os_config", "DESTROYER"): ("beta", "The BETA Destroyer-class, a monster. Not the warship: that's the entry without a context."),
-            ("tsf_os", "DESTROYER"): ("beta", "The BETA Destroyer-class, a monster. Not the warship: that's the entry without a context.")}
+            ("tsf_os", "DESTROYER"): ("beta", "The BETA Destroyer-class, a monster. Not the warship: that's the entry without a context."),
+            ("pvp_match", "DRAW"): ("match result", "A drawn PvP match: a tie. Not drawing a sword (that's the entry without a context)."),
+            ("peep_vend", "PUSH"): ("vending machine", "The flap on a vending machine: push it open. Not an advance (that's the entry without a context).")}
 # Counted texts, "KILL%s" % ("" if n == 1 else "S"): one entry with msgid_plural, so a language has all its own forms. The code
 # stays as it is: Lang knows both English texts on screen and picks the form by the number (the first %d).
 PLURALS = {t: tuple(re.sub(r"(?<=[A-Za-z])%s", e, t).strip(" ") for e in ends) for ends, texts in {
@@ -307,6 +309,7 @@ DATA_RULES = [
     ("data/sorties/*.json", STORY, "mission"),
     ("data/zones/*.json", ["/name", "base.name"], "place name"),
     ("data/radio_lines*.json", ["en", "en_tpl", "label", "sub", "speakers.name"], "radio"),
+    ("data/radio_flight_calls.json", ["en"], "radio"),
     ("data/briefing_lines.json", ["en", "en_tpl", "speaker.name"], "briefing"),
     ("data/pa_lines.json", ["en"], "base PA"), ("data/bed_lines.json", ["en"], "dialogue"),
     ("data/town_voices.json", ["en"], "street voices"),

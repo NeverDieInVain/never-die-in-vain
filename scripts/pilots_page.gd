@@ -103,6 +103,7 @@ func refresh() -> void:
 		(c["tag"] as Label).text = (Lang.t("SLOT %d   FLYING") if on else Lang.t("SLOT %d")) % (i + 1)
 		(c["tag"] as Label).add_theme_color_override("font_color", AMBER if on else DIM)
 		(c["face"] as TextureRect).texture = null if none else PilotPortrait.texture(p.get("look", {}))
+		(c["cs"] as Label).auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED if not none else Node.AUTO_TRANSLATE_MODE_ALWAYS
 		(c["cs"] as Label).text = Lang.t("EMPTY") if none else "\"%s\"" % p.get("callsign", "")
 		(c["cs"] as Label).add_theme_color_override("font_color", Color(DIM, 0.5) if none else CYAN)
 		(c["name"] as Label).text = "" if none else "%s %s" % [p.get("rank", ""), p.get("name", "")]

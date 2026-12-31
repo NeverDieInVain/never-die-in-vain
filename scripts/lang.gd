@@ -56,6 +56,32 @@ static var _dist: RegEx
 static var _paren: RegEx
 static var _dense: RegEx  # letters of the scripts that are written without spaces
 static var _cuts := {}  # a run of them -> where it may be cut
+static var _names := {}  # callsigns (uppercase): they stay as entered when they fill a template
+static var _names_ready := false
+
+
+## A callsign (a player's own, or one from the list): never translated when it fills a template's gap.
+static func keep_name(s: String) -> void:
+	var k := s.strip_edges().to_upper()
+	if k != "":
+		_names[k] = true
+
+
+static func _read_names() -> void:
+	if _names_ready:
+		return
+	_names_ready = true
+	if FileAccess.file_exists("res://data/pilot_pool.json"):
+		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/pilot_pool.json"))
+		if d is Dictionary:
+			for c in d.get("callsigns", []):
+				if c is Dictionary:
+					keep_name(String(c.get("en", "")))
+
+
+static func _kept_name(s: String) -> bool:
+	_read_names()
+	return _names.has(s.strip_edges().to_upper())
 
 
 ## Godot's way in: every Control's and Label3D's text comes through here while a language is on.
@@ -524,7 +550,8 @@ static func _filled(best: Array, got: RegExMatch, depth: int) -> String:
 		var v := got.get_string(i)
 		i += 1
 		if k.ends_with("s") or k.begins_with("{"):
-			v = _find(v, depth + 1) if depth < DEPTH else v
+			if not _kept_name(v):
+				v = _find(v, depth + 1) if depth < DEPTH else v
 		elif n < 0:
 			n = absi(v.to_int())
 		if k.begins_with("{"):

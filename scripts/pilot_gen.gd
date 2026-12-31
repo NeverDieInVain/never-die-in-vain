@@ -1451,9 +1451,11 @@ static func welcome_steps(news: Array) -> Array:
 	var l: Dictionary = _brief_lines.get(id, {})
 	var close: Dictionary = _brief_lines.get("welcome_close_%d" % (2 if many else 1), {})
 	var lead_l: Dictionary = _brief_lines.get("welcome_lead", {})
+	var lead_from_l: Dictionary = _brief_lines.get("welcome_lead_from", {})
 	var clips: Array = ["res://audio/briefing/%s.wav" % id]
 	var ja := String(l.get("ja", ""))
-	var en := String(l.get("en", "")).trim_suffix(".") + ":"
+	var en := Lang.t(String(l.get("en", "")))
+	var stop := "。" if en.ends_with("。") else "."
 	var cards := []
 	var ids := []
 	for i in news.size():
@@ -1464,21 +1466,34 @@ static func welcome_steps(news: Array) -> Array:
 		var nc := name_clip(m)
 		if nc != "":
 			clips.append(nc)
-		ja += "%s。" % (String(m.get("ja", m["callsign"])) if CustomPilots.name_of(m) == "" else display(m))
-		en += " %s." % display(m)
+		var shown := display(m)
+		ja += "%s。" % (String(m.get("ja", m["callsign"])) if CustomPilots.name_of(m) == "" else shown)
+		en = _welcome_join(en, shown + stop)
 		# THE FLIGHT LEAD: a transfer-in veteran is named the new flight lead, right after their name
 		var tr = m.get("transfer")
 		if tr is Dictionary and bool(tr.get("lead", false)):
 			card["lead"] = true
 			clips.append("res://audio/briefing/welcome_lead.wav")
 			ja += String(lead_l.get("ja", "今日から、あなたたちの新しい編隊長よ。"))
-			en += " %s (in from the %s)" % [String(lead_l.get("en", "From today, your new flight lead.")).trim_suffix("."), String(tr.get("from", ""))] + "."
+			en = _welcome_join(en, Lang.t(String(lead_l.get("en", "From today, your new flight lead."))))
+			var from_ja := String(tr.get("from_ja", ""))
+			var from_en := String(tr.get("from", ""))
+			var from := from_ja if Lang.code == "ja" and from_ja != "" else from_en
+			if from != "":
+				ja += String(lead_from_l.get("ja", "%sから転属よ。")) % (from_ja if from_ja != "" else from_en)
+				en = _welcome_join(en, String(Lang.t(String(lead_from_l.get("en", "Transferred in from the %s.")))) % from)
 		cards.append(card)
 	clips.append("res://audio/briefing/welcome_close_%d.wav" % (2 if many else 1))
 	ja += String(close.get("ja", ""))
-	en += " " + String(close.get("en", ""))
-	var title := "NEW PILOT%s  新任紹介" % ("S" if many else "")
+	en = _welcome_join(en, Lang.t(String(close.get("en", ""))))
+	var title := "NEW PILOTS  新任紹介" if many else "NEW PILOT  新任紹介"
 	return [{"line": id, "clips": clips, "ja": ja, "en": en.strip_edges(), "title": title, "welcome": ids, "cards": cards}]
+
+
+static func _welcome_join(a: String, b: String) -> String:
+	if a == "":
+		return b
+	return a + b if a.ends_with("。") or a.ends_with("！") or a.ends_with("？") else a + " " + b
 
 
 # --- which missions use them ---

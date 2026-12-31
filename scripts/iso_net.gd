@@ -181,6 +181,8 @@ func _update_card() -> void:
 				bd = dd
 				best = s
 	_card.visible = best >= 0
+	if best >= 0:
+		_card.offset_top = maxf(60.0, Net.hosting.column_bottom() + 6.0)  # (under the R&D chip and the hosting box)
 	if best < 0 or best == _card_slot:
 		_card_slot = best
 		return

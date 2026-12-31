@@ -117,5 +117,11 @@ The Developer's idea: build radio calls from parts instead of recording every co
 - Names: `node tools/voice/callsigns.mjs clips --needed st_hh_,st_hl_ --voice CF --wing X` (SC too). CF / SC clips and the bodies were levelled afterwards (names -9 dB, bodies -9.5 dB, loudest 40 % of frames): do it again after a re-record.
 - Not converted: the wing's own lines (01-03), SHIDEN's, and THE ALARM (its flight is always Taka).
 
+## Flight names in the subtitles (2026-12-31)
+
+- In a sortie whose FLIGHT CALLSIGN is picked (or Story Mission 2's `flight_pick`), a radio line whose text names `Taka` / `タカ` shows the picked flight's name instead: `Radio._subtitle` translates the line first (the PO key and the audio keep the recorded take), then swaps the player's flight name in. Modular calls (`to: "flight"`) already do this by building the call from the picked name.
+- A line that names a separate unit called Taka sets `"flight_name": false` in its line data (the two `_taka` CP takes); it is left as written. Story missions whose wing is fixed (HOTARU, etc.) never swap.
+- `data/radio_flight_calls.json` is in the template (`make_template.py`), so the name-free bodies CP plays for a picked flight are translated too.
+
 ## The player's RADIO WHEEL (2026-10-22)
 - Key 6: the player's own barks, addressed by the wheel (`to` set at runtime: "flight" or "slot:N"), assembled by `Radio._assemble` in the pilot's voice. Lines in `data/radio_lines_wheel.json` (both voice tools read it). See docs/radio_wheel.md.

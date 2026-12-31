@@ -3650,6 +3650,11 @@ func _fit_panel() -> void:
 	p.position = (p.get_meta("at") as Vector2).min(vs - p.size * k - Vector2(12, 12)).max(Vector2(12, 12))
 
 
+## A screen or the award ceremony has the view: the top right column (Xinba's R&D chip, the hosting box) is put away.
+func corner_taken() -> bool:
+	return is_instance_valid(panel) or has_node("AwardsCeremony")
+
+
 func _close_panel() -> void:
 	if panel != null and not panel is TsfNet:
 		panel.queue_free()
