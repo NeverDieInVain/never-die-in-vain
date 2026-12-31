@@ -103,6 +103,7 @@ func _machine(right: VBoxContainer) -> void:
 	_row(right, "LOW FUEL WARNING", _with([20, 30, 40, 50], y["fuel"]).map(func(n): return ["%d%%" % n, int(y["fuel"]) == n, _set_sys.bind("fuel", n)]))
 	_row(right, "AUTOFIRE'S CAMERA", [["ON", y["cam"], _set_sys.bind("cam", true)], ["OFF", not y["cam"], _set_sys.bind("cam", false)]])
 	_row(right, "HUD BRIGHTNESS", _with([50, 60, 70, 80, 90, 100], y["hud"]).map(func(n): return ["%d%%" % n, int(y["hud"]) == n, _set_sys.bind("hud", n)]))
+	_row(right, "QUICK TURN  (TWO KEYS TOGETHER)", _with([0, 45, 60, 75, 90, 120, 180], y["turn"]).map(func(n): return ["HOLD TO TURN" if n == 0 else "%d°" % n, int(y["turn"]) == n, _set_sys.bind("turn", n)]))
 	_row(right, "FLASHLIGHT IN LOW LIGHT", [["BY KEY ONLY", not y["light"], _set_sys.bind("light", false)], ["COMES ON BY ITSELF", y["light"], _set_sys.bind("light", true)]])
 	if Equipment.wire() != "":  # (the game has no missiles of its own)
 		_row(right, "MISSILES LOCK FIRST  (IN THE ORDER YOU PRESS THEM)", [["THEIR OWN ORDER", (y["locks"] as Array).is_empty(), _set_sys.bind("locks", [])]]

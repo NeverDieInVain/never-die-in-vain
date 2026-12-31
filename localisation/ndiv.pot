@@ -3546,8 +3546,8 @@ msgstr ""
 #: scripts/custom_missions/operation_editor.gd
 #: scripts/custom_missions/operations_page.gd
 #: scripts/quick_menu.gd
+#: scripts/tsf_os.gd
 #: scripts/weapons_order.gd
-#: scripts/xinba/research/LaunchCue.gd
 msgid "HOLD"
 msgstr ""
 
@@ -21070,6 +21070,7 @@ msgstr ""
 
 #. interface
 #: scripts/game.gd
+#: scripts/tsf_os.gd
 msgid "HALF"
 msgstr ""
 
@@ -35524,6 +35525,16 @@ msgstr ""
 
 #. interface
 #: scripts/os_config.gd
+msgid "QUICK TURN  (TWO KEYS TOGETHER)"
+msgstr ""
+
+#. interface
+#: scripts/os_config.gd
+msgid "HOLD TO TURN"
+msgstr ""
+
+#. interface
+#: scripts/os_config.gd
 msgid "FLASHLIGHT IN LOW LIGHT"
 msgstr ""
 
@@ -42623,6 +42634,7 @@ msgstr ""
 
 #. interface
 #: scripts/sortie_hunt.gd
+#: scripts/tsf_os.gd
 msgid "HELD"
 msgstr ""
 
@@ -45807,6 +45819,80 @@ msgstr ""
 msgid "LAMPS"
 msgstr ""
 
+#. interface, mission
+#: scripts/tsf_os.gd
+#: data/missions/training_moves.json:steps.0
+#: data/missions/training_moves.json:briefing.1.slide.cards.0.name
+msgid "PIVOT"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "PIVOTS"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "QUICKTURN"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "ROTATE"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "ROTATION"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "HOLDING"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+#: scripts/tsf_stats.gd
+msgid "TURN"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+#: data/controls_card.json:combos.1.1.title
+msgid "TURNS"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "QUICK"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "DEGREES"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "DEGREE"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "DEG"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "WHILE"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "KEYS"
+msgstr ""
+
 #. interface
 #: scripts/tsf_os.gd
 msgid "PYLON LR FIREMODE BURST"
@@ -45990,6 +46076,21 @@ msgstr ""
 #. interface
 #: scripts/tsf_os.gd
 msgid "HELP MACHINE"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "TURN 75"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "TURN 180"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "TURN HELD"
 msgstr ""
 
 #. interface
@@ -46259,6 +46360,29 @@ msgstr ""
 #. interface
 #: scripts/tsf_os.gd
 msgid "TYPE HELP FOR COMMANDS."
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+#, c-format
+msgid "QUICK TURN:  %s"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "FOR AS LONG AS YOU HOLD IT"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+#, c-format
+msgid "%d DEGREES"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+#, c-format
+msgid "HOW FAR? TURN %d TO 180, OR TURN HELD."
 msgstr ""
 
 #. interface
@@ -46565,6 +46689,11 @@ msgstr ""
 
 #. interface
 #: scripts/tsf_os.gd
+msgid "TURN 75:  HOW FAR THE QUICK TURN GOES.  TURN HELD: WHILE YOU HOLD IT"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
 msgid "LIGHTS ON / OFF:  THE FLASHLIGHT"
 msgstr ""
 
@@ -46715,11 +46844,6 @@ msgstr ""
 #. interface
 #: scripts/tsf_stats.gd
 msgid "LIMBS"
-msgstr ""
-
-#. interface
-#: scripts/tsf_stats.gd
-msgid "TURN"
 msgstr ""
 
 #. interface
@@ -48151,11 +48275,6 @@ msgstr ""
 #. interface
 #: data/controls_card.json:combos.1.0.rows.2.1
 msgid "tap: retro kick"
-msgstr ""
-
-#. interface
-#: data/controls_card.json:combos.1.1.title
-msgid "TURNS"
 msgstr ""
 
 #. interface
@@ -50673,12 +50792,6 @@ msgstr ""
 #. mission
 #: data/missions/training_moves.json:description
 msgid "Optional, any time, alone or with the others in your lobby. Captain Kurenai takes you past the basics: the pivot burn (Q+D / A+E) and the 360 spin (Q+E), the hard dash four ways and straight up and down (Left Alt), cutting the jump units for a freefall and relighting them, NOE high-G kicks, the pivot in NOE to fly on backwards, and then THE BACK SHOT: an armour-faced board on the range, three runs against the clock. Fly past it, snap round and shoot it in the back."
-msgstr ""
-
-#. mission
-#: data/missions/training_moves.json:steps.0
-#: data/missions/training_moves.json:briefing.1.slide.cards.0.name
-msgid "PIVOT"
 msgstr ""
 
 #. mission

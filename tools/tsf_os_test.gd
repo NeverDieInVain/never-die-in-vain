@@ -121,6 +121,16 @@ func _run():
 	ck("lights flibber", os.lamps, true)
 	ck("start pylons saved at once", os.saved()["sys"]["out"], "")
 	os.apply_sys(os.sys_default())
+	# the quick turn
+	for c in [["turn 75", 75], ["quick turn 90 degrees", 90], ["turn 60deg", 60], ["set turn to 45", 45], ["pivot 120", 120], ["turn 5", 15], ["turn 400", 180], ["turn held", 0], ["hold to turn", 0],
+			["turn half", 180], ["pivot hold", 0], ["turn reset", 180]]:
+		os.run(c[0], null)
+		ck("turn: " + c[0], os.sys["turn"], c[1])
+	for l in ["turn", "turn 0", "turn 30 60", "turn held 75", "pivot flibber", "turn autofire on", "turn lights on", "turn zoom 7"]:
+		ck("answers: " + l, (os.run(l, null)["lines"] as Array).size() > 0 or l == "turn autofire on", true)
+		ck("turn unchanged: " + l, os.sys["turn"], 180)
+	ck("turn zoom 7 is the zoom", os.sys["zoom"], 7)
+	os.apply_sys(os.sys_default())
 	# lines it must not guess at: an answer, nothing changed
 	for l in ["pylon auto", "burst", "pylon", "pylon lr", "pylon burst semi", "pylon range", "pylon target", "pylon flibber", "pylon range 0", "pylon firemode",
 			"range 300 400", "pylon priority", "pylon target tanks 120", "pylon priority not tanks", "pylon 120mm 36mm", "pylon 3 semi", "ignore tanks lasers grapplers destroyers soldiers specials", "off", "on"]:
