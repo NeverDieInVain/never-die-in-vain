@@ -64,7 +64,6 @@ func _init(lobby: Object = null) -> void:
 func start(parent: Node, autoplay := true) -> void:
 	music = AudioStreamPlayer.new()
 	music.bus = Game.music_bus()  # (SETTINGS > AUDIO: MUSIC, MUSIC VOLUME)
-	music.volume_db = music_db
 	parent.add_child(music)
 	if rec_only:
 		_gate = 0.0 if area == MUSIC_ROOM else -60.0
@@ -88,6 +87,9 @@ func start(parent: Node, autoplay := true) -> void:
 		pa.bus = _pa_bus()
 		pa.volume_db = -80.0
 		parent.add_child(pa)
+	# The gates on before the record plays: duck() first runs a frame later, after the base has loaded.
+	_ch_gate = 0.0 if MyMusic.on_air("base") == "game" else -60.0
+	music.volume_db = music_db + _gate + _ch_gate
 	# A room's own track loops while you're in that room (the briefing room's never gives way to the
 	# lobby playlist); anywhere else the playlist moves on.
 	music.finished.connect(func():
