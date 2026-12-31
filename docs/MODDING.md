@@ -1504,7 +1504,8 @@ One loading tip in 1000 is an easter egg, picked evenly from `data/easter_egg_ti
 ]}}
 ```
 
-`id` and `text` are required. Without a `heading`, the usual one stays. Use an `id` no other mod is likely to pick: a
+`id` and `text` are required. Without a `heading`, the usual one stays. A `heading` over 60 characters and a `text` over
+200 are cut and end in "...", and line breaks become spaces. Use an `id` no other mod is likely to pick: a
 repeated one changes that egg instead of adding one. `{"id": "taka_4", "__remove": true}` drops an egg. The file is
 not in the multiplayer key, so a player with their own eggs can still join anyone.
 

@@ -51,6 +51,8 @@ const HateMode := preload("res://scripts/hate_mode.gd")
 const TIP_EVERY := 6.0  # (s) a new tip
 const EGGS := "res://data/easter_egg_tips.json"  # the easter egg tips, HATE MODE or not (mods patch in their own)
 const EGG_ODDS := 1000  # one tip in this many is an easter egg, then any of them alike
+const EGG_HEADING_MAX := 60  # (characters: a longer one from a mod is cut)
+const EGG_TEXT_MAX := 200
 const ACCENT := Color(0.45, 0.85, 1.0)
 const FADE := 0.45  # (s) the fade out once the mission draws
 const HOLD_FRAMES := 6  # mission frames under the screen before it fades (the pipeline warm-up's first frames)
@@ -427,6 +429,7 @@ func _init() -> void:
 	var hate := HateMode.on()  # (SETTINGS > AESTHETICS > HATE MODE: comments in the tips' place)
 	_usual_heading = HateMode.HEADING if hate else "PILOT'S NOTE"
 	_heading = _label(_usual_heading, 13, Color(1.0, 0.72, 0.3))
+	_heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # (a mod's own may be long: unwrapped it widens the whole box)
 	box.add_child(_heading)
 	_tip = _label("", 18, Color(0.9, 0.92, 0.95))
 	_tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -561,15 +564,21 @@ func _roll_egg() -> Dictionary:
 	return from.pick_random()
 
 
+## An egg's string on one line, cut to `most` characters ("..." where it was cut).
+static func _fit(s: String, most: int) -> String:
+	s = s.replace("\r", "").replace("\n", " ").strip_edges()
+	return s if s.length() <= most else s.left(most - 3).strip_edges() + "..."
+
+
 ## Put the tip up: now and then an easter egg, else _tip_text(). An egg without a "heading" keeps the usual one.
 ## Eggs and the HATE MODE quotes are never translated.
 func _show_tip() -> void:
 	var egg := _roll_egg()
-	var own := str(egg.get("heading", ""))
+	var own := _fit(str(egg.get("heading", "")), EGG_HEADING_MAX)
 	_heading.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_INHERIT if own == "" else Node.AUTO_TRANSLATE_MODE_DISABLED
 	_heading.text = _usual_heading if own == "" else own
 	_tip.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_INHERIT if egg.is_empty() and _hate_order.is_empty() else Node.AUTO_TRANSLATE_MODE_DISABLED
-	_tip.text = _tip_text() if egg.is_empty() else String(egg["text"])
+	_tip.text = _tip_text() if egg.is_empty() else _fit(egg["text"], EGG_TEXT_MAX)
 
 
 func _next_tip() -> void:

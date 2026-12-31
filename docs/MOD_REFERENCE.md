@@ -2278,8 +2278,8 @@ Example:
 |---|---|---|---|---|
 | `tips` | `array<object>` | required | - | The eggs. |
 | `tips[].id` | `string` | required | - | The egg's name, for patches. |
-| `tips[].text` | `string` | required | - | The line shown. An egg without one is skipped. |
-| `tips[].heading` | `string` | - | - | The heading over it; without one, the usual heading. |
+| `tips[].text` | `string` | required | - | The line shown, cut to 200 characters. An egg without one is skipped. |
+| `tips[].heading` | `string` | - | - | The heading over it, cut to 60 characters; without one, the usual heading. |
 
 ## Research
 

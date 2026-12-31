@@ -12874,7 +12874,7 @@
 					"min": null,
 					"max": null,
 					"enum": null,
-					"meaning": "The line shown. An egg without one is skipped.",
+					"meaning": "The line shown, cut to 200 characters. An egg without one is skipped.",
 					"where": "scripts/loading_screen.gd:_read_eggs"
 				},
 				{
@@ -12885,7 +12885,7 @@
 					"min": null,
 					"max": null,
 					"enum": null,
-					"meaning": "The heading over it; without one, the usual heading.",
+					"meaning": "The heading over it, cut to 60 characters; without one, the usual heading.",
 					"where": "scripts/loading_screen.gd:_read_eggs"
 				}
 			]
