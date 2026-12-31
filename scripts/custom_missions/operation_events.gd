@@ -908,6 +908,8 @@ func _units(with_flight: bool) -> Array:
 			out.append("post:op_" + String(it["id"]))  # (a command post or a defence of your own destroyed: Defences.lost_of)
 		elif with_flight and it["mine"] and it["kind"] in ["fort", "heavy"]:
 			out.append("%s:op_%s" % [it["kind"], it["id"]])  # (killed: OpStrains.killed_of)
+		elif with_flight and it["mine"] and Place.fort_like(ed._place()["add"].get(it["id"], {})):
+			out.append("fort:op_" + String(it["id"]))  # (a Fort-Laser)
 	return out
 
 

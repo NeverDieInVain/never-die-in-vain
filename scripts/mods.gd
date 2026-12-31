@@ -391,6 +391,11 @@ const LOCAL_ONLY := [
 	# prime (Ops.roll_for: the roll's "variant"), so the others fly it without the file. What a mission uses is still keyed by its own
 	# file: BETA classes, guns, radio lines, a pack's sounds (data/custom_missions/).
 	"data/operations/",
+	# MAP IMPORT's maps (0.8.1, scripts/map_import.gd): only the pilots who fly a mission on one need it. The roll says which map and
+	# which version of it (SortieGen.roll_issue), so a guest without it is told then.
+	"data/zones/map_",
+	"data/missions/open_map_",
+	"data/sorties/zones/map_",
 	# COSMETICS (the Developer 2026-12-21: leave cosmetic-only data files out of the join check). What a player wears or holds
 	# is lobby / base only and reaches the others as item ids (look["cos"], never a path); a machine that lacks an id skips it
 	# (Cosmetics.item() = {}, so no hat / jacket / glasses, no error), and a held prop's offsets are this machine's own drawing.
@@ -435,7 +440,7 @@ static func _keyed(f: String) -> bool:
 	if not f.begins_with("data/"):
 		return false
 	for l: String in LOCAL_ONLY:
-		if f == l or (l.ends_with("/") and f.begins_with(l)):
+		if f == l or ((l.ends_with("/") or l.ends_with("_")) and f.begins_with(l)):
 			return false
 	return true
 

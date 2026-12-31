@@ -348,6 +348,10 @@ const AI_LOD_SEEN := 150.0  # (300 till the perf pass 2026-12-05: THE SEAWALL's 
 ## think every third tick with three ticks' time (50 ms hops, 350 m+ from any eye); within 107 m of it, contact
 ## and the close fight, still every tick, as for a far flight. The fight is the same, in bigger steps.
 const AI_LOD_BETA := 350.0
+## THE THIRD TICK (0.8.1; --ai-third=<m>, 0 off, for A/B): an AI TSF on every 2nd tick this far from every human (and out of the
+## zoom, and not in a blade fight) takes every 3rd, coasting between as before. Its hand guns' 18 a second still fit (one round a
+## tick at most, 20 ticks a second). Not with the half-rate AI on: every 4th there would cost them rounds.
+static var ai_third := Hitch._arg_f("--ai-third=", 100.0)
 var _ai_lod_beta_off := "--ai-lod-beta-off" in OS.get_cmdline_user_args()  # (the A/B)
 var _ai_lod_t := 0.0
 var _ai_lod_off := "--ai-lod-off" in OS.get_cmdline_user_args()

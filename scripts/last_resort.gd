@@ -869,6 +869,37 @@ func pod_grabbable() -> bool:
 		and epod != null and is_instance_valid(epod)
 
 
+## On foot out of a lost machine: may a hand take them now (PodCarry, host)?
+func foot_grabbable() -> bool:
+	return p.alive and p.phase == "foot" and not p.dismounted and _death_t < 0.0 and not story_lock and p.ride_unit < 0 and p.car == null \
+		and p.scooter == null and p.weev_recovery <= 0.0
+
+
+## A hand has me (PodCarry._apply): sat on the palm, looking about; nothing on the ground reaches me.
+func foot_taken() -> void:
+	if Net.is_host():
+		m.swarm.shake_off(p.slot, 99)
+	if p.car != null:
+		p.car_out(p.pos)
+	_end_scooter()
+	m._on_latched(0)
+	p.vel = Vector3.ZERO
+	p.boosting = false
+	m.sfx.play("latch", -2.0, 0.05, 0.0, 0.8)
+	m.cockpit.jolt(0.3)
+	m.hud.toast("PICKED UP - HOLD ON", 2.5)
+	LogBatch.out("FOOT IN A HAND at %.1f s" % m.mission_t)
+
+
+## Out of the hand: set down safe (out of the fight), or dropped / put down short of home (thrown clear, winded: GroundRide's rule).
+func foot_down(safe: bool) -> void:
+	p.ride_off(p.pos, not safe)
+	if safe:
+		pod_safe = true
+		m.hud.toast("SET DOWN - YOU'RE SAFE", 3.0)
+	LogBatch.out("FOOT OUT OF THE HAND at %.1f s: %s" % [m.mission_t, "safe" if safe else "on their own again"])
+
+
 ## The hand closes on it: whatever was gnawing at it falls off, and it's off its airbags (not grounded: no siege, no
 ## hatch, HUD's ALT readout; PilotMech._pod_step leaves it to PodCarry).
 func pod_taken() -> void:

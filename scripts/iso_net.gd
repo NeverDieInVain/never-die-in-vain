@@ -529,7 +529,8 @@ func _on_prime(slot: int, data: Dictionary) -> void:
 		var bad := SortieGen.roll_issue(String(data.get("id", Game.mission_id)), data["roll"])
 		if bad != "":
 			LogBatch.out("ISONET refused slot %d's prime of %s: %s" % [slot, String(data.get("id", "")).left(80), bad.left(200)])
-			L._say("BASE NETWORK", "Another pilot's mission failed the game's checks, so it wasn't loaded.", 8.0)
+			var why := MapImport.told(bad)  # (an imported map this pilot hasn't got)
+			L._say("BASE NETWORK", why if why != "" else "Another pilot's mission failed the game's checks, so it wasn't loaded.", 12.0 if why != "" else 8.0)
 			return
 	fl.leader = int(data.get("leader", slot)) if on else -1
 	_terrain(slot, data)

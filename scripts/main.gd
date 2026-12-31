@@ -845,6 +845,7 @@ func _physics_process(dt: float) -> void:
 		WingWatch.tick(dt, self)  # (THE WATCHDOG: the AI wing doing something no pilot would, scripts/wing_watch.gd)
 	else:
 		PodCarry.client_tick(self)  # (a guest: no HAF with a pod in hand)
+	Distress.tick(self, dt)  # (THE DISTRESS BEACONS: scripts/distress.gd)
 	PodPickup.tick(self, dt)  # (THE POD PICKUP: I held by a landed pod, and its HUD line: scripts/pod_pickup.gd)
 	GearGround.tick(self, dt)  # (WEAPONS ON THE GROUND: dropped, to be taken back up: scripts/gear_ground.gd)
 	CityTraffic.hint(self)  # (THE CITY'S TRAFFIC: "I: GET IN" / the speed while driving)

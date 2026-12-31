@@ -78,7 +78,7 @@ func _burn_estimate(dt: float) -> void:
 	var lr := _tank[1]
 	var lf := _tank[2]
 	if lr > 0.0 and propellant > lf:
-		propellant = maxf(propellant - lr * dt, lf)
+		propellant = maxf(propellant - PilotMech.leak_now(lr, propellant) * dt, lf)
 	propellant = minf(propellant, _tank[3])
 
 

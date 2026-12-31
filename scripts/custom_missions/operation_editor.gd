@@ -37,6 +37,7 @@ const DEFENCE_NAMES := {"strongpoint": "STRONGPOINT", "bunker": "BUNKER", "pillb
 	"heavy": "HEAVY GUN", "mortar": "MORTAR", "rockets": "ROCKET LAUNCHER", "mortar_battery": "MORTAR BATTERY", "heavy_battery": "GUN BATTERY",
 	"command": "COMMAND BUNKER", "ammo": "AMMUNITION DUMP"}
 const ORDER_NAMES := {"hold": "HOLD", "advance": "ADVANCE", "patrol": "PATROL", "retreat": "FALL BACK", "convoy": "DRIVE A ROUTE", "drive": "DRIVE ON", "stop": "STOP"}
+const ROAD_MS := {"mlrs": 25.0, "truck": 30.0, "jeep": 33.4}  # (its "road_speed"s)
 const DRIVE_MS := {"mbt": 13.0, "ifv": 14.0, "spg": 12.0, "mlrs": 14.0, "truck": 15.0, "jeep": 19.0}  # (data/allies.json's speeds: a convoy's time on the road)
 const TSF_ORDER_NAMES := {"hold": "HOLD", "patrol": "PATROL", "route": "FLY A ROUTE", "attack": "ATTACK YOU"}
 ## The events a unit's own rows write and take away again, by the start of their ids ("lost_<id>"): what each ends the mission with. A
@@ -1040,7 +1041,7 @@ func _show_sel() -> void:
 		"ally":
 			var ao := String(p.get("orders", "hold"))
 			var type := String(p.get("type", "mbt"))
-			var types: Array = Place.DRIVERS if p.has("route") or ao == "convoy" else Place.ALLY_TYPES  # (a howitzer is towed, an A-10 walks: no road for them)
+			var types: Array = Place.DRIVERS if p.has("route") or p.has("speed") or ao == "convoy" else Place.ALLY_TYPES  # (a howitzer is towed, an A-10 walks: no road for them)
 			_row("TYPE", ALLY_NAMES.get(type, "?"), func(dir): _put(id, "type", types[posmod(types.find(type) + dir, types.size())]))
 			_row("COUNT", str(int(p.get("count", 1))), func(dir): _set_ally_count(id, clampi(int(p.get("count", 1)) + dir, Place.ALLY_COUNT[0], Place.ALLY_COUNT[1])))
 			var ords := ["hold", "advance", "convoy", "patrol"] if it["mine"] and Place.DRIVERS.has(type) else ["hold", "advance", "patrol"]  # (the two with a route side by side: it's kept from one to the other)
@@ -1048,6 +1049,8 @@ func _show_sel() -> void:
 			if it["mine"] and Place.DRIVERS.has(type) and ao in ["convoy", "patrol"]:
 				_route_row(id, p, "NONE" if ao == "convoy" else "AROUND ITS SPOT", "Click, then click the map for each point it drives to. < takes the last point off." if ao == "convoy" \
 					else "Click, then click the map for each point it drives to. It drives them round and round. < takes the last point off.")
+			if it["mine"] and Place.DRIVERS.has(type):
+				_speed_row(id, p)
 			if ao == "convoy":
 				_convoy_rows(id, p)
 			else:
@@ -1186,6 +1189,10 @@ func _show_sel() -> void:
 			var bz := bool(p.get("asleep", false))
 			_row("WAKES", "WHEN A PILOT IS NEAR" if bz else "AT THE START", func(_dir): _put(id, "asleep", null if bz else true))
 			sel_box.add_child(_wrap(menu._label("A prototype for modders to build on, not a finished enemy.", 13, menu.AMBER)))
+			if BetaBig.is_fort(bid):
+				sel_box.add_child(_wrap(menu._label("Model by depibon. Events and objectives can tell when it's killed.", 13, menu.DIM)))
+			else:
+				sel_box.add_child(_wrap(menu._label("Events and objectives can't tell when it's killed. Of these, only the Fort-Laser works with them so far.", 13, menu.DIM)))
 		"fcp", "respawn":
 			_face_row(id, "face", p)
 			if kind == "fcp":
@@ -1253,7 +1260,9 @@ func _show_sel() -> void:
 					else:
 						_pick_route(id))
 				sel_box.get_child(sel_box.get_child_count() - 1).get_child(2).tooltip_text = "Click, then click the map for each point it flies to. It flies them round and round. < takes the last point off."
-			elif fo == "attack":
+			if fo in ["patrol", "attack"]:
+				_speed_row(id, p)
+			if fo == "attack":
 				var hs := _my_herds()
 				var tg := String(p.get("target", ""))
 				var ti := hs.find(tg)
@@ -1712,6 +1721,33 @@ func _route_row(id: String, p: Dictionary, none: String, tip: String) -> void:
 	sel_box.get_child(sel_box.get_child_count() - 1).get_child(2).tooltip_text = tip
 
 
+## SPEED (a ground unit's, or a TSF flight's on the move): km/h here, m/s in the file; < and > step, its own speed at the end.
+const UNIT_KMH := [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120]
+const FLIGHT_KMH := [250, 300, 350, 400, 500, 600, 700]
+
+
+func _speed_row(id: String, p: Dictionary) -> void:
+	var fly := String(p.get("kind", "")) == "flight"
+	var opts: Array = [null] + (FLIGHT_KMH if fly else UNIT_KMH.filter(func(v): return v <= _drive_ms(p, true) * 3.6))
+	var i := 0
+	if p.has("speed"):
+		var now := roundi(float(p["speed"]) * 3.6)
+		for j in range(1, opts.size()):
+			if i == 0 or absi(opts[j] - now) < absi(opts[i] - now):
+				i = j
+	_row("SPEED", "%d KM/H" % roundi(float(p["speed"]) * 3.6) if p.has("speed") else "STANDARD", func(dir):
+		var v = opts[posmod(i + dir, opts.size())]
+		_put(id, "speed", null if v == null else snappedf(v / 3.6, 0.01)))
+	_tip("How fast it flies on its way. In a fight it moves as it likes." if fly else ("The fastest it drives, on roads and off. STANDARD: %d km/h on a road, %d across country." % [roundi(_drive_ms(p, true) * 3.6), roundi(_drive_ms(p, false) * 3.6)] if ROAD_MS.has(String(p.get("type", ""))) \
+		else "The fastest it drives. STANDARD is its own top speed."))
+
+
+## A ground unit's own top speed, on a road or across country (m/s).
+static func _drive_ms(p: Dictionary, road: bool) -> float:
+	var t := String(p.get("type", "truck"))
+	return ROAD_MS.get(t, DRIVE_MS.get(t, 14.0)) if road else DRIVE_MS.get(t, 14.0)
+
+
 ## A convoy's own rows: when it sets off, and what its arrival or its loss means. The two endings are events of the editor's own
 ## ("there_<id>", "lost_<id>"), kept to one number: MUST ARRIVE.
 func _convoy_rows(id: String, p: Dictionary) -> void:
@@ -1731,7 +1767,15 @@ func _convoy_rows(id: String, p: Dictionary) -> void:
 		var d := 0.0
 		for i in way.size() - 1:
 			d += way[i].distance_to(way[i + 1])
-		sel_box.add_child(_wrap(menu._label("%.1f km, about %s on the road." % [d / 1000.0, _clock(int(ceilf(d / DRIVE_MS.get(String(p.get("type", "truck")), 14.0) / 10.0)) * 10)], 13, menu.DIM)))
+		# (each 25 m of it at the speed it's driven: on a road or across country, or a SPEED of its own)
+		var secs := 0.0
+		for i in way.size() - 1:
+			var steps := maxi(ceili(way[i].distance_to(way[i + 1]) / 25.0), 1)
+			for k in steps:
+				var q := way[i].lerp(way[i + 1], (k + 0.5) / steps)
+				var ms := minf(_drive_ms(p, p.has("speed") or (ROAD_MS.has(String(p.get("type", ""))) and Allies._on_road(Vector3(q.x, 0.0, q.y)))), float(p.get("speed", 99.0)))
+				secs += way[i].distance_to(way[i + 1]) / steps / maxf(ms, 1.0)
+		sel_box.add_child(_wrap(menu._label("%.1f km, about %s on the road." % [d / 1000.0, _clock(int(ceilf(secs / 10.0)) * 10)], 13, menu.DIM)))
 		if wet_road(way):
 			sel_box.add_child(_wrap(menu._label("Part of its way is in the sea. Lead it round.", 13, menu.AMBER)))
 
@@ -1958,6 +2002,8 @@ func _set_flight_orders(id: String, o: String) -> void:
 		a.erase("orders")
 	else:
 		a["orders"] = o
+	if not o in ["patrol", "attack"]:
+		a.erase("speed")
 	if o != "patrol":
 		a.erase("route")
 	if o != "attack":

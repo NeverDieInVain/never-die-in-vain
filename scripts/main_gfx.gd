@@ -52,6 +52,7 @@ func _apply_quality() -> void:
 	world_vp.fsr_sharpness = float(res.get("sharpen", 0.2))
 	world_vp.msaa_3d = Viewport.MSAA_DISABLED if fsr == 2 else aa["msaa"]
 	world_vp.use_taa = bool(aa.get("taa", false)) and fsr != 2
+	RadarPlot.motion = fsr == 2 or world_vp.use_taa  # (after the two above: the renderer takes them in this order, so the radar's next send already knows)
 	world_vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED if fsr == 2 else int(aa.get("ssaa", Viewport.SCREEN_SPACE_AA_FXAA if aa["fxaa"] else Viewport.SCREEN_SPACE_AA_DISABLED))
 	# the cockpit's own frame and screens' edges (TAA, SMAA and FSR 2 are the world view's: the cockpit keeps MSAA 2x)
 	get_viewport().msaa_3d = Viewport.MSAA_2X if fsr == 2 else int(aa.get("ck_msaa", aa["msaa"]))

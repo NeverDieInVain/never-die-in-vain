@@ -22,9 +22,12 @@ extends RefCounted
 const KEY := "tsf_os"
 const MODES := ["auto", "semi", "burst", "follow"]
 const MODE_NAMES := {"auto": "FULL AUTO", "semi": "SEMI", "burst": "BURST", "follow": "AS THE HAND GUNS"}
-const KINDS := ["laser", "grappler", "tank", "destroyer"]  # (the classes PINTLE AUTO engages: Weapons.AUTO_SCORE)
-const KIND_NAMES := {"laser": "LASER-CLASS", "grappler": "GRAPPLER-CLASS", "tank": "TANK-CLASS", "destroyer": "DESTROYER-CLASS"}
-const SHORT := {"laser": "LASER", "grappler": "GRAPPLER", "tank": "TANK", "destroyer": "DESTROYER", "warrior": "SOLDIER", "tsf": "TSF"}
+## The classes PINTLE AUTO engages, as the pilot names them (cls): the Heavy Laser-class is a LASER, "special" the Fort-class, the Reaver and
+## a mod's big BETA.
+const KINDS := ["laser", "grappler", "tank", "destroyer", "special", "warrior"]
+const KIND_NAMES := {"laser": "LASER-CLASS", "grappler": "GRAPPLER-CLASS", "tank": "TANK-CLASS", "destroyer": "DESTROYER-CLASS", "special": "BIG BETA", "warrior": "SOLDIER-CLASS"}
+const CLS := {"heavy_laser": "laser", "fort": "special", "reaver": "special", "big": "special"}
+const SHORT := {"special": "BIG BETA", "laser": "LASER", "grappler": "GRAPPLER", "tank": "TANK", "destroyer": "DESTROYER", "warrior": "SOLDIER", "tsf": "TSF"}
 const SIDES := ["LEFT PYLON", "RIGHT PYLON", "EXTRA LEFT PYLON", "EXTRA RIGHT PYLON"]
 const PYLONS := 4
 const FIRST_K := 1.0e4  # a class put first outweighs any score of the next one's
@@ -129,6 +132,8 @@ static func _clean_side(v) -> Dictionary:
 	out["first"] = _order(v.get("first", null), KINDS)
 	if v.get("big", null) is Array:
 		out["big"] = KINDS.filter(func(k): return k in v["big"])
+		if out["big"] == ["laser", "grappler", "tank", "destroyer"]:
+			out["big"] = KINDS.duplicate()  # (ON, saved before 0.8.1: those were all of them)
 	return out
 
 
@@ -242,13 +247,19 @@ static func mode(i: int) -> String:
 	return Weapons.fire_mode if m == "follow" else m.to_upper()
 
 
+## The class a mark counts as here (KINDS).
+static func cls(c: Dictionary) -> String:
+	var k := String(Swarm.bkind_or(c, ""))
+	return CLS.get(k, k)
+
+
 ## May PINTLE AUTO's gun i engage creature c, `me` where the machine is?
 static func allows(i: int, c: Dictionary, me: Vector3) -> bool:
 	if not _limited[i]:
 		return true
 	var s: Dictionary = cur[i]
 	var t: Array = s["targets"]
-	if not t.is_empty() and not String(Swarm.bkind_or(c, "")) in t:
+	if not t.is_empty() and not cls(c) in t:
 		return false
 	var r := float(s["range"])
 	return r <= 0.0 or Swarm.bpos(c).distance_to(me) <= r
@@ -261,7 +272,7 @@ static func weigh(i: int, c: Dictionary, me: Vector3) -> float:
 	if not allows(i, c, me):
 		return 0.0
 	var f: Array = cur[i]["first"]
-	var k := f.find(String(Swarm.bkind_or(c, "")))
+	var k := f.find(cls(c))
 	return 1.0 if k < 0 else pow(FIRST_K, f.size() - k)
 
 
@@ -348,7 +359,8 @@ const WORDS := {
 	"TARGET": "TARGET", "TARGETS": "TARGET", "TARGETING": "TARGET", "ENGAGE": "TARGET", "SHOOT": "TARGET", "ATTACK": "TARGET", "KILL": "TARGET",
 	"IGNORE": "NOT", "NOT": "NOT", "NO": "NOT", "EXCEPT": "NOT", "AVOID": "NOT", "WITHOUT": "NOT", "BUT": "NOT",
 	"TANK": "tank", "TANKS": "tank", "LASER": "laser", "LASERS": "laser", "GRAPPLER": "grappler", "GRAPPLERS": "grappler", "DESTROYER": "destroyer", "DESTROYERS": "destroyer",
-	"SOLDIER": "never", "SOLDIERS": "never", "WARRIOR": "never", "WARRIORS": "never", "FORT": "never", "FORTS": "never",
+	"SOLDIER": "warrior", "SOLDIERS": "warrior", "WARRIOR": "warrior", "WARRIORS": "warrior", "FORT": "special", "FORTS": "special", "BIG": "special",
+	"SPECIAL": "special", "SPECIALS": "special", "REAVER": "special", "REAVERS": "special",
 	"PRIORITY": "FIRST", "PRIORITIES": "FIRST", "PRIORITISE": "FIRST", "PRIORITIZE": "FIRST", "FIRST": "FIRST", "PREFER": "FIRST", "BEFORE": "FIRST",
 	"120MM": "BIG", "36MM": "SMALL", "EXTRA": "EXTRA", "EXTRAS": "EXTRA", "THEN": "", "OVER": "", "ORDER": "", "MM": "",
 	"ON": "ON", "OFF": "OFF", "RESET": "RESET", "STANDARD": "RESET", "DEFAULT": "RESET", "DEFAULTS": "RESET", "NORMAL": "RESET",
@@ -502,7 +514,7 @@ static func parse_pylon(line: String, have := [0, 1]) -> Dictionary:
 				join = b if a == "TARGET" else a  # ("target priority", "120mm target grapplers")
 			elif a == "BIG" and b == "ON":
 				join = "BIG"  # ("120mm on")
-			elif a == "ON" and (b in KINDS or b in ["never", "BIG"]):
+			elif a == "ON" and (b in KINDS or b == "BIG"):
 				join = b  # ("120mm on grapplers")
 		if join != "":
 			t[i] = join
@@ -544,8 +556,6 @@ static func parse_pylon(line: String, have := [0, 1]) -> Dictionary:
 			return {"error": "HOW FAR? A NUMBER IN METRES."}
 		out["range"] = 0
 	# the targets
-	if "never" in t:
-		return {"error": "AUTOFIRE ONLY ENGAGES TANK, GRAPPLER, DESTROYER AND LASER-CLASS."}
 	# (each class goes to the list its keyword opened: the targets, what's FIRST, the 120 mm's; one keyword alone takes them wherever they stand)
 	var lists := {"TARGET": [], "FIRST": [], "BIG": []}
 	var nots := {"TARGET": [], "FIRST": [], "BIG": []}
@@ -577,7 +587,7 @@ static func parse_pylon(line: String, have := [0, 1]) -> Dictionary:
 		out["targets"] = clean_targets(left)
 	elif "TARGET" in t:
 		if not ("ALL" in t or "RESET" in t):
-			return {"error": "WHICH? TANKS, GRAPPLERS, DESTROYERS, LASERS OR ALL."}
+			return {"error": "WHICH? TANKS, GRAPPLERS, DESTROYERS, LASERS, SOLDIERS, BIG BETA OR ALL."}
 		out["targets"] = []
 	if "FIRST" in t:
 		if (lists["FIRST"] as Array).is_empty() and not (alls.any(func(a): return a[0] == "FIRST") or "RESET" in t):
@@ -999,7 +1009,7 @@ static func help_pylon() -> Array:
 		"  FIREMODE AUTO / SEMI / BURST",
 		"  FIREMODE FOLLOW:  AS THE HAND GUNS' SELECTOR",
 		"  RANGE 300:  AUTOFIRE HOLDS PAST 300 M.  RANGE FULL: NO LIMIT",
-		"  TARGET TANKS:  OR GRAPPLERS, DESTROYERS, LASERS, ALL",
+		"  TARGET TANKS:  OR GRAPPLERS, DESTROYERS, LASERS, SOLDIERS, BIG, ALL",
 		"  IGNORE DESTROYERS:  ALL BUT THOSE",
 		"  PRIORITY LASERS GRAPPLERS:  AUTOFIRE TAKES THOSE FIRST",
 		"  120MM ON / OFF:  AUTOFIRE FIRES THE 120MM WHILE IT LASTS",

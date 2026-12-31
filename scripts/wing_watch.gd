@@ -117,9 +117,11 @@ static func _tally(dt: float) -> void:
 	for w in Game.wing:
 		if not (w is Wingman) or not is_instance_valid(w):
 			continue
-		var d: Dictionary = _ty.get_or_add(w.get_instance_id(), {"t": 0.0, "dead": -1.0, "down": 0, "was": false})
+		var d: Dictionary = _ty.get_or_add(w.get_instance_id(), {"t": 0.0, "dead": -1.0, "down": 0, "was": false, "l3": 0.0})
 		if w.alive and w.phase == "mech" and not w.downed:
 			d["t"] += dt
+			if w.lod_every >= 3:
+				d["l3"] += dt
 		elif d["dead"] < 0.0 and (not w.alive or w.phase != "mech"):
 			d["dead"] = _ty_t
 		if w.downed and not d["was"]:
@@ -133,9 +135,9 @@ static func _tally(dt: float) -> void:
 			continue
 		var d: Dictionary = _ty[w.get_instance_id()]
 		var st: Dictionary = Game.stats.get(w.slot, {})
-		LogBatch.out("WINGTALLY %s %s kills %d big %d blade %d shots %d dmg %d hull %d%% downs %d up %.1f dead %.1f %s" % [w.callsign, w.pilot_class if w.pilot_class != "" else "-",
+		LogBatch.out("WINGTALLY %s %s kills %d big %d blade %d shots %d dmg %d hull %d%% downs %d up %.1f dead %.1f every3 %d%% %s" % [w.callsign, w.pilot_class if w.pilot_class != "" else "-",
 			int(st.get("kills", 0)), int(st.get("destroyers", 0)) + int(st.get("grapplers", 0)), int(st.get("blade", 0)), w.shots, int(st.get("dmg", 0)),
-			int(100.0 * w.hull_frac()), d["down"], d["t"], d["dead"], w.cause if not w.alive else (w.phase + " " + w.panic).strip_edges()])
+			int(100.0 * w.hull_frac()), d["down"], d["t"], d["dead"], int(100.0 * d["l3"] / maxf(d["t"], 0.1)), w.cause if not w.alive else (w.phase + " " + w.panic).strip_edges()])
 	MeleeAI.print_stats(_ty_t)
 	for r in DeathLog.report().split("\n"):
 		LogBatch.out("WINGTALLYLOG " + r)

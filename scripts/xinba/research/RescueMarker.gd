@@ -35,7 +35,7 @@ static func track(canvas,hud,player,row:Dictionary,xf:Transform2D)->void:
 	if not q.is_finite() or not hud._on_screen(q,hud.size.x,hud.size.y,30.):return
 	var pt:Vector2=(xf*Vector2(q.x,q.y)).round()
 	# Protect the stock diamond and distance from nearby green wreck labels.
-	if pod:
+	if pod or Distress.marked(actor):  # (the game's own beacon marks a pilot on foot now)
 		canvas.occupied.append(Rect2(pt-Vector2(50,29),Vector2(100,41)))
 		return
 	var f:Font=hud.get("_font_over")

@@ -48,6 +48,7 @@ func _anim_period() -> int:
 	if depth < -ANIM_R or absf(c.x) - ANIM_R * 1.2 > depth * _anim_tan.x or absf(c.y) - ANIM_R * 1.2 > depth * _anim_tan.y:
 		return 0  # behind the camera or off the sides
 	var px := 18.0 * _anim_focal / maxf(depth, 1.0) * ZoomView.mag_at(global_position)  # (seen through the zoom: posed as near; the Developer 2026-11-15 "TSFS in distance havent fully loaded in here when im zooming")
+	_anim_px = px
 	if anim_tiers_old:
 		if px >= ANIM_PX.x * anim_px_k:
 			return 1
@@ -1752,7 +1753,7 @@ func _seat_pods() -> void:
 	for i in 2:
 		var pod: Node3D = _carry_pod[i] if is_instance_valid(_carry_pod[i]) else null
 		if pod != null:
-			pod.global_transform = carry_xform(i)
+			pod.global_transform = rider_xform(i) if pod.has_meta("rider") else carry_xform(i)
 
 
 ## Where a block carried in that hand sits (world), from the forearm as it's drawn this frame: its length along the fingers (its
@@ -1769,6 +1770,15 @@ func carry_xform(i: int) -> Transform3D:
 	var b := Basis(y.cross(z).normalized(), y.normalized(), z.normalized())
 	var palm := f.origin + f.basis * (_grip + Vector3(CARRY_HAND.x * inw, CARRY_HAND.y, CARRY_HAND.z))
 	return Transform3D(b, palm - b * CARRY_SEAT)
+
+
+## Where a pilot sits in that hand (world): on the palm, upright, looking the way the machine faces.
+func rider_xform(i: int) -> Transform3D:
+	var f := forearms[i].get_global_transform_interpolated().orthonormalized()
+	var inw := 1.0 if i == 0 else -1.0
+	var palm := f.origin + f.basis * (_grip + Vector3(CARRY_HAND.x * inw, CARRY_HAND.y, CARRY_HAND.z))
+	var fw := -global_transform.basis.z
+	return Transform3D(Basis(Vector3.UP, atan2(-fw.x, -fw.z)), palm)
 
 
 func carry_at(i: int) -> Vector3:

@@ -111,7 +111,7 @@ func _ready() -> void:
 			pilot.names["group:op_" + String(it["id"])] = String(it["name"])
 	var add = ((doc.get("changes", {}) as Dictionary).get("place", {}) as Dictionary).get("add", {})
 	for id in add:
-		if String(add[id].get("kind", "")) in ["laser", "heavy", "fort"] and add[id].get("at") is Array:
+		if (String(add[id].get("kind", "")) in ["laser", "heavy"] or preload("res://scripts/custom_missions/placements.gd").fort_like(add[id])) and add[id].get("at") is Array:
 			log_.places[String(id)] = {"kind": String(add[id]["kind"]), "at": Vector2(float(add[id]["at"][0]), float(add[id]["at"][1]))}
 	log_.happened.connect(_toast)
 	log_.event_fired.connect(_on_event)

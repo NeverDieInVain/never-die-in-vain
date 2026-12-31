@@ -239,7 +239,7 @@ Vector3 FortTrace::trace(const Vector3 &p_a, const Vector3 &p_b, const Transform
 		const int np = cut ? 1 : 2;
 		for (int k = 0; k < np; k++) {
 			const Vector3 &q1 = k == 0 ? hip : ft;
-			const double rad = k == 0 ? 2.6 : 2.2;  // (thigh, shin: FortClass LEG_HIT_R, wider than the mesh again 2026-11-21; 2.2 / 1.3 from 2026-11-13)
+			const double rad = k == 0 ? 2.3 : 1.7;  // (thigh, shin: FortClass LEG_HIT_R, 2026-12-30; 2.6 / 2.2 from 2026-11-21, 2.2 / 1.3 from 2026-11-13)
 			closest_points_between_segments(la, lb, kn, q1, ps, qt);
 			if ((double)ps.distance_to(qt) < rad && (double)la.distance_to(ps) < best) {
 				best = la.distance_to(ps);

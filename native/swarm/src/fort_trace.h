@@ -3,7 +3,7 @@
 // Pure geometry, no state of the Fort-class's own: the GDScript keeps its caches (the inverse transform, the posed
 // knees / feet and each leg's reach, _tr_xi / _tr_kf / _tr_lr) and hands them in. The tests, their order, the
 // nearest-hit rule (strictly nearer replaces: the first of a tie stays) and every float type are the GDScript's:
-// a Vector3's maths in float, a GDScript float (best, the 75 / 2.6 / 2.2 limits) in double. Geometry3D's three
+// a Vector3's maths in float, a GDScript float (best, the 75 / 2.3 / 1.7 limits) in double. Geometry3D's three
 // functions are the engine's own code (core/math/geometry_3d.*, 4.7.2), copied: no call through the engine API.
 #pragma once
 

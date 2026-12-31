@@ -50,6 +50,12 @@
 					"minItems": 1,
 					"type": "array"
 				},
+				"speed": {
+					"description": "m/s. A ground unit: the fastest it drives, 2 to 34, on roads and off, never over its own top speed; not a howitzer or an A-10. A TSF flight on a patrol or an attack: 60 to 200, 110 if left out",
+					"maximum": 200,
+					"minimum": 2,
+					"type": "number"
+				},
 				"type": {
 					"enum": [
 						"mbt",
@@ -515,15 +521,6 @@
 								"type": "array"
 							},
 							{
-								"minItems": 2,
-								"prefixItems": [
-									{
-										"const": "obj_fail"
-									}
-								],
-								"type": "array"
-							},
-							{
 								"minItems": 1,
 								"prefixItems": [
 									{
@@ -554,6 +551,15 @@
 							},
 							{
 								"description": "the id of one of \"objectives\"",
+								"minItems": 2,
+								"prefixItems": [
+									{
+										"const": "obj_fail"
+									}
+								],
+								"type": "array"
+							},
+							{
 								"minItems": 2,
 								"prefixItems": [
 									{
@@ -861,6 +867,12 @@
 					"maxItems": 8,
 					"minItems": 1,
 					"type": "array"
+				},
+				"speed": {
+					"description": "m/s. A ground unit: the fastest it drives, 2 to 34, on roads and off, never over its own top speed; not a howitzer or an A-10. A TSF flight on a patrol or an attack: 60 to 200, 110 if left out",
+					"maximum": 200,
+					"minimum": 2,
+					"type": "number"
 				},
 				"target": {
 					"description": "the id of a herd of yours",
@@ -1924,6 +1936,12 @@
 						"dusk_rain",
 						"fog"
 					]
+				},
+				"wing_speed": {
+					"description": "m/s: the fastest the player's AI wingmen cruise; no limit with BETA near, in HAF or going home; left out: none",
+					"maximum": 200,
+					"minimum": 60,
+					"type": "number"
 				}
 			},
 			"type": "object"

@@ -31,6 +31,10 @@ extends RefCounted
 ## is one reliable "podc" to everyone (`held`, by slot), and every screen then works the pod's place out from the carrier
 ## it already sees: nothing new per frame. The guest's own game moves its pod from the hand (PilotMech._pod_step), and
 ## the net state sends that on as it always has.
+## A PILOT ON FOOT (the Developer 2026-12-31, on a player's "a way to evacuate pilots on foot"): the same carry. Out of a lost
+## machine and on their own (Distress.out_on_foot; never one who got out by choice), the hand takes them as it takes a pod: they
+## sit on the palm (MechModel.rider_xform), nothing on the ground can get at them, and set down at a safe point they're saved.
+## Dropped, they're thrown clear and winded, as off a knocked-out tank (GroundRide). `phase` stays "foot" throughout.
 ## Tests: --podnet=<mode> (scripts/pod_net_test.gd); where a pod is taken: --podnet=drop_audit / drop_run (scripts/pod_drop_test.gd).
 ## Log: PODCARRY lines. Tests: the debug scene wing_pod_grab (and _open), WingWatch's PODLEFT.
 
@@ -105,11 +109,13 @@ static func enabled() -> bool:
 	return not _off
 
 
-## A landed pod with its pilot still in it, nobody carrying it, not yet saved.
+## A landed pod with its pilot still in it, or a pilot on foot, nobody carrying them, not yet saved.
 static func grabbable(o) -> bool:
 	if _off or o == null or not is_instance_valid(o):
 		return false
 	var lr = _seat(o)
+	if o.phase == "foot":
+		return Distress.out_on_foot(o) and o.get("scooter") == null and (lr == null or lr.foot_grabbable()) and (_main == null or _main.training == null)
 	if lr != null:
 		return lr.pod_grabbable()
 	if o is RemotePilot:  # (a guest's on the host, or anyone's on a guest's game: from what the net state says)
@@ -168,18 +174,18 @@ static func hand_pos(carrier, hand: int) -> Vector3:
 
 
 ## Where a pod in that hand is: on the real palm, on this screen's picture of the carrier (a model not posed, far off: its usual place).
-static func pod_at(carrier, hand: int) -> Vector3:
+static func pod_at(carrier, hand: int, foot := false) -> Vector3:
 	var mdl = model_of(carrier)
 	if mdl != null and mdl.is_inside_tree() and mdl.posed() and hand < mdl.rifles.size():
-		return mdl.carry_at(hand) + Game.origin
+		return (mdl.rider_xform(hand).origin if foot else mdl.carry_at(hand)) + Game.origin
 	return hand_pos(carrier, hand) - Vector3(0, 1.6, 0)
 
 
 ## The block's picture on this screen.
 static func _pod_node(o, lr) -> Node3D:
 	if lr != null:
-		return lr.epod
-	var n = o.get("_pod") if o != null else null
+		return lr.epod if o.phase == "pod" else null
+	var n = o.get("_pod" if o.phase == "pod" else "_figure") if o != null else null
 	return n if n != null and is_instance_valid(n) else null
 
 
@@ -206,7 +212,7 @@ static func can_grab(carrier, o, hand: int) -> bool:
 static func nearest_pod(p: Vector3, r: float):
 	var best = null
 	var bd := r
-	for w in Game.wing:
+	for w in Game.wing + ([] if _main == null or not is_instance_valid(_main) else _main.remotes.values()):  # (and the other humans')
 		if grabbable(w):
 			var d: float = (w.pos as Vector3).distance_to(p)
 			if d < bd:
@@ -218,7 +224,7 @@ static func nearest_pod(p: Vector3, r: float):
 static func grab(carrier, o, hand: int) -> bool:
 	if not can_grab(carrier, o, hand):
 		return false
-	carried[carrier.get_instance_id()] = [carrier, o, hand, int(o.slot)]
+	carried[carrier.get_instance_id()] = [carrier, o, hand, int(o.slot), String(o.phase)]
 	if not home.has(carrier.get_instance_id()):
 		var h0: Vector3 = carrier._home_pt if carrier is Wingman and carrier._home_pt != Vector3.INF else _hstart.get(int(carrier.slot), carrier.pos)
 		home[carrier.get_instance_id()] = _goal_for(h0, o.pos)
@@ -235,7 +241,7 @@ static func grab(carrier, o, hand: int) -> bool:
 	if carrier is Wingman:
 		carrier.haf = false
 	grabs += 1
-	LogBatch.out("PODCARRY %s grabs %s's pod (%s hand), %.0f m from its home" % [_cs(carrier), _cs(o), "left" if hand == 0 else "right",
+	LogBatch.out("PODCARRY %s grabs %s%s (%s hand), %.0f m from its home" % [_cs(carrier), _cs(o), "" if o.phase == "foot" else "'s pod", "left" if hand == 0 else "right",
 		(home[carrier.get_instance_id()] as Vector3).distance_to(carrier.pos)])
 	return true
 
@@ -273,7 +279,9 @@ static func set_down(carrier) -> bool:
 			if safe_at(at, h, true):
 				_deliver(k, carrier, o)
 				return true
-			if o is Wingman:
+			if o is Wingman and o.phase == "foot":
+				_stand(o)
+			elif o is Wingman:
 				o.pos.y = _ground(o.pos) + EjectPod.REST_H  # (on the ground under the hand, on its airbags: a deck or a roof there too)
 				o.vel = Vector3.ZERO
 				o._land_t = 0.0  # (landed now: the wait for a pickup starts again)
@@ -324,18 +332,25 @@ static func _apply(owner_slot: int, carrier_slot: int, hand: int, stage: int, dr
 		var cm = model_of(c)
 		if cm != null and dropped:
 			cm.drop_gun(hand)  # (it leaves the hand on every screen, from this one message)
-		if lr != null and o.phase != "pod":
-			return  # (they climbed out as the hand came down: the host hears it and lets go)
+		if lr != null and o.phase == "mech":
+			return  # (back in a machine: the host hears it and lets go)
 		held[owner_slot] = [carrier_slot, hand]
 		if cm != null:
-			cm.set_carry(hand, true, _pod_node(o, lr))
+			var nd := _pod_node(o, lr)
+			if nd != null and o.phase == "foot":
+				nd.set_meta("rider", true)  # (MechModel._seat_pods: on the palm, upright)
+				nd.set("anim", "sit")
+			cm.set_carry(hand, true, nd)
 		if o != null:
 			o.carried_by = c
 			o.set("carried_hand", hand)
 		if lr != null:
-			lr.pod_taken()
+			if o.phase == "foot":
+				lr.foot_taken()
+			else:
+				lr.pod_taken()
 		if c != null and c == Game.player and not Net.is_host() and _main != null:
-			_main.hud.toast("POD SECURED - RETURN TO BASE", 2.5)  # (a guest's grab: the host said yes)
+			_main.hud.toast("PILOT IN HAND - TAKE THEM HOME" if o != null and o.phase == "foot" else "POD SECURED - RETURN TO BASE", 2.5)  # (a guest's grab: the host said yes)
 		return
 	var was = held.get(owner_slot)
 	if was != null:
@@ -344,13 +359,20 @@ static func _apply(owner_slot: int, carrier_slot: int, hand: int, stage: int, dr
 		if cm != null:
 			cm.set_carry(int(was[1]), false)
 		if wc != null and wc == Game.player:
-			PodPickup.released(stage)  # (this machine's player carried it: set down says so; the rifle the pickup put on the hip, back)
+			PodPickup.released(stage, o != null and o.phase == "foot")  # (this machine's player carried it: set down says so; the rifle the pickup put on the hip, back)
 	held.erase(owner_slot)
 	if o == null:
 		return
 	o.carried_by = null
 	if stage == S_SAFE:
 		o.pod_saved = true
+	var fig = o.get("_figure")
+	if fig != null and is_instance_valid(fig) and fig.has_meta("rider"):
+		fig.remove_meta("rider")
+		fig.transform = Transform3D.IDENTITY
+		fig.set("anim", "auto")
+	if lr != null and o.phase == "foot" and o.alive:
+		lr.foot_down(stage == S_SAFE)
 	if lr != null and o.phase == "pod":
 		if stage == S_DROP:
 			lr.pod_dropped()
@@ -384,7 +406,9 @@ static func tick(main) -> void:
 		var c = e[0]
 		var o = e[1]
 		var hand: int = e[2]
-		if not is_instance_valid(o) or not o.alive or o.phase != "pod":
+		if is_instance_valid(o) and o is RemotePilot and o.alive and String(e[4]) == "pod" and o.phase == "foot":
+			e[4] = "foot"  # (a guest who climbed out as the hand closed: carried on foot)
+		if not is_instance_valid(o) or not o.alive or o.phase != String(e[4]):
 			_tell(int(e[3]), -1, hand, S_GONE)
 			_release(k, c, null, "its pilot's gone")
 			continue
@@ -394,7 +418,7 @@ static func tick(main) -> void:
 		if c.get("haf") == true and c.has_method("_end_haf"):
 			c._end_haf("off")  # (no HAF with a pod in hand)
 		if not (o is RemotePilot):  # (a guest's game moves its own pod: _apply told it)
-			o.pos = pod_at(c, hand)
+			o.pos = pod_at(c, hand, o.phase == "foot")
 			o.vel = c.vel
 		var h: Vector3 = home.get(k, c.pos)
 		var at := _spot(c, o, hand)
@@ -625,15 +649,26 @@ static func deck_spot() -> Vector3:
 	return dk.xf * (DECK_SPOT + Vector3(0.0, CarrierShip.DECK_Y, 0.0))
 
 
+## (host) An AI pilot on foot, or this machine's own, put on their feet under the hand.
+static func _stand(o) -> void:
+	o.pos.y = _ground(o.pos)
+	o.vel = Vector3.ZERO
+	o.agl = 0.0
+
+
 static func _deliver(k: int, c, o) -> void:
-	if not (o is RemotePilot):
+	if o.phase == "foot":
+		if not (o is RemotePilot):
+			_stand(o)
+	elif not (o is RemotePilot):
 		o.pos.y = _ground(o.pos) + EjectPod.REST_H  # (a deck under it: on the deck, not the seabed under the ship)
 		o.vel = Vector3.ZERO
 	_tell(int(o.slot), -1, 0, S_SAFE)
 	saved += 1
-	LogBatch.out("PODCARRY %s sets %s's pod down: SAVED (ejected, alive, out of the fight) at (%.0f, %.0f, %.0f)" % [_cs(c), _cs(o), o.pos.x, o.pos.y, o.pos.z])
+	LogBatch.out("PODCARRY %s sets %s down: SAVED (ejected, alive, out of the fight) at (%.0f, %.0f, %.0f)" % [_cs(c), _cs(o), o.pos.x, o.pos.y, o.pos.z])
 	if c is Wingman:
-		c._say_if("podsafe_%s" % c.callsign)
+		if o.phase == "pod":
+			c._say_if("podsafe_%s" % c.callsign)
 		WingDecide.stat(c.pilot_class, "saved_pod")
 	_release(k, c, o, "delivered")
 
@@ -642,7 +677,9 @@ static func _drop(k: int, c, o, why: String) -> void:
 	dropped += 1
 	LogBatch.out("PODCARRY %s drops %s's pod: %s" % [_cs(c), _cs(o), why])
 	_tell(int(o.slot), -1, 0, S_DROP)  # (a human's falls from where it is: PilotMech._pod_step's plain fall)
-	if o is Wingman:
+	if o is Wingman and o.phase == "foot":
+		_stand(o)
+	elif o is Wingman:
 		o._land_t = -1.0  # (it falls from where it is: Wingman._update_out's drop)
 		o._eject_plan = {"drop": true}
 	_release(k, c, o, "dropped")

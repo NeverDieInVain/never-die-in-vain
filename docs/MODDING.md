@@ -567,7 +567,7 @@ PINTLE AUTO (key 3) on the shoulder pylons, and an extra arm on AUTO, pick their
 ```
 
 Add one with a patch file, `patches/<mod id>/data/pylon_fcs.json` (as above). Any key a profile leaves out is
-`standard`'s. `standard` is exactly PINTLE AUTO as it always was. Retuning it with a patch changes every machine.
+`standard`'s. `standard` is the game's own PINTLE AUTO. Retuning it with a patch changes every machine.
 
 | key | the game's | range | what it does |
 |---|---|---|---|
@@ -585,11 +585,13 @@ Add one with a patch file, `patches/<mod id>/data/pylon_fcs.json` (as above). An
 | `charge_bonus` | 100 | 0 to 500 | a Laser-class irradiating you scores this more |
 | `ahead` | 0.5 | 0 to 1 | at speed, a target ahead scores up to this share more, one behind this much less ... |
 | `ahead_from_kmh`, `ahead_full_kmh` | 72, 360 | 0 to 1000 | ... starting at the first speed, in full at the second |
-| `score` | laser 100, grappler 60, tank 30, destroyer 20 | 0 to 1000 each | what each BETA class is worth; `null` (or left out of `standard`): never fired on |
-| `range` | laser 1500, grappler 700, tank 600, destroyer 700 | 0 to 3000 m each | how far out each class is fired on |
+| `score` | laser 100, heavy_laser 95, reaver 80, grappler 60, big 45, fort 40, tank 30, destroyer 20, warrior 8 | 0 to 1000 each | what each BETA class is worth; `null` (or left out of `standard`): never fired on |
+| `range` | laser 1500, heavy_laser 1200, reaver, grappler, big and destroyer 700, fort and tank 600, warrior 300 | 0 to 3000 m each | how far out each class is fired on |
 
 How it picks: a target scores its class's `score` x (1 - 0.5 x distance / `range`), plus the bonuses; the best one it can
-bear on with a clear line wins. The classes are `tank`, `warrior` (the Soldier-class), `grappler`, `destroyer`, `laser`.
+bear on with a clear line wins. The classes are `tank`, `warrior` (the Soldier-class), `grappler`, `destroyer`, `laser`,
+`heavy_laser`, `fort` (the Fort-class and the Fort-Laser), `reaver` and `big` (a mod's own big BETA). The last four and
+`warrior` are fired on since 0.8.1; `null` in a profile's `score` leaves a class out.
 A class with a score but no range isn't fired on.
 
 **Which profile a machine runs:** `"pylon_fcs"` in its `data/tsf_stats/<id>.json` (a built-in machine: a patch file) or a
@@ -1010,6 +1012,24 @@ and the item it opens, `data/equipment/guns/ex_t87_compact.json` (an equipment f
 <!-- project only -->- **Check:** `res://tools/research_check.tscn -- --mods-dir=<repo>/mods_example --mods=example_research` (headless, test saves):
   loads the example, pays two fake sorties, researches both nodes, confirms the gun (and a machine locked through
   `tsf_models.json`) open, clicks the page's button, and the debrief's line. `RESEARCHTEST PASS`.<!-- /project only -->
+
+## Your own maps (MODS > MAP IMPORT)
+
+MAP IMPORT turns a height picture into an empty map for the MISSION BUILDER. It's also at the end of the builder's map list.
+
+- **The picture:** a square 16-bit greyscale PNG or RAW16 file (`.raw` / `.r16`, little-endian), 256 to 8192 px. White is high,
+  north is up. A map is 1025 x 1025 heights over 32 x 32 km, one every 31.25 m, so 1025 px or more is best. An 8-bit PNG has only
+  256 heights and comes out smoothed. JPG and WebP are refused, because they lose detail.
+- **What you set:** the heights of black and white, the sea and its level, how steep cliffs may stay, forest, fields, the tree line,
+  the start, villages, small towns and roads. Missions reach 13 km from the middle (the amber line).
+- **What it writes:** one folder mod a map, `mods/map_<name>/`, with `data/zones/map_<name>_<4 letters>.json` (and its `_h`, `_map`,
+  `_src` and `_points` files), its mission `data/missions/open_map_...json`, its start in `data/sorties/zones/` and its picture on the
+  board. Restart to load it. Open the map again in MAP IMPORT to change it; it's always made afresh from the heights you imported.
+- **Co-op:** the map doesn't count towards "the same mods" for joining. Everyone who flies a mission on it needs the same copy, and
+  a pilot without it is told which map is missing when the mission is primed. Making the map again makes it a different copy.
+- **EXPORT MAP DATA** writes any map, the game's too, as `<name>.json` (heights in metres, named places, towns, roads) and
+  `<name>.r16`. Keep the two together: OPEN MAP DATA reads them back as a new map. The game's big cities, walls and Hives aren't in
+  it, only the ground, towns and roads.
 
 ## Custom TSFs (MODS > TSF BUILDER)
 
@@ -1452,7 +1472,7 @@ and balance are a starting point. Copy one, change it, and make it yours. This p
 | `tunneler` | Moves under the ground, comes up, opens its mouth and lets BETA out. Hit it in the open mouth. It throws a TSF standing over it |
 | `spitter` | Keeps its distance, spits globs you can dodge, and whips anyone close. Its throat sac is its weak spot. `"spit": 0` or `"whip": 0` takes one away |
 | `artillery` | Shells from up to 3 km, with a ring on the ground where each will land. The shells leave gas (`"gas": 1`), or smoke that AI wingmen can't see into (`"smoke": 1`). It can't fire at anyone close |
-| `fort_laser` | A Fort-class with nine laser eyes, three firing at once. Each eye can be shot out. Model by depibon: credit them if you share a mod built on it |
+| `fort_laser` | A Fort-class with nine laser eyes, three firing at once. Each eye can be shot out. A prototype, not a finished enemy. A custom mission's events can name one as `fort:op_<name>`. Model by depibon: credit them if you share a mod built on it |
 | `aberrant_alpha` | An aberrant: the Alpha Tank-class, bigger than the others, which leaps, dodges and hides |
 | `aberrant_brute` | An example of a copy: the Alpha, bigger, tougher and slower, and it never hides |
 | `reaver` | THE REAVER, a TSF-shaped BETA with blades, a whip arm and jump units. Each attack can be switched off |

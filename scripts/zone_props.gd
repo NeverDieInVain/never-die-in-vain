@@ -52,7 +52,7 @@ func build_a() -> void:
 	CityGrade.reset()  # (and its walking grids)
 	for v in zd.get("villages", []):
 		_village(v)
-	# A built zone's towns and sites (tools/zone_builder.gd features; kitayama has none).
+	# A built zone's towns and sites (scripts/zone_builder.gd features; kitayama has none).
 	for f in zd.get("features", []):
 		match String(f["type"]):
 			"town":

@@ -279,8 +279,20 @@ func spawn_group(spec: Dictionary) -> int:
 		u.livery = spec.get("livery", def.get("livery", ""))
 		_add_vehicle(u)
 		u.rk = float(spec.get("range_k", 1.0))
-		if spec.has("speed"):
-			u.top = minf(u.top, float(spec["speed"]))  # (a group's own pace: a rear base's traffic)
+		if bool(spec.get("own", false)) and u.top > 0.0 and def.has("road_speed"):
+			# (a mission maker's trucks, the Developer 2026-12-31: "realistic speeds on roads for custom missions": "road_speed" on a road, as ever
+			# across country; a SPEED of their own holds everywhere, up to "road_speed")
+			u.road_top = float(def["road_speed"])
+			if spec.has("speed"):
+				u.road_top = minf(u.road_top, float(spec["speed"]))
+				u.top = u.road_top
+				u.def = u.def.duplicate()
+				u.def["speed"] = u.top
+		elif spec.has("speed"):
+			u.top = minf(u.top, float(spec["speed"]))  # (a group's own pace: a rear base's traffic; a mission maker's SPEED)
+			if u.top > 0.0:
+				u.def = u.def.duplicate()
+				u.def["speed"] = u.top  # (what halt() and drive() bring it back to)
 		u.held_back = spec.has("held_back")
 		if spec.has("ammo_k"):
 			for w in u.ammo.size():
@@ -1244,6 +1256,12 @@ func _drive(u: Unit, dt: float) -> void:
 	var want := 0.0
 	var turn_to := u.yaw
 	var tracked := u.tracked
+	var top := u.top
+	if u.road_top > 0.0:
+		if (_tick + u.id) % 16 == 0:
+			u.on_road = _on_road(u.pos)
+		if u.on_road:
+			top = maxf(top, u.road_top)
 	var arrived := not is_finite(goal.x)
 	if is_finite(goal.x):
 		var to := Vector3(goal.x - u.pos.x, 0, goal.z - u.pos.z)
@@ -1252,9 +1270,11 @@ func _drive(u: Unit, dt: float) -> void:
 		if d > 3.0:
 			turn_to = atan2(-to.x, -to.z)
 			var err := absf(angle_difference(u.yaw, turn_to))
-			want = u.top * clampf((d - 2.0) / (25.0 if last else 6.0), 0.0, 1.0) * clampf(1.0 - err / deg_to_rad(80.0), 0.0 if tracked else 0.25, 1.0)
+			want = top * clampf((d - 2.0) / (25.0 if last else 6.0), 0.0, 1.0) * clampf(1.0 - err / deg_to_rad(80.0), 0.0 if tracked else 0.25, 1.0)
+			if u.road_top > 0.0:
+				want = minf(want, _bend_top(u, d, turn_to))
 			if u.order == "retreat":
-				want = u.top
+				want = top
 		else:
 			arrived = last
 			if tracked:
@@ -1274,6 +1294,8 @@ func _drive(u: Unit, dt: float) -> void:
 		var gap := u.pos.distance_to(u.lead.pos)
 		if gap < u.spacing * 0.75:
 			want = minf(want, u.lead.speed * clampf((gap - u.spacing * 0.4) / (u.spacing * 0.35), 0.0, 1.0))
+		elif u.road_top > 0.0:  # (at road speeds: slowing in time for the one ahead, further back the faster it goes)
+			want = minf(want, sqrt(u.lead.speed * u.lead.speed + 2.0 * u.accel * maxf(gap - u.spacing * 0.75 - u.speed * 0.5, 0.0)))
 	var rate := u.turn_rate
 	if not tracked:
 		rate *= clampf(u.speed / 4.0, 0.0, 1.0)  # wheels only turn while rolling
@@ -1339,6 +1361,43 @@ func _drive(u: Unit, dt: float) -> void:
 	u.dirty = true
 	u.hull_dirty = true
 	Hitch.lap_s("ally.dr.up", sq)
+
+
+## On asphalt, a lane or a street, or the map's main road (within a lane's width of it)?
+static func _on_road(p: Vector3) -> bool:
+	if absf(p.x - Terrain.road_x(p.z)) < 14.0:
+		return true
+	if Game.props == null:  # (the MISSION BUILDER: the paved roads alone)
+		return Terrain.paved_img != null and Terrain.paved_dist(p.x, p.z) < Terrain.paved_hw(p.x, p.z) + 6.0
+	return Game.props.on_road(p.x, p.z, 6.0)
+
+
+## The fastest a vehicle at road speed may go here and still take the bends ahead and stop at the end of its route: at each point
+## within its braking distance, BEND_MS for a square corner, no limit for a straight one. d, dir: to the point it's making for.
+const BEND_MS := 7.0
+const BEND_DEG := 60.0  # a turn this sharp or more is taken at BEND_MS
+func _bend_top(u: Unit, d: float, dir: float) -> float:
+	var out := INF
+	var i := u.wi
+	var reach := u.speed * u.speed / (2.0 * u.accel) + 40.0
+	while true:
+		var end := u.route.is_empty() or i >= u.route.size() - 1
+		var there := 1.0
+		if not end or u.loop:
+			var a := u.route[i]
+			var b := u.route[(i + 1) % u.route.size()]
+			var next := atan2(-(b.x - a.x), -(b.z - a.z))
+			var k := clampf(absf(angle_difference(dir, next)) / deg_to_rad(BEND_DEG), 0.0, 1.0)
+			there = lerpf(u.road_top, BEND_MS, sqrt(k))
+			dir = next
+			out = minf(out, sqrt(there * there + 2.0 * u.accel * maxf(d - 9.0 - there * 0.6, 0.0)))  # (_think moves it on that far short of the point)
+			d += a.distance_to(b)
+		else:
+			return minf(out, sqrt(there * there + 2.0 * u.accel * maxf(d - 4.0, 0.0)))
+		i = (i + 1) % u.route.size()
+		if d > reach or i == u.wi:
+			return out
+	return out
 
 
 ## The ground's tilt under a vehicle's footprint (front/back and side to side).

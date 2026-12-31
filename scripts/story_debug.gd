@@ -77,7 +77,7 @@ func _set_lead(l: Dictionary) -> void:
 	_lead_approach = l.get("approach", {})
 	_lead_short_of = l.get("short_of", {})
 	_lead_short_held = false
-	_lead_speed = float(l.get("speed", 90.0))
+	_lead_speed = minf(float(l.get("speed", 90.0)), Wingman.wing_speed)  # (WINGMEN'S SPEED: an AI lead's too; the kill doctrine has its own)
 	_lead_accel = float(l.get("accel", 0.0))
 	_lead_ramp = Vector2(lead.vel.x, lead.vel.z).length()
 	_ring_standoff = float(l.get("standoff", 250.0))

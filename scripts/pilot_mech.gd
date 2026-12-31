@@ -1388,7 +1388,9 @@ func basis() -> Basis:
 ## the tanks and its capacity with it (no refill brings that back); a leg below LEAK_BELOW leaks, harder the worse it is.
 const LEG_TANK := 35.0
 const LEAK_BELOW := 0.33
-const LEAK_MAX := 0.5  # %/s from a leg at its last hp
+## Half what it was, and slower as the tanks empty (x what's left: leak_now), the Developer 2026-12-30: "might be too high / scales to how
+## much fuel you have left".
+const LEAK_MAX := 0.25  # %/s from a leg at its last hp, the tanks full (0.5 until then, whatever was left)
 ## A sound leg never comes off to one blow, however big: it's left hanging on at LEG_FLOOR hp (crippled: limping,
 ## leaking), the rest of the blow into the hips and hull at LEG_SPILL; only a leg already at its floor comes off to the
 ## next blow (the Developer 2026-11-03: "a lot of TSFs get legs ripped off ... rather than legs just popping off like a
@@ -1452,6 +1454,11 @@ static func leak_rate(p: Dictionary, pmax: Dictionary) -> float:
 	return r
 
 
+## The leak with this much left in the tanks: the emptier, the slower.
+static func leak_now(rate: float, left: float) -> float:
+	return rate * clampf(left / 100.0, 0.0, 1.0)
+
+
 ## How low a leak can take the tanks: a leaking leg drains its own share, not the hull's.
 static func leak_floor(p: Dictionary, pmax: Dictionary) -> float:
 	var n := 0
@@ -1465,7 +1472,7 @@ static func leak_floor(p: Dictionary, pmax: Dictionary) -> float:
 func _leg_tanks(dt: float) -> void:
 	var lr := leak_rate(parts, part_hp)
 	if lr > 0.0 and propellant > leak_floor(parts, part_hp):
-		propellant = maxf(propellant - lr * dt, leak_floor(parts, part_hp))
+		propellant = maxf(propellant - leak_now(lr, propellant) * dt, leak_floor(parts, part_hp))
 	propellant = minf(propellant, prop_cap())
 	var off := legs_off(parts)
 	var air := not grounded and phase == "mech"
@@ -2219,6 +2226,22 @@ func thrown_from_weev(impulse: Vector3) -> void:
 	vel = impulse.slide(Vector3.UP)
 
 
+## Sat in a TSF's hand (THE POD CARRY): PodCarry moves you on the host, a guest from the carrier it can see. You can look about.
+func _foot_carried(dt: float) -> void:
+	accel = Vector3.ZERO
+	yaw = lerp_angle(yaw, yaw_target, minf(dt * 14.0, 1.0))
+	yaw_target = yaw + wrapf(yaw_target - yaw, -PI, PI)
+	boosting = false
+	stamina = clampf(stamina + 0.07 * dt, 0.0, 1.0)
+	if not Net.is_host() and is_instance_valid(carried_by):
+		pos = PodCarry.pod_at(carried_by, carried_hand, true)
+		vel = carried_by.vel
+	ground_h = Terrain.ground(pos)
+	agl = pos.y - ground_h
+	grounded = true
+	_foot_vy = 0.0
+
+
 func _foot_step(dt: float) -> void:
 	accel = Vector3.ZERO
 	if feed_held:
@@ -2367,6 +2390,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			leave_noe_to_assist()
 		else:
 			set_noe(true)
+			if noe and not Game.auto_assist:
+				assist = false  # (AUTO TERRAIN FOLLOW off: X turns it on)
 	elif event.is_action_pressed("haf"):
 		toggle_haf()
 	elif event.is_action_pressed("assist"):
@@ -3884,14 +3909,16 @@ func leave_noe_to_assist() -> void:
 	set_noe(false)
 	if noe or grounded or haf:
 		return
-	set_hover(true)
-	if hover:
+	set_hover(true, Game.auto_assist)  # (AUTO TERRAIN FOLLOW off: the height it brakes at is held, as Space-Space)
+	if hover and hover_assist:
 		hover_alt = clampf(h, HOVER_HEIGHT, 1500.0)  # (this height, no drop & catch)
 
 
 func set_noe(on: bool) -> void:
 	if on == noe or not alive or hd_phase != HardDash.PHASE_NONE or (on and (jump_lost or phase != "mech")):
 		return  # (a hard dash under way: committed, Ctrl waits till it's over)
+	if on and propellant <= 0.0:
+		return  # (dry tanks: no NOE, as no jump mode. Its shove forward came free each time, so Ctrl spammed on empty kept speeding up: the players' Discord 2026-12-30)
 	noe = on
 	hover = false
 	if not on and haf:
@@ -3929,13 +3956,19 @@ func _held(action: String, key: String) -> bool:
 		return bool(auto[key])
 	if not input_enabled or not Input.is_action_pressed(action):
 		return false
-	if action == "boost" and not keys_down(action) and not PadInput.holds(action):
+	if (action == "boost" or action == "dodge") and not keys_down(action) and not PadInput.holds(action) and not _vr_holds(action):
 		# (the Developer 2026-10-15, BOOST DBG: after an overheat the "boost" action stayed pressed with
 		# Shift up (Godot missed the action's release, not the key's): boost back on by itself as soon
 		# as it cooled. The action is believed only while a key bound to it is really down.)
+		# ("dodge" too, a player's report 2026-12-30, NDIV-9W: left stuck, W / A / S / D alone dash till the units overheat.)
 		Input.action_release(action)
 		return false
 	return true
+
+
+## Whether the VR controllers hold action (VrRig._act presses it with no key and no event behind it).
+static func _vr_holds(action: String) -> bool:
+	return VrRig.me != null and bool(VrRig.me._held.get(StringName(action), false))
 
 
 ## Whether any key bound to action is physically down now (InputMap's key events).
@@ -3970,7 +4003,9 @@ func step(dt: float) -> void:
 		_pod_step(dt)
 		return
 	if phase == "foot":
-		if scooter != null:
+		if carried_by != null:
+			_foot_carried(dt)
+		elif scooter != null:
 			scooter.step(self, dt)
 		elif ride_unit >= 0:
 			_ride_step(dt)

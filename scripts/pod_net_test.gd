@@ -9,6 +9,7 @@ extends RefCounted
 ##   guest_drop  the same; the guest is knocked down with the pod in its hand: dropped.
 ##   cling       the guest ejects; the host keeps three Tank-class latching onto it, the J, the flight and all, till the pod's down:
 ##               none may be on it when it lands. (A mission with Tank-class in it: THE LINE's --beat=kill_push1.)
+##   host_grab_foot, guest_grab_foot, guest_drop_foot   the same with the ejected pilot out of the pod and on foot (its FOOT_AT s).
 ## PODNET lines on both logs, once a second.
 
 const T0 := 6.0  # s of mission time: the J
@@ -21,10 +22,21 @@ static var _next_try := 0.0
 static var _knocked := false
 
 
+const FOOT_AT := T0 + 9.0
+static var _foot := false
+static var _left := false
+
+
 static func step(m, mode: String) -> void:
 	var me = m.player
 	var lr = m.last_resort
 	var t: float = m.mission_t
+	_foot = mode.ends_with("_foot")
+	mode = mode.trim_suffix("_foot")
+	if _foot and _ejected and not _left and t >= FOOT_AT and lr.can_leave_pod():
+		_left = true
+		lr.leave_pod()
+		LogBatch.out("PODNET %.1f out of the pod: phase %s" % [t, me.phase])
 	if _start == Vector3.INF and t >= 3.0:
 		_start = me.pos  # (not the very first tick: a guest isn't at its start yet)
 	var host: bool = Net.is_host()
@@ -113,7 +125,7 @@ static func _grabber(m, me, mode: String, t: float) -> void:
 	if _got_at >= 0.0 or me.phase != "mech":
 		return
 	var o = PodCarry.nearest_pod(me.pos, 1.0e7)
-	if o == null:
+	if o == null or (_foot and o.phase != "foot"):
 		return
 	var at: Vector3 = o.pos - Basis(Vector3.UP, float(me.yaw)) * PodCarry.HAND_AT
 	at.y = o.pos.y + 5.0  # (from the pod, not the terrain: it may have come down under a roof)

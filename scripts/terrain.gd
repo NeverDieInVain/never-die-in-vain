@@ -262,7 +262,7 @@ func _build_hive_paint(id: String, hv: Dictionary) -> void:
 
 
 ## THE BEACH PAINT (THE SEAWALL 2026-11-03; shaders/beach_ground.gdshaderinc): a zone's "beach_paint" (its bin, RGBA8 N^2,
-## baked by tools/zone_builder.gd: R sand, G rock, B wet) as the global sampler beach_paint; a 1x1 black image elsewhere.
+## baked by scripts/zone_builder.gd: R sand, G rock, B wet) as the global sampler beach_paint; a 1x1 black image elsewhere.
 var _beach_blank: ImageTexture = null
 var _beach_bytes := PackedByteArray()  # (kept: sand_at, the ground wash's sand)
 

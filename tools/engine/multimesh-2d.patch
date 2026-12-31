@@ -1,0 +1,133 @@
+From ffca0818ce733a83627e1e0c90315754f6c1b4d6 Mon Sep 17 00:00:00 2001
+From: Magpie <magpie@ndiv.local>
+Date: Wed, 30 Dec 2026 13:27:31 +0000
+Subject: [PATCH] NDIV: a 2D MultiMesh keeps its picture when motion vectors
+ come on, and a lost graphics card no longer crashes MultiMesh interpolation
+
+The radar: turning motion vectors on frees a MultiMesh's buffer, but the 2D uniform set made on it was kept and went on being
+bound. Now it's dropped with the 3D one. The 2D format isn't doubled for motion vectors any more either: the canvas always
+draws from the buffer's start, so it would have shown the update before every other time.
+
+NDIV.exe+0x23DB449: with the device gone the buffer reads back empty, and the interpolation functions indexed the empty arrays.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ .../renderer_rd/storage_rd/mesh_storage.cpp   |  8 +++++-
+ servers/rendering/storage/mesh_storage.cpp    | 26 +++++++++++++++++++
+ 2 files changed, 33 insertions(+), 1 deletion(-)
+
+diff --git a/servers/rendering/renderer_rd/storage_rd/mesh_storage.cpp b/servers/rendering/renderer_rd/storage_rd/mesh_storage.cpp
+index b5c69b4..c621875 100644
+--- a/servers/rendering/renderer_rd/storage_rd/mesh_storage.cpp
++++ b/servers/rendering/renderer_rd/storage_rd/mesh_storage.cpp
+@@ -1635,6 +1635,7 @@ void MeshStorage::_multimesh_enable_motion_vectors(MultiMesh *multimesh) {
+ 	}
+ 
+ 	multimesh->buffer = new_buffer;
++	multimesh->uniform_set_2d = RID(); // Cleared by dependency.
+ 	multimesh->uniform_set_3d = RID(); // Cleared by dependency.
+ 
+ 	// Invalidate any references to the buffer that was released and the uniform set that was pointing to it.
+@@ -2110,7 +2111,9 @@ void MeshStorage::_multimesh_set_buffer(RID p_multimesh, const Vector<float> &p_
+ 
+ 	bool used_motion_vectors = multimesh->motion_vectors_enabled;
+ 	bool uses_motion_vectors = (RSG::viewport->get_num_viewports_with_motion_vectors() > 0) || (RendererCompositorStorage::get_singleton()->get_num_compositor_effects_with_motion_vectors() > 0);
+-	if (uses_motion_vectors) {
++	// NDIV: not for the 2D format. The canvas always draws from the start of the buffer, so with two halves in turn
++	// it would show the update before this one every other time. _multimesh_instance_set_transform_2d() doesn't either.
++	if (uses_motion_vectors && multimesh->xform_format == RSE::MULTIMESH_TRANSFORM_3D) {
+ 		_multimesh_enable_motion_vectors(multimesh);
+ 	}
+ 
+@@ -2177,6 +2180,9 @@ Vector<float> MeshStorage::_multimesh_get_buffer(RID p_multimesh) const {
+ 			memcpy(w, r, ret.size() * sizeof(float));
+ 		} else {
+ 			Vector<uint8_t> buffer = RD::get_singleton()->buffer_get_data(multimesh->buffer);
++			if (buffer.is_empty()) {
++				return Vector<float>(); // NDIV: nothing could be read back (the graphics device is gone).
++			}
+ 			const uint8_t *r = buffer.ptr() + multimesh->motion_vectors_current_offset * multimesh->stride_cache * sizeof(float);
+ 			memcpy(w, r, ret.size() * sizeof(float));
+ 		}
+diff --git a/servers/rendering/storage/mesh_storage.cpp b/servers/rendering/storage/mesh_storage.cpp
+index a2ab8d5..30eb71e 100644
+--- a/servers/rendering/storage/mesh_storage.cpp
++++ b/servers/rendering/storage/mesh_storage.cpp
+@@ -82,6 +82,10 @@ void RendererMeshStorage::multimesh_instance_set_transform(RID p_multimesh, int
+ 		ERR_FAIL_COND(p_index >= mmi->_num_instances);
+ 		ERR_FAIL_COND(mmi->_vf_size_xform != 12);
+ 
++		if (mmi->_data_curr.is_empty()) {
++			return; // NDIV: see multimesh_set_physics_interpolated().
++		}
++
+ 		int start = p_index * mmi->_stride;
+ 		float *ptr = mmi->_data_curr.ptrw();
+ 		ptr += start;
+@@ -120,6 +124,10 @@ void RendererMeshStorage::multimesh_instance_set_transform_2d(RID p_multimesh, i
+ 		ERR_FAIL_COND(p_index >= mmi->_num_instances);
+ 		ERR_FAIL_COND(mmi->_vf_size_xform != 8);
+ 
++		if (mmi->_data_curr.is_empty()) {
++			return; // NDIV: see multimesh_set_physics_interpolated().
++		}
++
+ 		int start = p_index * mmi->_stride;
+ 		float *ptr = mmi->_data_curr.ptrw();
+ 		ptr += start;
+@@ -155,6 +163,10 @@ void RendererMeshStorage::multimesh_instance_set_color(RID p_multimesh, int p_in
+ 		ERR_FAIL_COND(p_index >= mmi->_num_instances);
+ 		ERR_FAIL_COND(mmi->_vf_size_color == 0);
+ 
++		if (mmi->_data_curr.is_empty()) {
++			return; // NDIV: see multimesh_set_physics_interpolated().
++		}
++
+ 		int start = (p_index * mmi->_stride) + mmi->_vf_size_xform;
+ 		float *ptr = mmi->_data_curr.ptrw();
+ 		ptr += start;
+@@ -182,6 +194,10 @@ void RendererMeshStorage::multimesh_instance_set_custom_data(RID p_multimesh, in
+ 		ERR_FAIL_COND(p_index >= mmi->_num_instances);
+ 		ERR_FAIL_COND(mmi->_vf_size_data == 0);
+ 
++		if (mmi->_data_curr.is_empty()) {
++			return; // NDIV: see multimesh_set_physics_interpolated().
++		}
++
+ 		int start = (p_index * mmi->_stride) + mmi->_vf_size_xform + mmi->_vf_size_color;
+ 		float *ptr = mmi->_data_curr.ptrw();
+ 		ptr += start;
+@@ -296,6 +312,8 @@ void RendererMeshStorage::multimesh_set_physics_interpolated(RID p_multimesh, bo
+ 		// we want to get the current buffer data from the backend,
+ 		// and reset all the instances.
+ 		if (p_interpolated) {
++			// NDIV: this comes back empty once the graphics device is gone (no buffer to read),
++			// with _num_instances unchanged, so whatever indexes these arrays has to check for that.
+ 			mmi->_data_curr = _multimesh_get_buffer(p_multimesh);
+ 			mmi->_data_prev = mmi->_data_curr;
+ 			mmi->_data_interpolated = mmi->_data_curr;
+@@ -315,6 +333,10 @@ void RendererMeshStorage::multimesh_instance_reset_physics_interpolation(RID p_m
+ 	MultiMeshInterpolator *mmi = _multimesh_get_interpolator(p_multimesh);
+ 	if (mmi) {
+ 		ERR_FAIL_INDEX(p_index, mmi->_num_instances);
++		if (mmi->_data_curr.is_empty()) {
++			return; // NDIV: see multimesh_set_physics_interpolated().
++		}
++		ERR_FAIL_COND(mmi->_data_prev.size() != mmi->_data_curr.size());
+ 
+ 		float *w = mmi->_data_prev.ptrw();
+ 		const float *r = mmi->_data_curr.ptr();
+@@ -438,6 +460,10 @@ void RendererMeshStorage::update_interpolation_frame(bool p_process) {
+ 			// so just using a Basis lerp for now.
+ 			MultiMeshInterpolator *mmi = _multimesh_get_interpolator(rid);
+ 			if (mmi) {
++				if (mmi->_data_curr.is_empty() || mmi->_data_prev.size() != mmi->_data_curr.size()) {
++					continue; // NDIV: see multimesh_set_physics_interpolated().
++				}
++
+ 				// Make sure arrays are the correct size.
+ 				DEV_ASSERT(mmi->_data_prev.size() == mmi->_data_curr.size());
+ 
+-- 
+2.56.0.windows.1
+

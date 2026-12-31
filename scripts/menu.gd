@@ -145,11 +145,13 @@ func _ready() -> void:
 			print("TEST host: rejected a pilot: " + msg))
 	_refresh()
 	Mods.reached_menu()  # (this launch's mods let the game start: no safe mode next time)
-	if _menu_test != "":
+	if _menu_test != "" and not Array(OS.get_cmdline_user_args()).any(func(x): return String(x).begins_with("--map-import-page=")):
 		_run_menu_test()
 	for ta in OS.get_cmdline_user_args():
 		if ta.begins_with("--tsfb-test=") or ta == "--tsfb-open":  # (MODS > TSF BUILDER, driven: TsfBuilder._run_test; -open: just shown)
 			open_tsf_builder()
+		elif ta.begins_with("--map-import-page="):
+			open_map_import()
 	if _net_test != "":
 		_run_net_test()
 
@@ -1266,6 +1268,22 @@ func open_tsf_builder() -> void:
 		tsf_builder = null
 		_focus_page())
 	add_child(tsf_builder)
+
+
+## MODS > MAP IMPORT, or the MISSION BUILDER's map list (0.8.1): a height picture made into a map (scripts/map_import_page.gd).
+## unsaved: the builder's draft isn't saved, and a restart would lose it.
+var map_import: MapImportPage
+func open_map_import(unsaved := false) -> void:
+	if map_import != null and is_instance_valid(map_import):
+		return
+	map_import = MapImportPage.new()
+	map_import.unsaved = unsaved
+	map_import.restart.connect(mods_page._restart)
+	map_import.closed.connect(func():
+		map_import.queue_free()
+		map_import = null
+		_focus_page())
+	add_child(map_import)
 
 
 func _debug_scene(id: String) -> void:

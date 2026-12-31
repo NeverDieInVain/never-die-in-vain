@@ -117,6 +117,7 @@ func _run() -> void:
 	_plain("the engine stopped itself, the card had dropped out", {"record": stop, "card_lost": true}, "d3d12", {}, "", "vulkan")
 	_plain("the engine stopped itself, after a freeze", {"record": stop, "froze": "froze"}, "d3d12", {}, "", "vulkan")
 	_plain("the same error in the driver", {"record": stop.replace("NDIV.exe", "nvwgf2umx.dll")}, "d3d12", {}, "", "vulkan")
+	_plain("a script's division by zero", {"record": "0xC0000094 (division by zero) in NDIV.exe 4.7.2.0 at +0x287B869"}, "d3d12", {}, "", "")
 	_plain("another error in the game's own file", {"record": stop.replace("0xC0000409", "0xC0000005")}, "d3d12", {}, "", "vulkan")
 	_plain("a kill on the game's VULKAN", {"watch": true}, "vulkan", auto, "", "")
 	# AMD's Vulkan driver crashing on a picked VULKAN (0.7.11): back once, by its name in Windows' crash record only.

@@ -18,6 +18,8 @@ const ROOT := "res://xinba"
 const VERSION := "4.1.7"
 const PACKS := "ndiv_"  # his mod's packs' ids begin with it
 const AUTOLOADS := ["XinbaResearch", "FrameStats"]  # what his own mod's override.cfg starts, from folders beside the .exe
+const LOADER := "XinbaModules"  # .. or since 4.1.7 the one autoload that starts them both (and his other mods: K21, XG-70D, Optics)
+const LOADED := ["res://NDIV_Research/Pilot.gd", "res://NDIV_Performance/Flight.gd"]  # the two as it finds them
 
 const DEFAULT := true  # with nothing saved
 
@@ -73,14 +75,23 @@ static func _mod_loaded() -> bool:
 
 
 ## His own mod with its packs taken out of mods/ but its override.cfg and script folders still beside the .exe: Godot starts those
-## scripts all the same. "XinbaResearch, FrameStats", or "" (also when only the override.cfg is left: its files gone, nothing starts).
+## scripts all the same. "XinbaResearch, FrameStats", "XinbaModules", or "" (also when only the override.cfg is left: its files gone, nothing starts).
 static func left_behind() -> String:
 	var out := PackedStringArray()
 	for n: String in AUTOLOADS:
-		var p := String(ProjectSettings.get_setting("autoload/" + n, "")).trim_prefix("*")
-		if p != "" and (ResourceLoader.exists(p) or FileAccess.file_exists(p) or FileAccess.file_exists(OS.get_executable_path().get_base_dir().path_join(p.trim_prefix("res://")))):
+		if _there(_autoload(n)):
 			out.append(n)
+	if _there(_autoload(LOADER)) and LOADED.any(_there):  # (there for another of his mods alone, it's no clash)
+		out.append(LOADER)
 	return ", ".join(out)
+
+
+static func _autoload(n: String) -> String:
+	return String(ProjectSettings.get_setting("autoload/" + n, "")).trim_prefix("*")
+
+
+static func _there(p: String) -> bool:
+	return p != "" and (ResourceLoader.exists(p) or FileAccess.file_exists(p) or FileAccess.file_exists(OS.get_executable_path().get_base_dir().path_join(p.trim_prefix("res://"))))
 
 
 ## Why the setting is ON but his content isn't in, for the settings row: "" or a few words.

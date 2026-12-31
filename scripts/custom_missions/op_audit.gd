@@ -635,6 +635,8 @@ func _refs(cond: String) -> Array:
 				out.append("post:op_" + String(id))
 			elif String(add[id].get("kind", "")) in ["fort", "heavy"]:
 				out.append("%s:op_%s" % [add[id]["kind"], id])
+			elif Place.fort_like(add[id]):
+				out.append("fort:op_" + String(id))  # (a Fort-Laser)
 	return out
 
 

@@ -229,6 +229,8 @@ Q: How do I fly?
 - Space climbs, C descends. Hold C to land.
 - Ctrl: NOE, fast and low. This is how you travel.
 - X: holds your height over the ground in jump mode, follows the ground in NOE.
+  Switching modes turns it on by itself. To stop that, turn off AUTO TERRAIN FOLLOW in
+  SETTINGS > GAMEPLAY.
 - Shift: boost. It heats the jump units, so don't lean on it.
 
 Q: How do I stop getting shot out of the sky?
@@ -327,6 +329,16 @@ hand puts its rifle away and takes the pod. Carry it back to where you started, 
 friendly ground units, and it's set down with the pilot safe. The rifle goes back in
 your hand. Hold I again to put it down anywhere else; the pilot waits in it for another
 pickup.
+
+Q: Can I pick up a pilot on foot?
+Yes, the same way: get low and slow beside them, hold I, and take them back to where you
+started. It works for anyone whose TSF is lost, and AI wingmen will come for you too. Keep
+a hand free: one holding a sword or a shield can't take anybody.
+
+Q: What are the coloured markers on pilots in trouble?
+Distress beacons. Pink is a TSF that's down or calling for help, amber an escape pod,
+yellow a pilot on foot. Turn your own on or off with 6, then + (6, then 3 in the pod).
+SETTINGS > HUD & CAMERA > DISTRESS BEACONS makes them bigger (BOLD) or turns them off.
 
 Q: How do I use a controller?
 Controllers are untested. The support and the button mapping are there for you to
@@ -618,8 +630,10 @@ enemy TSFs to shoot down). TEST tells you what still needs fixing and flies it. 
 F1) explains it all. Fly it alone from CUSTOM
 MISSIONS (EDIT there opens it in the builder again), or with your wing: pick it on the
 mission board's CUSTOM MISSIONS tab. Custom missions are off the record: nobody's pilot
-is lost, and there are no medals or XP. Your kills still earn commissary credits, one for
-every 10 and double that if you win, and a win drops cards and cosmetics.
+is lost, and there are no medals. Your kills still earn commissary credits, one for every
+10 and double that if you win, and a win drops cards and cosmetics. A win you come back
+from gives XP too: the harder the mission's grade the more, if you have the kills for it
+(15 for a D, 40 for a C, 90 for a B, 160 for an A, 240 for an S).
 
 Q: Where do I put a mission I've downloaded?
 In the missions folder. CUSTOM MISSIONS on the main menu, and the mission board's tab of

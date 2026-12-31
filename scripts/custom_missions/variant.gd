@@ -43,6 +43,7 @@ extends RefCounted
 ##                          carrier opening. Played alone and in a wing, everyone together (scripts/op_orbital.gd)
 ##   "active_cap": n        ACTIVE BETA (any type): how many BETA think and fight one by one at once, all mission long, in place of
 ##                          the game's 320 and the mission's own (320 to Swarm.CAP_MOST); the host's CPU pays for them
+##   "wing_speed": n        WINGMEN'S SPEED (any type): the fastest the player's AI wingmen cruise, m/s (WING_SPEED); off near BETA (Wingman.wing_top)
 ##   "director": {...}      THE OPERATION'S OWN WAVES (any type, any map): wave sets of its own beside the mission's waves,
 ##                          each started and stopped by itself (its "start", events' ["waves", set, "on" | "off"]), and the
 ##                          mission's own waves on or off ("mission_waves") (scripts/custom_missions/op_director.gd)
@@ -175,7 +176,9 @@ static func new_doc(base_id: String) -> Dictionary:
 
 
 ## "" if the file can fly, else why not (one line, for the builder's status bar).
-const CHANGE_KEYS := ["breach", "lasers", "heavy_lasers", "forts", "endless", "no_end", "hold_s", "evac_all", "weather", "time_of_day", "squad_style", "respawns", "pvp", "kill_goal", "takeover", "insertion", "active_cap", "director", "objectives", "radio", "scale_players"] + TUNNEL_KEYS + WAVE_KEYS
+const CHANGE_KEYS := ["breach", "lasers", "heavy_lasers", "forts", "endless", "no_end", "hold_s", "evac_all", "weather", "time_of_day", "squad_style", "respawns", "pvp", "kill_goal", "takeover", "insertion", "active_cap", "wing_speed", "director", "objectives", "radio", "scale_players"] + TUNNEL_KEYS + WAVE_KEYS
+const WING_SPEED := [60, 200]  # m/s
+const WING_SPEED_STEPS := [0, 70, 85, 97, 111, 139, 167]  # (the RULES row: 0 none, then about 250 to 600 km/h)
 const TUNNEL_KEYS := ["tunnel_start", "tunnel_beta", "tunnel_win"]
 const TUNNEL_STARTS := {"rim": "spire_rim", "tunnel": "spire_solo"}  # (as the file says it: the map's waypoint)
 const TUNNEL_WINS := ["superior", "events"]
@@ -326,6 +329,9 @@ static func validate(doc: Dictionary) -> String:
 					return "\"insertion\" must be orbital (leave it out for the mission's own start)"
 				if landing(String(doc.get("base", "")), zone, Place.start_point(ch.get("place"))).is_empty():
 					return "%s has no landing zone on %s: place a start point for it to land at" % [String(b["name"]), zone]
+			"wing_speed":
+				if not (ch[k] is float or ch[k] is int) or float(ch[k]) < WING_SPEED[0] or float(ch[k]) > WING_SPEED[1]:
+					return "\"wing_speed\" must be %d to %d metres a second (leave it out for no limit)" % WING_SPEED
 			"active_cap":
 				if not (ch[k] is float or ch[k] is int) or float(ch[k]) != floorf(float(ch[k])) or int(ch[k]) < Swarm.MAX_ACTIVE or int(ch[k]) > Swarm.CAP_MOST:
 					return "\"active_cap\" must be %d to %d (leave it out for the mission's own)" % [Swarm.MAX_ACTIVE, Swarm.CAP_MOST]
@@ -696,6 +702,8 @@ static func roll_for(doc: Dictionary) -> Dictionary:
 			r["variant"][k] = String(doc[k]).strip_edges()
 	r["variant"]["luck"] = _luck()  # (the events' "chance" and "one_of", the same on every machine: StoryEvents)
 	r["map"] = String(doc["zone"])
+	if MapImport.is_map(String(doc["zone"])):
+		r["own_map"] = MapImport.wire(String(doc["zone"]))  # (the others need the same map: SortieGen.roll_issue)
 	LogBatch.out("OPERATION %s on %s, grade %s, seed %d: %s" % [id, doc["zone"], r.get("grade", ""), sd, JSON.stringify(r["variant"])])
 	return r
 
@@ -773,6 +781,8 @@ static func apply(m: Dictionary, ch: Dictionary) -> Dictionary:
 			m.erase("orbital_drop")  # (BLACK MARROW's own drop comes down on the rim, for a flight on one side)
 	if ch.has("squad_style"):
 		m["squad_style"] = str(ch["squad_style"])  # (main_core._formation_flanks: Wingman.squad_style)
+	if ch.has("wing_speed"):
+		m["wing_speed"] = float(ch["wing_speed"])  # (the same: Wingman.wing_speed)
 	if Swarm.own_cap(ch) > 0:
 		m["active_cap"] = Swarm.own_cap(ch)  # (ACTIVE BETA: Story.setup, WaveDirector)
 	if respawns(ch) != 0:

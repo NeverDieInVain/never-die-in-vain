@@ -414,6 +414,8 @@ func _ai_lod(dt: float) -> void:
 			kn = n if n > 1 or d < AI_LOD_BETA or _ai_lod_beta_off else 2
 			if n == 1 and d >= AI_LOD_CLOSE and not swarm.in_zoom(w.pos) and not (w.melee != null and w.melee.engaged) and not (d < AI_LOD_SEEN and lcam != null and lcam.is_position_in_frustum(w.pos + Vector3(0, 10, 0) - Game.origin)):
 				n = 2  # (kn as it was: within AI_LOD_MID the BETA round it keep their rates; AI_LOD_CLOSE / SEEN: main_state.gd)
+			if n == 2 and ai_third > 0.0 and d >= ai_third and not Swarm.half_on and not swarm.in_zoom(w.pos) and not (w.melee != null and w.melee.engaged):
+				n = 3  # (THE THIRD TICK; kn as it was)
 		w.lod_every = n
 		w.lod_k = [1.0, 1.0, 1.5, 2.0][kn]
 	if Swarm.half_on:

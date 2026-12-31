@@ -38,8 +38,12 @@ void vertex(){
 		vec2 hi=vec2(1.);
 		if(-cc.z>radius+.1){
 			vec2 scale=vec2(PROJECTION_MATRIX[0].x,PROJECTION_MATRIX[1].y);
-			vec2 a=(cc.xy-vec2(radius))*scale;
-			vec2 b=(cc.xy+vec2(radius))*scale;
+			// (the renderer flips Y, so scale.y is negative and the two ends come out swapped: sorted, or the
+			// quad stops short of the cloud's top and bottom)
+			vec2 e0=(cc.xy-vec2(radius))*scale;
+			vec2 e1=(cc.xy+vec2(radius))*scale;
+			vec2 a=min(e0,e1);
+			vec2 b=max(e0,e1);
 			lo=clamp(min(a/(-cc.z-radius),a/(-cc.z+radius)),vec2(-1.),vec2(1.));
 			hi=clamp(max(b/(-cc.z-radius),b/(-cc.z+radius)),vec2(-1.),vec2(1.));
 		}
