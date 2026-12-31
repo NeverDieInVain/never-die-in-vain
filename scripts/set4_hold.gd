@@ -113,9 +113,8 @@ func setup(p: Set4Pilot, k: String, col := Color.WHITE, st := "lit", item := "")
 	_att.add_child(_prop)
 	_hand_frame()
 	_size()
-	var male := false
-	for pre in ["m_", "mhs_", "mu_", "male_"]:
-		male = male or p._path.get_file().begins_with(pre)
+	var f := p._path.get_file()
+	var male := f.begins_with("male_") or Set4Pilot.PREFIX["male"].values().any(func(pre): return f.begins_with(pre))
 	lips = LIPS["male" if male else "female"]
 	_reach = p._sk.get_node_or_null("Set4Reach") as Set4Reach
 	if _reach == null:
