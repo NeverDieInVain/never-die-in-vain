@@ -584,7 +584,7 @@ static func _regex(src: String) -> RegEx:
 		if k == "%%":
 			out += "%"
 		elif k.begins_with("{") or k.ends_with("s") or k.ends_with("c"):
-			out += "([^\\n]{0,90}?)"
+			out += "([^\\n]*?)"  # (no length cap: a filled body can be a whole radio call)
 		elif k.to_lower().ends_with("x"):
 			out += "([0-9a-fA-F]+)"
 		else:

@@ -169,7 +169,7 @@ func _load_lines() -> void:
 				lines[id] = (lines[id] as Dictionary).merged(fc[id], true)
 	for id in lines:
 		var l: Dictionary = lines[id]
-		if sortie_flight and _wing_id != "TAKA" and bool(l.get("flight_name", true)) and (String(l.get("en", "")).contains("Taka") or String(l.get("ja", "")).contains("タカ")):
+		if sortie_flight and _wing_id != "TAKA" and flight_name_line(l):
 			_flight_name_lines[id] = true
 		if l.has("to"):
 			CALLS[id] = l
@@ -1634,6 +1634,37 @@ static func flight_en(wid: String) -> String:
 	return String(callsigns().get("wings", {}).get(wid, {}).get("en", wid.capitalize()))
 
 
+static var _flight_title_re: RegEx
+static var _flight_upper_re: RegEx
+
+
+static func _flight_name_res() -> void:
+	if _flight_title_re == null:
+		_flight_title_re = RegEx.create_from_string("\\bTaka\\b")
+		_flight_upper_re = RegEx.create_from_string("\\bTAKA\\b")
+
+
+## Whether a line names the player's flight ("Taka", "TAKA" or "タカ" as a whole word: never "Takane").
+## Lines that name a separate unit called Taka set "flight_name": false (radio and briefing lines alike).
+static func flight_name_line(l: Dictionary) -> bool:
+	if not bool(l.get("flight_name", true)):
+		return false
+	_flight_name_res()
+	var en := String(l.get("en", ""))
+	return _flight_title_re.search(en) != null or _flight_upper_re.search(en) != null or String(l.get("ja", "")).contains("タカ")
+
+
+## The picked flight's name in place of Taka / TAKA / タカ in a translated subtitle (radio and briefing).
+static func flight_name_swap(text: String, wid: String) -> String:
+	if wid == "" or wid == "TAKA":
+		return text
+	_flight_name_res()
+	var w: Dictionary = callsigns().get("wings", {}).get(wid, {})
+	var en := String(w.get("en", wid.capitalize()))
+	var ja := String(w.get("ja", en))
+	return _flight_title_re.sub(_flight_upper_re.sub(text, en.to_upper(), true), en, true).replace("タカ", ja)
+
+
 ## The subtitle for a line, with the picked flight's name where "Taka" meant the player's flight.
 ## (Translated before the swap: the English source and the PO have Taka; audio keeps its recorded take
 ## where no modular call exists for the picked flight; lines with "flight_name": false stay as written.)
@@ -1641,10 +1672,7 @@ func _subtitle(id: String, text: String) -> String:
 	var out := Game.subtitle(text)
 	if not _flight_name_lines.has(id):
 		return out
-	var w: Dictionary = CS.get("wings", {}).get(_wing_id, {})
-	var en := String(w.get("en", _wing_id.capitalize()))
-	var ja := String(w.get("ja", en))
-	return out.replace("Taka", en).replace("TAKA", en.to_upper()).replace("タカ", ja)
+	return flight_name_swap(out, _wing_id)
 
 
 var sortie_flight := false  # this mission flies a FLIGHT CALLSIGN picked on the board (a sortie), not a story's own

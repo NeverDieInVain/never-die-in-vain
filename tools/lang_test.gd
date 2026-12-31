@@ -44,6 +44,7 @@ func _ready() -> void:
 	for i in 100000:
 		Lang.t("SELF-DESTRUCT")
 	print("LANG TEST in English: %.3f us each" % ((Time.get_ticks_usec() - t0) / 100000.0))
+	_flight_names()
 	_is("a missing file", str(Lang.use("de")), "false")
 	# A speech bubble is as wide in any language.
 	for c in [["English", "All pilots return to base now, the enemy is closing in on our line"], ["a long word", "x".repeat(70)], ["Thai", "นักบินทุกคนกลับฐานทันทีศัตรูกำลังเคลื่อนที่เข้าใกล้ฐานของเรา"],
@@ -84,6 +85,15 @@ func _meanings() -> void:
 		_ok("a setting's line: %s" % id, plain.search(Lang.t(s)) == null, Lang.t(s))
 
 
+## Flight names in subtitles (#35): whole-word Taka / タカ only, opt-out lines, and Taka unchanged.
+func _flight_names() -> void:
+	_is("Taka names the flight", str(Radio.flight_name_line({"en": "Eyes front, Taka Flight."})), "true")
+	_is("Takane does not", str(Radio.flight_name_line({"en": "The Takane valley is behind the line."})), "false")
+	_is("flight_name false stays", str(Radio.flight_name_line({"en": "Taka-4 is down.", "flight_name": false})), "false")
+	_is("the picked flight swaps the subtitle", Radio.flight_name_swap("Taka Flight, タカ小隊, TAKA-1, Takane", "SHIGURE"), "Shigure Flight, シグレ小隊, SHIGURE-1, Takane")
+	_is("Taka keeps Taka", Radio.flight_name_swap("Taka Flight, タカ小隊", "TAKA"), "Taka Flight, タカ小隊")
+
+
 ## A translator's file (a report on 0.7.11's template): capitals, joined texts, a context, plural forms; one with its Plural-Forms
 ## line gone; one made from the template before contexts and plurals.
 func _translator() -> void:
@@ -95,7 +105,10 @@ func _translator() -> void:
 	var rule := "\"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) \"\n\"? 1 : 2);\\n\"\n"  # (over two lines, as Poedit wraps it)
 	var plain := ""
 	for e in [["LASER %s", "LASEROWY %s"], ["Laser Hunter Badge", "Odznaka Łowcy Laserów"], ["Laser Hunter Badge, Silver", "Odznaka Łowcy Laserów, srebrna"], ["Ten Laser-class killed over your career.", "Dziesięć laserowych."],
-			["%d kills", "zabójstwa: %d"], ["%d Laser-class", "laserowe: %d"], ["%s, %s (sortie %d)", "%s, %s (lot %d)"], ["FACE", "TWARZ"], ["SAFE", "BEZPIECZNIK"], ["LOST: ", "UTRACONO: "], ["HEAD", "GŁOWA"], ["TORSO", "TUŁÓW"]]:
+			["%d kills", "zabójstwa: %d"], ["%d Laser-class", "laserowe: %d"], ["%s, %s (sortie %d)", "%s, %s (lot %d)"], ["FACE", "TWARZ"], ["SAFE", "BEZPIECZNIK"], ["LOST: ", "UTRACONO: "], ["HEAD", "GŁOWA"], ["TORSO", "TUŁÓW"],
+			["Shigure", "シグレ"], ["{to}, this is {from}. {body}", "{to}、こちら{from}。{body}"],
+			["The main stream is coming down the north road, straight at the city. Kill them as they come in.", "BETAの主力は北の街道を下って、まっすぐ市街へ向かっている。入ってきたところを叩け。"],
+			["Prefix %s", "接頭 %s"], ["BUNKER", "掩体壕"]]:
 		plain += "\nmsgid \"%s\"\nmsgstr \"%s\"\n" % e
 	var fresh := "\nmsgid \"Awarded:\"\nmsgstr \"Przyznano:\"\n\nmsgctxt \"paint brush\"\nmsgid \"FACE\"\nmsgstr \"ŚCIANKA\"\n"
 	for e in [["GIDS: %d EPISODE", "S", "GIDS: %d EPIZOD", "Y", "ÓW"], ["%d TANK", "S", "%d CZOŁG", "I", "ÓW"]]:
@@ -136,6 +149,10 @@ func _translator() -> void:
 		_is("%s: a label and its text" % code, Lang.t("HEAD: Does this.  And that."), "GŁOWA: Robi to.  I tamto.")
 		_is("%s: a count not translated yet" % code, Lang.t("3 events."), "3 events.")
 		_is("%s: a list after its beginning" % code, Lang.t("LOST: HEAD, TORSO"), "UTRACONO: GŁOWA, TUŁÓW")
+		var long_body := "The main stream is coming down the north road, straight at the city. Kill them as they come in."
+		_is("%s: a long template fill is translated" % code, Lang.t("Shigure, this is CP. " + long_body), "シグレ、こちらCP。BETAの主力は北の街道を下って、まっすぐ市街へ向かっている。入ってきたところを叩け。")
+		_ok("%s: a long %%s fill still matches" % code, Lang.t("Prefix " + "word ".repeat(30)).begins_with("接頭 "), Lang.t("Prefix " + "word ".repeat(30)))
+		_is("%s: BUNKER is translated as an ordinary word" % code, Lang.t("BUNKER"), "掩体壕")
 		var rec := {"def": {"name": "Laser Hunter Badge", "name_ja": "光線級狩猟章", "kind": "badge", "metal": "bronze", "emblem": "eye"}, "count": 1,
 			"first": {"for": "Ten Laser-class killed over your career. (164 kills, 32 Laser-class)"}, "all": [{"date": "2026-12-16", "mission": "HEAD", "sortie": 5}, {"date": "2026-12-17", "mission": "TORSO", "sortie": 0}]}
 		_is("%s: a badge's card" % code, _card(rec), "ODZNAKA ŁOWCY LASERÓW   光線級狩猟章|Dziesięć laserowych. (zabójstwa: 164, laserowe: 32)|Przyznano: 2026-12-16, GŁOWA (lot 5);  2026-12-17, %s" % Lang.t("2026-12-17, TORSO").trim_prefix("2026-12-17, "))

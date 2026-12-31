@@ -97,6 +97,7 @@ var _clock := 0.0
 var _flash := 0.0
 var _lines := {}
 var _line := {}
+var _flight_id := ""  # the picked flight shown in subtitles ("" = this mission keeps its own)
 var _voice_len := 0.0
 var _type_span := 0.6  # (s) the subtitle types out over this
 var _elems: Array = []
@@ -202,6 +203,9 @@ func _ready() -> void:
 	if parsed is Dictionary:
 		for l in parsed.get("lines", []):
 			_lines[String(l["id"])] = l
+	var mid := String(mission.get("id", Game.mission_id))
+	if Radio.flight_pickable(mid):
+		_flight_id = Radio.flight_for(mission, mid)
 	_set_briefer(mission.get("briefer", {}))
 	_zone = _zone_for(String(mission.get("zone", "")))
 	_build()
@@ -864,7 +868,7 @@ func _welcome_cards() -> void:
 		if bool(c.get("lead", false)):  # (THE FLIGHT LEAD: a transfer-in veteran, PilotGen.make_lead)
 			_ui.draw_rect(Rect2(face.position.x, face.end.y - 13, face.size.x, 13), Color(0.0, 0.0, 0.0, 0.75 * k))
 			_txt(_ui, Vector2(face.position.x, face.end.y - 3), "FLIGHT LEAD", 9, AMBER, face.size.x, HORIZONTAL_ALIGNMENT_CENTER)
-		_txt(_ui, Vector2(r.position.x, face.end.y + 14), String(c.get("callsign", "")), 13, AMBER, w, HORIZONTAL_ALIGNMENT_CENTER)
+		_txt_literal(_ui, Vector2(r.position.x, face.end.y + 14), String(c.get("callsign", "")), 13, AMBER, w, HORIZONTAL_ALIGNMENT_CENTER)
 		_txt(_ui, Vector2(r.position.x, face.end.y + 28), "%s%s" % [String(c.get("rank", "")), ("  " + PilotRanks.name(String(c["class"]))) if c.has("class") else ""], 9, CYAN, w, HORIZONTAL_ALIGNMENT_CENTER)
 		var nm := String(c.get("name", "")).replace("\"%s\" " % String(c.get("callsign", "")).capitalize(), "")
 		_txt(_ui, Vector2(r.position.x + 3, face.end.y + 41), nm, 9, Color(0.9, 0.96, 1.0), w - 6, HORIZONTAL_ALIGNMENT_CENTER)
@@ -946,13 +950,22 @@ func _m(metres: float) -> float:
 
 
 func _txt(ci: CanvasItem, at: Vector2, s: String, size: int, col: Color, width := -1.0, align := HORIZONTAL_ALIGNMENT_LEFT) -> void:
+	_draw_text(ci, at, Lang.t(s), size, col, width, align)
+
+
+## Text drawn as entered (a callsign: never translated, e.g. BUNKER or JOKER).
+func _txt_literal(ci: CanvasItem, at: Vector2, s: String, size: int, col: Color, width := -1.0, align := HORIZONTAL_ALIGNMENT_LEFT) -> void:
+	_draw_text(ci, at, s, size, col, width, align)
+
+
+func _draw_text(ci: CanvasItem, at: Vector2, s: String, size: int, col: Color, width: float, align: HorizontalAlignment) -> void:
 	if align == HORIZONTAL_ALIGNMENT_RIGHT and width < 0.0:  # right-aligned on `at`
-		at.x -= Game.font.get_string_size(Lang.t(s), HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+		at.x -= Game.font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 		align = HORIZONTAL_ALIGNMENT_LEFT
 	if ci == _hud and _hk != 1.0:
-		_hud_text(at, Lang.t(s), size, col, width, align)
+		_hud_text(at, s, size, col, width, align)
 		return
-	ci.draw_string(Game.font, at, Lang.t(s), align, width, size, col)
+	ci.draw_string(Game.font, at, s, align, width, size, col)
 
 
 ## A letter run on the overlay, drawn at its shown size (the node isn't scaled: see _fit), so it's as sharp as the window.
@@ -1140,7 +1153,7 @@ func _draw_mouth(face: Rect2) -> void:
 func _subtitles(r: Rect2) -> void:
 	if _line.is_empty() or _boot < BOOT_S:
 		return
-	var full := Game.subtitle("%s\n%s" % [_line.get("ja", ""), _line.get("en", "")])
+	var full := _flight_subtitle(Game.subtitle("%s\n%s" % [_line.get("ja", ""), _line.get("en", "")]))
 	var span := _type_span
 	var n := int(clampf(t / span, 0.0, 1.0) * full.length())
 	# The whole line is laid out once (wrapping, each row's height) and typed into that layout: the
@@ -1166,6 +1179,13 @@ func _subtitles(r: Rect2) -> void:
 			var cx := x0 + Game.font.get_string_size(part, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x + 1.0
 			_hud.draw_rect(Rect2(cx, base - 13.0, 8.0, 15.0), col)
 			break
+
+
+## The picked flight's name in a translated subtitle where "Taka" meant the player's flight.
+func _flight_subtitle(text: String) -> String:
+	if _flight_id == "" or _flight_id == "TAKA" or not Radio.flight_name_line(_line):
+		return text
+	return Radio.flight_name_swap(text, _flight_id)
 
 
 var _sub_para: TextParagraph
