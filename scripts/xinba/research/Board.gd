@@ -1376,6 +1376,13 @@ var _chip_bottom:=0.0
 func chip_bottom()->float:
 	return _chip_bottom if is_visible_in_tree() and host.visible else 0.0
 
+## The closed chip off the screen while something else has it (F8 still opens the board); hits: hidden, it must not take clicks.
+func put_away(away: bool)->void:
+	var show_it:=expanded or not away
+	if visible==show_it: return
+	visible=show_it
+	if not show_it: hits.clear()
+
 func _draw() -> void:
 	hits.clear()
 	_chip_bottom = 0.0

@@ -392,6 +392,8 @@ func _changed() -> void:
 
 func _process(dt: float) -> void:
 	if _overlay and _overlay.visible:
+		if _panel.visible != _overlay_wanted():
+			_refresh_overlay()
 		_place_overlay()  # (the chip above grows and shrinks)
 	if _sock:
 		_rate_t += dt
@@ -1006,8 +1008,7 @@ func _show_overlay(on: bool) -> void:
 func _refresh_overlay() -> void:
 	if _overlay == null or not _overlay.visible:
 		return
-	var cs := get_tree().current_scene
-	_panel.visible = active and not (cs and cs.scene_file_path.ends_with("main.tscn"))
+	_panel.visible = _overlay_wanted()
 	var dom := duck_domain()
 	var lost := Net.lost_line() if _panel.visible else ""
 	var t := ""
@@ -1033,6 +1034,12 @@ func _refresh_overlay() -> void:
 	_panel.offset_left = -8
 	_panel.offset_right = -8
 	_place_overlay()
+
+
+## Not in a sortie, nor over a screen of the base (ChibiLobby.corner_taken).
+func _overlay_wanted() -> bool:
+	var cs := get_tree().current_scene
+	return active and not (cs and (cs.scene_file_path.ends_with("main.tscn") or (cs.has_method("corner_taken") and cs.corner_taken())))
 
 
 ## Under the R&D chip, or in the corner without one.

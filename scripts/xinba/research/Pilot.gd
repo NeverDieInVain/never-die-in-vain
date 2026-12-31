@@ -473,6 +473,7 @@ func _process(dt: float) -> void:
 	if not editors.is_empty():
 		rack_ui.captions.call_deferred()
 	quad.update(scene,dt)
+	board.put_away(not combat and scene.has_method("corner_taken") and scene.corner_taken() and not in_hangar())
 	if not combat:
 		_refresh_ledger-=dt
 		if _refresh_ledger<=0.0:
