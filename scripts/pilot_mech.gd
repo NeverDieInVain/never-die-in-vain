@@ -5362,6 +5362,8 @@ func toggle_haf() -> void:
 		return
 	if not noe:
 		set_noe(true)
+		if not noe:
+			return  # (NOE refused: dry tanks, a hard dash under way. HAF is flown in NOE, so no HAF either: GitHub issue #9)
 	haf = true
 	assist = true
 	haf_alt = maxf(agl, HAF_MIN_AGL + 20.0)

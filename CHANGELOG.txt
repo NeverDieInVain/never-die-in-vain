@@ -56,7 +56,15 @@ Fixes
 - The HARD DASH key can no longer stay stuck on after you let go, which made W, A, S and D dash
   and burn propellant.
 - Switching quickly between NOE and jump mode with no propellant no longer speeds you up. NOE
-  doesn't start on an empty tank.
+  and HAF don't start on an empty tank.
+- MISSION BUILDER: it could freeze and crash while you edited a mission, and unsaved work was
+  lost. Fixed by Moistbobo.
+- The lobby music no longer plays for a moment while the base loads when your music is set to
+  MY MUSIC or OFF. Fixed by Moistbobo.
+- CLOTHING STUDIO: props sit in the pilot's hand at the size the base shows, and PROP HAND
+  works. Fixed by sum117.
+- Xinba's 120 mm support gun on a pylon no longer fills the log with errors, and shows its
+  own colours.
 - If Xinba's own 4.1.7 mod is still started by override.cfg beside NDIV.exe, the built-in
   copy now stays off, so the two no longer run together. To use the built-in one, delete
   override.cfg.
