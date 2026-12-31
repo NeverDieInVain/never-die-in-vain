@@ -239,6 +239,21 @@ hat layer's brow, `pitch` degrees tilted back. `scale`, `up`, `fwd` and `pitch` 
 or the model's entry) or the hat is sold and worn but never drawn. Two hat mods each carry their own `fit`, so they
 don't clash. Eyewear has no fit: its model's origin sits at the bridge of the nose.
 
+A jacket has a `"cuts"` object instead of a `"model"`, one GLB for each body it's made for. Each has a mesh object (in
+Blender: the object, not its mesh data) whose name begins with `jacket`, modelled over a base pilot's body and skinned to its
+skeleton:
+
+```json
+{"id": "my_jacket", "name": "My Jacket", "slot": "jacket", "tier": "C", "price": 200, "desc": "...", "fitted": true,
+ "cuts": {"master_": "res://assets/wardrobe/jackets/my_jacket.glb", "msf_": "res://assets/wardrobe/jackets/my_jacket.glb"}}
+```
+
+`master_` is a woman in casual clothes, `msf_` one in the hardsuit (its armour comes off under a jacket), `m_` and `msm_` the
+men's. The WARDROBE offers a jacket only to pilots it has a cut for, so this one is for the women. For a hat or eyewear, say it with `"bodies": ["female"]` (or
+`["male"]`; left out, both). The COMMISSARY sells everything and says who it's for. `"fitted": true` keeps the jacket as you
+modelled it; without it the game makes it a little wider and higher at the shoulders. The dog and the frog wear the men's cut,
+always reshaped to them.
+
 - **Only files that exist:** a patch for a file neither the game nor a loaded mod has is skipped; a new file goes in
   whole, at its own path. Only `.json` files under `data/`.
 - **Never a crash:** a patch that isn't JSON, names no file, sits outside `patches/<id>/data/`, puts `__merge_by_id`

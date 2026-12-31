@@ -153,9 +153,10 @@ static func path_for(look: Dictionary, outfit: String) -> String:
 		var old: Array = FROM_OLD_M if male else FROM_OLD_F
 		h = old[posmod(int(look.get("hair_style", 0)), old.size())]
 	# Switch to the fitted medium underlayer only while wearing outerwear.
-	if outfit == "hardsuit" and not FIT.jacket(look).is_empty():
+	var pres: Dictionary = PREFIX["male" if male else "female"]
+	if outfit == "hardsuit" and FIT.jacket(look).get("cuts", {}).has(pres["mediumsuit"]):
 		outfit = "mediumsuit"
-	var pre := String(PREFIX["male" if male else "female"][outfit])
+	var pre := String(pres[outfit])
 	if Set4Hat.hides_hair(look, h) and ResourceLoader.exists(DIR + pre + "cap.glb"):  # (under a hat: hat hair)
 		h = "cap"
 	return DIR + pre + h + ".glb"
