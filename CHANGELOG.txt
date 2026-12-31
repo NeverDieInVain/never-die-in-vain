@@ -42,6 +42,8 @@ Changes
   colour, says EJECTED or ON FOOT, and flashes for a few seconds.
 - The W.E.E.V. scooter is faster: 83 km/h, enough to keep pace with Tank-class, and 137 on
   boost, enough to outrun them. It was 65 and 112.
+- Co-op in the base: the hosting status box starts minimised, and the R&D box stays top right
+  with the other boxes below it. By Moistbobo.
 - Your TSF: a damaged leg leaks propellant at half the rate, and slower still as the tanks empty.
 
 Performance
@@ -65,6 +67,8 @@ Fixes
   MY MUSIC or OFF. Fixed by Moistbobo.
 - CLOTHING STUDIO: props sit in the pilot's hand at the size the base shows, and PROP HAND
   works. Fixed by sum117.
+- Callsigns are no longer translated by mistake, and Japanese subtitles show the right text.
+  Fixed by Moistbobo.
 - Xinba's 120 mm support gun on a pylon no longer fills the log with errors, and shows its
   own colours.
 - If Xinba's own 4.1.7 mod is still started by override.cfg beside NDIV.exe, the built-in

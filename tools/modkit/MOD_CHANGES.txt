@@ -22,6 +22,8 @@ Values changed in the game's data files (a mod with its own whole copy keeps the
     + jeep.road_speed: 33.4
     + truck.road_speed: 30.0
     + mlrs.road_speed: 25.0
+  data/briefing_lines.json
+    + lines.welcome_lead_from: {"id": "welcome_lead_from", "tags": "[firm]", "ja": "%sから...
   data/pilot_ranks.json
     + custom_xp: {"_doc": "MISSION BUILDER missions (the Developer 2026-12...
   data/pylon_fcs.json
@@ -35,6 +37,9 @@ Values changed in the game's data files (a mod with its own whole copy keeps the
     + profiles.standard.range.big: 700
     + profiles.standard.range.fort: 600
     + profiles.standard.range.warrior: 300
+  data/radio_lines.json
+    + lines.cp_down_four_taka.flight_name: false
+    + lines.signal_lost_04_taka.flight_name: false
 
 New files
   + audio/sfx/distress_foot.wav

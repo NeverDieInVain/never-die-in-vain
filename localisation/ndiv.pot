@@ -22777,12 +22777,6 @@ msgstr ""
 
 #. interface
 #: scripts/hosting.gd
-#, c-format
-msgid "HOSTING  port %d   pilots %d/%d   password %s   %s"
-msgstr ""
-
-#. interface
-#: scripts/hosting.gd
 #: scripts/net_panel.gd
 #: scripts/server_browser.gd
 msgid "IN SORTIE"
@@ -22808,6 +22802,17 @@ msgstr ""
 #. interface
 #: scripts/hosting.gd
 msgid "your public IP"
+msgstr ""
+
+#. interface
+#: scripts/hosting.gd
+msgid "HOSTING  [-]"
+msgstr ""
+
+#. interface
+#: scripts/hosting.gd
+#, c-format
+msgid "HOSTING  %d/%d  [+]"
 msgstr ""
 
 #. interface
