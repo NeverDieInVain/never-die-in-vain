@@ -1398,7 +1398,7 @@ func _jump_practice(p: PilotMech) -> void:
 		_jump_gate += 1
 		_jump_miss = ""
 		return
-	var cue := "BUILD SPEED" if s.speed < 16.0 else "READY"
+	var cue := "BUILD SPEED" if s.speed < s.CRUISE - 2.0 else "READY"
 	var eta := ahead / maxf(s.speed, 1.0)
 	_weev_hint.modulate = Color.WHITE
 	if s.battery_s <= 0.0:
@@ -1413,7 +1413,7 @@ func _jump_practice(p: PilotMech) -> void:
 		cue = "ABOVE REACH" if p.agl >= height else "RISING" if p.vel.y > 0.0 else "DESCENDING"
 	elif s.charge < s.JUMP_COST:
 		cue = "RELEASE BOOST" if p.boosting else "RECHARGING"
-	elif s.speed >= 16.0 and eta <= s.TIME_TO_PEAK + 0.21 and eta >= s.TIME_TO_PEAK - 0.05:
+	elif s.speed >= s.CRUISE - 2.0 and eta <= s.TIME_TO_PEAK + 0.21 and eta >= s.TIME_TO_PEAK - 0.05:
 		cue = "%s   JUMP NOW" % KeyBinds.short("jump")
 		_weev_hint.modulate = Color("6fffe1")
 	elif eta < s.TIME_TO_PEAK - 0.05:

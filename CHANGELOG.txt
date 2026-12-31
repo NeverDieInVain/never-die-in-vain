@@ -40,6 +40,8 @@ Changes
   They slow down for bends and off the road. They used to do about 50 to 70 everywhere.
 - A pilot who has ejected or is on foot stands out in the flight list: their whole row changes
   colour, says EJECTED or ON FOOT, and flashes for a few seconds.
+- The W.E.E.V. scooter is faster: 83 km/h, enough to keep pace with Tank-class, and 137 on
+  boost, enough to outrun them. It was 65 and 112.
 - Your TSF: a damaged leg leaks propellant at half the rate, and slower still as the tanks empty.
 
 Performance

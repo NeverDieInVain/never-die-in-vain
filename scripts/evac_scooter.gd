@@ -2,8 +2,8 @@ extends RefCounted
 ## Wartime Emergency Egress Vehicle. An exposed pilot, still in phase "foot".
 ## All travel is on PilotMech in world metres, all stunt rotation on the model.
 const Model = preload("res://scripts/evac_scooter_model.gd")
-const CRUISE := 18.0
-const BOOST := 31.0
+const CRUISE := 23.0  # m/s: 83 km/h, a Tank-class runs at 80 (the Developer 2026-12-31: keep pace with them, outrun them on boost)
+const BOOST := 38.0  # 137 km/h (the fastest Tank-class: 104; tools/weev_speed_test.gd)
 const BATTERY_SECONDS := 600.0
 const JUMP_COST := 0.2
 const SOLDIER_GRAB_R := 1.8
