@@ -182,7 +182,7 @@ func _model() -> Mesh:
 ## Boarding (Embark): still "foot" until the cut, the exterior camera on: gun and readout away (a player 2026-12-23).
 func tick(dt: float, ok: bool) -> void:
 	_usable = ok and spec.size() > 0 and p.alive and p.phase == "foot" and p.scooter == null and p.car == null \
-		and not p.feed_held and p.carried_by == null \
+		and not p.feed_held and p.carried_by == null and not p.pod_saved \
 		and (m.embark == null or not m.embark.busy())
 	if not _usable:
 		drawn = false

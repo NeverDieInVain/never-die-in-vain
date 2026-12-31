@@ -1,0 +1,4 @@
+{"format": "ndiv.variant.1", "title": "FORT BLAST TEST", "base": "open_kitayama", "zone": "kitayama", "grade": "B", "seed": 1, "changes": {
+ "place": {"add": {"laser_one": {"kind": "big", "beta": "fort_laser", "at": [2500, 2500], "asleep": true}, "plain": {"kind": "fort", "at": [3500, 2500], "count": 1}}},
+ "objectives": {"list": [{"id": "kill_it", "words": "KILL THE FORT-LASER", "at": "fort:op_laser_one"}]},
+ "events": [{"id": "it_died", "when": {"loss": {"of": "fort:op_laser_one", "pct": 100}}, "do": [["obj_done", "kill_it"]]}]}}

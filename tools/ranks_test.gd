@@ -69,6 +69,22 @@ func _thresholds() -> void:
 		if PilotRanks.xp(rec) != was + 4:
 			_ok(false, "a recruit's XP goes up by 4 a B mission (%d -> %d)" % [was, PilotRanks.xp(rec)])
 	_ok(PilotRanks.xp(rec) == 70 and PilotRanks.of(rec) == "VETERAN", "10 B missions on: 70 XP")
+	# MISSION BUILDER missions: XP by the grade, held down by your own kills; no completions
+	_ok(PilotRanks.custom_letter("S", 0) == "" and PilotRanks.custom_letter("S", 14) == "", "custom: an empty S mission gives nothing")
+	_ok(PilotRanks.custom_letter("S", 100) == "B" and PilotRanks.custom_letter("S", 240) == "S" and PilotRanks.custom_letter("D", 900) == "D", "custom: the lower of the grade and the kills")
+	_ok(PilotRanks.custom_letter("A", 0, 8) == "A", "custom: 8 enemy TSFs count as 160 kills")
+	var cu := {"class": "ROOKIE", "kills": 0}
+	_ok(PilotRanks.credit_custom(cu, "S") == "PILOT" and PilotRanks.xp(cu) == 10 and PilotRanks.count_at(cu, "D") == 0, "custom: +10 XP, PROMOTED PILOT, no completion counted")
+	PilotRanks.credit(cu, "B", true)
+	_ok(PilotRanks.xp(cu) == 14, "custom: a sortie adds to it (%d)" % PilotRanks.xp(cu))
+	var cv := {"class": "VETERAN", "kills": 0, "class_done": {}}
+	for i in 12:
+		var was := PilotRanks.xp(cv)
+		if i % 2 == 0:
+			PilotRanks.credit_custom(cv, "A")
+		else:
+			PilotRanks.credit(cv, "A", true)
+		_ok(PilotRanks.xp(cv) == was + 7, "custom: a VETERAN recruit's XP goes up by 7 (%d -> %d)" % [was, PilotRanks.xp(cv)])
 	# KENSEI is closed for now: everything it asks for, and still an ACE; one who has it already keeps it
 	r = {"class": "ACE", "kills": 1600, "class_done": {"S": 14, "S_flawless": 6}}
 	_ok(PilotRanks.credit(r, "S", true, true) == "" and PilotRanks.preview(r, "S", true, true) == "" and PilotRanks.of(PilotRanks.after(r, "S", true, true)) == "ACE" and not PilotRanks.revealed(), "KENSEI closed: an ACE with all it needs stays an ACE")

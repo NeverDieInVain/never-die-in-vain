@@ -65,6 +65,8 @@ class Unit extends RefCounted:
 	var armour := 1.0
 	var route := PackedVector3Array()
 	var wi := 0
+	var road_top := 0.0  # m/s on a road, a custom mission's wheels (the def's "road_speed"; 0: `top` everywhere)
+	var on_road := false
 	var loop := false
 	var dest := Vector3.INF
 	var ends := Vector3.INF  # (a group with a "route": this one's own place at its end, whatever it's ordered later: arrived())

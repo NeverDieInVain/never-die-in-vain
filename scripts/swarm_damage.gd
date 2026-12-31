@@ -710,7 +710,7 @@ static func crest_point(c: Dictionary, at: Vector3) -> Array:
 ## A burst low beside a Destroyer's legs (weak_point) catches them.
 func splash_hit(at: Vector3, radius: float, dmg: float, by := 0) -> void:
 	if not FortClass.all.is_empty():
-		FortClass.splash_all(at, radius, dmg)  # (not in the swarm: their knees and bodies, FortClass.splash)
+		FortClass.splash_all(at, radius, dmg, FortClass.BLAST_LEG_K if by > 0 else 1.0)  # (by: a pilot's) (not in the swarm: their knees and bodies, FortClass.splash)
 	HeavyLaser.splash_all(at, radius, dmg)
 	if not Reaver.all.is_empty():
 		Reaver.splash_all(at, radius, dmg)

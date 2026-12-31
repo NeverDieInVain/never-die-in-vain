@@ -543,7 +543,7 @@ func _trace_nx(a: Vector3, b: Vector3) -> Array:
 	return _eye_trace(a, b, _stay_trace(a, b, super(a, b)))
 
 
-const STAY_R := 2.2
+const STAY_R := 1.7  # m (the shin's, LEG_HIT_R[0]; 2.2 until 2026-12-30)
 ## The four legs with no knee: a round stops on them, as on its hide.
 func _stay_trace(a: Vector3, b: Vector3, met: Array) -> Array:
 	var xf := _xf()
@@ -636,14 +636,14 @@ func _eye_out(i: int) -> void:
 	LogBatch.out("FORT-LASER #%d eye %d shot out at %.1f s (%d left)" % [net_id, i, t, _alight()])
 
 
-func splash(at: Vector3, radius: float, dmg: float) -> void:
-	super(at, radius, dmg)
+func splash(at: Vector3, radius: float, dmg: float, leg_k := 1.0) -> void:
+	super(at, radius, dmg, leg_k)
 	if dead or dmg <= 0.0 or not authority():
 		return
 	for i in eyes.size():
 		var d := eyes[i].at.distance_to(at) - EYE_R
 		if d < radius:
-			_eye_hurt(i, dmg * clampf(1.0 - d / radius, 0.2, 1.0))
+			_eye_hurt(i, dmg * clampf(1.0 - d / radius, 0.2, 1.0) * (1.0 if d < BLAST_ON else leg_k))
 
 
 ## (a knee first, as ever; else an eye the blade goes through: out in one cut)

@@ -1,0 +1,5 @@
+{"format": "ndiv.variant.1", "title": "PINTLE ALL TEST", "base": "open_kitayama", "zone": "kitayama", "grade": "B", "seed": 1, "changes": {
+ "place": {"add": {"fl": {"kind": "big", "beta": "fort_laser", "at": [2500, 2500], "asleep": true}, "worm": {"kind": "big", "beta": "spitter", "at": [5500, 2500], "asleep": true},
+  "rv": {"kind": "big", "beta": "reaver", "at": [8500, 2500], "asleep": true}, "art": {"kind": "big", "beta": "artillery", "at": [-2500, 5500], "asleep": true}, "al": {"kind": "big", "beta": "aberrant_alpha", "at": [-5500, 5500], "asleep": true},
+  "plain": {"kind": "fort", "at": [2500, 6000], "count": 1}, "hl": {"kind": "heavy", "at": [6500, 6000]},
+  "small": {"kind": "herd", "at": [-5500, 1500], "count": 60, "tank": 0, "warrior": 0.6, "grappler": 0, "destroyer": 0}}}}}

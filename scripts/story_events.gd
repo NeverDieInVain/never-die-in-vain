@@ -101,10 +101,10 @@ func setup(story, list: Array) -> void:
 		if a is Dictionary:
 			_sizes["ally:" + String(a.get("name", ""))] = maxi(1, int(a.get("count", 1)))
 	var own := {}  # a placed Fort-class or Heavy Laser-class, "<kind>:op_<own>" -> true (one that comes again is in both lists)
-	for l in ["forts", "heavy_lasers", "op_strains"]:
+	for l in ["forts", "heavy_lasers", "op_strains", "big_beta"]:
 		for f in (md[l] if md.get(l) is Array else []):
 			if f is Dictionary and f.has("own"):
-				own["%s:op_%s" % [f["kind"] if l == "op_strains" else ("fort" if l == "forts" else "heavy"), f["own"]]] = true
+				own["%s:op_%s" % [f["kind"] if l == "op_strains" else ("heavy" if l == "heavy_lasers" else "fort"), f["own"]]] = true
 	for k in own:
 		var of := String(k).get_slice("#", 0)
 		_sizes[of] = int(_sizes.get(of, 0)) + 1

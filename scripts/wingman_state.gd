@@ -675,6 +675,9 @@ var style_blade := -1.0
 ## The mission's "squad_style" (main_core._formation_flanks, from the mission data; a game operation's change): "close" or
 ## "ranged" for the player's flight, or {flight: style} ("wing", "other", "relief", "orbital"). Each pilot's own range wins.
 static var squad_style = ""
+## The mission's "wing_speed" (a custom mission's WINGMEN'S SPEED), m/s: the fastest the player's AI wingmen cruise, holding their slots in
+## NOE. INF: none. Off while there's BETA within CALM_R, in a panic, hurt or going home, and in HAF (wing_top).
+static var wing_speed := INF
 const SQUAD_RANGE := {"close": "close", "ranged": "long", "long": "long", "mid": "mid"}
 static var _style_test = null  # (tests: --wing-style=<slot>:<range>[:<blade>],...; read on first use)
 static var _style_log := "--wingstyle-log" in OS.get_cmdline_user_args()  # WINGSTYLE lines: range, ENGAGE spot, nearest BETA

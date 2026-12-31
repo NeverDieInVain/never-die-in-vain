@@ -11,7 +11,7 @@ const TEXT_MAX := 200
 ## Effects only the host sends (its own BETA, its word on orders, rides and carries): from a guest they're forged.
 const FX_HOST := ["lord", "gride", "scar", "podc", "ft", "ftk", "fth", "hl", "flt", "wall", "wallgun", "wallgunx", "wallsq", "ridge", "ridgegun"]
 ## Effects about one machine -> where its slot is in the message: a guest sends them for its own only.
-const FX_OWN := {"blast": "by", "lk": "bx", "breach": "bx", "sdab": "bx", "ejdoor": "bx", "wear": "ax", "gridj": "ax", "scag": "ax", "podg": "az",
+const FX_OWN := {"blast": "by", "lk": "bx", "breach": "bx", "sdab": "bx", "ejdoor": "bx", "wear": "ax", "gridj": "ax", "scag": "ax", "podg": "az", "dstr": "ax",
 	"rack": "ax", "drop": "ax", "hands": "ax", "pylon": "ax", "nofoot": "ax", "spw": "ax", "dance": "ax", "wpn": "ay"}
 const FX_HIVE_GUEST := [6, 7, 8]  # (HiveDefences.HV_RD_*: a guest's rounds into a pustule, a turret, a gate)
 const BOOM_MAX := 3.2  # (the fuel depot's, the biggest there is)

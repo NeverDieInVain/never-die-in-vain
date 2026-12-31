@@ -11,8 +11,13 @@ static func palette(m)->Array:
 		var stock:Dictionary=Factory.PAINT.get(m.style_id(),{})
 		if stock.has("lt") and stock.has("dk"):return [Color(stock.lt),Color(stock.dk)]
 	var coat:Dictionary=m.style_state.get("v3_P",{})
-	if coat.get("lt") is Color and coat.get("dk") is Color:return [coat.lt,coat.dk]
+	if coat.get("lt") is Color and coat.get("dk") is Color:return [_plain(coat.lt,m,"main"),_plain(coat.dk,m,"trim")]
 	return []
+
+# A camo coat is a texture: NDIV stores white at half alpha in its place
+# (MechModel._paint). The racks have no camo, so use the livery's own colour.
+static func _plain(colour:Color,m,key:String)->Color:
+	return Livery.col(m.livery,key) if absf(colour.a-.5)<.1 else colour
 
 static func _material(source:BaseMaterial3D,colour:Color,cache:Dictionary)->BaseMaterial3D:
 	if not cache.has(source):

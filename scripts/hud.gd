@@ -760,7 +760,7 @@ func _draw_over() -> void:
 	_marker_flash(f, w, h, blink)
 	_wing_marks(f, w, h)
 	_clinger_marks(f, w, h)
-	PodPickup.draw_marks(self, f, w, h)  # (pods waiting for a pickup: NDIV-43)
+	Distress.draw(self, f, w, h)  # (THE DISTRESS BEACONS: TSFs down, pods, pilots on foot)
 	GearGround.draw_marks(self, f, w, h)  # (weapons on the ground)
 	LeadOrders.draw_mark(self, f, w, h)  # (the point the wing is told to defend)
 	_iff_tag(f)
@@ -3043,7 +3043,7 @@ func _wing_marks(f: Font, w: float, h: float) -> void:
 	if not wing_marks_on or p == null:
 		return
 	for wm in Game.wing:
-		if not wm.alive or wm.phase != "mech" or int(wm.latched) > 0:
+		if not wm.alive or wm.phase != "mech" or int(wm.latched) > 0 or Distress.marked(wm):
 			continue
 		if SimBout.live != null and not SimBout.live.mark_shown(wm):
 			continue  # (the simulator: a red machine you can't see has no mark)
@@ -3267,6 +3267,15 @@ func _roster_fit(f: Font, name_text: String, fs: int, room: float) -> Array:
 	return [c[2], c[3]]
 
 
+## A pilot out of their machine: the whole row in their own colour, EJECTED or ON FOOT in words, flashing for OUT_FLASH s when it changes
+## (a player 2026-12-31: "would be great if the callsign of an ejected pilot changed to a different colour ... only warning that I got about
+## it, was Her getting eaten alive": the name went amber with a small EJ, the number stayed blue).
+const OUT_COL := {"pod": Color(1.0, 0.62, 0.1), "foot": Color(1.0, 0.95, 0.3)}
+const OUT_WORD := {"pod": "EJECTED", "foot": "ON FOOT"}
+const OUT_FLASH := 8.0
+var _out_since := {}  # slot -> [phase, when (t)]
+
+
 func _roster(f: Font) -> void:
 	var y := roster_top() + 4.0
 	var step := _roster_step()
@@ -3292,18 +3301,31 @@ func _roster(f: Font) -> void:
 	for r in rows:
 		_panel(Rect2(30, y - up, 200, step - 4.0))
 		var out: bool = r[2] and r[3] != "mech"
-		_ci.draw_string(f, Vector2(38, y), Lang.t(r[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, CYAN)
+		var out_col := AMBER
+		if out:
+			out_col = OUT_COL.get(r[3], AMBER)
+			var os: Array = _out_since.get(r[4], [])
+			if os.is_empty() or os[0] != r[3]:
+				os = [r[3], t]
+				_out_since[r[4]] = os
+			if int(r[4]) != int(p.slot) and t - float(os[1]) < OUT_FLASH:
+				var blink := fmod(t, 0.5) < 0.25
+				_ci.draw_rect(Rect2(30, y - up, 200, step - 4.0), Color(out_col, 0.35 if blink else 0.1))
+		elif not _out_since.is_empty():
+			_out_since.erase(r[4])
+		_ci.draw_string(f, Vector2(38, y), Lang.t(r[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, out_col if out else CYAN)
 		var rc := PilotRanks.slot_class(int(r[4]), String(r[0]))
 		var px: float = push[_flight_of_label(r[0])]
-		_ci.draw_rect(Rect2(66 + px, y - 11, 14, 11), (AMBER if out else CYAN) if r[2] else RED)
+		_ci.draw_rect(Rect2(66 + px, y - 11, 14, 11), (out_col if out else CYAN) if r[2] else RED)
 		# A moved name runs to the rank, or to the panel's edge with none; an unmoved one has its 104 px.
 		var room := 104.0 if px == 0.0 else (104.0 if rc != "" or out else 136.0) - px
 		var fit := _roster_fit(f, Lang.t(String(r[1])), fs, room)
-		_ci.draw_string(f, Vector2(90 + px, y), fit[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fit[1], (AMBER if out else CYAN) if r[2] else RED)
+		_ci.draw_string(f, Vector2(90 + px, y), fit[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fit[1], (out_col if out else CYAN) if r[2] else RED)
 		if rc != "" and not out:
 			_ci.draw_string(f, Vector2(196, y), Lang.t(PilotRanks.short(rc)), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(PilotRanks.colour(rc), 0.9))
 		if out:
-			_ci.draw_string(f, Vector2(196, y), Lang.t("EJ"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, AMBER)
+			_panel(Rect2(234, y - up, 74, step - 4.0))
+			_ci.draw_string(f, Vector2(238, y), Lang.t(String(OUT_WORD.get(r[3], "EJECTED"))), HORIZONTAL_ALIGNMENT_LEFT, 68, fs - 2, out_col)
 		if roster_hull.has(r[4]) and r[2]:
 			var rh: Array = roster_hull[r[4]]
 			var hc: Color = RED if float(rh[0]) <= float(rh[2]) + 0.04 else (AMBER if float(rh[0]) <= float(rh[1]) else CYAN)
@@ -3489,7 +3511,7 @@ func _outside(f: Font, w: float, h: float, blink: bool) -> void:
 			_ci.draw_string_outline(f, Vector2(0, 34), impact, HORIZONTAL_ALIGNMENT_CENTER, w, 18, 5, Color.BLACK)
 			_ci.draw_string(f, Vector2(0, 34), impact, HORIZONTAL_ALIGNMENT_CENTER, w, 18, AMBER)
 		else:
-			_ci.draw_string(f, Vector2(0, 34), Lang.t("SIDEARM ONLY - NOWHERE TO HIDE"), HORIZONTAL_ALIGNMENT_CENTER, w, 14, CYAN_DIM)  # (the pistol: Sidearm)
+			_ci.draw_string(f, Vector2(0, 34), Lang.t("SIDEARM ONLY - NOWHERE TO HIDE") if p.carried_by == null and not p.pod_saved else Lang.t("IN SAFE HANDS"), HORIZONTAL_ALIGNMENT_CENTER, w, 14, CYAN_DIM)  # (the pistol: Sidearm)
 		if near < 40.0:
 			var a := clampf(1.0 - near / 40.0, 0.0, 1.0) * (0.25 + 0.15 * sin(t * 12.0))
 			_ci.draw_rect(Rect2(0, 0, w, h), Color(0.5, 0.0, 0.0, a))
@@ -3853,6 +3875,7 @@ func _radar(f: Font, w: float) -> void:
 		var hd: float = atan2(-v.x, -v.z) if Vector2(v.x, v.z).length() > 4.0 else float(wm.yaw)
 		var fd := _rd(Vector2(-sin(hd), -cos(hd))) * (1.25 if Game.squad_bold else 1.0)
 		_ci.draw_colored_polygon(PackedVector2Array([q + fd * 6.0, q + fd.orthogonal() * 3.5 - fd * 3.5, q - fd.orthogonal() * 3.5 - fd * 3.5]), col)
+		Distress.blip(_ci, int(wm.slot), q)
 	# You: white with a dark edge, on top (a player 2026-12-17: "when friendly units are nearby the player's marker merge to
 	# friendly units marker"; it was the flight's own cyan).
 	var fd := _rd(Vector2(-sin(p.yaw), -cos(p.yaw)))

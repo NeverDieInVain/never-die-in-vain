@@ -42,7 +42,8 @@ extends RefCounted
 ##            "fort:op_<id>" ("loss": how many of them have been killed)
 ##   big:     {"at", "beta": BetaBig's id, "face" deg (none: toward the flight's start), "asleep": false}: a BIG BETA, one of the
 ##            prototypes for modders (data/beta_big.json) or a mod's own (the mission's "big_beta"); "asleep": till a pilot comes
-##            within FORT_WAKE_R. BetaBig.MAX_PLACED at most. No "reserve": they're made with the mission.
+##            within FORT_WAKE_R. BetaBig.MAX_PLACED at most. No "reserve": they're made with the mission. An event sees a Fort-Laser as
+##            "fort:op_<id>", like a Fort-class; the others it can't see.
 ##   generator: {"at", "count" GEN_COUNT, "rate" GEN_RATE, "tank" / "grappler" / "warrior" / "destroyer" / "classes" as a herd's (none:
 ##            all Tank-class), "total" GEN_TOTAL (none: no end), "off": false, "hole": true} (the Developer 2026-12-24: "constantly
 ##            churns out beta at a steady rate ... for things like hive tunnel points"): a hole that keeps "count" BETA round it: as
@@ -414,14 +415,16 @@ static func clear_trees(m: Dictionary, at: Array, r: float) -> void:
 	m["clearings"].append({"c": [float(at[0]), float(at[1])], "r": r, "edge": 30.0, "seed": 5, "trees": true})
 
 
+const ALLY_SPEED := [2, 34]  # m/s: a ground unit's "speed", never over its own top speed (a truck's, a jeep's, a rocket launcher's: its "road_speed")
+const FLIGHT_SPEED := [60, 200]  # m/s: a TSF flight's, on a patrol or to an attack (OpFlights.SPEED if left out)
 const TEXT_KEYS := ["kind", "type", "prefab", "orders", "mix", "pace", "target", "service", "load", "class", "beta"]
 
 
 ## Every field a placed item of this kind takes.
 static func fields_of(kind: String) -> Array:
-	var of := {"ally": ["kind", "type", "at", "count", "face", "orders", "reserve", "from", "route", "waits"], "herd": ["kind", "at", "count", "mix", "reserve", "spread", "tank", "lasers", "classes"] + CLASS_KEYS,
+	var of := {"ally": ["kind", "type", "at", "count", "face", "orders", "reserve", "from", "route", "waits", "speed"], "herd": ["kind", "at", "count", "mix", "reserve", "spread", "tank", "lasers", "classes"] + CLASS_KEYS,
 		"defence": ["kind", "prefab", "at", "facing"], "spawn": ["kind", "at", "pace"], "laser": ["kind", "at", "count", "asleep", "repeat_s", "height"], "heavy": ["kind", "at", "face", "repeat_s", "reserve"],
-		"fort": ["kind", "at", "count", "face", "awake", "repeat_s", "reserve"], "fcp": ["kind", "at", "face"], "flight": ["kind", "at", "count", "face", "orders", "route", "target", "callsign"] + TsfFit.FIELDS,
+		"fort": ["kind", "at", "count", "face", "awake", "repeat_s", "reserve"], "fcp": ["kind", "at", "face"], "flight": ["kind", "at", "count", "face", "orders", "route", "target", "callsign", "speed"] + TsfFit.FIELDS,
 		"respawn": ["kind", "at", "face"], "pod_drop": ["kind", "at"], "start": ["kind", "at", "face"],
 		"farp": ["kind", "at", "face", "service"], "supply": ["kind", "at", "face", "load", "refill_s"],
 		"enemy_tsf": ["kind", "at", "count", "class", "face", "orders", "route", "runs", "reserve", "loadout", "armour", "essential"],
@@ -445,6 +448,12 @@ static func _check_fields(kind: String, it: Dictionary, adding: bool, own := tru
 			return "\"%s\" must be text" % k
 		if kind == "herd" and not own and k in OWN_HERD_KEYS:
 			return "only your own herds take \"%s\" (the mission's own move with its story)" % k
+		if k == "speed":
+			var sr: Array = FLIGHT_SPEED if kind == "flight" else ALLY_SPEED
+			if not own:
+				return "only your own units take \"speed\""
+			if not (it[k] is float or it[k] is int) or float(it[k]) < sr[0] or float(it[k]) > sr[1]:
+				return "\"speed\" must be %d to %d (metres a second)" % sr
 		if kind == "ally" and not own and (k in ["route", "waits"] or (k == "orders" and String(it[k]) == "convoy")):
 			return "only your own units drive a route (the mission's own move with its story)"
 		if k == "min_players":
@@ -576,6 +585,8 @@ static func _check_orders(it: Dictionary) -> String:
 			return "an attacking flight needs a \"target\": a herd of yours"
 		if fo != "attack" and it.has("target"):
 			return "only an attacking flight (\"orders\": \"attack\") has a \"target\""
+		if it.has("speed") and not fo in ["patrol", "attack"]:
+			return "only a flight on a patrol or an attack has a \"speed\""
 		return ""
 	if String(it.get("kind", "")) == "ally":
 		var ao := String(it.get("orders", "hold"))
@@ -587,6 +598,8 @@ static func _check_orders(it: Dictionary) -> String:
 			return "%s can't drive a route (%s)" % [it.get("type", ""), ", ".join(DRIVERS)]
 		if ao != "convoy" and it.has("waits"):
 			return "only a convoy (\"orders\": \"convoy\") \"waits\""
+		if it.has("speed") and not DRIVERS.has(String(it.get("type", ""))):
+			return "%s can't be given a \"speed\" (%s)" % [it.get("type", ""), ", ".join(DRIVERS)]
 		return ""
 	if String(it.get("kind", "")) == "enemy_tsf":
 		var to := String(it.get("orders", "hold"))
@@ -675,8 +688,10 @@ static func apply(m: Dictionary, pl: Dictionary) -> void:
 			it.merge(upd[id], true)
 		match String(it["kind"]):
 			"ally":
-				var a := {"name": "op_" + String(id), "type": String(it["type"]), "count": 1, "orders": "hold", "face": 0.0}
+				var a := {"name": "op_" + String(id), "type": String(it["type"]), "count": 1, "orders": "hold", "face": 0.0, "own": true}
 				_ally_fields(a, it)
+				if it.has("speed"):
+					a["speed"] = float(it["speed"])  # (Allies: capped at its own top, a wheeled one's at its "road_speed")
 				if a["type"] == "a10":
 					a["spacing"] = A10_SPACING
 					a["ammo_k"] = A10_AMMO_K
@@ -823,6 +838,8 @@ static func apply(m: Dictionary, pl: Dictionary) -> void:
 				var bb := {"class": String(it["beta"]), "at": [float(it["at"][0]), float(it["at"][1])], "wake_r": FORT_WAKE_R if bool(it.get("asleep", false)) else 0.0}
 				if it.has("face"):
 					bb["yaw"] = -float(it["face"])
+				if BetaBig.is_fort(bb["class"]):
+					bb["own"] = "%s#0" % id  # (whose it is, for the events' "fort:op_<id>")
 				if not m.get("big_beta") is Array:
 					m["big_beta"] = []
 				m["big_beta"].append(bb)
@@ -881,6 +898,8 @@ static func apply(m: Dictionary, pl: Dictionary) -> void:
 				TsfFit.copy(it, fl)
 				if it.has("callsign"):
 					fl["callsign"] = String(it["callsign"])
+				if it.has("speed"):
+					fl["speed"] = float(it["speed"])
 				m["op_flights"].append(fl)
 	LogBatch.out("OPERATION placed on %s: %d added, %d changed, %d removed" % [m.get("id", ""), add.size(), upd.size(), (pl.get("remove", []) as Array).size()])
 
@@ -1319,7 +1338,7 @@ static func check_events(list, m: Dictionary, pl: Dictionary = {}) -> String:
 				convoys["op_" + String(id)] = true
 		if String(pl["add"][id].get("kind", "")) == "enemy_tsf":
 			tsfs["op_" + String(id)] = true
-		if String(pl["add"][id].get("kind", "")) == "fort":
+		if fort_like(_whole(pl, id)):
 			forts["op_" + String(id)] = true
 		if String(pl["add"][id].get("kind", "")) == "heavy":
 			heavies["op_" + String(id)] = true
@@ -1448,6 +1467,12 @@ static func check_events(list, m: Dictionary, pl: Dictionary = {}) -> String:
 			if r == "tsf" and tsfs.is_empty():
 				return "%s: there are no enemy TSFs of yours on the map" % id
 	return ""
+
+
+## Can events and markers name it as "fort:op_<id>"? A Fort-class, or a BIG BETA that is one (the Fort-Laser).
+static func fort_like(it: Dictionary) -> bool:
+	var kind := String(it.get("kind", ""))
+	return kind == "fort" or (kind == "big" and BetaBig.is_fort(String(it.get("beta", ""))))
 
 
 ## A placed item as it stands: its add with its update over it.

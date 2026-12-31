@@ -31,7 +31,7 @@ func _init() -> void:
 			id = a.substr(7)
 	z_data = JSON.parse_string(FileAccess.get_file_as_string("res://data/zones/%s.json" % id))
 	if z_data.has("features"):
-		_build(id)  # a zone made of archetypes (tools/zone_builder.gd); kitayama keeps the path below
+		_build(id)  # a zone made of archetypes (scripts/zone_builder.gd); kitayama keeps the path below
 		quit()
 		return
 	road = z_data["road"]
@@ -199,10 +199,10 @@ func _init() -> void:
 	quit()
 
 
-## The zone builder (tools/zone_builder.gd): heights, map and the exported points.
+## The zone builder (scripts/zone_builder.gd): heights, map and the exported points.
 func _build(id: String) -> void:
 	var t0 := Time.get_ticks_msec()
-	var b = load("res://tools/zone_builder.gd").new(z_data, id)
+	var b = load("res://scripts/zone_builder.gd").new(z_data, id)
 	var out: Array = b.build()
 	var hts: PackedFloat32Array = out[0]
 	_save(String(z_data["heights"]), hts.to_byte_array())

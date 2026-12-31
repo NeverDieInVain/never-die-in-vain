@@ -156,6 +156,8 @@ static func complete(sc,before:Array,p:Vector3,r:float,power:float,by:int,d:Vect
 			var x:Dictionary=near[i]
 			var axis:=p.direction_to(x.at)
 			var amount:=power*maxf(.2,1.-sqrt(x.d2)/r)
+			# NDIV 0.8.1: as FortClass.splash, only a leg the burst is on takes it all.
+			if i>=0 and by>0 and x.d2>FortClass.BLAST_ON*FortClass.BLAST_ON:amount*=FortClass.BLAST_LEG_K
 			a.hit(x.part,amount,x.at,d if axis.is_zero_approx() else axis,mine)
 
 static func splash(sc,p:Vector3,r:float,dmg:float,by:int,direct:Dictionary,axis:Vector3)->void:

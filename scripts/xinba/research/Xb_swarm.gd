@@ -89,7 +89,8 @@ func xb_splash(at:Vector3,radius:float,dmg:float,by:int,direct:Dictionary,axis:V
 			if BLAST.fort(a) and PAYLOAD.covered(a,at,radius):
 				xb_bonus._actor(a)
 				# Only fully enveloped targets get the half-radius minimum.
-				xb_full_knees[a]=dmg*k*.5
+				# NDIV 0.8.1: a pilot's blast goes easy on the legs (FortClass.BLAST_LEG_K).
+				xb_full_knees[a]=dmg*k*.5*(FortClass.BLAST_LEG_K if by>0 else 1.)
 	var prior=xb_bonus.reserved_heavy if xb_bonus!=null else null
 	if xb_bonus!=null:
 		xb_bonus.reserved_heavy=null

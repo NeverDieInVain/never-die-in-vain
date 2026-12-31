@@ -72,6 +72,7 @@ func _warm_swords() -> void:
 	for x in ms:
 		if x is MechModel and is_instance_valid(x) and MechModel.is_v3(x.style):
 			MechV3.sword_obstacles(x)
+	FarPose.warm(ms)  # (THE FAR POSE's tables: 0.4 s a machine shape the first time, read from disk after)
 
 
 func _prof(key: String, t0: int) -> void:

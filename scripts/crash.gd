@@ -77,6 +77,7 @@ var crash_reports: Array[String] = []
 const UNOFFERED := "unoffered.txt"  # (in dir: the reports' file names, one a line)
 ## That session lost the graphics card: its driver reset it, or it stopped answering (the menu suggests lighter graphics).
 var gpu_lost := false
+const FIRSTS_MS := 1500  # reading a crashed session's logs for its first errors stops after this long
 const GPU_LOST := ["0x887a0005", "0x887a0006", "0x887a0007", "0x887a0020", "Vulkan device was lost"]
 
 var _logger: _CrashLogger
@@ -86,6 +87,7 @@ var _pending: Array[String] = []  # not yet in the errors file
 var _lines: Array[String] = []  # ring of recent log lines
 var _pending_lines: Array[String] = []  # not yet in the session log
 var _log_path := ""
+var _pending_own: Array[String] = []  # the engine's own lines (why the graphics card dropped out), written first: a flood pushed them out of the errors file
 var _new_errors := 0  # counted on the logger's thread, picked up in _process
 var _flush_t := 0.0
 var _wq: Array = []  # [log lines, error lines] batches taken from _pending*, not yet on disk (mutex-guarded)
@@ -97,6 +99,7 @@ var _lock := {}
 var _lock_path := ""
 var _at_quit: Array[Callable] = []  # at_quit()
 var _errors_path := ""
+var _firsts := _Firsts.new()  # this session's first errors, for player notes and F8 (mutex-guarded)
 var _layer: CanvasLayer
 var _badge: Label
 var _toast: Label
@@ -195,6 +198,130 @@ class _CrashLogger extends Logger:
 		var c = owner_ref.get_ref()
 		if c != null:
 			c._capture_line(message)
+
+
+## What an error flood buries (0.8.0, NDIV-9Q / 9S / 9T: thousands of errors after the graphics card dropped out hid the engine's
+## one line saying why): the engine's own "NDIV: ..." lines (tools/engine/README.md), the session's first different errors and
+## the last graphics changes. Filled as they're captured (this session's), or from a log read a piece at a time (a crashed one's).
+class _Firsts:
+	const ERRORS_N := 5
+	const NDIV_N := 6
+	const GFX_N := 5
+	const LOOK_N := 20000  # errors compared in one log, at most (a flood of one error never fills the list)
+	const CHUNK := 1048576
+	const GFX_MARK := "GFX change: "  # (Game._log_gfx)
+	var ndiv: Array[String] = []
+	var errors: Array[String] = []
+	var gfx: Array[String] = []
+	var cut := false  # (the log was too long to read to its end in time)
+	var _seen := {}
+	var _looked := 0
+	var _nums := RegEx.create_from_string("0x[0-9a-fA-F]+|\\d+")
+	var _head := RegEx.create_from_string("^(?:\\d\\d:\\d\\d:\\d\\d )?(?:(?:SCRIPT |SHADER )?ERROR: |WARNING: )?(NDIV: )?")
+
+	## A captured error: its first line ("12:34:56 ERROR: ...", or Godot's own without the time) and its "at:" line.
+	func error(line: String, at: String) -> void:
+		if errors.size() >= ERRORS_N or _looked >= LOOK_N:
+			return
+		_looked += 1
+		var msg := line.substr(_head.search(line).get_end())
+		var key := _nums.sub(msg.left(300) + at.strip_edges(), "#", true)  # (the same error about another id or frame: once)
+		if _seen.has(key):
+			return
+		_seen[key] = true
+		errors.append(line.left(300) + ("  [%s]" % at.strip_edges().left(200) if at != "" else ""))
+
+	## A line with "NDIV: " in it: true if it's the engine's. The one about the graphics card always gets in, and goes first.
+	func engine(line: String) -> bool:
+		var h := _head.search(line)
+		if h.get_string(1) == "":
+			return false
+		var msg := line.substr(h.get_start(1))
+		if _seen.has(msg):
+			return true
+		var card := msg.begins_with("NDIV: device removed")
+		if card or ndiv.size() < NDIV_N:
+			_seen[msg] = true
+			if card:
+				ndiv.push_front(line.left(400))
+				ndiv.resize(mini(ndiv.size(), NDIV_N))
+			else:
+				ndiv.append(line.left(400))
+		return true
+
+	func change(line: String) -> void:
+		gfx.append(line.left(200))
+		if gfx.size() > GFX_N:
+			gfx.pop_front()
+
+	## A log from its start, CHUNK bytes at a time, till `until` (ticks_msec).
+	func read(path: String, until: int) -> void:
+		var f := FileAccess.open(path, FileAccess.READ)
+		if f == null:
+			return
+		var want_gfx := gfx.is_empty()  # (Godot's log repeats the session log's)
+		var n := f.get_length()
+		while f.get_position() < n:
+			if Time.get_ticks_msec() > until:
+				cut = true
+				return
+			var buf := f.get_buffer(mini(CHUNK, n - f.get_position()))
+			if buf.is_empty():
+				return
+			var end := buf.rfind(10)
+			if end >= 0 and end < buf.size() - 1 and f.get_position() < n:  # (whole lines only: the rest comes with the next piece)
+				f.seek(f.get_position() - (buf.size() - 1 - end))
+				buf.resize(end + 1)
+			if buf.has(0):  # (as _tail: two copies writing at once can leave zero bytes)
+				var clean := PackedByteArray()
+				for b in buf:
+					if b != 0:
+						clean.append(b)
+				buf = clean
+			_text(buf.get_string_from_utf8(), want_gfx)
+
+	func _text(s: String, want_gfx: bool) -> void:
+		var p := s.find("NDIV: ")
+		while p >= 0:
+			var e := _end(s, p)
+			engine(s.substr(_start(s, p), e - _start(s, p)))
+			p = s.find("NDIV: ", e)
+		p = s.find(GFX_MARK) if want_gfx else -1
+		while p >= 0:
+			var e := _end(s, p)
+			if _start(s, p) == p:
+				change(s.substr(p, e - p))
+			p = s.find(GFX_MARK, e)
+		p = s.find("ERROR: ")
+		while p >= 0 and errors.size() < ERRORS_N and _looked < LOOK_N:
+			var a := _start(s, p)
+			var e := _end(s, p)
+			var line := s.substr(a, e - a)
+			var h := _head.search(line)
+			if h.get_end() >= p - a + 7 and h.get_string(1) == "":  # (the line's own kind, not the word in its text)
+				var at := s.substr(e + 1, _end(s, e + 1) - e - 1)
+				error(line, at if at.strip_edges().begins_with("at: ") else "")
+			p = s.find("ERROR: ", e)
+
+	static func _start(s: String, p: int) -> int:
+		return s.rfind("\n", p) + 1
+
+	static func _end(s: String, p: int) -> int:
+		var e := s.find("\n", p)
+		return e if e >= 0 else s.length()
+
+	## The section for a report ("": nothing to say).
+	func text() -> String:
+		var out := ""
+		if not ndiv.is_empty():
+			out += "The engine's own lines:\n%s\n" % "\n".join(ndiv)
+		if not errors.is_empty():
+			out += "The first different errors:\n%s\n" % "\n".join(errors)
+		if not gfx.is_empty():
+			out += "The last graphics changes, oldest first:\n%s\n" % "\n".join(gfx)
+		if cut:
+			out += "(the log was too long to read to its end)\n"
+		return "--- First errors and last graphics changes ---\n" + out if out != "" else ""
 
 
 ## The game was called "TSF Prototype" until 0.6.3 (config/name, which names the save folder).
@@ -605,6 +732,8 @@ func redact(text: String) -> String:
 ## the in-memory ring.
 func log_tail(n: int) -> String:
 	_flush_errors()
+	var first := _firsts_text()  # (within the n lines, on top)
+	n = maxi(n - first.count("\n"), 1)
 	var lines: Array = []
 	if _log_path != "" and FileAccess.file_exists(_log_path):
 		lines = Array(_tail(_log_path, n * 300).split("
@@ -615,12 +744,20 @@ func log_tail(n: int) -> String:
 		_mutex.unlock()
 	if lines.size() > n:
 		lines = lines.slice(lines.size() - n)
-	return "
+	return first + "
 ".join(lines) + "
 "
 
 
 const UID_NOISE := ", invalid UID: 'uid://"
+
+
+## This session's first errors, the engine's own lines and the last graphics changes ("": none).
+func _firsts_text() -> String:
+	_mutex.lock()
+	var out := _firsts.text()
+	_mutex.unlock()
+	return out
 
 
 ## A log without those warnings (two lines each).
@@ -651,16 +788,24 @@ func _capture(text: String, is_error: bool) -> void:
 		return  # (harmless, and up to 160 of them pushed the useful lines out of the players' reports: 2026-12-17; Godot's own log has them)
 	_mutex.lock()
 	text = _redact(text)
+	var own := false  # (the engine's own line: kept whatever the flood)
+	if is_error or text.contains("NDIV: "):
+		var first := text.get_slice("\n", 0)
+		own = first.contains("NDIV: ") and _firsts.engine(first)
+		if is_error and not own:
+			_firsts.error(first, text.get_slice("\n", 1))
 	_errors.append(text)
 	if _errors.size() > RING:
 		_errors.pop_front()
 	_pending.append(text)
 	if _pending.size() > RING:
 		_pending.pop_front()
+	if own:
+		_pending_own.append(text)
 	_lines.append(text)
 	if _lines.size() > LOG_RING:
 		_lines.pop_front()
-	if _pending_lines.size() < 4000:  # (capped as _capture_line: an error flood while the main thread is stuck mustn't eat the memory)
+	if _pending_lines.size() < 4000 or own:  # (capped as _capture_line: an error flood while the main thread is stuck mustn't eat the memory)
 		_pending_lines.append(text)
 	if is_error:
 		_new_errors += 1
@@ -670,6 +815,12 @@ func _capture(text: String, is_error: bool) -> void:
 func _capture_line(message: String) -> void:
 	_mutex.lock()
 	message = _redact(message)
+	if message.contains("NDIV: ") or message.contains(_Firsts.GFX_MARK):
+		for l in message.split("\n"):
+			if l.begins_with("NDIV: "):
+				_firsts.engine(l)
+			elif l.begins_with(_Firsts.GFX_MARK):
+				_firsts.change("%s %s" % [Time.get_time_string_from_system(), l])
 	_lines.append(message.trim_suffix("\n"))
 	if _lines.size() > LOG_RING:
 		_lines.pop_front()
@@ -700,7 +851,10 @@ func _queue_pending() -> bool:
 	if _pending.is_empty() and _pending_lines.is_empty():
 		_mutex.unlock()
 		return false
-	_wq.append([_pending_lines, _pending])
+	for t in _pending_own:
+		_pending.erase(t)
+	_wq.append([_pending_lines, _pending_own + _pending])
+	_pending_own = []
 	_pending = []
 	_pending_lines = []
 	_mutex.unlock()
@@ -933,6 +1087,15 @@ func _check_previous() -> void:
 		txt += "Windows' hang record: %s\n" % _redact(_windows_hangs(pid, exe, int(float(info.get("started_unix", 0.0))), FileAccess.get_modified_time(path)))
 		txt += "\n" + _system_text(info)
 		var own := dir.path_join("session_%s.log" % sid)
+		var lg := _find_log(sid, float(info.get("started_unix", 0.0)))
+		var firsts := _Firsts.new()
+		var until := Time.get_ticks_msec() + FIRSTS_MS
+		for p in [own, lg]:  # (Godot's log too: a stopped main thread never writes its last lines to ours)
+			if p != "" and FileAccess.file_exists(p):
+				firsts.read(p, until)
+		var first := _redact(firsts.text())
+		if first != "":
+			txt += "\n" + first
 		var own_tail := _tail(own, 24000) if FileAccess.file_exists(own) else ""
 		if _error_share(own_tail) > 0.6:
 			var before := _game_lines(own, 60)
@@ -941,7 +1104,6 @@ func _check_previous() -> void:
 		txt += "\n--- Captured errors ---\n" + (errs if errs != "" else "(none captured)\n")
 		if FileAccess.file_exists(own):
 			txt += "\n--- Session log tail ---\n%s\n" % own_tail
-		var lg := _find_log(sid, float(info.get("started_unix", 0.0)))
 		if lg != "":  # Godot's own log can also hold an engine crash backtrace
 			txt += "\n--- Godot log tail (%s) ---\n%s\n" % [lg.get_file(), _redact(_quiet(_tail(lg, 48000)).right(12000))]  # (redacted like the session log: the engine could have printed anything)
 		elif not FileAccess.file_exists(own):
@@ -1239,6 +1401,9 @@ func bug_report() -> String:
 	txt += "Mods: %s\n" % Mods.summary()
 	txt += "\n--- Game state ---\n" + _game_state()
 	txt += "\n" + _system_text(info)
+	var first := _firsts_text()
+	if first != "":
+		txt += "\n" + first
 	var errs := captured_errors()
 	txt += "\n--- Captured errors this session (%d) ---\n%s\n" % [error_count, "\n".join(errs) if not errs.is_empty() else "(none)"]
 	_mutex.lock()

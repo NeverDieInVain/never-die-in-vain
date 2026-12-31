@@ -13,12 +13,12 @@ extends RefCounted
 ##   * Every number is range-checked (NUMS: out of range to the nearest, not a number left out, a log line each): better than
 ##     standard is allowed, an aimbot isn't (the slew, the settle, the spread and the ranges all have floors / caps). Hard,
 ##     never a power fantasy: the game's own profile is the only one it ships.
-##   * Scores and ranges are by BETA class ("score" / "range": {kind: n}; tank, warrior, grappler, destroyer, laser). A class
-##     with no score, or a score and no range, isn't fired on (standard: the Soldier-class never is).
+##   * Scores and ranges are by BETA class ("score" / "range": {kind: n}; KINDS). A class
+##     with no score, or a score and no range, isn't fired on (standard: every class is, since 0.8.1).
 
 const PATH := "res://data/pylon_fcs.json"
 const STANDARD := "standard"
-const KINDS := ["tank", "warrior", "grappler", "destroyer", "laser"]
+const KINDS := ["tank", "warrior", "grappler", "destroyer", "laser", "heavy_laser", "fort", "reaver", "big"]  # (big: a mod's own, BetaBig)
 ## key: [the game's (Weapons' PINTLE AUTO constants), min, max]
 const NUMS := {
 	"scan_s": [Weapons.AUTO_SCAN, 0.1, 2.0],  # s between looks for targets

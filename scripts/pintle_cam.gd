@@ -20,7 +20,9 @@ extends Control
 const STANDOFF_H := 18.0  # the camera stands off this many of its framing sizes (or nearer, if you are)
 const FRAME_H := 2.2  # the picture's height, in framing sizes
 const RATES := {"standard": [Vector2i(256, 160), 15.0], "high": [Vector2i(320, 200), 20.0], "max": [Vector2i(400, 250), 30.0]}
-const NAMES := {"laser": "LASER-CLASS", "grappler": "GRAPPLER-CLASS", "tank": "TANK-CLASS", "destroyer": "DESTROYER-CLASS"}
+const NAMES := {"laser": "LASER-CLASS", "grappler": "GRAPPLER-CLASS", "tank": "TANK-CLASS", "destroyer": "DESTROYER-CLASS", "warrior": "SOLDIER-CLASS",
+	"heavy_laser": "HEAVY LASER-CLASS", "fort": "FORT-CLASS", "reaver": "REAVER", "big": "BIG BETA"}
+const BIG_M := {"heavy_laser": 12.0, "fort": 26.0, "reaver": 20.0, "big": 20.0}  # m: what the picture frames of one, round the point shot at (Weapons.big_at)
 const LINGER := 0.6  # s the picture stays on a target just killed (or lost) before it moves on or goes
 const PAN := 7.0  # 1/s: the picture pans on to a new target (and follows one), not cut
 const RED := Color(1.0, 0.22, 0.16)
@@ -155,8 +157,10 @@ func update(dt: float) -> void:
 		g = LaserTell.ground_at(c)
 	# Ground kinds sit on their pos (aim at mid-height); the flying Destroyer's pos is its body.
 	var aim_t := g + Vector3(0, h * 0.5 if kind != "destroyer" else 0.0, 0)
+	if c.has("auto"):
+		aim_t = g
 	var k_pan := 1.0 - exp(-PAN * dt)
-	var fs_t := maxf(h, float(kd.get("r", 1.0)) * 2.0)
+	var fs_t := maxf(h, float(kd.get("r", 1.0)) * 2.0) if not c.has("auto") else float(BIG_M.get(kind, 20.0))
 	_aim_s = aim_t if not shown else _aim_s.lerp(aim_t, k_pan)
 	_frame_s = fs_t if not shown else lerpf(_frame_s, fs_t, k_pan)
 	_frame_size = _frame_s

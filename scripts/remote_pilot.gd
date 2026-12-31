@@ -276,7 +276,7 @@ func _process(dt: float) -> void:
 	roll = lerp_angle(float(a[4]), float(b[4]), k)
 	stance = lerpf(float(a[5]), float(b[5]), k)
 	if carried_by != null and is_instance_valid(carried_by):
-		pos = PodCarry.pod_at(carried_by, carried_hand)  # (in a hand: exactly in it, on every screen, from the carrier it can see)
+		pos = PodCarry.pod_at(carried_by, carried_hand, phase == "foot")  # (in a hand: exactly in it, on every screen, from the carrier it can see)
 	elif not SupportCarry.held.is_empty():
 		var sc := SupportCarry.place(self)
 		if sc != Vector3.INF:
@@ -327,7 +327,7 @@ func _process(dt: float) -> void:
 		var on_deck := GroundRide.riding(slot)
 		if on_deck != _on_deck:  # (THE RIDE HOME: sat on the vehicle's deck)
 			_on_deck = on_deck
-			_figure.set("anim", "sit" if on_deck else "auto")
+			_figure.set("anim", "sit" if on_deck or _figure.has_meta("rider") else "auto")
 			_figure.position.y = -0.4 if on_deck else 0.0
 		return
 	model.stance = stance

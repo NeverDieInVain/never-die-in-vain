@@ -367,7 +367,7 @@ func custom_first() -> String:
 ## A custom mission is off the record, no medals and no fates (after_action.gd, main_debrief.gd; the Developer 2026-12-21:
 ## "Add it as written"): its page says so before the wing flies it. It pays credits and drops since 2026-12-22 (_custom_rewards).
 func _off_record(info: VBoxContainer) -> void:
-	var l := _label("OFF THE RECORD: nobody dies, no medals. You still earn credits and cards.", 13, Color(0.75, 0.85, 0.95, 0.8))
+	var l := _label("OFF THE RECORD: nobody dies, no medals. You still earn XP, credits and cards.", 13, Color(0.75, 0.85, 0.95, 0.8))
 	l.name = "orders_off_record"
 	info.add_child(l)
 

@@ -137,7 +137,7 @@ func _visit(w,slot:int,source:String,local_ai:bool,visited:Dictionary,own_model=
 	if not is_instance_valid(person):return
 	var live=Rescue.location(person)
 	if not live is Vector3:return
-	if PodCarry.grabbable(person):
+	if person.phase=="pod" and PodCarry.grabbable(person):
 		_row(seat,"pod",live,Vector2i.ZERO)
 	elif Rescue.pilot_phase(person):
 		if seat.get("was_pod",false) or is_instance_valid(person.get("_pod")) or person.get("ejected")==true or person is RemotePilot:

@@ -47,6 +47,7 @@ func build(m) -> void:
 	side.add_child(nr)
 	side.add_child(m._button("CUSTOM PILOTS", func(): m.custom_page.fill(); m._show_page("custom")))  # (your own characters as pilots: scripts/custom_pilots_page.gd)
 	side.add_child(m._button("TSF BUILDER", func(): m.open_tsf_builder()))  # (your own TSF model as a machine to fly: scripts/tsf_builder.gd)
+	side.add_child(m._button("MAP IMPORT", func(): m.open_map_import()))  # (your own map from a height picture: scripts/map_import_page.gd)
 	side.add_child(m._button("OPEN MODS FOLDER", func(): OS.shell_open(Mods.dir)))
 	side.add_child(m._button("LOOK AGAIN", func(): Mods.refresh(); fill()))
 	side.add_child(m._button("BACK", func(): m._show_page("main")))

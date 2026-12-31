@@ -33,7 +33,7 @@ No Agility SDK: the game uses the Direct3D 12 that comes with Windows.
 
 ## Building it
 
-Source (0.8.0: `godot-ndiv-matfree`; 0.7.12 and 0.7.13: `godot-ndiv-dx12`; 0.7.11: `godot-ndiv-guard`; all below): `C:/Claude Code/godot-src/godot-ndiv-d3d12` (branch `ndiv-4.7.2-d3d12`, the same source as `ndiv-4.7.2`).
+Source (0.8.1: `godot-ndiv-radar`; 0.8.0: `godot-ndiv-matfree`; 0.7.12 and 0.7.13: `godot-ndiv-dx12`; 0.7.11: `godot-ndiv-guard`; all below): `C:/Claude Code/godot-src/godot-ndiv-d3d12` (branch `ndiv-4.7.2-d3d12`, the same source as `ndiv-4.7.2`).
 `godot-ndiv` beside it is the build without Direct3D 12 that 0.7.1 and 0.7.2 used, `godot` the unpatched one 0.7.0 and
 earlier used. From `godot-ndiv-d3d12`, in Git Bash (the key is read from its file, never typed or printed):
 
@@ -138,6 +138,25 @@ SAFE it's much rarer.
 
 Checked with a project of our own (threads making StandardMaterial3Ds, asking for their RIDs, setting a colour and dropping them, 400 a
 frame, DirectX 12, 20 s): the engine before it froze in 6 of 12 runs with those two errors, this one in 0 of 12.
+
+## After 0.8.0: the radar with FSR 2 / TAA, and a crash after the graphics card drops out
+
+The Developer 2026-12-30: "assign agents to all". For 0.8.1 since the same day ("proceed with new engine"): `export_presets.cfg` and `tools/export_release.sh` point at it.
+`multimesh-2d.patch`: ffca081, branch `ndiv-radar` in `C:/Claude Code/godot-src/godot-ndiv-radar`, one commit on top of df8a9e6 (0.8.0's
+engine, still in `godot-ndiv-matfree`). Build it from that folder with the recipe above.
+
+1. **An empty radar** (NDIV-9T). FSR 2 or TAA turned on in a mission makes Godot swap a MultiMesh's buffer for one twice the size, for
+   motion vectors. The 2D drawing kept pointing at the old one: `Parameter "uniform_set" is null` in the log, and no BETA. Now it's pointed
+   at the new one. A 2D-format MultiMesh isn't doubled any more either: 2D drawing only reads the first half, so it could show an older send.
+   One drawn in 3D gets no motion vectors of its own; none was found in the game. `radar_plot.gd`'s own way round it (a new buffer each
+   rebuild) works with this too.
+2. **A crash after the card has dropped out** (NDIV.exe+0x23DB449). With the card gone a MultiMesh's buffer reads back empty, and the
+   interpolation code wrote into it. Now those calls do nothing. It doesn't bring the card back.
+
+Checked: the radar test's steps in a small project of our own, DirectX 12 and Vulkan: the engine before it lost the dot in 48 of 54 sends,
+this one in none, with and without the script's way round. Test builds that drop the card on purpose (DirectX 12): the old code crashed both
+ways tried, this one ran on. The calls are as fast. 0.8.0's own files, seven missions twice headless, exit code 0. Not tried: the game in a
+window, AMD and Intel cards.
 
 ## For 0.7.7: less video memory on DirectX 12
 

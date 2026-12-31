@@ -301,6 +301,7 @@ func _fill_items() -> void:
 		for i in POD_CALLS.size():
 			var pc: Array = POD_CALLS[i]
 			_items.append({"label": String(pc[1]), "sub": String(pc[2]), "key": int(pc[0]), "val": POD_CALL - i, "ok": _pod_call_ok(String(pc[3]))})
+		_items.append({"label": "BEACON", "sub": "TURN OFF" if Distress.mine_on() else "TURN ON", "key": POD_CALLS.size() + 1, "val": POD_CALL - POD_CALLS.size(), "ok": Distress.can_toggle()})
 	elif step == 1:
 		var fl: String = radio.flight_label()
 		_items.append({"label": "ALL", "sub": fl + " FLIGHT", "key": 0, "val": 0, "ok": true})
@@ -315,6 +316,7 @@ func _fill_items() -> void:
 		if _cp_up():
 			_items.append({"label": "CP", "sub": "COMMAND POST", "key": CP_KEY, "val": CP, "ok": true})
 		_items.append({"label": "DANCE", "sub": "YOUR TSF", "key": DANCE_KEY, "val": DANCE, "ok": true})
+		_items.append({"label": "BEACON", "sub": "TURN OFF" if Distress.mine_on() else "TURN ON", "key": BEACON_KEY, "val": BEACON, "ok": Distress.can_toggle()})
 	elif step == 5:
 		for i in LobbyDance.CLIPS.size():
 			_items.append({"label": LobbyDance.NAMES[i], "sub": "", "key": i + 1, "val": i, "ok": true})
@@ -365,6 +367,8 @@ func _fill_items() -> void:
 
 const CP := 99  # (who: the command post)
 const DANCE := -4  # (WHO: not a call, the machine's dances: step 5)
+const BEACON := -5  # (WHO: not a call, your DISTRESS BEACON's switch: scripts/distress.gd)
+const BEACON_KEY := -3  # (the = / + key, drawn as "+")
 const DANCE_KEY := -2  # (the - key, drawn as "-": the digits are the flight's, 5-8 a big wing's)
 const FLIGHT_ORDERS := -3  # (WHAT: the flight lead's FLIGHT ORDERS ring, scripts/lead_orders.gd; key 0 while no KILL ORDER is up)
 const KILL_ORDER := -2  # (WHAT: the flight lead's KILL ORDER ring, THE KILL DOCTRINE: scripts/kill_doctrine.gd)
@@ -410,6 +414,10 @@ func _slot_state(n: int) -> String:
 
 func _choose(i: int) -> void:
 	if i < 0 or i >= _items.size() or not bool(_items[i]["ok"]):
+		return
+	if int(_items[i]["val"]) == (BEACON if step == 1 else POD_CALL - POD_CALLS.size()):
+		close()
+		Distress.toggle()
 		return
 	if step == 1 and int(_items[i]["val"]) == DANCE:
 		step = 5
@@ -514,7 +522,9 @@ func _input(event: InputEvent) -> void:
 			d = k - KEY_KP_0
 		elif k == KEY_MINUS or k == KEY_KP_SUBTRACT:
 			d = DANCE_KEY
-		if d >= 0 or d == DANCE_KEY:
+		elif k == KEY_EQUAL or k == KEY_KP_ADD:
+			d = BEACON_KEY
+		if d >= 0 or d == DANCE_KEY or d == BEACON_KEY:
 			get_viewport().set_input_as_handled()
 			if event.is_action("sword"):
 				eat_five = true  # (the sword's key, 5 by default, is read each tick: not this press)
@@ -646,7 +656,7 @@ func _draw() -> void:
 		draw_rect(rr, AMBER if i == hl and ok else (CYAN_DIM if ok else GREY), false, 2.0 if i == hl else 1.0)
 		var tx := 8.0 if PadInput.using else 22.0  # (no key numbers on a controller)
 		if not PadInput.using:
-			draw_string(f, rr.position + Vector2(6, 21), Lang.t(str(it["key"]) if int(it["key"]) >= 0 else "-"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, AMBER if ok else GREY)
+			draw_string(f, rr.position + Vector2(6, 21), Lang.t(str(it["key"]) if int(it["key"]) >= 0 else ("+" if int(it["key"]) == BEACON_KEY else "-")), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, AMBER if ok else GREY)
 		var lab := String(it["label"])
 		var two := String(it["sub"]) != ""
 		draw_string(f, rr.position + Vector2(tx, 14 if two else 21), Lang.t(lab), HORIZONTAL_ALIGNMENT_LEFT, BOX.x - 26, 13 if lab.length() < 16 else 11, col)

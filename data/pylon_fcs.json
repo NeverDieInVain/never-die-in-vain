@@ -18,8 +18,8 @@
 			"ahead": 0.5,
 			"ahead_from_kmh": 72,
 			"ahead_full_kmh": 360,
-			"score": {"laser": 100, "grappler": 60, "tank": 30, "destroyer": 20},
-			"range": {"laser": 1500, "grappler": 700, "tank": 600, "destroyer": 700}
+			"score": {"laser": 100, "heavy_laser": 95, "reaver": 80, "grappler": 60, "big": 45, "fort": 40, "tank": 30, "destroyer": 20, "warrior": 8},
+			"range": {"laser": 1500, "heavy_laser": 1200, "reaver": 700, "grappler": 700, "big": 700, "fort": 600, "tank": 600, "destroyer": 700, "warrior": 300}
 		}
 	}
 }

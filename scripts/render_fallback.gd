@@ -102,10 +102,12 @@ const AMD_VULKAN := "amdvlk"
 ## Once recognised, its reason is written into the file (WHY_TO_VULKAN ... "0.7.8's switch"), so no later start looks again.
 const SWITCH_WINDOW := 120
 ## The engine stopping itself: Windows' "fast fail" in the game's own .exe, not in a driver. 0.7.12's PILOT COMMS crash was one
-## (nine players' PCs, 2026-12-26), and each was switched off a renderer with nothing wrong with it, then told both had failed.
+## (nine players' PCs, 2026-12-26), and each was switched off a renderer with nothing wrong with it, then told both had failed. A whole number divided by zero
+## there is a script's mistake (NDIV-A4: a code mod's missing file).
 static func engine_stop(record: String) -> bool:
 	var file := record.get_slice(" in ", 1).get_slice(" ", 0).to_lower()
-	return record.to_lower().begins_with("0xc0000409") and file.ends_with(".exe") and (file.begins_with("ndiv") or file.begins_with("godot"))
+	var rec := record.to_lower()
+	return (rec.begins_with("0xc0000409") or rec.begins_with("0xc0000094")) and file.ends_with(".exe") and (file.begins_with("ndiv") or file.begins_with("godot"))
 
 
 ## Where match_078 looks ([] = the crash reports' folder and Godot's logs; a test: its own fakes).
@@ -144,7 +146,7 @@ static func decide(end: Dictionary, prev: String, now: String, gpu: String, file
 	if String(end.get("doing", "")).contains("closing the game"):
 		return ["", "it died closing the game (the engine at exit, not the renderer)"]
 	if String(end.get("froze", "")) == "" and not end.get("card_lost", false) and engine_stop(String(end["record"])):
-		return ["", "the engine stopped itself (0xC0000409 in the game's own file), not the renderer"]
+		return ["", "the engine stopped itself (%s in the game's own file), not the renderer" % String(end["record"]).left(10)]
 	if not prev in ["d3d12", "vulkan"]:
 		return ["", "it ran on %s" % _name(prev)]
 	var id := String(file.get("id", ""))

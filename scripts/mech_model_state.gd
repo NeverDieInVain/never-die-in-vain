@@ -528,6 +528,8 @@ static var _cs := {}  # band -> [machine-frames, full poses, lite, crude, budget
 static var _cs_frames := 0
 static var _cs_f := -1
 var _anim_depth := 0.0
+var _anim_px := 1e9  # its height on screen (px) as _anim_period last had it
+var _fp: FarPose.State = null  # THE FAR POSE's state (far_pose.gd), once it has used it
 var _cs_band := 6
 
 

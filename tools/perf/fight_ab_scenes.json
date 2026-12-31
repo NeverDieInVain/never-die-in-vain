@@ -1,0 +1,521 @@
+{
+ "presets": [
+  {
+   "id": "fight_ab",
+   "category": "FPS / PERFORMANCE",
+   "sub": "STRESS & SPIKES",
+   "name": "fight_ab",
+   "about": "12 mortal AI TSFs, three of each class (shield, sword + gun, guns), about 450 m ahead of you: whether an update saving changes the fight (--ai-third, --far-pose; WINGTALLY). tools/perf/fight_ab.py",
+   "zone": "asagiri",
+   "start": {
+    "x": -3100,
+    "z": -4100,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [
+    {
+     "at": [
+      -330,
+      480
+     ],
+     "class": "ROOKIE",
+     "tough": false,
+     "pylons": "t87",
+     "shield": true
+    },
+    {
+     "at": [
+      -270,
+      440
+     ],
+     "class": "PILOT",
+     "tough": false,
+     "pylons": "t87",
+     "shield": true
+    },
+    {
+     "at": [
+      -210,
+      480
+     ],
+     "class": "VETERAN",
+     "tough": false,
+     "pylons": "t87",
+     "shield": true
+    },
+    {
+     "at": [
+      -150,
+      440
+     ],
+     "class": "ACE",
+     "tough": false,
+     "pylons": "t87",
+     "shield": true
+    },
+    {
+     "at": [
+      -90,
+      480
+     ],
+     "class": "ROOKIE",
+     "tough": false,
+     "pylons": "t87",
+     "hand_sword": "right"
+    },
+    {
+     "at": [
+      -30,
+      440
+     ],
+     "class": "PILOT",
+     "tough": false,
+     "pylons": "t87",
+     "hand_sword": "right"
+    },
+    {
+     "at": [
+      30,
+      480
+     ],
+     "class": "VETERAN",
+     "tough": false,
+     "pylons": "t87",
+     "hand_sword": "right"
+    },
+    {
+     "at": [
+      90,
+      440
+     ],
+     "class": "ACE",
+     "tough": false,
+     "pylons": "t87",
+     "hand_sword": "right"
+    },
+    {
+     "at": [
+      150,
+      480
+     ],
+     "class": "ROOKIE",
+     "tough": false,
+     "pylons": "t87"
+    },
+    {
+     "at": [
+      210,
+      440
+     ],
+     "class": "PILOT",
+     "tough": false,
+     "pylons": "t87"
+    },
+    {
+     "at": [
+      270,
+      480
+     ],
+     "class": "VETERAN",
+     "tough": false,
+     "pylons": "t87"
+    },
+    {
+     "at": [
+      330,
+      440
+     ],
+     "class": "ACE",
+     "tough": false,
+     "pylons": "t87"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 660,
+     "at": [
+      0,
+      560
+     ],
+     "spread": 380,
+     "column": 200,
+     "roll": 7,
+     "nest": 1,
+     "active": true
+    },
+    {
+     "kind": "warrior",
+     "count": 275,
+     "at": [
+      -150,
+      560
+     ],
+     "spread": 380,
+     "column": 200,
+     "roll": 6,
+     "nest": 1,
+     "active": true
+    },
+    {
+     "kind": "grappler",
+     "count": 77,
+     "at": [
+      100,
+      560
+     ],
+     "spread": 380,
+     "column": 200,
+     "roll": 7,
+     "nest": 1,
+     "active": true
+    },
+    {
+     "kind": "destroyer",
+     "count": 66,
+     "at": [
+      0,
+      560
+     ],
+     "spread": 380,
+     "column": 200,
+     "roll": 24,
+     "nest": 1,
+     "active": true
+    }
+   ]
+  },
+  {
+   "id": "fight_ab_laser",
+   "category": "FPS / PERFORMANCE",
+   "sub": "STRESS & SPIKES",
+   "name": "fight_ab_laser",
+   "about": "12 mortal AI TSFs, three of each class (shield, sword + gun, guns), about 450 m ahead of you: whether an update saving changes the fight (--ai-third, --far-pose; WINGTALLY). tools/perf/fight_ab.py",
+   "zone": "asagiri",
+   "start": {
+    "x": -3100,
+    "z": -4100,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [
+    {
+     "at": [
+      -330,
+      480
+     ],
+     "class": "ROOKIE",
+     "tough": false,
+     "pylons": "t87",
+     "shield": true
+    },
+    {
+     "at": [
+      -270,
+      440
+     ],
+     "class": "PILOT",
+     "tough": false,
+     "pylons": "t87",
+     "shield": true
+    },
+    {
+     "at": [
+      -210,
+      480
+     ],
+     "class": "VETERAN",
+     "tough": false,
+     "pylons": "t87",
+     "shield": true
+    },
+    {
+     "at": [
+      -150,
+      440
+     ],
+     "class": "ACE",
+     "tough": false,
+     "pylons": "t87",
+     "shield": true
+    },
+    {
+     "at": [
+      -90,
+      480
+     ],
+     "class": "ROOKIE",
+     "tough": false,
+     "pylons": "t87",
+     "hand_sword": "right"
+    },
+    {
+     "at": [
+      -30,
+      440
+     ],
+     "class": "PILOT",
+     "tough": false,
+     "pylons": "t87",
+     "hand_sword": "right"
+    },
+    {
+     "at": [
+      30,
+      480
+     ],
+     "class": "VETERAN",
+     "tough": false,
+     "pylons": "t87",
+     "hand_sword": "right"
+    },
+    {
+     "at": [
+      90,
+      440
+     ],
+     "class": "ACE",
+     "tough": false,
+     "pylons": "t87",
+     "hand_sword": "right"
+    },
+    {
+     "at": [
+      150,
+      480
+     ],
+     "class": "ROOKIE",
+     "tough": false,
+     "pylons": "t87"
+    },
+    {
+     "at": [
+      210,
+      440
+     ],
+     "class": "PILOT",
+     "tough": false,
+     "pylons": "t87"
+    },
+    {
+     "at": [
+      270,
+      480
+     ],
+     "class": "VETERAN",
+     "tough": false,
+     "pylons": "t87"
+    },
+    {
+     "at": [
+      330,
+      440
+     ],
+     "class": "ACE",
+     "tough": false,
+     "pylons": "t87"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 480,
+     "at": [
+      0,
+      560
+     ],
+     "spread": 380,
+     "column": 200,
+     "roll": 7,
+     "nest": 1,
+     "active": true
+    },
+    {
+     "kind": "warrior",
+     "count": 200,
+     "at": [
+      -150,
+      560
+     ],
+     "spread": 380,
+     "column": 200,
+     "roll": 6,
+     "nest": 1,
+     "active": true
+    },
+    {
+     "kind": "grappler",
+     "count": 56,
+     "at": [
+      100,
+      560
+     ],
+     "spread": 380,
+     "column": 200,
+     "roll": 7,
+     "nest": 1,
+     "active": true
+    },
+    {
+     "kind": "destroyer",
+     "count": 48,
+     "at": [
+      0,
+      560
+     ],
+     "spread": 380,
+     "column": 200,
+     "roll": 24,
+     "nest": 1,
+     "active": true
+    },
+    {
+     "kind": "laser",
+     "count": 6,
+     "at": [
+      0,
+      1000
+     ],
+     "spread": 200,
+     "active": true
+    }
+   ]
+  },
+  {
+   "id": "fight_ab_few",
+   "category": "FPS / PERFORMANCE",
+   "sub": "STRESS & SPIKES",
+   "name": "fight_ab_few",
+   "about": "Four mortal AI TSFs (two ROOKIEs, two PILOTs) alone against about 600 BETA under a Laser-class: where pilots do die. tools/perf/fight_ab.py",
+   "zone": "asagiri",
+   "start": {
+    "x": -3100,
+    "z": -4100,
+    "yaw": 0
+   },
+   "weather": "clear",
+   "player": {
+    "state": "ground",
+    "invuln": true
+   },
+   "wing": [],
+   "allies": [
+    {
+     "at": [
+      -90,
+      450
+     ],
+     "class": "ROOKIE",
+     "tough": false,
+     "pylons": "t87",
+     "shield": true
+    },
+    {
+     "at": [
+      -30,
+      450
+     ],
+     "class": "PILOT",
+     "tough": false,
+     "pylons": "t87",
+     "hand_sword": "right"
+    },
+    {
+     "at": [
+      30,
+      450
+     ],
+     "class": "ROOKIE",
+     "tough": false,
+     "pylons": "t87",
+     "hand_sword": "right"
+    },
+    {
+     "at": [
+      90,
+      450
+     ],
+     "class": "PILOT",
+     "tough": false,
+     "pylons": "t87"
+    }
+   ],
+   "beta": [
+    {
+     "kind": "tank",
+     "count": 380,
+     "at": [
+      0,
+      530
+     ],
+     "spread": 160,
+     "column": 160,
+     "roll": 7,
+     "nest": 1,
+     "active": true
+    },
+    {
+     "kind": "warrior",
+     "count": 140,
+     "at": [
+      -150,
+      530
+     ],
+     "spread": 160,
+     "column": 160,
+     "roll": 6,
+     "nest": 1,
+     "active": true
+    },
+    {
+     "kind": "grappler",
+     "count": 44,
+     "at": [
+      100,
+      530
+     ],
+     "spread": 160,
+     "column": 160,
+     "roll": 7,
+     "nest": 1,
+     "active": true
+    },
+    {
+     "kind": "destroyer",
+     "count": 46,
+     "at": [
+      0,
+      530
+     ],
+     "spread": 160,
+     "column": 160,
+     "roll": 24,
+     "nest": 1,
+     "active": true
+    },
+    {
+     "kind": "laser",
+     "count": 4,
+     "at": [
+      0,
+      1100
+     ],
+     "spread": 160,
+     "active": true,
+     "column": 160
+    }
+   ]
+  }
+ ]
+}

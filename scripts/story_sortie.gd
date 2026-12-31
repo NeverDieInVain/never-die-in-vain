@@ -3026,7 +3026,7 @@ func _pod_home_tick() -> void:
 	if DebugScenes.current != "" or OpRespawn.holds() or not AfterAction.applies(m, true):
 		return
 	LogBatch.out("SORTIE %.1f the player's pod is home (beat %s): the end" % [m.mission_t, s.beat.get("id", "?")])
-	m.hud.toast("POD SET DOWN - PILOT SAFE", POD_HOME_END)
+	m.hud.toast("POD SET DOWN - PILOT SAFE" if s.p.phase == "pod" else "SET DOWN - YOU'RE SAFE", POD_HOME_END)
 	_end(POD_HOME_END)
 
 

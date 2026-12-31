@@ -150,7 +150,7 @@ static func check_targets(o: Dictionary, m: Dictionary, pl: Dictionary) -> Strin
 			if not kind in POSTS:
 				return "%s: \"at\": no command post, FARP or defence of yours called %s" % [x["id"], at.substr(5)]
 		elif at.begins_with("fort:"):
-			if kind != "fort":
+			if not Place.fort_like(add.get(at.get_slice(":op_", 1), {})):
 				return "%s: \"at\": no Fort-class of yours called %s" % [x["id"], at.substr(5)]
 		elif at.begins_with("heavy:"):
 			if kind != "heavy":

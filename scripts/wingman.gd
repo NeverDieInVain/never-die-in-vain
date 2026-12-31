@@ -556,7 +556,7 @@ func update(dt: float, leader, lasers: LaserNet) -> void:
 		rot.y += sin(_t * 1.7) * 0.1 * (struggle_k - 1.0)  # (badly: yawing about too, the nose all over the place)
 	_place(rot)
 	if h0: Hitch.lap_s("wing.xf.place", h0)
-	if Swarm.half_on:
+	if Swarm.half_on or lod_every >= 3:
 		_lod_yr = clampf(angle_difference(_lod_y0, yaw) / maxf(dt, 0.001), -4.0, 4.0) if _spin_t < 0.0 and struggle <= 0.0 else 0.0
 		_lod_y0 = yaw
 	if h0: h0 = Hitch.lap2("wing.xform", h0)
@@ -575,8 +575,8 @@ func _lod_coast(dt: float) -> void:
 	pos += vel * dt
 	pos.y = maxf(pos.y, Terrain.decked(pos, Terrain.height(pos.x, pos.z)))
 	_lod_xp = pos
-	if Swarm.half_on:
-		# (--half-ai: one on your screen is coasted too: the turn carried on and the feet, not only the hull)
+	if Swarm.half_on or lod_every >= 3:
+		# (--half-ai, THE THIRD TICK: one on your screen is coasted too: the turn carried on and the feet, not only the hull)
 		if not noe and agl < 1.0 and model != null and not _legless():
 			var st := Vector2(vel.x, vel.z).length() * dt / 7.0
 			model.stride += st
@@ -924,11 +924,21 @@ func _move_formation(dt: float, leader) -> void:
 	# 2026-10-22 #4: 4-6 km out through the whole withdrawal at the lead's pace + 40) flies flat out to catch up)
 	if pace_catch > 0.0 and not haf and to.length() < 800.0:
 		top = minf(top, maxf(Vector2(leader.vel.x, leader.vel.z).length() + pace_catch, 40.0))
+	top = wing_top(top)
 	if hs > top:
-		vel.x *= top / hs
-		vel.z *= top / hs
+		# (WINGMEN'S SPEED: eased down to it out of a fight, not all at once)
+		var ease_to := top if top >= FORMATION_TOP or pace_catch > 0.0 else maxf(top, hs - 30.0 * dt - acc.length() * dt)
+		vel.x *= ease_to / hs
+		vel.z *= ease_to / hs
 	pos.x += vel.x * dt
 	pos.z += vel.z * dt
+
+
+## The mission's WINGMEN'S SPEED over `top`: only the player's own flight, cruising with nothing near.
+func wing_top(top: float) -> float:
+	if wing_speed >= top or flight != "wing" or haf or panic != "" or going_home or _near_me < CALM_R or _d_esc != Vector3.ZERO:
+		return top
+	return wing_speed
 
 
 func _move_limits(dt: float, leader, hv0: Vector3) -> void:
