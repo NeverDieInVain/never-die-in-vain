@@ -1,0 +1,41 @@
+name: Idea or request
+description: Something you'd like the game to do or change
+title: "[FEAT]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Missions and combat
+        - Base
+        - Mission Builder
+        - Clothing Studio and mods
+        - Multiplayer
+        - VR
+        - Audio and voice
+        - HUD and menus
+        - Performance
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like?
+      description: Describe it from the player's side.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: What is hard, missing or less fun without it?
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Sketches, screenshots or examples.

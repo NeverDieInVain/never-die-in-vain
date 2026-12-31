@@ -32,3 +32,4 @@ You are working on NEVER DIE IN VAIN, a Godot 4.7.2 game. Read [HANDOFF.md](HAND
 ## Commits and pull requests
 - Use Conventional Commits for commit messages and PR titles: `type(scope): lowercase summary`, e.g. `fix(audio): keep the jukebox silent while the base loads`.
 - In the body, say what changed and why, in plain sentences.
+- Follow `.github/pull_request_template.md` for PR descriptions.
