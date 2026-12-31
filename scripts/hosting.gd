@@ -30,7 +30,8 @@ extends Node
 ##     knocking, and _knocked sends them a few packets from the game's socket. With IPv6 it announces over that too.
 ## UPnP, DuckDNS and the public list never run in test runs (Crash.testing), except the public list with
 ## --master=URL (a local tools/master_server/local.mjs). The status line (lines) is shown
-## by a small overlay in the lounge / menu while hosting.
+## by a small overlay in the lounge / menu while hosting. It starts each session minimized to its title,
+## which a click opens and closes; minimized, it still turns orange on a warning and names a lost pilot.
 ##
 ## Test flag: --upnp-test (menu) discovers the router and prints what it found, maps nothing.
 
@@ -106,7 +107,10 @@ var _master_host := ""  # the public list's host name, or "" when its address is
 var _master_ip := ""  # ... and the IPv4 address it was looked up to
 var _master_rid := IP.RESOLVER_INVALID_ID
 var _overlay: CanvasLayer
+var _panel: PanelContainer
+var _toggle: Button
 var _label: Label
+var _expanded := false
 
 
 func _ready() -> void:
@@ -290,6 +294,7 @@ func start(port: int, extras := true) -> void:
 	_key = Crypto.new().generate_random_bytes(16).hex_encode()
 	_waiting = false
 	_reached = false
+	_expanded = false
 	_keep_t = 0.0
 	if int(_seen.get("local", port)) != port:
 		_seen = {}
@@ -961,25 +966,35 @@ func _show_overlay(on: bool) -> void:
 		_overlay = CanvasLayer.new()
 		_overlay.layer = 40
 		add_child(_overlay)
-		var panel := PanelContainer.new()
+		_panel = PanelContainer.new()
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(0.02, 0.04, 0.07, 0.72)
 		sb.set_content_margin_all(6)
-		panel.add_theme_stylebox_override("panel", sb)
-		panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-		panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-		panel.offset_left = -8
-		panel.offset_right = -8
-		panel.offset_top = 8
-		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_overlay.add_child(panel)
+		_panel.add_theme_stylebox_override("panel", sb)
+		_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_overlay.add_child(_panel)
+		var col := VBoxContainer.new()
+		col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_panel.add_child(col)
+		_toggle = Button.new()
+		_toggle.flat = true
+		_toggle.focus_mode = Control.FOCUS_NONE  # (Space / Enter in the base must not press it)
+		_toggle.size_flags_horizontal = Control.SIZE_SHRINK_END
+		_toggle.add_theme_font_override("font", Game.font)
+		_toggle.add_theme_font_size_override("font_size", 12)
+		_toggle.pressed.connect(func():
+			_expanded = not _expanded
+			_refresh_overlay())
+		col.add_child(_toggle)
 		_label = Label.new()
 		_label.add_theme_font_override("font", Game.font)
 		_label.add_theme_font_size_override("font_size", 12)
 		_label.add_theme_color_override("font_color", Color(0.45, 0.85, 1.0, 0.9))
 		_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_label.custom_minimum_size = Vector2(380, 0)
-		panel.add_child(_label)
+		col.add_child(_label)
 	if _overlay:
 		_overlay.visible = on
 	_refresh_overlay()
@@ -989,19 +1004,31 @@ func _refresh_overlay() -> void:
 	if _overlay == null or not _overlay.visible:
 		return
 	var cs := get_tree().current_scene
-	_label.get_parent().visible = active and not (cs and cs.scene_file_path.ends_with("main.tscn"))
+	_panel.visible = active and not (cs and cs.scene_file_path.ends_with("main.tscn"))
 	var dom := duck_domain()
-	var t := "HOSTING  port %d   pilots %d/%d   password %s   %s" % [game_port, Net.roster.size(), Net.wing_cap(),
-		"ON" if Net._password != "" else "OFF", "IN SORTIE" if Net.phase() == "sortie" else "LOUNGE"]
-	if _master != "":
-		t += "\nFriends find this game in JOIN WING"
-	else:
-		t += "\nFriends add: %s  (port %d)" % [(dom + ".duckdns.org") if dom != "" else "your public IP", game_port]
-	for k in ["upnp", "warn", "duck", "query", "list", "reach"]:
-		if String(lines[k]) != "":
-			t += "\n" + String(lines[k])
-	var lost := Net.lost_line() if _label.get_parent().visible else ""
+	var lost := Net.lost_line() if _panel.visible else ""
+	var t := ""
+	if _expanded:
+		t = "port %d   pilots %d/%d   password %s   %s" % [game_port, Net.roster.size(), Net.wing_cap(),
+			"ON" if Net._password != "" else "OFF", "IN SORTIE" if Net.phase() == "sortie" else "LOUNGE"]
+		if _master != "":
+			t += "\nFriends find this game in JOIN WING"
+		else:
+			t += "\nFriends add: %s  (port %d)" % [(dom + ".duckdns.org") if dom != "" else "your public IP", game_port]
+		for k in ["upnp", "warn", "duck", "query", "list", "reach"]:
+			if String(lines[k]) != "":
+				t += "\n" + String(lines[k])
 	if lost != "":
-		t += "\n" + lost
+		t += ("\n" if t != "" else "") + lost
+	_toggle.text = "HOSTING  [-]" if _expanded else "HOSTING  %d/%d  [+]" % [Net.roster.size(), Net.wing_cap()]
 	_label.text = t
-	_label.add_theme_color_override("font_color", Color(1.0, 0.55, 0.3) if String(lines["warn"]) != "" else Color(0.45, 0.85, 1.0, 0.9))
+	_label.visible = t != ""
+	var tint := Color(1.0, 0.55, 0.3) if String(lines["warn"]) != "" else Color(0.45, 0.85, 1.0, 0.9)
+	_label.add_theme_color_override("font_color", tint)
+	for c in ["font_color", "font_hover_color", "font_pressed_color"]:
+		_toggle.add_theme_color_override(c, tint)
+	# (a container never shrinks by itself: back to the corner, at its smallest)
+	_panel.offset_left = -8
+	_panel.offset_right = -8
+	_panel.offset_top = 8
+	_panel.offset_bottom = 8
