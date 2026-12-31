@@ -20,7 +20,7 @@ const PAGES := [
 	["view", "CAMERA", "Field of view and camera shake. The speed effects are on the GRAPHICS page.",
 		["fov", "camshake", "cmotion", "chase_roll"]],
 	["looks", "AESTHETICS", "How your TSF looks and moves. Looks only: nothing here changes how it flies or fights.",
-		["# POSES", "ground_skate", "retro_pose", "# TSF", "tsftex", "casings", "# RADIO", "pilot_comms", "# COCKPIT", "camshake", "spin_view", "lore_seat", "hit_glitch", "death_scenes", "# SCOOTER", "scooter_style"]],
+		["# POSES", "ground_skate", "retro_pose", "# TSF", "tsftex", "casings", "# RADIO", "pilot_comms", "# COCKPIT", "camshake", "spin_view", "lore_seat", "hit_glitch", "death_scenes", "# ESCAPE RIDES", "scooter_style"]],
 	["mods", "MOD SETTINGS", "Xinba's tech tree and lighting, and the settings of the mods you have on.",
 		["# XINBA'S MOD", "xinba", "xinba_light"]],
 	["pad", "CONTROLLER", "Untested: here for you to experiment with. The sticks, and which button does what.",
@@ -220,7 +220,7 @@ static func row(id: String) -> Dictionary:
 			return {"label": "OPEN MY MUSIC FOLDER", "hint": "The user-dropbox folder. Put MP3, OGG or WAV files in it; the game finds them while it runs.", "open": true,
 				"value": func() -> String: return MyMusic.count_text()}
 		"scooter_style":
-			return {"label": "SCOOTER STYLE METER", "hint": "On the W.E.E.V. scooter: the style meter (tricks and drifts fill it, it drains, and it multiplies your points), the score and your best this session. OFF hides them; points are still counted.  Applies at once.",
+			return {"label": "ESCAPE RIDE STYLE METER", "hint": "On stunt-capable escape rides, the style meter (tricks and drifts fill it, it drains, and it multiplies your points), the score and your best this session. OFF hides them; points are still counted.  Applies at once.",
 				"value": func() -> String: return "SHOWN" if preload("res://scripts/evac_scooter.gd").style_shown() else "HIDDEN",
 				"step": func(_d: int): preload("res://scripts/evac_scooter.gd").set_style_shown(not preload("res://scripts/evac_scooter.gd").style_shown())}
 		"voice":
