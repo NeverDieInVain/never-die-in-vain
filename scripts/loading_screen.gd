@@ -566,7 +566,7 @@ func _roll_egg() -> Dictionary:
 
 ## An egg's string on one line, cut to `most` characters ("..." where it was cut).
 static func _fit(s: String, most: int) -> String:
-	s = s.replace("\r", "").replace("\n", " ").strip_edges()
+	s = s.replace("\r\n", " ").replace("\r", " ").replace("\n", " ").strip_edges()
 	return s if s.length() <= most else s.left(most - 3).strip_edges() + "..."
 
 
