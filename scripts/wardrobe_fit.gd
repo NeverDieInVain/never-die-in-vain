@@ -13,7 +13,7 @@ static var _roots := {}
 ## out: both).
 static func fits(item: Dictionary, body: String) -> bool:
 	if item.get("slot") == "jacket" and item.get("cuts") is Dictionary:
-		return Set4Pilot.PREFIX[body].values().any(func(prefix): return item.cuts.has(prefix))
+		return item.cuts.keys().any(func(k): return Set4Pilot.PREFIX[body].values().any(func(prefix): return k.begins_with(prefix)))
 	return not item.get("bodies") is Array or body in item.bodies
 
 
@@ -132,17 +132,18 @@ static func pet_accessory(p: Set4Pilot, item: Dictionary, seat := Transform3D.ID
 		for body: MeshInstance3D in p.model.find_children("*", "MeshInstance3D", true, false):
 			if not body.skin or body.name.begins_with("jacket"):
 				continue
-			var folded := ArrayMesh.new()
+			var folded := _blank(body.mesh)
 			for i in body.mesh.get_surface_count():
 				var a := body.mesh.surface_get_arrays(i)
 				var points: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+				var was := points.duplicate()
 				for j in points.size():
 					var v := points[j]
 					if v.y > 1.755:
 						v.y = 1.755 + 0.32 * (v.y - 1.755)
 						points[j] = v
 				a[Mesh.ARRAY_VERTEX] = points
-				_surface(folded, body.mesh, i, a)
+				_surface(folded, body.mesh, i, a, _shapes(folded, body.mesh, i, was, points))
 			body.mesh = folded
 	var key := file + str(item.id)
 	var sk := p._sk
@@ -213,13 +214,19 @@ static func _shape(v: Vector3, file: String, male: bool, cloth: bool) -> Vector3
 	return v
 
 
-static func _tailor(src: Mesh, file: String, male: bool, cloth: bool) -> ArrayMesh:
+## A mesh with no surface yet, for a re-cut src: its blend shapes kept (Set4Face).
+static func _blank(src: Mesh) -> ArrayMesh:
 	var dst := ArrayMesh.new()
-	var own := src as ArrayMesh  # (its blend shapes kept: Set4Face)
+	var own := src as ArrayMesh
 	if own != null:
 		dst.blend_shape_mode = own.blend_shape_mode
 		for k in own.get_blend_shape_count():
 			dst.add_blend_shape(own.get_blend_shape_name(k))
+	return dst
+
+
+static func _tailor(src: Mesh, file: String, male: bool, cloth: bool) -> ArrayMesh:
+	var dst := _blank(src)
 	for i in src.get_surface_count():
 		var arr := src.surface_get_arrays(i)
 		var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
@@ -247,19 +254,29 @@ static func _shapes(dst: ArrayMesh, src: Mesh, i: int, was: PackedVector3Array, 
 	return out
 
 
+## A jacket's cut for a pilot model's file: the longest its name begins with, else the men's for the dog and the frog; "" for none, or if
+## its file isn't there.
+static func cut_for(item: Dictionary, file: String) -> String:
+	var cuts: Dictionary = item.get("cuts", {})
+	var cut := ""
+	for prefix: String in cuts:
+		if file.begins_with(prefix) and prefix.length() > cut.length():
+			cut = prefix
+	if cut == "" and file in [DOG, FROG]:
+		cut = "msm_" if cuts.has("msm_") else "m_"
+	return cut if ResourceLoader.exists(str(cuts.get(cut, ""))) else ""
+
+
 static func dress(p: Set4Pilot, look: Dictionary) -> void:
 	var item := jacket(look)
 	if item.is_empty():
 		return
 	var file := p._path.get_file()
 	var pet := file in [DOG, FROG]
-	var cut := ("msm_" if item.cuts.has("msm_") else "m_") if pet else ""
-	for prefix in item.cuts:
-		if file.begins_with(prefix):
-			cut = prefix
-	if not item.cuts.has(cut) or not ResourceLoader.exists(str(item.cuts[cut])):  # (none for this outfit, or its file isn't there)
+	var cut := cut_for(item, file)
+	if cut == "":
 		return
-	var male := cut in ["m_", "msm_"]
+	var male := p._male()
 	var key := (file if pet else cut) + str(item.id)
 	if not _garments.has(key):
 		# The old male medium Sherpa includes stray gloves and belt strips.

@@ -929,8 +929,9 @@ func problem(id: String, text: String) -> void:
 
 
 ## A problem in the file at `path`, for the mod it came from: the one whose whole file is used and those with a patch on it. With
-## more than one, only those that write `key` ("tank.hp": a "tank" with a "hp" in it, anywhere in the file; when any does). None (the game's own file): nothing.
-func problem_in(path: String, text: String, key := "") -> void:
+## more than one, only those that write `key` ("tank.hp": a "tank", or a record with that "id", with a "hp" in it, anywhere in the file; when any does).
+## When none does and it's about another file (a model) that a mod brought, that mod. None (the game's own file): nothing.
+func problem_in(path: String, text: String, key := "", about := "") -> void:
 	if active.is_empty():
 		return
 	var p := ("res://" + path.trim_prefix("res://")).simplify_path()
@@ -945,6 +946,9 @@ func problem_in(path: String, text: String, key := "") -> void:
 		var id := String(q["mod"])
 		from[id] = bool(from.get(id, false)) or (key != "" and _writes(q["data"], key.split(".")))
 	var sure: bool = true in from.values()
+	if not sure and about != "" and replaces(about):
+		problem_in(about, text)
+		return
 	for id: String in from:
 		if from[id] or not sure:
 			problem(id, "%s: %s" % [rel, text])
@@ -955,6 +959,9 @@ static func _writes(d: Variant, key: PackedStringArray) -> bool:
 		return (d as Array).any(func(x): return _writes(x, key))
 	if not d is Dictionary:
 		return false
+	var id := str((d as Dictionary).get("id", ""))
+	if id != "" and (id == ".".join(key) or (id == ".".join(key.slice(0, -1)) and (d as Dictionary).has(key[-1]))):
+		return true
 	var at: Variant = d
 	for k in key:
 		if not (at is Dictionary and (at as Dictionary).has(k)):
@@ -1017,6 +1024,7 @@ func look_over() -> void:
 	_script("beta_classes").ids()
 	_script("beta_big").ids()
 	_script("servo_strain").num_move("")
+	_script("cosmetics").items()
 	var n := 0
 	for id in problems:
 		n += (problems[id] as Array).size()
