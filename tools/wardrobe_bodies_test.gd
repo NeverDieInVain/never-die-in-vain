@@ -82,6 +82,18 @@ func _run() -> void:
 		w.pick("")
 		_ok(w.draft.has("jacket") == (b == "male"), b + ": NONE takes hers off, and leaves one he isn't shown")
 		w.free()
+	# a mod's mistakes: the hardsuit stays on where no jacket goes over it, and a "fitted" that isn't true is a plain jacket
+	_add({"id": "t_null", "slot": "jacket", "cuts": null})
+	_add({"id": "t_text", "slot": "jacket", "cuts": CUT})
+	for id in ["t_lost", "t_null", "t_text"]:
+		for t in [["female", "hsd_bob"], ["male", "mhs_crewcut"]]:
+			var got := String(S4.path_for(_look(t[0], {"jacket": id}), "hardsuit")).get_file().get_basename()
+			_ok(got == t[1], "%s, %s in the hardsuit: '%s'" % [id, t[0], got])
+	for v in ["true", 1.0]:
+		var id := "t_fitted_%d" % typeof(v)
+		_add({"id": id, "slot": "jacket", "cuts": HERS, "fitted": v})
+		var j: Mesh = _dressed("master_bob", _look("female", {"jacket": id})).jacket
+		_ok(j != null and _far(j, (_dressed("master_bob", _look("female", {"jacket": "t_fitted"})).jacket)) > 0.01, '"fitted": %s isn\'t a plain jacket' % JSON.stringify(v))
 	print("WARDROBE BODIES %s: %d checks, %d bad" % ["FAIL" if bad else "PASS", n, bad])
 	quit(1 if bad else 0)
 
