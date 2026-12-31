@@ -18,7 +18,7 @@ You only need the first two rows to run the game and change GDScript. The built 
        python tools/assets.py get
 
    `--sources` adds the Blender and other source files, only needed to edit models. If it stops, run it again and it carries on.
-3. Run the same command after every pull, and when you try someone's branch. It fetches only what changed, and keeps files you changed yourself.
+3. Run the same command after every pull, and when you try someone's branch. It fetches only what changed, and keeps files you changed yourself. Uploading your own, and what its messages mean: [ASSET_SYNC.md](ASSET_SYNC.md).
 
    By hand instead: unzip every `ndiv-assets-*.zip` and `ndiv-by-*.zip` into the project folder, the ones with `update` in the name last and in name order, then run `python tools/public_snapshot.py --verify-assets .`. The `ndiv-extras-*` zips are old models and retired files: skip them.
 4. Import once. This takes a long time the first time:

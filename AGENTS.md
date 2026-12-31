@@ -8,6 +8,7 @@ You are working on NEVER DIE IN VAIN, a Godot 4.7.2 game. Read [HANDOFF.md](HAND
 - A number in a `docs/architecture` page may be old. The code is the authority.
 
 ## Before you edit
+- Models, textures and sounds are not in git. If one is missing, or after a pull or a change of branch: `python tools/assets.py get` ([ASSET_SYNC.md](docs/handoff/ASSET_SYNC.md)). The first run is about 10 GB: ask first.
 - Read the script's header comment. It usually names the design doc and the test flags.
 - Missions, routes, waves or waypoints: `docs/MISSION_RULES.md` is binding.
 - RPCs, lounge messages or anything a guest sends: `docs/architecture/NET_RULES.md` is binding.
