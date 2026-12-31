@@ -57,7 +57,8 @@ static func built(st: String) -> String:
 
 
 static func style_for(who := {}) -> String:
-	return built(_style_for(who))
+	var st := built(_style_for(who))
+	return Training.machine_for(st) if String(who.get("role", "")) == "player" and forced_style() == "" else st  # (no tutorial in a TSA; a test's --tsf= is flown as asked)
 
 
 static func _style_for(who: Dictionary) -> String:
@@ -101,8 +102,9 @@ static func player_style() -> String:
 
 ## Your machine as the other players' PCs are told it (after your livery: Net.style_of): its style, or for a custom machine
 ## "<id>~<base>": a PC with the same mod shows it, one without shows its base machine. No file is ever sent.
+## (The pick itself, not a tutorial's stand-in for it: the others' PCs work that out themselves, Training.machine_for.)
 static func wire_style() -> String:
-	var st := player_style()
+	var st := built(_style_for({"slot": Net.my_slot, "flight": "wing", "role": "player"}))
 	return "%s~%s" % [st, TsfCustom.base_of(st)] if TsfCustom.has(st) else st
 
 

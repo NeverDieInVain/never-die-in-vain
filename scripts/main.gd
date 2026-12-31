@@ -119,6 +119,7 @@ func _ready() -> void:
 	# A story flown as its own premade pilot (FIREFLIES' Hotaru-4): set before the cockpit and the
 	# TSF are dressed, so they're theirs (Story.persona_of; cleared again in _exit_tree).
 	Pilots.persona = Story.persona_of(mission_data)
+	Training.in_sim = Training.is_sim(Game.mission_id)  # (before any machine is built: no tutorial in a TSA, Training.machine_for)
 	# The map: the mission's zone (the original corridor if it doesn't say). Before anything is built.
 	SeawallSite.launch_set(SeawallSite.launch_of(mission_data))  # (THE SEAWALL's launch: the box hangar, or the tubes: before its site's built)
 	Terrain.set_zone(_zone_arg if _zone_arg != "" else String(mission_data.get("zone", Terrain.DEFAULT_ZONE)))
@@ -1700,6 +1701,7 @@ func _exit_tree() -> void:
 	Game.zoom = null
 	Game.sys_voice = null
 	Pilots.persona = {}  # (a story's premade pilot is only ever flown in their own mission)
+	Training.in_sim = false  # (the hangar's machine is the pilot's own pick again)
 	Pilots.random_voice = ""  # (a pilot with no voice draws a fresh one next start: Pilots.flying_voice)
 	MechModel.ground_fn = Callable()  # (the lounge's and the hangar's TSFs stand on their own floors)
 

@@ -169,6 +169,19 @@ static func is_sim(id: String) -> bool:
 	return PROGRAMMES.has(id)
 
 
+## A simulator mission is being flown on this PC now (main.gd: from its _ready to its _exit_tree). Not Game.mission_id alone: that
+## stays on the last mission picked, and back at the base the hangar must show the pilot's own machine.
+static var in_sim := false
+
+
+## The machine a pilot whose pick is `st` flies now. No tutorial is flown in a TSA (GitHub issue 20: the A-10 can't pivot, spin or
+## hard dash, so their steps could never be done): in the simulator an A-10, or a custom machine built on one, is the Gekishin.
+## Any other pick, and any other mission: as it is. The saved pick is never touched. Asked for your own machine and for the other
+## humans' (MechModel.style_for, RemotePilot), so every PC in co-op draws the same.
+static func machine_for(st: String) -> String:
+	return MechModel.AI_STYLE if in_sim and MechModel.is_a10(st) else st
+
+
 ## The fit for a simulator mission (main.my_livery: applied over the hangar's), {} for any other.
 static func fit_for(id: String) -> Dictionary:
 	if SimBout.is_mission(id):
