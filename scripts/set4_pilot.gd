@@ -120,6 +120,8 @@ var _dance_out := -1.0  # s since it ended (blended back into her clips), < 0 no
 var _dance_home := []  # her pose before it began: what the bones her clips never move go back to
 var _dance_free := PackedInt32Array()  # those bones (spine_01, the fingers, ..: a dance left them bent, the Developer
                                        # 2026-12-19 "slight lean" after the sprint)
+var _face: Set4Face = null  # (her model's own blink and mouth shapes; null none: face_tick)
+var _face_read := false
 var _keep_mats: Array[Material] = []  # (her meshes' own materials, held till she's gone: _notification)
 
 
@@ -247,6 +249,12 @@ func wear(look: Dictionary) -> void:
 	Set4Hat.wear_eyes(self, look)
 
 
+## A surface that keeps its own material: an eye part, by its mesh's or its material's name ("iris", "eye_white", "eye_lash" ..).
+static func _eye_part(mi: MeshInstance3D, s: int, pre: Array = ["eye", "iris"]) -> bool:
+	var m := mi.mesh.surface_get_material(s)
+	return pre.any(func(p): return String(mi.name).to_lower().begins_with(p) or (m != null and m.resource_name.to_lower().begins_with(p)))
+
+
 ## The skin re-toned (shaders/set4_skin.gdshader: the texture's peach moved to this colour) on every body surface; the
 ## hair keeps its own material.
 func set_skin(tone: Color) -> void:
@@ -255,6 +263,8 @@ func set_skin(tone: Color) -> void:
 		if mi.name.begins_with("hair") or mi.name.begins_with("jacket") or String(mi.name).to_lower().begins_with("suit"):  # ("suit*": Codex's palette-textured hardsuit, no skin on it, 2026-12-15)
 			continue
 		for s in mi.mesh.get_surface_count():
+			if _eye_part(mi, s):
+				continue
 			var cur := mi.get_active_material(s)
 			var sm := cur as ShaderMaterial
 			if sm == null or sm.shader != SKIN_SHADER:
@@ -283,6 +293,8 @@ func set_hair_tint(col: Color) -> void:
 		if not mi.name.begins_with("hair"):
 			continue
 		for s in mi.mesh.get_surface_count():
+			if _eye_part(mi, s):  # (a head modelled in one piece)
+				continue
 			var tinted := mi.get_active_material(s) as ShaderMaterial
 			if tinted != null and tinted.shader == HAIR_SHADER:
 				tinted.set_shader_parameter("hair", col)
@@ -332,8 +344,20 @@ static func _mean_lum(t: Texture2D) -> float:
 	return _hair_lum[k]
 
 
-## The irises in this colour (the body's mask, masks/<body>_iris.png; none for Kurenai: as built).
+## The irises in this colour: a model's own iris surfaces (a mesh or a material named "iris..": its colour, over any texture it
+## has), else the body's mask (masks/<body>_iris.png; none for Kurenai: as built).
 func set_eyes(col: Color) -> void:
+	var own := false
+	for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		for s in mi.mesh.get_surface_count():
+			var bm := mi.get_active_material(s) as BaseMaterial3D
+			if bm != null and _eye_part(mi, s, ["iris"]):
+				bm = bm.duplicate()
+				bm.albedo_color = Color(col, bm.albedo_color.a)
+				mi.set_surface_override_material(s, bm)
+				own = true
+	if own:
+		return
 	var mask := _iris_mask()
 	if mask == null:
 		return
@@ -383,6 +407,16 @@ func drive(move: float, sitting: bool, talking := false) -> void:
 	if k != _sit_k:
 		_sit_k = k
 		model.position = _model_at - transform.basis.inverse() * sit_shift() * k
+
+
+## Each frame from the Chibi: the model's own face shapes, where it has them (Set4Face). Read at the first frame, not in
+## build(): a jacket puts new meshes on her (wear).
+func face_tick(dt: float, talking: bool, dead: bool) -> void:
+	if not _face_read:
+		_face_read = true
+		_face = Set4Face.of(model)
+	if _face != null:
+		_face.tick(dt, talking, dead)
 
 
 func _process(dt: float) -> void:

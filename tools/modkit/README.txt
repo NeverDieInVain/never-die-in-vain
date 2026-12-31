@@ -247,6 +247,14 @@ to change a look everywhere (every hairstyle of the female casual outfit, say) r
   * The walks, idles and sitting are Quaternius UAL1 clips (assets/quaternius/ual/UAL1_Standard.glb) played on these bones,
     so any model on this skeleton moves with them. Size: a pilot is about 1.44 m tall in the lobby (the game scales them).
   * Eye colour: masks/<file>_iris.png marks the irises (white = iris) so the player's eye colour shows.
+  * Eyes of their own: a mesh or a material whose name begins with "eye" (eye_white, eye_lash ..) or "iris" keeps its own
+    material: the skin colour leaves it alone. An "iris" one takes the player's eye colour (multiplied with its texture, so
+    paint it in greys), and needs no mask. A mesh named "iris" takes it on every material, so with the white or the pupil
+    in the same mesh, name the material.
+  * A face that moves, in the base: shape keys (exported as glTF morph targets) named "blink" (or "blink_l" and "blink_r") and
+    "mouth_open", on any mesh of the model. She blinks by herself and her mouth moves while she talks, in a jacket too.
+    In Blender, apply every modifier but the Armature before you add them: with Apply Modifiers on, the export drops the
+    shape keys of a mesh that still has another one.
 
 4c. Weapons, shields, the eject pod, the cockpit arms
 
