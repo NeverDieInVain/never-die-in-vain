@@ -116,6 +116,7 @@ It writes mods/game_files.txt.
   Lobby pilots           assets/pilots/set4/<prefix><hair>.glb          (reference/pilot_files.txt)
   Pilot eye colour       assets/pilots/set4/masks/<file>_iris.png
   Pilot animations       assets/quaternius/ual/UAL1_Standard.glb
+  ... of your own        assets/quaternius/ual/UAL1_Female.glb, UAL1_Male.glb (new files: see 4b)
   TSF F-4                assets/tsf/f4/f4_torso.glb  (every body part, fingers, jump units)
   TSF paint              assets/tsf/f4/f4_surface.png (light plates), f4_dark.png, f4_frame.png (metal), <style>_bake.png (occlusion)
   TSF back pylons        assets/tsf/f4/f4_pylons.glb (+ f4_pylons.json, the pivots)
@@ -246,6 +247,20 @@ to change a look everywhere (every hairstyle of the female casual outfit, say) r
   * Hair: a mesh named hair_mesh, skinned to Head. The game doesn't swap hair separately: each hairstyle is its own file.
   * The walks, idles and sitting are Quaternius UAL1 clips (assets/quaternius/ual/UAL1_Standard.glb) played on these bones,
     so any model on this skeleton moves with them. Size: a pilot is about 1.44 m tall in the lobby (the game scales them).
+  * Animations of your own, the women's and the men's apart: add assets/quaternius/ual/UAL1_Female.glb and/or UAL1_Male.glb
+    (new files; UAL1_Standard.glb stays as it is). Name each clip as the pack does: Idle, Walk, Sprint (Shift), Jog_Fwd,
+    Sitting_Idle, Sitting_Talking, Idle_Talking, or any other clip of UAL1_Standard.glb. A clip in your file plays as you
+    made it: the game doesn't slow it, straighten its back or turn its head, as it does with its own. One you leave out
+    stays the game's, except that with a Sitting_Idle and no Sitting_Talking she sits in yours while she talks too. In the
+    lobby a pilot walks at 1.25 m/s and sprints at 4.6 m/s, on a body 1.44 m tall: animate in place, at those speeds.
+    Animate on a base pilot's body, not on the pack's mannequin: that one rests with another head, neck and shoulders, so its
+    clips come out with the head down, and its fingers are left out (a pilot's hand is a mitten). Export with the armature
+    named "Armature" and a mesh skinned to it: with no mesh Godot imports no skeleton, and the game leaves the file out (it
+    says so in the log). A player's own character (ADD A CHARACTER, a .vrm or .glb) keeps the game's clips.
+    The other packs work the same way (_Female.glb / _Male.glb):
+      assets/quaternius/ual2/UAL2         Idle_FoldArms, Idle_Rail, Idle_Rail_Call, Idle_TalkingPhone, OverhandThrow
+      assets/quaternius/hand/UAL_Hand     Hold_R (a cup or can held), Sip_R_f (the women's sip), Sip_R_m (the men's)
+      assets/quaternius/hand/UAL_Smoke    Smoke_Rest, Smoke_Drag
   * Eye colour: masks/<file>_iris.png marks the irises (white = iris) so the player's eye colour shows.
   * Eyes of their own: a mesh or a material whose name begins with "eye" (eye_white, eye_lash ..) or "iris" keeps its own
     material: the skin colour leaves it alone. An "iris" one takes the player's eye colour (multiplied with its texture, so
