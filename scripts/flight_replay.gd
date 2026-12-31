@@ -1159,7 +1159,7 @@ func _draw_over() -> void:
 	# Their radio.
 	if _sub != "" and clock <= _sub_until:
 		var who := c.label.get_slice("  ", 1) if c.label.contains("  ") else c.label
-		var st := "%s: \"%s\"" % [Lang.t(who), Lang.t(_sub)]
+		var st := "%s: \"%s\"" % [Lang.who(who), Lang.t(_sub)]
 		var sfs := fs - 1
 		var lines := 1 + int(f.get_string_size(st, HORIZONTAL_ALIGNMENT_LEFT, -1, sfs).x / maxf(r.size.x - 20.0, 1.0))
 		var sy := r.end.y - 10.0 - (lines - 1) * (sfs + 2)

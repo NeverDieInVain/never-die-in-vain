@@ -864,7 +864,7 @@ func _welcome_cards() -> void:
 		if bool(c.get("lead", false)):  # (THE FLIGHT LEAD: a transfer-in veteran, PilotGen.make_lead)
 			_ui.draw_rect(Rect2(face.position.x, face.end.y - 13, face.size.x, 13), Color(0.0, 0.0, 0.0, 0.75 * k))
 			_txt(_ui, Vector2(face.position.x, face.end.y - 3), "FLIGHT LEAD", 9, AMBER, face.size.x, HORIZONTAL_ALIGNMENT_CENTER)
-		_txt(_ui, Vector2(r.position.x, face.end.y + 14), String(c.get("callsign", "")), 13, AMBER, w, HORIZONTAL_ALIGNMENT_CENTER)
+		_txt(_ui, Vector2(r.position.x, face.end.y + 14), String(c.get("callsign", "")), 13, AMBER, w, HORIZONTAL_ALIGNMENT_CENTER, true)
 		_txt(_ui, Vector2(r.position.x, face.end.y + 28), "%s%s" % [String(c.get("rank", "")), ("  " + PilotRanks.name(String(c["class"]))) if c.has("class") else ""], 9, CYAN, w, HORIZONTAL_ALIGNMENT_CENTER)
 		var nm := String(c.get("name", "")).replace("\"%s\" " % String(c.get("callsign", "")).capitalize(), "")
 		_txt(_ui, Vector2(r.position.x + 3, face.end.y + 41), nm, 9, Color(0.9, 0.96, 1.0), w - 6, HORIZONTAL_ALIGNMENT_CENTER)
@@ -945,14 +945,17 @@ func _m(metres: float) -> float:
 	return metres / _cam_span * MAP.size.x
 
 
-func _txt(ci: CanvasItem, at: Vector2, s: String, size: int, col: Color, width := -1.0, align := HORIZONTAL_ALIGNMENT_LEFT) -> void:
+## literal: a pilot's callsign, never translated ("BUNKER" is a name here, GitHub issue 37).
+func _txt(ci: CanvasItem, at: Vector2, s: String, size: int, col: Color, width := -1.0, align := HORIZONTAL_ALIGNMENT_LEFT, literal := false) -> void:
+	if not literal:
+		s = Lang.t(s)
 	if align == HORIZONTAL_ALIGNMENT_RIGHT and width < 0.0:  # right-aligned on `at`
-		at.x -= Game.font.get_string_size(Lang.t(s), HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+		at.x -= Game.font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 		align = HORIZONTAL_ALIGNMENT_LEFT
 	if ci == _hud and _hk != 1.0:
-		_hud_text(at, Lang.t(s), size, col, width, align)
+		_hud_text(at, s, size, col, width, align)
 		return
-	ci.draw_string(Game.font, at, Lang.t(s), align, width, size, col)
+	ci.draw_string(Game.font, at, s, align, width, size, col)
 
 
 ## A letter run on the overlay, drawn at its shown size (the node isn't scaled: see _fit), so it's as sharp as the window.
@@ -1137,10 +1140,30 @@ func _draw_mouth(face: Rect2) -> void:
 	_hud.draw_line(c + Vector2(-hw * 0.7, hh * 1.25), c + Vector2(hw * 0.7, hh * 1.25), Color(0.75, 0.42, 0.38, 0.6), 1.0)
 
 
+## The step's line as it's shown: in the language that's on, and with the picked flight's name where the line says Taka (the
+## recording stays as it is; GitHub issue 35). A line with "flight_name": false names another Taka, and a step's own words
+## (the newcomers' welcome) may name a pilot: as written.
+func _shown_line() -> String:
+	var full := Game.subtitle("%s\n%s" % [_line.get("ja", ""), _line.get("en", "")])
+	var own: Dictionary = steps[step] if step >= 0 and step < steps.size() else {}
+	if own.has("en") or own.has("ja") or not bool(_line.get("flight_name", true)):
+		return full
+	var id := String(mission.get("id", Game.mission_id))
+	var key := "%s|%s" % [id, Game.flight_callsign]
+	if key != _flight_key:  # (looked up once: it reads the mission's file)
+		_flight_key = key
+		_flight = Radio.flight_for(mission, id) if Radio.flight_pickable(id) else ""
+	return Radio.as_flight(full, _flight)
+
+
+var _flight := ""  # the flight picked on the board (a wings key), "" when the mission has its own
+var _flight_key := ""
+
+
 func _subtitles(r: Rect2) -> void:
 	if _line.is_empty() or _boot < BOOT_S:
 		return
-	var full := Game.subtitle("%s\n%s" % [_line.get("ja", ""), _line.get("en", "")])
+	var full := _shown_line()
 	var span := _type_span
 	var n := int(clampf(t / span, 0.0, 1.0) * full.length())
 	# The whole line is laid out once (wrapping, each row's height) and typed into that layout: the

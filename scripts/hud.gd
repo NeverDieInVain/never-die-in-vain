@@ -3319,7 +3319,7 @@ func _roster(f: Font) -> void:
 		_ci.draw_rect(Rect2(66 + px, y - 11, 14, 11), (out_col if out else CYAN) if r[2] else RED)
 		# A moved name runs to the rank, or to the panel's edge with none; an unmoved one has its 104 px.
 		var room := 104.0 if px == 0.0 else (104.0 if rc != "" or out else 136.0) - px
-		var fit := _roster_fit(f, Lang.t(String(r[1])), fs, room)
+		var fit := _roster_fit(f, Lang.who(String(r[1])), fs, room)
 		_ci.draw_string(f, Vector2(90 + px, y), fit[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fit[1], (out_col if out else CYAN) if r[2] else RED)
 		if rc != "" and not out:
 			_ci.draw_string(f, Vector2(196, y), Lang.t(PilotRanks.short(rc)), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(PilotRanks.colour(rc), 0.9))
@@ -4189,7 +4189,7 @@ func _radio_box(f: Font, h: float) -> void:
 		who = sp["name"]
 	if radio.current[1] == "ME":
 		who = _pilot_label(Net.my_slot) + "  " + _pilot_name(Net.my_slot)
-	_ci.draw_string(f, r.position + Vector2(left, 24), Lang.t(who), HORIZONTAL_ALIGNMENT_LEFT, -1, _fit_px(f, who, 18 if big else 16, width), sp["col"])  # (a long name: smaller)
+	_ci.draw_string(f, r.position + Vector2(left, 24), Lang.who(who), HORIZONTAL_ALIGNMENT_LEFT, -1, _fit_px(f, who, 18 if big else 16, width), sp["col"])  # (a long name: smaller)
 	var text := line.substr(0, int(radio.shown))
 	_ci.draw_multiline_string(f, r.position + Vector2(left, 50 if big else 48), text, HORIZONTAL_ALIGNMENT_LEFT, width, px, 5, AMBER if big else CYAN)
 

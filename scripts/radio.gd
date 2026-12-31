@@ -1641,10 +1641,24 @@ func _subtitle(id: String, text: String) -> String:
 	var out := Game.subtitle(text)
 	if not _flight_name_lines.has(id):
 		return out
-	var w: Dictionary = CS.get("wings", {}).get(_wing_id, {})
-	var en := String(w.get("en", _wing_id.capitalize()))
-	var ja := String(w.get("ja", en))
-	return out.replace("Taka", en).replace("TAKA", en.to_upper()).replace("タカ", ja)
+	return as_flight(out, _wing_id)
+
+
+## A shown text that says Taka, for flight wid (a wings key): its name instead, in English or Japanese letters. Never part of
+## another word (Takane). Also the briefing's (BriefingScreen._shown_line).
+static func as_flight(s: String, wid: String) -> String:
+	if wid == "TAKA" or wid == "":
+		return s
+	if _taka_en == null:
+		_taka_en = RegEx.create_from_string("(?<![A-Za-z])Taka(?![A-Za-z])")
+		_taka_up = RegEx.create_from_string("(?<![A-Za-z])TAKA(?![A-Za-z])")
+	var en := flight_en(wid)
+	var ja := String(callsigns().get("wings", {}).get(wid, {}).get("ja", en))
+	return _taka_up.sub(_taka_en.sub(s, en, true), en.to_upper(), true).replace("タカ", ja)
+
+
+static var _taka_en: RegEx
+static var _taka_up: RegEx
 
 
 var sortie_flight := false  # this mission flies a FLIGHT CALLSIGN picked on the board (a sortie), not a story's own
