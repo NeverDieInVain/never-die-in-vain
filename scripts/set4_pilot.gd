@@ -371,9 +371,9 @@ func _iris_mask() -> Texture2D:
 	return load(mp) as Texture2D if body != "" and ResourceLoader.exists(mp) else null
 
 
-## Each frame from the Chibi: the clip for how it moves.
+## Each frame from the Chibi: the clip for how it moves (the sprint only where a mod brings one: _own_clip; else the Chibi's).
 func drive(move: float, sitting: bool, talking := false) -> void:
-	var want := ("sitting_talking" if talking else "sitting_idle") if sitting else ("jog_fwd" if move > WALK_AT else ("walk" if move > 0.05 else ("idle_talking" if talking and smoke == null else "idle")))
+	var want := ("sitting_talking" if talking else "sitting_idle") if sitting else ("sprint" if move > LobbyDance.SPRINT_AT and ap.has_animation("sprint") else "jog_fwd" if move > WALK_AT else ("walk" if move > 0.05 else ("idle_talking" if talking and smoke == null else "idle")))
 	if clip != "" and not sitting and move <= 0.05:
 		want = clip
 	if ap.assigned_animation != want or (want == clip and _clip_new):
@@ -534,14 +534,15 @@ func pack_clip(n: String, loop := true, upper := false) -> String:
 	if not lib.has_animation(key):
 		var hand := n.begins_with("hand/") or n.begins_with("smoke/")  # (the right arm alone)
 		var drill := n.begins_with("drill/")
-		var src: Array = _source(DRILL_LIB if drill else (LIB2 if n.begins_with("ual2/") else (SMOKE_LIB if n.begins_with("smoke/") else (HAND_LIB if hand else WALK_LIB))))
-		var sap: AnimationPlayer = src[0]
-		var ln := String(sap.get_animation_library_list()[0])
+		var pack := DRILL_LIB if drill else (LIB2 if n.begins_with("ual2/") else (SMOKE_LIB if n.begins_with("smoke/") else (HAND_LIB if hand else WALK_LIB)))
 		var bare := n.trim_prefix("ual2/").trim_prefix("hand/").trim_prefix("smoke/").trim_prefix("drill/")
-		var full := bare if ln == "" else ln + "/" + bare
-		if not sap.has_animation(full):
-			return ""
-		var a := _convert(sap.get_animation(full).duplicate() as Animation, src[1], false, not drill)  # (the drill's hands are placed on the rifle: its clavicles as baked)
+		var a := _own_clip(pack, bare)
+		if a == null:
+			var src: Array = _source(pack)
+			a = _clip_of(src, bare)
+			if a == null:
+				return ""
+			_convert(a, src[1], false, not drill)  # (the drill's hands are placed on the rifle: its clavicles as baked)
 		if upper:
 			for i in range(a.get_track_count() - 1, -1, -1):
 				var b := String(a.track_get_path(i)).get_slice(":", 1)
@@ -590,9 +591,51 @@ func own_grip(n: String) -> String:
 static func _source(file: String) -> Array:
 	Crash.at_quit(_let_go)
 	if not _srcs.has(file):
-		var src: Node = (load(file) as PackedScene).instantiate()
-		_srcs[file] = [src.find_child("AnimationPlayer", true, false), src.find_children("*", "Skeleton3D", true, false)[0], src]
+		var ps := load(file) as PackedScene
+		if ps == null:  # (a mod's file without its import, say: exists() passes. _own_clip leaves it out)
+			_srcs[file] = [null, null, null]
+			return _srcs[file]
+		var src: Node = ps.instantiate()
+		_srcs[file] = [src.find_child("AnimationPlayer", true, false), src.find_children("*", "Skeleton3D", true, false).pop_front(), src]
 	return _srcs[file]
+
+
+## A pack's clip by its name, a copy; null if it hasn't it.
+static func _clip_of(src: Array, n: String) -> Animation:
+	var sap: AnimationPlayer = src[0]
+	var ln := String(sap.get_animation_library_list()[0])
+	var full := n if ln == "" else ln + "/" + n
+	return sap.get_animation(full).duplicate() as Animation if sap.has_animation(full) else null
+
+
+## A MOD'S OWN CLIPS, for the women or for the men: a file beside a pack, UAL1_Standard.glb -> UAL1_Female.glb, UAL1_Male.glb
+## (UAL2, UAL_Hand and UAL_Smoke the same way; not the drill, whose hands are placed on the rifle). A clip found there by the
+## pack's name plays as it was made: none of what _lib and _convert change in the pack's posture and speed, only the hips and
+## fingers fitted to a body of other proportions. null: no such file or clip, so the pack's.
+func _own_clip(pack: String, n: String) -> Animation:
+	var file := pack.trim_suffix(".glb").trim_suffix("_Standard") + ("_Male.glb" if _male() else "_Female.glb")
+	if pack == DRILL_LIB or CustomPilots.is_path(_path) or not ResourceLoader.exists(file):
+		return null
+	var first := not _srcs.has(file)
+	var src := _source(file)
+	if src[0] == null or src[1] == null or String((src[2] as Node).get_path_to(src[1])) != "Armature/Skeleton3D":
+		if first:
+			push_warning("Set4Pilot: %s can't be read, or has no clips or no skinned mesh on an armature named Armature: left out" % file)
+		return null
+	var a := _clip_of(src, n)
+	if a != null:
+		_fit_hips(a, src[1])
+		if _mitten() and _same_hand(src[1], _source(pack)[1]):  # (made on the pack's mannequin, not on a pilot: its curl shears a mitten)
+			_drop_fingers(a)
+		else:
+			_fingers_from_rest(a, src[1])
+		_aim(a)
+	return a
+
+
+func _male() -> bool:
+	var f := _path.get_file()
+	return f.begins_with("male_") or f == KUZE or f in PETS.values() or PREFIX["male"].values().any(func(pre): return f.begins_with(pre))
 
 
 ## The game closing: the clip packs' scenes freed (they're out of the tree, nothing else would: Crash.at_quit).
@@ -629,7 +672,16 @@ func _lib(path: String) -> AnimationLibrary:
 	var sk := _sk
 	var axis := (sk.get_bone_global_rest(sk.get_bone_parent(sk.find_bone("Head"))).basis.inverse() * Vector3.RIGHT).normalized()
 	var lib := AnimationLibrary.new()
-	for n in ["Idle", "Walk", "Jog_Fwd", "Sitting_Idle", "Sitting_Talking", "Idle_Talking"]:
+	for n in ["Idle", "Walk", "Jog_Fwd", "Sitting_Idle", "Sitting_Talking", "Idle_Talking", "Sprint"]:
+		var own := _own_clip(WALK_LIB, n)
+		if own == null and n == "Sitting_Talking":  # (a mod's seat, not the pack's: its hips may be elsewhere, and she'd shift when spoken to)
+			own = _own_clip(WALK_LIB, "Sitting_Idle")
+		if own != null:
+			own.loop_mode = Animation.LOOP_LINEAR
+			lib.add_animation(n.to_lower(), own)
+			continue
+		if n == "Sprint":  # (the game's own is LobbyDance's)
+			continue
 		var a := sap.get_animation(n if ln == "" else ln + "/" + n).duplicate() as Animation
 		a.loop_mode = Animation.LOOP_LINEAR
 		if n == "Idle":
@@ -670,12 +722,17 @@ func _convert(a: Animation, pk: Skeleton3D, calm := false, ease_clavicles := tru
 		_fingers_from_rest(a, pk)
 	if calm:
 		_calm_legs(a)
+	_aim(a)
+	return a
+
+
+## A clip's tracks aimed at her skeleton.
+func _aim(a: Animation) -> void:
 	var skp := String(model.get_path_to(_sk))
 	for i in a.get_track_count():
 		var tp := String(a.track_get_path(i))
 		if tp.begins_with("Armature/Skeleton3D:"):
 			a.track_set_path(i, NodePath(skp + tp.substr(19)))
-	return a
 
 
 ## A mitten-and-thumb hand (pilot_fingers.py: its own Grip_ clips): the pack's clips leave its fingers alone (the
@@ -691,6 +748,16 @@ func _mitten() -> bool:
 				m = true
 		model.set_meta("mitten", m)
 	return bool(model.get_meta("mitten"))
+
+
+## Whether two skeletons have the same fingers at rest.
+static func _same_hand(a: Skeleton3D, b: Skeleton3D) -> bool:
+	for i in b.get_bone_count():
+		var j := a.find_bone(b.get_bone_name(i))
+		if j >= 0 and FINGERS.any(func(f): return b.get_bone_name(i).begins_with(f)) \
+				and a.get_bone_rest(j).basis.get_rotation_quaternion().angle_to(b.get_bone_rest(i).basis.get_rotation_quaternion()) > 0.1:
+			return false
+	return true
 
 
 func _drop_fingers(a: Animation) -> void:

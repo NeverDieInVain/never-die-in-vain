@@ -2698,7 +2698,7 @@ func _head_chad(hm: MB, skin: Color, _officer: bool) -> void:
 # ---------------------------------------------------------------- animation
 func _process(dt: float) -> void:
 	if _s4 != null:  # (a dance or the sprint: Set4Pilot.dance_tick lays it on, after her clips)
-		var d := dance_clip if dance_clip != "" else (LobbyDance.SPRINT if move > LobbyDance.SPRINT_AT else "")
+		var d := dance_clip if dance_clip != "" else (LobbyDance.SPRINT if move > LobbyDance.SPRINT_AT and not _s4.ap.has_animation("sprint") else "")
 		_s4.dance = d if not (sitting or dangle or legs_out or lying or dead) else ""
 		_s4.drive(move, sitting or dangle or legs_out or lying, talking)
 		return
