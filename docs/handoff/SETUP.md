@@ -13,8 +13,14 @@ You only need the first two rows to run the game and change GDScript. The built 
 
 ## First run
 1. Clone the repository.
-2. **Get the assets.** Models, textures, sounds and terrain are not in git: they total many gigabytes. Download every `ndiv-assets-*.zip` and `ndiv-by-*.zip` (one set per outside creator, see [PERMISSIONS.md](../../PERMISSIONS.md)) from the repository's Releases page and unzip them all into the project folder (the `ndiv-sources-*.zip` files are Blender and other source files, only needed to edit models), so `assets/`, `audio/` and `data/` fill up. `ASSET_MANIFEST.txt` lists every file and its SHA-256. Unzip any `ndiv-assets-update-*.zip` last, in number order, and let it replace files: it holds what changed since the big zips were made. The `ndiv-extras-*.zip` files are old models, retired files and progress pictures: skip them unless you want the history.
-3. Check them: `python tools/public_snapshot.py --verify-assets .`
+2. **Get the assets.** Models, textures, sounds and terrain are not in git: they are zips on the repository's Releases page, about 10 GB. This fetches them, checks them and puts them in place:
+
+       python tools/assets.py get
+
+   `--sources` adds the Blender and other source files, only needed to edit models. If it stops, run it again and it carries on.
+3. Run the same command after every pull, and when you try someone's branch. It fetches only what changed, and keeps files you changed yourself.
+
+   By hand instead: unzip every `ndiv-assets-*.zip` and `ndiv-by-*.zip` into the project folder, the ones with `update` in the name last and in name order, then run `python tools/public_snapshot.py --verify-assets .`. The `ndiv-extras-*` zips are old models and retired files: skip them.
 4. Import once. This takes a long time the first time:
 
        godot --headless --path . --import

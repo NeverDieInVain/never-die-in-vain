@@ -18,6 +18,7 @@ You are working on NEVER DIE IN VAIN, a Godot 4.7.2 game. Read [HANDOFF.md](HAND
 - Reorder `main.gd`'s `_physics_process` stages, or the seeded build order in props, sorties and pilot generation. Either breaks co-op.
 - Make a per-mission copy of a shared behaviour.
 - Commit keys, `.godot/export_credentials.cfg`, player reports or save files.
+- Run `tools/assets.py put` unless the person you work for asked for that upload: it publishes the files for good.
 - Commit models or sounds listed as held back in `docs/handoff/ASSETS_AND_LICENCES.md`.
 - Add payments, donation links or paid items.
 

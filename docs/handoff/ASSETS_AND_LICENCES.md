@@ -51,4 +51,10 @@ If you get permission for one of these, add the files, take the entry out of `HE
 ## Adding assets
 Record who made it, where it came from and its licence on this page in the same change. If you can't, don't add it.
 
-Binary assets are ignored by git and shipped as zips on the Releases page. After changing any, make new zips with `tools/public_snapshot.py` and attach them to a release.
+Binary assets are ignored by git and shipped as zips on the Releases page. To add or change one:
+1. Tell the others which model or sound you're working on: two people's changes to one can't be merged.
+2. Put the file in place and open the project in Godot once, so that it gets its `.import` file.
+3. `python tools/assets.py put` lists what you added or changed, asks, uploads it in a new zip and updates `ASSET_MANIFEST.txt`. Name a file or folder after `put` to send only that.
+4. Commit `ASSET_MANIFEST.txt` and the `.import` files with your code, and open the pull request. Whoever checks it out runs `python tools/assets.py get`.
+
+Uploading needs write access to the repository. Without it, open the pull request with the code, link the files in it, and someone with access can upload them. A zip that is up is never replaced or deleted, except to take someone's work down ([PERMISSIONS.md](../../PERMISSIONS.md)): older commits still need it.
