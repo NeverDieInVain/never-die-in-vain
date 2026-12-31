@@ -1370,16 +1370,15 @@ func _coin(x: float,y: float,gold: bool,r: float=12.0) -> void:
 	if not gold:
 		for i in [-1,1]: draw_circle(p+Vector2(i*.22,-.02)*r,r*.09,c)
 
-var session_open:=false
+var _chip_bottom:=0.0
 
-func sync_session()->void:
-	var current:bool=host.net.online()
-	if current!=session_open:
-		session_open=current
-		queue_redraw()
+## Where the closed chip ends in the top right, so the game's own boxes can sit under it; 0 while it isn't there.
+func chip_bottom()->float:
+	return _chip_bottom if is_visible_in_tree() and host.visible else 0.0
 
 func _draw() -> void:
 	hits.clear()
+	_chip_bottom = 0.0
 	if not host or (host.combat and not host.results): return
 	var v := get_viewport_rect().size
 	if v.x<10 or v.y<10: return
@@ -1389,7 +1388,7 @@ func _draw() -> void:
 		zoom = clampf(zoom,.72,1.5)
 		origin = Vector2(v.x-318*zoom,46*zoom)
 		if host.in_hangar(): origin = Vector2(v.x*.5-148*zoom,84*zoom)
-		elif session_open: origin = Vector2(18*zoom,v.y-(105 if recent or note!="" or ac.issue!="" else 61)*zoom)
+		else: _chip_bottom = origin.y+(88 if recent or note!="" or ac.issue!="" else 43)*zoom
 		draw_set_transform(origin,0,Vector2.ONE*zoom)
 		var b := Rect2(0,0,296,43)
 		hits.open = b

@@ -477,7 +477,6 @@ func _process(dt: float) -> void:
 		_refresh_ledger-=dt
 		if _refresh_ledger<=0.0:
 			_refresh_ledger=0.20
-			board.sync_session()
 			if account.sync_native():
 				refresh_gates()
 				board._sync_bmpt()
