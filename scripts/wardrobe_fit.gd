@@ -40,7 +40,7 @@ static func worn(look: Dictionary, slot: String) -> Dictionary:
 
 static func jacket(look: Dictionary) -> Dictionary:
 	var item := worn(look, "jacket")
-	return item if item.has("cuts") else {}
+	return item if item.get("cuts") is Dictionary else {}
 
 
 static func _surface(dst: ArrayMesh, src: Mesh, i: int, arrays: Array, shapes: Array[Array] = []) -> void:
@@ -267,7 +267,7 @@ static func dress(p: Set4Pilot, look: Dictionary) -> void:
 		var src := (load(item.cuts[cut]) as PackedScene).instantiate()
 		for m: MeshInstance3D in src.find_children("jacket*", "MeshInstance3D", true, false):
 			# A "fitted" one was modelled over this body, so it's worn as made. The dog's and the frog's borrow the men's.
-			_garments[key] = [m.mesh if item.get("fitted") == true and not pet else _tailor(m.mesh, file, male, true), m.skin]
+			_garments[key] = [m.mesh if is_same(item.get("fitted"), true) and not pet else _tailor(m.mesh, file, male, true), m.skin]
 		src.free()
 	if not _garments.has(key):
 		push_error("Missing jacket mesh for " + key)
