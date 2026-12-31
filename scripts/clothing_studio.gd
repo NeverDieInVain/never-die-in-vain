@@ -30,7 +30,7 @@ extends Node3D
 ##             (also , and .) picks any bone, the X / Y / Z sliders turn it about its own axes (degrees off its rest),
 ##             each bone keeps its own turn; RESET BONE / RESET POSE. The rig points follow (STRETCH shows the damage).
 ##   PROP      (the Developer 2026-11-03: "give option to put a prop in hand, and let me move the prop - ill position it
-##             for you e.g. a smoking position, in the hand") NONE / a hand prop (assets/iso/props/hand, life size) on
+##             for you e.g. a smoking position, in the hand") NONE / a hand prop (assets/iso/props/hand, the size the lobby shows) on
 ##             the RIGHT or LEFT hand bone; MOVE X / Y / Z (cm, the hand bone's own axes) and TURN X / Y / Z (degrees);
 ##             RESET PROP; SAVE HOLD writes it to data/prop_holds.json (keyed prop @ model: hand, place, turn, the
 ##             anim and any POSE's bone turns), read back next time. ANIM's SMOKE REST / SMOKE DRAG / HOLD play the
@@ -904,7 +904,7 @@ func _build_ui() -> void:
 			["body", func(): _body_on = not _body_on],
 			["-", null],
 			["prop", func(): _prop = (_prop + 1) % PROPS.size(); _prop_clip(); _load_prop()],
-			["prop_hand", func(): _prop_hand = "l" if _prop_hand == "r" else "r"; _load_prop()],
+			["prop_hand", func(): _prop_hand = "l" if _prop_hand == "r" else "r"; _load_prop(false)],
 			["-", null],
 			["pose", func(): _pose_on = not _pose_on],
 			["front", func(): _view("front")],
@@ -1015,8 +1015,9 @@ func _build_prop_box() -> VBoxContainer:
 	return box
 
 
-## The prop on the hand bone: a saved hold for this prop and model if there is one, else where it was.
-func _load_prop() -> void:
+## The prop on the hand bone: a saved hold for this prop and model if there is one, else where it was
+## (saved false: always where it was, as PROP HAND moves it to the other hand).
+func _load_prop(saved := true) -> void:
 	if _prop_att != null:
 		_prop_att.queue_free()
 		_prop_att = null
@@ -1024,9 +1025,10 @@ func _load_prop() -> void:
 	var file := String(PROPS[_prop][1])
 	if file == "" or pilot == null or not ResourceLoader.exists(PROP_DIR % file):
 		return
-	var h: Dictionary = _holds().get(_hold_key(), {})
+	_prop_note = ""
+	var h: Dictionary = _holds().get(_hold_key(), {}) if saved else {}
 	if not h.is_empty():
-		_prop_hand = String(h.get("hand", _prop_hand))
+		_prop_hand = "l" if String(h.get("hand", "")).ends_with("_l") else "r"  # (the file has the bone's name, "hand_r")
 		var pp: Array = h.get("pos_cm", [])
 		var rr: Array = h.get("rot_deg", [])
 		if pp.size() == 3 and rr.size() == 3:
@@ -1062,7 +1064,8 @@ func _grip() -> void:
 		pilot.ap_grip.play(gr, 0.2)
 
 
-## Life size against the skeleton's world scale (as Set4Hold): cm and degrees in the hand bone's own axes.
+## Life size against the skeleton's world scale (as Set4Hold): cm and degrees in the hand bone's own axes. The studio's
+## pilot stands without the lobby's LOBBY_SCALE, so it's taken off here: the prop sits and measures as it will in the lobby.
 func _place_prop() -> void:
 	_syncing = true
 	for i in 3:
@@ -1073,7 +1076,7 @@ func _place_prop() -> void:
 	_syncing = false
 	if _prop_node == null:
 		return
-	var k := 1.0 / maxf(pilot._sk.global_basis.get_scale().x, 0.0001)
+	var k := 1.0 / maxf(pilot._sk.global_basis.get_scale().x * Set4Pilot.LOBBY_SCALE, 0.0001)
 	_prop_node.transform = Transform3D(Basis.from_euler(_prop_rot * (PI / 180.0)).scaled(Vector3.ONE * k), _prop_pos * 0.01 * k)
 
 

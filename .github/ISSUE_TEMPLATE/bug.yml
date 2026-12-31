@@ -1,0 +1,94 @@
+name: Bug report
+description: Something in the game is broken or behaves wrongly
+title: "[BUG]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Check screenshots and logs for names, chat or anything private before you attach them.
+        Don't upload the whole zip the Delete key makes, or your save files.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Missions and combat
+        - Base
+        - Mission Builder
+        - Clothing Studio and mods
+        - Multiplayer
+        - VR
+        - Audio and voice
+        - HUD and menus
+        - Crash or performance
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+      description: Name the mission or menu if you can. If you can't repeat it, say what you were doing.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Game version
+      description: For example 0.8.0, or the commit if you run it from source.
+    validations:
+      required: true
+  - type: dropdown
+    id: play
+    attributes:
+      label: How were you playing?
+      options:
+        - Solo
+        - Co-op, hosting
+        - Co-op, joined someone else
+        - In a menu or editor
+    validations:
+      required: true
+  - type: dropdown
+    id: display
+    attributes:
+      label: Desktop or VR?
+      options:
+        - Desktop
+        - VR
+    validations:
+      required: true
+  - type: input
+    id: mods
+    attributes:
+      label: Mods turned on
+      description: Write "none" if you had none.
+  - type: input
+    id: hardware
+    attributes:
+      label: Windows version and graphics card
+      description: Mostly matters for crashes, stutter and visual bugs.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots, video or log
+      description: >-
+        Drag files in here. The log is at %APPDATA%\Godot\app_userdata\NDIV\logs\godot.log.
+        Paste only the lines around the problem.

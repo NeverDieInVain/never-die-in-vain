@@ -30,6 +30,7 @@ func _ready() -> void:
 	if what in ["load", "load_base"] and mm._scan_th != null:  # (a player's folder was read long before; here the scene is what the game opens with)
 		mm._scan_done(mm._scan_th.wait_to_finish())
 		mm._scan_th = null
+	_ft = Time.get_ticks_usec() / 1000.0  # (the first frame counts too: the scene's players start before it)
 	_run.call_deferred()
 
 
