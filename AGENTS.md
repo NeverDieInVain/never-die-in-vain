@@ -28,3 +28,7 @@ You are working on NEVER DIE IN VAIN, a Godot 4.7.2 game. Read [HANDOFF.md](HAND
 - After adding, removing or re-describing a script: `python tools/script_index.py`.
 - Run Godot headless with a timeout, one instance at a time: `godot --headless --audio-driver Dummy --path . -- --debug-scene=<id> --quit=12`.
 - A headless run can't show visual bugs, stutter or render-thread faults. Say so if that is all you ran.
+
+## Commits and pull requests
+- Use Conventional Commits for commit messages and PR titles: `type(scope): lowercase summary`, e.g. `fix(audio): keep the jukebox silent while the base loads`.
+- In the body, say what changed and why, in plain sentences.

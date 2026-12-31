@@ -36,6 +36,6 @@ These were the original author's intentions. You may take it elsewhere, but much
 - Read [dialogue_style.md](../dialogue_style.md) before writing lines and [VOICE_PROMPTING.md](../VOICE_PROMPTING.md) before recording them.
 
 ## Git
-- Commit messages say what changed and why, in plain sentences.
+- Commit messages and PR titles use Conventional Commits: `type(scope): lowercase summary`. The body says what changed and why, in plain sentences.
 - `mothball` and `archive` folders held retired files in the original repository. They aren't in the public one.
 - Before the public release the project had about 8,000 commits. That history isn't published: it was over 30 GB and held private material. Commit hashes in comments and docs refer to it and can't be looked up.
