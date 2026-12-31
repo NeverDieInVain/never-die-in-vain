@@ -49,9 +49,8 @@ const TIPS := [
 const LAST_FILE := "user://loading_last.txt"  # the illustration shown last (one number)
 const HateMode := preload("res://scripts/hate_mode.gd")
 const TIP_EVERY := 6.0  # (s) a new tip
-const EGG := "NO TAKA-4 DON'T ABBREVIATE COMMAND POST"  # the easter egg, HATE MODE or not
-const EGG_HEADING := "HEISEN-BETA-BERG'S NOTE"
-const EGG_ODDS := 100  # one tip in this many is EGG (--egg-tip: every one, for tests)
+const EGGS := "res://data/easter_egg_tips.json"  # the easter egg tips, HATE MODE or not (mods patch in their own)
+const EGG_ODDS := 1000  # one tip in this many is an easter egg, then any of them alike
 const ACCENT := Color(0.45, 0.85, 1.0)
 const FADE := 0.45  # (s) the fade out once the mission draws
 const HOLD_FRAMES := 6  # mission frames under the screen before it fades (the pipeline warm-up's first frames)
@@ -73,6 +72,7 @@ var _name: Label
 var _tip: Label
 var _heading: Label  # over the tip
 var _usual_heading := ""
+var _eggs: Array = []  # EGGS' tips that have a text
 var _step: Label
 var _bar_fill: ColorRect
 var _bar_back: ColorRect
@@ -435,6 +435,7 @@ func _init() -> void:
 	if hate:
 		_hate_order = range(HateMode.COMMENTS.size())
 		_hate_order.shuffle()
+	_eggs = _read_eggs()
 	_tip_i = randi() % TIPS.size()
 	_show_tip()
 	_tip_at = Time.get_ticks_msec()
@@ -537,12 +538,38 @@ func _tip_text() -> String:
 	return KeyBinds.layout_words(TIPS[_tip_i % TIPS.size()])
 
 
-## Put the tip up: now and then EGG under EGG_HEADING, else _tip_text() under the usual one. EGG and the HATE MODE quotes are never translated.
+static func _read_eggs() -> Array:
+	var d = Mods.read_json(EGGS)
+	var list = d.get("tips") if d is Dictionary else null
+	if not list is Array:
+		return []
+	return list.filter(func(e): return e is Dictionary and e.get("text") is String and e["text"] != "")
+
+
+## The easter egg for this tip, or {}. --egg-tip: always one; --egg-tip=<id>: always that one (tests).
+func _roll_egg() -> Dictionary:
+	var from := _eggs
+	var forced := false
+	for a in OS.get_cmdline_user_args():
+		if a == "--egg-tip":
+			forced = true
+		elif a.begins_with("--egg-tip="):
+			forced = true
+			from = _eggs.filter(func(e): return str(e.get("id", "")) == a.substr(10))
+	if from.is_empty() or (not forced and randi() % EGG_ODDS != 0):
+		return {}
+	return from.pick_random()
+
+
+## Put the tip up: now and then an easter egg, else _tip_text(). An egg without a "heading" keeps the usual one.
+## Eggs and the HATE MODE quotes are never translated.
 func _show_tip() -> void:
-	var egg := randi() % EGG_ODDS == 0 or "--egg-tip" in OS.get_cmdline_user_args()
-	_heading.text = EGG_HEADING if egg else _usual_heading
-	_tip.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED if egg or not _hate_order.is_empty() else Node.AUTO_TRANSLATE_MODE_INHERIT
-	_tip.text = EGG if egg else _tip_text()
+	var egg := _roll_egg()
+	var own := str(egg.get("heading", ""))
+	_heading.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_INHERIT if own == "" else Node.AUTO_TRANSLATE_MODE_DISABLED
+	_heading.text = _usual_heading if own == "" else own
+	_tip.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_INHERIT if egg.is_empty() and _hate_order.is_empty() else Node.AUTO_TRANSLATE_MODE_DISABLED
+	_tip.text = _tip_text() if egg.is_empty() else String(egg["text"])
 
 
 func _next_tip() -> void:

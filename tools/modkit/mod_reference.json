@@ -12815,6 +12815,80 @@
 				{"key": "areas[][]", "type": "any", "default": null, "required": false, "min": null, "max": null, "enum": null, "meaning": "See areas[].", "where": "tools/regress.py"},
 				{"key": "areas[][][]", "type": "string", "default": null, "required": false, "min": null, "max": null, "enum": null, "meaning": "An area.", "where": "tools/regress.py"}
 			]
+		},
+		{
+			"anchor": "easter-egg-tips",
+			"path": "data/easter_egg_tips.json",
+			"also": [],
+			"group": "Pilots and AI",
+			"title": "Loading screen easter eggs",
+			"status": "mod",
+			"format": "json",
+			"top": "object",
+			"patchable": true,
+			"mp_key": false,
+			"local_only": true,
+			"net_locked": false,
+			"new_files": false,
+			"ref": "docs/MOD_REFERENCE.md#easter-egg-tips",
+			"readers": [
+				"scripts/loading_screen.gd:_read_eggs"
+			],
+			"summary": "Rare loading screen tips: one tip in 1000 is one of these, each as likely as the others. They show with HATE MODE on too and are never translated.",
+			"notes": [
+				"In Mods.LOCAL_ONLY: left out of the multiplayer key.",
+				"tips has \"id\"s: add to it with __merge_by_id."
+			],
+			"example": "{\"tips\": {\"__merge_by_id\": [{\"id\": \"my_egg\", \"text\": \"MY LINE\"}]}}",
+			"docs": [
+				"docs/MODDING.md#loading-screen-easter-eggs"
+			],
+			"keys": [
+				{
+					"key": "tips",
+					"type": "array<object>",
+					"default": null,
+					"required": true,
+					"min": null,
+					"max": null,
+					"enum": null,
+					"meaning": "The eggs.",
+					"where": "scripts/loading_screen.gd:_read_eggs"
+				},
+				{
+					"key": "tips[].id",
+					"type": "string",
+					"default": null,
+					"required": true,
+					"min": null,
+					"max": null,
+					"enum": null,
+					"meaning": "The egg's name, for patches.",
+					"where": "scripts/loading_screen.gd:_read_eggs"
+				},
+				{
+					"key": "tips[].text",
+					"type": "string",
+					"default": null,
+					"required": true,
+					"min": null,
+					"max": null,
+					"enum": null,
+					"meaning": "The line shown. An egg without one is skipped.",
+					"where": "scripts/loading_screen.gd:_read_eggs"
+				},
+				{
+					"key": "tips[].heading",
+					"type": "string",
+					"default": null,
+					"required": false,
+					"min": null,
+					"max": null,
+					"enum": null,
+					"meaning": "The heading over it; without one, the usual heading.",
+					"where": "scripts/loading_screen.gd:_read_eggs"
+				}
+			]
 		}
 	],
 	"todo": [
