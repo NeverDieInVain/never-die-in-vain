@@ -19,7 +19,7 @@ res() {  # res NAME OK(0/1) DETAIL
 
 # 1. Every script parses (a missing name, a wrong type, a layer-chain slip: tools/split_gd.py). XINBA'S MOD too: his classes extend
 #    ours, so a changed signature in swarm.gd, fort_class.gd ... breaks his while ours still parses.
-timeout 600 "$G" --headless --path . -s tools/parse_check.gd -- scripts/*.gd scripts/xinba/*.gd scripts/xinba/*/*.gd > "$OUT/parse.log" 2>&1
+timeout 600 "$G" --headless --path . -s tools/parse_check.gd -- scripts/ > "$OUT/parse.log" 2>&1
 sum=$(grep -E '^PARSE SUMMARY' "$OUT/parse.log")
 grep -q 'fail=0' <<< "$sum"; res "parse" $? "${sum#PARSE SUMMARY }$(grep '^PARSE FAIL' "$OUT/parse.log" | head -5 | sed 's/^PARSE FAIL res:\/\// | /' | tr -d '\n')"
 

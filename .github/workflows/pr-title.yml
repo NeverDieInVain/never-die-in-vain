@@ -1,0 +1,24 @@
+# Its own workflow, so that editing a title doesn't run the Godot job again. main requires this check too.
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  title:
+    name: PR title
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Conventional Commits
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          re='^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)\([a-z0-9._/-]+\)!?: [^A-Z[:space:]].*$'
+          if [[ ! "$TITLE" =~ $re ]]; then
+            echo "::error::The title must look like 'type(scope): lowercase summary', e.g. 'fix(audio): keep the jukebox silent while the base loads'"
+            exit 1
+          fi
