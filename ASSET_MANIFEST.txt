@@ -20916,6 +20916,9 @@ abd3c198fec16ec2277a1206afacee22b106ffd7917da15c6a84becbd1452e66  66743  ndiv-as
 a480eddafdd0af68012ae572be2a323202ef551aae678f1853a6111e80023f6c  264680  ndiv-assets-06.zip  audio/sfx/def_rockets_1.wav
 18486d71c7cf0d7440e3c2cc060bf42350d3f69511b058765c72b4a9c99a5f1b  264680  ndiv-assets-06.zip  audio/sfx/def_shout_1.wav
 5657f44e2dbe65fb6e379117a06ded5968d15b6e5c40c5f4313607ac2b29ada9  264680  ndiv-assets-06.zip  audio/sfx/def_shout_2.wav
+8b07a32708dec08c32b7168435dcd3572f5bb8832b3ffd4e210736893815bb79  69482  ndiv-assets-update-04.zip  audio/sfx/distress_foot.wav
+9cbdaeead651f2ae6062ead2f5e927fa9935ab8976628262931983214d8e4f7d  43260  ndiv-assets-update-04.zip  audio/sfx/distress_pod.wav
+74b31fe1541cca2e889071c6b285a831f093477c03418168498c60748481dcc8  39292  ndiv-assets-update-04.zip  audio/sfx/distress_tsf.wav
 a08b5355c8fe1b11319d116c6bab797bf6cb77bd4a72d0269134b47001d62d1d  40378  ndiv-assets-06.zip  audio/sfx/eaten_f_1.ogg
 41f6a25d124441d461521cf517d2b7381d06633c0f59a1f90b2f7da651cd0f4d  40173  ndiv-assets-06.zip  audio/sfx/eaten_f_2.ogg
 e673ee838d2d96cb3e1ec05789c43a8e696aa46af319de1a4accf4206276de87  39941  ndiv-assets-06.zip  audio/sfx/eaten_f_3.ogg

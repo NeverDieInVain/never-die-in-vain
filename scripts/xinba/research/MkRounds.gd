@@ -190,7 +190,7 @@ func _fort_he(host,a:Dictionary,fort,p:Vector3,direct:Dictionary)->bool:
 	if wrapped:
 		if not nested and bonus!=null:power*=bonus.scale(a.owner,false)
 		sw.xb_in_hit=true
-	fort.splash(p,r,power)
+	fort.splash(p,r,power,FortClass.BLAST_LEG_K)
 	BLAST.complete(sc,before,p,r,power,a.owner,a.dir)
 	if wrapped:sw.xb_in_hit=nested
 	if not is_instance_valid(fort):return true

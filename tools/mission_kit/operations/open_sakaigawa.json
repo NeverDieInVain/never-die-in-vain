@@ -52,7 +52,11 @@
 			"dusk",
 			"dusk_rain",
 			"fog"
-		]
+		],
+		"wing_speed": {
+			"max": 200,
+			"min": 60
+		}
 	},
 	"fight_beat": "deploy",
 	"flight_start": [

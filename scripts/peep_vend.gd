@@ -8,6 +8,7 @@ extends Control
 ## (L) gives _vend(i) (its clunk, its line, the net) and _close_panel. Esc / X / outside the machine closes it.
 
 const LoungeScript := preload("res://scripts/lobby_consts.gd")
+const PUSH_CTX := "vending machine"  # (the flap to push open, not an advance: make_template.py CONTEXTS)
 const W := 256
 const H := 192
 const INK := Color("#1c1a22")
@@ -289,11 +290,12 @@ func _box(r: Rect2, c: Color) -> void:
 	_face.draw_rect(r.grow(-1), c)
 
 
-func _text(at: Vector2, t: String, size: int, c: Color, centre_w := 0.0) -> void:
+func _text(at: Vector2, t: String, size: int, c: Color, centre_w := 0.0, ctx := "") -> void:
 	var x := at.x
+	var shown := Lang.t(t, ctx)
 	if centre_w > 0.0:
-		x += floorf((centre_w - _font.get_string_size(Lang.t(t), HORIZONTAL_ALIGNMENT_LEFT, -1, size).x) * 0.5)
-	_face.draw_string(_font, Vector2(x, at.y), Lang.t(t), HORIZONTAL_ALIGNMENT_LEFT, -1, size, c)
+		x += floorf((centre_w - _font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x) * 0.5)
+	_face.draw_string(_font, Vector2(x, at.y), shown, HORIZONTAL_ALIGNMENT_LEFT, -1, size, c)
 
 
 func _draw_face() -> void:
@@ -411,7 +413,7 @@ func _draw_flap() -> void:
 	var fh := 10.0 if _in_flap >= 0 else FLAP_R.size.y
 	_r(FLAP_R.position.x, FLAP_R.position.y, FLAP_R.size.x, fh, fc)
 	_r(FLAP_R.position.x, FLAP_R.position.y + fh - 1, FLAP_R.size.x, 1, INK)
-	_text(Vector2(FLAP_R.position.x, FLAP_R.position.y + 8), "PUSH", 7, CREAM_D, FLAP_R.size.x)
+	_text(Vector2(FLAP_R.position.x, FLAP_R.position.y + 8), "PUSH", 7, CREAM_D, FLAP_R.size.x, PUSH_CTX)
 	if _in_flap >= 0 and fmod(_t, 0.7) < 0.45:  # (the arrow, blinking: take it)
 		var cx := FLAP_R.get_center().x
 		for i in 3:

@@ -565,7 +565,7 @@ func xb_inner(j:int)->bool:
 	var room=get_tree().current_scene
 	if aim.get("_b",false) and is_instance_valid(room) and is_instance_valid(room.get("swarm")):
 		return room.swarm.bkind(aim) in classes
-	return str(aim.get("kind",aim.get("type",""))) in classes
+	return XB_ORDERS.cls(aim) in classes
 
 func pylon_has_120(i:int)->bool:
 	if i in [2,3] and is_instance_valid(aux) and i-2<aux.guns.size() and is_instance_valid(model) and model.style_id()=="t94p3":

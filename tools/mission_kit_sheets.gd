@@ -111,6 +111,7 @@ func _changes(V, b: Dictionary, zone: String) -> Dictionary:
 		out["tunnel_beta"] = {"min": 0, "max": V.TUNNEL_BETA_MAX, "usual": 1}
 		out["tunnel_win"] = V.TUNNEL_WINS
 	out["respawns"] = {"min": 1, "max": V.RESPAWNS_MAX, "unlimited": V.RESPAWNS_UNLIMITED}
+	out["wing_speed"] = {"min": V.WING_SPEED[0], "max": V.WING_SPEED[1]}
 	out["scale_players"] = {"min": V.PlayerScale.PLAYERS[0], "max": V.PlayerScale.PLAYERS[1]}
 	out["active_cap"] = {"min": load("res://scripts/swarm.gd").MAX_ACTIVE, "max": load("res://scripts/swarm.gd").CAP_MOST}
 	out["takeover"] = [true, false]
@@ -161,6 +162,7 @@ func _schema(V, P, OD) -> Dictionary:
 		"lasers": _num([0, P.LASER_COUNT[1]], "Laser-class with it, on top of count", true), "pace": {"type": "string", "description": "one of your wave sets, or one of the sheet's paces; left out: every wave"},
 		"route": {"type": "array", "items": place, "minItems": 1, "maxItems": P.MAX_ROUTE, "description": "the points it goes through in order after \"at\""}, "asleep": yes,
 		"awake": {"type": "boolean", "default": false, "description": "true: it hunts from the start, or as soon as it arrives. Left out or false: asleep until a pilot is within %d m, one that arrives on an event too" % roundi(P.FORT_WAKE_R)},
+		"speed": _num([P.ALLY_SPEED[0], P.FLIGHT_SPEED[1]], "m/s. A ground unit: the fastest it drives, 2 to 34, on roads and off, never over its own top speed; not a howitzer or an A-10. A TSF flight on a patrol or an attack: 60 to 200, 110 if left out"),
 		"waits": {"type": "boolean", "description": "a convoy: parked at \"at\" until an event's [\"ally_order\", \"op_<id>\", \"drive\"]"},
 		"class": {"enum": P.TSF_CLASSES, "description": "how good they are, PILOT if left out"}, "runs": {"type": "boolean", "description": "true (the default): half of them or their leader down, the rest run for it"},
 		"rate": _num(P.GEN_RATE, "BETA a minute that come up while there are fewer than \"count\" round it"), "total": _num(P.GEN_TOTAL, "how many come up in all after the first herd; left out: no end", true),
@@ -237,6 +239,7 @@ func _schema(V, P, OD) -> Dictionary:
 			"update": {"type": "object", "additionalProperties": {"type": "object"}, "description": "the mission's own units by their sheet ids: only the fields that change"},
 			"remove": {"type": "array", "items": text, "description": "the mission's own units' sheet ids"}}},
 		"events": {"type": "array", "maxItems": P.MAX_EVENTS, "items": {"$ref": "#/$defs/event"}}}
+	ch["wing_speed"] = _num(V.WING_SPEED, "m/s: the fastest the player's AI wingmen cruise; no limit with BETA near, in HAF or going home; left out: none")
 	ch["scale_players"] = _num(V.PlayerScale.PLAYERS, "how many players it's built for: fewer get smaller herds and waves, more get bigger ones; left out: it's the same for everyone", true)
 	ch["tunnel_start"] = {"enum": V.TUNNEL_STARTS.keys()}
 	ch["tunnel_beta"] = _num([0, V.TUNNEL_BETA_MAX], "BLACK MARROW: 0 none, 1 the mission's own")

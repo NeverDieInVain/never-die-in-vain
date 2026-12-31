@@ -331,6 +331,7 @@ func _read_pilot(path: String) -> Dictionary:
 			_keep_tsf(p)  # (died before this was kept: their file still has it)
 		return {}
 	var changed := _one_callsign(p)
+	Lang.keep_name(String(p.get("callsign", "")))
 	if PilotRanks.migrate_player(p):
 		changed = true  # (a pilot from before PILOT CLASS: rebuilt from its grade history)
 	if p.get("look") is Dictionary:
@@ -701,7 +702,9 @@ static func clean_callsign(s: String) -> String:
 			out += ch
 		elif ch == " " and not out.ends_with(" ") and out != "":
 			out += ch
-	return out.substr(0, CALLSIGN_MAX).strip_edges().trim_prefix("-").trim_suffix("-")
+	out = out.substr(0, CALLSIGN_MAX).strip_edges().trim_prefix("-").trim_suffix("-")
+	Lang.keep_name(out)
+	return out
 
 
 ## The pool's callsigns: en -> {en, ja, style, head?}.

@@ -25,7 +25,7 @@
  },
  "jeep": {
   "name": "Type 9X light utility vehicle", "mesh": "jeep", "tracked": false,
-  "speed": 19.0, "accel": 4.5, "turn": 55.0, "hp": 18.0, "armour": 1.0, "radius": 2.6,
+  "speed": 19.0, "road_speed": 33.4, "accel": 4.5, "turn": 55.0, "hp": 18.0, "armour": 1.0, "radius": 2.6,
   "turret_rate": 120.0, "gun_rate": 60.0, "gun_min": -10.0, "gun_max": 30.0,
   "weapons": [
    {"id": "lmg", "kind": "direct", "mount": "post", "rate": 0.5, "burst": 6, "burst_rate": 10.0, "range": 700.0, "cal": 0.35, "dmg": 0.45, "spread": 0.02, "sound": "ally_hmg", "db": -5.0, "falloff": 110.0, "aim_tol": 8.0}
@@ -35,7 +35,7 @@
  },
  "truck": {
   "name": "Type 9X heavy cargo truck", "mesh": "truck", "tracked": false,
-  "speed": 15.0, "accel": 2.2, "turn": 34.0, "hp": 28.0, "armour": 1.0, "radius": 3.6,
+  "speed": 15.0, "road_speed": 30.0, "accel": 2.2, "turn": 34.0, "hp": 28.0, "armour": 1.0, "radius": 3.6,
   "weapons": [],
   "crew": [[-0.5, 1.15, -2.55, "hull", "sit", 0.0]],
   "engine": "truck"
@@ -84,7 +84,7 @@
  },
  "mlrs": {
   "name": "Type 9X multiple rocket launcher", "mesh": "mlrs", "tracked": false,
-  "speed": 14.0, "accel": 2.0, "turn": 32.0, "hp": 32.0, "armour": 1.0, "radius": 3.8,
+  "speed": 14.0, "road_speed": 25.0, "accel": 2.0, "turn": 32.0, "hp": 32.0, "armour": 1.0, "radius": 3.8,
   "turret_rate": 14.0, "gun_rate": 9.0, "gun_min": 0.0, "gun_max": 55.0, "deploy": 6.0,
   "weapons": [
    {"id": "rockets", "kind": "rocket", "rate": 0.022, "salvo": 12, "ripple": 0.32, "range": 16000.0, "min": 2500.0, "dmg": 26.0, "splash": 20.0, "spread": 110.0, "sound": "ally_mlrs", "db": 6.0, "falloff": 260.0, "aim_tol": 1.5}

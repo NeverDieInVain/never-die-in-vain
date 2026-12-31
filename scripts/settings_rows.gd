@@ -15,8 +15,8 @@ const PAGES := [
 	["audio", "AUDIO", "Volume, music, voices and subtitles.",
 		["# VOLUME", "vol_master", "vol_music", "vol_voice", "vol_pa", "vol_sfx", "vol_alerts", "music", "# YOUR MUSIC", "music_channel", "my_music_order", "my_music_folder", "# VOICES", "voice", "radio_voice", "sys_voice", "cockpit_voice", "mode_voice", "subs", "# RADIO SILENCE", "radio_wing", "radio_others"]],
 	["gameplay", "GAMEPLAY", "The game's language, the HUD's style and size, the cockpit, your TSF, flight aids and the base's second flight.",
-		["# LANGUAGE", "language", "lang_check", "# UPDATES", "update_check", "# HUD", "hudstyle", "hud_size", "radar_orient", "squad_marks", "fp_marker", "col_warn", "modefig", "dmgdisp", "other_flight", "# COCKPIT", "cklayout", "cockpitview", "screenlook", "# VR", "vr_turn",
-		"# FLYING", "tsf_model", "flight_plan", "formation", "jump_style", "aero_trial", "sword_cam", "# AIMING", "aim_assist", "sword_lock", "sword_lock_cut", "jump_slash_assist", "# DEATH", "causality", "pod_own_hand", "# THE BASE", "flight2", "flight2_ask", "# MULTIPLAYER", "mp_view", "others_decals", "others_pics"]],
+		["# LANGUAGE", "language", "lang_check", "# UPDATES", "update_check", "# HUD", "hudstyle", "hud_size", "radar_orient", "squad_marks", "distress", "fp_marker", "col_warn", "modefig", "dmgdisp", "other_flight", "# COCKPIT", "cklayout", "cockpitview", "screenlook", "# VR", "vr_turn",
+		"# FLYING", "tsf_model", "flight_plan", "formation", "auto_assist", "jump_style", "aero_trial", "sword_cam", "# AIMING", "aim_assist", "sword_lock", "sword_lock_cut", "jump_slash_assist", "# DEATH", "causality", "pod_own_hand", "# THE BASE", "flight2", "flight2_ask", "# MULTIPLAYER", "mp_view", "others_decals", "others_pics"]],
 	["view", "CAMERA", "Field of view and camera shake. The speed effects are on the GRAPHICS page.",
 		["fov", "camshake", "cmotion", "chase_roll"]],
 	["looks", "AESTHETICS", "How your TSF looks and moves. Looks only: nothing here changes how it flies or fights.",
@@ -417,6 +417,18 @@ static func row(id: String) -> Dictionary:
 			return {"label": "SWORD SPIN VIEW", "hint": "First person only. STEADY: the cockpit keeps facing your aim during the Q+E sword spin. SPINS WITH TSF: the view goes round with your TSF, which can make you feel sick. Always steady in VR.  Applies at once.",
 				"value": func() -> String: return "SPINS WITH TSF" if preload("res://scripts/spin_view.gd").on() else "STEADY",
 				"step": func(_d: int): preload("res://scripts/spin_view.gd").set_on(not preload("res://scripts/spin_view.gd").on())}
+		"auto_assist":
+			return {"label": "AUTO TERRAIN FOLLOW", "hint": "ON: switching between NOE and jump mode turns terrain follow on by itself. OFF: both start without it, so your height is up to you. X still turns it on and off.  Applies at your next switch.",
+				"value": func() -> String: return _on(Game.auto_assist),
+				"step": func(_d: int):
+					Game.auto_assist = not Game.auto_assist
+					Game.save_setting("gameplay", "auto_assist", Game.auto_assist)}
+		"distress":
+			return {"label": "DISTRESS BEACONS", "hint": "Marks pilots in trouble, each with its own shape, colour and sound: pink for a TSF that's down, amber for an escape pod, yellow for a pilot on foot. STANDARD: small. BOLD: big, with their name. OFF: no marks or sound. Turn your own on or off from the radio wheel.  Applies at once.",
+				"value": func() -> String: return String(Game.DISTRESS_NAMES[Game.distress_mode]),
+				"step": func(d: int):
+					Game.distress_mode = posmod(Game.distress_mode + d, Game.DISTRESS_NAMES.size())
+					Game.save_setting("display", "distress", Game.distress_mode)}
 		"fp_marker":
 			return {"label": "FLIGHT PATH MARKER", "hint": "ON: a small winged circle on the HUD shows where your TSF is actually going, apart from where it points and aims. A crossed circle: you're flying backwards. Only when flying or jumping at speed.  Applies at once.",
 				"value": func() -> String: return _on(Game.fp_marker),

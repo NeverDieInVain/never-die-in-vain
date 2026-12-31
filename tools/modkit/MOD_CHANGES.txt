@@ -5,6 +5,48 @@ listed here, check it. Made automatically by comparing the two versions.
 MODS in the main menu lists what the game left out of each mod you have on.
 
 
+0.8.1-alpha (since 0.8.0-alpha)
+-------------------------------
+What the game reads (MOD_REFERENCE.md)
+  data/pylon_fcs.json
+    ~ profiles.<id>.score.<kind>: enum ["tank", "warrior", "grappler", "destroyer", "laser"] -> ["tank", "warrior", "grappler", "destroyer", "laser", "he...
+    ~ profiles.<id>.range.<kind>: enum ["tank", "warrior", "grappler", "destroyer", "laser"] -> ["tank", "warrior", "grappler", "destroyer", "laser", "he...
+  data/allies.json
+    + <type>.road_speed: Top speed on a road (m/s), for the player's own units in a custom mission; speed is what it does acr
+  data/operations/<id>.json
+    + changes.wing_speed: m/s: the fastest the player's AI wingmen cruise holding formation. No limit with BETA within 1300 m,
+    + changes.place.add.<id>.speed: m/s. ally: the fastest it drives, on roads and off, 2 to 34, never over its own top speed (a truck, 
+
+Values changed in the game's data files (a mod with its own whole copy keeps the old ones)
+  data/allies.json
+    + jeep.road_speed: 33.4
+    + truck.road_speed: 30.0
+    + mlrs.road_speed: 25.0
+  data/briefing_lines.json
+    + lines.welcome_lead_from: {"id": "welcome_lead_from", "tags": "[firm]", "ja": "%sから...
+  data/pilot_ranks.json
+    + custom_xp: {"_doc": "MISSION BUILDER missions (the Developer 2026-12...
+  data/pylon_fcs.json
+    + profiles.standard.score.heavy_laser: 95
+    + profiles.standard.score.reaver: 80
+    + profiles.standard.score.big: 45
+    + profiles.standard.score.fort: 40
+    + profiles.standard.score.warrior: 8
+    + profiles.standard.range.heavy_laser: 1200
+    + profiles.standard.range.reaver: 700
+    + profiles.standard.range.big: 700
+    + profiles.standard.range.fort: 600
+    + profiles.standard.range.warrior: 300
+  data/radio_lines.json
+    + lines.cp_down_four_taka.flight_name: false
+    + lines.signal_lost_04_taka.flight_name: false
+
+New files
+  + audio/sfx/distress_foot.wav
+  + audio/sfx/distress_pod.wav
+  + audio/sfx/distress_tsf.wav
+
+
 0.8.0-alpha (since 0.7.13-alpha)
 --------------------------------
 What the game reads (MOD_REFERENCE.md)

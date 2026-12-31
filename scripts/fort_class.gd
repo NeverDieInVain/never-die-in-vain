@@ -83,7 +83,7 @@ static var HIDE_K: float = BetaKinds.num("fort.armour.hide_k", 0.5)  # of a roun
 static var SOAK: Vector2 = BetaKinds.soak_of("fort")  # (BETA ARMOUR: a mod's flat soak off each hit on its body; the knees keep KNEE_HP)
 const KNEE_MARK_R := 900.0  # m: the HUD marks its knees inside this
 const SWORD_KNEE_R := 8.0  # m round a knee's ring the sword's blade takes the leg off (rounds: KNEE_R)
-const KNEE_R := 2.8  # m round a knee's ring that counts as the knee (the Developer 2026-11-18: "enlarge the hitbox slightly"; 2.0 from 2026-11-13: "way too large ...
+const KNEE_R := 2.4  # m round a knee's ring that counts as the knee (2.8 until 2026-12-30, with LEG_HIT_R; the Developer 2026-11-18: "enlarge the hitbox slightly"; 2.0 from 2026-11-13: "way too large ...
 # no larger than the model": the mesh's knee slice is ~1.4-2.5 m round its middle; 4.5 until then, 2.8 briefly); centred on the
 # leg's middle (_ring_track). The sword's SWORD_KNEE_R unchanged.
 ## A leg's shin and thigh as rounds meet them (trace(); native/swarm/src/fort_trace.cpp has the same numbers): as thick as
@@ -92,7 +92,9 @@ const KNEE_R := 2.8  # m round a knee's ring that counts as the knee (the Develo
 ## are impossible to shoot with 120mm, they need their old hitboxes back on the legs (it was wider than the model) but also
 ## keeping the cylindrical nature so the length up is shootable"): the thigh's tube to the body (_knee_tube) rides on [1].
 ## The collision keeps the mesh's thickness (COL_LEG_R).
-const LEG_HIT_R := [2.2, 2.6]
+## Slimmer again (the Developer 2026-12-30: "shrink the leg hitboxes for guns to whatever you feel is realistic, hard, but not
+## unfair"): between the two, a little wider than the mesh. The shin 1.7 (2.2 before, 1.3 too thin for the 120 mm), the thigh 2.3.
+const LEG_HIT_R := [1.7, 2.3]
 static var BODY_HP: float = BetaKinds.num("fort.hp", 1500.0)  # (standing it takes HIDE_K of a hit: ~4 min of rifles alone, ~1 min of the 120 mm; down, all of it)
 const LIMP := 0.2  # the walk's speed lost a leg gone
 const LEG_NAMES := ["L0", "L1", "L2", "L3", "R0", "R1", "R2", "R3"]
@@ -3472,10 +3474,19 @@ static func nearest(at: Vector3, any := false) -> FortClass:
 	return best
 
 
-static func splash_all(at: Vector3, radius: float, dmg: float) -> void:
+## PILOTS' BLASTS AND ITS LEGS (the players' Discord 2026-12-30: "Heavy Rocket just disintegrate both because AOE kill theirs legs,
+## not body"; the Developer: "missiles AOE damages them too much", "enough missiles to body kills them"): a missile's, rocket's or
+## shell's blast reaches all eight knees at once, and one heavy rocket took every leg off. From a pilot's blast a knee (and a
+## Fort-Laser's eye) further than BLAST_ON from the burst takes BLAST_LEG_K of it; one the burst is on takes all of it, so a hit on a
+## knee still takes that leg. The body takes what it did. Ship guns, bombs and the army's guns are as they were.
+const BLAST_LEG_K := 0.08
+const BLAST_ON := 4.0  # m from the knee's (the eye's) surface
+
+
+static func splash_all(at: Vector3, radius: float, dmg: float, leg_k := 1.0) -> void:
 	for f in all:
 		if is_instance_valid(f) and not f.submerged and Vector2(f.pos.x - at.x, f.pos.z - at.z).length() < radius + 80.0:  # (its legs' reach)
-			f.splash(at, radius, dmg)
+			f.splash(at, radius, dmg, leg_k)
 
 
 ## THE PLUNGE's kill zone (SwordCqb.PLUNGE_KILL_R, the Developer 2026-11-19: "an insta kill on anything, maybe including fort class"):
@@ -3765,7 +3776,7 @@ func _down_pose(dt: float) -> void:
 
 ## Splash (Swarm.splash_hit: shells, bombs, rockets): its knees in reach take it, falling off with distance,
 ## and its body HIDE_K of it (down: all) if the blast is on it.
-func splash(at: Vector3, radius: float, dmg: float) -> void:
+func splash(at: Vector3, radius: float, dmg: float, leg_k := 1.0) -> void:
 	if dead or dmg <= 0.0 or vat.is_empty() or not authority():
 		return
 	var xf := _xf()
@@ -3775,7 +3786,7 @@ func splash(at: Vector3, radius: float, dmg: float) -> void:
 		var kn: Vector3 = xf * _posed(_knee_tr[li])
 		var d := kn.distance_to(at) - KNEE_R
 		if d < radius:
-			hit({"knee": li}, dmg * clampf(1.0 - d / radius, 0.2, 1.0), kn, (kn - at).normalized(), false)
+			hit({"knee": li}, dmg * clampf(1.0 - d / radius, 0.2, 1.0) * (1.0 if d < BLAST_ON else leg_k), kn, (kn - at).normalized(), false)
 	var bc: Vector3 = xf * Vector3(0, 44, 0)
 	var db := bc.distance_to(at) - 18.0
 	if db < radius:

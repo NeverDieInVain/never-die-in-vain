@@ -469,7 +469,7 @@ func _rescue_think() -> void:
 			and not rearming and phase == "mech" and _thrust() > 0.0
 	if m == null or not is_instance_valid(m) or not able or pic.mate_help_d > 1500.0:
 		if rescue_role == "rescue" and _resc_for != null and is_instance_valid(_resc_for) and pic.mate_help_obj != _resc_for:
-			var ok: bool = _resc_for.alive and String(_resc_for.get("phase")) in ["mech", "pod"]
+			var ok: bool = _resc_for.alive and String(_resc_for.get("phase")) in ["mech", "pod", "foot"]
 			WingDecide.stat(pilot_class, "cleared" if ok else "lost")  # (the one it went in for: out of trouble, or gone)
 			LogBatch.out("RESCUE %.1f %s (%s): %s %s" % [_t, callsign, pilot_class, String(_resc_for.get("callsign")) if _resc_for.get("callsign") != null else "the player",
 				"is out of trouble" if ok else "is gone"])
@@ -569,7 +569,7 @@ func lose_hand_gun(i: int) -> void:
 func _move_rescue(dt: float) -> void:
 	var m: Object = rescue_t
 	var mp: Vector3 = m.pos
-	var pod: bool = String(m.get("phase")) == "pod"  # (an AI pilot's, or the player's own: PodCarry.grabbable)
+	var pod: bool = String(m.get("phase")) != "mech"  # (an AI pilot's, or the player's own: PodCarry.grabbable)
 	var to := Vector3(mp.x - pos.x, 0.0, mp.z - pos.z)
 	var d := to.length()
 	var spot := mp
@@ -595,7 +595,8 @@ func _move_rescue(dt: float) -> void:
 		if h >= 0 and PodCarry.can_grab(self, m, h) and PodCarry.grab(self, m, h):
 			rescue_role = "carry"
 			WingDecide.release(m, self)
-			_say_if("podgrab_%s" % callsign)
+			if String(m.get("phase")) == "pod":
+				_say_if("podgrab_%s" % callsign)
 		return
 	# (the clingers on it: shot off one at a time, as the guard's peel, at its own pace)
 	_resc_peel_t -= dt

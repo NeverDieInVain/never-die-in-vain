@@ -38,6 +38,8 @@ const KIND_PRINT := 3
 const PRINT_W := 2.6  # m: a footprint's width and length (the F-4's foot, a little over)
 const PRINT_L := 4.6
 const PRINT_DOWN := 1.75  # m: the ankle (the foot node) this near the ground is a foot down (planted it sits ~1.3 m up, the sole under it)
+const PRINT_EVERY := 6  # ticks
+static var prints_slow := not ("--prints-slow=0" in OS.get_cmdline_user_args())
 const PRINT_STEP := 5.0  # m: a foot this far from its last print has taken a step
 ## (the Developer 2026-11-16: "less dramatic, a bit more subtle and blended") a print's strength: a dark tint this opaque at
 ## the deepest, feathering out (was 0.95 / 0.85 solid)
@@ -122,7 +124,10 @@ func _feed(who: Object, model: MechModel, on: bool, vel: Vector3) -> void:
 			fh.append(snappedf(fp.y - Terrain.ground(fp), 0.1))
 		LogBatch.out("SLIDEFEET grounded %s heights %s at %s" % [model.grounded, fh, wp.round()])
 	if not on and model.grounded:
-		_footprints(id, model)
+		# (another machine's feet looked at every PRINT_EVERY ticks: a print is 5 m of travel from the last, and each look reads both
+		# feet's places and the ground under them)
+		if who == me or not prints_slow or (Engine.get_physics_frames() + id) % PRINT_EVERY < _print_span(who):
+			_footprints(id, model)
 	else:
 		_steps.erase(id)  # (sliding or in the air: the prints start again where it walks)
 	if not on:
@@ -161,6 +166,11 @@ func _track(id: int, pts: Array, vel: Vector3) -> void:
 		if d < SEG * 6.0:  # (a jump in the foot's place - a teleport, a respawn - starts a new track instead)
 			_lay(a, b, k)
 		last[i] = b
+
+
+## The ticks between this machine's updates (an AI TSF's on the AI LOD): one of them falls in each PRINT_EVERY.
+static func _print_span(who: Object) -> int:
+	return maxi(int(who.lod_every), 1) if who is Wingman else 1
 
 
 func _footprints(id: int, model: MechModel) -> void:

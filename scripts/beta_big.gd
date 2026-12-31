@@ -40,6 +40,12 @@ static func get_def(id: String) -> Dictionary:
 	return (_list[id] as Dictionary).duplicate(true) if _list.has(id) else {}
 
 
+## Is it a Fort-Laser (or a mod's own made from it)? It's a Fort-class in the code (BigFortLaser), so a custom mission's events and
+## markers name it as one of those: "fort:op_<id>" (OpStrains; the players' Discord 2026-12-30: its death never registered).
+static func is_fort(id: String) -> bool:
+	return String(get_def(id).get("base", "")) == "fort_laser"
+
+
 ## A mission's or a debug scene's "big_beta": "" or what's wrong with it.
 static func check(v: Variant) -> String:
 	if not v is Array:
@@ -64,7 +70,9 @@ static func spawn_all(main, list: Array) -> void:
 		return
 	for i in list.size():
 		var d: Dictionary = list[i]
-		spawn(main, String(d["class"]), main._strain_dry(_at(d)), deg_to_rad(float(d["yaw"])) if d.has("yaw") else NAN, i, float(d.get("wake_r", 0.0)))
+		var n := spawn(main, String(d["class"]), main._strain_dry(_at(d)), deg_to_rad(float(d["yaw"])) if d.has("yaw") else NAN, i, float(d.get("wake_r", 0.0)))
+		if n != null and d.has("own"):
+			n.set_meta("own", String(d["own"]))  # (a mission maker's: OpStrains.of_ref)
 
 
 ## TESTS: --big=<id>[,m ahead[,m right]] (100 on), as often as you like: one that far off once the sortie's under way.

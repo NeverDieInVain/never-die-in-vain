@@ -1,6 +1,6 @@
 # NEVER DIE IN VAIN: mod reference
 
-Every file a mod can add, replace or patch, and every key the game reads in it, read from the game's code (game version 0.7.10, 113 files, 10199 keys).
+Every file a mod can add, replace or patch, and every key the game reads in it, read from the game's code (game version 0.7.10, 113 files, 10202 keys).
 The guides are [MODDING.md](MODDING.md) and the modding kit's README.txt: start there. This is the full list.
 
 Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference.py --write-md`. Don't edit it by hand: change the JSON, then run that. The full key tables of the 12 largest files are in [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md).
@@ -56,7 +56,7 @@ Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference
 | `data/pilot_ranks.json` | mod | yes | yes | 109 | [Pilot classes and AI skill](#pilot-ranks) |
 | `data/player_callsigns.json` | mod | yes | no | 4 | [The campaign character's callsign list](#player-callsigns) |
 | `data/after_action.json` | content | yes | yes | 90 | [After-action: the wing without you](#after-action) |
-| `data/allies.json` | content | yes | yes | 78 | [Allied ground units and TSAs](#allies) |
+| `data/allies.json` | content | yes | yes | 79 | [Allied ground units and TSAs](#allies) |
 | `data/awards.json` | content | yes | yes | 48 | [Awards: ribbons, badges and commendations](#awards) |
 | `data/custom_pilot_rig.json` | content | yes | yes | 3 | [Custom pilots' skeleton](#custom-pilot-rig) |
 | `data/beta_big.json` | mod | yes | yes | 95 | [Big BETA](#beta-big) |
@@ -90,7 +90,7 @@ Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference
 | `data/zones/<id>_spire_shape.json` | content | no | yes | 12 | [Hive spire collision shape](#zones-spire-shape) |
 | `data/custom_missions/<mod_id>/<key>.json` | mod | no | yes | 69 | [OLD MISSION BUILDER plans and mission packs](#mission-builder-plan) |
 | `data/custom_missions/<mod_id>/audio/<file>` | mod | no | yes | 0 | [A mission pack's own audio](#mission-pack-audio) |
-| `data/operations/<id>.json` | mod | yes | no | 167 | [Game operations (CUSTOM MISSIONS)](#operations-game-operation) |
+| `data/operations/<id>.json` | mod | yes | no | 169 | [Game operations (CUSTOM MISSIONS)](#operations-game-operation) |
 | `audio/mission_cp/<cue_id>.ogg` | content | no | no | 0 | [OLD MISSION BUILDER CP recordings](#mission-builder-cp-recordings) |
 | `data/ndiv_plan_kitayama.json` | content | yes | yes | 20 | [OLD MISSION BUILDER catalogue](#mission-builder-catalogue) |
 | `data/radio_lines_operations.json` | content | yes | yes | 30 | [CP's general lines for operations](#operations-radio-lines) |
@@ -845,10 +845,10 @@ Example:
 | `profiles.<id>.ahead` | `number` | `0.5` | 0 to 1 | At speed, a target ahead scores up to this share more, one behind this much less. |
 | `profiles.<id>.ahead_from_kmh` | `number` | `72` | 0 to 1000 | km/h from which the lean ahead starts ... |
 | `profiles.<id>.ahead_full_kmh` | `number` | `360` | 1 to 1000 | ... to the full "ahead" (above ahead_from_kmh). |
-| `profiles.<id>.score` | `object` | - | - | BETA class -> how much it's worth (nearer scores more: score x (1 - 0.5 x distance / range)). The game's: laser 100, grappler 60, tank 30, destroyer 20 (never the Soldier-class). |
-| `profiles.<id>.score.<kind>` | `number` or `null` | - | 0 to 1000; one of `tank`, `warrior`, `grappler`, `destroyer`, `laser` | That class's worth; null: not fired on. |
-| `profiles.<id>.range` | `object` | - | - | BETA class -> how far out it's fired on, m. The game's: laser 1500, grappler 700, tank 600, destroyer 700. A class with a score and no range isn't fired on (a log line). |
-| `profiles.<id>.range.<kind>` | `number` or `null` | - | 0 to 3000; one of `tank`, `warrior`, `grappler`, `destroyer`, `laser` | That class's range, m; null: none. |
+| `profiles.<id>.score` | `object` | - | - | BETA class -> how much it's worth (nearer scores more: score x (1 - 0.5 x distance / range)). The game's: laser 100, heavy_laser 95, reaver 80, grappler 60, big 45, fort 40, tank 30, destroyer 20, warrior 8. |
+| `profiles.<id>.score.<kind>` | `number` or `null` | - | 0 to 1000; one of `tank`, `warrior`, `grappler`, `destroyer`, `laser`, `heavy_laser`, `fort`, `reaver`, `big` | That class's worth; null: not fired on. |
+| `profiles.<id>.range` | `object` | - | - | BETA class -> how far out it's fired on, m. The game's: laser 1500, heavy_laser 1200, reaver, grappler, big and destroyer 700, fort and tank 600, warrior 300. A class with a score and no range isn't fired on (a log line). |
+| `profiles.<id>.range.<kind>` | `number` or `null` | - | 0 to 3000; one of `tank`, `warrior`, `grappler`, `destroyer`, `laser`, `heavy_laser`, `fort`, `reaver`, `big` | That class's range, m; null: none. |
 
 <a id="machines-servo-strain"></a>
 
@@ -1691,6 +1691,7 @@ Example:
 | `<type>.mesh` | `string` | `"<type>"` | - | A plain vehicle's model from the game's built-in set (mbt, ifv, jeep, truck, bus, mlrs, howitzer, spg, supply_*, civ_*); an unknown name draws the truck. Left out: the type id. |
 | `<type>.tracked` | `bool` | `false` | - | Tracks: turns on the spot and swings to face the front when parked; wheels turn only while rolling. A tracked wreck goes up bigger. |
 | `<type>.speed` | `number` | `0.0` | - | Top speed (m/s). 0 or less: it never drives a route (as a towed gun). |
+| `<type>.road_speed` | `number` | `0.0` | - | Top speed on a road (m/s), for the player's own units in a custom mission; speed is what it does across country. Left out: speed everywhere. |
 | `<type>.accel` | `number` | `2.0` | - | Acceleration (m/s2); it brakes 1.5x as hard. |
 | `<type>.turn` | `number` | `30.0` | - | Turn rate (deg/s). |
 | `<type>.hp` | `number` | `50.0` | - | Hit points. |
@@ -3960,7 +3961,7 @@ Notes:
 - Which changes a mission offers comes from Variant.capabilities (its sortie packs and `data/sorties/<type>/variant.json`): a change the mission doesn't offer is refused whatever its value. wave_* need a wave director (same as endless).
 - Multiplayer: the host sends the rolled operation in the prime (SortieGen roll variant), so guests don't need the file, and since 0.8.0 a mod's data/operations files aren't part of the join key. What the mission uses from the mod (BETA, guns, radio lines, a pack's sounds) still is.
 - With respawns 0 and no pvp no FCP is built at all (OpRespawn, the only thing that builds FCPs, only exists with respawns on).
-- Off the record: no campaign progress, awards, XP or pilot deaths. It pays commissary credits by your own kills (`data/sortie_payout.json` "custom") and the drops of its grade for a win; WATCH pays nothing.
+- Off the record: no campaign progress, awards or pilot deaths. A win gives XP by its grade and your own kills (`data/pilot_ranks.json` "custom_xp"). It pays commissary credits by your own kills (`data/sortie_payout.json` "custom") and the drops of its grade for a win; WATCH pays nothing.
 - The mission's own ids (`ally:<name>`, `herd:<n>`, `defence:<n>`), beats, groups, paces, places and voiced lines are listed per mission in `tools/mission_kit/operations/<base>.json` (seed 1).
 - The events format is the story's own 'events' (scripts/story_events.gd); the operation's win / lose go to the mission's win_beat / lose_beat (`data/sorties/<type>/variant.json`, defaults @stage:rtb / rtb_abort).
 - chance and one_of go by a number rolled at each launch (whatever seed says) and sent with the sortie's roll, so every machine picks the same.
@@ -3984,7 +3985,7 @@ Notes:
 - Event action music_out: [0] "music_out", [1] fade s (default 4): the track fades and the mission's own music comes back. (scripts/story_events.gd:_do)
 - Event action win/lose: [0] "win" (the mission's own way home) or "lose" (its withdrawal); the first ending fired counts. (scripts/story_events.gd:_do)
 - Event action packsay: [0] "packsay", [1] speaker (CP, @`<id>` for one of changes.radio.speakers or a ready-made one, or a name, 12 letters shown), [2] caption 1-200 letters, [3] `own:<id>` of one of the mission's sounds or a pack clip path (optional), [4] urgent true/false (optional). (scripts/custom_missions/pack_audio.gd:say)
-- Event action pilotsay: [0] "pilotsay", [1] one of the pilots' general lines (data/pilot_pool.json lines `pl_<x>.a`, named without the .a): one of the flight's AI pilots says it. (scripts/pilot_says.gd:say)
+- Event action pilotsay: [0] "pilotsay", [1] one of the pilots' general lines (data/pilot_pool.json lines "`pl_<x>.a`", named without the .a): one of the flight's AI pilots says it. (scripts/pilot_says.gd:say)
 - Event action sound: [0] "sound", [1] pack clip path, [2] place name or [x, z] (none: plays in the cockpit), [3] dB -40 to 12 (default 0); at most 6 at once. (scripts/custom_missions/pack_audio.gd:sound)
 - Event action waves: [0] "waves", [1] one of changes.director.sets, `op_<id>` of a placed generator or "mission" (the mission's own waves), [2] "on" (a set starts afresh: its first wave after its first s, its waves counted again; already running, it runs on) or "off" (nothing new comes from it): from now on, the waves already out go on. The MAP page's SWITCH WAVES. (scripts/wave_director.gd:set_waves)
 
@@ -4041,7 +4042,7 @@ Example:
 }
 ```
 
-Top-level keys only. The full table (167 keys): [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md#operations-game-operation).
+Top-level keys only. The full table (169 keys): [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md#operations-game-operation).
 
 | Key | Type | Default | Range | Meaning |
 |---|---|---|---|---|

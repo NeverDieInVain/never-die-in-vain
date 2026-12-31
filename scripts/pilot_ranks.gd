@@ -17,7 +17,7 @@ extends RefCounted
 ##
 ## Records: the player's pilot (Pilots.me), a roster member (generated or Zero wing): "class" and
 ## "class_done" ({letter: completions}, "S_flawless": S completions with nobody lost, "xp0": the XP someone who came in above
-## ROOKIE started on). The XP is worked out from those counts, so a record from before XP has all it ever flew for.
+## ROOKIE started on, "custom_xp": what MISSION BUILDER missions gave, never a completion). The XP is worked out from those counts, so a record from before XP has all it ever flew for.
 ## The top class is hidden ("???", its needs too) until anyone on this base or account reaches it.
 
 const PATH := "res://data/pilot_ranks.json"
@@ -122,6 +122,7 @@ static func xp(rec: Dictionary) -> int:
 	var n := 0
 	for l in LETTERS:
 		n += int(done.get(l, 0)) * xp_of(l)
+	n += int(done.get("custom_xp", 0))
 	return n + _xp0(rec, n)
 
 
@@ -183,12 +184,44 @@ static func _count(rec: Dictionary, letter: String, flawless: bool) -> void:
 	var earned := 0
 	for l in LETTERS:
 		earned += int(done.get(l, 0)) * xp_of(l)
+	earned += int(done.get("custom_xp", 0))
 	if x0 > earned:
 		done["xp0"] = x0 - earned  # (kept: their own missions add to it from here)
 	done[letter] = int(done.get(letter, 0)) + 1
 	if flawless and letter == "S":
 		done["S_flawless"] = int(done.get("S_flawless", 0)) + 1
 	rec["class_done"] = done
+
+
+## The letter a won MISSION BUILDER mission's XP goes by (data "custom_xp"): its grade, or the best one your own kills bear out
+## if that's lower ("" = too few for any), so an empty mission set to S gives nothing. tsf: its enemy TSFs you shot down.
+static func custom_letter(grade: String, kills: int, tsf := 0) -> String:
+	var c: Dictionary = data().get("custom_xp", {})
+	var need: Dictionary = c.get("kills", {})
+	var n := maxi(kills, 0) + maxi(tsf, 0) * int(c.get("tsf_kills", 0))
+	for i in range(LETTERS.find(grade), -1, -1):
+		if need.has(LETTERS[i]) and n >= int(need[LETTERS[i]]):
+			return LETTERS[i]
+	return ""
+
+
+## That XP into the record: never a completion or a flawless S (the hidden class's needs). One promotion at most: the class or "".
+static func credit_custom(rec: Dictionary, letter: String) -> String:
+	var gain := xp_of(letter)
+	if gain <= 0:
+		return ""
+	var x0 := xp(rec)
+	var done: Dictionary = rec.get("class_done", {})
+	done["custom_xp"] = int(done.get("custom_xp", 0)) + gain
+	rec["class_done"] = done
+	rec["class"] = of(rec)
+	if xp(rec) < x0 + gain:
+		done["xp0"] = int(done.get("xp0", 0)) + x0 + gain - xp(rec)  # (someone who came in above ROOKIE keeps what they started on)
+	var up := check(rec)
+	if up != "":
+		rec["class"] = up
+		rec["class_since"] = Time.get_date_string_from_system()
+	return up
 
 
 ## The record as a debrief will leave it, promotion and all, on a copy (the debrief's XP line and banner).

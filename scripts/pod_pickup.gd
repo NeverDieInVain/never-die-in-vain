@@ -17,7 +17,8 @@ extends RefCounted
 ##     2026-12-18: "allow dropping it where you want, e.g. safe zone"): at a safe point (PodCarry.safe_at) it's saved (as
 ##     flying in there does by itself), anywhere else it waits there for a pickup: "HOLD I  SET THE POD DOWN". Never on
 ##     the water. A tap with a pod in hand never gets you out (the pod would fall): the line again.
-##   - Every pod waiting for a pickup is marked on the HUD (draw_marks: NDIV-43).
+##   - A PILOT ON FOOT out of a lost machine is picked up the same way (the Developer 2026-12-31): sat in the hand (PodCarry).
+##   - Every pod or pilot waiting for a pickup is marked on the HUD (Distress).
 ##   - Set down (or dropped) and still in the machine: the rifle the pickup put on the hip comes back to that hand, as
 ##     the AI's does (PodCarry._apply calls released). Set down also says so ("POD SET DOWN - PILOT SAFE").
 ## Co-op: a guest's grab asks the host through PodCarry.player_grab ("podg"), as the held-button grab always has.
@@ -115,7 +116,7 @@ static func tick(m, dt: float) -> void:
 			_take(m)
 		elif _free_t > FREE_WAIT or not g.can_free(_hand):
 			_free_t = -1.0
-			m.hud.toast("POD OUT OF REACH")
+			m.hud.toast("OUT OF REACH")
 			LogBatch.out("PODPICKUP the hand never came free (%.1f s)" % FREE_WAIT)
 	elif _hold >= 0.0:
 		if not p.input_enabled and not test_hold:
@@ -139,20 +140,21 @@ static func tick(m, dt: float) -> void:
 	if p != null and p.alive and p.phase == "mech":
 		if _hold >= 0.0:
 			kind = "holding"
-			hint = ("SETTING THE POD DOWN" if _down else "PICKING UP THE POD") + ".".repeat(1 + int(_hold / HOLD_T * 3.0))
+			hint = (("SETTING THE %s DOWN" % _word(_load(p))) if _down else ("PICKING UP THE %s" % _word(reach(m).get("pod")))) + ".".repeat(1 + int(_hold / HOLD_T * 3.0))
 		elif _free_t < 0.0 and PodCarry.carrying(p):
 			if _low_slow(p):
 				kind = "down"
-				hint = "HOLD %s  SET THE POD DOWN" % KeyBinds.short("embark")
+				hint = "HOLD %s  SET THE %s DOWN" % [KeyBinds.short("embark"), _word(_load(p))]
 		elif _free_t < 0.0:
-			if not reach(m).is_empty():
+			var rc := reach(m)
+			if not rc.is_empty():
 				kind = "hold"
-				hint = "HOLD %s  PICK UP THE POD" % KeyBinds.short("embark")
+				hint = "HOLD %s  PICK UP THE %s" % [KeyBinds.short("embark"), _word(rc["pod"])]
 			else:
 				var o = PodCarry.nearest_pod(p.pos, NEAR_R)
 				if o != null:
 					kind = "near"
-					hint = ("POD %d m  -  GET BESIDE IT" % roundi(Vector2(o.pos.x - p.pos.x, o.pos.z - p.pos.z).length())) if _low_slow(p) else "POD  -  COME LOW AND SLOW"
+					hint = (("PILOT %d m  -  GET BESIDE THEM" if _word(o) == "PILOT" else "POD %d m  -  GET BESIDE IT") % roundi(Vector2(o.pos.x - p.pos.x, o.pos.z - p.pos.z).length())) if _low_slow(p) else "%s  -  COME LOW AND SLOW" % _word(o)
 	if kind == "" and _free_t < 0.0 and (p == null or not PodCarry.carrying(p)) and (p == null or PodCarry.nearest_pod(p.pos, NEAR_R) == null):
 		_shown = {}  # (away from every pod, none in hand: next time, shown again)
 	if kind != _hint_kind:
@@ -221,7 +223,7 @@ static func _put(m) -> void:
 static func _begin(m) -> void:
 	var r := reach(m)
 	if r.is_empty():
-		m.hud.toast("POD OUT OF REACH")
+		m.hud.toast("OUT OF REACH")
 		return
 	_hand = int(r["hand"])
 	var g: HandGrab = m.sword.grab
@@ -241,86 +243,39 @@ static func _take(m) -> void:
 		picks += 1
 		LogBatch.out("PODPICKUP I held: the %s hand for the pod" % ["left", "right"][_hand])
 	else:
-		m.hud.toast("POD OUT OF REACH")
+		m.hud.toast("OUT OF REACH")
 		LogBatch.out("PODPICKUP the pod went out of reach")
 
 
-## THE WAITING POD'S MARK (NDIV-43: "carrying the ejected AI's pod, boosted around, tried to drop it, and then couldn't see
-## where it went"): every landed pod waiting for a pickup within MARK_R m (PodCarry.grabbable: its pilot in it, nobody
-## carrying it, not saved; the AI's, a guest's, the host's) has a small amber diamond over it with POD and its distance, and off screen
-## an amber arrow on the ring round the reticle, inside the wing's. hud.gd draws it after the wing's marks. From what every
-## screen already has: nothing new on the wire.
+## (Each waiting pod's mark, NDIV-43, and a pilot on foot's: THE DISTRESS BEACONS, scripts/distress.gd. Xinba's marker takes these.)
 const MARK_R := 3000.0
 const MARK_COL := Color(1.0, 0.68, 0.2)  # (the HUD's amber)
 const MARK_EDGE := Color(0.0, 0.0, 0.0, 0.7)
-static var _arrow := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])  # (filled in place: no per-frame arrays)
-static var _rim := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
-static var _diamond := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 
 
-static func draw_marks(hud, f: Font, w: float, h: float) -> void:
-	var p = hud.p
-	if p == null or not p.alive or p.phase != "mech" or not PodCarry.enabled():
-		return
-	for o in Game.wing:
-		_mark(hud, f, w, h, p, o)
-	if _main != null and is_instance_valid(_main):
-		for k in _main.remotes:  # (the other humans' pods: a guest's, the host's on a guest's screen)
-			_mark(hud, f, w, h, p, _main.remotes[k])
+## What it is, in the HUD's lines: "POD", or "PILOT" for one on foot.
+static func _word(o) -> String:
+	return "PILOT" if o != null and String(o.phase) == "foot" else "POD"
 
 
-static func _mark(hud, f: Font, w: float, h: float, p, o) -> void:
-	if not PodCarry.grabbable(o):
-		return
-	var at: Vector3 = o.pos
-	var d := Vector2(at.x - p.pos.x, at.z - p.pos.z).length()
-	if d > MARK_R:
-		return
-	var ci: CanvasItem = hud._ci
-	var q: Vector3 = hud._proj(at + Vector3(0, 4.0, 0))
-	if q.z <= 0.0 or not hud._on_screen(q, w, h, 30.0):
-		var c := Vector2(w * 0.5, h * 0.5)
-		var dv := (Vector2(q.x, q.y) - c) if q.z > 0.0 else Vector2(q.x, q.y)
-		if q.z <= 0.0:
-			dv = Vector2(1.0 if dv.x >= 0.0 else -1.0, clampf(dv.y / (absf(dv.x) + absf(dv.y) + 0.001), -0.3, 0.3))
-		if dv.length_squared() < 0.0001:
-			dv = Vector2(1, 0)
-		dv = dv.normalized()
-		var ap := c + Vector2(dv.x * w * 0.21, dv.y * h * 0.24)
-		var n := Vector2(-dv.y, dv.x)
-		_arrow[0] = ap + dv * 11.0
-		_arrow[1] = ap - dv * 5.0 + n * 6.0
-		_arrow[2] = ap - dv * 5.0 - n * 6.0
-		for i in 3:
-			_rim[i] = _arrow[i]
-		_rim[3] = _arrow[0]
-		ci.draw_colored_polygon(_arrow, MARK_COL)
-		ci.draw_polyline(_rim, MARK_EDGE, 1.5)
-		return
-	var s := Vector2(q.x, q.y)
-	var r := 7.0
-	_diamond[0] = s + Vector2(0, -r)
-	_diamond[1] = s + Vector2(r, 0)
-	_diamond[2] = s + Vector2(0, r)
-	_diamond[3] = s + Vector2(-r, 0)
-	_diamond[4] = _diamond[0]
-	ci.draw_polyline(_diamond, MARK_EDGE, 4.0)
-	ci.draw_polyline(_diamond, MARK_COL, 2.0)
-	var tag := "%s  %s" % [Lang.t("POD"), hud._dist_text(d)]
-	ci.draw_string_outline(f, s + Vector2(-60.0, -12.0), tag, HORIZONTAL_ALIGNMENT_CENTER, 120.0, 13, 4, MARK_EDGE)
-	ci.draw_string(f, s + Vector2(-60.0, -12.0), tag, HORIZONTAL_ALIGNMENT_CENTER, 120.0, 13, MARK_COL)
+## The one in this player's hand (null: none).
+static func _load(p):
+	for s in PodCarry.held:
+		if int(PodCarry.held[s][0]) == int(p.slot):
+			return PodCarry.pilot(int(s))
+	return null
 
 
 ## PodCarry._apply on every machine: the pod this machine's player carried is out of the hand (S_SAFE set down,
 ## S_DROP dropped, S_GONE its pilot gone). The rifle the pickup put on the hip back in that hand while in the machine.
-static func released(stage: int) -> void:
+static func released(stage: int, foot := false) -> void:
 	var m = _main
 	if m == null or not is_instance_valid(m):
 		return
 	if stage == PodCarry.S_SAFE:
-		m.hud.toast("POD SET DOWN - PILOT SAFE", 2.5)
+		m.hud.toast("PILOT SET DOWN - SAFE" if foot else "POD SET DOWN - PILOT SAFE", 2.5)
 	elif stage == PodCarry.S_DROP and _putting:
-		m.hud.toast("POD SET DOWN - PILOT WAITS FOR PICKUP", 2.5)
+		m.hud.toast("PILOT SET DOWN - NOT SAFE HERE" if foot else "POD SET DOWN - PILOT WAITS FOR PICKUP", 2.5)
 	_putting = false
 	var p = m.player
 	if _freed >= 0 and p != null and p.alive and p.phase == "mech" and m.player_model != null:

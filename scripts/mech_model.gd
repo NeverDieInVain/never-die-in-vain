@@ -524,7 +524,7 @@ func _process(delta: float) -> void:
 		if _probe_on:
 			_pose_probe(pd)
 		else:
-			_pose(pd)
+			_pose_or_far(pd)
 		if TsfParts.pad > 0:
 			TsfParts.after()  # (--tsf-pad, a test)
 		_crude = false
@@ -589,8 +589,22 @@ func _catch_up(gun := false) -> void:
 		if census:
 			_cs_add(5)
 		var hc := Hitch.ts()  # (--cpuprof: mdl.catchup, the poses a gameplay read forced, apart from _process's own)
-		_pose(d)
+		_pose_or_far(d)
 		Hitch.lap_s("mdl.catchup", hc)
+
+
+## The full pose, or a machine small on screen THE FAR POSE's (far_pose.gd; --far-pose=0: never).
+func _pose_or_far(d: float) -> void:
+	if not FarPose.on:
+		_pose(d)
+		return
+	var hf := Hitch.ts()
+	if anim_lod and visible and FarPose.run(self, d):
+		if hf: Hitch.lap_s("mdl.far", hf)
+		return
+	_pose(d)
+	if _fp != null:
+		FarPose.after_full(self, d)
 
 
 func _set_fire_lead(i: int) -> void:
@@ -1751,6 +1765,40 @@ func _pose_units(delta: float, td: Vector3, p: PackedFloat32Array, hip_deg: floa
 	return (Time.get_ticks_usec() - hu0) if hu0 > 0 else 0
 
 
+## A distant pose's jump units (_plain): laid where _pose_units has them, without _plume_clear's look at the legs. Nothing laid them
+## at all: a machine never posed near kept its build's units, straight back (a player's F-14 in the hangar, NDIV-A1), and one flying
+## off held its last near angle. The parts under a unit all move with it: written only when it has turned.
+func _units_lay(delta: float) -> void:
+	var has_arm := rig.has("unit_arm")
+	for i: int in 2:
+		var u := units[i]
+		if not u.visible:
+			continue
+		var b: Basis = _ubase[i]
+		var side := -1.0 if i == 0 else 1.0
+		if _uout[i] > 0.0:  # (the near pose's splay eased back in, at its own rate)
+			_uout[i] = move_toward(_uout[i], 0.0, deg_to_rad(25.0) * clampf(delta, 0.0, 0.05))
+			var axis := b.z.cross(Vector3(side, 0, 0))
+			if axis.length_squared() > 1e-4:
+				b = Basis(axis.normalized(), _uout[i]) * b
+		if has_arm and (_uarm[i] != 0.0 or _uarm_v[i] != 0.0 or _uarm_want[i] != 0.0):
+			var ua := _heavy_servo(Vector2(_uarm[i], _uarm_v[i]), _uarm_want[i], UARM_HZ, GIMBAL_Z, deg_to_rad(UARM_VMAX), deg_to_rad(UARM_AMAX), clampf(delta, 0.0, 0.05))
+			if _uarm_want[i] == 0.0 and absf(ua.x) < 0.001 and absf(ua.y) < 0.001:
+				ua = Vector2.ZERO  # (home: at rest it costs nothing)
+			_uarm[i] = ua.x
+			_uarm_v[i] = ua.y
+			var ra := Basis(Vector3.BACK, side * ua.x)
+			var piv: Vector3 = _sx(rig["unit_arm"], side)
+			var xf := Transform3D(ra * b, piv + ra * (_sx(rig["unit"], side) - piv))
+			if not u.transform.is_equal_approx(xf):
+				u.transform = xf
+				var arms_n: Array = style_state.get("unit_arms", [])
+				if arms_n.size() == 2:
+					(arms_n[i] as Node3D).basis = ra
+		elif not u.basis.is_equal_approx(b):
+			u.basis = b
+
+
 ## The rest of the pose once the legs and units are laid: the flame, the back guns, the arms, the hips' height, the feet on the
 ## ground, kneels / braces / falls and the style's extras. Shared by the script's own pose and THE NATIVE POSE (PoseNative).
 func _pose_tail(delta: float, se: float, p: PackedFloat32Array, td: Vector3, pskip: int, hip_deg: float, body_deg: float, wg: float, gk: float, ks: float, gw: float, beta: float, up: float, hmax: float, hmin: float, boost_k: float, hq: int) -> void:
@@ -1762,6 +1810,8 @@ func _pose_tail(delta: float, se: float, p: PackedFloat32Array, td: Vector3, psk
 		var show_brake := (_brake_w > 0.0 or _brake_reset) and (pskip & SK_UNITS) == 0
 		if show_brake or (not _plain and (pskip & SK_FEET) == 0):
 			_plume_clear(delta)
+		elif _plain and (pskip & SK_UNITS) == 0:
+			_units_lay(delta)
 		if _brake_w > 0.0 or _brake_reset:
 			flame_mat.set_shader_parameter(&"brake", _brake_w)
 		var thr := maxf(throttle, plume_lit)  # (the TSF BUILDER's PLUMES)

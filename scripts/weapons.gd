@@ -1159,7 +1159,7 @@ func _auto_barrel(i: int, c: Dictionary, dt: float) -> void:
 	if (big.is_empty() and not _auto_big[i]) or not pylon_has_120(i) or (_auto_big_t[i] > 0.0 and not big.is_empty()):
 		return  # (told to stop: at once)
 	var g: Dictionary = guns["pintles"][i]
-	var want: bool = _auto_big[i] if c.is_empty() else String(Swarm.bkind_or(c, "")) in big
+	var want: bool = _auto_big[i] if c.is_empty() else TsfOs.cls(c) in big
 	want = want and not big.is_empty() and rounds_total(alt_barrel(g)) > 0
 	if want == _auto_big[i] or (float(g.get("reload", 0.0)) > 0.0 and not big.is_empty()):
 		return
@@ -1667,8 +1667,10 @@ func _on_bore(i: int, aim: Vector3) -> Vector3:
 # it's on; T (or 3 again) hands them back. PintleCam shows what it's on (bottom left). Other players see the lay and the arm
 # swung round (auto_net, NET_PROTOCOL 95) and the rounds (Net.send_shot). Players only: the AI doesn't run it.
 const AUTO_SCAN := 0.25
-const AUTO_SCORE := {"laser": 100.0, "grappler": 60.0, "tank": 30.0, "destroyer": 20.0}
-const AUTO_RANGE := {"laser": 1500.0, "grappler": 700.0, "tank": 600.0, "destroyer": 700.0}  # m
+## (every class since 0.8.1, the Developer 2026-12-31: "pintle gun autopilot needs to be updated to attack all beta types / special beta":
+## the Soldier-class last of all; the big ones, which aren't the swarm's, through auto_bigs)
+const AUTO_SCORE := {"laser": 100.0, "heavy_laser": 95.0, "reaver": 80.0, "grappler": 60.0, "big": 45.0, "fort": 40.0, "tank": 30.0, "destroyer": 20.0, "warrior": 8.0}
+const AUTO_RANGE := {"laser": 1500.0, "heavy_laser": 1200.0, "reaver": 700.0, "grappler": 700.0, "big": 700.0, "fort": 600.0, "tank": 600.0, "destroyer": 700.0, "warrior": 300.0}  # m
 const AUTO_CLOSE := 200.0  # m: a Grappler / Tank-class this near and closing on you scores AUTO_CLOSE_BONUS more
 const AUTO_CLOSE_BONUS := 30.0
 const AUTO_CHARGE_BONUS := 100.0  # the Laser-class irradiating you
@@ -1827,13 +1829,95 @@ static func auto_decode(data: PackedFloat32Array, at: int, i: int) -> Array:
 ## the pylons sat still with ten biting the legs).
 const TUN_SCAN_R := 600.0
 static func scan_lists(me: Vector3) -> Array:
-	var l: Array = [Game.swarm._active, Game.swarm.lasers]
+	var l: Array = [Game.swarm._active, Game.swarm.lasers, auto_bigs(me)]
 	if TunnelSwarm.live != null:
 		l.append(TunnelSwarm.live.targets(me, TUN_SCAN_R))
 	return l
 
 
+## The big ones as AUTO's marks: every Heavy Laser-class, Fort-class (the Fort-Laser too), Reaver and mod's big BETA up and alive, each a
+## record like a BETA's (Swarm's accessors read its own keys), kept on the creature for its life: "auto" is it, "pos" the point to shoot
+## at (big_at). Not MissileLock's record: a missile goes for another knee than the guns.
+static func auto_bigs(me: Vector3) -> Array:
+	var out: Array = []
+	for hl in HeavyLaser.all:
+		_auto_big_add(out, hl, "heavy_laser", me)
+	for f in FortClass.all:
+		_auto_big_add(out, f, "fort", me)
+	for r in Reaver.all:
+		_auto_big_add(out, r, "reaver", me)
+	if not BigCreature.all.is_empty() or not AlphaTank.all.is_empty():
+		for b in BigCreature.marks():
+			_auto_big_add(out, b, "big", me)
+	return out
+
+
+static func _auto_big_add(out: Array, who, kind: String, me: Vector3) -> void:
+	if not is_instance_valid(who):
+		return
+	if not who.has_meta("auto_rec"):
+		who.set_meta("auto_rec", {"kind": kind, "alive": true, "pos": Vector3.ZERO, "yaw": 0.0, "auto": who, "knee": -1})
+	var c: Dictionary = who.get_meta("auto_rec")
+	if kind == "fort" and who.pos.distance_to(me) < float(PylonFcs.RANGE_MAX):
+		c["knee"] = _auto_knee(who, int(c["knee"]), me + Vector3(0, 14, 0))
+	big_at(c, me + Vector3(0, 14, 0))
+	if c["alive"]:
+		out.append(c)
+
+
+## A big one's record brought up to date: is it still there, and where to shoot it from `eye`: a Heavy Laser-class's eye, a
+## Fort-class's knee (its body once it's down), a mod's one's softest part.
+static func big_at(c: Dictionary, eye: Vector3) -> Vector3:
+	var b = c["auto"]
+	if not is_instance_valid(b):
+		c["alive"] = false
+		return c["pos"]
+	match String(c["kind"]):
+		"heavy_laser":
+			c["alive"] = b.state != "dead"
+			c["pos"] = b.eye_world()
+		"fort":
+			c["alive"] = not b.dead and not b.submerged
+			var k := int(c["knee"])
+			c["pos"] = b.body_at() if b.down or k < 0 or b.severed & (1 << k) else b.knee_at(k)
+		"reaver":
+			c["alive"] = not b.dead and not b.show_off
+			c["pos"] = b.centre()
+		_:
+			c["alive"] = BigCreature.markable(b)
+			if c["alive"]:
+				c["pos"] = BigCreature.soft_at(b, eye)
+	return c["pos"]
+
+
+## The knee the guns go for: the one they're on while it's there and in plain view, else the nearest in view, on the side with the most
+## gone first (as the AI wing picks: Wingman._fort_pick). -1: none in view, its body.
+static func _auto_knee(f: FortClass, was: int, eye: Vector3) -> int:
+	if f.down:
+		return -1
+	if was >= 0 and _knee_seen(f, was, eye):
+		return was
+	var best := -1
+	var bs := INF
+	for k in 8:
+		var s := f.knee_at(k).distance_to(eye) - 60.0 * f._n_severed(-1 if k < 4 else 1)
+		if s < bs and _knee_seen(f, k, eye):
+			bs = s
+			best = k
+	return best
+
+
+static func _knee_seen(f: FortClass, k: int, eye: Vector3) -> bool:
+	if f.severed & (1 << k):
+		return false
+	var kp := f.knee_at(k)
+	var h := FortClass.trace_all(eye, kp + (kp - eye).normalized() * 3.0)
+	return h.size() > 2 and h[2] == f and int((h[0] as Dictionary).get("knee", -1)) == k
+
+
 static func _auto_aim_pt(c: Dictionary) -> Vector3:
+	if c.has("auto"):
+		return big_at(c, Game.player.pos + Vector3(0, 14, 0) if Game.player != null else Swarm.bpos(c))
 	if c.has("tun"):  # (a tunnels' BETA: its record is brought up to date here, and says its middle)
 		if TunnelSwarm.live != null:
 			TunnelSwarm.live.refresh(c)
@@ -1841,6 +1925,16 @@ static func _auto_aim_pt(c: Dictionary) -> Vector3:
 	var k := String(Swarm.bkind(c))
 	var h := float((Swarm.KINDS.get(k, {}) as Dictionary).get("h", 3.0))
 	return Swarm.bpos(c) + Vector3(0, h * 0.5, 0)
+
+
+## What a homing round off a pylon goes for: the gun's mark; a big one's as the missiles hold it (MissileLock.big_rec), the Reaver, which
+## they can't lock, where it is now.
+static func _auto_shot(c: Dictionary) -> Array:
+	if not c.has("auto"):
+		return [c, Vector3.INF]
+	if String(c["kind"]) == "reaver" or not is_instance_valid(c["auto"]):
+		return [{}, c["pos"]]
+	return [MissileLock.big_rec(c["auto"], c["kind"]), Vector3.INF]
 
 
 ## A creature's PINTLE AUTO score from `me` (0: not a target), on FCS profile p (PylonFcs.score: the rule as it was, its numbers
@@ -3108,7 +3202,7 @@ func _shoot(slot: String, i: int, g: Dictionary) -> void:
 	var pj: ProjectileKind = gs.get("pj") if (rifle or mod_py) and not paint and SimBout.live == null and TsfFight.live == null else null
 	if pj != null and not pj.plain:
 		if mod_py:  # (a pylon's: the shot wire's src 3 / 4 (ProjectilePass._pk_of); under PINTLE AUTO a missile homes on the gun's mark, else on its lock, MissileLock)
-			projectiles().fire_gun(pj, 3 + i, start, v, aim, spread, speed, float(g["dmg"]), pellets, [_auto_tgt[i], Vector3.INF] if auto_s else _ml_shot)
+			projectiles().fire_gun(pj, 3 + i, start, v, aim, spread, speed, float(g["dmg"]), pellets, _auto_shot(_auto_tgt[i]) if auto_s else _ml_shot)
 		else:
 			projectiles().fire_gun(pj, i, start, v, aim, spread, speed, float(g["dmg"]), pellets, _ml_shot)
 	else:

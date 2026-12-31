@@ -7,7 +7,7 @@ const TsfOs := preload("res://scripts/tsf_os.gd")
 const W := 430.0
 const RANGES := [0, 150, 300, 450, 600, 1000]
 const MODE_CHIPS := [["auto", "FULL AUTO"], ["semi", "SEMI"], ["burst", "BURST"], ["follow", "AS HAND GUNS"]]
-const KIND_CHIPS := [["laser", "LASER"], ["grappler", "GRAPPLER"], ["tank", "TANK"], ["destroyer", "DESTROYER"]]
+const KIND_CHIPS := [["laser", "LASER"], ["grappler", "GRAPPLER"], ["tank", "TANK"], ["destroyer", "DESTROYER"], ["special", "BIG BETA"], ["warrior", "SOLDIER"]]
 
 var ed  # LoadoutEditor
 var _d := {}

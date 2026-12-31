@@ -1,5 +1,86 @@
 NEVER DIE IN VAIN: CHANGELOG
 
+0.8.1
+-----
+New
+- MAP IMPORT, in MODS and in the MISSION BUILDER's map list: turn a height picture into a map
+  for your missions. Set its heights, sea, forest and fields, click to place villages, small
+  towns, roads and the start, then restart. Each map is a mod of its own, and in co-op
+  everyone flying on it needs that mod.
+- It also saves any map's heights, towns and roads as files other programs can read, and opens
+  them again as a new map.
+- Custom missions give XP now. Win one and come back, and you earn what its grade gives, from
+  1 for D to 10 for S. You need the kills to match: 15 for D, 40 for C, 90 for B, 160 for A
+  and 240 for S. With fewer you get the XP of the grade you did reach.
+- MISSION BUILDER: events and objectives can tell when a Fort-Laser (BIG BETA) is killed, and
+  its marker follows it. It's still a prototype, not a finished enemy. Model by depibon.
+- MISSION BUILDER: SPEED for your trucks, tanks and other ground units, and for TSF FLIGHTS on
+  a patrol or an attack. RULES has WINGMEN'S SPEED, the fastest your AI wingmen cruise. In a
+  fight they still fly as fast as they need.
+- DISTRESS BEACONS: pilots in trouble are marked on your HUD, each with its own shape, colour,
+  arrow and sound. Pink for a TSF that's down, amber for an escape pod, yellow for a pilot on
+  foot. They come on by themselves. You can also switch your own on or off from the radio
+  wheel: 6, then + (6, then 3 in the pod).
+- SETTINGS > HUD & CAMERA > DISTRESS BEACONS: STANDARD, BOLD (much bigger, with names) or OFF.
+- Pilots on foot can be picked up now. Get low and slow beside them and hold I, and your TSF
+  carries them home in its hand, like a pod. AI wingmen do it too, for you as well.
+- AUTO TERRAIN FOLLOW, in SETTINGS > GAMEPLAY > FLYING. Turn it off and switching between NOE
+  and jump mode no longer turns terrain follow on by itself. X still does.
+
+Changes
+- Fort-class and Fort-Laser: missile, rocket and shell blasts do far less damage to their legs.
+  One heavy rocket used to take every leg off. A hit on a knee still takes that leg, and about
+  seven heavy rockets on the body kill one. The Fort-Laser's eyes resist blasts the same way.
+- Their legs are a harder target for guns: the hitboxes are slimmer, close to what you see.
+- PINTLE AUTO now fires on every kind of BETA: Soldier-class, Heavy Laser-class, Fort-class,
+  Fort-Laser, the Reaver and big BETA from mods too. Soldier-class come last. The pylon console
+  and its settings page can pick SOLDIER and BIG BETA. If you had already told a pylon which
+  BETA to target, add the new ones there.
+- Custom missions: trucks drive at up to 108 km/h on roads, jeeps 120 and rocket launchers 90.
+  They slow down for bends and off the road. They used to do about 50 to 70 everywhere.
+- A pilot who has ejected or is on foot stands out in the flight list: their whole row changes
+  colour, says EJECTED or ON FOOT, and flashes for a few seconds.
+- The W.E.E.V. scooter is faster: 83 km/h, enough to keep pace with Tank-class, and 137 on
+  boost, enough to outrun them. It was 65 and 112.
+- Co-op in the base: the hosting status box starts minimised, and the R&D box stays top right
+  with the other boxes below it. By Moistbobo.
+- Your TSF: a damaged leg leaks propellant at half the rate, and slower still as the tanks empty.
+
+Performance
+- Allied TSFs further than about 100 m away take less CPU time, most of all in big flights.
+  Zooming in on one brings its full animation back.
+
+Fixes
+- The BETA no longer vanish from the radar and the map after you turn on FSR 2 or TAA in a
+  mission.
+- Missile launchers from Xinba's mod no longer turn white with STRIPES, DIGITAL or SPLINTER
+  camo. They take your main colour.
+- Jump units seen from a distance, as in the hangar, no longer stick straight out behind the
+  TSF.
+- The HARD DASH key can no longer stay stuck on after you let go, which made W, A, S and D dash
+  and burn propellant.
+- Switching quickly between NOE and jump mode with no propellant no longer speeds you up. NOE
+  and HAF don't start on an empty tank.
+- MISSION BUILDER: it could freeze and crash while you edited a mission, and unsaved work was
+  lost. Fixed by Moistbobo.
+- The lobby music no longer plays for a moment while the base loads when your music is set to
+  MY MUSIC or OFF. Fixed by Moistbobo.
+- CLOTHING STUDIO: props sit in the pilot's hand at the size the base shows, and PROP HAND
+  works. Fixed by sum117.
+- Callsigns are no longer translated by mistake, and Japanese subtitles show the right text.
+  Fixed by Moistbobo.
+- Xinba's 120 mm support gun on a pylon no longer fills the log with errors, and shows its
+  own colours.
+- If Xinba's own 4.1.7 mod is still started by override.cfg beside NDIV.exe, the built-in
+  copy now stays off, so the two no longer run together. To use the built-in one, delete
+  override.cfg.
+- If override.cfg starts a mod in place of part of the game and the mod's files are gone, the
+  game now says so and closes. Before, it crashed at every start without a message.
+- Crash reports and player notes now keep the first errors and the reason the graphics card
+  dropped out, so these crashes are easier to trace.
+- With Xinba's mod on, the dark anti-laser clouds are no longer cut off flat at the top and
+  bottom. It showed most in the orbital drop.
+
 0.8.0
 -----
 New

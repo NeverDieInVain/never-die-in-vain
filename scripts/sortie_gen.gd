@@ -78,6 +78,8 @@ static func compiled(template: Dictionary) -> Dictionary:
 			r["intel"] = String(gi["intel"])  # (travels in the prime with the rest: every machine briefs the same estimate)
 			r["grade_roll"] = {"score": gi["score"], "notes": gi["notes"]}
 		r["map"] = mp  # (the pick, "" = RANDOM: the clients' board shows the leader's, read-only)
+		if MapImport.is_map(String(r.get("zone", ""))):
+			r["own_map"] = MapImport.wire(String(r["zone"]))
 		rolls[id] = r
 	var fl := Radio.flight_for(template, id)
 	var key := str(r) + "|" + fl
@@ -157,6 +159,9 @@ static func roll_issue(id: String, r: Dictionary) -> String:
 			return "\"%s\" isn't text" % k
 	if String(r["mission"]) != id:
 		return "it's another mission's"
+	var own := MapImport.wire_issue(String(r["zone"]), r.get("own_map"))  # (first: a guest without the map hasn't its mission either)
+	if own != "":
+		return own
 	var t := _json("res://data/missions/%s.json" % id) if Net.safe_mission_id(id) else {}
 	if not is_template(t):
 		return "%s has no rolls" % id

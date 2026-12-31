@@ -137,7 +137,7 @@ static func _humans(m) -> Array:
 
 
 static func _wants_one(m, p) -> bool:
-	if not p.alive or p.phase != "foot" or p.scooter != null or _t < float(_cool.get(int(p.slot), 0.0)) or _flat(p.pos, home) < HOME_R or m.training != null:
+	if not p.alive or p.phase != "foot" or p.scooter != null or p.carried_by != null or p.pod_saved or _t < float(_cool.get(int(p.slot), 0.0)) or _flat(p.pos, home) < HOME_R or m.training != null:
 		return false
 	if p is PilotMech:
 		return not p.dismounted and p.ride_unit < 0 and not m.embark.busy()
@@ -209,7 +209,7 @@ static func _begin(m, al, p, u) -> void:
 static func _step(m, al, k: int, j: Dictionary, dt: float) -> void:
 	var p = j["p"]
 	var u = j["u"]
-	if not is_instance_valid(p) or not p.alive or p.phase != "foot" or p.scooter != null:
+	if not is_instance_valid(p) or not p.alive or p.phase != "foot" or p.scooter != null or p.carried_by != null:
 		_end(m, k, j, S_NONE, true, "its passenger's gone")
 	elif not u.alive:
 		_end(m, k, j, S_THROWN if j["stage"] == S_RIDE else S_NONE, false, "the vehicle's knocked out")

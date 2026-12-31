@@ -46,7 +46,7 @@ func _run():
 		["pylon range 9000", {"sides": [0, 1, 2, 3], "range": 0}], ["pylon range 10", {"sides": [0, 1, 2, 3], "range": 50}], ["max range 400", {"sides": [0, 1, 2, 3], "range": 400}],
 		["pylon R target tanks", {"sides": [1, 3], "targets": ["tank"]}], ["target lasers and tanks", {"sides": [0, 1, 2, 3], "targets": ["laser", "tank"]}],
 		["target only tank class", {"sides": [0, 1, 2, 3], "targets": ["tank"]}], ["pylon target all", {"sides": [0, 1, 2, 3], "targets": []}], ["shoot everything", {"sides": [0, 1, 2, 3], "targets": []}],
-		["ignore destroyers", {"sides": [0, 1, 2, 3], "targets": ["laser", "grappler", "tank"]}], ["target all but tanks", {"sides": [0, 1, 2, 3], "targets": ["laser", "grappler", "destroyer"]}],
+		["ignore destroyers", {"sides": [0, 1, 2, 3], "targets": ["laser", "grappler", "tank", "special", "warrior"]}], ["target all but tanks", {"sides": [0, 1, 2, 3], "targets": ["laser", "grappler", "destroyer", "special", "warrior"]}],
 		["fire on tanks", {"sides": [0, 1, 2, 3], "targets": ["tank"]}],
 		["pylon lr burst range 300 target tanks", {"sides": [0, 1, 2, 3], "mode": "burst", "range": 300, "targets": ["tank"]}],
 		["pylon auto on", {"sides": [0, 1, 2, 3], "autofire": "on"}], ["autofire off", {"sides": [0, 1, 2, 3], "autofire": "off"}], ["turn auto fire on", {"sides": [0, 1, 2, 3], "autofire": "on"}],
@@ -61,9 +61,10 @@ func _run():
 		["prioritise grapplers over tanks", {"sides": [0, 1, 2, 3], "first": ["grappler", "tank"]}], ["pylon priority off", {"sides": [0, 1, 2, 3], "first": []}], ["reset pylon priority", {"sides": [0, 1, 2, 3], "first": []}],
 		["pylon target tanks grapplers priority grapplers", {"sides": [0, 1, 2, 3], "targets": ["grappler", "tank"], "first": ["grappler"]}],
 		["pylon 120mm grapplers", {"sides": [0, 1, 2, 3], "big": ["grappler"]}], ["120mm target grapplers", {"sides": [0, 1, 2, 3], "big": ["grappler"]}], ["use the 120 mm on grapplers and destroyers", {"sides": [0, 1, 2, 3], "big": ["grappler", "destroyer"]}],
-		["pylon 1 120mm all", {"sides": [0], "big": ["laser", "grappler", "tank", "destroyer"]}], ["pylon 120mm off", {"sides": [0, 1, 2, 3], "big": []}], ["pylon 36mm only", {"sides": [0, 1, 2, 3], "big": []}],
-		["pylon 120mm", {"sides": [0, 1, 2, 3], "big": ["laser", "grappler", "tank", "destroyer"]}], ["pylon lr 120mm on", {"sides": [0, 1, 2, 3], "big": ["laser", "grappler", "tank", "destroyer"]}], ["autofire 120mm on", {"sides": [0, 1, 2, 3], "big": ["laser", "grappler", "tank", "destroyer"]}], ["pylon 120mm on grapplers", {"sides": [0, 1, 2, 3], "big": ["grappler"]}],
-		["pylon 120mm except tanks", {"sides": [0, 1, 2, 3], "big": ["laser", "grappler", "destroyer"]}], ["autofire 120mm off", {"sides": [0, 1, 2, 3], "big": []}],
+		["pylon 1 120mm all", {"sides": [0], "big": ["laser", "grappler", "tank", "destroyer", "special", "warrior"]}], ["pylon 120mm off", {"sides": [0, 1, 2, 3], "big": []}], ["pylon 36mm only", {"sides": [0, 1, 2, 3], "big": []}],
+		["target soldiers", {"sides": [0, 1, 2, 3], "targets": ["warrior"]}], ["target big beta", {"sides": [0, 1, 2, 3], "targets": ["special"]}], ["ignore forts", {"sides": [0, 1, 2, 3], "targets": ["laser", "grappler", "tank", "destroyer", "warrior"]}],
+			["pylon 120mm", {"sides": [0, 1, 2, 3], "big": ["laser", "grappler", "tank", "destroyer", "special", "warrior"]}], ["pylon lr 120mm on", {"sides": [0, 1, 2, 3], "big": ["laser", "grappler", "tank", "destroyer", "special", "warrior"]}], ["autofire 120mm on", {"sides": [0, 1, 2, 3], "big": ["laser", "grappler", "tank", "destroyer", "special", "warrior"]}], ["pylon 120mm on grapplers", {"sides": [0, 1, 2, 3], "big": ["grappler"]}],
+		["pylon 120mm except tanks", {"sides": [0, 1, 2, 3], "big": ["laser", "grappler", "destroyer", "special", "warrior"]}], ["autofire 120mm off", {"sides": [0, 1, 2, 3], "big": []}],
 		["pylon lr burst target tanks grapplers priority grapplers 120mm grapplers range 400", {"sides": [0, 1, 2, 3], "mode": "burst", "range": 400, "targets": ["grappler", "tank"], "first": ["grappler"], "big": ["grappler"]}],
 	]:
 		ck(c[0], _sorted(os.parse_pylon(c[0])), _sorted(c[1]))
@@ -121,8 +122,8 @@ func _run():
 	ck("start pylons saved at once", os.saved()["sys"]["out"], "")
 	os.apply_sys(os.sys_default())
 	# lines it must not guess at: an answer, nothing changed
-	for l in ["pylon auto", "burst", "pylon", "pylon lr", "pylon burst semi", "pylon range", "pylon target", "target soldiers", "pylon flibber", "pylon range 0", "pylon firemode",
-			"range 300 400", "pylon priority", "pylon target tanks 120", "pylon priority not tanks", "pylon 120mm 36mm", "pylon 3 semi", "ignore tanks lasers grapplers destroyers", "off", "on"]:
+	for l in ["pylon auto", "burst", "pylon", "pylon lr", "pylon burst semi", "pylon range", "pylon target", "pylon flibber", "pylon range 0", "pylon firemode",
+			"range 300 400", "pylon priority", "pylon target tanks 120", "pylon priority not tanks", "pylon 120mm 36mm", "pylon 3 semi", "ignore tanks lasers grapplers destroyers soldiers specials", "off", "on"]:
 		ck("error: " + l, l == "pylon 3 semi" or os.parse_pylon(l).has("error"), true)
 		var was := str(os.cur)
 		ck("answers: " + l, (os.run(l, null)["lines"] as Array).size() > 0, true)

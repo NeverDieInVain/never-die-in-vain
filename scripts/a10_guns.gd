@@ -408,7 +408,7 @@ func _lay(gun: Node3D, ready: bool, i: int) -> void:
 # all take their time, from the same drums.
 const AUTO_TRAV := 30.0  # deg either way, ahead (data/allies.json "a10": "traverse")
 const AUTO_UP := 25.0  # deg up, ahead (its "gun_max")
-const AUTO_BIG := ["grappler", "destroyer", "laser"]  # (the AI's heavy kinds: Allies._sc_heavy)
+const AUTO_BIG := ["grappler", "destroyer", "laser", "heavy_laser", "fort", "reaver", "big"]  # (the AI's heavy kinds: Allies._sc_heavy)
 const AUTO_EYE := 17.0  # m up the hull: the rotaries' trunnions (its "turret_at"), where the clear line starts
 var auto_pt: Array[Vector3] = [Vector3.INF, Vector3.INF]  # each rotary's mark (absolute); INF: none
 var rear := [false, false]  # each rotary's mark is behind it: swung over

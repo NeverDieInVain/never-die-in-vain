@@ -1202,6 +1202,12 @@ func _update_out(dt: float) -> void:
 	if _hulk_v != Vector3.INF:
 		_hulk_fall(dt)
 	var ground := Terrain.decked(pos, Terrain.height(pos.x, pos.z))
+	if phase == "foot" and (pod_saved or carried_by != null):
+		if pod_saved:
+			vel = Vector3.ZERO
+		agl = pos.y - EjectPod._floor(pos)
+		position = pos
+		return  # (in a hand, or set down safe: they stay put)
 	if phase == "pod" and (pod_saved or carried_by != null):
 		if _pod != null and is_instance_valid(_pod):
 			(_pod as EjectPod).landed = pod_saved  # (in a hand: off its airbags; set down: on them)

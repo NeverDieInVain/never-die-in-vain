@@ -542,15 +542,21 @@ func models(host,stage)->void:
 
 # The native untextured gun loader copies the surfaces, but overrides all
 # of them with material 0. Only restore this gun's two dedicated meshes.
+const SUPPORT_SCN:="res://xinba/assets/mods/ndiv_amws120/amws120.scn"
 var _support_src:Mesh
+var _support_none:=false
 func _support_finish(mi:MeshInstance3D)->void:
 	if not is_instance_valid(mi) or not mi.mesh or mi.material_override==null:return
 	var wm=load("res://scripts/weapon_meshes.gd")
 	if not wm.known("amws120"):return
 	if mi.mesh!=wm.mesh("amws120",false,false) and mi.mesh!=wm.mesh("amws120",false,true):return
 	if not _support_src:
-		var scene=load("res://assets/mods/ndiv_amws120/amws120.glb")
-		if not scene is PackedScene:return
+		if _support_none:return
+		# (this copy has it as a .scn under xinba/: the mod's own .glb path failed again every frame, NDIV-AB)
+		var scene=load(SUPPORT_SCN) if ResourceLoader.exists(SUPPORT_SCN) else null
+		if not scene is PackedScene:
+			_support_none=true
+			return
 		var root:Node=scene.instantiate()
 		var parts:=root.find_children("*","MeshInstance3D",true,false)
 		if not parts.is_empty():_support_src=parts[0].mesh

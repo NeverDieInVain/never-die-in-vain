@@ -133,6 +133,7 @@ func _load_lines() -> void:
 			CAST[sid] = {"name": String(sp.get("name", sid)), "col": Color.html(String(sp.get("col", "#b8e04a"))), "portrait": String(sp["portrait"])}
 		if sp.has("mic"):
 			MIC[sid] = mic_bus(float(sp["mic"]))
+	_flight_name_lines.clear()
 	CS = data.get("callsigns", {})
 	_wing_id = String(CS.get("player_wing", "ZERO"))
 	var mpath := "res://data/missions/%s.json" % Game.mission_id
@@ -168,6 +169,8 @@ func _load_lines() -> void:
 				lines[id] = (lines[id] as Dictionary).merged(fc[id], true)
 	for id in lines:
 		var l: Dictionary = lines[id]
+		if sortie_flight and _wing_id != "TAKA" and bool(l.get("flight_name", true)) and (String(l.get("en", "")).contains("Taka") or String(l.get("ja", "")).contains("タカ")):
+			_flight_name_lines[id] = true
 		if l.has("to"):
 			CALLS[id] = l
 		var text := "%s\n%s" % [l["ja"], l["en"]]
@@ -615,7 +618,7 @@ func say(id: String, speaker: String, text: String, urgent := false, story := fa
 		if _rlog:
 			LogBatch.out("RADIOLOG %.2f CEILCALL %d/%d %s (%s)" % [t, ceil_calls, CEIL_CALLS_MAX, id, speaker])
 	PilotRadio.heard(text)  # (the generated pilots never echo it: "Thanks... I owe you one!" after the player's)
-	var line := [id, speaker, Game.subtitle(text), t, story, stream, urgent]
+	var line := [id, speaker, _subtitle(vid if vid != "" else id, text), t, story, stream, urgent]
 	if vid != "":
 		line.append(vid)  # (line[7]: the take to play, _stream_of)
 	var tr := tier(id)
@@ -915,7 +918,7 @@ func step_on(id: String) -> void:
 			stream = g[0]
 			text = g[1]
 	PilotRadio.heard(text)
-	var line := [id, e[0], Game.subtitle(text), t, false, stream, false]
+	var line := [id, e[0], _subtitle(id, text), t, false, stream, false]
 	if current.is_empty():
 		queue.push_front(line)
 		return
@@ -1553,6 +1556,7 @@ func _end() -> void:
 ## data/radio_lines.json "callsigns": wings, names, templates, intensity tags.
 var CS := {}
 var CALLS := {}  # id -> line data, for lines with a "to" field
+var _flight_name_lines := {}  # ids of lines whose "Taka" means the player's flight (flight-name sorties only)
 var _wing_id := "ZERO"
 var _clips := {}  # path -> AudioStreamWAV or null (loaded once, before the mission starts)
 var _built := {}  # "id|to" -> [AudioStreamWAV or null, bilingual text]
@@ -1628,6 +1632,19 @@ static func flight_of(mission_id: String) -> String:
 ## "Taka" (a wings key's English name).
 static func flight_en(wid: String) -> String:
 	return String(callsigns().get("wings", {}).get(wid, {}).get("en", wid.capitalize()))
+
+
+## The subtitle for a line, with the picked flight's name where "Taka" meant the player's flight.
+## (Translated before the swap: the English source and the PO have Taka; audio keeps its recorded take
+## where no modular call exists for the picked flight; lines with "flight_name": false stay as written.)
+func _subtitle(id: String, text: String) -> String:
+	var out := Game.subtitle(text)
+	if not _flight_name_lines.has(id):
+		return out
+	var w: Dictionary = CS.get("wings", {}).get(_wing_id, {})
+	var en := String(w.get("en", _wing_id.capitalize()))
+	var ja := String(w.get("ja", en))
+	return out.replace("Taka", en).replace("TAKA", en.to_upper()).replace("タカ", ja)
 
 
 var sortie_flight := false  # this mission flies a FLIGHT CALLSIGN picked on the board (a sortie), not a story's own

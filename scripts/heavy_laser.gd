@@ -142,6 +142,10 @@ var _log := false
 var t := 0.0
 var idx := 0  # its place in `all` (the same on every machine: the mission's order)
 var _sword_t := -10.0
+const HITS_LOG_S := 3.0
+var _hits_t := -100.0  # (this pilot's hits on the log: once in HITS_LOG_S at most, _log_hits)
+var _hits := {"hide": Vector2.ZERO, "eye": Vector2.ZERO}  # part -> (hits, damage) since the last line
+var _hits_new := false
 var _my_hit_t := -100.0  # (this machine's pilot's last hit on it: the AWARDS' credit for its death, scripts/awards.gd)
 
 
@@ -665,6 +669,8 @@ func _process_body(dt: float) -> void:
 	t += dt
 	st += dt
 	cool -= dt
+	if _hits_new and t - _hits_t >= HITS_LOG_S:
+		_log_hits()
 	_hurt = move_toward(_hurt, 0.0, dt * 4.0)
 	_mat.set_shader_parameter("hurt", _hurt)
 	_idle_u += dt / float(_len.get("idle", 4.0))
@@ -914,10 +920,28 @@ func hit(what: String, dmg: float, at: Vector3, dir: Vector3, mine := true) -> v
 				m.sfx.play("flesh_hit", -9.0, 0.08, at.distance_to(m.player.pos), 0.45)
 	elif Game.gore and randf() < (0.6 if what == "eye" else 0.3):
 		Game.gore.burst(at - dir * 1.5, 0.9 if what == "eye" else 0.6, Color(0.55, 0.85, 0.2) if what == "eye" else Color(0.5, 0.08, 0.06), 4, false)
+	var hp0 := hp
 	if authority():
 		_take(d, false)
+		d = hp0 - hp  # (what the armour let through)
 	elif mine:
 		Net.send_fx("hlhit", Vector3(idx, d, 0), at)  # (the host's to apply)
+	if mine:
+		_hits[what] += Vector2(1.0, d)
+		_hits_new = true
+
+
+## This pilot's hits since the last line (a player called it invincible, and the log couldn't show whether they hit it).
+func _log_hits() -> void:
+	_hits_t = t
+	_hits_new = false
+	var said := PackedStringArray()
+	for part in _hits:
+		if _hits[part].x > 0.0:
+			said.append("%s x%d, %.1f damage" % [part, int(_hits[part].x), _hits[part].y])
+			_hits[part] = Vector2.ZERO
+	LogBatch.out("HEAVY LASER %d hit by this pilot: %s, HP %s" % [idx, ", ".join(said),
+		"%.0f of %.0f" % [maxf(hp, 0.0), BODY_HP] if authority() else "kept by the host"])
 
 
 ## Damage counted (the host's): dead at 0 (kill: a cut through the eye).

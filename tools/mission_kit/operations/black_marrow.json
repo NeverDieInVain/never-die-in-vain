@@ -5,10 +5,22 @@
 		"deploy"
 	],
 	"changes": {
+		"forts": [
+			true,
+			false
+		],
+		"heavy_lasers": [
+			true,
+			false
+		],
 		"kill_goal": {
 			"max": 99,
 			"min": 1
 		},
+		"lasers": [
+			true,
+			false
+		],
 		"pvp": [
 			"teams",
 			"ffa"
@@ -54,7 +66,11 @@
 			"dusk",
 			"dusk_rain",
 			"fog"
-		]
+		],
+		"wing_speed": {
+			"max": 200,
+			"min": 60
+		}
 	},
 	"fight_beat": "deploy",
 	"flight_start": [

@@ -332,7 +332,9 @@ func _pod_reach(i: int, inv: Transform3D) -> bool:
 	_to = inv * (PodCarry.hand_pos(player, i) - Game.origin)
 	_to_abs = PodCarry.hand_pos(player, i)
 	phase = "miss"
-	cqb._say(("POD IN HAND - TAKE IT HOME" if Net.is_host() else "REACHING FOR THE POD") + ("   (RIGHT HAND)" if i == 1 else ""))  # (a guest: PodCarry.on_fx says when the host has said yes)
+	var ld = PodPickup._load(player)
+	var foot: bool = ld != null and String(ld.phase) == "foot"
+	cqb._say((("PILOT IN HAND - TAKE THEM HOME" if foot else "POD IN HAND - TAKE IT HOME") if Net.is_host() else "REACHING") + ("   (RIGHT HAND)" if i == 1 else ""))  # (a guest: PodCarry.on_fx says when the host has said yes)
 	if main_cockpit() != null:
 		main_cockpit().gesture("holster")  # (the hand's switch: the cockpit gesture for every action)
 	return true

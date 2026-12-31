@@ -287,7 +287,7 @@ func _big(t: float) -> void:
 		var near := 700.0
 		for p in places:
 			var d := Vector2(b.pos.x, b.pos.z).distance_to(places[p]["at"])
-			if String(places[p]["kind"]) == kind and d < near:
+			if String(places[p]["kind"]) == ("big" if b.has_meta("big_beta") else kind) and d < near:
 				near = d
 				id = p
 		_bodies[b.get_instance_id()] = [id, kind, false]

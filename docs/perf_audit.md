@@ -3486,3 +3486,42 @@ Checked byte for byte: every surface of ten machines in two paints, 417 LODs, 1,
 **What's left in a load:** the script graph itself compiles once a launch (~4 s here with the profiler on), zone_trees' cached path
 (1.1-1.6 s: ground_kind, _add_tree_solid), zone_props._free (0.6-0.9), Vat.fetch (0.5-0.8), CityBuild (~1.0). VOX_ALBEDO
 (voxel_tunnels.gd, 16 MB) is still preloaded on every map: its files were being worked on.
+
+## 0.8.1: what an AI TSF costs now, the far pose and the third tick (2026-12-30, both ON from 0.8.1; `--far-pose=0 --ai-third=0`: as before)
+
+**The released 0.8.0** (headless, tsff_<n>): 15 AI TSFs add ~4.4 ms a frame, ~0.3 ms each (0.76 in December's profile): the AI's
+update 2.7, the animation 1.1. 27 add ~7.2. Moving a machine is only ~3 us; the update is spread thin over script, no part over a fifth.
+
+**THE FAR POSE** (`--far-pose=1`, scripts/far_pose.gd): under 186 px on screen (~100 m at 1440p; the zoom brings the full pose back) a
+TSF is posed from a table of the real animation, the aim live. ~90 us a pose against ~250; the crude pose it replaces is hardly cheaper
+than the full one. 72-81% of what asks can use it (no table for a sword out, a shield, a slide, a reload, a lost part).
+**THE THIRD TICK** (`--ai-third=100`): an AI TSF past 100 m that updates every 2nd tick takes every 3rd, its turn carried on between.
+Not with the half-rate AI on (every 4th tick would cost it rounds). From 250 m it did nothing here: the fight is nearer than that.
+Another machine's footprints are looked for every 6 ticks (`--prints-slow=0`: as before): too small to see in the totals.
+
+Old and new at once, ms a frame, a busy PC (only the differences count):
+
+| TSFs | trials | animation | AI update | process + physics |
+|---|---|---|---|---|
+| 15 | far pose + third tick from 250 m | 2.01 -> 1.66 | 3.56 -> 3.51 | 14.52 -> 14.08 |
+| 15 | far pose + third tick from 100 m | 1.85 -> 1.30 | 3.12 -> 2.68 | 12.47 -> 11.41 |
+| 27 | far pose | 2.82 -> 2.02 | 5.57 -> 5.47 | 17.88 -> 17.08 |
+
+**The tables** (done later the same day): made in the mission's load for every machine flying (main_prof.gd _warm_swords -> FarPose.warm),
+~0.4 s a machine shape and gun fit the first time after an update, ~9 ms from the build cache after. A machine that comes in later has
+its own made 1 ms a frame (the longest slice seen 4 ms, its machine built in one frame of ~9 ms), on the full pose until then.
+
+**The fight's outcome** (tools/perf/fight_ab.py, old and new at once, 45 s fights of mortal AI pilots, 116 fights, no script errors):
+
+| fights | trials | lost | kills a pilot | rounds a second |
+|---|---|---|---|---|
+| 32 of 12 pilots, every class, half under a Laser-class | both | 4 of 192 -> 0 of 192 | 44.5 -> 45.0 | 18.7 -> 18.5 |
+| 28 of 4 ROOKIE / PILOT against ~600 BETA | both | 7 of 56 -> 2 of 56 | 51.5 -> 52.0 | 17.8 -> 17.9 |
+| 56 of the same | third tick only | 8 of 112 -> 8 of 112 | 53.4 -> 49.3 (p 0.06) | 18.5 -> 18.3 |
+
+No difference shown. The first two rows' fewer losses (p 0.02 together) didn't come back in a fresh set, all told 19 -> 10 of 360 (p 0.13);
+the last row's kills are the one to watch. Pilots were on every 3rd tick 57-71% of the time.
+
+**Still open**: neither is flown by a person, and the diagonal walk is the loosest match.
+Tools: tools/far_pose_check.tscn (time and joints, move by move), tools/far_pose_clip.tscn (the clip, recordings/perf/far_pose_now_vs_baked.mp4),
+tools/perf/fight_ab.py (fights, old against new).

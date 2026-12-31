@@ -1,7 +1,7 @@
 class_name SeawallSite
 extends Node3D
 ## THE SEAWALL's wall on the map (docs/missions/seawall_design.md): on a zone with a "wall" feature (data/zones/seawall.json,
-## raised in the heights by tools/zone_builder.gd _f_wall), its kit (tools/blender/seawall_kit.py: 100 m pieces, the
+## raised in the heights by scripts/zone_builder.gd _f_wall), its kit (tools/blender/seawall_kit.py: 100 m pieces, the
 ## walkway 66 m up, textured concrete) lined along the wall's line, each piece stretched to fit (<= 100 m), its sea face
 ## toward the feature's "sea" point.
 ##

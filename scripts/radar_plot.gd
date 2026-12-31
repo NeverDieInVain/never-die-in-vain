@@ -50,6 +50,11 @@ var mm_mass := MultiMesh.new()
 var mm_dots := MultiMesh.new()
 var _mbuf := PackedFloat32Array()
 var _dbuf := PackedFloat32Array()
+## FSR 2 / TAA is on (main._apply_quality). The engine then swaps a MultiMesh's buffer for one twice the size at the first send and
+## leaves its 2D drawing on the old one: no BETA on the radar or the map for the rest of the mission (NDIV-9T). Later sends go to the
+## buffer's two halves in turn, and 2D only ever draws the first. So with it on every rebuild starts from a new buffer (_send).
+static var motion := false
+var _doubled := true  # the buffers may still be the double ones: one more new pair once it's off
 const STRIDE := 12  # floats an instance: a 2D transform (8) and the custom data (4)
 ## Each formation's extent this rebuild (the tactical map's herd outlines): the union of its live
 ## chunks' rects in world x, z (size 0 = nothing live). Only kept while `want_extents` (the map is up).
@@ -184,12 +189,22 @@ func update(dt: float, centre: Vector3) -> void:
 	_tunnels(centre)
 	if _stress:
 		_stress_fill(centre)
+	_send()
+	rev += 1
+	prof_us = Time.get_ticks_usec() - t0
+
+
+func _send() -> void:
+	if motion or _doubled:
+		_doubled = motion
+		mm_mass.instance_count = 0  # (the same count again would be ignored)
+		mm_mass.instance_count = MAX_MASS
+		mm_dots.instance_count = 0
+		mm_dots.instance_count = MAX_DOTS
 	mm_mass.buffer = _mbuf
 	mm_mass.visible_instance_count = mass_n
 	mm_dots.buffer = _dbuf
 	mm_dots.visible_instance_count = dot_n
-	rev += 1
-	prof_us = Time.get_ticks_usec() - t0
 
 
 ## A Hive's own BETA (TunnelSwarm: not the surface's store): those on the pilot's level, not the passages over and under.

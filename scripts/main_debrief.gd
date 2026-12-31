@@ -515,6 +515,11 @@ var _xp_said := false
 func _class_promotions(rows: Array) -> void:
 	hud.promotions.clear()
 	var letter := class_letter()
+	if _custom_up != "":
+		hud.promotions[Net.my_slot] = _custom_up  # (a MISSION BUILDER mission's: _custom_xp has credited it)
+		if not _custom_fanfare:
+			_custom_fanfare = true  # (once: a client can be sent the rows again)
+			_promotion_fanfare()
 	if letter == "" or hud.grade.is_empty() or Misconduct.CAUSE in rows.map(func(r): return String(r[7])):
 		return
 	var ok := bool(hud.grade.get("completed", false))
@@ -541,7 +546,12 @@ func _class_promotions(rows: Array) -> void:
 	LogBatch.out("PILOTRANKS debrief %s (%s grade, %s): %s" % [_story_id(), letter, String(hud.grade.get("id", "")),
 		", ".join(rows.map(func(r): return "%d %s%s" % [int(r[0]), PilotRanks.slot_class(int(r[0]), hud._pilot_label(int(r[0]))),
 			(" -> PROMOTED " + String(hud.promotions[int(r[0])])) if hud.promotions.has(int(r[0])) else ""]))])
-	if not hud.promotions.is_empty() and sfx != null:
+	if not hud.promotions.is_empty():
+		_promotion_fanfare()
+
+
+func _promotion_fanfare() -> void:
+	if sfx != null:
 		var st := load("res://audio/sfx/promotion_fanfare.wav") as AudioStream
 		if st != null:
 			var ap := AudioStreamPlayer.new()
@@ -575,7 +585,8 @@ func _award_rewards() -> void:
 
 ## A MISSION BUILDER mission's rewards (the Developer 2026-12-22: "can you allow rewards for custom missions, could be exploited with
 ## cheap easy missions but eh", "so commisary credits and cards"): credits by your own kills (SortiePayout.compute_custom) and
-## the drops of its DIFFICULTY for a win, flown alone or with the wing. No medals, XP, research or fates: off the record still.
+## the drops of its DIFFICULTY for a win, flown alone or with the wing. XP since 2026-12-30 (_custom_xp). No medals, research or
+## fates: off the record still.
 ## WATCH pays nothing: the test pilot flew it (online too: scripts/watch_along.gd).
 func _custom_rewards() -> void:
 	if bool((mission_data["sortie_roll"]["variant"] as Dictionary).get("watch", false)) or free_cam.along:
@@ -593,7 +604,33 @@ func _custom_rewards() -> void:
 	if JoinRun.guest_live != null and JoinRun.guest_live.arrived_t > mission_t * 0.5:
 		LogBatch.out("REWARDS joined at %.0f s of %.0f: under half the operation flown, no drops" % [JoinRun.guest_live.arrived_t, mission_t])
 		return
+	_custom_xp(kills)
 	_drops(String(mission_data.get("sortie_tier", "")), false)
+
+
+## A MISSION BUILDER mission's XP (the Developer 2026-12-30: "also enable XP for custom missions for 0.8.1"): your own pilot's, for a
+## win you came back from, by the mission's grade and your kills (PilotRanks.custom_letter). Written now, as the credits are: the
+## way home from one keeps nothing.
+var _custom_up := ""
+var _custom_fanfare := false
+func _custom_xp(kills: int) -> void:
+	if not bool(hud.grade.get("completed", false)) or not Pilots.persona.is_empty() or not Pilots.has_pilot() or Pilots.is_stand_in():
+		return
+	if not hud.results.any(func(r): return int(r[0]) == Net.my_slot and bool(r[2])):
+		return
+	var grade := PilotRanks.letter_for(_story_id(), mission_data)
+	var tsf := int((Game.stats.get(Net.my_slot, {}) as Dictionary).get("tsf", 0))
+	var letter := PilotRanks.custom_letter(grade, kills, tsf)
+	if letter == "":
+		LogBatch.out("PILOTRANKS custom mission: no XP (%d kills, %d TSFs, %s grade)" % [kills, tsf, grade])
+		return
+	_custom_up = PilotRanks.credit_custom(Pilots.me, letter)
+	if _custom_up != "":
+		Cosmetics.apply_to_me()  # (the new class's suit, as Pilots.finish_mission)
+	Pilots.save_pilot()
+	hud.class_after = Pilots.me.duplicate(true)
+	hud.debrief_lines.append(["+%d XP    %s" % [PilotRanks.xp_of(letter), PilotRanks.progress_shown(Pilots.me)], Color(0.6, 0.85, 1.0)])
+	LogBatch.out("PILOTRANKS custom mission: +%d XP (%s of %s, %d kills, %d TSFs)%s" % [PilotRanks.xp_of(letter), letter, grade, kills, tsf, " PROMOTED " + _custom_up if _custom_up != "" else ""])
 
 
 ## The drops of a mission of this DIFFICULTY, shown over the debrief.

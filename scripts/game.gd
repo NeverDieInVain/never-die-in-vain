@@ -825,6 +825,8 @@ var pilot_comms := CommsMode.OFF:
 			return
 		pilot_comms = value
 		pilot_comms_changed.emit()
+var distress_mode := 1  # SETTINGS > HUD & CAMERA > DISTRESS BEACONS: 0 OFF, 1 STANDARD, 2 BOLD (scripts/distress.gd)
+const DISTRESS_NAMES := ["OFF", "STANDARD", "BOLD"]
 var squad_bold := false  # SETTINGS > HUD & CAMERA > SQUADMATE MARKERS: BOLD (Hud._wing_marks, the radar)
 var death_scenes := true
 var pod_own_hand := false  # SETTINGS > GAMEPLAY > DEATH: the sidearm in the pod may be turned on yourself (PodPistol). Off: opt in
@@ -882,6 +884,10 @@ var aero_trial := false
 ## FLIGHT PATH MARKER (0.7.10, the same proposal): the HUD's mark for where the TSF is actually going (Hud._fp_marker). On by
 ## default. Saved as [display] fp_marker; --fp-marker=on|off for a run, not saved.
 var fp_marker := true
+## AUTO TERRAIN FOLLOW (a player 2026-12-30: "Option to permanently disable automatic terrain follow when switching modes ... more often then
+## not the terrain assist can get people killed"; the Developer 2026-12-31). ON (the default): as ever. OFF: Ctrl into NOE or out of it into
+## jump mode starts with it off, till X. Saved as [gameplay] auto_assist; --auto-assist=on|off for a run, not saved.
+var auto_assist := true
 ## COLLISION WARNING (0.7.10, a player's suggestion; CollisionWarn): the flight path marker turns red with COLLISION when the
 ## course will hit something big within about 2 s, an arrow to it off the screen, one tone each new threat. On by default.
 ## Saved as [display] col_warn; --col-warn=on|off for a run, not saved.
@@ -954,6 +960,7 @@ func load_settings() -> void:
 		mouse_sens = clampf(float(cf.get_value("controls", "mouse_sens", 1.0)), MOUSE_SENS_LO, MOUSE_SENS_HI)
 		aero_trial = bool(cf.get_value("gameplay", "aero_trial", false))
 		fp_marker = bool(cf.get_value("display", "fp_marker", true))
+		auto_assist = bool(cf.get_value("gameplay", "auto_assist", true))
 		col_warn = bool(cf.get_value("display", "col_warn", true))
 		# Which TSF model build (MechModel.STYLES); --tsf=... still overrides it per run. V3 is THE TSF model
 		# (the Developer 2026-10-14: the de facto model, "the best we've ever done"): a new key again
@@ -973,6 +980,7 @@ func load_settings() -> void:
 		pod_own_hand = bool(cf.get_value("gameplay", "pod_own_hand", false))
 		lore_seat = bool(cf.get_value("display", "lore_seat", true))
 		squad_bold = bool(cf.get_value("display", "squad_bold", false))
+		distress_mode = clampi(int(cf.get_value("display", "distress", 1)), 0, 2)
 		radar_zoom = clampi(int(cf.get_value("display", "radar_zoom", 0)), 0, 3)
 		radar_heading = bool(cf.get_value("display", "radar_heading", false))
 		if not _fp_arg:
@@ -1002,10 +1010,14 @@ func load_settings() -> void:
 			radar_heading = a.get_slice("=", 1) == "up"
 		elif a.begins_with("--squad-marks="):  # (tests: --squad-marks=bold|subtle for a run, not saved)
 			squad_bold = a.get_slice("=", 1) == "bold"
+		elif a.begins_with("--distress="):  # (tests: off|standard|bold for a run, not saved)
+			distress_mode = maxi(DISTRESS_NAMES.find(a.get_slice("=", 1).to_upper()), 0)
 		elif a.begins_with("--aero="):  # (tests: THE AIR DRAG TRIAL on|off for a run, not saved)
 			aero_trial = a.get_slice("=", 1) == "on"
 		elif a.begins_with("--fp-marker="):  # (tests: the FLIGHT PATH MARKER on|off for a run, not saved)
 			fp_marker = a.get_slice("=", 1) != "off"
+		elif a.begins_with("--auto-assist="):
+			auto_assist = a.get_slice("=", 1) != "off"
 		elif a.begins_with("--col-warn="):  # (tests: the COLLISION WARNING on|off for a run, not saved)
 			col_warn = a.get_slice("=", 1) != "off"
 	if not flight_plan in FLIGHT_PLAN_MODES:

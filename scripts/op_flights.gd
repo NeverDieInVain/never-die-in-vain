@@ -136,7 +136,7 @@ func setup(story, mission: Dictionary) -> void:
 		var f := {"id": String(e.get("id", "flight")), "cs": cs, "slot0": SLOT0 + k * PER, "n": clampi(int(e.get("count", 4)), 2, PER),
 			"orders": String(e.get("orders", "hold")), "home": home, "yaw": -deg_to_rad(float(e.get("face", 0.0))), "route": route,
 			"target": String(e.get("target", "")), "lead": lead, "nav": nav, "pilots": [], "members": [], "state": "down", "leg": 0,
-			"clear_t": 0.0, "think": 0.0, "fit": e}
+			"clear_t": 0.0, "think": 0.0, "fit": e, "speed": float(e.get("speed", SPEED))}  # ("speed": a mission maker's, on a patrol or to an attack)
 		f["members"] = _members(k, also)
 		also.append_array(f["members"])
 		_spawn(f)
@@ -309,7 +309,7 @@ func _patrol(f: Dictionary, dt: float, think: bool) -> void:
 		_to(f, "fly", "off on its patrol")
 	var nav: FlightNav = f["nav"]
 	if route.size() == 1:
-		var d1: float = nav.fly(route[0], SPEED, dt, true, AGL, 1.5, 5.0, true, "dir", "patrol")
+		var d1: float = nav.fly(route[0], float(f["speed"]), dt, true, AGL, 1.5, 5.0, true, "dir", "patrol")
 		if d1 < 150.0:
 			f["leg"] = 1
 			_to(f, "down", "at its point: it holds there")
@@ -317,7 +317,7 @@ func _patrol(f: Dictionary, dt: float, think: bool) -> void:
 		return
 	# (point by point, flown through at speed: on to the next within PASS_R, or once it's inside her turning circle, FlightNav.passed)
 	var to: Vector3 = route[int(f["leg"]) % route.size()]
-	var d: float = nav.fly(to, SPEED, dt, true, AGL, 1.5, 5.0, false, "dir", "patrol")
+	var d: float = nav.fly(to, float(f["speed"]), dt, true, AGL, 1.5, 5.0, false, "dir", "patrol")
 	if d < PASS_R or nav.passed:
 		f["leg"] = (int(f["leg"]) + 1) % route.size()
 		LogBatch.out("OPFLIGHT %.1f %s FLIGHT at point %d (%.0f m off): on to point %d of %d" % [m.mission_t, f["cs"], (int(f["leg"]) + route.size() - 1) % route.size() + 1, d,
@@ -355,7 +355,7 @@ func _attack(f: Dictionary, dt: float, think: bool) -> void:
 	# (the first time in: off its edge, down where its BETA come at them; after a lull, at its edge: never in among it, where two TSFs are pulled down)
 	var reach: float = float(hm[1]) + (ATTACK_IN if not f.get("closer", false) else ATTACK_CLOSE)
 	if f["state"] == "fly":
-		var d: float = (f["nav"] as FlightNav).fly(mass, SPEED, dt, true, AGL, 1.5, 5.0, false, "dir", "attack")
+		var d: float = (f["nav"] as FlightNav).fly(mass, float(f["speed"]), dt, true, AGL, 1.5, 5.0, false, "dir", "attack")
 		if think and d < reach:
 			_to(f, "fight", "in reach of %s (%.0f m off its mass): down to fight it" % [f["target"], d])
 			_down(f, ld.pos)

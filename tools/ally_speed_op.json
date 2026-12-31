@@ -1,0 +1,8 @@
+{"format": "ndiv.variant.1", "title": "ALLY SPEED TEST", "base": "open_kitayama", "zone": "kitayama", "grade": "B", "seed": 1, "changes": {
+ "wing_speed": 70,
+ "place": {"add": {
+  "slow": {"kind": "ally", "type": "truck", "at": [600, 3400], "count": 3, "orders": "convoy", "speed": 5, "route": [[520, 1200], [100, -300]]},
+  "plain": {"kind": "ally", "type": "truck", "at": [900, 3400], "count": 3, "orders": "convoy", "route": [[820, 1200], [400, -300]]},
+  "hundred": {"kind": "ally", "type": "truck", "at": [1500, 3400], "count": 3, "orders": "convoy", "speed": 27.8, "route": [[1420, 1200], [1000, -300]]},
+  "fast": {"kind": "ally", "type": "mbt", "at": [1200, 3400], "count": 2, "orders": "convoy", "speed": 25, "route": [[1120, 1200], [700, -300]]},
+  "patrol": {"kind": "flight", "at": [-1500, 3000], "count": 2, "orders": "patrol", "speed": 70, "route": [[-1500, -3000], [-3500, 0]]}}}}}

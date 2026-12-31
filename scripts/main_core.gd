@@ -320,6 +320,8 @@ func _on_fx(kind: String, a: Vector3, b: Vector3) -> void:
 		GroundRide.on_fx(self, kind, a)
 	elif kind == "scar" or kind == "scag":
 		SupportCarry.on_fx(self, kind, a, b)  # (THE SUPPORT CARRY in co-op; an older client knows neither and draws it from the states)
+	elif kind == "dstr":
+		Distress.on_fx(a)  # (THE DISTRESS BEACONS, NET_PROTOCOL 123: a pilot's own switch)
 	elif kind == "podc" or kind == "podg":
 		PodCarry.on_fx(kind, a, b)  # (THE POD CARRY in co-op, NET_PROTOCOL 92)
 	elif kind == "rack":
@@ -812,6 +814,8 @@ func _formation_flanks() -> void:
 	Wingman.flank_table = t
 	var sq = mission_data.get("squad_style", "")  # (the AI flight's fighting range, list item 36: Wingman.fight_range)
 	Wingman.squad_style = sq if sq is Dictionary else str(sq).to_lower()
+	var ws := float(mission_data.get("wing_speed", 0.0))  # (WINGMEN'S SPEED, a custom mission's: Wingman.wing_top)
+	Wingman.wing_speed = ws if ws > 0.0 else INF
 
 
 ## A mission's loadout for an AI slot ("slot_loadouts": {"<slot>": loadout key}, data/loadouts.json; LASERJAGD - ANIME's
