@@ -40980,7 +40980,12 @@ msgstr ""
 
 #. interface
 #: scripts/settings_rows.gd
-msgid "SCOOTER"
+msgid "ESCAPE RIDES"
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "LOADING SCREEN"
 msgstr ""
 
 #. interface
@@ -41199,12 +41204,12 @@ msgstr ""
 
 #. interface
 #: scripts/settings_rows.gd
-msgid "SCOOTER STYLE METER"
+msgid "ESCAPE RIDE STYLE METER"
 msgstr ""
 
 #. interface
 #: scripts/settings_rows.gd
-msgid "On the W.E.E.V. scooter: the style meter (tricks and drifts fill it, it drains, and it multiplies your points), the score and your best this session. OFF hides them; points are still counted.  Applies at once."
+msgid "On stunt-capable escape rides, the style meter (tricks and drifts fill it, it drains, and it multiplies your points), the score and your best this session. OFF hides them; points are still counted.  Applies at once."
 msgstr ""
 
 #. interface
@@ -41548,6 +41553,16 @@ msgstr ""
 #. interface
 #: scripts/settings_rows.gd
 msgid "ON: boosting along right over the ground, your TSF drops into a low, wide skating stance. OFF: the original pose.  Applies at once."
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "HATE MODE"
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "ON: the loading screen shows real hate comments about this game instead of tips. Some of them swear."
 msgstr ""
 
 #. interface

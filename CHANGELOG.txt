@@ -1,5 +1,35 @@
 NEVER DIE IN VAIN: CHANGELOG
 
+0.8.2
+-----
+New
+- FOUR MORE ESCAPE POD RIDES, next to the W.E.E.V. scooter: Mr Hoppy (a space hopper), a BMX,
+  a manual wheelchair with a fire extinguisher for a boost, and an electric wheelchair. Once
+  your pod has landed, pick one with A / D and press I. If you've bought the W.E.E.V., you
+  have all five. Each has a free ride in DEBUG SCENES > COCKPIT > EJECT & ON FOOT.
+- QUICK TURN is yours to set, in the TSF OS. Pick how far Q+D and A+E turn you, from 15 to 180
+  degrees, or have the TSF turn for as long as you hold the keys. It's in the hangar's OS tab,
+  or type TURN 75, TURN HELD or TURN 180 in the console. A smaller turn costs less propellant.
+  180 is still the default.
+- HATE MODE, in SETTINGS > AESTHETICS. The loading screen shows real hate comments about this
+  game instead of tips. Off to start with, and some of them swear.
+
+Changes
+- Terrain follow in NOE: Space lifts you at once now, even while the TSF is following the
+  ground down.
+
+Fixes
+- Tutorials put you in the Gekishin if you've picked the A-10, which can't do some of the
+  moves they ask for. Your own pick is back afterwards.
+- Supply pods: a pylon carrying a modded gun can be swapped for a Type 87, from the rack or
+  from your hand. The game didn't count it as a gun before. The modded gun drops, and you
+  can't pick it back up.
+- Translations: callsigns like BUNKER are never translated as ordinary words, five long CP
+  radio calls no longer switch to English halfway, and Laserjagd - Horde's briefing text names
+  the flight you picked, in English too.
+- Damaged game files could crash the game on the way into the funeral. It carries on without
+  the missing pieces now, and the main menu tells you to download the game again.
+
 0.8.1
 -----
 New
