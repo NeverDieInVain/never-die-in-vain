@@ -1,6 +1,6 @@
 # NEVER DIE IN VAIN: mod reference
 
-Every file a mod can add, replace or patch, and every key the game reads in it, read from the game's code (game version 0.7.10, 113 files, 10199 keys).
+Every file a mod can add, replace or patch, and every key the game reads in it, read from the game's code (game version 0.7.10, 113 files, 10203 keys).
 The guides are [MODDING.md](MODDING.md) and the modding kit's README.txt: start there. This is the full list.
 
 Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference.py --write-md`. Don't edit it by hand: change the JSON, then run that. The full key tables of the 12 largest files are in [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md).
@@ -127,7 +127,7 @@ Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference
 | `data/iso_rooms/<room>.json` | content | yes | yes | 105 | [Base rooms (the iso lobby's layouts)](#lobby-iso-room) |
 | `data/iso_rooms/base.json` | content | yes | yes | 11 | [Base floor plan](#lobby-iso-base) |
 | `data/iso_rooms/prop_keep.json` | content | yes | yes | 7 | [Base props kept in their older look](#lobby-iso-prop-keep) |
-| `data/wardrobe.json` | content | yes | no | 30 | [Wardrobe catalogue (clothing at the COMMISSARY)](#lobby-wardrobe) |
+| `data/wardrobe.json` | content | yes | no | 34 | [Wardrobe catalogue (clothing at the COMMISSARY)](#lobby-wardrobe) |
 | `data/bodies/<name>.json` | dev | no | yes | 21 | [Measured pilot bodies (trial)](#lobby-bodies) |
 | `data/clothing_clip/<build>.json` | dev | no | no | 9 | [Clothing clip scans (dev)](#lobby-clothing-clip) |
 | `data/cosmetics.json` | dev | no | no | 29 | [Old pixel-head cosmetics (mothballed)](#lobby-cosmetics-old) |
@@ -3984,7 +3984,7 @@ Notes:
 - Event action music_out: [0] "music_out", [1] fade s (default 4): the track fades and the mission's own music comes back. (scripts/story_events.gd:_do)
 - Event action win/lose: [0] "win" (the mission's own way home) or "lose" (its withdrawal); the first ending fired counts. (scripts/story_events.gd:_do)
 - Event action packsay: [0] "packsay", [1] speaker (CP, @`<id>` for one of changes.radio.speakers or a ready-made one, or a name, 12 letters shown), [2] caption 1-200 letters, [3] `own:<id>` of one of the mission's sounds or a pack clip path (optional), [4] urgent true/false (optional). (scripts/custom_missions/pack_audio.gd:say)
-- Event action pilotsay: [0] "pilotsay", [1] one of the pilots' general lines (data/pilot_pool.json lines `pl_<x>.a`, named without the .a): one of the flight's AI pilots says it. (scripts/pilot_says.gd:say)
+- Event action pilotsay: [0] "pilotsay", [1] one of the pilots' general lines (data/pilot_pool.json lines "`pl_<x>.a`", named without the .a): one of the flight's AI pilots says it. (scripts/pilot_says.gd:say)
 - Event action sound: [0] "sound", [1] pack clip path, [2] place name or [x, z] (none: plays in the cockpit), [3] dB -40 to 12 (default 0); at most 6 at once. (scripts/custom_missions/pack_audio.gd:sound)
 - Event action waves: [0] "waves", [1] one of changes.director.sets, `op_<id>` of a placed generator or "mission" (the mission's own waves), [2] "on" (a set starts afresh: its first wave after its first s, its waves counted again; already running, it runs on) or "off" (nothing new comes from it): from now on, the waves already out go on. The MAP page's SWITCH WAVES. (scripts/wave_director.gd:set_waves)
 
@@ -6196,13 +6196,9 @@ Notes:
 
 - Every game reader goes through Mods.read_json (tools/patch_check.gd reads it raw only to compare).
 - The COMMISSARY lists every item of the four slots with its price; an item with no price shows but can't be bought.
-- Jacket and acc items can be bought and put on in the WARDROBE, but no committed code draws them on the pilot yet (the jacket fitting is in progress: see todo).
+- Acc items can be bought and put on in the WARDROBE, but nothing draws them on the pilot yet.
 - A new hat model carries its fit on the item: an items[].fit object (same keys as assets/wardrobe/hats/hat_fits.json, which holds the built-in hats' fits), so a hat mod is a plain patch and two hat mods don't clash. A hat with no usable fit is sold and worn but not drawn.
 - Other players see your worn ids (look 'cos'); a machine without the item (no such id) draws nothing for it, with no error. The file is in Mods.LOCAL_ONLY: a wardrobe mod still joins an unmodded host.
-
-> **TODO** (`items[].cuts`): in progress (untracked scripts/wardrobe_fit.gd, git diff data/wardrobe.json): a jacket's fitted GLB per rig prefix
-
-> **TODO** (`items[].cuts.<prefix>`): in progress (scripts/wardrobe_fit.gd): res path per rig prefix (master_, msf_, m_, msm_ in the diff)
 
 > **TODO** (`items[].slot`): in progress (git diff scripts/set4_hat.gd): a hat drawn only for slot 'head', eyewear only for 'eyes'; HEAD draws any head-loadout item that has a model
 
@@ -6246,11 +6242,15 @@ Example:
 | `items` | `array<object>` | `[]` | - | Every wearable item. |
 | `items[].id` | `id` | required | - | The item's id; owning it is the account unlock '`cos:<id>`'. Its thumbnail: `assets/wardrobe/thumbs/<id>.png`. |
 | `items[].name` | `string` | required | - | The name shown in the WARDROBE and the COMMISSARY. |
-| `items[].slot` | `string` | required | one of `jacket`, `head`, `eyes`, `acc` | Where it's worn. Any other slot is never listed or sold. Only head and eyes items are drawn on the pilot today. |
+| `items[].slot` | `string` | required | one of `jacket`, `head`, `eyes`, `acc` | Where it's worn. Any other slot is never listed or sold. An acc item is not drawn on the pilot today. |
 | `items[].tier` | `string` | required | one of `starter`, `D`, `C`, `B`, `A`, `S`, `story` | Grade: 'starter' is everyone's for free; 'story' comes from story_rewards; D..S are colour grades (clothing is bought, not rolled). |
 | `items[].price` | `int` | `0` | at least 0 | Commissary credits it costs. 0 or left out: not for sale (shown, but BUY does nothing). |
 | `items[].desc` | `string` | `""` | - | The line under its name in the WARDROBE and the COMMISSARY. |
 | `items[].model` | `res_path` | - | - | The item's GLB (res://...). A head item also needs a fit: its own 'fit' object, or the entry in assets/wardrobe/hats/hat_fits.json under the file's name without 'hat_' and '.glb' (the built-in hats'), or it is not drawn. Eyewear is placed by its origin at the bridge of the nose. |
+| `items[].bodies` | `array<string>` | - | - | Who it's made for: ["female"] or ["male"]; left out, both. The WARDROBE offers it to those pilots only, and it isn't drawn on the others. A jacket goes by its cuts instead. |
+| `items[].cuts` | `object` | - | - | A jacket's models, one per body it's made for. The WARDROBE offers it to a pilot when their body has a cut here (master_ or msf_: women, m_ or msm_: men). |
+| `items[].cuts.<prefix>` | `res_path` | - | - | A GLB (res://...) with a mesh object named jacket..., skinned to the pilots' skeleton. The prefix is the pilot model's: master_ a woman in casual clothes, msf_ a woman in the hardsuit (its armour comes off under a jacket), m_ and msm_ the men's. An outfit without a cut shows no jacket. Dog and Frog wear msm_, or m_ if there is none. |
+| `items[].fitted` | `bool` | `false` | - | A jacket worn exactly as modelled (not by Dog and Frog: always reshaped to them). Left out, the game reshapes it to the body: a little wider, higher at the shoulders. The body under it is drawn in either way. |
 | `items[].story` | `id` | `""` | - | Tier 'story' items: the mission whose name the WARDROBE shows in 'Complete `<name>` for the first time'. |
 | `items[].render` | `string` | `""` | one of `overlay`, `hair`, `mesh` | The old pixel-head art (mothballed): how the old chibi drew it. The Set 4 pilots ignore it. |
 | `items[].a` | `color` | `"#8a8e96"` | - | Old pixel art's first colour (#rrggbb); also the WARDROBE tile's swatch colour when there is no thumbnail. |
@@ -7258,8 +7258,6 @@ tools/regress.py's job list: each job's areas, the smoke jobs' arguments, and wh
 Keys other work is adding right now. Each is also under its file above.
 
 - [cutscenes](#cutscenes) `actors[].look (outfit, hat and eyewear keys)`: In progress: Set4Figure.setup calls a new Set4Pilot.wear(look) (scripts/wardrobe_fit.gd dress, Set4Hat.wear / wear_eyes, look cos...), so pilot actors may take wardrobe keys; uncommitted (git diff scripts/set4_figure.gd scripts/set4_pilot.gd scripts/set4_hat.gd; scripts/wardrobe_fit.gd untracked).
-- [lobby-wardrobe](#lobby-wardrobe) `items[].cuts`: in progress (untracked scripts/wardrobe_fit.gd, git diff data/wardrobe.json): a jacket's fitted GLB per rig prefix
-- [lobby-wardrobe](#lobby-wardrobe) `items[].cuts.<prefix>`: in progress (scripts/wardrobe_fit.gd): res path per rig prefix (master_, msf_, m_, msm_ in the diff)
 - [lobby-wardrobe](#lobby-wardrobe) `items[].slot`: in progress (git diff scripts/set4_hat.gd): a hat drawn only for slot 'head', eyewear only for 'eyes'; HEAD draws any head-loadout item that has a model
 - [dev-debug-scenes](#dev-debug-scenes) `presets[].orbital_insertion`: in progress (git diff scripts/debug_scenes.gd, untracked scripts/dive/): an orbital dive start
 - [dev-debug-scenes](#dev-debug-scenes) `presets[].triggers[].xz`: in progress (git diff scripts/debug_scenes.gd): do 'alt' and the new do 'fort' take a world [x, z]; 'alt' also 'yaw'

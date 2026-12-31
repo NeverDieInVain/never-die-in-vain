@@ -1,7 +1,8 @@
 class_name Wardrobe
 extends HBoxContainer
 ## The WARDROBE terminal's screen (your quarters' wardrobe: iso_quarters.gd). Slots down the side, the slot's items
-## in a grid (owned in colour; the rest dark, with their price at the COMMISSARY), a live preview of
+## in a grid (owned in colour; the rest dark, with their price at the COMMISSARY; only what's made for your pilot's body:
+## wardrobe_fit.gd fits), a live preview of
 ## your pilot's Set 4 model (ChibiLobby.iso_look: the model worn about the base) turning on a stand, APPLY / REVERT. The
 ## loadout is the ACCOUNT's (Cosmetics.set_loadout): every pilot you fly wears it, a new one inherits it.
 ## 2026-11-03: the new models' wardrobe (data/wardrobe.json), empty until the first new item; the old pixel-head
@@ -149,7 +150,8 @@ func select_slot(s: String) -> void:
 	slot = s
 	for c in _grid.get_children():
 		c.queue_free()
-	var its := Cosmetics.by_slot(s)
+	var all := Cosmetics.by_slot(s)
+	var its := all.filter(_fits)
 	its.sort_custom(func(a, b): return Cosmetics.TIERS.find(String(a["tier"])) < Cosmetics.TIERS.find(String(b["tier"])))
 	var n := 0
 	for it in its:
@@ -159,13 +161,32 @@ func select_slot(s: String) -> void:
 	_grid.add_child(_tile({}, true))
 	for it in its:
 		_grid.add_child(_tile(it, Cosmetics.owned(String(it["id"]))))
-	_info.text = "Pick an item. NONE takes it off." if not its.is_empty() else "Nothing here yet. New gear for this slot comes in later updates."
+	_info.text = "Pick an item. NONE takes it off."
+	if its.is_empty():
+		_info.text = "Nothing here yet. New gear for this slot comes in later updates." if all.is_empty() else "Nothing here for this pilot."
+	if its.size() < all.size():
+		_info.text += "\n%d more made for the %s." % [all.size() - its.size(), "women" if _body() == "male" else "men"]
 	_refresh()
+
+
+func _body() -> String:
+	return Set4Pilot.FIT.body_of(Pilots.me.get("look", {}))
+
+
+func _fits(it: Dictionary) -> bool:
+	return Set4Pilot.FIT.fits(it, _body())
+
+
+## The draft's item in a slot, "" for none or one that isn't made for this pilot.
+func _worn(s: String) -> String:
+	var id := String(draft.get(s, ""))
+	return id if _fits(Cosmetics.item(id)) else ""
 
 
 func pick(id: String) -> void:
 	if id == "":
-		draft.erase(slot)
+		if _worn(slot) != "":  # (one for the others' body isn't shown here: it stays in the loadout)
+			draft.erase(slot)
 	else:
 		var it := Cosmetics.item(id)
 		_info.text = _about(it)
@@ -195,12 +216,12 @@ func apply() -> void:
 func _refresh() -> void:
 	_status.text = ""
 	for s in _slot_btns:
-		var id := String(draft.get(s, ""))
+		var id := _worn(s)
 		(_slot_btns[s] as Button).text = "%s%s\n   %s" % ["> " if s == slot else "  ", Cosmetics.slot_name(s), String(Cosmetics.item(id).get("name", "-")) if id != "" else "-"]
 	for t in _grid.get_children():
 		if t.is_queued_for_deletion():
 			continue
-		var on := String(draft.get(slot, "")) == String(t.get_meta("id", ""))
+		var on := _worn(slot) == String(t.get_meta("id", ""))
 		(t as Button).modulate = Color(1.3, 1.3, 1.1) if on else Color.WHITE
 		var sb: StyleBoxFlat = (t as Button).get_theme_stylebox("normal")
 		if sb:

@@ -6954,7 +6954,7 @@ Notes:
 - Event action music_out: [0] "music_out", [1] fade s (default 4): the track fades and the mission's own music comes back. (scripts/story_events.gd:_do)
 - Event action win/lose: [0] "win" (the mission's own way home) or "lose" (its withdrawal); the first ending fired counts. (scripts/story_events.gd:_do)
 - Event action packsay: [0] "packsay", [1] speaker (CP, @`<id>` for one of changes.radio.speakers or a ready-made one, or a name, 12 letters shown), [2] caption 1-200 letters, [3] `own:<id>` of one of the mission's sounds or a pack clip path (optional), [4] urgent true/false (optional). (scripts/custom_missions/pack_audio.gd:say)
-- Event action pilotsay: [0] "pilotsay", [1] one of the pilots' general lines (data/pilot_pool.json lines `pl_<x>.a`, named without the .a): one of the flight's AI pilots says it. (scripts/pilot_says.gd:say)
+- Event action pilotsay: [0] "pilotsay", [1] one of the pilots' general lines (data/pilot_pool.json lines "`pl_<x>.a`", named without the .a): one of the flight's AI pilots says it. (scripts/pilot_says.gd:say)
 - Event action sound: [0] "sound", [1] pack clip path, [2] place name or [x, z] (none: plays in the cockpit), [3] dB -40 to 12 (default 0); at most 6 at once. (scripts/custom_missions/pack_audio.gd:sound)
 - Event action waves: [0] "waves", [1] one of changes.director.sets, `op_<id>` of a placed generator or "mission" (the mission's own waves), [2] "on" (a set starts afresh: its first wave after its first s, its waves counted again; already running, it runs on) or "off" (nothing new comes from it): from now on, the waves already out go on. The MAP page's SWITCH WAVES. (scripts/wave_director.gd:set_waves)
 

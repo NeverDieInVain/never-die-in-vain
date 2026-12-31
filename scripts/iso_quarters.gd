@@ -557,7 +557,7 @@ func shop_items() -> Array:
 			var cid := String(c["id"])
 			var cp := Cosmetics.price(cid)
 			out.append({"id": "cos:" + cid, "name": String(c["name"]), "tab": "CLOTHING", "cat": Cosmetics.slot_name(slot), "price": cp, "owned": Cosmetics.owned(cid),
-				"can": cp <= int(save["credits"]), "thumb": "res://assets/wardrobe/thumbs/%s.png" % cid, "square": true, "note": String(c.get("desc", ""))})
+				"can": cp <= int(save["credits"]), "thumb": "res://assets/wardrobe/thumbs/%s.png" % cid, "square": true, "note": Set4Pilot.FIT.made_for(c) + String(c.get("desc", ""))})
 	out.append(Gear.listing(cat, save))
 	out.append_array(SidearmT.listings(int(save["credits"])))
 	return out

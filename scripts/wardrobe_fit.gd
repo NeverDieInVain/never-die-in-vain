@@ -9,12 +9,38 @@ static var _garments := {}
 static var _accessories := {}
 static var _roots := {}
 
-static func jacket(look: Dictionary) -> Dictionary:
+## Whether an item is made for a body ("female", "male"): a jacket by the cuts it has, anything else by its "bodies" (left
+## out: both).
+static func fits(item: Dictionary, body: String) -> bool:
+	if item.get("slot") == "jacket" and item.get("cuts") is Dictionary:
+		return Set4Pilot.PREFIX[body].values().any(func(prefix): return item.cuts.has(prefix))
+	return not item.get("bodies") is Array or body in item.bodies
+
+
+## Who an item is for, at the COMMISSARY; "" for everyone.
+static func made_for(item: Dictionary) -> String:
+	var women := fits(item, "female")
+	return "" if women == fits(item, "male") else ("For women. " if women else "For men. ")
+
+
+## The dog and the frog have the men's body, whatever the look says.
+static func body_of(look: Dictionary) -> String:
+	return "male" if str(look.get("body", "female")) == "male" or Chibi.head_of(look) in Set4Pilot.PETS else "female"
+
+
+## The item a look wears in a slot, {} for none. The loadout is the account's, for every pilot it flies: an item that isn't
+## made for this one's body stays in it, and isn't worn.
+static func worn(look: Dictionary, slot: String) -> Dictionary:
 	var slots = look.get("cos")
-	if not slots is Dictionary or not slots.has("jacket"):
+	if not slots is Dictionary or not slots.has(slot):
 		return {}
-	var item := Cosmetics.item(str(slots.jacket))
-	return item if item.get("slot") == "jacket" and item.has("cuts") else {}
+	var item := Cosmetics.item(str(slots[slot]))
+	return item if item.get("slot") == slot and fits(item, body_of(look)) else {}
+
+
+static func jacket(look: Dictionary) -> Dictionary:
+	var item := worn(look, "jacket")
+	return item if item.has("cuts") else {}
 
 
 static func _surface(dst: ArrayMesh, src: Mesh, i: int, arrays: Array) -> void:
@@ -206,11 +232,11 @@ static func dress(p: Set4Pilot, look: Dictionary) -> void:
 		return
 	var file := p._path.get_file()
 	var pet := file in [DOG, FROG]
-	var cut := "msm_" if pet else ""
+	var cut := ("msm_" if item.cuts.has("msm_") else "m_") if pet else ""
 	for prefix in item.cuts:
 		if file.begins_with(prefix):
 			cut = prefix
-	if cut == "":
+	if not item.cuts.has(cut) or not ResourceLoader.exists(str(item.cuts[cut])):  # (none for this outfit, or its file isn't there)
 		return
 	var male := cut in ["m_", "msm_"]
 	var key := (file if pet else cut) + str(item.id)
@@ -219,7 +245,8 @@ static func dress(p: Set4Pilot, look: Dictionary) -> void:
 		# Its catalogue cut uses the clean casual garment on the same rig.
 		var src := (load(item.cuts[cut]) as PackedScene).instantiate()
 		for m: MeshInstance3D in src.find_children("jacket*", "MeshInstance3D", true, false):
-			_garments[key] = [_tailor(m.mesh, file, male, true), m.skin]
+			# A "fitted" one was modelled over this body, so it's worn as made. The dog's and the frog's borrow the men's.
+			_garments[key] = [m.mesh if item.get("fitted") == true and not pet else _tailor(m.mesh, file, male, true), m.skin]
 		src.free()
 	if not _garments.has(key):
 		push_error("Missing jacket mesh for " + key)
