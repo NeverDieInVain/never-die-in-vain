@@ -32,6 +32,7 @@ extends Node
 ## --master=URL (a local tools/master_server/local.mjs). The status line (lines) is shown
 ## by a small overlay in the lounge / menu while hosting. It starts each session minimized to its title,
 ## which a click opens and closes; minimized, it still turns orange on a warning and names a lost pilot.
+## The top right of the base is one column: Xinba's R&D chip, this box, then a nearby pilot's card (iso_net.gd).
 ##
 ## Test flag: --upnp-test (menu) discovers the router and prints what it found, maps nothing.
 
@@ -390,6 +391,10 @@ func _changed() -> void:
 # --- per frame while hosting ---
 
 func _process(dt: float) -> void:
+	if _overlay and _overlay.visible:
+		if _panel.visible != _overlay_wanted():
+			_refresh_overlay()
+		_place_overlay()  # (the chip above grows and shrinks)
 	if _sock:
 		_rate_t += dt
 		if _rate_t >= 1.0:
@@ -1003,8 +1008,7 @@ func _show_overlay(on: bool) -> void:
 func _refresh_overlay() -> void:
 	if _overlay == null or not _overlay.visible:
 		return
-	var cs := get_tree().current_scene
-	_panel.visible = active and not (cs and cs.scene_file_path.ends_with("main.tscn"))
+	_panel.visible = _overlay_wanted()
 	var dom := duck_domain()
 	var lost := Net.lost_line() if _panel.visible else ""
 	var t := ""
@@ -1027,8 +1031,32 @@ func _refresh_overlay() -> void:
 	_label.add_theme_color_override("font_color", tint)
 	for c in ["font_color", "font_hover_color", "font_pressed_color"]:
 		_toggle.add_theme_color_override(c, tint)
-	# (a container never shrinks by itself: back to the corner, at its smallest)
 	_panel.offset_left = -8
 	_panel.offset_right = -8
-	_panel.offset_top = 8
-	_panel.offset_bottom = 8
+	_place_overlay()
+
+
+## Not in a sortie, nor over a screen of the base (ChibiLobby.corner_taken).
+func _overlay_wanted() -> bool:
+	var cs := get_tree().current_scene
+	return active and not (cs and (cs.scene_file_path.ends_with("main.tscn") or (cs.has_method("corner_taken") and cs.corner_taken())))
+
+
+## Under the R&D chip, or in the corner without one.
+func _place_overlay() -> void:
+	var top := maxf(8.0, _board_bottom() + 6.0)
+	_panel.offset_top = top
+	_panel.offset_bottom = top  # (no height of its own: the container is as small as what it shows)
+
+
+## Where Xinba's R&D chip ends; 0 with his mod off or the chip elsewhere.
+func _board_bottom() -> float:
+	var research := get_node_or_null("/root/Xinba/XinbaResearch")
+	return research.board.chip_bottom() if research else 0.0
+
+
+## Where the column above a nearby pilot's card ends: this box while it shows (a host's), else the chip.
+func column_bottom() -> float:
+	if _overlay and _overlay.visible and _panel.visible:
+		return _panel.offset_top + _panel.size.y
+	return _board_bottom()
