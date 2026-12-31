@@ -17,9 +17,9 @@ static func jacket(look: Dictionary) -> Dictionary:
 	return item if item.get("slot") == "jacket" and item.has("cuts") else {}
 
 
-static func _surface(dst: ArrayMesh, src: Mesh, i: int, arrays: Array) -> void:
+static func _surface(dst: ArrayMesh, src: Mesh, i: int, arrays: Array, shapes: Array[Array] = []) -> void:
 	var flags: int = src.surface_get_format(i) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS
-	dst.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, flags)
+	dst.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, shapes, {}, flags)
 	dst.surface_set_material(dst.get_surface_count() - 1, src.surface_get_material(i))
 
 
@@ -189,15 +189,36 @@ static func _shape(v: Vector3, file: String, male: bool, cloth: bool) -> Vector3
 
 static func _tailor(src: Mesh, file: String, male: bool, cloth: bool) -> ArrayMesh:
 	var dst := ArrayMesh.new()
+	var own := src as ArrayMesh  # (its blend shapes kept: Set4Face)
+	if own != null:
+		dst.blend_shape_mode = own.blend_shape_mode
+		for k in own.get_blend_shape_count():
+			dst.add_blend_shape(own.get_blend_shape_name(k))
 	for i in src.get_surface_count():
 		var arr := src.surface_get_arrays(i)
 		var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var was := vs.duplicate()
 		for j in vs.size():
 			if vs[j].y >= 0.92 and vs[j].y < 1.57:
 				vs[j] = _shape(vs[j], file, male, cloth)
 		arr[Mesh.ARRAY_VERTEX] = vs
-		_surface(dst, src, i, arr)
+		_surface(dst, src, i, arr, _shapes(dst, src, i, was, vs))
 	return dst
+
+
+## A surface's blend shapes for its re-cut self: NORMALIZED ones hold whole positions, so they move with the cut (RELATIVE
+## ones hold only the difference).
+static func _shapes(dst: ArrayMesh, src: Mesh, i: int, was: PackedVector3Array, now: PackedVector3Array) -> Array[Array]:
+	if dst.get_blend_shape_count() == 0:
+		return []
+	var out := src.surface_get_blend_shape_arrays(i)
+	if dst.blend_shape_mode == Mesh.BLEND_SHAPE_MODE_NORMALIZED:
+		for a in out:
+			var vs: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+			for j in vs.size():
+				vs[j] += now[j] - was[j]
+			a[Mesh.ARRAY_VERTEX] = vs
+	return out
 
 
 static func dress(p: Set4Pilot, look: Dictionary) -> void:
@@ -252,6 +273,8 @@ static func roots(p: Set4Pilot) -> void:
 				continue
 			var layer := ArrayMesh.new()
 			for i in m.mesh.get_surface_count():
+				if Set4Pilot._eye_part(m, i):  # (lashes reach the hairline)
+					continue
 				var arr := m.mesh.surface_get_arrays(i)
 				var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 				var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX]

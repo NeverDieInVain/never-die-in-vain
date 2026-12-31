@@ -2701,6 +2701,7 @@ func _process(dt: float) -> void:
 		var d := dance_clip if dance_clip != "" else (LobbyDance.SPRINT if move > LobbyDance.SPRINT_AT else "")
 		_s4.dance = d if not (sitting or dangle or legs_out or lying or dead) else ""
 		_s4.drive(move, sitting or dangle or legs_out or lying, talking)
+		_s4.face_tick(dt, talking, dead)
 		return
 	if body == null:
 		return
