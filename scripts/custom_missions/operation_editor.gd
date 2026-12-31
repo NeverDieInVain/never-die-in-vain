@@ -306,6 +306,9 @@ func _build() -> void:
 	own.add_child(crowd_l)
 	sel_scroll = ScrollContainer.new()
 	sel_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# (the bar's room is kept while it's hidden: it coming and going changed the width crowd_l and issue_b wrap in, and one line more
+	# or less in them brought it back or took it away, for good within one frame: a crash, issue #5, tools/builder_panel_test.gd)
+	sel_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_RESERVE
 	sel_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sel_scroll.follow_focus = true
 	own.add_child(sel_scroll)
