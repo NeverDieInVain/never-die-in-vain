@@ -40,8 +40,10 @@ func setup(whole_list: bool, current: String, taken_cs: Dictionary, list_h := 25
 	add_child(top)
 	top.add_child(_label("CALLSIGN", 15, AMBER))
 	_now = _label("", 24, CYAN)
+	_now.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED  # (a callsign: never translated, e.g. BUNKER or JOKER)
 	top.add_child(_now)
 	_note = _label("", 12, DIM)
+	_note.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED  # (Lang.t round its words, the callsign in it literal)
 	add_child(_note)
 	if whole:
 		var fr := HBoxContainer.new()
@@ -105,20 +107,30 @@ func pick(cs: String) -> void:
 
 func _choose(cs: String) -> void:
 	value = cs
-	var voiced := Pilots.is_voiced(cs)
 	if _now:
 		_now.text = "\"%s\"" % cs
 		_now.add_theme_color_override("font_color", AMBER if taken.has(cs) else CYAN)
-	if _note:
-		if taken.has(cs):
-			_note.text = "Another pilot already flies as %s." % cs
-		elif voiced:
-			_note.text = "On the list: your wingmates will call you %s on the radio." % cs.capitalize()
-		else:
-			_note.text = "Custom callsign: on your tag and records; on the radio you're called by your slot (\"Zero-4\")."
+	_refresh_note()
 	for k in _buttons:
 		(_buttons[k] as Button).button_pressed = k == cs
 	changed.emit(cs)
+
+
+func _refresh_note() -> void:
+	if _note == null:
+		return
+	var cs := value
+	if taken.has(cs):
+		_note.text = Lang.t("Another pilot already flies as %s.") % cs
+	elif Pilots.is_voiced(cs):
+		_note.text = Lang.t("On the list: your wingmates will call you %s on the radio.") % cs.capitalize()
+	else:
+		_note.text = Lang.t("Custom callsign: on your tag and records; on the radio you're called by your slot (\"Zero-4\").")
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and _note != null:
+		_refresh_note()
 
 
 func is_valid() -> bool:
@@ -163,6 +175,7 @@ func _rebuild() -> void:
 		_list.add_child(grid)
 		for cs in g["callsigns"]:
 			var b := _button(String(cs), 14)
+			b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED  # (a callsign, not a word to translate)
 			b.custom_minimum_size = Vector2(122, 28)
 			b.toggle_mode = true
 			b.button_pressed = cs == value

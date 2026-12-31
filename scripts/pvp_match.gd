@@ -40,6 +40,7 @@ extends Node
 
 const Ops := preload("res://scripts/custom_missions/variant.gd")
 
+const DRAW_CTX := "match result"  # (a drawn match, not drawing a sword: make_template.py CONTEXTS)
 const TEAM_NAMES := ["ALPHA", "BRAVO"]
 const FILL := [4, 3, 2, 5, 6, 7, 8, 1]  # (Net.fill_order's, the host in 04)
 const GRACE := 20.0  # s into the mission before a PvP hit counts (the launch; the flight spreads out)
@@ -905,7 +906,8 @@ func _show_results() -> void:
 	if win >= 0:
 		var mine: bool = (mode == "teams" and int(team.get(Net.my_slot, -1)) == win) or (mode == "ffa" and win == Net.my_slot)
 		col = GREEN if mine else RED
-	var s := "[center][font_size=34][color=%s]%s[/color][/font_size]\n" % [_hex(col), _winner_text()]
+	var winner := Lang.t("DRAW", DRAW_CTX) if win < 0 else _winner_text()
+	var s := "[center][font_size=34][color=%s]%s[/color][/font_size]\n" % [_hex(col), winner]
 	s += "[color=%s]PVP RESULTS   /   %s   /   OFF THE RECORD[/color]\n" % [_hex(GREY), ("FIRST TO %d KILL%s" % [goal, "" if goal == 1 else "S"]) if why_end == "goal" else "THE MISSION'S END"]
 	if mode == "teams":
 		var t := _team_kills()
