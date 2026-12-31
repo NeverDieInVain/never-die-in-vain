@@ -49,7 +49,8 @@ const TIPS := [
 const LAST_FILE := "user://loading_last.txt"  # the illustration shown last (one number)
 const HateMode := preload("res://scripts/hate_mode.gd")
 const TIP_EVERY := 6.0  # (s) a new tip
-const EGG := "NO TAKA-4 DON'T ABBREVIATE COMMAND POST"  # the easter egg: alone, no heading, HATE MODE or not
+const EGG := "NO TAKA-4 DON'T ABBREVIATE COMMAND POST"  # the easter egg, HATE MODE or not
+const EGG_HEADING := "HEISEN-BETA-BERG'S NOTE"
 const EGG_ODDS := 100  # one tip in this many is EGG (--egg-tip: every one, for tests)
 const ACCENT := Color(0.45, 0.85, 1.0)
 const FADE := 0.45  # (s) the fade out once the mission draws
@@ -71,6 +72,7 @@ var _art: TextureRect
 var _name: Label
 var _tip: Label
 var _heading: Label  # over the tip
+var _usual_heading := ""
 var _step: Label
 var _bar_fill: ColorRect
 var _bar_back: ColorRect
@@ -423,7 +425,8 @@ func _init() -> void:
 	gap.custom_minimum_size = Vector2(0, 8)
 	box.add_child(gap)
 	var hate := HateMode.on()  # (SETTINGS > AESTHETICS > HATE MODE: comments in the tips' place)
-	_heading = _label(HateMode.HEADING if hate else "PILOT'S NOTE", 13, Color(1.0, 0.72, 0.3))
+	_usual_heading = HateMode.HEADING if hate else "PILOT'S NOTE"
+	_heading = _label(_usual_heading, 13, Color(1.0, 0.72, 0.3))
 	box.add_child(_heading)
 	_tip = _label("", 18, Color(0.9, 0.92, 0.95))
 	_tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -534,10 +537,10 @@ func _tip_text() -> String:
 	return KeyBinds.layout_words(TIPS[_tip_i % TIPS.size()])
 
 
-## Put the tip up: now and then EGG alone, else _tip_text() under its heading. EGG and the HATE MODE quotes are never translated.
+## Put the tip up: now and then EGG under EGG_HEADING, else _tip_text() under the usual one. EGG and the HATE MODE quotes are never translated.
 func _show_tip() -> void:
 	var egg := randi() % EGG_ODDS == 0 or "--egg-tip" in OS.get_cmdline_user_args()
-	_heading.visible = not egg
+	_heading.text = EGG_HEADING if egg else _usual_heading
 	_tip.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED if egg or not _hate_order.is_empty() else Node.AUTO_TRANSLATE_MODE_INHERIT
 	_tip.text = EGG if egg else _tip_text()
 
