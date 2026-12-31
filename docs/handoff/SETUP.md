@@ -22,7 +22,7 @@ You only need the first two rows to run the game and change GDScript. The built 
    Run it a second time if a scene reports a missing model.
 5. Start it with `Play.bat`, or `godot --path .`.
 
-Without the assets the scripts still parse, but the game won't run.
+Without the assets the game won't run, and scripts that `preload` one don't parse. `python tools/ci/fetch_preloads.py` downloads only those files (about 21 MB), which is enough for the parse check.
 
 ## Paths to change
 | What | Where | Change it by |
