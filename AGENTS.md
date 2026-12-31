@@ -25,6 +25,7 @@ You are working on NEVER DIE IN VAIN, a Godot 4.7.2 game. Read [HANDOFF.md](HAND
 - `tools/quick_check.sh` after any script change: parses every script and lints RPCs and format strings.
 - `tools/quick_check.sh full` also boots the menu and nine debug scenes (about 6 minutes).
 - `python tools/regress.py --since <commit>` runs the regression jobs your changes touch.
+- Pull requests run `.github/workflows/ci.yml`: the lints, a file check, and a parse of every script. It never boots the game, so still run the checks above.
 - After adding, removing or re-describing a script: `python tools/script_index.py`.
 - Run Godot headless with a timeout, one instance at a time: `godot --headless --audio-driver Dummy --path . -- --debug-scene=<id> --quit=12`.
 - A headless run can't show visual bugs, stutter or render-thread faults. Say so if that is all you ran.
