@@ -61,11 +61,111 @@ static func _load() -> void:
 	if not _cat.is_empty():
 		return
 	var d = Mods.read_json(CATALOGUE)
-	_cat = d if d is Dictionary else {"items": []}
-	for it in _cat.get("items", []):
-		_items[String(it["id"])] = it
+	_cat = d if d is Dictionary else {}
+	for k in ["slot_names", "rolls", "story_rewards"]:
+		if _cat.has(k) and not _cat[k] is Dictionary:
+			_cat.erase(k)
+			Mods.problem_in(CATALOGUE, "\"%s\" must be an object: left out" % k, k)
+	_cat["items"] = (_cat["items"] as Array).filter(_usable) if _cat.get("items") is Array else []
+	for it in _cat["items"]:
+		_items[it.id] = it
 	var x = JSON.parse_string(FileAccess.get_file_as_string(ATLAS_INDEX))
 	_index = x if x is Dictionary else {}
+
+
+## How the paths of the game's own models for a slot begin.
+const MODELS := {"head": ["res://assets/wardrobe/hats/"], "eyes": ["res://assets/wardrobe/eyes/"], "jacket": ["res://assets/wardrobe/jackets/",
+	"res://assets/pilots/set4/bm_", "res://assets/pilots/set4/ct_", "res://assets/pilots/set4/jk2_", "res://assets/pilots/set4/mbm_",
+	"res://assets/pilots/set4/mct_", "res://assets/pilots/set4/mjk_", "res://assets/pilots/set4/mpf_", "res://assets/pilots/set4/pf_"]}
+
+
+## Whether the game can use an item. What it can't read in one it can is taken out of it here, so nothing that reads an item checks
+## it again. A mod's mistakes, each said in the log and on the MODS page.
+static func _usable(it) -> bool:
+	var id = it.get("id") if it is Dictionary else null
+	if not id is String or id == "":
+		return _note(it, "", "has no \"id\", in text: left out")
+	for k in ["name", "slot", "tier"]:
+		if not it.get(k) is String:
+			return _note(it, k, "needs a \"%s\", in text: left out" % k)
+	if not it.slot in SLOTS:
+		return _note(it, "slot", "\"slot\" can be %s: left out" % ", ".join(SLOTS))
+	for k in ["desc", "story", "render", "fx", "shape"]:
+		if it.has(k) and not it[k] is String:
+			_drop(it, k, "must be text")
+	if it.has("price") and not (it.price is float or it.price is int):
+		_drop(it, "price", "must be a number")
+	for k in ["fitted", "clip"]:
+		if it.has(k) and not it[k] is bool:
+			_drop(it, k, "must be true or false")
+	if it.has("bodies"):
+		var known: Array = it.bodies.filter(func(b): return b is String and Set4Pilot.PREFIX.has(b)) if it.bodies is Array else []
+		if known.is_empty():
+			_drop(it, "bodies", "must be a list with \"female\" or \"male\"")
+		elif known != it.bodies:
+			it.bodies = known
+			_note(it, "bodies", "\"bodies\" can hold \"female\" and \"male\": the rest left out")
+	if it.slot == "jacket":
+		return _cuts(it)
+	if it.slot in ["head", "eyes"] and not _model(it.get("model"), it.slot):
+		return _note(it, "model", "\"model\": %s isn't there, or isn't a model: left out" % _short(it.get("model")), _short(it.get("model")))
+	if it.slot == "head" and Set4Hat.fit_of(it).is_empty():
+		return _note(it, "fit", "a new hat needs a \"fit\" with scale, up, fwd and pitch: left out")
+	return true
+
+
+## A jacket's cuts, by the start of a pilot model's name ("master_"; "master" is taken for it): those the game can use. One for the
+## dog's or the frog's file alone goes with the men's.
+static func _cuts(it: Dictionary) -> bool:
+	var pre: Array = Set4Pilot.PREFIX.female.values() + Set4Pilot.PREFIX.male.values()
+	var out := {}
+	var worn := false
+	for k: String in (it.cuts if it.get("cuts") is Dictionary else {}):
+		var p := k + "_" if k + "_" in pre else k
+		var base := pre.any(func(x): return p.begins_with(x))
+		if not base and not Set4Pilot.PETS.keys().any(func(pet): return p.begins_with(pet)):
+			_note(it, "cuts", "cuts \"%s\" isn't a pilot model's (master_, msf_, m_, msm_): left out" % _short(k))
+		elif not _model(it.cuts[k], "jacket"):
+			_note(it, "cuts", "cuts \"%s\": %s isn't there, or has no mesh named \"jacket..\": left out" % [k, _short(it.cuts[k])], _short(it.cuts[k]))
+		else:
+			out[p] = it.cuts[k]
+			worn = worn or base
+	if not worn:
+		return _note(it, "cuts", "a jacket with no \"cuts\" the game can use: left out")
+	it.cuts = out
+	return true
+
+
+## Whether there's a model for a slot at a path; a jacket's has a mesh named "jacket..". Any but the game's own is opened to see (all of those: over a second).
+static func _model(path, slot: String) -> bool:
+	if not path is String or not ResourceLoader.exists(path, "PackedScene"):
+		return false
+	if path.ends_with(".glb") and MODELS[slot].any(func(own): return path.begins_with(own)) and not Mods.replaces(path):
+		return true
+	var ps := load(path) as PackedScene  # (a picture or a sound passes for one until it's loaded)
+	if ps == null or not ps.can_instantiate():
+		return false
+	var n := ps.instantiate()
+	var found := n is Node3D and (slot != "jacket" or not n.find_children("jacket*", "MeshInstance3D", true, false).is_empty())
+	n.free()
+	return found
+
+
+static func _drop(it: Dictionary, key: String, why: String) -> void:
+	_note(it, key, "\"%s\" %s: left out" % [key, why])
+	it.erase(key)
+
+
+## A mistake in an item's field (key), said once for the mod that made it; model: the file it's about.
+static func _note(it, key: String, s: String, model := "") -> bool:
+	var id := str(it.id) if it is Dictionary and it.has("id") else "an item"
+	print("WARDROBE: %s %s" % [id, s])
+	Mods.problem_in(CATALOGUE, "%s %s" % [id, s], id + "." + key if it is Dictionary and it.has(key) else id, model)
+	return false
+
+
+static func _short(v) -> String:
+	return str(v).left(120)
 
 
 static func items() -> Array:
@@ -84,7 +184,7 @@ static func by_slot(slot: String) -> Array:
 
 static func slot_name(slot: String) -> String:
 	_load()
-	return String(_cat.get("slot_names", {}).get(slot, slot.to_upper()))
+	return str(_cat.get("slot_names", {}).get(slot, slot.to_upper()))
 
 
 static func rules() -> Dictionary:
