@@ -34,6 +34,7 @@ const TRUNK := ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head"]
 const LEGS := ["thigh_l", "calf_l", "foot_l", "ball_l", "thigh_r", "calf_r", "foot_r", "ball_r"]
 const SKIN_SHADER := preload("res://shaders/set4_skin.gdshader")
 const HAIR_SHADER := preload("res://shaders/set4_hair_tint.gdshader")
+const HAIR_CUT_SHADER := preload("res://shaders/set4_hair_tint_cut.gdshader")  # (a mod's hair cards)
 static var _hair_lum := {}  # a hair texture's path -> its texels' mean brightness (linear), for the tint
 const SHEET_SKIN := Color(0.98, 0.77, 0.63)  # the peach Meshy paints the skin (sRGB)
 const WALK_AT := 0.62             # Chibi.move above this jogs (the lounge's walk is ~0.55, its run 1.0)
@@ -323,7 +324,7 @@ func set_hair_tint(col: Color, on: Node = model) -> void:
 			if _eye_part(mi, s):  # (a head modelled in one piece)
 				continue
 			var tinted := mi.get_active_material(s) as ShaderMaterial
-			if tinted != null and tinted.shader == HAIR_SHADER:
+			if tinted != null and tinted.shader in [HAIR_SHADER, HAIR_CUT_SHADER]:
 				tinted.set_shader_parameter("hair", col)
 				continue
 			var bm := mi.get_active_material(s) as BaseMaterial3D
@@ -336,6 +337,9 @@ func set_hair_tint(col: Color, on: Node = model) -> void:
 				continue
 			var sm := ShaderMaterial.new()
 			sm.shader = HAIR_SHADER
+			if bm.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+				sm.shader = HAIR_CUT_SHADER
+				sm.set_shader_parameter("cut", bm.alpha_scissor_threshold)
 			sm.set_shader_parameter("albedo_tex", bm.albedo_texture)
 			sm.set_shader_parameter("has_normal", bm.normal_enabled and bm.normal_texture != null)
 			sm.set_shader_parameter("normal_tex", bm.normal_texture)

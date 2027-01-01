@@ -13,9 +13,13 @@ const KEYS := ["name", "body", "model", "like", "color", "ears"]
 const EARS := {
 	"female": [Vector3(0.1438, 1.5926, -0.0567), Vector3(-0.1439, 1.5959, -0.0609)],
 	"male": [Vector3(0.1434, 1.6102, -0.0512), Vector3(-0.1432, 1.6052, -0.0510)]}
+## The game's own "heads" (the file the game ships holds these): what stays when a mod's is wrong.
+const HEADS := {"hsd_": [0.97, Vector3(0, -0.005, -0.004)], "mhs_": [0.97, Vector3(0, -0.005, 0.01)], "msf_": [1.07, Vector3(0, -0.005, 0.004)],
+	"msm_": [1.04, Vector3(0, 0, 0.016)], "flightf_": [1.12, Vector3(0, 0, -0.01)], "flightm_": [1.04, Vector3(0, 0, 0.016)],
+	"fu_": [1.07, Vector3(0, -0.005, 0)], "mu_": [1.1, Vector3(0, -0.005, 0)]}
 
 static var _styles := {}  # id -> the mod's entry, checked, with its "id" and its "ears" two Vector3
-static var _heads := {}  # the start of a model's file name -> [scale, move], the "heads" of the file
+static var _heads := HEADS.duplicate()  # the start of a model's file name -> [scale, move], the "heads" of the file
 static var _loaded := false
 static var _meshes := {}
 
@@ -65,7 +69,7 @@ static func wear(p: Set4Pilot, look: Dictionary) -> void:
 	p._sk.add_child(att)
 	for m: Array in made:
 		var mi := MeshInstance3D.new()
-		mi.name = "hair_part"
+		mi.name = "hair_part_%d" % att.get_child_count()  # (each its own: a second of the same name gets one that set_hair_tint passes over)
 		mi.mesh = m[0]
 		mi.transform = head.affine_inverse() * carry * m[1]
 		att.add_child(mi)
@@ -124,18 +128,21 @@ static func _load() -> void:
 static func _read(d) -> void:
 	var styles = d.get("styles") if d is Dictionary else null
 	if not styles is Dictionary:
-		_note("", "", "\"styles\" must be an object: no hairstyle added")
+		_note("styles", null, "", "must be an object: no hairstyle added")
 		return
 	for id in styles:
 		var it = styles[id]
 		if _usable(id, it):
 			_styles[id] = {"id": id, "name": it.name, "body": it.body, "model": it.model, "like": it.like, "color": it.color, "ears": it.ears}
 	var heads = d.get("heads", {})
-	for k in heads if heads is Dictionary else {}:
+	if not heads is Dictionary:
+		_note("heads", null, "", "must be an object: the game's own used")
+		return
+	for k in heads:
 		var h = heads[k]
 		var move = _point(h.get("move")) if h is Dictionary else null
-		if move == null or not h.get("scale") is float or not h.scale > 0.0 or not is_finite(h.scale):
-			_note("", "", "\"heads\": \"%s\" must be {\"scale\": 1.0, \"move\": [x, y, z]}: not used" % String(k).left(60))
+		if move == null or not h.get("scale") is float or not (h.scale >= 0.1 and h.scale <= 10.0):
+			_note("heads", heads, k, "\"%s\" must be {\"scale\": 0.1 to 10, \"move\": [x, y, z]}: the game's own used" % String(k).left(60))
 		else:
 			_heads[k] = [h.scale, move]
 
@@ -144,26 +151,26 @@ static func _read(d) -> void:
 ## on the MODS page.
 static func _usable(id: String, it) -> bool:
 	if not it is Dictionary:
-		return _note(id, "", "must be an object: left out")
+		return _note(id, it, "", "must be an object: left out")
 	for k in it:
 		if not k in KEYS and not String(k).begins_with("_"):
-			_note(id, k, "has no \"%s\": not used" % String(k).left(60))
+			_note(id, it, k, "has no \"%s\": not used" % String(k).left(60))
 	if not it.get("name") is String or it.name.strip_edges() == "":
-		return _note(id, "name", "needs a \"name\", in text: left out")
+		return _note(id, it, "name", "needs a \"name\", in text: left out")
 	if not it.get("body") is String or not EARS.has(it.body):
-		return _note(id, "body", "needs a \"body\", \"female\" or \"male\": left out")
+		return _note(id, it, "body", "needs a \"body\", \"female\" or \"male\": left out")
 	var game := Set4Pilot.hairs(it.body == "male")
 	if not it.get("like") is String or not it.like in game:
-		return _note(id, "like", "needs a \"like\", one of %s: left out" % ", ".join(game))
+		return _note(id, it, "like", "needs a \"like\", one of %s: left out" % ", ".join(game))
 	if not _model(it.get("model")):
-		return _note(id, "model", "\"model\": %s isn't there, or has no mesh named \"hair..\": left out" % str(it.get("model")).left(120), str(it.get("model")))
+		return _note(id, it, "model", "\"model\": %s isn't there, or has no mesh named \"hair..\": left out" % str(it.get("model")).left(120), str(it.get("model")))
 	if not it.get("color") is String or not Color.html_is_valid(it.color):
 		if it.has("color"):
-			_note(id, "color", "\"color\" must be a colour like \"#3b2a22\": the colour of \"%s\" used" % it.like)
+			_note(id, it, "color", "\"color\" must be a colour like \"#3b2a22\": the colour of \"%s\" used" % it.like)
 		it.color = Set4Pilot.hair_hex(it.like, it.body == "male")
 	var ears := _ears(it.get("ears"))
 	if it.has("ears") and ears.is_empty():
-		_note(id, "ears", "\"ears\" must be [[x, y, z], [x, y, z]], the left ear and the right: the ears of the game's casual pilot used")
+		_note(id, it, "ears", "\"ears\" must be [[x, y, z], [x, y, z]], the left ear and the right: the ears of the game's casual pilot used")
 	it.ears = EARS[it.body] if ears.is_empty() else ears
 	return true
 
@@ -184,15 +191,18 @@ static func _model(path) -> bool:
 static func _ears(v) -> Array:
 	var l = _point(v[0]) if v is Array and v.size() == 2 else null
 	var r = _point(v[1]) if l != null else null
-	return [l, r] if r != null and l.x > r.x else []
+	return [l, r] if r != null and l.x - r.x > 0.01 else []
 
 
+## A point, null for anything else and for one more than 10 m away.
 static func _point(v):
-	return Vector3(v[0], v[1], v[2]) if v is Array and v.size() == 3 and v.all(func(x): return x is float and is_finite(x)) else null
+	var p := Vector3(v[0], v[1], v[2]) if v is Array and v.size() == 3 and v.all(func(x): return x is float) else Vector3.INF
+	return p if p.length() < 10.0 else null
 
 
-static func _note(id: String, key: String, s: String, model := "") -> bool:
-	var text := ("%s %s" % [id.left(60), s]).strip_edges()
+## Said of an entry (or "styles", "heads") and, where the file has it, of the key in it: that one's mod is named.
+static func _note(id: String, it, key: String, s: String, model := "") -> bool:
+	var text := "%s %s" % [id.left(60), s]
 	print("HAIRSTYLES: ", text)
-	Mods.problem_in(PATH, text, id + "." + key if key != "" else id, model)
+	Mods.problem_in(PATH, text, id + "." + key if it is Dictionary and it.has(key) else id, model)
 	return false

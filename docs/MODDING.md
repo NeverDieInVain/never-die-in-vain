@@ -855,9 +855,9 @@ hairstyles stay as they are. The mod needs the model and a patch file ([Patch fi
 | `color` | the hair's own colour in its texture, `#rrggbb`. Left out: the colour of `like` |
 | `ears` | only for hair made over another head than the game's: that head's left and right ear, `[[x, y, z], [x, y, z]]` in metres (`ear_l` and `ear_r` of its entry in `assets/wardrobe/eyes/face_points.json`) |
 
-- **Model it over the game's casual pilot with the hairstyle `like`**: `assets/pilots/set4/master_<like>.glb`, a man's
-  `m_<like>.glb`. Hide the `hair` mesh there, put yours in its place and export your mesh alone. It needs no bones: the game
-  hangs it on the head, where it stays stiff as the game's own hair does.
+- **Model it over the head of one of the game's casual pilots**: `assets/pilots/set4/master_bob.glb`, a man's `m_crewcut.glb`
+  (the modding kit has both; the other hairstyles' heads have the same shape). Hide the `hair` mesh there, put yours in its place
+  and export your mesh alone. It needs no bones: the game hangs it on the head, where it stays stiff as the game's own hair does.
 - **Take a `like` with about the same hairline.** Each of the game's heads is open or painted in the hair's colour where its
   hair covers it, and that shows wherever yours doesn't cover it. The paint comes lowest on `bob` and `pixie`; `pigtails`,
   `braid`, `twintails`, `topbun` and `spacebuns` have none, so they suit hair that leaves the forehead free.
@@ -865,7 +865,8 @@ hairstyles stay as they are. The mod needs the model and a patch file ([Patch fi
   in `heads`, in the same file. Leave a few millimetres between the hair and the head, and look at yours in the hardsuit and
   the uniform too. A mod that replaces the pilots' bodies can patch `heads` for its own:
   `{"heads": {"hsd_": {"scale": 1.0, "move": [0, 0, 0]}}}`, by the start of the model's file name.
-- **Colour:** the player can dye it like any other. In its own `color` it shows as you painted it.
+- **Colour:** the player can dye it like any other. In its own `color` it shows as you painted it. Hair cards, cut out by their
+  texture's alpha, work too.
 - **Under a hat** a pilot has the game's hat hair, as with every hairstyle.
 - **Multiplayer:** the mod still joins an unmodded host. A player without it sees the hairstyle `like`, in the same colour.
 - A wrong value is named on the MODS page. An entry without a usable `name`, `body`, `model` or `like` is left out.

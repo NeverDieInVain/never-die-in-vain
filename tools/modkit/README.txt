@@ -246,13 +246,14 @@ to change a look everywhere (every hairstyle of the female casual outfit, say) r
     plays them for the hands; export with Animation on.
   * Hair: a mesh named hair_mesh, skinned to Head. Each of the game's hairstyles is its own file.
   * A new hairstyle, beside the game's: one GLB with the hair alone, in a mesh named hair_mesh, for every outfit at once. Open
-    the casual pilot with the nearest of the game's hairstyles (master_medium.glb, a man's m_medium.glb), make yours over that
-    head in the place of its hair, and export your mesh alone; it needs no bones. Then list it in a patch (5a),
+    game_files/assets/pilots/set4/master_bob.glb (a man's: m_crewcut.glb), hide its hair, make yours over that head, and export
+    your mesh alone; it needs no bones. Put it in your Godot project, let it import (3a), and list it in a patch (5a),
     patches/<your mod id>/data/hairstyles.json:
       {"styles": {"mymod_hime": {"name": "Hime", "body": "female", "like": "medium", "color": "#1d1a20",
                                  "model": "res://assets/pilots/hair/mymod_hime.glb"}}}
-    "like" is the hairstyle whose head you made it over, and the one that players without your mod see. "color" is the hair's
-    own colour. More in docs/MODDING.md, "Pilot hairstyles".
+    "like" is the nearest of the game's hairstyles: yours goes on that one's head, and players without your mod see that one. The
+    casual heads are all alike, but each is open or painted where its own hair covers it. "color" is the hair's own colour.
+    The list of the hairstyles and more: MODDING.txt, "Pilot hairstyles".
   * The walks, idles and sitting are Quaternius UAL1 clips (assets/quaternius/ual/UAL1_Standard.glb) played on these bones,
     so any model on this skeleton moves with them. Size: a pilot is about 1.44 m tall in the lobby (the game scales them).
   * Animations of your own, the women's and the men's apart: add assets/quaternius/ual/UAL1_Female.glb and/or UAL1_Male.glb

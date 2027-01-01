@@ -17,7 +17,7 @@ const GOOD := {"name": "Z", "body": "female", "model": DIR + "master_braid.glb",
 	"ears": [[0.14, 1.59, -0.06], [-0.14, 1.59, -0.06]]}
 const WRONG := [null, true, 0.0, 1.5, "", " ", "x", "male", "res://no_such.glb", "res://data/wardrobe.json", DIR + "masks/apose_web_rigged_iris.png",
 	"res://assets/wardrobe/hats/hat_boonie.glb", [], ["x"], {}, {"scale": 1.0}, [null, null], [[0.1, 1.0], [-0.1, 1.0]], [[0.1, 1.0, "x"], [-0.1, 1.0, 0.0]],
-	[[-0.1, 1.0, 0.0], [0.1, 1.0, 0.0]], [[0.0, 1.0, 0.0], [0.0, 1.0, 0.0]], [[0.1, 1.0, 0.0]], [[0.1, 1.0, 0.0], 5.0]]
+	[[-0.1, 1.0, 0.0], [0.1, 1.0, 0.0]], [[1e-40, 1.0, 0.0], [-1e-40, 1.0, 0.0]], [[1e40, 1.0, 0.0], [-0.1, 1.0, 0.0]], [[0.0, 1.0, 0.0], [0.0, 1.0, 0.0]], [[0.1, 1.0, 0.0]], [[0.1, 1.0, 0.0], 5.0]]
 var S4: GDScript
 var H: GDScript
 var errors := Errors.new()
@@ -76,11 +76,19 @@ func _run() -> void:
 	var hat: Dictionary = hers.merged({"cos": {"head": "hat_boonie"}})
 	_ok(S4.path_for(hat, "casual").ends_with("master_cap.glb") and _on(hat, S4.path_for(hat, "casual")) == null, "the mod's hair under a hat")
 
+	# (two meshes more: the same again, and a hair card, cut out by its texture's alpha)
+	_on(hers, S4.path_for(hers, "casual"))
+	var card: Mesh = H._meshes.t_hers[0][0].duplicate()
+	var cut: BaseMaterial3D = card.surface_get_material(0).duplicate()
+	cut.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	card.surface_set_material(0, cut)
+	H._meshes.t_hers.append_array([H._meshes.t_hers[0], [card, H._meshes.t_hers[0][1]]])
 	# its colour: its own as made, another tinted, and the game's hair under it (a guest without the mod, the roots) in the look's
 	for t in [["#c89a5a", false], ["#d04a8c", true]]:
 		var lk: Dictionary = hers.merged({"hair": t[0]}, true)
 		var at := _on(lk, S4.path_for(lk, "casual"))
-		_ok(at != null and (at.get_child(0).get_active_material(0) is ShaderMaterial) == t[1], "hair %s" % t[0])
+		_ok(at != null and at.get_child_count() == 3 and at.get_children().all(func(m): return (m.get_active_material(0) is ShaderMaterial) == t[1]), "hair %s, on each of its meshes" % t[0])
+		_ok(not t[1] or at.get_child(1).get_active_material(0).shader == S4.HAIR_SHADER and at.get_child(2).get_active_material(0).shader == S4.HAIR_CUT_SHADER, "the cut-out hair in %s" % t[0])
 		_ok(S4.hair_tint_of(lk) == t[0], "the game's hair for %s: %s" % [t[0], S4.hair_tint_of(lk)])
 
 	# the PILOT COMMS picture's head
@@ -180,8 +188,12 @@ func _heads() -> void:
 	for body: String in CASUAL:
 		var f: Array = H._ears([faces[CASUAL[body]].ear_l, faces[CASUAL[body]].ear_r])
 		_ok(f[0].distance_to(H.EARS[body][0]) < 0.0001 and f[1].distance_to(H.EARS[body][1]) < 0.0001, "the ears of the %s casual pilot are %s" % [body, f])
+	H._heads.clear()
+	H._read(root.get_node("Mods").read_json(H.PATH))
+	_ok(H._heads == H.HEADS, "the script's HEADS aren't the file's: %s" % H._heads)
 	var was: Dictionary = H._heads.duplicate()
 	for d in [null, 5.0, "x", [], {"hsd_": null}, {"hsd_": 1.0}, {"hsd_": []}, {"hsd_": {}}, {"hsd_": {"scale": 1.0}}, {"hsd_": {"scale": 0.0, "move": [0.0, 0.0, 0.0]}},
-			{"hsd_": {"scale": "1", "move": [0.0, 0.0, 0.0]}}, {"hsd_": {"scale": 1.0, "move": [0.0, 0.0]}}, {"hsd_": {"scale": INF, "move": [0.0, 0.0, 0.0]}}]:
+			{"hsd_": {"scale": "1", "move": [0.0, 0.0, 0.0]}}, {"hsd_": {"scale": 1.0, "move": [0.0, 0.0]}}, {"hsd_": {"scale": INF, "move": [0.0, 0.0, 0.0]}},
+			{"hsd_": {"scale": 1e-60, "move": [0.0, 0.0, 0.0]}}, {"hsd_": {"scale": 1e40, "move": [0.0, 0.0, 0.0]}}, {"hsd_": {"scale": 1.0, "move": [0.0, 1e40, 0.0]}}]:
 		H._read({"styles": {}, "heads": d})
 		_ok(H._heads == was, "the \"heads\" %s are used" % [d])
