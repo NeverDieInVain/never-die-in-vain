@@ -406,6 +406,10 @@ func _sync_racks() -> void:
 			(pp["t87_off"] as Node3D).visible = false
 			_kick[2 + pi] = 0.0
 			changed = true
+		for gk in ["t87", "t87_off"]:  # (a mod's gun swapped for a Type 87: the machine's yoke has the game's gun again, so the seat's too)
+			if pp.has(gk) and (pp[gk] as Node3D).has_meta("mod") and (not want or not (ys[pi] as Node3D).has_meta("mod")):
+				MechV3.dress_pylon_gun(pp[gk], "", MechV3.jian(_rack_model))
+				changed = true
 	if changed:
 		for r in _rail:
 			(r[0] as Node).queue_free()

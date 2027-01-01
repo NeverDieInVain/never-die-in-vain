@@ -27658,6 +27658,7 @@ msgstr ""
 
 #. interface
 #: scripts/loadout_editor.gd
+#: scripts/sword_cqb.gd
 msgid "GUN"
 msgstr ""
 
@@ -39077,12 +39078,6 @@ msgstr ""
 
 #. interface
 #: scripts/rack_panel.gd
-#: scripts/resupply.gd
-msgid "CAN'T CARRY A TYPE 87"
-msgstr ""
-
-#. interface
-#: scripts/rack_panel.gd
 #, c-format
 msgid "120 MM SELECTED   [%s] FIRST"
 msgstr ""
@@ -39117,6 +39112,11 @@ msgstr ""
 #. Part of a longer text: joined to other words in the game.
 #: scripts/rack_panel.gd
 msgid "DROPS YOUR "
+msgstr ""
+
+#. interface
+#: scripts/rack_panel.gd
+msgid "PYLON'S GUN"
 msgstr ""
 
 #. interface
@@ -40018,6 +40018,11 @@ msgstr ""
 #. interface
 #: scripts/resupply.gd
 msgid "A SWORD'S THERE ALREADY"
+msgstr ""
+
+#. interface
+#: scripts/resupply.gd
+msgid "CAN'T CARRY A TYPE 87"
 msgstr ""
 
 #. interface

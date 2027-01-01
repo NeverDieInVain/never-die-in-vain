@@ -2781,12 +2781,12 @@ func _gear_block(mo: MechModel, g: String) -> String:
 const NO_GEAR := [[], []]
 
 
-## Why pylon j can't take a rifle off the rack ("" it can; a Type 87 already there falls).
+## Why pylon j can't take a rifle off the rack ("" it can; a Type 87 or a mod's gun already there falls).
 func _pylon_block(mo: MechModel, j: int) -> String:
 	var load := String(mo.livery.get("pintle", Livery.PINTLE_DEFAULT))
 	if Livery.pylon_side(load, j) == "sword":
 		return "THAT'S THE SWORD'S PYLON"
-	if not MechV3.racks(mo) or not (MechV3.pylon_can_take(mo, j) or MechV3.pylon_can_give(mo, j)) or Livery.pylon_load("t87" if j == 0 else Livery.pylon_side(load, 0), "t87" if j == 1 else Livery.pylon_side(load, 1)) == "":
+	if not MechV3.racks(mo) or not (MechV3.pylon_can_take(mo, j) or MechV3.pylon_has_gun(mo, j)) or Livery.pylon_load("t87" if j == 0 else Livery.pylon_side(load, 0), "t87" if j == 1 else Livery.pylon_side(load, 1)) == "":
 		return "CAN'T CARRY A TYPE 87"
 	if mo == m.player_model:
 		if m.player.part_ratio("l_pintle" if j == 0 else "r_pintle") <= 0.0:
@@ -2910,7 +2910,7 @@ func _gear_apply(slot: int, g: String, h: int) -> void:
 	if mo == null or not h in [0, 1, 2, 3]:
 		return
 	var mine: bool = slot == int(m.player.slot)
-	var had := MechV3.hand_item(mo, h) if h < 2 else ("rifle" if MechV3.pylon_can_give(mo, h - 2) else "")
+	var had := MechV3.hand_item(mo, h) if h < 2 else ("rifle" if MechV3.pylon_can_give(mo, h - 2) else ("gun" if MechV3.pylon_has_gun(mo, h - 2) else ""))
 	var fell := GearGround.note(m, ("h%d" if h < 2 else "p%d") % (h % 2)) if mine and had != "" else {}  # (what falls can be picked up again)
 	if h >= 2:
 		MechV3.pylon_rifle(mo, h - 2, true, true)
@@ -3406,6 +3406,8 @@ const GEAR_TEST := {
 	"guns": [KEY_7, ["r_rifle", "p0"], ["p0", "out"], ["h0", "p0"], ["p1", "h0"], ["h0", "out"], ["p0", "p1"], ["r_rifle", "p0"], ["h1", "h0"], ["r_rifle", "h1"], ["h0", "h1"], ["h1", "out"], ["p1", "h1"], KEY_ESCAPE],
 	# (--rs-gear-keys=swap: rifle for rifle, hands and pylons; the left hand's 777 rounds and the left pylon's 1234 followed about)
 	"blades": [KEY_7, ["r_shield", "shield"], ["r_sword", "gun"], KEY_ESCAPE, "R", "R", "L", "L"],  # (melee: both dropped, both taken back up)
+	# (--rs-gear-keys=mod with --pylon-gun=<id>: a mod's gun on each pylon falls for a rifle from a hand, from the other pylon, off the rack)
+	"mod": [KEY_7, ["r_rifle", "p0"], ["p0", "p1"], ["r_rifle", "p0"], KEY_ESCAPE], "mod_hand": [KEY_7, "", "", "", ["h0", "p0"], ["h1", "p1"], ["p0", "h0"], KEY_ESCAPE],
 	"swap": [KEY_7, ["h0", "h1"], ["h1", "h0"], ["r_rifle", "p1"], ["h0", "p1"], ["p1", "p0"], ["p0", "h1"], ["p0", "out"], KEY_ESCAPE]}
 const GEAR_TEST_DROP := ["L", "R"]
 const GEAR_TEST_PICK := ["L", "", "L", "R", "L", "", "R", "", "R"]  # (--rs-gear-keys=pick: dropped, taken back up; the 4th: both on the ground, 5th, 7th: each taken; =pick_mate, a guest beside a host on =drop_l: the host's taken)
