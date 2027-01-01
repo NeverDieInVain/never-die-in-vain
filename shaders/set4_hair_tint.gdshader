@@ -3,6 +3,7 @@
 // over the hair texture's mean (base_lum), sets how bright the chosen colour is there: the strands' light and shade
 // kept, the hue the look's. `contrast` < 1 eases it, so a dark style lifted to silver doesn't blow out.
 shader_type spatial;
+render_mode cull_disabled;  // (as the hair's own materials: a lock can be a single sheet)
 
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap, repeat_disable;

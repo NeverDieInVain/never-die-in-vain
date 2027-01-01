@@ -10,6 +10,7 @@ var male := 0  # (0 / 1: the man's face sits a little higher)
 var model: Node3D
 var sk: Skeleton3D
 var head := -1
+var path := ""
 var rest: Quaternion
 var mat: ShaderMaterial
 var _lums := {}  # a hair texture's path -> its mean brightness (Set4Pilot._mean_lum reads the picture back: done on the worker)
@@ -18,6 +19,7 @@ var _lums := {}  # a hair texture's path -> its mean brightness (Set4Pilot._mean
 ## False: this model has no head to draw a face on (comms.gd keeps the still picture).
 func prepare(index: int, look: Dictionary, scene: PackedScene) -> bool:
 	male = index
+	path = scene.resource_path
 	model = scene.instantiate()
 	var found := model.find_children("*", "Skeleton3D", true, false)
 	if found.is_empty():
@@ -50,13 +52,17 @@ func prepare(index: int, look: Dictionary, scene: PackedScene) -> bool:
 
 func finish(look: Dictionary) -> void:
 	mat.set_shader_parameter("sheet", Atlas.texture())
-	var tint := Set4Pilot.hair_tint_of(look) if not look.is_empty() else ""
-	if tint == "":
+	if look.is_empty():
 		return
 	Set4Pilot._hair_lum.merge(_lums)
 	var painter := Set4Pilot.new()
 	painter.model = model
-	painter.set_hair_tint(Color(tint))
+	painter._sk = sk
+	painter._path = path
+	var tint := Set4Pilot.hair_tint_of(look)
+	if tint != "":
+		painter.set_hair_tint(Color(tint))
+	Set4Pilot.HAIR.wear(painter, look)
 	painter.model = null
 	painter.free()
 
