@@ -1287,6 +1287,44 @@ both of the pair, as it did before; name the new one too to give it its own numb
 - **Tests:** `--servolog` logs each move, refusal and the drain; `--servo-off` turns strain and the lock off;
   `--servo-test` logs the chords' gate as the lock comes on and goes off.
 
+## Pilot motion
+
+Code: `scripts/set4_motion.gd` (Set4Motion). `data/pilot_motion.json` says how a pilot in the base goes from one clip to the
+next. Change only what you need with a patch file ([Patch files](#patch-files)). This one gives every change a longer blend,
+and keeps the legs in step between walking, jogging and sprinting:
+
+```json
+{"clips": {
+	"*": {"blend": 0.3, "from": {"Sprint": {"blend": 0.3}}},
+	"Walk": {"start": "step"},
+	"Jog_Fwd": {"start": "step"},
+	"Sprint": {"start": "step", "blend": 0.25, "from": {"Idle": {"blend": 0.15}}}
+}}
+```
+
+The rows go by the clip she goes **to**, by its name in the pack: `Idle`, `Idle_Talking`, `Walk`, `Jog_Fwd`, `Sprint` (Shift),
+`Sitting_Idle`, `Sitting_Talking`, or one a routine plays (`Interact`, `ual2/Idle_FoldArms`). `"*"` is every clip. A row's
+`"from"` holds the same values for one clip she comes from. The nearest row that has a value gives it: the clip's `"from"`, the
+clip, `"*"`'s `"from"`, `"*"`. Write the names as they are here. A wrong name or value is left out, a number out of its range
+goes to the nearest limit, and the MODS page names both.
+
+| Key | What it is | The game's | Range |
+|---|---|---|---|
+| `blend` | seconds the old clip takes to go over into the new one | 0.2; into the sprint 0.12 (`Sprint`), out of it 0.25 (`"*"` from `Sprint`) | 0 to 3 |
+| `start` | where the new clip starts, as a part of it (0 is its first frame), or `"step"`: at the point of the step she's in (only into `Walk`, `Jog_Fwd` and `Sprint`) | 0 | 0 to 1 |
+| `speed` | how fast the clip plays; she crosses the room at the same speed | 1 | 0.1 to 4 |
+| `above` | `Walk`, `Jog_Fwd` and `Sprint`: she does it above this speed, the fastest of the three if she's above more than one. Standing is 0, a walk 0.55, a run 1, Shift 1.3. Not in a `"from"` | 0.05, 0.62, 1.15 | 0 to 5 |
+
+- `"step"` works out each clip's steps from the swing of its thighs, so it fits your own clips too (`UAL1_Female.glb`, the
+  kit's README 4b), whichever foot they begin on. From standing there is no step: the clip starts at its first frame.
+- Into and out of a chair is always at once: she is moved onto it or off it in that frame. Only the game's own sprint still
+  eases out.
+- It works for the game's own sprint and for a `Sprint` clip of yours. After the game's own, a jog with `"start": 0` goes on
+  from where it was before the sprint. Out of the game's own she eases from the pose she was in, so a long blend there looks
+  like a short pause.
+- The G dances, the clips for a held drink or cigarette, and the pilots on foot in a mission have their own blends, which a mod
+  can't change.
+
 ## BETA classes
 
 Code: `scripts/beta_kinds.gd` (BetaKinds). For 0.7.10. `data/beta_kinds.json` holds the BETA classes' numbers: how tough,
@@ -1548,7 +1586,7 @@ copy). A 120 MB model takes about 5 s to check, once.<!-- /project only -->
   its player out of every unmodded host's game): `data/player_callsigns.json` (the enlist screen's callsign picks),
   `data/controls_card.json` (the F1 card's words), `data/mission_builder_manual.txt`, `data/research/`, `data/operations/` (since 0.8.0: the mission that's primed is sent whole), and the cosmetic-only
   files: `data/wardrobe.json` (the clothing catalogue and COMMISSARY prices), `data/prop_holds.json` (the CLOTHING STUDIO's
-  hand props), `data/clothing_clip/`, and the retired `data/cosmetics.json` / `data/cosmetics_atlas.json`. A mod that only
+  hand props), `data/pilot_motion.json` (how the base's pilots blend from clip to clip), `data/clothing_clip/`, and the retired `data/cosmetics.json` / `data/cosmetics_atlas.json`. A mod that only
   changes what you wear or hold joins an unmodded host: others get your worn item's id only, and a machine without that
   item draws nothing for it (no error). Every other `data/` file must match,
   even one that only changes what your own machine shows or says: the radio, briefing and PA lines, the intro's talks,

@@ -396,6 +396,7 @@ const LOCAL_ONLY := [
 	# (Cosmetics.item() = {}, so no hat / jacket / glasses, no error), and a held prop's offsets are this machine's own drawing.
 	"data/wardrobe.json",  # the wardrobe catalogue and commissary prices (Cosmetics; looks only, bought on the player's own account)
 	"data/prop_holds.json",  # the CLOTHING STUDIO's saved prop holds (Set4Hold: where a cigar or can sits in the hand)
+	"data/pilot_motion.json",  # how the base's pilots blend from clip to clip (Set4Motion: each machine draws its own)
 	"data/cosmetics.json",  # the old pixel-head catalogue (mothballed; Cosmetics.layers finds nothing of it)
 	"data/cosmetics_atlas.json",  # its sprite atlas index (same)
 	"data/clothing_clip/",  # the clothing studio's per-build fit scans (a tool's files; the game doesn't read them in play)
@@ -1025,6 +1026,7 @@ func look_over() -> void:
 	_script("beta_big").ids()
 	_script("servo_strain").num_move("")
 	_script("cosmetics").items()
+	_script("set4_motion").above("walk")
 	var n := 0
 	for id in problems:
 		n += (problems[id] as Array).size()
