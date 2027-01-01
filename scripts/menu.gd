@@ -2225,6 +2225,8 @@ func _status(t: String, bad := false) -> void:
 
 ## What this PC's player can do something about (0.7.8): under the crash line and BugSend's, top right.
 const NOTICE_LOAD_FAILED := "%s couldn't be loaded.\nClose the game, start it again and try once more.\nIf it keeps happening, send a report from SETTINGS > LOGS / BUG REPORTS."
+## (Crash.damaged_file: a broken download or unzip, or a failing disk. NDIV-AQ, 2026-12-31. DRAFT wording, for the Developer.)
+const NOTICE_DAMAGED := "Some of the game's files are damaged, so parts of the game may be missing or crash.\nDownload the game again and unzip all of it. Your saves are kept."
 const NOTICE_TEMP := "The game is running from inside its .zip.\nUnzip it to a folder first, or your RENDERER and RENDER THREAD choices won't be kept."
 const NOTICE_GPU := "Your graphics card stopped responding last time.\nA lower preset in GRAPHICS or a newer graphics driver may help."
 ## (Game.igpu_started_low: once, on integrated graphics. DRAFT wording, for the Developer.)
@@ -2343,6 +2345,8 @@ func _add_notices(top: float, under_banner: bool) -> void:
 	if LoadingScreen.failed != "":  # (sent back here: LoadingScreen._load_failed)
 		say.append(NOTICE_LOAD_FAILED % LoadingScreen.failed)
 		LoadingScreen.failed = ""
+	if Crash.damaged_file != "":
+		say.append(NOTICE_DAMAGED)
 	if Crash.on_opengl():
 		say.append(NOTICE_OPENGL % RenderingServer.get_video_adapter_name())
 	if Crash.gpu_lost:

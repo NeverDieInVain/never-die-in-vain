@@ -6,6 +6,7 @@ extends Node3D
 ## rifle (the Quaternius pack's, tools/blender/funeral_rifle.py) on the right hand: port, present, aim, the kick of a
 ## shot. Origin at the feet, facing -Z.
 
+const GameFiles := preload("res://scripts/game_files.gd")
 const RIFLE := "res://assets/iso/props/hand/drill_rifle.glb"
 const RIFLE_FIT := "res://assets/iso/props/hand/drill_rifle_fit.json"
 const RIFLE_META := "res://assets/iso/props/hand/drill_rifle.json"
@@ -88,12 +89,17 @@ func _process(_dt: float) -> void:
 ## The rifle on the right hand, where the clips' hands hold it.
 func give_rifle() -> void:
 	if _fit.is_empty():
-		_fit = JSON.parse_string(FileAccess.get_file_as_string(RIFLE_FIT))
-		_meta = JSON.parse_string(FileAccess.get_file_as_string(RIFLE_META))
+		_fit = Set4Hat._json(RIFLE_FIT)
+		_meta = Set4Hat._json(RIFLE_META)
 	var att := BoneAttachment3D.new()
 	att.bone_name = "hand_r"
 	s4._sk.add_child(att)
-	rifle = (load(RIFLE) as PackedScene).instantiate() as Node3D
+	rifle = GameFiles.model(RIFLE)
+	muzzle = Marker3D.new()
+	if _fit.is_empty() or _meta.is_empty():  # (damaged files: empty hands; the volley's flash still needs its muzzle)
+		att.add_child(rifle)
+		rifle.add_child(muzzle)
+		return
 	# in the bone's own frame (units: the pack's metres, this body's by the Head bone)
 	var hb := s4._sk.find_bone("Head")
 	var k: float = s4._sk.get_bone_global_rest(hb).origin.length() / _rest_head_len()
@@ -102,7 +108,6 @@ func give_rifle() -> void:
 	var basis := Basis(Vector3(b[0][0], b[1][0], b[2][0]), Vector3(b[0][1], b[1][1], b[2][1]), Vector3(b[0][2], b[1][2], b[2][2]))
 	rifle.transform = Transform3D(basis.scaled(Vector3.ONE * k) * Basis.from_scale(RIFLE_K), Vector3(o[0], o[1], o[2]) * k)
 	att.add_child(rifle)
-	muzzle = Marker3D.new()
 	var m: Array = _meta["muzzle"]
 	muzzle.position = Vector3(m[0], m[1], m[2])
 	rifle.add_child(muzzle)
@@ -118,6 +123,8 @@ static var _pack_head := 0.0
 static func _rest_head_len() -> float:
 	if _pack_head <= 0.0:
 		var src: Array = Set4Pilot._source(Set4Pilot.DRILL_LIB)
+		if src.is_empty():
+			return 1.6  # (a damaged file: about the pack's own)
 		var sk: Skeleton3D = src[1]
 		_pack_head = sk.get_bone_global_rest(sk.find_bone("Head")).origin.length()
 	return _pack_head

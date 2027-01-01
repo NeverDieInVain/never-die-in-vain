@@ -8,6 +8,7 @@ extends Node3D
 ## Lobby only: portraits, the cockpit and the mission figures still read the old look fields.
 
 const FIT := preload("res://scripts/wardrobe_fit.gd")
+const GameFiles := preload("res://scripts/game_files.gd")
 const DIR := "res://assets/pilots/set4/"
 const WALK_LIB := "res://assets/quaternius/ual/UAL1_Standard.glb"
 const LIB2 := "res://assets/quaternius/ual2/UAL2.glb"  # (IsoLife's "ual2/<name>" clips)
@@ -198,20 +199,39 @@ static func hairs(male: bool) -> Array:
 	return HAIR_M if male else HAIR_F
 
 
+const STAND_INS := ["master_bob.glb", "male_soldier_rigged.glb", "mu_cap.glb"]  # for a model that can't be read, the first of them that can
+
+
+## No model at all could be read: a skeleton with nothing on it, so she's only unseen.
+static func _bare() -> Node3D:
+	var n := Node3D.new()
+	var sk := Skeleton3D.new()
+	n.add_child(sk)
+	for b in ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head"]:
+		var i := sk.add_bone(b)
+		sk.set_bone_parent(i, i - 1)
+		sk.set_bone_rest(i, Transform3D(Basis.IDENTITY, Vector3(0, 0.95 if i == 0 else 0.13, 0)))
+	sk.reset_bone_poses()
+	return n
+
+
 func build(path: String) -> void:
 	var own := CustomPilots.is_path(path)  # (a player's own character: scripts/custom_pilots.gd)
 	if not own and (not (path.begins_with(DIR) and path.ends_with(".glb")) or not ResourceLoader.exists(path)):  # (it comes over the network too)
 		push_warning("Set4Pilot: no model " + path)
 		path = DIR + "master_bob.glb"
 	_path = path
-	var ps: PackedScene = CustomPilots.scene(path) if own else load(path) as PackedScene
+	var ps: PackedScene = CustomPilots.scene(path) if own else GameFiles.scene(path)
 	if ps == null:  # (in the pack but damaged, so exists() passed: calling a null scene closed the game, NDIV-9B, 2026-12-29)
 		push_warning("Set4Pilot: the model can't be read, a damaged game file? " + path)
 		own = false
-		path = DIR + "master_bob.glb"
+		for f: String in STAND_INS:
+			path = DIR + f
+			ps = GameFiles.scene(path)
+			if ps != null:
+				break
 		_path = path
-		ps = load(path) as PackedScene
-	model = ps.instantiate()
+	model = ps.instantiate() if ps != null else _bare()
 	add_child(model)
 	_model_at = model.position
 	rotation.y = PI  # (glTF: her front is +Z; a Chibi's is -Z)
@@ -535,6 +555,8 @@ func pack_clip(n: String, loop := true, upper := false) -> String:
 		var hand := n.begins_with("hand/") or n.begins_with("smoke/")  # (the right arm alone)
 		var drill := n.begins_with("drill/")
 		var src: Array = _source(DRILL_LIB if drill else (LIB2 if n.begins_with("ual2/") else (SMOKE_LIB if n.begins_with("smoke/") else (HAND_LIB if hand else WALK_LIB))))
+		if src.is_empty():
+			return ""
 		var sap: AnimationPlayer = src[0]
 		var ln := String(sap.get_animation_library_list()[0])
 		var bare := n.trim_prefix("ual2/").trim_prefix("hand/").trim_prefix("smoke/").trim_prefix("drill/")
@@ -587,10 +609,15 @@ func own_grip(n: String) -> String:
 	return "x/" + key
 
 
+## A clip pack: [its AnimationPlayer, its Skeleton3D, its root], or [] if the file can't be read.
 static func _source(file: String) -> Array:
 	Crash.at_quit(_let_go)
 	if not _srcs.has(file):
-		var src: Node = (load(file) as PackedScene).instantiate()
+		var ps := GameFiles.scene(file)
+		if ps == null:
+			_srcs[file] = []
+			return []
+		var src: Node = ps.instantiate()
 		_srcs[file] = [src.find_child("AnimationPlayer", true, false), src.find_children("*", "Skeleton3D", true, false)[0], src]
 	return _srcs[file]
 
@@ -598,7 +625,7 @@ static func _source(file: String) -> Array:
 ## The game closing: the clip packs' scenes freed (they're out of the tree, nothing else would: Crash.at_quit).
 static func _let_go() -> void:
 	for s in _srcs.values():
-		if is_instance_valid(s[2]):
+		if not s.is_empty() and is_instance_valid(s[2]):
 			(s[2] as Node).free()
 	_srcs.clear()
 
@@ -622,7 +649,14 @@ func _chain(n: Node3D) -> Transform3D:  # the node's transform in the model's fr
 func _lib(path: String) -> AnimationLibrary:
 	if _libs.has(path):
 		return _libs[path]
-	var src: Node = (load(WALK_LIB) as PackedScene).instantiate()
+	var ps := GameFiles.scene(WALK_LIB)
+	if ps == null:  # (she stands still: the names are there, with nothing in them)
+		var still := AnimationLibrary.new()
+		for n in ["idle", "walk", "jog_fwd", "sitting_idle", "sitting_talking", "idle_talking"]:
+			still.add_animation(n, Animation.new())
+		_libs[path] = still
+		return still
+	var src: Node = ps.instantiate()
 	var sap := src.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	var ln := String(sap.get_animation_library_list()[0])
 	var pk := src.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
