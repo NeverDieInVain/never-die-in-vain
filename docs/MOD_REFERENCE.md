@@ -1,6 +1,6 @@
 # NEVER DIE IN VAIN: mod reference
 
-Every file a mod can add, replace or patch, and every key the game reads in it, read from the game's code (game version 0.7.10, 113 files, 10202 keys).
+Every file a mod can add, replace or patch, and every key the game reads in it, read from the game's code (game version 0.7.10, 114 files, 10206 keys).
 The guides are [MODDING.md](MODDING.md) and the modding kit's README.txt: start there. This is the full list.
 
 Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference.py --write-md`. Don't edit it by hand: change the JSON, then run that. The full key tables of the 12 largest files are in [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md).
@@ -152,6 +152,7 @@ Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference
 | `data/regress/baseline.json` | dev | no | yes | 8 | [Regression last results](#dev-regress-baseline) |
 | `data/regress/known.json` | dev | no | yes | 3 | [Regression known gaps](#dev-regress-known) |
 | `data/regress/tier.json` | dev | no | yes | 13 | [Regression tier](#dev-regress-tier) |
+| `data/easter_egg_tips.json` | mod | yes | no | 4 | [Loading screen easter eggs](#easter-egg-tips) |
 
 ## Mod files
 
@@ -2238,6 +2239,47 @@ Notes:
 | `talk._<comment>` | `any` | - | - | A comment: not read. |
 | `talk.out` | `array<array>` | `[]` | - | Exchanges between two pilots at home. |
 | `talk.out[]` | `array` | - | - | [0] the first pilot's line, [1] the reply; {a} {b} their names, {fl} the flight. |
+
+<a id="easter-egg-tips"></a>
+
+### Loading screen easter eggs: `data/easter_egg_tips.json`
+
+- **Path:** `data/easter_egg_tips.json`
+- **Status:** mod
+- **Patchable:** yes
+- **Multiplayer key:** no (Mods.LOCAL_ONLY)
+- **New files:** no
+- **Read by:** `scripts/loading_screen.gd:_read_eggs`
+- **Docs:** `docs/MODDING.md#loading-screen-easter-eggs`
+
+Rare loading screen tips: one tip in 1000 is one of these, each as likely as the others. They show with HATE MODE on too and are never translated.
+
+Notes:
+
+- In Mods.LOCAL_ONLY: left out of the multiplayer key.
+- tips has "id"s: add to it with __merge_by_id.
+
+Example:
+
+```json
+{
+  "tips": {
+    "__merge_by_id": [
+      {
+        "id": "my_egg",
+        "text": "MY LINE"
+      }
+    ]
+  }
+}
+```
+
+| Key | Type | Default | Range | Meaning |
+|---|---|---|---|---|
+| `tips` | `array<object>` | required | - | The eggs. |
+| `tips[].id` | `string` | required | - | The egg's name, for patches. |
+| `tips[].text` | `string` | required | - | The line shown, cut to 200 characters. An egg without one is skipped. |
+| `tips[].heading` | `string` | - | - | The heading over it, cut to 60 characters; without one, the usual heading. |
 
 ## Research
 

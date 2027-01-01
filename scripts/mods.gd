@@ -380,6 +380,7 @@ var _mp_key := "?"
 ## An entry ending in "/" is a folder: every file under it.
 const LOCAL_ONLY := [
 	"data/player_callsigns.json",  # the campaign character's callsign picks on the enlist screen (Pilots.curated_groups; the host settles a clash)
+	"data/easter_egg_tips.json",  # the loading screen's easter egg tips (LoadingScreen)
 	"data/controls_card.json",  # the F1 card's words (which key does what is each player's own, KeyBinds)
 	"data/mission_builder_manual.txt",  # the MISSION BUILDER ACADEMY's manual
 	# RESEARCH TREES (Research; MOD COMPATIBILITY, the Developer 2026-12-21): each player's own points and unlocks, earned on

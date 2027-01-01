@@ -1493,6 +1493,22 @@ and balance are a starting point. Copy one, change it, and make it yours. This p
 - The example: `mods_example/example_big_beta` (the kit's `big_beta_example/`), three copies and a mission with them.
 <!-- project only -->- **Code notes:** [BETA_BIG.md](BETA_BIG.md). **Check:** `tools/big_beta_builder_test.gd` (its header has the command).<!-- /project only -->
 
+## Loading screen easter eggs
+
+One loading tip in 1000 is an easter egg, picked evenly from `data/easter_egg_tips.json`. The game's own entry there
+(`taka_4`) is the one to copy. Add yours with a patch, `patches/<your mod id>/data/easter_egg_tips.json`:
+
+```json
+{"tips": {"__merge_by_id": [
+	{"id": "my_egg", "heading": "MY HEADING", "text": "MY LINE"}
+]}}
+```
+
+`id` and `text` are required. Without a `heading`, the usual one stays. A `heading` over 60 characters and a `text` over
+200 are cut and end in "...", and line breaks become spaces. Use an `id` no other mod is likely to pick: a
+repeated one changes that egg instead of adding one. `{"id": "taka_4", "__remove": true}` drops an egg. The file is
+not in the multiplayer key, so a player with their own eggs can still join anyone.
+
 ## Other data files
 
 The sections above cover the hooks made for mods. The rest of `data/` is the game's own content: a mod may replace a
