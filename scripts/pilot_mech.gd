@@ -984,6 +984,19 @@ var pivot_turn := PI  # the burn's turn: PI the pivot, TAU the spin
 var spin_again := false  # Q+E pressed again while a spin's under way (SwordCqb: the twin-blade spin's drill)
 var spin_saw := false  # Q+D / A+E pressed while a spin's under way (SwordCqb: the twin-blade spin's buzzsaw)
 var pivot_len := PIVOT_T  # s it takes
+## THE QUICK TURN, PROGRAMMED (a player 2026-12-31: "choose how much you rotate with the combos Q+D and A+E"; the Developer: "via TSF OS, either
+## a set degree turn e.g. 75 degrees, or a held move"): TsfOs.sys "turn", 180 as ever, a smaller angle at the same pace, or 0: it turns for as
+## long as both keys are held (_turn_held_step). Propellant, speed lost in NOE and the shake it gives clingers go by the angle. With the sword's
+## button (the vault, NOE's cut) it's always the half turn: the cuts are timed to it.
+const TURN_MIN_T := 0.2  # s: the shortest set turn
+const TURN_MIN_PROP := 0.25  # of PIVOT_PROP: the least a turn burns
+const TURN_HELD_RATE := deg_to_rad(180.0)  # rad/s held (the half turn averages 300 deg/s)
+const TURN_HELD_UP := 0.12  # s to that rate
+const TURN_HELD_DOWN := 0.08  # s to stop once a key's let go
+var turn_held := false
+var turn_len := PIVOT_T  # the turn's length before any perk (Xinba's roll rate: Tuning._pivot_step)
+var _turn_k := 1.0  # the turn, of a half turn
+var _turn_paid := 0.0  # propellant asked of _burn for it so far
 # The SPIN (the Developer, 2026-10-09): Q and E pressed together, a full 360 on opposed jump-unit
 # thrust. Ends facing the way it started, so it's no manoeuvre: it's for the clingers, flung by
 # the whip of it (SHED_SPIN, and a second SHED_SPIN2), at over twice a pivot's propellant and heat.
@@ -1178,7 +1191,7 @@ func blend_late() -> bool:
 	yaw = _pivot_from
 	yaw_target = yaw
 	_pivot_cd = 0.0
-	propellant = minf(propellant + PIVOT_PROP * burn_scale * mv_burn, 100.0)  # (the plain pivot's burn handed back: start_pivot takes it again)
+	propellant = minf(propellant + _turn_paid * burn_scale * mv_burn, 100.0)  # (the plain pivot's burn handed back: start_pivot takes it again)
 	start_pivot(d)
 	return blend
 
@@ -2118,6 +2131,7 @@ const RIDE_CLIMB := 1.0  # s from the ground up onto the deck
 var ride_unit := -1
 const EvacScooter = preload("res://scripts/evac_scooter.gd")
 var scooter: EvacScooter
+var pod_ride := 0  # selected in a landed pod, retained for this pilot
 var weev_recovery := 0.0  # seconds left to regain footing after landing
 var _ride_in := 1.0
 var _ride_from := Vector3.ZERO
@@ -2342,6 +2356,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		# Out of the machine: just a head that looks around.
 		if scooter != null:
 			scooter.press(event)
+		elif phase == "pod" and Game.last_resort and Game.last_resort.can_deploy_scooter():
+			var step := int(event.is_action_pressed("right")) - int(event.is_action_pressed("left"))
+			pod_ride = posmod(pod_ride + step, EvacScooter.Rides.IDS.size())
 		if event is InputEventMouseMotion and PadInput.looks(event):
 			yaw_target -= event.screen_relative.x * sens * 1.4
 			aim_pitch = clampf(aim_pitch - event.screen_relative.y * sens * 1.4, deg_to_rad(-75.0), deg_to_rad(75.0))
@@ -4980,6 +4997,15 @@ func _noe_ride_dir(fwd_in: float, hvel: Vector3, ff: Vector3) -> Vector3:
 ## The sword's button just after a plain NOE pivot's chord (SwordCqb.BLEND_LATE): the pivot becomes the sword's.
 func noe_cut_late() -> void:
 	if noe and pivot_t >= 0.0 and not noe_cut:
+		if turn_held or pivot_turn < PI - 0.01:  # (a programmed turn: the half turn from here, on from where the hull has got to)
+			turn_held = false
+			_turn_k = 1.0
+			pivot_turn = PI
+			pivot_len = PIVOT_T
+			turn_len = PIVOT_T
+			pivot_t = acos(clampf(1.0 - 2.0 * absf(yaw - _pivot_from) / PI, -1.0, 1.0)) / PI * PIVOT_T
+			_burn(maxf(PIVOT_PROP - _turn_paid, 0.0))
+			_turn_paid = PIVOT_PROP
 		_noe_ride_start()
 
 
@@ -5005,6 +5031,9 @@ func start_pivot(dir: float) -> void:
 	pivot_dir = dir
 	pivot_turn = PI
 	pivot_len = PIVOT_T
+	turn_held = false
+	turn_len = PIVOT_T
+	_turn_k = 1.0
 	pirou = false
 	blend = not noe and Game.sword != null and Game.sword.blend_ok() and Game.sword.blend_btn()
 	noe_cut = false
@@ -5029,21 +5058,25 @@ func start_pivot(dir: float) -> void:
 		if _spin_log:
 			LogBatch.out("BLENDER arc %.1f m high, heat %.0f" % [_bl_h, heat])
 		_burn(BLEND_PROP - PIVOT_PROP)
+	elif not noe_cut:
+		_turn_programmed()
 	_pivot_from = yaw
-	_pivot_cd = PIVOT_CD + PIVOT_T
+	_pivot_cd = PIVOT_CD + turn_len
 	pivot_count += 1
-	_burn(PIVOT_PROP)
+	_turn_paid = PIVOT_PROP * maxf(_turn_k, TURN_MIN_PROP)
+	_burn(_turn_paid)
 	_lock_roll = true
 	_lock_side = true
 	_wind = -1.0  # (a Q/E hop just begun gives way to the chord)
 	hop_crouch = 0.0
 	_dash_t = 0.0
 	if noe:
-		vel.x *= PIVOT_KEEP_NOE
-		vel.z *= PIVOT_KEEP_NOE
+		var keep := pow(PIVOT_KEEP_NOE, _turn_k)
+		vel.x *= keep
+		vel.z *= keep
 	kick(0, 1.0)
 	jolt.emit(1.6)
-	_shed(SHED_PIVOT)
+	_shed(SHED_PIVOT * _turn_k)
 	if _spin_log:
 		LogBatch.out("PIVOT #%d dir=%+d mode=%s yaw=%.0f" % [pivot_count, int(dir), "noe" if noe else ("hover" if hover else ("ground" if grounded else "air")), rad_to_deg(yaw)])
 
@@ -5243,7 +5276,58 @@ func spin_burn() -> float:
 	return pivot_dir * (smoothstep(0.0, 0.08, f) if f < 0.6 else -0.7 * (1.0 - smoothstep(0.85, 1.0, f)))
 
 
+## The turn as the TSF OS has it (start_pivot, no sword's button).
+func _turn_programmed() -> void:
+	var deg := int(Weapons.TsfOs.sys["turn"])
+	if deg == 0:
+		turn_held = true
+		_turn_k = 0.0  # (paid for as it turns)
+		turn_len = TURN_MIN_T
+	elif deg < 180:
+		_turn_k = deg / 180.0
+		pivot_turn = PI * _turn_k
+		turn_len = maxf(PIVOT_T * _turn_k, TURN_MIN_T)
+		pivot_len = turn_len
+
+
+## The held turn: round at TURN_HELD_RATE while both keys are down, stopped by the counter-burn once one's let go (or the tank's dry).
+## pivot_t waits just past half way meanwhile: the units shown at full burn, and no half turn's cut begun in the middle of it.
+func _turn_held_step(dt: float) -> void:
+	var stopping := pivot_t >= pivot_len * 0.6
+	var keys: bool = (_ck_held[0] and _ck_held[3]) if pivot_dir > 0.0 else (_ck_held[2] and _ck_held[1])
+	if not stopping and (not keys or propellant <= 0.0):
+		stopping = true
+		pivot_t = pivot_len * 0.6
+		kick(1, 0.8)
+		jolt.emit(0.7)
+	pivot_t = minf(pivot_t + dt, pivot_len * (0.99 if stopping else 0.55))
+	yaw_rate = move_toward(yaw_rate, 0.0 if stopping else pivot_dir * TURN_HELD_RATE, TURN_HELD_RATE / (TURN_HELD_DOWN if stopping else TURN_HELD_UP) * dt)
+	yaw += yaw_rate * dt
+	yaw_target = yaw
+	var k := absf(yaw_rate) * dt / PI
+	_turn_k += k
+	var owed := PIVOT_PROP * _turn_k - _turn_paid
+	if owed > 0.0:
+		_turn_paid += owed
+		_burn(owed)
+	_shed(SHED_PIVOT * k)
+	if noe:
+		var keep := pow(PIVOT_KEEP_NOE, k)
+		vel.x *= keep
+		vel.z *= keep
+	if stopping and is_zero_approx(yaw_rate):
+		if _noe_log_on or _spin_log:
+			LogBatch.out("PIVOT held end turned=%.0f deg" % rad_to_deg(yaw - _pivot_from))
+		pivot_t = -1.0
+		turn_held = false
+		yaw = wrapf(yaw, -PI, PI)
+		yaw_target = yaw
+
+
 func _pivot_step(dt: float) -> void:
+	if turn_held and pivot_turn < 4.0:
+		_turn_held_step(dt)
+		return
 	var f0 := pivot_t / pivot_len
 	pivot_t += dt
 	var f := clampf(pivot_t / pivot_len, 0.0, 1.0)
@@ -5482,12 +5566,12 @@ func _noe_attitude(dt: float, roll_in: float, up3: Vector3, climb: bool, sink: b
 			yaw_target += w
 		bank -= hv.normalized() * side * BANK_BLEED  # a hard banked turn bleeds speed
 	if assist:
+		var ahead := ground_ahead()
 		if climb:
-			noe_agl += 34.0 * dt
+			noe_agl = maxf(noe_agl, pos.y - ahead) + 34.0 * dt  # up from where you are, as C's drop: the ground fallen away, Space ends the sink at once (a player 2026-12-31)
 		if sink:
 			noe_agl = minf(noe_agl, agl) - 90.0 * dt  # drop from where you are, not from the setting (hard)
 		noe_agl = clampf(noe_agl, 3.0, 1500.0)  # no artificial ceiling: the lasers are the ceiling
-		var ahead := ground_ahead()
 		var cap := _roof_cap()
 		var e := pos.y - minf(ahead + noe_agl, cap)  # above the hold
 		# (THE PULL-UP, 2026-11-05: a mountainside well above the hold (NOE_PULLUP_E) climbs at up to NOE_PULLUP_V, not

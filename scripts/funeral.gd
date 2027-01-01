@@ -43,6 +43,7 @@ static func make() -> Node:
 	return Funeral3D.new()
 
 
+const GameFiles := preload("res://scripts/game_files.gd")
 const SKIP_AFTER := 4.0
 const BG := "res://assets/lounge/funeral.png"
 const W := 1536.0  # the background's size: the stage's frame
@@ -505,7 +506,7 @@ func _do(what: String) -> void:
 			# The rifles crack on the command's last syllable.
 			var lag := 0.0
 			if ResourceLoader.exists(path):
-				lag = clampf(((load(path) as AudioStream).get_length() - 1.6) * 0.75, 0.25, 0.9)  # (tools/voice/outdoors.py adds 1.6 s of tail)
+				lag = clampf((GameFiles.sound_length(path) - 1.6) * 0.75, 0.25, 0.9)  # (tools/voice/outdoors.py adds 1.6 s of tail)
 			get_tree().create_timer(lag).timeout.connect(_volley)
 		"bugle":
 			if _bugle.stream:

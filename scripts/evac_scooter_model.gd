@@ -8,6 +8,7 @@ const STEM := Vector3(0, 0, -0.43)
 const TYRE := 0.155
 const AXLE := 0.555
 const CENTRE := Vector3(0, 0.88, 0)
+var kind := 0
 var rig := Node3D.new()
 var deck := Node3D.new()
 var fork := Node3D.new()
@@ -84,17 +85,7 @@ func build(look: Dictionary) -> void:
 	_box(deck, Vector3(0.099, 0.016, 0.01), Vector3(0, 0.307, 1.163), stop)
 	_box(deck, Vector3(0.113, 0.071, 0.012), Vector3(0, 0.247, 1.164), olive)
 	_stencil(deck, "04", Vector3(0, 0.247, 1.172), 0.0, 0.00145)
-	rider = Set4Figure.make(look)
-	rig.add_child(rider)
-	rider.position = Vector3(0, DECK, 0.07)
-	_grip.y = DECK + float(rider.get("height")) * 0.65
-	if rider is Set4Figure:
-		rider.set_process(false)
-		rider.s4.ap.stop()
-		_sk = rider.s4.model.find_children("*", "Skeleton3D", true, false)[0]
-		_sk.reset_bone_poses()
-	else:
-		rider.set("anim", "ride")
+	_setup_rider(look)
 	# Folding joint and telescoping post. The front wheel and grips steer together.
 	var top := Vector3(0, _grip.y, _grip.z) - STEM
 	var hinge := Vector3.UP * 0.293
@@ -112,6 +103,20 @@ func build(look: Dictionary) -> void:
 	_box(fork, Vector3(0.131, 0.081, 0.096), top, dark)
 	_box(fork, Vector3(0.105, 0.028, 0.012), top + Vector3.FORWARD * 0.05, lamp)
 	_box(fork, Vector3(0.15, 0.018, 0.111), top + Vector3(0, 0.033, -0.014), olive)
+
+
+func _setup_rider(look: Dictionary) -> void:
+	rider = Set4Figure.make(look)
+	rig.add_child(rider)
+	rider.position = Vector3(0, DECK, 0.07)
+	_grip.y = DECK + float(rider.get("height")) * 0.65
+	if rider is Set4Figure:
+		rider.set_process(false)
+		rider.s4.ap.stop()
+		_sk = rider.s4.model.find_children("*", "Skeleton3D", true, false)[0]
+		_sk.reset_bone_poses()
+	else:
+		rider.set("anim", "ride")
 
 
 # The pilot has been detached. Let the empty scooter carry on down the

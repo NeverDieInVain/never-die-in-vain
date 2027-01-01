@@ -17,6 +17,7 @@ extends CanvasLayer
 ## (the plan's poses caught up, silent until then).
 
 const F := preload("res://scripts/funeral.gd")
+const GameFiles := preload("res://scripts/game_files.gd")
 const SKIP_AFTER := 4.0
 const SHRINK := 2  # (the style guide's half-res world, scaled up 2x by nearest neighbour)
 const GROUND := "res://assets/funeral/ground.glb"
@@ -262,7 +263,7 @@ func _build_stage() -> void:
 
 
 func _place(path: String, at: Vector3) -> Node3D:
-	var n := (load(path) as PackedScene).instantiate() as Node3D
+	var n := GameFiles.model(path)  # (a damaged file: an empty node, what hangs on it stays)
 	IsoRoom.crisp(n)
 	n.position = at
 	_world.add_child(n)
@@ -653,7 +654,7 @@ func _do(what: String) -> void:
 			_play_bark(path)
 			var lag := 0.0
 			if ResourceLoader.exists(path):
-				lag = clampf(((load(path) as AudioStream).get_length() - 1.6) * 0.75, 0.25, 0.9)
+				lag = clampf((GameFiles.sound_length(path) - 1.6) * 0.75, 0.25, 0.9)
 			get_tree().create_timer(lag).timeout.connect(_volley)
 		"bugle":
 			if _bugle.stream and not _silent:

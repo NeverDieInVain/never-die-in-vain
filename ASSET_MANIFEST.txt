@@ -20939,10 +20939,13 @@ b96bcee530734e3c309046a5ae0464d9796bf70debb160a1c0361685d7c4ef42  16556  ndiv-as
 7bf43fa05c0c91b890cbde1ee15ef9adf183c25e72c6603e11efb5b8ca311859  16556  ndiv-assets-06.zip  audio/sfx/el36_round_7.wav
 dbd26aadb9b01c56d71bb122ebb12b5ae7175e5ec95e3fd4828136dae738160f  15212  ndiv-assets-06.zip  audio/sfx/el36_round_8.wav
 ac5bb667084af97ff723fd814f88aab0a2cbbdec068246372b04f366e9d67451  340268  ndiv-assets-06.zip  audio/sfx/el36_stop_1.wav
+c929ed40369022231e8239100f3db16f65f95a135bb12fde8318e22e1289841f  3643  ndiv-assets-update-05.zip  audio/sfx/evac_boing.res
 dabd2aae33e91611fb24a06e6927b988bfb708c7d24b78d4379a1fb5dd355ae6  154563  ndiv-assets-06.zip  audio/sfx/evac_crowd.ogg
 99db257b3d7fb74c5ea3a21960b8b9e9e4fe3e5d1f39c47f3bf0ddcd92260e15  61045  ndiv-assets-06.zip  audio/sfx/evac_horn.ogg
 49a8a6289ffe203b70fb91801a553293c1f4b17d402370d1846f91df0766efd8  175204  ndiv-assets-06.zip  audio/sfx/evac_siren.ogg
 83c8ea6c1be5cba320e2e932a1245ffc5a6af7cd4db05a92bb82d1d491069d19  185067  ndiv-assets-06.zip  audio/sfx/evac_siren_classic.ogg
+989c6fc2ca845ea0b8832359818514734f78706b9447dc10ee8cfe8e38a647f5  22540  ndiv-assets-update-05.zip  audio/sfx/evac_spray.res
+fd3a1826c34d3419139ff8a7342b27956e0db368f627bd4bb7b9438914967c5b  41213  ndiv-assets-update-05.zip  audio/sfx/evac_terminal.res
 9b11cf2bfdc7ed3802a22f379cca1492bf4477c807bad2ff4e07c43ca0897721  131073  ndiv-assets-06.zip  audio/sfx/expl_carpet_1.mp3
 1f329daa4da1ba0f6252f8ee55a05b1ef229b0be1a50d0d5fddaa59e72b5023d  71514  ndiv-assets-06.zip  audio/sfx/expl_carpet_2.mp3
 1d7ad72e2265fb62b62d06f3f1be2a3c6b9fd57bee498ea14cae5c5a6b29f997  164928  ndiv-assets-06.zip  audio/sfx/expl_debris_1.mp3

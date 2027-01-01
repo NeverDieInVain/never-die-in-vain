@@ -3546,8 +3546,8 @@ msgstr ""
 #: scripts/custom_missions/operation_editor.gd
 #: scripts/custom_missions/operations_page.gd
 #: scripts/quick_menu.gd
+#: scripts/tsf_os.gd
 #: scripts/weapons_order.gd
-#: scripts/xinba/research/LaunchCue.gd
 msgid "HOLD"
 msgstr ""
 
@@ -6469,6 +6469,7 @@ msgstr ""
 
 #. interface, mission
 #: scripts/cockpit_dress.gd
+#: scripts/hud.gd
 #: scripts/pilot_mech.gd
 #: scripts/sim_bout.gd
 #: scripts/wingman_damage.gd
@@ -6831,6 +6832,11 @@ msgstr ""
 #. interface
 #: scripts/crash.gd
 msgid "Vulkan device was lost"
+msgstr ""
+
+#. interface
+#: scripts/crash.gd
+msgid "Can't open encrypted pack-referenced file \""
 msgstr ""
 
 #. interface
@@ -15241,6 +15247,7 @@ msgstr ""
 
 #. interface
 #: scripts/custom_missions/operations_page.gd
+#: scripts/hud.gd
 msgid "ROLL"
 msgstr ""
 
@@ -19623,28 +19630,171 @@ msgid ", %d Destroyer-class charged, into the town %s, %d houses down"
 msgstr ""
 
 #. interface
-#: scripts/evac_scooter.gd
+#: scripts/evac_ride_model.gd
+#: scripts/hud.gd
+msgid "CO₂"
+msgstr ""
+
+#. interface
+#: scripts/evac_ride_model.gd
+msgid "GOD"
+msgstr ""
+
+#. interface
+#: scripts/evac_ride_model.gd
+msgid "I HAVE"
+msgstr ""
+
+#. interface
+#: scripts/evac_ride_model.gd
+msgid "GET OUT"
+msgstr ""
+
+#. interface
+#: scripts/evac_ride_model.gd
+msgid "OF HERE"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "MR HOPPY"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "BMX"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+#: scripts/settings_rows.gd
+#: scripts/tsf_os.gd
+msgid "MANUAL"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "ELECTRIC"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "WARTIME EMERGENCY EGRESS VEHICLE"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "MR HOPPY   /   SPACE BOUNCER"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "BMX   /   SCRAMBLER"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "MANUAL CHAIR   /   CO₂"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "ELECTRIC CHAIR   /   TYPE 86"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "Electric scooter • boost and drift"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "Keep bouncing for height and distance"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "Pedal hard, bunny hop and spin the bars"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "Slow push rims • explosive extinguisher boost"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "Steady drive • no special moves"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
 msgid "BACKFLIP"
 msgstr ""
 
 #. interface
-#: scripts/evac_scooter.gd
+#: scripts/evac_rides.gd
 msgid "FRONTFLIP"
 msgstr ""
 
 #. interface
-#: scripts/evac_scooter.gd
+#: scripts/evac_rides.gd
 msgid "LEFT 360"
 msgstr ""
 
 #. interface
-#: scripts/evac_scooter.gd
+#: scripts/evac_rides.gd
 msgid "RIGHT 360"
 msgstr ""
 
 #. interface
-#: scripts/evac_scooter.gd
+#: scripts/evac_rides.gd
 msgid "TAILWHIP"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "BACK TUCK"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "FRONT TUCK"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "ORBIT LEFT"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "ORBIT RIGHT"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "STAR JUMP"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "BARSPIN"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "LEFT ROLL"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "RIGHT ROLL"
+msgstr ""
+
+#. interface
+#: scripts/evac_rides.gd
+msgid "NO HANDS"
 msgstr ""
 
 #. interface
@@ -21070,6 +21220,7 @@ msgstr ""
 
 #. interface
 #: scripts/game.gd
+#: scripts/tsf_os.gd
 msgid "HALF"
 msgstr ""
 
@@ -24188,7 +24339,7 @@ msgstr ""
 #. Part of a longer text: joined to other words in the game.
 #: scripts/hud.gd
 #, c-format
-msgid "       [%s]  DEPLOY W.E.E.V. SCOOTER"
+msgid "       [%s]  DEPLOY %s"
 msgstr ""
 
 #. interface
@@ -24226,7 +24377,7 @@ msgstr ""
 
 #. interface
 #: scripts/hud.gd
-msgid "TANK IMPACT  /  THROWN FROM W.E.E.V."
+msgid "TANK IMPACT  /  THROWN FROM RIDE"
 msgstr ""
 
 #. interface
@@ -24247,8 +24398,12 @@ msgstr ""
 
 #. interface
 #: scripts/hud.gd
-#, c-format
-msgid "W.E.E.V.    /    %d PTS"
+msgid "CHAIN"
+msgstr ""
+
+#. interface
+#: scripts/hud.gd
+msgid "DRIVE"
 msgstr ""
 
 #. interface
@@ -24272,6 +24427,53 @@ msgstr ""
 #: scripts/hud.gd
 #, c-format
 msgid "%s  GET OFF"
+msgstr ""
+
+#. interface
+#: scripts/hud.gd
+#, c-format
+msgid "REBOUND   %d / 6"
+msgstr ""
+
+#. interface
+#: scripts/hud.gd
+msgid "SPRINT"
+msgstr ""
+
+#. interface
+#: scripts/hud.gd
+msgid "BUNNY HOP READY"
+msgstr ""
+
+#. interface
+#: scripts/hud.gd
+msgid "DISCHARGING"
+msgstr ""
+
+#. interface
+#: scripts/hud.gd
+#, c-format
+msgid "PRESSURE   %d%%"
+msgstr ""
+
+#. interface
+#. Part of a longer text: joined to other words in the game.
+#: scripts/hud.gd
+msgid "MOTOR   /   "
+msgstr ""
+
+#. interface
+#: scripts/hud.gd
+msgid "REVERSE"
+msgstr ""
+
+#. interface, TSF research
+#: scripts/hud.gd
+#: scripts/loading_screen.gd
+#: scripts/lore_graphic.gd
+#: scripts/xinba/research/LaunchCue.gd
+#: scripts/xinba/research/PodFX.gd
+msgid "READY"
 msgstr ""
 
 #. interface
@@ -24306,7 +24508,39 @@ msgstr ""
 
 #. interface
 #: scripts/hud.gd
-msgid "WARTIME EMERGENCY EGRESS VEHICLE"
+#, c-format
+msgid "%s GET OFF    HOLD %s LOOK BACK"
+msgstr ""
+
+#. interface
+#: scripts/hud.gd
+#, c-format
+msgid "%s/%s FLIP    %s/%s "
+msgstr ""
+
+#. interface, mission
+#: scripts/hud.gd
+#: data/missions/training_moves.json:steps.1
+#: data/missions/training_moves.json:briefing.1.slide.cards.1.name
+msgid "SPIN"
+msgstr ""
+
+#. interface
+#: scripts/hud.gd
+#, c-format
+msgid "HOLD %s OR %s TO BOUNCE"
+msgstr ""
+
+#. interface
+#: scripts/hud.gd
+#, c-format
+msgid "%s SPRINT   %s HOP   %s SKID"
+msgstr ""
+
+#. interface
+#: scripts/hud.gd
+#, c-format
+msgid "%s EXTINGUISHER    %s HOP"
 msgstr ""
 
 #. interface
@@ -26822,6 +27056,12 @@ msgid "W.E.E.V. deployed. Keep both wheels on the ground."
 msgstr ""
 
 #. interface
+#: scripts/last_resort.gd
+#, c-format
+msgid "%s deployed. Get clear of the pod."
+msgstr ""
+
+#. interface
 #: scripts/lead_orders.gd
 msgid "THINK FOR YOURSELVES"
 msgstr ""
@@ -27289,14 +27529,6 @@ msgstr ""
 msgid "COULDN'T LOAD. CLOSE THE GAME AND START IT AGAIN."
 msgstr ""
 
-#. interface, TSF research
-#: scripts/loading_screen.gd
-#: scripts/lore_graphic.gd
-#: scripts/xinba/research/LaunchCue.gd
-#: scripts/xinba/research/PodFX.gd
-msgid "READY"
-msgstr ""
-
 #. interface
 #: scripts/loading_screen.gd
 msgid "NOW LOADING"
@@ -27432,6 +27664,7 @@ msgstr ""
 
 #. interface
 #: scripts/loadout_editor.gd
+#: scripts/sword_cqb.gd
 msgid "GUN"
 msgstr ""
 
@@ -32665,6 +32898,13 @@ msgstr ""
 #. interface
 #: scripts/menu.gd
 msgid ""
+"Some of the game's files are damaged, so parts of the game may be missing or crash.\n"
+"Download the game again and unzip all of it. Your saves are kept."
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
+msgid ""
 "The game is running from inside its .zip.\n"
 "Unzip it to a folder first, or your RENDERER and RENDER THREAD choices won't be kept."
 msgstr ""
@@ -35520,6 +35760,16 @@ msgstr ""
 #. interface
 #: scripts/os_config.gd
 msgid "HUD BRIGHTNESS"
+msgstr ""
+
+#. interface
+#: scripts/os_config.gd
+msgid "QUICK TURN  (TWO KEYS TOGETHER)"
+msgstr ""
+
+#. interface
+#: scripts/os_config.gd
+msgid "HOLD TO TURN"
 msgstr ""
 
 #. interface
@@ -38851,12 +39101,6 @@ msgstr ""
 
 #. interface
 #: scripts/rack_panel.gd
-#: scripts/resupply.gd
-msgid "CAN'T CARRY A TYPE 87"
-msgstr ""
-
-#. interface
-#: scripts/rack_panel.gd
 #, c-format
 msgid "120 MM SELECTED   [%s] FIRST"
 msgstr ""
@@ -38891,6 +39135,11 @@ msgstr ""
 #. Part of a longer text: joined to other words in the game.
 #: scripts/rack_panel.gd
 msgid "DROPS YOUR "
+msgstr ""
+
+#. interface
+#: scripts/rack_panel.gd
+msgid "PYLON'S GUN"
 msgstr ""
 
 #. interface
@@ -39792,6 +40041,11 @@ msgstr ""
 #. interface
 #: scripts/resupply.gd
 msgid "A SWORD'S THERE ALREADY"
+msgstr ""
+
+#. interface
+#: scripts/resupply.gd
+msgid "CAN'T CARRY A TYPE 87"
 msgstr ""
 
 #. interface
@@ -41409,12 +41663,6 @@ msgstr ""
 
 #. interface
 #: scripts/settings_rows.gd
-#: scripts/tsf_os.gd
-msgid "MANUAL"
-msgstr ""
-
-#. interface
-#: scripts/settings_rows.gd
 msgid "JUMP SLASH ASSIST"
 msgstr ""
 
@@ -42638,6 +42886,7 @@ msgstr ""
 
 #. interface
 #: scripts/sortie_hunt.gd
+#: scripts/tsf_os.gd
 msgid "HELD"
 msgstr ""
 
@@ -45822,6 +46071,80 @@ msgstr ""
 msgid "LAMPS"
 msgstr ""
 
+#. interface, mission
+#: scripts/tsf_os.gd
+#: data/missions/training_moves.json:steps.0
+#: data/missions/training_moves.json:briefing.1.slide.cards.0.name
+msgid "PIVOT"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "PIVOTS"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "QUICKTURN"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "ROTATE"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "ROTATION"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "HOLDING"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+#: scripts/tsf_stats.gd
+msgid "TURN"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+#: data/controls_card.json:combos.1.1.title
+msgid "TURNS"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "QUICK"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "DEGREES"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "DEGREE"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "DEG"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "WHILE"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "KEYS"
+msgstr ""
+
 #. interface
 #: scripts/tsf_os.gd
 msgid "PYLON LR FIREMODE BURST"
@@ -46005,6 +46328,21 @@ msgstr ""
 #. interface
 #: scripts/tsf_os.gd
 msgid "HELP MACHINE"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "TURN 75"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "TURN 180"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "TURN HELD"
 msgstr ""
 
 #. interface
@@ -46274,6 +46612,29 @@ msgstr ""
 #. interface
 #: scripts/tsf_os.gd
 msgid "TYPE HELP FOR COMMANDS."
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+#, c-format
+msgid "QUICK TURN:  %s"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+msgid "FOR AS LONG AS YOU HOLD IT"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+#, c-format
+msgid "%d DEGREES"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
+#, c-format
+msgid "HOW FAR? TURN %d TO 180, OR TURN HELD."
 msgstr ""
 
 #. interface
@@ -46580,6 +46941,11 @@ msgstr ""
 
 #. interface
 #: scripts/tsf_os.gd
+msgid "TURN 75:  HOW FAR THE QUICK TURN GOES.  TURN HELD: WHILE YOU HOLD IT"
+msgstr ""
+
+#. interface
+#: scripts/tsf_os.gd
 msgid "LIGHTS ON / OFF:  THE FLASHLIGHT"
 msgstr ""
 
@@ -46730,11 +47096,6 @@ msgstr ""
 #. interface
 #: scripts/tsf_stats.gd
 msgid "LIMBS"
-msgstr ""
-
-#. interface
-#: scripts/tsf_stats.gd
-msgid "TURN"
 msgstr ""
 
 #. interface
@@ -48166,11 +48527,6 @@ msgstr ""
 #. interface
 #: data/controls_card.json:combos.1.0.rows.2.1
 msgid "tap: retro kick"
-msgstr ""
-
-#. interface
-#: data/controls_card.json:combos.1.1.title
-msgid "TURNS"
 msgstr ""
 
 #. interface
@@ -50688,18 +51044,6 @@ msgstr ""
 #. mission
 #: data/missions/training_moves.json:description
 msgid "Optional, any time, alone or with the others in your lobby. Captain Kurenai takes you past the basics: the pivot burn (Q+D / A+E) and the 360 spin (Q+E), the hard dash four ways and straight up and down (Left Alt), cutting the jump units for a freefall and relighting them, NOE high-G kicks, the pivot in NOE to fly on backwards, and then THE BACK SHOT: an armour-faced board on the range, three runs against the clock. Fly past it, snap round and shoot it in the back."
-msgstr ""
-
-#. mission
-#: data/missions/training_moves.json:steps.0
-#: data/missions/training_moves.json:briefing.1.slide.cards.0.name
-msgid "PIVOT"
-msgstr ""
-
-#. mission
-#: data/missions/training_moves.json:steps.1
-#: data/missions/training_moves.json:briefing.1.slide.cards.1.name
-msgid "SPIN"
 msgstr ""
 
 #. mission
@@ -96494,7 +96838,7 @@ msgstr ""
 
 #. shop
 #: data/bedroom_catalog.json:equipment.weev.note
-msgid "Electric scooter for every pilot's escape pod. Deploy after landing. Ten minutes of riding per sortie."
+msgid "Escape pod fleet for every pilot. Pick the scooter, Mr Hoppy, BMX, manual or electric wheelchair after landing."
 msgstr ""
 
 #. card game

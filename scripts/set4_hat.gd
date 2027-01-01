@@ -22,6 +22,7 @@ extends RefCounted
 ## its .blend with the head to model new pairs over); worn, it is put on this body's bridge and scaled to its ears'
 ## spread and depth (tools/blender/face_points.py: face_points.json, per body, off its iris mask).
 
+const GameFiles := preload("res://scripts/game_files.gd")
 const FITS := "res://assets/wardrobe/hats/hat_fits.json"
 const FACES := "res://assets/wardrobe/eyes/face_points.json"
 const BASES := "res://assets/wardrobe/hats/base/hat_bases.json"
@@ -156,7 +157,7 @@ static func wear_model(p: Set4Pilot, model: String) -> void:
 	att.bone_name = "Head"
 	p._sk.add_child(att)
 	var head := _in_model(p._sk, p.model) * p._sk.get_bone_global_rest(hb)
-	var hat := (load(model) as PackedScene).instantiate() as Node3D
+	var hat := GameFiles.model(model)
 	hat.transform = head.affine_inverse() * carry * _seat(f, ref)
 	att.add_child(hat)
 

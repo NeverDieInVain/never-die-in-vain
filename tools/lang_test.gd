@@ -38,6 +38,7 @@ func _ready() -> void:
 	print("LANG TEST seen before: %.2f us each" % ((Time.get_ticks_usec() - t0) / 20000.0))
 	_meanings()
 	_translator()
+	await _names()
 	Lang.use("en")
 	_is("back to English", Lang.t("SELF-DESTRUCT") + l.atr(l.text), "SELF-DESTRUCTSELF-DESTRUCT")
 	t0 = Time.get_ticks_usec()
@@ -150,6 +151,132 @@ func _translator() -> void:
 	_is("English: a badge's card", _card({"def": {"name": "Laser Hunter Badge", "name_ja": "光", "kind": "badge", "metal": "bronze", "emblem": "eye"}, "count": 2, "first": {"for": "Ten. (164 kills, 32 Laser-class)"},
 		"all": [{"date": "2026-12-16", "mission": "HEAD", "sortie": 5}, {"date": "2026-12-17", "mission": "TORSO", "sortie": 0}]}), "LASER HUNTER BADGE   光   x2|Ten. (164 kills, 32 Laser-class)|Awarded: 2026-12-16, HEAD (sortie 5);  2026-12-17, TORSO")
 	_is("English: SAFE's tag as it was", str(HudLore.safe_word(Game.font, 14, HudLore.SAFE_MOST)), str(["SAFE", 14, 42.0]))
+
+
+## GitHub issues 35, 36 and 37: a callsign that's also a word, CP's long calls to a picked flight, a briefing line that says Taka.
+## A made-up Japanese file with one translation a text: every flight has to come out of that one.
+func _names() -> void:
+	var dir := "user://"
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--lang-dir="):
+			dir = a.get_slice("=", 1)
+	var cs := Radio.callsigns()
+	var calls: Dictionary = Mods.read_json("res://data/radio_flight_calls.json")["lines"]
+	var brief := {}
+	for l: Dictionary in Mods.read_json("res://data/briefing_lines.json")["lines"]:
+		brief[String(l["id"])] = l
+	var po := {"BUNKER": "掩体壕", "2nd Lt.": "少尉", "FLIGHT LEAD": "編隊長", "CP": "CP"}
+	for k: String in cs["templates"]:
+		po[String(cs["templates"][k]["en"])] = String(cs["templates"][k]["ja"])
+	for k: String in cs["wings"]:
+		po[String(cs["wings"][k]["en"])] = String(cs["wings"][k]["ja"])
+	for d: Dictionary in [calls, {"a": brief["lh_b_open"], "b": brief["hl_b_open"], "c": brief["lj_b2"]}]:
+		for k: String in d:
+			po[String(d[k]["en"])] = String(d[k]["ja"])
+	var text := "msgid \"\"\nmsgstr \"\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n"
+	for k: String in po:
+		text += "\nmsgid \"%s\"\nmsgstr \"%s\"\n" % [k.c_escape(), String(po[k]).c_escape()]
+	var o := FileAccess.open(dir.path_join("ja.po"), FileAccess.WRITE)
+	o.store_string(text)
+	o.close()
+	Lang.find()
+	var was := [Game.subs, Game.mission_id, Game.flight_callsign]
+	Game.subs = "en"
+	_is("ja goes on", str(Lang.use("ja")), "true")
+	# 37: the newcomer's card, and the rows with a name after the slot
+	_is("37: the word itself is translated", Lang.t("BUNKER") + Lang.t("SENSOR   BUNKER"), "掩体壕SENSOR   掩体壕")
+	var b := Shown.new()
+	b.steps = [{"cards": [{"callsign": "BUNKER", "rank": "2nd Lt.", "name": "Aoi Saeki", "lead": true}]}]
+	await _drawn(b, b._welcome_cards)
+	_ok("37: the card has the callsign as it is", b.texts.has("BUNKER") and not b.texts.has("掩体壕"), str(b.texts))
+	_ok("37: ... its rank and FLIGHT LEAD translated", b.texts.has("少尉") and b.texts.has("編隊長"), str(b.texts))
+	for s: String in ["TAKA-2  BUNKER", "02  BUNKER", "LEAD 02  BUNKER", "\"BUNKER\""]:
+		_is("37: %s" % s, Lang.t(s), s)
+	_is("37: who it is, by itself", Lang.who("BUNKER") + Lang.who("CP") + Lang.who("Shigure"), "BUNKERCPシグレ")
+	# 36: every call, every flight
+	Game.mission_id = "seawall"
+	var t0 := Time.get_ticks_msec()
+	var n := 0
+	var plain: PackedStringArray = []
+	for fl: String in Radio.flight_choices():
+		if fl == "TAKA":
+			continue
+		Game.flight_callsign = fl
+		var r := Radio.new()
+		r._load_lines()
+		for id: String in calls:
+			if not r.CALLS.has(id):
+				continue
+			n += 1
+			var got: String = r._subtitle(id, r._call(id)[1])
+			if not got.contains(String(calls[id]["ja"])):
+				plain.append("%s %s: %s" % [fl, id, got])
+		r.free()
+	_ok("36: CP's calls to a flight, all translated", n >= 400 and plain.is_empty(), "%d of %d not: %s" % [plain.size(), n, " | ".join(plain.slice(0, 3))])
+	print("LANG TEST %d calls: %d ms" % [n, Time.get_ticks_msec() - t0])
+	# 35: a briefing line that says Taka, as the picked flight reads it
+	for c: Array in [["hunt_laser_horde", "lh_b_open", "SHIGURE", "シグレ小隊"], ["hunt_laser_horde", "lh_b_open", "VIPER", "バイパー小隊"], ["hunt_laser_horde", "lh_b_open", "TAKA", "タカ小隊"],
+			["hive_landing", "hl_b_open", "SHIGURE", "シグレ小隊"], ["story_01", "lj_b2", "SHIGURE", "タカ、"]]:
+		Game.mission_id = c[0]
+		Game.flight_callsign = c[2]
+		for lang: String in ["ja", "en"]:
+			Lang.use(lang)
+			var want: String = c[3] if lang == "ja" else (Radio.flight_en(c[2]) if c[0] != "story_01" else "Taka")
+			var s := Shown.new()
+			s.mission = {"id": c[0], "player_wing": "TAKA"}
+			s.steps = [{"line": c[1]}]
+			s._line = brief[c[1]]
+			await _drawn(s, s._subtitles.bind(Rect2(0, 0, 740, 70)))
+			_ok("35: %s as %s, %s" % [c[1], c[2], lang], s.sub.contains(want) and (want.contains("タカ") or want == "Taka" or not (s.sub.contains("タカ") or s.sub.contains("Taka"))), s.sub)
+	# ... never in a step's own words: a newcomer may be called Taka
+	Lang.use("en")
+	Game.mission_id = "hunt_laser_horde"
+	Game.flight_callsign = "SHIGURE"
+	var own := Shown.new()
+	own.mission = {"id": "hunt_laser_horde", "player_wing": "TAKA"}
+	own.steps = [{"line": "welcome_1a", "ja": "タカ。", "en": "Welcome, Taka Mori."}]
+	own._line = {"ja": "タカ。", "en": "Welcome, Taka Mori."}
+	await _drawn(own, own._subtitles.bind(Rect2(0, 0, 740, 70)))
+	_is("35: a newcomer's own name stays", own.sub, "Welcome, Taka Mori.")
+	_is("35: Taka the word only", Radio.as_flight("Taka-4, Taka's at Takane. TAKA-1.", "SHIGURE"), "Shigure-4, Shigure's at Takane. SHIGURE-1.")
+	Game.subs = was[0]
+	Game.mission_id = was[1]
+	Game.flight_callsign = was[2]
+
+
+## Runs a drawing function of the briefing inside a real draw, and frees the screen after it.
+func _drawn(b: Shown, what: Callable) -> void:
+	b.step = 0
+	b._boot = 100.0
+	b.t = 100.0
+	b._ui = Control.new()
+	b._hud = Control.new()
+	add_child(b._ui)
+	add_child(b._hud)
+	var on: Control = b._ui if what.get_method() == &"_welcome_cards" else b._hud
+	on.draw.connect(what)
+	on.queue_redraw()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	b._ui.queue_free()
+	b._hud.queue_free()
+	b.queue_free()
+
+
+## The briefing, noting what it puts on the screen.
+class Shown extends BriefingScreen:
+	var texts := []
+	var sub := ""
+
+	func _ready() -> void:
+		pass
+
+	func _txt(_ci: CanvasItem, _at: Vector2, s: String, _size: int, _col: Color, _width := -1.0, _align := HORIZONTAL_ALIGNMENT_LEFT, literal := false) -> void:
+		texts.append(s if literal else Lang.t(s))
+
+	func _sub_layout(full: String, w: float) -> TextParagraph:
+		sub = full
+		return super(full, w)
 
 
 ## An award's three lines in the uniform's close-up, as they're shown.

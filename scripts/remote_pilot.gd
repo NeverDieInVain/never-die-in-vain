@@ -66,6 +66,8 @@ var _lift := 0.0
 var _pod: Node3D
 var _figure: Node3D
 const ScooterModel = preload("res://scripts/evac_scooter_model.gd")
+const RideModel = preload("res://scripts/evac_ride_model.gd")
+const Rides = preload("res://scripts/evac_rides.gd")
 var scooter: ScooterModel
 var _prev_vel := Vector3.ZERO
 var _sword_held_since := -1.0
@@ -90,6 +92,7 @@ func setup(p_slot: int, col: Color, livery := {}) -> void:
 	# (THE TSF CHOICE: a human's own model as its machine sent it (Net.style_of: it was drawn as the viewer's default); an AI
 	# pilot's by the same who as the host's machine for this slot, so every machine in co-op picks the same)
 	var own_style := Net.style_of(slot) if Net.is_human(slot) and MechModel.forced_style() == "" else ""
+	own_style = Training.machine_for(own_style)  # (a tutorial: their A-10 is a Gekishin here too, as it is on their own PC)
 	model = MechModel.new(col, Color(0.18, 0.22, 0.3), false, livery, slot, own_style if own_style != "" else MechModel.style_for({"slot": slot, "flight": flight, "role": "player" if Net.is_human(slot) else "wingman"}))
 	add_child(model)
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -195,8 +198,11 @@ func receive(data: PackedFloat32Array) -> void:
 		_board = int(data[16]) & (4096 | 8192)
 		_bcode = Vector2(data[25], data[26]) if data.size() >= 27 else Vector2.ZERO
 		if phase == "foot" and alive and _bcode.x < 0.0:
-			if scooter == null:
-				scooter = ScooterModel.new()
+			var ride := Rides.kind(-1 - roundi(_bcode.x))
+			if scooter == null or scooter.kind != ride:
+				if scooter != null:
+					scooter.queue_free()
+				scooter = ScooterModel.new() if ride == Rides.SCOOTER else RideModel.new(ride)
 				add_child(scooter)
 				scooter.build(PilotFigure.look_of(self))
 		elif scooter != null:
@@ -318,10 +324,12 @@ func _process(dt: float) -> void:
 			_pod.visible = phase == "pod"
 		if scooter != null:
 			_figure.hide()
-			var trick := -1 - roundi(_bcode.x)
+			var code := -1 - roundi(_bcode.x)
+			var trick := Rides.stunt(code)
+			var boost := (code & Rides.JET_BIT) != 0 if scooter.kind == Rides.MANUAL else vel.slide(Vector3.UP).length() > 20.0
 			var slide := clampf(_bcode.y, -1.0, 1.0) if trick == 0 and grounded else 0.0
 			var progress := clampf(_bcode.y, 0.0, 1.0) if trick != 0 else 0.0
-			scooter.pose(dt, -basis.z.dot(vel), slide, 0.0, not grounded, vel.length() > 20.0, trick, progress, slide)
+			scooter.pose(dt, -basis.z.dot(vel), slide, 0.0, not grounded, boost, trick, progress, slide)
 			return
 		_figure.visible = phase == "foot" and alive and not (_b_fig != null and _b_fig.visible)
 		var on_deck := GroundRide.riding(slot)

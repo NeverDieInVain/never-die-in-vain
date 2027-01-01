@@ -1,0 +1,6 @@
+# Godot writes these with LF. Checked out as CRLF, Windows' git calls thousands of them changed after an import.
+*.import text eol=lf
+*.uid text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+project.godot text eol=lf

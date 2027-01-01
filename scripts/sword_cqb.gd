@@ -2114,7 +2114,7 @@ func _hk_tap() -> void:
 	_hk_used = true
 
 
-const ITEM_NAME := {"rifle": "RIFLE", "hip": "RIFLE", "sword": "SWORD", "shield": "SHIELD", "pylon_sword": "SWORD"}
+const ITEM_NAME := {"rifle": "RIFLE", "hip": "RIFLE", "sword": "SWORD", "shield": "SHIELD", "pylon_sword": "SWORD", "gun": "GUN"}
 
 
 ## "LEFT RIFLE", "RIGHT SWORD"; the shield has no side to say.

@@ -652,8 +652,8 @@ func _xb_kinematics(dt:float,before:Vector3)->void:
 var _xb_roll_rate:=1.0
 
 func _pivot_step(dt:float)->void:
-	if _xb_roll_rate>1.0 and pivot_t>=0.0 and is_equal_approx(absf(pivot_turn),PI) and is_equal_approx(pivot_len,PIVOT_T) and _abm_local():
-		pivot_len=PIVOT_T/_xb_roll_rate-1.0e-9
+	if _xb_roll_rate>1.0 and pivot_t>=0.0 and absf(pivot_turn)<PI+.001 and not turn_held and is_equal_approx(pivot_len,turn_len) and _abm_local():
+		pivot_len=turn_len/_xb_roll_rate-1.0e-9
 	super._pivot_step(dt)
 
 # Finish the visible 360 earlier. Keep the stock sideslip window, so bank

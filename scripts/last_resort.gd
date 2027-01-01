@@ -826,9 +826,9 @@ func scooter_key() -> bool:
 
 
 ## The pilot is already outside, either from the hatch or a WEEV practice preset.
-func mount_scooter() -> void:
+func mount_scooter(choice := 0) -> void:
 	p.scooter = PilotMech.EvacScooter.new()
-	p.scooter.mount(p, m.world_root, Pilots.flying_look())
+	p.scooter.mount(p, m.world_root, Pilots.flying_look(), choice)
 
 
 func _end_scooter() -> void:
@@ -961,8 +961,11 @@ func leave_pod(deploy := false) -> void:
 	_end_fp()
 	m.set_outside(true)  # (out of the block: the pilot's own eyes)
 	if deploy:
-		mount_scooter()
-		m.comms.add_radio("CP", "W.E.E.V. deployed. Keep both wheels on the ground.")
+		mount_scooter(p.pod_ride)
+		var line := "W.E.E.V. deployed. Keep both wheels on the ground."
+		if p.pod_ride != 0:
+			line = "%s deployed. Get clear of the pod." % PilotMech.EvacScooter.Rides.LABEL[p.pod_ride]
+		m.comms.add_radio("CP", line)
 	else:
 		m.radio.event("me_onfoot", true, true)
 	if m.shots_dir != "":

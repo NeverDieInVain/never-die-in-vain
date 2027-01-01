@@ -11,7 +11,7 @@ extends RefCounted
 ##     only those named:
 ##     the Developer's playtest 2026-11-22, "that mode should be bullets only"; Weapons._auto_barrel),
 ##   - the machine's own (`sys`): Z's zoom, the hand guns' selector, the low ammunition and fuel warnings, the pylons at the start of a sortie,
-##     PINTLE AUTO's camera, the HUD's brightness, what a mod's missiles lock first; and the flashlight (`lamps`, on or off: never saved; sys "light": on by itself in low light).
+##     PINTLE AUTO's camera, the HUD's brightness, the quick turn (Q + D / A + E: a set angle, or for as long as it's held), what a mod's missiles lock first; and the flashlight (`lamps`, on or off: never saved; sys "light": on by itself in low light).
 ##
 ## `cur` is what's running now. The START-UP settings and the named PRESETS are saved with the pilot (and on the account, so a new pilot
 ## starts with the last one's, as the TSF's fit is): the hangar's OS tab (scripts/os_config.gd) or SAVE in the console. FOUR PYLONS: 1 and 2 the
@@ -37,6 +37,7 @@ const OUTS := ["", "out", "auto"]
 const OUT_NAMES := {"": "STOWED", "out": "OUT", "auto": "OUT, AUTOFIRE ON"}
 const RANGE_MIN := 50
 const RANGE_MAX := 1500  # m: the furthest any class is engaged from; at or past it is no limit
+const TURN_MIN := 15  # degrees
 const PRESETS_MAX := 8
 const NAME_MAX := 16
 const NamedSaves := preload("res://scripts/named_saves.gd")
@@ -68,7 +69,7 @@ static func _four() -> Array:
 
 ## zoom: Z's; hands: the hand guns' selector at the start ("" as it was left); out: OUTS; ammo, fuel: %, ammo 0 never; hud: %; locks: LOCK_KINDS.
 static func sys_default() -> Dictionary:
-	return {"zoom": 5, "hands": "", "out": "", "ammo": 20, "fuel": 20, "cam": true, "hud": 100, "locks": [], "light": false}
+	return {"zoom": 5, "hands": "", "out": "", "ammo": 20, "fuel": 20, "cam": true, "hud": 100, "locks": [], "light": false, "turn": 180}
 
 
 static func _clean_sys(v) -> Dictionary:
@@ -86,6 +87,7 @@ static func _clean_sys(v) -> Dictionary:
 	out["cam"] = v.get("cam", true) is not bool or bool(v.get("cam", true))
 	out["locks"] = _order(v.get("locks", null), LOCK_KINDS)
 	out["light"] = v.get("light", false) is bool and bool(v.get("light", false))
+	out["turn"] = clean_turn(_num(v, "turn", 180.0))
 	return out
 
 
@@ -100,6 +102,11 @@ static func clean_zoom(m: float) -> int:
 		if absf(float(ZOOMS[i]) - m) < absf(float(ZOOMS[best]) - m):
 			best = i
 	return ZOOMS[best]
+
+
+## The quick turn (PilotMech._turn_programmed): TURN_MIN to 180 degrees, 0 held.
+static func clean_turn(a: float) -> int:
+	return 0 if a <= 0.0 else clampi(roundi(a), TURN_MIN, 180)
 
 
 static func clean_ammo(p: float) -> int:
@@ -377,12 +384,16 @@ const SYS_WORDS := {"ZOOM": "ZOOM", "OPTICS": "ZOOM", "LIGHT": "LAMPS", "LIGHTS"
 	"WARN": "WARN", "WARNING": "WARN", "WARNINGS": "WARN", "ALERT": "WARN", "AMMO": "AMMO", "AMMUNITION": "AMMO", "FUEL": "FUEL", "PROPELLANT": "FUEL",
 	"HUD": "HUD", "BRIGHTNESS": "HUD", "START": "START", "STARTUP": "START", "MISSILE": "MISSILE", "MISSILES": "MISSILE",
 	"HAND": "HANDS", "HANDS": "HANDS", "HANDHELD": "HANDS", "HANDHELDS": "HANDS", "RIFLE": "HANDS", "RIFLES": "HANDS", "CAMERA": "CAMERA", "CAM": "CAMERA"}
+## The quick turn's own words (_quick_turn). TURN alone adds nothing elsewhere ("turn autofire on").
+const TURN_NAMES := ["PIVOT", "PIVOTS", "QUICKTURN", "ROTATE", "ROTATION"]
+const TURN_HELD := ["HELD", "HOLD", "HOLDING"]
+const TURN_WORDS := ["TURN", "TURNS", "QUICK", "DEGREES", "DEGREE", "DEG", "HALF", "WHILE", "KEY", "KEYS"]
 ## (what a line it can't follow is measured against, for DID YOU MEAN)
 const EXAMPLES := ["PYLON LR FIREMODE BURST", "PYLON LR FIREMODE SEMI", "PYLON LR FIREMODE AUTO", "PYLON LR FIREMODE FOLLOW", "PYLON LR RANGE 300", "PYLON LR TARGET TANKS",
 	"PYLON LR TARGET LASERS", "PYLON LR TARGET ALL", "PYLON AUTO ON", "PYLON AUTO OFF", "PYLON RESET", "STATUS", "SAVE", "PRESETS", "HELP", "HELP PYLON", "CLEAR", "EXIT",
 	"PYLON 3 FIREMODE BURST", "PYLON LR PRIORITY LASERS GRAPPLERS", "PYLON LR PRIORITY OFF", "PYLON LR 120MM ON", "PYLON LR 120MM OFF", "PYLON CAMERA ON", "PYLON CAMERA OFF",
 	"HANDS FIREMODE BURST", "HANDS 120MM", "HANDS 36MM", "ZOOM 10", "LIGHTS ON", "LIGHTS OFF", "LIGHTS AUTO", "LIGHTS AUTO OFF", "WARN AMMO 30", "WARN AMMO OFF", "WARN FUEL 40", "HUD BRIGHTNESS 80",
-	"NAME", "START PYLONS OUT", "START PYLONS STOWED", "START PYLONS AUTO", "MISSILES PRIORITY LASERS GRAPPLERS", "MISSILES PRIORITY OFF", "HELP MACHINE",
+	"NAME", "START PYLONS OUT", "START PYLONS STOWED", "START PYLONS AUTO", "MISSILES PRIORITY LASERS GRAPPLERS", "MISSILES PRIORITY OFF", "HELP MACHINE", "TURN 75", "TURN 180", "TURN HELD",
 	"EXT CAMERA ON", "EXT CAMERA OFF", "AIM ASSIST ON", "AIM ASSIST OFF"]
 
 
@@ -402,7 +413,7 @@ static func _split(line: String) -> Array:
 
 static func words(line: String) -> Array:
 	var glued := RegEx.create_from_string("^(PYLONS?|PINTLES?|PYL)(LR|RL|L|R|LEFT|RIGHT|BOTH|AUTO|[1-4])$")
-	var num := RegEx.create_from_string("^X?(\\d+(?:\\.\\d+)?)(M|KM|X)?$")
+	var num := RegEx.create_from_string("^X?(\\d+(?:\\.\\d+)?)(M|KM|X|DEG)?$")
 	var out: Array = []
 	for w: String in _split(line):
 		var g := glued.search(w)
@@ -690,7 +701,7 @@ static func _light_told() -> String:
 static func _sys_told() -> Array:
 	return ["ZOOM KEY:  X%d" % sys["zoom"],
 		"LOW AMMO WARNING:  %s" % ("OFF" if int(sys["ammo"]) == 0 else "%d%%" % sys["ammo"]), "LOW FUEL WARNING:  %d%%" % sys["fuel"],
-		"HUD BRIGHTNESS:  %d%%" % sys["hud"], "PYLONS AT THE START:  %s" % OUT_NAMES[sys["out"]], _light_told()] \
+		"HUD BRIGHTNESS:  %d%%" % sys["hud"], "PYLONS AT THE START:  %s" % OUT_NAMES[sys["out"]], _light_told(), _turn_told()] \
 		+ (["MISSILES LOCK FIRST:  %s" % listed(sys["locks"], " > ")] if not (sys["locks"] as Array).is_empty() else [])
 
 
@@ -766,8 +777,36 @@ static func _sys_word(w: String) -> String:
 	return _meaning(w, SYS_WORDS)
 
 
+static func _turn_told() -> String:
+	return "QUICK TURN:  %s" % ("FOR AS LONG AS YOU HOLD IT" if int(sys["turn"]) == 0 else "%d DEGREES" % sys["turn"])
+
+
+## A line about the quick turn ("turn 75", "quick turn held", "pivot 90 degrees"), done. []: it isn't one.
+static func _quick_turn(line: String) -> Array:
+	var ws := words(line)
+	var nums := ws.filter(func(x): return x is float)
+	var said := ws.filter(func(x): return x is String)
+	var turn: bool = "TURN" in said or "TURNS" in said
+	var held := said.any(func(x): return x in TURN_HELD)
+	var reset := said.any(func(x): return x == "HALF" or WORDS.get(x, "") in ["RESET", "FULL", "OFF"])
+	var odd := said.filter(func(x): return not (x in TURN_NAMES or x in TURN_HELD or x in TURN_WORDS or WORDS.get(x, "?") in ["", "RESET", "FULL", "OFF"]))
+	if not said.any(func(x): return x in TURN_NAMES) and not (turn and odd.is_empty() and (held or "QUICK" in said or reset or not nums.is_empty() or said.size() == 1)):
+		return []
+	if not odd.is_empty():
+		return _lost("I DON'T KNOW \"%s\"." % String(odd[0]).left(24), line)
+	if nums.size() > 1 or (held and not nums.is_empty()) or (nums.is_empty() and not held and not reset) or (nums.size() == 1 and float(nums[0]) <= 0.0):
+		return ["HOW FAR? TURN %d TO 180, OR TURN HELD." % TURN_MIN]
+	var s := sys.duplicate(true)
+	s["turn"] = 0 if held else (180 if nums.is_empty() else clean_turn(float(nums[0])))
+	apply_sys(s)
+	return [_turn_told()]
+
+
 ## A line about the machine's own settings, done: what it answers. []: it isn't one (the pylons', then).
 static func _machine(line: String, w, d: Dictionary) -> Array:
+	var qt := _quick_turn(line)
+	if not qt.is_empty():
+		return qt
 	var t: Array = []
 	var raw: Array = []
 	var nums: Array = []
@@ -999,6 +1038,7 @@ static func help_machine() -> Array:
 		"WARN FUEL 40:  THE SAME FOR PROPELLANT",
 		"START PYLONS OUT / STOWED / AUTO:  AS A SORTIE STARTS",
 		"HUD BRIGHTNESS 80",
+		"TURN 75:  HOW FAR THE QUICK TURN GOES.  TURN HELD: WHILE YOU HOLD IT",
 		"LIGHTS ON / OFF:  THE FLASHLIGHT",
 		"LIGHTS AUTO ON / OFF:  ON BY ITSELF IN LOW LIGHT",
 		"MISSILES PRIORITY LASERS TANKS:  WHAT THEY LOCK FIRST"]

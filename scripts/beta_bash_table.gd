@@ -454,7 +454,7 @@ func _title(f: Font) -> void:
 		var v: Dictionary = disp[side]
 		var x := 22.0 if top else 1046.0
 		var y0 := 18.0 if top else 600.0
-		draw_string(f, Vector2(x, y0 + 14), Lang.t(String(names[side])), HORIZONTAL_ALIGNMENT_LEFT, 212, 16, Color(1, 0.75, 0.35) if top else Color(0.6, 0.95, 0.7))
+		draw_string(f, Vector2(x, y0 + 14), Lang.who(String(names[side])), HORIZONTAL_ALIGNMENT_LEFT, 212, 16, Color(1, 0.75, 0.35) if top else Color(0.6, 0.95, 0.7))
 		var ko_t := "KOs  "
 		draw_string(f, Vector2(x, y0 + 34), Lang.t(ko_t), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.8, 0.85, 0.9))
 		for k in BetaBash.KO_TO_WIN:
