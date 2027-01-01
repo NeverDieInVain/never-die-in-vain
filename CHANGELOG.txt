@@ -17,8 +17,18 @@ New
 Changes
 - Terrain follow in NOE: Space lifts you at once now, even while the TSF is following the
   ground down.
+- THE SEAWALL runs better, most of all on weak graphics cards. The game was drawing the broken
+  version of every piece of the wall from the start of the mission, too small to see. That was
+  over a third of the triangles at POTATO.
+- Dead BETA cost much less to draw. They go to a simpler shape sooner when they're far off, and
+  MODEL DETAIL counts for them now: SHORT and SHORTEST keep fewer bodies on the field.
+- Less stutter with big herds about, most of all at HIVE BEACH. The BETA's detail used to be
+  reset for the whole field in one go, several times a second, as a herd came up. Fighting
+  from inside HIVE BEACH's cavern costs the CPU less too.
 
 Fixes
+- A TSF braking in the air could set off an engine error many times a second, and the game
+  stuttered until it stopped.
 - Tutorials put you in the Gekishin if you've picked the A-10, which can't do some of the
   moves they ask for. Your own pick is back afterwards.
 - Supply pods: a pylon carrying a modded gun can be swapped for a Type 87, from the rack or

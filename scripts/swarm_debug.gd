@@ -357,6 +357,41 @@ func _corpse_test(dt: float) -> void:
 		_die(c, true)
 	LogBatch.out("CORPSE TEST: %d killed round %s" % [n, at])
 	_ctest = -1
+	if _lctest > 0:
+		_left_test.call_deferred(cand.slice(0, n).map(func(e): return e[1]), _lctest)
+
+
+## (tests) --left-corpses=N: N left corpses, copies of the corpse test's dead, over the 900 m ahead of the camera (or 600 m square round --left-at=x,z).
+func _left_test(dead: Array, n: int) -> void:
+	await get_tree().create_timer(3.0).timeout  # (they've fallen and settled into their corpse chunks)
+	dead = dead.filter(func(c): return not balive(c) and int(c.get("mv", 0)) > 0 and not c.get("buried", false))
+	if dead.is_empty():
+		return
+	var cam := get_viewport().get_camera_3d()
+	var fwd := (-cam.global_basis.z * Vector3(1, 0, 1)).normalized()
+	for i in n:
+		var c: Dictionary = dead[i % dead.size()]
+		var id := int(c["id"])
+		var was := _xfm[id]
+		var p := cam.global_position + Game.origin + fwd * randf_range(80, 900) + fwd.cross(Vector3.UP) * randf_range(-300, 300)
+		for a in OS.get_cmdline_user_args():
+			if a.begins_with("--left-at="):
+				p = Vector3(float(a.substr(10).get_slice(",", 0)) + randf_range(-300, 300), 0, float(a.get_slice(",", 1)) + randf_range(-300, 300))
+		p.y = was.origin.y
+		p.y += Terrain.height(p.x, p.z) - Terrain.height(was.origin.x, was.origin.z)
+		_xfm[id] = Transform3D(was.basis, p)
+		_leave_corpse(c)
+		_xfm[id] = was
+	var per := {}
+	for ch in _left.values():
+		per["%s v%d" % [ch["kind"], ch["mv"]]] = int(per.get("%s v%d" % [ch["kind"], ch["mv"]], 0)) + int(ch["n"])
+	LogBatch.out("LEFT TEST KINDS: %s" % per)
+	for k in _dead_mesh:
+		for v in _dead_mesh[k].size():
+			var sf: Dictionary = RenderingServer.mesh_get_surface((_dead_mesh[k][v][0] as Mesh).get_rid(), 0)
+			var wide := 4 if int(sf["vertex_count"]) > 65535 else 2
+			LogBatch.out("LEFT TEST MESH %s v%d: %d vertices, %d triangles, LODs %s" % [k, v + 1, sf["vertex_count"], int(sf["index_count"]) / 3, sf.get("lods", []).map(func(l): return "%.4f:%d" % [l["edge_length"], (l["index_data"] as PackedByteArray).size() / wide / 3])])
+	LogBatch.out("LEFT TEST: %d asked, %d left corpses in %d chunks" % [n, left_n, _left.size()])
 
 
 ## --store-check: see _store_check. (Who wrote the key can't be told after the fact: the first offender and the tick

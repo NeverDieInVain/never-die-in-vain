@@ -292,7 +292,9 @@ const SquadDraw = preload("res://scripts/squad_draw.gd")
 var _squad_draw: SquadDraw
 var _crew_mm: Array[MultiMesh] = []
 # Only slots 2 and 3 are mounted crew. Their slot indices also seed the uniform shader.
-var _trim_mounted := "--crew-trim" in OS.get_cmdline_user_args()
+# (on since 2027-01-01: the hidden copies were 265k triangles of THE SEAWALL's 1.6 million at POTATO. --ally-hidden: off, with
+# Allies._trim_kits, the A/B)
+var _trim_mounted := not ("--ally-hidden" in OS.get_cmdline_user_args())
 var _mounted_dirty := true
 # Last simulation transforms, including writes in the current tick.
 var _figure_xf: Array[Transform3D] = []

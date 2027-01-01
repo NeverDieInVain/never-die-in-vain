@@ -142,6 +142,12 @@ func _ready() -> void:
 			_herd_back = float(hv.get_slice(":", 1)) if ":" in hv else 0.0
 		if a.begins_with("--corpse-cap="):
 			_corpse_cap = maxi(int(a.get_slice("=", 1)), 0)
+		if a.begins_with("--draw-split="):  # (tests: who draws what: scripts/draw_split.gd)
+			var ds: Node = (load("res://scripts/draw_split.gd") as GDScript).new()
+			ds.set("at", float(a.get_slice("=", 1)))
+			add_child(ds)
+		if a.begins_with("--left-corpses="):
+			_lctest = int(a.get_slice("=", 1))
 		if a.begins_with("--corpses="):
 			var cv := a.substr(10)
 			_ctest = int(cv.get_slice("@", 0))

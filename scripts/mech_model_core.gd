@@ -1041,10 +1041,12 @@ func _step_brake(dt: float) -> void:
 	_brake_reset = _brake_phase == 0.0
 
 
+## (orthonormalized: a joint a hair off unit length, 1 part in 100 000 after a long hold of the pose, was an engine error with its whole
+## backtrace on every blend, 1.5-2 ms each, 4 a frame: HIVE BEACH stood at 25-33 ms a frame for six frames at the gate. perf 2027-01-01)
 func _brake_body() -> void:
 	var fit: Vector4 = BRAKE_LEGS[style]
 	var w := _brake_w * smoothstep(0.0, 1.0, _brake_air)
-	hips.basis = hips.basis.slerp(Basis(Vector3.RIGHT, deg_to_rad(5.0)), w)
+	hips.basis = hips.basis.orthonormalized().slerp(Basis(Vector3.RIGHT, deg_to_rad(5.0)), w)
 	torso.rotation.x = lerpf(torso.rotation.x, deg_to_rad(-3.0), w)
 	head.rotation.x = lerpf(head.rotation.x, _aim_p.x * 0.5, w)
 	for i in 2:
@@ -1053,10 +1055,10 @@ func _brake_body() -> void:
 		var bend := fit.y if i == 0 else fit.w
 		var spread := deg_to_rad(7.0 if i == 0 else 5.0) * side
 		var target := Basis(Vector3.BACK, spread) * Basis(Vector3.RIGHT, deg_to_rad(thigh))
-		legs[i].basis = legs[i].basis.slerp(target, w)
-		shins[i].basis = shins[i].basis.slerp(Basis(Vector3.RIGHT, deg_to_rad(bend)), w)
+		legs[i].basis = legs[i].basis.orthonormalized().slerp(target, w)
+		shins[i].basis = shins[i].basis.orthonormalized().slerp(Basis(Vector3.RIGHT, deg_to_rad(bend)), w)
 		var toe := (5.0 if i == 0 else -13.0) - 5.0 - thigh - bend
-		feet[i].basis = feet[i].basis.slerp(Basis(Vector3.RIGHT, deg_to_rad(toe)) * Basis(Vector3.BACK, -spread), w)
+		feet[i].basis = feet[i].basis.orthonormalized().slerp(Basis(Vector3.RIGHT, deg_to_rad(toe)) * Basis(Vector3.BACK, -spread), w)
 
 
 ## Unit i's retro plume (see retro_flames): lit by a downward commanded thrust, out of the unit's top.

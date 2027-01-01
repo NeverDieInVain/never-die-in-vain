@@ -29,7 +29,7 @@ OUT = ROOT / "localisation" / "ndiv.pot"
 SKIP_SCRIPTS = """*_test *_tests *_debug debug_scenes pose_lab pose_native* pose_offsets clothing_studio cutscene_viewer
 cutscene_notes bozo_viewer cockpit_body_viewer cockpit_poser decal_editor quaternius_viewer grey_room terrain_view mat_scan
 main_prof fps_bench frame_log frame_guard hitch lang_check gfx_ab style_tuner testroom ceil_field_dump float_probe area_scan vram_list
-instance_census iso_audit iso_net_tests allies_showcase base_kit_showcase log_batch dev_flags event_log flight_recorder
+instance_census draw_split iso_audit iso_net_tests allies_showcase base_kit_showcase log_batch dev_flags event_log flight_recorder
 audio_log *_watch beta_meshes_old mech_v2 shorts_hud t18_designs
 kagari_walk kill_pressure mech_model_state hate_mode""".split()
 # Mostly notes for the AI chat model: only what is plainly put on screen counts.

@@ -4862,9 +4862,16 @@ func _trn_mode(swarm: Swarm) -> int:
 	if not _trn_tried:
 		_trn_start()
 	if _trn == null or swarm == null or swarm._nx_tr == null or swarm._tr_par or swarm._prof_on or swarm._glog_on \
-			or Terrain.interior != null or WoodTargets.live != null or SimBout.live != null or TsfFight.live != null or (PvpMatch.live != null and PvpMatch.live.gd_pass) or Terrain.N != 1025 or Props._prof_on 			or (DriftCavern.on and player != null and DriftCavern.inside(player.pos + Vector3(0, 5, 0))):
-		return 0  # (THE DRIFT'S CAVERN: the native pass knows only the hill's surface over it - every round fired in it died at once)
+			or Terrain.interior != null or WoodTargets.live != null or SimBout.live != null or TsfFight.live != null or (PvpMatch.live != null and PvpMatch.live.gd_pass) or Terrain.N != 1025 or Props._prof_on 			or (_trn_cave_gd and DriftCavern.on and player != null and DriftCavern.inside(player.pos + Vector3(0, 5, 0))):
+		return 0
 	return 2 if _trn_par else 1
+
+
+## THE DRIFT'S CAVERN: the native pass knows only the hill's surface over it, so it hands back every round in there (under that surface),
+## and _tracer_step flies it over the cavern's own floor (never _tracer_ground: it would end on the hill, in the air). The rest of the
+## battle's rounds stay native (perf 2027-01-01: with you in the cavern all of them, the army's outside too, ran the GDScript loop).
+## --tracer-cave-gd: as before (A/B).
+var _trn_cave_gd := "--tracer-cave-gd" in OS.get_cmdline_user_args()
 
 
 ## The tick's world for the native pass (what can't change while the rounds fly; what can is passed to resume).
@@ -4930,7 +4937,8 @@ func _move_tracers_nx(dt: float, swarm: Swarm, hs: bool) -> void:
 		var gone := false
 		var hd: Array = _trn.take_hand() if _trn_lean else []
 		var tt: Dictionary = _tracers[i]
-		if hd.size() == 6 and int(hd[0]) == 16 and float(tt["pen"]) <= 0.0 and not tt["sim"] and not tt["paint"]:
+		if hd.size() == 6 and int(hd[0]) == 16 and float(tt["pen"]) <= 0.0 and not tt["sim"] and not tt["paint"] \
+				and not (DriftCavern.on and DriftCavern.floor_at(hd[1].x, hd[1].z, hd[1].y) > -INF):
 			var gq := Time.get_ticks_usec() if hs else 0
 			gone = _tracer_ground(i, tt, swarm, hd[1], hd[2], float(hd[3]), float(hd[4]), float(hd[5]))
 			if hs:
