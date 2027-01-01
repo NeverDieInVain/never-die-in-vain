@@ -49,6 +49,10 @@ const TIPS := [
 const LAST_FILE := "user://loading_last.txt"  # the illustration shown last (one number)
 const HateMode := preload("res://scripts/hate_mode.gd")
 const TIP_EVERY := 6.0  # (s) a new tip
+const EGGS := "res://data/easter_egg_tips.json"  # the easter egg tips, HATE MODE or not (mods patch in their own)
+const EGG_ODDS := 1000  # one tip in this many is an easter egg, then any of them alike
+const EGG_HEADING_MAX := 60  # (characters: a longer one from a mod is cut)
+const EGG_TEXT_MAX := 200
 const ACCENT := Color(0.45, 0.85, 1.0)
 const FADE := 0.45  # (s) the fade out once the mission draws
 const HOLD_FRAMES := 6  # mission frames under the screen before it fades (the pipeline warm-up's first frames)
@@ -68,6 +72,9 @@ static var _sub_t := 0
 var _art: TextureRect
 var _name: Label
 var _tip: Label
+var _heading: Label  # over the tip
+var _usual_heading := ""
+var _eggs: Array = []  # EGGS' tips that have a text
 var _step: Label
 var _bar_fill: ColorRect
 var _bar_back: ColorRect
@@ -420,17 +427,20 @@ func _init() -> void:
 	gap.custom_minimum_size = Vector2(0, 8)
 	box.add_child(gap)
 	var hate := HateMode.on()  # (SETTINGS > AESTHETICS > HATE MODE: comments in the tips' place)
-	box.add_child(_label(HateMode.HEADING if hate else "PILOT'S NOTE", 13, Color(1.0, 0.72, 0.3)))
+	_usual_heading = HateMode.HEADING if hate else "PILOT'S NOTE"
+	_heading = _label(_usual_heading, 13, Color(1.0, 0.72, 0.3))
+	_heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # (a mod's own may be long: unwrapped it widens the whole box)
+	box.add_child(_heading)
 	_tip = _label("", 18, Color(0.9, 0.92, 0.95))
 	_tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_tip.custom_minimum_size = Vector2(420, 0)
 	box.add_child(_tip)
 	if hate:
-		_tip.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED  # (quotes: as they were written)
 		_hate_order = range(HateMode.COMMENTS.size())
 		_hate_order.shuffle()
+	_eggs = _read_eggs()
 	_tip_i = randi() % TIPS.size()
-	_tip.text = _tip_text()
+	_show_tip()
 	_tip_at = Time.get_ticks_msec()
 
 	if custom:
@@ -531,13 +541,53 @@ func _tip_text() -> String:
 	return KeyBinds.layout_words(TIPS[_tip_i % TIPS.size()])
 
 
+static func _read_eggs() -> Array:
+	var d = Mods.read_json(EGGS)
+	var list = d.get("tips") if d is Dictionary else null
+	if not list is Array:
+		return []
+	return list.filter(func(e): return e is Dictionary and e.get("text") is String and e["text"] != "")
+
+
+## The easter egg for this tip, or {}. --egg-tip: always one; --egg-tip=<id>: always that one (tests).
+func _roll_egg() -> Dictionary:
+	var from := _eggs
+	var forced := false
+	for a in OS.get_cmdline_user_args():
+		if a == "--egg-tip":
+			forced = true
+		elif a.begins_with("--egg-tip="):
+			forced = true
+			from = _eggs.filter(func(e): return str(e.get("id", "")) == a.substr(10))
+	if from.is_empty() or (not forced and randi() % EGG_ODDS != 0):
+		return {}
+	return from.pick_random()
+
+
+## An egg's string on one line, cut to `most` characters ("..." where it was cut).
+static func _fit(s: String, most: int) -> String:
+	s = s.replace("\r\n", " ").replace("\r", " ").replace("\n", " ").strip_edges()
+	return s if s.length() <= most else s.left(most - 3).strip_edges() + "..."
+
+
+## Put the tip up: now and then an easter egg, else _tip_text(). An egg without a "heading" keeps the usual one.
+## Eggs and the HATE MODE quotes are never translated.
+func _show_tip() -> void:
+	var egg := _roll_egg()
+	var own := _fit(str(egg.get("heading", "")), EGG_HEADING_MAX)
+	_heading.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_INHERIT if own == "" else Node.AUTO_TRANSLATE_MODE_DISABLED
+	_heading.text = _usual_heading if own == "" else own
+	_tip.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_INHERIT if egg.is_empty() and _hate_order.is_empty() else Node.AUTO_TRANSLATE_MODE_DISABLED
+	_tip.text = _tip_text() if egg.is_empty() else _fit(egg["text"], EGG_TEXT_MAX)
+
+
 func _next_tip() -> void:
 	if not _tip.is_visible_in_tree():
 		return
 	if Time.get_ticks_msec() - _tip_at >= TIP_EVERY * 1000.0:
 		_tip_at = Time.get_ticks_msec()
 		_tip_i += 1
-		_tip.text = _tip_text()
+		_show_tip()
 
 
 func _set_progress(frac: float, label: String) -> void:
