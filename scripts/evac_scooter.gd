@@ -2,8 +2,10 @@ extends RefCounted
 ## Wartime Emergency Egress Vehicle. An exposed pilot, still in phase "foot".
 ## All travel is on PilotMech in world metres, all stunt rotation on the model.
 const Model = preload("res://scripts/evac_scooter_model.gd")
-const CRUISE := 23.0  # m/s: 83 km/h, a Tank-class runs at 80 (the Developer 2026-12-31: keep pace with them, outrun them on boost)
-const BOOST := 38.0  # 137 km/h (the fastest Tank-class: 104; tools/weev_speed_test.gd)
+const Rides = preload("res://scripts/evac_rides.gd")
+const RideModel = preload("res://scripts/evac_ride_model.gd")
+const CRUISE: float = Rides.CRUISE[Rides.SCOOTER]
+const BOOST: float = Rides.BOOST[Rides.SCOOTER]
 const BATTERY_SECONDS := 600.0
 const JUMP_COST := 0.2
 const SOLDIER_GRAB_R := 1.8
@@ -15,11 +17,10 @@ const HIT_RADII := Vector3(2.25, 2.65, 3.1)
 const CONTACT_SCAN := 13.0
 # A single parabola. At cruise the tyres clear both edges of a Tank.
 const GRAVITY := 36.0
-const POP := 21.5
+const POP: float = Rides.LAUNCH[Rides.SCOOTER]
 const TIME_TO_PEAK := POP / GRAVITY
 const MAX_SLIP := 0.82  # radians
 const ACTIONS := ["", "roll_left", "roll_right", "fire_l", "fire_r", "descend"]
-const NAMES := ["", "BACKFLIP", "FRONTFLIP", "LEFT 360", "RIGHT 360", "TAILWHIP"]
 const DURATIONS := [0.0, 0.49, 0.49, 0.42, 0.42, 0.35]
 const POINTS := [0, 500, 500, 360, 360, 250]
 # STYLE METER: tricks and drifts fill it, it drains after a short hold. Its level is the score multiplier (x1..x4); a trick landed
@@ -33,7 +34,11 @@ const BETA_CLOSE := 60.0  # m (LastResort.nearest_beta, looked at 4 times a seco
 static var best := 0  # this session
 static var _shown := -1  # the HUD setting (hud/scooter_style), read once
 
-var model := Model.new()
+var model: Model
+var kind := Rides.SCOOTER
+var bounce := 0  # clean consecutive rebounds, capped at six
+var _squash := 0.0
+var _effect: AudioStreamPlayer
 var speed := 0.0
 var charge := 1.0
 var battery_s := BATTERY_SECONDS
@@ -60,14 +65,16 @@ var _steer := 0.0
 var _slope := 0.0
 var _cutout := false
 var _braking := false
-var _motor := AudioStreamPlayer.new()
+var _motor: AudioStreamPlayer
 var _cam_yaw := 0.0
 var _orbit := 0.0
 var _orbit_t := 0.0
 var _cam_height := 0.0
 
 
-func mount(p, world: Node3D, look: Dictionary) -> void:
+func mount(p, world: Node3D, look: Dictionary, choice := Rides.SCOOTER) -> void:
+	kind = clampi(choice, Rides.SCOOTER, Rides.ELECTRIC)
+	model = Model.new() if kind == Rides.SCOOTER else RideModel.new(kind)
 	p.aim_pitch = 0.0
 	p.yaw_target = p.yaw
 	_cam_yaw = p.yaw
@@ -77,16 +84,37 @@ func mount(p, world: Node3D, look: Dictionary) -> void:
 	model.position = p.pos
 	model.rotation.y = p.yaw
 	model.pose(0.0, 0.0, 0.0, 0.0, false, false, 0, 0.0)
-	_motor.stream = _whine()
-	_motor.bus = "World"
-	_motor.volume_db = -60.0
-	model.add_child(_motor)
-	_motor.play()
+	if kind in [Rides.SCOOTER, Rides.ELECTRIC]:
+		_motor = AudioStreamPlayer.new()
+		model.add_child(_motor)
+		_motor.stream = _whine()
+		_motor.bus = "World"
+		_motor.volume_db = -60.0
+		_motor.play()
+	if kind in [Rides.HOPPER, Rides.MANUAL, Rides.ELECTRIC]:
+		_effect = AudioStreamPlayer.new()
+		model.add_child(_effect)
+		_effect.bus = "World"
+		match kind:
+			Rides.HOPPER:
+				_effect.stream = preload("res://audio/sfx/evac_boing.res")
+				_effect.volume_db = -13.0
+			Rides.MANUAL:
+				_effect.stream = preload("res://audio/sfx/evac_spray.res")
+				_effect.volume_db = -14.0
+			Rides.ELECTRIC:
+				# Local terminal only. Never transmit speech or stack loops for other pilots.
+				_effect.stream = preload("res://audio/sfx/evac_terminal.res")
+				_effect.volume_db = -22.0
+				_effect.play()
 	_sound("latch", -3.0, 1.35)
 
 
 func release(p, crashed := false) -> void:
-	_motor.stop()
+	if _motor:
+		_motor.stop()
+	if _effect:
+		_effect.stop()
 	if crashed:
 		model.skid(p.vel)
 	else:
@@ -101,6 +129,8 @@ func release(p, crashed := false) -> void:
 
 # Buffer a single follow-up so a second tap during a spin can chain a flip.
 func press(event: InputEvent) -> void:
+	if kind == Rides.ELECTRIC:
+		return
 	if event.is_action_pressed("jump"):
 		_jump = true
 	for i in range(1, ACTIONS.size()):
@@ -209,42 +239,10 @@ func step(p, dt: float) -> void:
 		else:
 			style = maxf(0.0, style - STYLE_DRAIN * dt)
 	var gas: float = p._axis("back", "fwd", "w")
-	_steer = move_toward(_steer, p._axis("left", "right", "d"), 7.5 * dt)
-	# Standby while parked. Tricks and drifting only replenish the boost reserve.
-	var powered := battery_s > 0.0
-	if not powered and gas * speed >= 0.0:
-		gas = 0.0  # coast, with the opposite input still available to brake
-	if _jump and p.grounded and powered:
-		if charge >= JUMP_COST:
-			charge -= JUMP_COST
-			p.vel.y = POP
-			p.grounded = false
-			_sound("arm_servo", -9.0, 1.7)
-		else:
-			notice("JUMP NEEDS %d%% BOOST" % roundi(JUMP_COST * 100.0))
+	var steer_rate := 24.0 if kind == Rides.MANUAL else 7.5
+	_steer = move_toward(_steer, p._axis("left", "right", "d"), steer_rate * dt)
+	var yaw_rate := _drive(p, gas, dt)
 	_jump = false
-	if charge > 0.24:
-		_cutout = false
-	var boost: bool = powered and charge > 0.0 and gas > 0.1 and p._held("boost", "boost") and not _cutout
-	if powered and (boost or p.grounded):
-		charge = clampf(charge + (-0.32 if boost else 0.075) * dt, 0.0, 1.0)
-	if charge <= 0.0:
-		_cutout = true
-	p.boosting = boost
-	# Hold the brake to stop for dismount. A fresh press from rest reverses.
-	_braking = gas < 0.0 and (speed > 0.0 or _braking)
-	var target := gas * (4.0 if gas < 0.0 else (BOOST if boost else CRUISE))
-	if _braking or not powered:
-		target = 0.0
-	var power := 22.0 if boost else 12.0
-	if gas == 0.0:
-		power = 4.5
-	elif gas * speed < 0.0:
-		power = 28.0
-	speed = move_toward(speed, target, power * dt * (1.0 if p.grounded else 0.22))
-	if powered and (not p.grounded or speed != 0.0):
-		battery_s = 0.0 if battery_s <= dt + 1e-8 else battery_s - dt
-	var yaw_rate := lerpf(2.65, 1.36, absf(speed) / BOOST)
 	# Pan from either view. Snap on press and release to skip the 180-degree sweep.
 	var pan: float = wrapf(p.yaw_target - p.yaw, -PI, PI)
 	_turn(p, dt, yaw_rate)
@@ -294,6 +292,8 @@ func step(p, dt: float) -> void:
 	if next.y <= floor_y + snap and vertical <= 0.0:
 		if not p.grounded:
 			_land()
+			if kind == Rides.HOPPER:
+				_squash = 0.125
 		next.y = floor_y
 		p.grounded = true
 		vertical = 0.0
@@ -306,18 +306,103 @@ func step(p, dt: float) -> void:
 	p.pos = next
 	p.ground_h = floor_y
 	p.agl = maxf(0.0, next.y - floor_y)
-	_drift(p, distance, before_hit - speed > 3.0)
+	var blocked := before_hit - speed > 3.0
+	if kind in [Rides.SCOOTER, Rides.BMX]:
+		_drift(p, distance, blocked)
+	elif kind == Rides.HOPPER and blocked:
+		bounce = 0
 	p.vel = travel * speed + Vector3.UP * vertical
-	var rpm := absf(speed) / BOOST
-	_motor.pitch_scale = 0.65 + 1.9 * rpm
-	_motor.volume_db = lerpf(-55.0, -19.0 if boost else -24.0, smoothstep(0.0, 0.3, rpm)) if powered else -80.0
+	if _motor:
+		var rpm := absf(speed) / BOOST
+		_motor.pitch_scale = 0.65 + 1.9 * rpm
+		_motor.volume_db = lerpf(-55.0, -19.0 if p.boosting else -24.0, smoothstep(0.0, 0.3, rpm)) if battery_s > 0 else -80.0
+
+
+# W or held jump chains bounces. Momentum changes on contact, never at the apex.
+func _hop(p, gas: float, dt: float) -> float:
+	p.boosting = false
+	if not p.grounded:
+		return 0.19  # almost committed until the next landing
+	_squash = maxf(0.0, _squash - dt)
+	if gas < 0.0 or (gas == 0.0 and not _jump and not p._held("jump", "jump")):
+		bounce = 0
+		speed = move_toward(speed, 0.0, 52.0 * dt)
+	elif _squash <= 0.0:
+		var momentum := bounce / 6.0
+		speed = move_toward(speed, gas * (3.0 + 24.0 * momentum), 4.0)
+		p.vel.y = 9.0 + 29.0 * momentum
+		p.grounded = false
+		bounce = mini(bounce + 1, 6)
+		_effect.pitch_scale = 0.85 + momentum * 0.62
+		_effect.play()
+	return 2.8 if speed < 1.0 else 1.45
+
+
+func _drive(p, gas: float, dt: float) -> float:
+	if kind == Rides.HOPPER:
+		return _hop(p, gas, dt)
+	var manual := kind == Rides.MANUAL
+	var electric := kind == Rides.ELECTRIC
+	var bike := kind == Rides.BMX
+	var powered := battery_s > 0.0
+	if not powered and gas * speed >= 0.0:
+		gas = 0.0
+	if _jump and p.grounded and powered and not electric:
+		if manual or bike or charge >= JUMP_COST:
+			if not manual and not bike:
+				charge -= JUMP_COST
+			p.vel.y = Rides.LAUNCH[kind]
+			p.grounded = false
+			_sound("arm_servo", -9.0, 1.7)
+		else:
+			notice("JUMP NEEDS %d%% BOOST" % roundi(JUMP_COST * 100.0))
+	if charge > 0.24:
+		_cutout = false
+	var wants: bool = gas >= 0.0 if manual else gas > 0.1
+	var boost: bool = not electric and powered and wants and charge > 0.0 and p._held("boost", "boost") and not _cutout
+	if not electric and powered and (boost or p.grounded):
+		var drain := 0.58 if manual else 0.32
+		var regen := 0.21 if manual or bike else 0.075
+		charge = clampf(charge + (-drain if boost else regen) * dt, 0.0, 1.0)
+	if charge <= 0.0:
+		_cutout = true
+	if manual and _effect.playing != boost:
+		if boost:
+			_effect.play()
+		else:
+			_effect.stop()
+	p.boosting = boost
+	# Hold the brake to stop for dismount. A fresh press from rest reverses.
+	_braking = gas < 0.0 and (speed > 0.0 or _braking)
+	var target := gas * (4.0 if gas < 0.0 else float(Rides.CRUISE[kind]))
+	if boost:
+		target = float(Rides.BOOST[kind]) * (1.0 if manual else gas)
+	if _braking or not powered:
+		target = 0.0
+	var power := 22.0 if boost else 12.0
+	if gas == 0.0:
+		power = 4.5
+	elif gas * speed < 0.0:
+		power = 28.0
+	if manual:
+		power = 135.0 if boost else (70.0 if absf(speed) > 4.0 else 11.0)
+	elif electric:
+		power = 21.0
+	speed = move_toward(speed, target, power * dt * (1.0 if p.grounded or (manual and boost) else 0.22))
+	if kind == Rides.SCOOTER and powered and (not p.grounded or speed != 0.0):
+		battery_s = 0.0 if battery_s <= dt + 1e-8 else battery_s - dt
+	if manual:
+		return 5.75 if boost else 4.25
+	if electric:
+		return 3.0
+	return lerpf(2.65, 1.36, absf(speed) / BOOST) * (1.18 if bike else 1.0)
 
 
 # The chassis turns faster than the contact patch can redirect momentum.
 # slip is the signed angle between the nose and the path over the ground.
 func _turn(p, dt: float, yaw_rate: float) -> void:
-	var loose: bool = p.grounded and speed > 6.0 and p._held("stance", "drift")
-	var turn := -_steer * yaw_rate * dt * (1.0 if p.grounded else 0.38)
+	var loose: bool = kind in [Rides.SCOOTER, Rides.BMX] and p.grounded and speed > 6.0 and p._held("stance", "drift")
+	var turn := -_steer * yaw_rate * dt * (1.0 if p.grounded or kind in [Rides.HOPPER, Rides.MANUAL] else 0.38)
 	if loose:
 		turn *= 1.25
 		slip = clampf((slip - turn) * exp(-2.75 * dt), -MAX_SLIP, MAX_SLIP)
@@ -366,7 +451,7 @@ func _air(dt: float) -> void:
 
 
 func _complete() -> void:
-	combo.append(NAMES[trick])
+	combo.append(Rides.TRICKS[kind][trick])
 	pot += int(POINTS[trick])
 	_gain_style(STYLE_TRICK)
 	trick = 0
@@ -378,9 +463,10 @@ func _land() -> void:
 	if trick != 0 and progress >= 0.88:
 		_complete()
 	if trick != 0:
-		result = "BAILED   /   " + String(NAMES[trick])
+		result = "BAILED   /   " + String(Rides.TRICKS[kind][trick])
 		style = 0.0
 		speed *= 0.22
+		bounce = 0
 		_sound("ground_hit", -4.0, 1.35)
 	elif pot > 0:
 		var m := mult()
@@ -407,7 +493,10 @@ func _land() -> void:
 # BoardingB uses positive timeline IDs. A negative ID in those same two
 # fields means rider + stunt, with turn progress or the grounded slide in the time field.
 func net_pose() -> Vector2:
-	return Vector2(-1 - trick, progress if trick != 0 else slide)
+	var code := kind * Rides.STRIDE + trick
+	if kind == Rides.MANUAL and _effect.playing:
+		code |= Rides.JET_BIT
+	return Vector2(-1 - code, progress if trick != 0 else slide)
 
 
 func camera(p, dt: float, cam: Camera3D) -> void:
