@@ -63,7 +63,7 @@ func tick(dt: float) -> void:
 				continue
 			# ("hl_spot_charge" (THE SEAWALL, 2026-11-05 audit: it lay 2 km off the launch tubes and was "confirmed" before the
 			# flight was out of the mountain, over CP's launch order): only once it charges: THE SURGE's heavy_go)
-			if not hl_seen.has(hl.idx) and hl.state != "dead" and (hl.state != "idle" or (not _hl_quiet and _flight_near(hl.pos, SPOT_R))):
+			if not hl_seen.has(hl.idx) and hl.state != "dead" and (hl.state != "idle" or hl.wall_first or (not _hl_quiet and _flight_near(hl.pos, SPOT_R))):
 				_event("hl_spot", hl.idx)
 			if hl_seen.has(hl.idx) and not hl_dead.has(hl.idx) and hl.state == "dead":
 				_event("hl_dead", hl.idx)
@@ -117,7 +117,11 @@ func _apply(k: String, i: int) -> void:
 				_say("st_hl_cp_hl_fleet" if fleet else ("st_rf_cp_hl" if by_sea else "st_sx_cp_hl_spot"), true)
 				_say("st_sx_01_hl", false)
 			_reveal("HEAVY LASER-CLASS CONFIRMED")
-			m.hud.toast("HEAVY LASER-CLASS - %s" % ("IT'S TARGETING THE SHIPS" if by_sea or fleet else "STAY UNDER THE DECK"), 4.0)
+			# (THE SEAWALL's wall burners: marked and called as they come up, not at the charge, so there's time to hunt them down)
+			var burner := HeavyLaser.all.any(func(h): return is_instance_valid(h) and h.idx == i and h.wall_first)
+			if burner and SeawallSite.current != null:
+				SeawallSite.current.burner_up()
+			m.hud.toast("HEAVY LASER-CLASS - %s" % ("IT'S TARGETING THE WALL" if burner else ("IT'S TARGETING THE SHIPS" if by_sea or fleet else "STAY UNDER THE DECK")), 4.0)
 		"hl_dead":
 			if hl_dead.has(i):
 				return

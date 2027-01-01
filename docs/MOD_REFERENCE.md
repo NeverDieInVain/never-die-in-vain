@@ -1,6 +1,6 @@
 # NEVER DIE IN VAIN: mod reference
 
-Every file a mod can add, replace or patch, and every key the game reads in it, read from the game's code (game version 0.7.10, 113 files, 10202 keys).
+Every file a mod can add, replace or patch, and every key the game reads in it, read from the game's code (game version 0.7.10, 113 files, 10208 keys).
 The guides are [MODDING.md](MODDING.md) and the modding kit's README.txt: start there. This is the full list.
 
 Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference.py --write-md`. Don't edit it by hand: change the JSON, then run that. The full key tables of the 12 largest files are in [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md).
@@ -73,12 +73,12 @@ Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference
 | `data/drift_cavern_kit.json` | content | yes | yes | 15 | [Drift cavern shape](#drift-cavern-kit) |
 | `data/hive_drift_boxes.json` | content | yes | yes | 12 | [Hive drift gate collision boxes](#hive-drift-boxes) |
 | `data/landmarks.json` | content | yes | yes | 17 | [Landmarks](#landmarks) |
-| `data/missions/<id>.json` | content | partly | yes | 1875 | [The game's missions](#missions-mission) |
-| `data/sorties/<type>/<stage>_<variant>.json` | content | yes | yes | 846 | [Sortie pieces (stage variants)](#sorties-piece) |
+| `data/missions/<id>.json` | content | partly | yes | 1877 | [The game's missions](#missions-mission) |
+| `data/sorties/<type>/<stage>_<variant>.json` | content | yes | yes | 848 | [Sortie pieces (stage variants)](#sorties-piece) |
 | `data/sorties/<type>/other_wing.json` | content | yes | yes | 107 | [The other flight](#sorties-other-wing) |
 | `data/sorties/<type>/relief.json` | content | yes | yes | 81 | [The relief flight](#sorties-relief) |
 | `data/sorties/<type>/sortie.json` | content | yes | yes | 1468 | [Sortie types](#sorties-type) |
-| `data/sorties/<type>/variant.json` | content | yes | yes | 543 | [Operation hooks for a sortie type](#sorties-variant) |
+| `data/sorties/<type>/variant.json` | content | yes | yes | 545 | [Operation hooks for a sortie type](#sorties-variant) |
 | `data/sorties/strains.json` | content | yes | yes | 48 | [New BETA strains in sorties](#sorties-strains) |
 | `data/sorties/zones/<zone>.json` | content | yes | yes | 322 | [Sortie role tables (per map)](#sorties-zone-roles) |
 | `data/terrain.bin` | content | no | yes | 0 | [Corridor heights](#terrain-bin) |
@@ -2678,7 +2678,7 @@ Example:
 }
 ```
 
-Top-level keys only. The full table (1875 keys): [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md#missions-mission).
+Top-level keys only. The full table (1877 keys): [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md#missions-mission).
 
 | Key | Type | Default | Range | Meaning |
 |---|---|---|---|---|
@@ -2829,7 +2829,7 @@ Example:
 }
 ```
 
-Top-level keys only. The full table (846 keys): [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md#sorties-piece).
+Top-level keys only. The full table (848 keys): [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md#sorties-piece).
 
 | Key | Type | Default | Range | Meaning |
 |---|---|---|---|---|
@@ -3263,7 +3263,7 @@ Example:
 }
 ```
 
-Top-level keys only. The full table (543 keys): [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md#sorties-variant).
+Top-level keys only. The full table (545 keys): [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md#sorties-variant).
 
 | Key | Type | Default | Range | Meaning |
 |---|---|---|---|---|

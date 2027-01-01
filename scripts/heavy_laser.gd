@@ -101,6 +101,13 @@ static var ship_hits := 1
 static var ships_first := false
 const THREAT_T := 15.0
 var _hit_t := -100.0  # (the host's: when it last took damage)
+## (THE WALL BURNERS, THE SEAWALL's later ones, a "heavy_raise" entry's "wall": ship_src.hl_wall() before ships and TSFs, except that
+## one that's been hurting it turns it on the nearest TSF it can burn, as ships_first's)
+var wall_first := false
+var _rise_t := 0.0  # s left of its coming up out of the surf ("rise": drawn from under the ground, unseen till then)
+var _rise_s := 0.0
+const RISE_M := 26.0
+static var HUNTED_S := _hunted_arg()  # (tests: --hl-hunted=s: every one dead s seconds after it comes up, as if the flight had hunted it down)
 var ships_fired := false  # (it has fired on a ship: StorySortie's hunt goes for it)
 
 
@@ -252,6 +259,27 @@ func _ready() -> void:
 	idx = all.size()
 	all.append(self)
 	LogBatch.out("HEAVY LASER-CLASS at %.0f, %.0f" % [pos.x, pos.z])
+
+
+static func _hunted_arg() -> float:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--hl-hunted="):
+			return float(a.get_slice("=", 1))
+	return 0.0
+
+
+## Coming up out of the surf over s seconds (its charge waits on `cool`, as ever).
+func rise(s: float) -> void:
+	_rise_s = s
+	_rise_t = s
+	_rise_draw()
+
+
+func _rise_draw() -> void:
+	var y := -RISE_M * smoothstep(0.0, 1.0, _rise_t / maxf(_rise_s, 0.01))
+	for mi in [body, far_mi]:
+		if mi != null:
+			mi.position.y = y
 
 
 func _place() -> void:
@@ -671,6 +699,11 @@ func _process_body(dt: float) -> void:
 	cool -= dt
 	if _hits_new and t - _hits_t >= HITS_LOG_S:
 		_log_hits()
+	if HUNTED_S > 0.0 and t >= HUNTED_S and state != "dead" and authority():
+		_take(99999.0, true)  # (tests)
+	if _rise_t > 0.0:
+		_rise_t = maxf(_rise_t - dt, 0.0)
+		_rise_draw()
 	_hurt = move_toward(_hurt, 0.0, dt * 4.0)
 	_mat.set_shader_parameter("hurt", _hurt)
 	_idle_u += dt / float(_len.get("idle", 4.0))
@@ -777,7 +810,8 @@ func _pick() -> void:
 	# (scored first, then asked best first, down to the first it can hit: can_hit's sight is the cost, 8 ms with every ship and TSF
 	# asked, perf 2026-12-22)
 	var cands := []  # [score, order, who]
-	var ships_1st := ships_first or SHIPS_FIRST
+	var wall: bool = wall_first and ship_src != null and ship_src.has_method("hl_wall")
+	var ships_1st := ships_first or SHIPS_FIRST or wall
 	var threat := ships_1st and t - _hit_t < THREAT_T
 	for who in _prey():
 		if not _alive(who):
@@ -796,6 +830,12 @@ func _pick() -> void:
 			sm.pos = e[1]
 			var score := -50000.0 - float(e[2]) - (200000.0 if ships_1st or (e.size() > 3 and bool(e[3])) else 0.0)  # (e[3]: before anyone, a TSF in the air too: THE SEAWALL's A-10s)
 			cands.append([score, cands.size(), sm])
+		if wall:
+			for e in ship_src.hl_wall():
+				var sm := ShipMark.new()
+				sm.i = int(e[0])
+				sm.pos = e[1]
+				cands.append([-500000.0 - float(e[2]), cands.size(), sm])
 	cands.sort_custom(func(a, b): return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))  # (level: the first asked, as before)
 	target = null
 	for c in cands:

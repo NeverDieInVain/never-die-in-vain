@@ -17,6 +17,11 @@ New
 Changes
 - Terrain follow in NOE: Space lifts you at once now, even while the TSF is following the
   ground down.
+- THE SEAWALL is harder. More Laser-class come with the waves, then Heavy Laser-class wade
+  ashore east of the middle and burn the wall. CP calls the first and your HUD marks every
+  one, but if nobody hunts them down, they'll burn through. Damage from the first 8 minutes
+  counts for more, the wall can break 30 seconds sooner, and more Destroyer-class come in
+  the last 3 minutes.
 
 Fixes
 - Tutorials put you in the Gekishin if you've picked the A-10, which can't do some of the

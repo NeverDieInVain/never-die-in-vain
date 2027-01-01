@@ -648,7 +648,7 @@ Notes:
 | `ally_order` | `[t, "ally_order", group, what(, place)]` | orders for allies (hold, advance, retreat) (scripts/story_sortie.gd:cue) |
 | `ally_rearm` | `[t, "ally_rearm", group]` | allies rearm (scripts/story_sortie.gd:cue) |
 | `craft_run` | `[t, "craft_run", wave]` | a landing-craft run (scripts/story_sortie.gd:cue) |
-| `heavy_raise` | `[t, "heavy_raise", [{x, z, first, fort, fort_wake}]]` | Heavy Laser-class raised (scripts/story_sortie.gd:cue) |
+| `heavy_raise` | `[t, "heavy_raise", [{x, z, first, fort, fort_wake, wall, rise}](, again)]` | Heavy Laser-class raised; again true: on top of the ones a cue raised before (scripts/story_sortie.gd:cue) |
 | `heavy_kill_rest` | `[t, "heavy_kill_rest", why]` | the rest of the Heavy Laser-class killed (scripts/story_sortie.gd:cue) |
 | `heavy_go` | `[t, "heavy_go"(, s 6)]` | the Heavy Laser-class start (scripts/story_sortie.gd:cue) |
 | `fleet_fire` | `[t, "fleet_fire", on]` | the fleet fires (scripts/story_sortie.gd:cue) |
@@ -668,7 +668,7 @@ Notes:
 | `fort_go` | `[t, "fort_go"(, line, n, carrier, keep)]` | Fort-class sent marching (scripts/story_sortie.gd:cue) |
 | `fort_keep` | `[t, "fort_keep", n, s]` | Fort-class kept (scripts/story_sortie.gd:cue) |
 | `pour` | `[t, "pour"]` | the BETA pour in (scripts/story_sortie.gd:cue) |
-| `wall_breakable` | `[t, "wall_breakable", bool]` | the wall can be breached (scripts/story_sortie.gd:cue) |
+| `wall_breakable` | `[t, "wall_breakable", bool(, share)]` | the wall can be breached; share: worn sections braced back up to this much of full first, 0 to 1 (0.5) (scripts/story_sortie.gd:cue) |
 | `breach_force` | `[t, "breach_force"(, place(, true))]` | force a breach (scripts/story_sortie.gd:cue) |
 | `evac_when` | `[t, "evac_when", n, k, cap, cues]` | evacuation pacing (scripts/story_sortie.gd:cue) |
 | `overrun` | `[t, "overrun"]` | the position overrun (scripts/story_sortie.gd:cue) |
@@ -2532,6 +2532,8 @@ Example:
 | `story.beats[].cues[][][].fort` | `array<number>` | - | - | heavy_raise: [x, z] of a Fort-class guarding it (none: no guard). |
 | `story.beats[].cues[][][].fort[]` | `number` | - | - | A coordinate (m). |
 | `story.beats[].cues[][][].fort_wake` | `number` | `1200` | - | heavy_raise: the guard wakes when a pilot is this close (m; 0 awake). |
+| `story.beats[].cues[][][].wall` | `bool` | `false` | - | heavy_raise: THE SEAWALL's wall burner: it goes for the wall before A-10s and ships. |
+| `story.beats[].cues[][][].rise` | `number` | `0` | - | heavy_raise: seconds it takes to come up out of the water (0: there at once). |
 | `allies_showcase` | `object` | - | - | The allies test scene's script (dev missions only). |
 | `allies_showcase.player` | `array<number>` | - | - | The player's spot [x, z, yaw deg]. |
 | `allies_showcase.player[]` | `number` | - | - | x, z (m) or yaw (deg). |
@@ -3518,6 +3520,8 @@ Example:
 | `beats[].cues[][][].fort` | `array<number>` | - | - | heavy_raise: [x, z] of a Fort-class guarding it (none: no guard). |
 | `beats[].cues[][][].fort[]` | `number` | - | - | A coordinate (m). |
 | `beats[].cues[][][].fort_wake` | `number` | `1200` | - | heavy_raise: the guard wakes when a pilot is this close (m; 0 awake). |
+| `beats[].cues[][][].wall` | `bool` | `false` | - | heavy_raise: THE SEAWALL's wall burner: it goes for the wall before A-10s and ships. |
+| `beats[].cues[][][].rise` | `number` | `0` | - | heavy_raise: seconds it takes to come up out of the water (0: there at once). |
 
 <a id="sorties-type"></a>
 
@@ -5608,6 +5612,8 @@ Example:
 | `hold.end.cues[][][].fort` | `array<number>` | - | - | heavy_raise: [x, z] of a Fort-class guarding it (none: no guard). |
 | `hold.end.cues[][][].fort[]` | `number` | - | - | A coordinate (m). |
 | `hold.end.cues[][][].fort_wake` | `number` | `1200` | - | heavy_raise: the guard wakes when a pilot is this close (m; 0 awake). |
+| `hold.end.cues[][][].wall` | `bool` | `false` | - | heavy_raise: THE SEAWALL's wall burner: it goes for the wall before A-10s and ships. |
+| `hold.end.cues[][][].rise` | `number` | `0` | - | heavy_raise: seconds it takes to come up out of the water (0: there at once). |
 | `breach.steps.<chip>` | `string` | - | - | The new name of that step chip. |
 | `hold.steps.<chip>` | `string` | - | - | New name of that chip. |
 | `hold.no_end_steps.<chip>` | `string` | - | - | New name of that chip. |

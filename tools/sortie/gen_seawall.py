@@ -229,8 +229,9 @@ def tiers(k, d):
     ]
     # (THE LASER-CLASS IN THE WAVES, the Developer 2026-11-08: "I didnt hear or see any normal laser class": the drop off the first Fort-class
     # can be dead before anyone sees it, so every second formation of the surge's and the breach's tiers carries 2-3 in with it)
+    # (tier 3, THE SURGE's and the hold's last waves: 3-5 in every one, the Developer 2027-01-01: "spawn in more laser class then heavy laser class")
     return [dict({"pool": n, "count": int(round(c * k)), "destroyers": 5 if i == 6 else (d[min(i, 3)] if i < 4 else d[i - 2]), "mix": mx,
-                  "rx": rxz[i][0], "rz": rxz[i][1]}, **({"lasers_every": 2, "lasers": [2, 3]} if i in (3, 4, 5) else {}))
+                  "rx": rxz[i][0], "rz": rxz[i][1]}, **({"lasers_every": 1, "lasers": [3, 5]} if i == 3 else {"lasers_every": 2, "lasers": [2, 3]} if i in (4, 5) else {}))
             for i, (n, c, mx) in enumerate(base_t)]
 
 
@@ -336,8 +337,9 @@ sortie = {
             # THE SURGE: everything at once
             # (active_cap 200 here and in the breach's "city" / "last", as the hold: the whole-mission run 2026-12-05 had 230-400 fighting
             # there, 15-16.5 ms CPU frames, 22-38% of them over 16.7 ms; the packs as big, the rest pressing behind in their masses)
-            "surge": {"active_cap": 200, "first": 6.0, "every": 30.0, "waves": 30, "max_alive": 1100, "max_total": 600, "wave_room": 150, "toward": "ring", "held_tiers": [4, 5],
-                      "arrive": [1150.0, 1350.0], "ramp": [2, 3, 6, 3, 3, 6, 3, 3, 6, 3], "every_ramp": [30.0, 27.0, 25.0, 23.0, 22.0],
+            "surge": {"active_cap": 200, "first": 6.0, "every": 30.0, "waves": 40, "max_alive": 1100, "max_total": 600, "wave_room": 150, "toward": "ring", "held_tiers": [4, 5],
+                      "arrive": [1150.0, 1350.0], "ramp": [2, 3, 6, 3, 3, 6, 3, 3, 6, 3, 3, 6, 3, 6, 3, 6, 3, 6, 3, 6, 3, 6, 3, 6, 3],
+                      "every_ramp": [30.0, 27.0, 25.0, 23.0, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 16.0],  # (THE FINAL PUSH, from ~5 min in: every other wave the Destroyer-class pack, the gaps shorter; the BETA awake at once as before)
                       "charge": 24.0, "charge_to": 150.0, "stream": STRAYS},
             # THE BREACH: they keep coming up the beach while the first are in the streets
             # (a third of them at the holes, SeawallSite.POUR_FOCUS; the rest along a wide stretch of the standing wall: "focus_wide" of its length either way of the middle)
@@ -506,6 +508,15 @@ EVAC_EARLY = [[0.0, "evac_start"], [0.0, "evac_alerts", True], [0.2, "evac_cam",
 BREACH_S = SIEGE_S + XFADE_S - 60.0  # (THE BREACH, then the last minute: the withdrawal starts as Siege Pulse ends)
 SURGE_S = 480.0  # (THE SURGE's length: the wall still up then has held. The buses can't clear 15,000 in any hold, ~14 % by then: a held wall keeps the rest safe where they are)
 WALL_LOST_CITY = 6  # (THE BREACH ends when this many segments are down, the town's empty, or its time's up)
+
+
+
+def burner(x):
+    """A Heavy Laser-class that burns the wall: up out of the surf at x in 7 s, its first charge BURN_FIRST s after."""
+    return {"x": x, "z": -9980 - max(0, x - 2000) * 0.3, "first": BURN_FIRST, "wall": True, "rise": 7.0}
+
+
+BURN_FIRST = 35.0
 town["beats"] = [
     {"id": "town_arrive", "objective": "ON TO THE WALL", "key": "FOLLOW TAKA-1 - LAND ON THE WALKWAY",
      "waypoint": FRONT, "no_mark": True, "pilot": "follow", "director": "town", "start": "@prev_exit", "start_heading": FRONT,
@@ -536,10 +547,16 @@ town["beats"] = [
      "director": "surge", "start": "role:town.wall", "start_heading": FRONT,
      "lead": plan(FRONT), "timer": SURGE_S,
      # (THE EVACUATION ordered here, the waves at their worst: "evac_start", control's call, the alerts, the cars out)
-     # (the wall can go 2 min in: the segments cracked to the floor in THE HOLD went in the surge's first 5 s otherwise)
-     "cues": [[0.0, "convoy_call"], [0.0, "ow_hold", False], [0.0, "ow_mode", "hunt"], [120.0, "wall_breakable", True], [0.5, "urgent", "st_sw_cp_surge"], [8.0, "say", "st_sw_01_surge"],
+     # (the wall can go 1.5 min in, as the first Heavy Laser-class comes, what THE HOLD wore down braced to 40 %: the Developer 2027-01-01,
+     # "seawall is probably too easy now theres no scripted breach"; 2 min in and half till then. At once and a quarter was tried: gone 52 s
+     # and 1:45 into the surge in 2 of 5 flights, before hunting anything could matter)
+     # (THE WALL BURNERS, the same day: after the one that goes for the A-10s and the fleet, more come up out of the surf east of the
+     # middle, where CP's and One's calls put them, each after the wall alone: left standing, they burn it through)
+     "cues": [[0.0, "convoy_call"], [0.0, "ow_hold", False], [0.0, "ow_mode", "hunt"], [90.0, "wall_breakable", True, 0.4], [0.5, "urgent", "st_sw_cp_surge"], [8.0, "say", "st_sw_01_surge"],
               [25.0, "ally_spawn", "a10"], [27.0, "urgent", "st_sw_cp_a10"], [36.0, "say", "st_sw_01_a10"],
               [90.0, "heavy_go", 6.0],
+              [170.0, "heavy_raise", [burner(2000)], True], [250.0, "heavy_raise", [burner(2700)], True],
+              [320.0, "heavy_raise", [burner(1700), burner(3000)], True],
               [0.0, "fleet_fire", True], [0.0, "army_net", "army"], [60.0, "fleet_aim", "forts", [0, -10500], 5000.0],
               # (the Fort-class ramp, the Developer 2026-11-08: "put more fort class out the longer mission goes on so breaches are inevitable", then "more and more and more")
               # (the go and keeps 20/20/90/180/260 s -> 0/0/20/60/140 s, the Developer 2026-11-28: "just start them arriving 2-3 mintues earlier to compensate": 1df2b1ce4)
