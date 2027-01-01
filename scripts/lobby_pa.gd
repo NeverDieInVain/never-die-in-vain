@@ -8,6 +8,7 @@ extends RefCounted
 var _player: AudioStreamPlayer
 var _lines := {}
 var _host: Node
+var _call := 0  # (which announcement is on: a newer one stops an older one's "parts")
 
 
 func _init(host: Node) -> void:
@@ -37,6 +38,7 @@ func _load() -> void:
 
 func call_out(id: String, en_fallback: String, say: Callable, generic := "pa_primed") -> void:
 	_load()
+	_call += 1
 	if not _lines.has(id) and id.ends_with("_v2"):
 		id = id.trim_suffix("_v2")  # (hunt_laser_v2, THE LASERJAGD now: the call recorded for it as hunt_laser)
 	var l: Dictionary = _lines.get(id, {})
@@ -65,6 +67,22 @@ func call_out(id: String, en_fallback: String, say: Callable, generic := "pa_pri
 	if sp != "":
 		var info: Dictionary = Mods.read_json("res://data/radio_lines.json").get("speakers", {}).get(sp, {})
 		var face_path := "res://assets/portraits/%s.png" % String(info.get("portrait", sp.to_lower()))
-		say.call("%s  (PA)" % String(info.get("name", sp)), text, secs, load(face_path) if ResourceLoader.exists(face_path) else null)
+		_show(l, "%s  (PA)" % String(info.get("name", sp)), text, secs, load(face_path) if ResourceLoader.exists(face_path) else null, say)
 		return
-	say.call("CAPT. KURENAI  (PA)", text, secs, null)
+	_show(l, "CAPT. KURENAI  (PA)", text, secs, null, say)
+
+
+## The subtitle: whole, or a long line's "parts" ([{at, ja, en}], at = seconds into the recording) one after another.
+func _show(l: Dictionary, who: String, text: String, secs: float, face: Texture2D, say: Callable) -> void:
+	var parts: Array = l.get("parts", [])
+	if parts.is_empty():
+		say.call(who, text, secs, face)
+		return
+	var n := _call
+	for i in parts.size():
+		var at := float(parts[i].get("at", 0.0))
+		var till := float(parts[i + 1].get("at", 0.0)) if i + 1 < parts.size() else maxf(secs, at + 4.0)
+		var t := "%s\n%s" % [parts[i].get("ja", ""), parts[i].get("en", "")]
+		_host.get_tree().create_timer(maxf(at, 0.01), false).timeout.connect(func() -> void:
+			if n == _call and say.is_valid():
+				say.call(who, t, till - at + 0.05, face))

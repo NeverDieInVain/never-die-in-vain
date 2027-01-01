@@ -178,6 +178,23 @@
       "tags": "[crisp] [projecting]",
       "ja": "館内放送の試験中です。聞こえている方は、そのまま業務を続けてください。",
       "en": "This is a test of the base address system. If you can hear this, carry on with your duties."
+    },
+    {
+      "id": "pa_amb_13", "db": -4.5,
+      "ambient": true,
+      "speaker": "BD",
+      "tags": "[deadpan] [tired]",
+      "ja": "全隊員に通達。いわゆる「個人的な時間」のために自室へ戻る際、それを同僚たちに宣言するのはやめていただきたい。この問題は繰り返し起きている。他人だらけの軍事基地で、そんな報告が必要だと思うとは、どうしてそこまで社交性が育っていないのか、理解に苦しむ。感心してハイタッチしてくれる者など、一人もいない。その手が今までどこにあったかを考えれば、なおさらだ。基地規則に加えたくはない。こんな問題を抱えていると新任者に知られるのは、恥ずかしいからだ。だが、今後は規則として取り締まる。違反した者には、まず警告する。それ以降は、基地司令部の裁量で処分する。以上、よろしく頼む。",
+      "en": "All personnel, please do not announce to fellow colleagues when you are returning to your room for some, quote, \"personal time\", end quote. This has been a recurring issue, and I'm not sure why some people have such underdeveloped social skills that they think a military base full of strangers would need to know that. No one is going to be impressed and give you a high five, especially considering where that hand has been. I don't want to add this to base regulations, since it would be embarrassing for new arrivals to see that we have a problem with this, but it is going to be enforced as a regulation from now on. If it occurs, you will be warned. Additional occurrences will be dealt with at the discretion of base command. Thank you.",
+      "settings": {"stability": 0.5},
+      "parts": [
+        {"at": 0.5, "ja": "全隊員に通達。いわゆる「個人的な時間」のために自室へ戻る際、それを同僚たちに宣言するのはやめていただきたい。", "en": "All personnel, please do not announce to fellow colleagues when you are returning to your room for some, quote, \"personal time\", end quote."},
+        {"at": 9.0, "ja": "この問題は繰り返し起きている。他人だらけの軍事基地で、そんな報告が必要だと思うとは、どうしてそこまで社交性が育っていないのか、理解に苦しむ。", "en": "This has been a recurring issue, and I'm not sure why some people have such underdeveloped social skills that they think a military base full of strangers would need to know that."},
+        {"at": 19.7, "ja": "感心してハイタッチしてくれる者など、一人もいない。その手が今までどこにあったかを考えれば、なおさらだ。", "en": "No one is going to be impressed and give you a high five, especially considering where that hand has been."},
+        {"at": 27.3, "ja": "基地規則に加えたくはない。こんな問題を抱えていると新任者に知られるのは、恥ずかしいからだ。", "en": "I don't want to add this to base regulations, since it would be embarrassing for new arrivals to see that we have a problem with this,"},
+        {"at": 34.1, "ja": "だが、今後は規則として取り締まる。", "en": "but it is going to be enforced as a regulation from now on."},
+        {"at": 36.8, "ja": "違反した者には、まず警告する。それ以降は、基地司令部の裁量で処分する。以上、よろしく頼む。", "en": "If it occurs, you will be warned. Additional occurrences will be dealt with at the discretion of base command. Thank you."}
+      ]
     }
   ]
 }
