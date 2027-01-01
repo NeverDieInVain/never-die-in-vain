@@ -3,6 +3,7 @@ extends Node
 ## NDIV.exe can put its own file in place of one of the game's autoloads. With that file gone (the mod's folder deleted, or
 ## unzipped somewhere else) no script that names the autoload compiles, and the game crashed at every start without a word.
 ## Now it says so in a box and closes. It changes nothing: override.cfg is the player's to delete.
+## CLEAR SAVE DATA's move is made here too (scripts/save_clear.gd), before Mods and Crash touch the save folder.
 ## A replacement that's there is left alone. This script names no other game script (mods.gd's header: no mod is in yet).
 
 const OURS := ["Mods", "Crash", "Terrain", "Game", "Net", "Pilots", "Xinba"]  # project.godot's [autoload], without this one
@@ -10,11 +11,21 @@ const OURS := ["Mods", "Crash", "Terrain", "Game", "Net", "Pilots", "Xinba"]  # 
 
 func _init() -> void:
 	var gone := missing()
-	if gone.is_empty():
-		return
-	printerr("START CHECK: the game can't start, override.cfg asks for files that aren't there: " + ", ".join(gone))
+	if not gone.is_empty():
+		_close("the game can't start, override.cfg asks for files that aren't there: " + ", ".join(gone), text(gone))
+	elif FileAccess.file_exists("user://clear_save.journal"):
+		var clear: RefCounted = load("res://scripts/save_clear.gd").new()
+		if clear.automated():
+			return
+		var stuck: String = clear.at_start()
+		if stuck != "":
+			_close("the save is half moved, %s can't be put back" % stuck, text_stuck(stuck))
+
+
+func _close(why: String, say: String) -> void:
+	printerr("START CHECK: " + why)
 	if DisplayServer.get_name() != "headless":
-		OS.alert(text(gone), "NEVER DIE IN VAIN")
+		OS.alert(say, "NEVER DIE IN VAIN")
 	OS.kill(OS.get_process_id())  # (nothing is open yet: no saves, no session, and a normal quit would first load the rest)
 
 
@@ -35,3 +46,10 @@ static func text(gone: PackedStringArray) -> String:
 		+ "To play without the mod, delete override.cfg. To play with it, install the mod again.\n\n"
 		+ "Deleting override.cfg also puts RENDERER and RENDER THREAD back to their defaults. Your saves stay as they are.\n\n"
 		+ "The game's folder: %s" % OS.get_executable_path().get_base_dir())
+
+
+static func text_stuck(entry: String) -> String:
+	return ("CLEAR SAVE DATA couldn't finish, and part of your save is still in the NDIV-save folder.\n\n"
+		+ "Windows won't let the game move this back: %s\n\n" % entry
+		+ "Nothing is lost. Close any program that is using it (or restart the PC), then start the game again: it puts the rest back by itself.\n\n"
+		+ "The folder: %s" % OS.get_user_data_dir().get_base_dir())

@@ -243,6 +243,6 @@ func _real_record() -> Dictionary:
 	if d.size() < 9 or not ev.contains("SystemTime="):
 		return {}
 	var pid := d[8].hex_to_int()
-	if _crash._pid_alive(pid):
+	if SaveClear.pid_alive(pid):
 		return {}
 	return {"pid": pid, "exe": d[0], "at": Time.get_unix_time_from_datetime_string(ev.get_slice("SystemTime=", 1).substr(1, 19))}

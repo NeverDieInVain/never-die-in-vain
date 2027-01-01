@@ -34,6 +34,7 @@ Line numbers are from 2026-11-15. Scope greps to `scripts scenes`, because the r
 - Shared by both: `account.json`, and the SORTIES FLOWN history.
 - The board shows each side its own tabs (`MissionBoard.tab_open`).
 - **Old saves** are converted once (`_convert_saves`), after a copy into `user://save_backup_before_pilot_slots`. Retired pilots go to `user://retired_pilots`, a campaign replaced by NEW GAME to `user://old_campaigns`.
+- **CLEAR SAVE DATA** (SETTINGS, `save_clear.gd`) moves everything in `user://` but its `KEEP` and `SETTINGS` lists to `NDIV-save-<unix time>` beside the save folder. `start_check.gd` makes the move at the next start, before any script reads a save. A new file in `user://` that is a cache, a log or a setting, not progress, belongs in one of those lists.
 - **Tests** have one side, as before: the split is on only with `--newgame-test` (starts in the campaign) and `--pilot-slots` (`Pilots.split()`). The test: `godot --headless --audio-driver Dummy --path . res://tools/pilot_slots_test.tscn -- --pilot-slots --flow`.
 
 ### The pilot record

@@ -32509,7 +32509,22 @@ msgstr ""
 
 #. interface
 #: scripts/menu.gd
+msgid "CLEAR SAVE DATA"
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
+msgid "Start your progress over. The old save is set aside, not deleted. It asks first."
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
 msgid "// RESET TO DEFAULTS"
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
+msgid "// CLEAR SAVE DATA"
 msgstr ""
 
 #. interface
@@ -32567,6 +32582,34 @@ msgstr ""
 #. interface
 #: scripts/menu.gd
 msgid "RESET EVERYTHING"
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
+msgid ""
+"Start your progress over? Your pilots, campaign, room, research and custom missions are set aside, not deleted. They go to a folder named NDIV-save-<time> next to your save folder. Your settings, keys and mods stay as they are.\n"
+"\n"
+"The game restarts to do this."
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
+msgid "CLEAR AND RESTART"
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
+msgid "Leave the wing first, then clear your save data."
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
+msgid "This is a test run, so nothing was cleared."
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
+msgid "The save folder can't be written to, so nothing was cleared."
 msgstr ""
 
 #. interface
@@ -32958,6 +33001,34 @@ msgstr ""
 msgid ""
 "This PC is low on memory (%s GB, %s GB free).\n"
 "The POTATO or LOW preset in GRAPHICS uses less of it."
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
+msgid ""
+"Save data cleared. The old save is in %s,\n"
+"next to your save folder."
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
+msgid ""
+"Another copy of the game is running, so nothing was cleared.\n"
+"Close it, then try again."
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
+msgid ""
+"Your save data was not cleared: %s couldn't be moved.\n"
+"Your save is as it was. Close any program that is using it, then try again."
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
+msgid ""
+"Your save data was not cleared: the folder for the old save couldn't be made.\n"
+"Your save is as it was."
 msgstr ""
 
 #. interface
@@ -43002,6 +43073,12 @@ msgid "Black Marrow - split cockpit liner"
 msgstr ""
 
 #. interface
+#. Part of a longer text: joined to other words in the game.
+#: scripts/start_check.gd
+msgid "the game can't start, override.cfg asks for files that aren't there: "
+msgstr ""
+
+#. interface
 #: scripts/start_check.gd
 #, c-format
 msgid ""
@@ -43022,6 +43099,26 @@ msgid ""
 "Deleting override.cfg also puts RENDERER and RENDER THREAD back to their defaults. Your saves stay as they are.\n"
 "\n"
 "The game's folder: %s"
+msgstr ""
+
+#. interface
+#: scripts/start_check.gd
+#, c-format
+msgid ""
+"CLEAR SAVE DATA couldn't finish, and part of your save is still in the NDIV-save folder.\n"
+"\n"
+"Windows won't let the game move this back: %s\n"
+"\n"
+msgstr ""
+
+#. interface
+#. Part of a longer text: joined to other words in the game.
+#: scripts/start_check.gd
+#, c-format
+msgid ""
+"Nothing is lost. Close any program that is using it (or restart the PC), then start the game again: it puts the rest back by itself.\n"
+"\n"
+"The folder: %s"
 msgstr ""
 
 #. interface

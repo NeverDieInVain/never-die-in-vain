@@ -158,6 +158,8 @@ func _ready() -> void:
 
 
 func _process(d: float) -> void:
+	if _notices != null and Net.hosting.column_bottom() > 0.0:  # (the R&D box covered their first lines; it's only known once drawn)
+		_notices.offset_top = maxf(_notices.offset_top, maxf(Net.hosting.column_bottom() + 8.0, 124.0))  # (_add_notices' floor)
 	_drift(d)
 	if _music != null:  # (MY MUSIC: a song in user-dropbox/menu holds the title theme)
 		_music.stream_paused = MyMusic.menu(self, MUSIC_DB) == "mine"
@@ -392,8 +394,11 @@ void fragment() {
 		_set_button(st, p[1], func(): settings_page.open_page(p[0]), p[2])
 	st.add_child(_button("LOGS / BUG REPORTS", func(): _banner_seen(); logs.open()))
 	_set_button(st, "RESET TO DEFAULTS", func(): _reset_page(); _show_page("reset"), "Every setting back to how it was when you first started the game. It asks first.")
+	_set_button(st, "CLEAR SAVE DATA", func(): _clear_page(); _show_page("clear"), "Start your progress over. The old save is set aside, not deleted. It asks first.")
 	st.add_child(_button("BACK", func(): _show_page("main")))
 	_page_box("reset", "// RESET TO DEFAULTS")
+	_page_box("clear", "// CLEAR SAVE DATA")
+	_clear_page()
 	_build_campaign_page()
 	_build_debug_page()
 	_build_playtest_page()
@@ -886,7 +891,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		_show_page("main")
 	elif _page == "custom":
 		_show_page("mods")
-	elif _page == "reset":
+	elif _page in ["reset", "clear"]:
 		_show_page("settings")
 	elif _page == "debug":
 		_show_page("dev")
@@ -920,6 +925,40 @@ func _reset_page(done := false, restart := false) -> void:
 		var again := SettingsRows.reset_all()
 		_reset_page(true, again)
 		_show_page("reset")))
+
+
+## SETTINGS > CLEAR SAVE DATA: it asks (CANCEL has the keyboard), then the game restarts and the next start moves the save
+## (scripts/save_clear.gd). `refused`: why it can't, instead of the question.
+func _clear_page(refused := "") -> void:
+	var v := _pages["clear"] as VBoxContainer
+	for c in v.get_children():
+		v.remove_child(c)
+		c.queue_free()
+	var l := _label(refused if refused != "" else "Start your progress over? Your pilots, campaign, room, research and custom missions are set aside, not deleted. They go to a folder named NDIV-save-<time> next to your save folder. Your settings, keys and mods stay as they are.\n\nThe game restarts to do this.", 17, Color(0.85, 0.95, 0.97))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(l)
+	v.add_child(_spacer(10))
+	v.add_child(_button("BACK" if refused != "" else "CANCEL", func(): _show_page("settings")))
+	if refused == "":
+		v.add_child(_button("CLEAR AND RESTART", _clear_save))
+
+
+func _clear_save() -> void:
+	var clear := SaveClear.new()
+	var why := ""
+	if Net.role != "solo":
+		why = "Leave the wing first, then clear your save data."
+	elif SaveClear.automated():
+		why = "This is a test run, so nothing was cleared."
+	elif clear.other_copy():
+		why = CLEAR_RUNNING
+	elif not clear.ask():
+		why = "The save folder can't be written to, so nothing was cleared."
+	if why == "":
+		mods_page._restart()
+		return
+	_clear_page(why)
+	_show_page("clear")
 
 
 ## A SETTINGS category: its button, which the keyboard comes back to.
@@ -2249,6 +2288,11 @@ const NOTICE_LOW_RAM := "This PC is low on memory (%s GB, %s GB free).\nThe POTA
 const LOW_RAM_GB := 8.5  # (total at or under: an 8 GB PC reports 7.8-7.9 GB)
 const LOW_FREE_GB := 1.5  # (or this little free with the menu up)
 static var _low_ram_said := false
+## (SaveClear.take_result: how CLEAR SAVE DATA went, on the first main menu after it. %s: the folder's name; the file's)
+const NOTICE_CLEARED := "Save data cleared. The old save is in %s,\nnext to your save folder."
+const CLEAR_RUNNING := "Another copy of the game is running, so nothing was cleared.\nClose it, then try again."
+const NOTICE_NOT_MOVED := "Your save data was not cleared: %s couldn't be moved.\nYour save is as it was. Close any program that is using it, then try again."
+const NOTICE_NO_FOLDER := "Your save data was not cleared: the folder for the old save couldn't be made.\nYour save is as it was."
 
 
 ## [total GB, free GB] when this PC is short of memory (8 GB or less, or under LOW_FREE_GB free), else []. --lowram-notice:
@@ -2346,6 +2390,14 @@ func _add_notices(top: float, under_banner: bool) -> void:
 	if LoadingScreen.failed != "":  # (sent back here: LoadingScreen._load_failed)
 		say.append(NOTICE_LOAD_FAILED % LoadingScreen.failed)
 		LoadingScreen.failed = ""
+	var cleared := PackedStringArray() if SaveClear.automated() else SaveClear.new().take_result()
+	if not cleared.is_empty():
+		if cleared[0] == "cleared":
+			say.append(NOTICE_CLEARED % cleared[1])
+		elif cleared[1] == "file":
+			say.append(NOTICE_NOT_MOVED % cleared[2])
+		else:
+			say.append(CLEAR_RUNNING if cleared[1] == "running" else NOTICE_NO_FOLDER)
 	if Crash.damaged_file != "":
 		say.append(NOTICE_DAMAGED)
 	if Crash.on_opengl():
