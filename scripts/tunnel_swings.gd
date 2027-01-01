@@ -208,6 +208,8 @@ func push(at: Vector3, r: float) -> Array:
 
 func tick(dt: float) -> void:
 	for i: int in on.keys():
+		if not on.has(i):
+			continue  # (ended by one before it in this same tick: a bash or a parry stuns every Grappler-class near. It crashed BLACK MARROW, NDIV-AN)
 		var s: Dictionary = on[i]
 		if sw.alive[i] == 0 or sw._stale[i] == 1 or sw.released[i] == 0:
 			_end(i)

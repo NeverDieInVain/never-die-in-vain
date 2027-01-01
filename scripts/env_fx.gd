@@ -28,6 +28,11 @@ const ASH_K := 0.8  # x more at the front (Weather.ash 1)
 
 static var vfog := false  # (Weather.follow: the haze's density with the front's ash)
 static var _base_d := DENSITY
+## Out of the machine, the pilot's own eyes (main_core.gd set_outside): both effects are off. Their reach is a machine's (metres),
+## further than a standing pilot's eyes are from the ground: looking down, the picture's edges read as fully occluded, LIT
+## GROUND took its share of that below zero, and SSIL fed on it into pulsing red and black (NDIV-B0; a fifth of the reach still did)
+static var outside := false
+static var _held := {}  # (what was on in the machine, back on with it)
 static var style_ssao := false  # (MissionStyle PAINTED's SSAO tune)
 ## tests: --envfx-tune=key:v,... (d density, len, amb ambient inject, aniso, sun the sun's haze energy, ao, il)
 static var _tune := {}
@@ -49,6 +54,19 @@ static func ssao_on() -> bool:
 
 static func vfog_on() -> bool:
 	return String(Game.gfx_sel.get("vfog", "off")) == "on"
+
+
+static func set_outside(env: Environment, on: bool) -> void:
+	outside = on
+	if env != null:
+		for k in ["ssao_enabled", "ssil_enabled"]:
+			if on and env.get(k):
+				_held[k] = true
+				env.set(k, false)
+			elif not on and _held.has(k):
+				env.set(k, true)
+	if not on:
+		_held.clear()
 
 
 ## main._apply_quality (after MissionStyle.apply): the two knobs onto the world view's environment.
@@ -73,6 +91,9 @@ static func apply(env: Environment, weather: Weather = null) -> void:
 		env.ssil_intensity = _t("il", 0.7)
 		env.ssil_sharpness = 0.98
 		env.ssil_normal_rejection = 1.0
+	if outside:
+		_held.clear()
+		set_outside(env, true)
 	vfog = vfog_on()
 	env.volumetric_fog_enabled = vfog
 	if vfog:

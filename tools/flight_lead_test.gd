@@ -100,6 +100,17 @@ func _squad_dead() -> void:
 	print("LEAD welcome: %s" % en)
 	print("LEAD welcome ja: %s" % (String(steps[0]["ja"]) if not steps.is_empty() else ""))
 	_ok(en.contains("your new flight lead") and en.contains(String(tr["from"])) and card_lead.size() == 1, "A: the welcome names the new flight lead (subtitle + one card)")
+	# (GitHub issue 54: the lead's name after the others', straight before "your new flight lead", in the clips and both subtitles)
+	if not steps.is_empty():
+		var ja := String(steps[0]["ja"])
+		var clips: Array = steps[0]["clips"]
+		var at_lead := clips.find("res://audio/briefing/welcome_lead.wav")
+		var last := true
+		for o in others:
+			last = last and en.find(PilotGen.display(o)) >= 0 and en.find(PilotGen.display(o)) < en.find(PilotGen.display(lead)) \
+				and ja.find(String(o.get("ja", o["callsign"]))) < ja.find(String(lead.get("ja", lead["callsign"]))) and clips.find(PilotGen.name_clip(o)) < at_lead
+		_ok(last and en.contains(PilotGen.display(lead) + ". From today, your new flight lead") and (PilotGen.name_clip(lead) == "" or clips[at_lead - 1] == PilotGen.name_clip(lead)),
+			"A: the lead is named last, right before \"your new flight lead\"")
 	_ok(String(PilotGen._def_of(lead)["persona"]).contains("lead the sortie flight"), "A: their chat persona knows they came in to lead")
 	# deterministic: the same roster recruits the same lead
 	_roster(4411, [], false)

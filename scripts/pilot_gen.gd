@@ -1458,8 +1458,11 @@ static func welcome_steps(news: Array) -> Array:
 	var stop := "。" if en.ends_with("。") else "."
 	var cards := []
 	var ids := []
-	for i in news.size():
-		var m: Dictionary = news[i]
+	# THE FLIGHT LEAD LAST: named first, the others' names came straight after "your new flight lead" and sounded like it meant them
+	# (GitHub issue 54). Only the order she says them in: every machine has the same roster, so the same order.
+	var said := news.filter(func(m): return not _is_lead_transfer(m))
+	said.append_array(news.filter(_is_lead_transfer))
+	for m: Dictionary in said:
 		ids.append(String(m["id"]))
 		var card := {"name": full_name(m), "rank": String(m.get("rank", "")), "class": PilotRanks.of(m), "callsign": shown_callsign(m), "look": m["look"],
 			"from": String(m.get("origin", "jp")).to_upper(), "pers": String(pool()["personalities"].get(m.get("pers", ""), {}).get("label", ""))}
@@ -1470,8 +1473,8 @@ static func welcome_steps(news: Array) -> Array:
 		ja += "%s。" % (String(m.get("ja", m["callsign"])) if CustomPilots.name_of(m) == "" else shown)
 		en = _welcome_join(en, shown + stop)
 		# THE FLIGHT LEAD: a transfer-in veteran is named the new flight lead, right after their name
-		var tr = m.get("transfer")
-		if tr is Dictionary and bool(tr.get("lead", false)):
+		if _is_lead_transfer(m):
+			var tr: Dictionary = m["transfer"]
 			card["lead"] = true
 			clips.append("res://audio/briefing/welcome_lead.wav")
 			ja += String(lead_l.get("ja", "今日から、あなたたちの新しい編隊長よ。"))
@@ -1488,6 +1491,11 @@ static func welcome_steps(news: Array) -> Array:
 	en = _welcome_join(en, Lang.t(String(close.get("en", ""))))
 	var title := "NEW PILOTS  新任紹介" if many else "NEW PILOT  新任紹介"
 	return [{"line": id, "clips": clips, "ja": ja, "en": en.strip_edges(), "title": title, "welcome": ids, "cards": cards}]
+
+
+static func _is_lead_transfer(m: Dictionary) -> bool:
+	var tr = m.get("transfer")
+	return tr is Dictionary and bool(tr.get("lead", false))
 
 
 static func _welcome_join(a: String, b: String) -> String:

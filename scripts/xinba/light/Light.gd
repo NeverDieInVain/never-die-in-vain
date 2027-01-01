@@ -320,6 +320,7 @@ func setup():
 		change(env,"ssil_radius",4.6)
 		change(env,"ssil_intensity",.45)
 		change(env,"ssil_sharpness",.92)
+	if EnvFx.outside:EnvFx.set_outside(env,true) # (on foot: both off until the cockpit again)
 	if not night:
 		change(env,"ambient_light_color",Color(.50,.647,.853).lerp(Color(.57,.655,.77),wet))
 		change(env,"ambient_light_energy",lerpf(.55,.69,wet))
