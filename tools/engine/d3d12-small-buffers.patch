@@ -1,5 +1,26 @@
+From bb337a032b8daec2f5642612a7d371bd00c891f9 Mon Sep 17 00:00:00 2001
+From: Cigar-Frog Games <noreply@example.invalid>
+Date: Wed, 16 Dec 2026 16:15:46 +0000
+Subject: [PATCH] NDIV: D3D12 packs small buffers into shared 4 MB pages
+
+Each buffer had a placed resource of its own, rounded up to 64 KB. THE SEAWALL
+has about 15,200 small ones that need 80 MB and took 952 MB. Those up to 256 KB
+now share pages, with enhanced barriers only. Buffers the transfer queue fills
+have pages of their own, so no page is written by two queues at once.
+
+Not shipped. The DirectX checker is clean in four runs; speed still to measure.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../d3d12/rendering_device_driver_d3d12.cpp   | 137 ++++++++++++++++--
+ drivers/d3d12/rendering_device_driver_d3d12.h |  19 +++
+ servers/rendering/rendering_device.cpp        |  19 ++-
+ servers/rendering/rendering_device.h          |   1 +
+ servers/rendering/rendering_device_driver.h   |   2 +
+ 5 files changed, 161 insertions(+), 17 deletions(-)
+
 diff --git a/drivers/d3d12/rendering_device_driver_d3d12.cpp b/drivers/d3d12/rendering_device_driver_d3d12.cpp
-index 5afb1b7..1855bef 100644
+index 3ef5bd7..1a299f6 100644
 --- a/drivers/d3d12/rendering_device_driver_d3d12.cpp
 +++ b/drivers/d3d12/rendering_device_driver_d3d12.cpp
 @@ -859,6 +859,74 @@ void RenderingDeviceDriverD3D12::_resource_transitions_flush(CommandBufferInfo *
@@ -98,7 +119,7 @@ index 5afb1b7..1855bef 100644
  	D3D12MA::ALLOCATION_DESC allocation_desc = {};
  	allocation_desc.HeapType = D3D12_HEAP_TYPE_DEFAULT;
  	D3D12_RESOURCE_STATES initial_state = D3D12_RESOURCE_STATE_COMMON;
-@@ -978,6 +1060,11 @@ bool RenderingDeviceDriverD3D12::buffer_set_texel_format(BufferID p_buffer, Data
+@@ -981,6 +1063,11 @@ bool RenderingDeviceDriverD3D12::buffer_set_texel_format(BufferID p_buffer, Data
  
  void RenderingDeviceDriverD3D12::buffer_free(BufferID p_buffer) {
  	BufferInfo *buf_info = (BufferInfo *)p_buffer.id;
@@ -110,7 +131,7 @@ index 5afb1b7..1855bef 100644
  	if (buf_info->is_dynamic()) {
  		buf_info->resource->Unmap(0, &VOID_RANGE);
  		VersatileResource::free(resources_allocator, (BufferDynamicInfo *)buf_info);
-@@ -988,6 +1075,9 @@ void RenderingDeviceDriverD3D12::buffer_free(BufferID p_buffer) {
+@@ -991,6 +1078,9 @@ void RenderingDeviceDriverD3D12::buffer_free(BufferID p_buffer) {
  
  uint64_t RenderingDeviceDriverD3D12::buffer_get_allocation_size(BufferID p_buffer) {
  	const BufferInfo *buf_info = (const BufferInfo *)p_buffer.id;
@@ -120,7 +141,7 @@ index 5afb1b7..1855bef 100644
  	return buf_info->owner_info.allocation ? buf_info->owner_info.allocation->GetSize() : 0;
  }
  
-@@ -2307,6 +2397,21 @@ void RenderingDeviceDriverD3D12::command_pipeline_barrier(CommandBufferID p_cmd_
+@@ -2313,6 +2403,21 @@ void RenderingDeviceDriverD3D12::command_pipeline_barrier(CommandBufferID p_cmd_
  		const BufferInfo *buffer_info = (const BufferInfo *)(buffer_barrier_rd.buffer.id);
  		_rd_stages_and_access_to_d3d12(p_src_stages, RDD::TEXTURE_LAYOUT_MAX, buffer_barrier_rd.src_access, buffer_barrier_d3d12.SyncBefore, buffer_barrier_d3d12.AccessBefore);
  		_rd_stages_and_access_to_d3d12(p_dst_stages, RDD::TEXTURE_LAYOUT_MAX, buffer_barrier_rd.dst_access, buffer_barrier_d3d12.SyncAfter, buffer_barrier_d3d12.AccessAfter);
@@ -142,7 +163,7 @@ index 5afb1b7..1855bef 100644
  		buffer_barrier_d3d12.pResource = buffer_info->resource;
  		buffer_barriers.push_back(buffer_barrier_d3d12);
  	}
-@@ -3542,7 +3647,7 @@ RDD::UniformSetID RenderingDeviceDriverD3D12::uniform_set_create(VectorView<Boun
+@@ -3555,7 +3660,7 @@ RDD::UniformSetID RenderingDeviceDriverD3D12::uniform_set_create(VectorView<Boun
  						D3D12_UNORDERED_ACCESS_VIEW_DESC uav_desc = {};
  						uav_desc.Format = DXGI_FORMAT_R32_TYPELESS;
  						uav_desc.ViewDimension = D3D12_UAV_DIMENSION_BUFFER;
@@ -151,7 +172,7 @@ index 5afb1b7..1855bef 100644
  						uav_desc.Buffer.NumElements = (buf_info->size + 3u) / 4u;
  						uav_desc.Buffer.StructureByteStride = 0;
  						uav_desc.Buffer.CounterOffsetInBytes = 0;
-@@ -3553,7 +3658,7 @@ RDD::UniformSetID RenderingDeviceDriverD3D12::uniform_set_create(VectorView<Boun
+@@ -3566,7 +3671,7 @@ RDD::UniformSetID RenderingDeviceDriverD3D12::uniform_set_create(VectorView<Boun
  						srv_desc.Format = DXGI_FORMAT_R32_TYPELESS;
  						srv_desc.ViewDimension = D3D12_SRV_DIMENSION_BUFFER;
  						srv_desc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
@@ -160,7 +181,7 @@ index 5afb1b7..1855bef 100644
  						srv_desc.Buffer.NumElements = (buf_info->size + 3u) / 4u;
  						srv_desc.Buffer.StructureByteStride = 0;
  						srv_desc.Buffer.Flags = D3D12_BUFFER_SRV_FLAG_RAW;
-@@ -3833,7 +3938,7 @@ void RenderingDeviceDriverD3D12::command_clear_buffer(CommandBufferID p_cmd_buff
+@@ -3856,7 +3961,7 @@ void RenderingDeviceDriverD3D12::command_clear_buffer(CommandBufferID p_cmd_buff
  	D3D12_UNORDERED_ACCESS_VIEW_DESC uav_desc = {};
  	uav_desc.Format = DXGI_FORMAT_R32_TYPELESS;
  	uav_desc.ViewDimension = D3D12_UAV_DIMENSION_BUFFER;
@@ -169,7 +190,7 @@ index 5afb1b7..1855bef 100644
  	uav_desc.Buffer.NumElements = p_size / 4;
  	uav_desc.Buffer.StructureByteStride = 0;
  	uav_desc.Buffer.CounterOffsetInBytes = 0;
-@@ -3875,7 +3980,7 @@ void RenderingDeviceDriverD3D12::command_copy_buffer(CommandBufferID p_cmd_buffe
+@@ -3898,7 +4003,7 @@ void RenderingDeviceDriverD3D12::command_copy_buffer(CommandBufferID p_cmd_buffe
  	}
  
  	for (uint32_t i = 0; i < p_regions.size(); i++) {
@@ -178,7 +199,7 @@ index 5afb1b7..1855bef 100644
  	}
  }
  
-@@ -4083,7 +4188,7 @@ void RenderingDeviceDriverD3D12::command_copy_buffer_to_texture(CommandBufferID
+@@ -4106,7 +4211,7 @@ void RenderingDeviceDriverD3D12::command_copy_buffer_to_texture(CommandBufferID
  		DEV_ASSERT((p_regions[i].row_pitch & (D3D12_TEXTURE_DATA_PITCH_ALIGNMENT - 1)) == 0 && "Row pitch must be aligned to 256 bytes. See API_TRAIT_TEXTURE_DATA_ROW_PITCH_STEP.");
  
  		D3D12_PLACED_SUBRESOURCE_FOOTPRINT src_footprint = {};
@@ -187,7 +208,7 @@ index 5afb1b7..1855bef 100644
  		src_footprint.Footprint = CD3DX12_SUBRESOURCE_FOOTPRINT(
  				RD_TO_D3D12_FORMAT[tex_info->format].family,
  				STEPIFY(p_regions[i].texture_region_size.x, block_w),
-@@ -4164,7 +4269,7 @@ void RenderingDeviceDriverD3D12::command_copy_texture_to_buffer(CommandBufferID
+@@ -4187,7 +4292,7 @@ void RenderingDeviceDriverD3D12::command_copy_texture_to_buffer(CommandBufferID
  				src_box.back == tex_info->desc.Depth();
  
  		D3D12_PLACED_SUBRESOURCE_FOOTPRINT dst_footprint = {};
@@ -196,7 +217,7 @@ index 5afb1b7..1855bef 100644
  		dst_footprint.Footprint.Format = RD_TO_D3D12_FORMAT[tex_info->format].family;
  		dst_footprint.Footprint.Width = STEPIFY(p_regions[i].texture_region_size.x, block_w);
  		dst_footprint.Footprint.Height = STEPIFY(p_regions[i].texture_region_size.y, block_h);
-@@ -4897,7 +5002,7 @@ void RenderingDeviceDriverD3D12::command_render_draw_indexed_indirect(CommandBuf
+@@ -4920,7 +5025,7 @@ void RenderingDeviceDriverD3D12::command_render_draw_indexed_indirect(CommandBuf
  		_resource_transitions_flush(cmd_buf_info);
  	}
  
@@ -205,7 +226,7 @@ index 5afb1b7..1855bef 100644
  }
  
  void RenderingDeviceDriverD3D12::command_render_draw_indexed_indirect_count(CommandBufferID p_cmd_buffer, BufferID p_indirect_buffer, uint64_t p_offset, BufferID p_count_buffer, uint64_t p_count_buffer_offset, uint32_t p_max_draw_count, uint32_t p_stride) {
-@@ -4911,7 +5016,7 @@ void RenderingDeviceDriverD3D12::command_render_draw_indexed_indirect_count(Comm
+@@ -4934,7 +5039,7 @@ void RenderingDeviceDriverD3D12::command_render_draw_indexed_indirect_count(Comm
  		_resource_transitions_flush(cmd_buf_info);
  	}
  
@@ -214,7 +235,7 @@ index 5afb1b7..1855bef 100644
  }
  
  void RenderingDeviceDriverD3D12::command_render_draw_indirect(CommandBufferID p_cmd_buffer, BufferID p_indirect_buffer, uint64_t p_offset, uint32_t p_draw_count, uint32_t p_stride) {
-@@ -4923,7 +5028,7 @@ void RenderingDeviceDriverD3D12::command_render_draw_indirect(CommandBufferID p_
+@@ -4946,7 +5051,7 @@ void RenderingDeviceDriverD3D12::command_render_draw_indirect(CommandBufferID p_
  		_resource_transitions_flush(cmd_buf_info);
  	}
  
@@ -223,7 +244,7 @@ index 5afb1b7..1855bef 100644
  }
  
  void RenderingDeviceDriverD3D12::command_render_draw_indirect_count(CommandBufferID p_cmd_buffer, BufferID p_indirect_buffer, uint64_t p_offset, BufferID p_count_buffer, uint64_t p_count_buffer_offset, uint32_t p_max_draw_count, uint32_t p_stride) {
-@@ -4937,7 +5042,7 @@ void RenderingDeviceDriverD3D12::command_render_draw_indirect_count(CommandBuffe
+@@ -4960,7 +5065,7 @@ void RenderingDeviceDriverD3D12::command_render_draw_indirect_count(CommandBuffe
  		_resource_transitions_flush(cmd_buf_info);
  	}
  
@@ -232,7 +253,7 @@ index 5afb1b7..1855bef 100644
  }
  
  void RenderingDeviceDriverD3D12::command_render_bind_vertex_buffers(CommandBufferID p_cmd_buffer, uint32_t p_binding_count, const BufferID *p_buffers, const uint64_t *p_offsets, uint64_t p_dynamic_offsets) {
-@@ -5462,7 +5567,7 @@ void RenderingDeviceDriverD3D12::command_compute_dispatch_indirect(CommandBuffer
+@@ -5485,7 +5590,7 @@ void RenderingDeviceDriverD3D12::command_compute_dispatch_indirect(CommandBuffer
  		_resource_transitions_flush(cmd_buf_info);
  	}
  
@@ -241,7 +262,7 @@ index 5afb1b7..1855bef 100644
  }
  
  // ----- PIPELINE -----
-@@ -5713,7 +5818,9 @@ void RenderingDeviceDriverD3D12::set_object_name(ObjectType p_type, ID p_driver_
+@@ -5774,7 +5879,9 @@ void RenderingDeviceDriverD3D12::set_object_name(ObjectType p_type, ID p_driver_
  		} break;
  		case OBJECT_TYPE_BUFFER: {
  			const BufferInfo *buf_info = (const BufferInfo *)p_driver_id.id;
@@ -252,7 +273,7 @@ index 5afb1b7..1855bef 100644
  		} break;
  		case OBJECT_TYPE_SHADER: {
  			const ShaderInfo *shader_info_in = (const ShaderInfo *)p_driver_id.id;
-@@ -5945,6 +6052,12 @@ RenderingDeviceDriverD3D12::RenderingDeviceDriverD3D12(RenderingContextDriverD3D
+@@ -6006,6 +6113,12 @@ RenderingDeviceDriverD3D12::RenderingDeviceDriverD3D12(RenderingContextDriverD3D
  }
  
  RenderingDeviceDriverD3D12::~RenderingDeviceDriverD3D12() {
@@ -266,10 +287,10 @@ index 5afb1b7..1855bef 100644
  
  	for (FrameInfo &f : frames) {
 diff --git a/drivers/d3d12/rendering_device_driver_d3d12.h b/drivers/d3d12/rendering_device_driver_d3d12.h
-index 14b3c41..2912c4a 100644
+index a12087f..5a210a0 100644
 --- a/drivers/d3d12/rendering_device_driver_d3d12.h
 +++ b/drivers/d3d12/rendering_device_driver_d3d12.h
-@@ -247,7 +247,23 @@ private:
+@@ -249,7 +249,23 @@ private:
  	/**** BUFFERS ****/
  	/*****************/
  
@@ -293,7 +314,7 @@ index 14b3c41..2912c4a 100644
  		D3D12_GPU_VIRTUAL_ADDRESS gpu_virtual_address = {};
  		DataFormat texel_format = DATA_FORMAT_MAX;
  		uint64_t size = 0;
-@@ -258,6 +274,9 @@ private:
+@@ -260,6 +276,9 @@ private:
  		bool is_dynamic() const { return flags.is_dynamic; }
  	};
  
@@ -393,3 +414,6 @@ index 103bd99..d124de5 100644
  	};
  
  	enum {
+-- 
+2.56.0.windows.1
+

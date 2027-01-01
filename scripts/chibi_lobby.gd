@@ -226,6 +226,7 @@ const PEEK_H := 2.11  # m: its height (131 of 179 px of the 2.8 m wall)
 
 
 func _ready() -> void:
+	MissionLeftovers.home()
 	# Everything here moves in _process, none of it on the physics step: physics interpolation can only leave stale
 	# transforms (the camera's "outside physics process" warnings; suspected in the Developer's 2026-10-31 heads seated
 	# in the chairs, their bodies by the door: not reproduced).

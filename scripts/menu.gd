@@ -70,6 +70,7 @@ var _net_test := ""
 
 
 func _ready() -> void:
+	MissionLeftovers.home()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Net.leave()
 	if DisplayServer.get_name()=="headless" and OS.get_cmdline_user_args().has("--mission-kit"):
