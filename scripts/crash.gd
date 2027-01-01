@@ -1064,7 +1064,7 @@ func _check_previous() -> void:
 			var sid0 := fn.trim_prefix("session_").trim_suffix(".lock")
 			info = {"session": sid0, "pid": int(sid0.get_slice("_", sid0.get_slice_count("_") - 1))}  # (session ids end in the pid)
 		var pid := int(info.get("pid", 0))
-		if pid > 0 and pid != OS.get_process_id() and _pid_alive(pid):
+		if pid > 0 and pid != OS.get_process_id() and SaveClear.pid_alive(pid):
 			continue  # another copy of the game, still running
 		var sid := String(info.get("session", ""))
 		var errs_path := dir.path_join("session_%s.errors" % sid)
@@ -1183,25 +1183,6 @@ static func is_temp_path(exe: String, temp: String) -> bool:
 	var e := exe.replace("\\", "/").to_lower()
 	var t := temp.replace("\\", "/").to_lower().trim_suffix("/")
 	return (t != "" and e.begins_with(t + "/")) or e.contains("/appdata/local/temp/") or e.contains("/rar$ex")
-
-
-## Is another copy of the game still running as this process? (OS.is_process_running only
-## knows processes this one started.) Startup only, once per leftover lock.
-func _pid_alive(pid: int) -> bool:
-	match OS.get_name():
-		"Windows":
-			var out := []
-			if OS.execute("tasklist", ["/FI", "PID eq %d" % pid, "/NH", "/FO", "CSV"], out) != 0 or out.is_empty():
-				return false
-			var line := String(out[0]).strip_edges()
-			if not line.contains("\"%d\"" % pid):
-				return false
-			var image := line.get_slice(",", 0).replace("\"", "").to_lower()
-			return image == OS.get_executable_path().get_file().to_lower() or image.contains("godot")  # not a reused PID
-		"macOS":
-			return OS.execute("ps", ["-p", str(pid)], []) == 0
-		_:
-			return DirAccess.dir_exists_absolute("/proc/%d" % pid)
 
 
 const FAULTS := {"c0000005": "access violation", "c0000006": "couldn't read from the disk", "c000001d": "illegal instruction",
