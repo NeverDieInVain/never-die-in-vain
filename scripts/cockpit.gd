@@ -180,6 +180,7 @@ var retinal_edge: MeshInstance3D  # LORE: the light on the projection's edges as
 var retinal_bg: ShaderMaterial  # LORE: the world behind them (shaders/retinal_world.gdshader)
 var lore_spares: Array = []  # LORE: each faded material twice more, solid and see-through, never drawn (CockpitLore._keep: both shaders kept alive)
 var lore_mats: Array = []  # LORE: the faded materials (CockpitLore.fade)
+var lore_liner: Array = []  # LORE: [the room's shell, its faded material, the same look drawn cheaply] (CockpitLore.LINER)
 var body := false  # COCKPIT LAYOUT's trial, THE TSF'S OWN BODY (CockpitLore.body_on): the machine itself drawn, seen from its head
 var pilot_ghost: Node3D  # ... the pilot's faint outline
 var ghost_mats: Array = []  # ... its material (CockpitLore.fade)
