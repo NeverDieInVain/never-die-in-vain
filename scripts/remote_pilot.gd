@@ -92,6 +92,7 @@ func setup(p_slot: int, col: Color, livery := {}) -> void:
 	# (THE TSF CHOICE: a human's own model as its machine sent it (Net.style_of: it was drawn as the viewer's default); an AI
 	# pilot's by the same who as the host's machine for this slot, so every machine in co-op picks the same)
 	var own_style := Net.style_of(slot) if Net.is_human(slot) and MechModel.forced_style() == "" else ""
+	own_style = Training.machine_for(own_style)  # (a tutorial: their A-10 is a Gekishin here too, as it is on their own PC)
 	model = MechModel.new(col, Color(0.18, 0.22, 0.3), false, livery, slot, own_style if own_style != "" else MechModel.style_for({"slot": slot, "flight": flight, "role": "player" if Net.is_human(slot) else "wingman"}))
 	add_child(model)
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
