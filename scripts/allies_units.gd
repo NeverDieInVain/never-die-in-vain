@@ -372,6 +372,8 @@ func _add_vehicle(u: Unit) -> void:
 	u.ki = kit.n
 	kit.n += 1
 	kit.ids.append(u.id)
+	for mm in kit.all():
+		(mm as MultiMesh).visible_instance_count = -1  # (_trim_kits: till the next look at the distances)
 	_wreck_tint(u)  # (its custom data: its number)
 	# Crew.
 	u.crew0 = _fu.size()
@@ -1826,8 +1828,33 @@ func _draw_lod(dt: float) -> void:
 		if k.gun:
 			k.g(want).set_instance_transform(u.ki, u.gxf)
 			k.g(want).reset_instance_physics_interpolation(u.ki)
+	if _trim_mounted:
+		_trim_kits()
 	if _prof_on and int(_t * 4.0) % 20 == 0:
 		LogBatch.out("ALLY DRAW LOD %d of %d vehicles far (past %.0f m)" % [nfar, vehicles.size(), FAR_D])
+
+
+## A vehicle stands in its near set of meshes or its far one, HIDDEN (a zero size) in the other, and a zero-size copy costs its
+## triangles all the same: a set with nobody in it isn't drawn at all (perf 2027-01-01).
+func _trim_kits() -> void:
+	for k: Kit in _kits.values():
+		if k.fhull == null:
+			continue
+		var near := false
+		var far := false
+		for id in k.ids:
+			var u: Unit = vehicles[id]
+			if u.far:
+				far = true
+			else:
+				near = true
+			if near and far:
+				break
+		for p in [[k.hull, near], [k.tur, near or k.ftur == null], [k.gun, near or k.fgun == null],
+				[k.fhull, far], [k.ftur, far], [k.fgun, far]]:
+			var mm: MultiMesh = p[0]
+			if mm != null and mm.visible_instance_count != (-1 if p[1] else 0):
+				mm.visible_instance_count = -1 if p[1] else 0
 
 
 func _show_figure(f: int, mesh: int, xf: Transform3D) -> void:

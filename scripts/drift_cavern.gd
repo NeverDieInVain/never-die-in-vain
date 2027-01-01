@@ -617,6 +617,16 @@ func _debug_start(dt: float) -> void:
 	p.grounded = false
 	p.yaw = atan2(_out.x, _out.y)  # (facing -out: into the hill)
 	p.yaw_target = p.yaw
+	var over := 0
+	var cells := 0
+	for ib in _nbk:
+		for il in _nlat:
+			var q := cell(ib * _gs, _lat0 + il * _gs)
+			if q.x > NO:
+				var qw := _world(ib * _gs, _lat0 + il * _gs)
+				cells += 1
+				over += 1 if _o.y + q.x > Terrain.height(qw.x, qw.y) else 0
+	LogBatch.out("DRIFT CAVERN: %d of %d floor cells over the hill's surface (at the mouth: a round there ends on the hill, a little lower)" % [over, cells])
 	LogBatch.out("DEBUG SCENE: the drift's cavern, you %.0f m %s the face, %.0f m up" % [absf(bk), "in from" if bk > 0.0 else "out in front of", alt])
 
 

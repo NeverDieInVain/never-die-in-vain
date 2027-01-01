@@ -384,7 +384,12 @@ func _ace(a: Dictionary) -> Dictionary:
 	return a
 
 
+static var _trigger_held := "--triggerheld" in OS.get_cmdline_user_args()  # (tests: the guns firing all the time, no autopilot needed)
+
+
 func _autopilot() -> void:
+	if _trigger_held and player != null:
+		player.auto["fire"] = true
 	if auto_name == "":
 		return
 	_autopilot_steer()

@@ -167,7 +167,7 @@ var gun_alive := PackedByteArray()
 var _gun_t := PackedFloat32Array()
 var _gun_parts: Array = []  # [MultiMesh, local transform]
 const TURRET_WRECK := "res://assets/seawall/turret_wreck.glb"
-var _wreck_parts: Array = []  # (the same for the wrecks: assets/seawall/turret_wreck.glb, hidden (a zero basis) till that gun's wrecked)
+var _wreck_parts: Array = []  # (the same for the wrecks: assets/seawall/turret_wreck.glb, an instance only once that gun's wrecked: _wreck_slot)
 var _gun_xf: Array = []
 var _gun_seg := PackedInt32Array()  # (the segment each gun stands on)
 var _seg_guns := {}  # segment -> [its guns' indices] (and its vehicles' posts: index _ngun on)
@@ -207,7 +207,12 @@ var seg_hp := PackedFloat32Array()
 var seg_max := 1000.0
 var seg_broken := PackedByteArray()
 var _mm: MultiMesh  # the whole pieces
-var _mm_b: MultiMesh  # the breaches (hidden: a zero basis, until their segment breaks)
+## The breaches: an instance each only once its segment breaks (_broken_at). All 136 of them, hidden in a zero basis, were 816k triangles
+## for the graphics card to work through every frame at every setting, a third of a POTATO frame's (perf 2027-01-01).
+var _mm_b: MultiMesh
+var _b_slot := {}  # segment -> its instance in _mm_b
+var _wreck_slot := {}  # gun -> its instance in _wreck_parts' MultiMeshes
+var _all_hidden := OS.get_cmdline_user_args().has("--wall-hidden")  # (tests, A/B: every breach and wreck drawn from the start, as before)
 
 
 const GALLERY := "res://assets/seawall/launch_tubes.glb"
@@ -826,7 +831,7 @@ func _breach(i: int, by: Dictionary) -> void:
 		gun_wreck(int(k))
 		_wreck_drop(int(k))
 	_mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ZERO), seg_xf[i].origin))
-	_mm_b.set_instance_transform(i, seg_xf[i] * Transform3D(Basis.from_scale(Vector3(1.0, RUBBLE_K, 1.0)), Vector3.ZERO))  # (the whole block gone: a heap)
+	_mm_b.set_instance_transform(_broken_at(_b_slot, i, [_mm_b]), seg_xf[i] * Transform3D(Basis.from_scale(Vector3(1.0, RUBBLE_K, 1.0)), Vector3.ZERO))  # (the whole block gone: a heap)
 	_rubble(i)
 	_ramps_fall(i)
 	var m := seg_mid[i]
@@ -4927,6 +4932,7 @@ func _build(lines: Array) -> void:
 		_mm.set_instance_transform(i, seg_xf[i])
 		_mm.set_instance_color(i, Color.WHITE)
 		_mm_b.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ZERO), seg_xf[i].origin))
+	_mm_b.visible_instance_count = -1 if _all_hidden else 0
 	_mitres()
 	_ramps_build({"ramps": access} if lines.size() > 1 else f)
 	_guns_build()
@@ -5332,6 +5338,7 @@ func _guns_build() -> void:
 			wm.instance_count = _gun_xf.size()
 			for k in _gun_xf.size():
 				wm.set_instance_transform(k, Transform3D(Basis.from_scale(Vector3.ZERO), gun_pos[k]))
+			wm.visible_instance_count = -1 if _all_hidden else 0
 			var wi := MultiMeshInstance3D.new()
 			wi.multimesh = wm
 			add_child(wi)
@@ -5346,8 +5353,9 @@ func gun_wreck(k: int) -> void:
 	gun_alive[k] = 0
 	for pp in _gun_parts:
 		(pp[0] as MultiMesh).set_instance_transform(k, Transform3D(Basis.from_scale(Vector3.ZERO), gun_pos[k]))
+	var slot := _broken_at(_wreck_slot, k, _wreck_parts.map(func(pp): return pp[0]))
 	for pp in _wreck_parts:
-		(pp[0] as MultiMesh).set_instance_transform(k, (_gun_xf[k] as Transform3D) * (pp[1] as Transform3D))
+		(pp[0] as MultiMesh).set_instance_transform(slot, (_gun_xf[k] as Transform3D) * (pp[1] as Transform3D))
 	if Game.gore != null:
 		Game.gore.burst(gun_pos[k], 3.0, Color(1.0, 0.55, 0.2), 10, false)
 		Game.gore.dust(gun_pos[k], 5.0)
@@ -5361,8 +5369,20 @@ func _wreck_drop(k: int) -> void:
 	var g := Terrain.height(xf.origin.x, xf.origin.z)
 	xf.origin.y = g + (xf.origin.y - g) * RUBBLE_K * 0.7
 	xf.basis = xf.basis * Basis.from_euler(Vector3(0.28 * sin(float(k) * 1.7), 0.0, 0.34 * cos(float(k) * 2.3)))
+	var slot := _broken_at(_wreck_slot, k, _wreck_parts.map(func(pp): return pp[0]))
 	for pp in _wreck_parts:
-		(pp[0] as MultiMesh).set_instance_transform(k, xf * (pp[1] as Transform3D))
+		(pp[0] as MultiMesh).set_instance_transform(slot, xf * (pp[1] as Transform3D))
+
+
+## The instance broken piece k (a segment, a gun) has in these MultiMeshes: the next one, drawn from now on, the first time it's asked for.
+func _broken_at(slots: Dictionary, k: int, mms: Array) -> int:
+	if _all_hidden:
+		return k
+	if not slots.has(k):
+		slots[k] = slots.size()
+		for mm: MultiMesh in mms:
+			mm.visible_instance_count = slots.size()
+	return slots[k]
 
 
 ## The guns' fire (the host's: the shells' damage; the tracer, the burst and the boom on every machine through Net "fx").

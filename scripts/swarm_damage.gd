@@ -33,14 +33,14 @@ func seen_view() -> Array:
 	return [cam.global_position + Game.origin, -cam.global_basis.z]
 
 
-func corpse_seen(p: Vector3, view: Array) -> bool:
+func corpse_seen(p: Vector3, view: Array, far := SEEN_R) -> bool:
 	if near_human(p, BURY_R):
 		return true
 	if view.is_empty():
 		return false
 	var dv: Vector3 = p - (view[0] as Vector3)
 	var d2 := dv.length_squared()
-	if d2 > SEEN_R * SEEN_R:
+	if d2 > far * far:
 		return false
 	return d2 < 1.0 or dv.dot(view[1] as Vector3) > SEEN_DOT * sqrt(d2)
 
@@ -990,19 +990,24 @@ func _leave_corpse(c: Dictionary) -> void:
 	if xf.origin.y < -10.0:
 		return  # (hidden: _hide's)
 	var k := _dk(id)
-	var cell := Vector2i(floori(xf.origin.x / CHUNK), floori(xf.origin.z / CHUNK))
+	var cell := Vector2i(floori(xf.origin.x / LEFT_CELL), floori(xf.origin.z / LEFT_CELL))
 	var key := _chunk_key(cell, k, mv)
 	var ch = _left.get(key)
 	if ch == null:
-		ch = _new_chunk(blobs[bblob(c)], k, cell, [], mv)
+		ch = _new_chunk(blobs[bblob(c)], k, cell, [], mv, LEFT_CELL)
+		_left_lod(ch["mi"])
 		ch["n"] = 0
+		ch["xf"] = []
+		ch["cd"] = []
 		_left[key] = ch
 	var n := int(ch["n"])
 	var mm: MultiMesh = ch["mm"]
-	if left_n >= LEFT_MAX and n > 0:  # (endless waves on one spot, all of it in sight: over the oldest of its chunk, one by one)
+	if left_n >= _left_max() and n > 0:  # (endless waves on one spot, all of it in sight: over the oldest of its chunk, one by one)
 		var o := int(ch.get("old", 0)) % n
 		mm.set_instance_transform(o, xf)
 		mm.set_instance_custom_data(o, _cdm[id])
+		ch["xf"][o] = xf
+		ch["cd"][o] = _cdm[id]
 		ch["old"] = o + 1
 		ch["t"] = Time.get_ticks_msec()
 		return
@@ -1013,14 +1018,16 @@ func _leave_corpse(c: Dictionary) -> void:
 		nm.mesh = mm.mesh
 		nm.instance_count = maxi(mm.instance_count * 2, 16)
 		for i in n:
-			nm.set_instance_transform(i, mm.get_instance_transform(i))
-			nm.set_instance_custom_data(i, mm.get_instance_custom_data(i))
+			nm.set_instance_transform(i, ch["xf"][i])  # (our own copy: reading the MultiMesh back waits for the render thread)
+			nm.set_instance_custom_data(i, ch["cd"][i])
 		for mi in ch["mi"]:
 			(mi as MultiMeshInstance3D).multimesh = nm
 		ch["mm"] = nm
 		mm = nm
 	mm.set_instance_transform(n, xf)
 	mm.set_instance_custom_data(n, _cdm[id])
+	ch["xf"].append(xf)
+	ch["cd"].append(_cdm[id])
 	mm.visible_instance_count = n + 1
 	if n == 0:
 		for mi in ch["mi"]:
@@ -1028,7 +1035,8 @@ func _leave_corpse(c: Dictionary) -> void:
 	ch["n"] = n + 1
 	ch["t"] = Time.get_ticks_msec()
 	left_n += 1
-	if left_n > LEFT_CAP:
+	if left_n > LEFT_CAP * _corpse_k() and Time.get_ticks_msec() >= _left_trim_at:
+		_left_trim_at = Time.get_ticks_msec() + LEFT_TRIM_MS
 		_left_trim()
 
 
@@ -1036,16 +1044,17 @@ func _leave_corpse(c: Dictionary) -> void:
 ## view), the oldest first, dropped whole till it's under the cap again (or none can go yet: the next corpse left tries again).
 func _left_trim() -> void:
 	var view := seen_view()
+	var far := SEEN_R * _corpse_k()
 	var keys: Array = _left.keys()
 	keys.sort_custom(func(a, b): return int(_left[a]["t"]) < int(_left[b]["t"]))
 	for key in keys:
-		if left_n <= LEFT_CAP:
+		if left_n <= LEFT_CAP * _corpse_k():
 			return
 		var ch: Dictionary = _left[key]
 		var r: Rect2 = ch["rect"]
 		var seen := false
 		for q in [r.get_center(), r.position, r.position + Vector2(r.size.x, 0.0), r.position + Vector2(0.0, r.size.y), r.end]:
-			if corpse_seen(Vector3(q.x, 0.0, q.y), view):
+			if corpse_seen(Vector3(q.x, 0.0, q.y), view, far):
 				seen = true
 				break
 		if seen:
