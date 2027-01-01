@@ -33,7 +33,7 @@ No Agility SDK: the game uses the Direct3D 12 that comes with Windows.
 
 ## Building it
 
-Source (0.8.1: `godot-ndiv-radar`; 0.8.0: `godot-ndiv-matfree`; 0.7.12 and 0.7.13: `godot-ndiv-dx12`; 0.7.11: `godot-ndiv-guard`; all below): `C:/Claude Code/godot-src/godot-ndiv-d3d12` (branch `ndiv-4.7.2-d3d12`, the same source as `ndiv-4.7.2`).
+Source (0.8.2: `godot-ndiv-mem`; 0.8.1: `godot-ndiv-radar`; 0.8.0: `godot-ndiv-matfree`; 0.7.12 and 0.7.13: `godot-ndiv-dx12`; 0.7.11: `godot-ndiv-guard`; all below): `C:/Claude Code/godot-src/godot-ndiv-d3d12` (branch `ndiv-4.7.2-d3d12`, the same source as `ndiv-4.7.2`).
 `godot-ndiv` beside it is the build without Direct3D 12 that 0.7.1 and 0.7.2 used, `godot` the unpatched one 0.7.0 and
 earlier used. From `godot-ndiv-d3d12`, in Git Bash (the key is read from its file, never typed or printed):
 
@@ -158,17 +158,20 @@ this one in none, with and without the script's way round. Test builds that drop
 ways tried, this one ran on. The calls are as fast. 0.8.0's own files, seven missions twice headless, exit code 0. Not tried: the game in a
 window, AMD and Intel cards.
 
-## For 0.7.7: less video memory on DirectX 12
+## From 0.8.2: less video memory on DirectX 12
 
-The Developer 2026-12-16: "Yes, after 0.7.6". `d3d12-small-buffers.patch` packs small D3D12 buffers into shared pages: about 0.9 GB less
-in THE SEAWALL (docs/perf_audit.md, at the end). It's 51ccfe9, branch `ndiv-d3d12-mem` in `C:/Claude Code/godot-src/godot-ndiv-d3d12mem`, one
-commit on top of 45ba239, the engine 0.7.6 shipped on.
+The Developer 2026-12-16: "Yes, after 0.7.6", then no version switched to it; 2027-01-01, after a 4 GB card's reports: "Do both".
+`d3d12-small-buffers.patch`: branch `ndiv-dx12-mem` in `C:/Claude Code/godot-src/godot-ndiv-mem`, one commit on top of ffca081 (0.8.1's
+engine, still in `godot-ndiv-radar`). Build it from that folder with the recipe above. `export_presets.cfg` and `tools/export_release.sh`
+point at it. (December's trial of the same patch: 51ccfe9, `godot-ndiv-d3d12mem`.)
 
-That folder's `bin` holds the release build of it (2026-12-16 17:21, with the key, the recipe in release-slim's README). It ran 0.7.6's own
-exported files: 12 runs, windowed, exit code 0, no script or thread errors, DirectX 12 and Vulkan.
+Godot gives each DirectX 12 buffer a resource of its own, rounded up to 64 KB. THE SEAWALL has about 15,200 small ones: 80 MB of data in
+952 MB. Now those up to 256 KB share 4 MB pages. Without enhanced barriers (an old Windows or driver) nothing changes, nor on Vulkan.
 
-To switch, once the Developer says 0.7.6 is uploaded:
-1. On release-slim, point `custom_template/release` in `export_presets.cfg` and `TEMPLATE` in `tools/export_release.sh` at
-   `godot-ndiv-d3d12mem/bin/godot.windows.template_release.x86_64.exe`. Leave `godot-ndiv-d3d12` alone: 0.7.6 can be made again from it.
-2. Build and run the release checks as usual.
-3. Before the upload, try that build on a 4 GB card (the 3050 laptop) and an AMD card: neither has run it.
+Measured 2027-01-01 on the RTX 4090, with the mission's leftovers let go too (scripts/mission_leftovers.gd), by Windows' count, old -> new:
+- THE SEAWALL after LASERJAGD: 2,765 -> 1,806 MB. After five other maps: 3,154 -> 1,938 MB. The base after that: 3,004 -> 1,465 MB.
+- bench_shiomi, 1080p LOW, this patch alone, three pairs: 495.9 / 503.7 / 487.0 -> 548.3 / 557.3 / 549.0 fps.
+- A mission's build from the base, the second time: about 3 s longer (the leftovers). The first of a session: no longer.
+
+Checked: 0.8.1's trial pack on it, six missions in a window (one on Vulkan), exit code 0, no script or thread errors. December's runs of
+DirectX's own checker were clean; not run again. Not tried: a 4 GB card, AMD, Intel, VR.

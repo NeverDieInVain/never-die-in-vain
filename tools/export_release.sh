@@ -47,7 +47,7 @@ set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 1
 GODOT="${GODOT:-$HOME/AppData/Local/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe/Godot_v4.7.2-stable_win64_console.exe}"
-TEMPLATE="C:/Claude Code/godot-src/godot-ndiv-radar/bin/godot.windows.template_release.x86_64.exe"
+TEMPLATE="C:/Claude Code/godot-src/godot-ndiv-mem/bin/godot.windows.template_release.x86_64.exe"
 OUT_DIR="${NDIV_OUT_DIR:-builds/windows}"  # (NDIV_OUT_DIR: another folder under the project, for a trial. It is emptied first)
 ZIP=1
 GATE=1
@@ -155,7 +155,7 @@ echo "$BOOT" | grep -q -E "SCRIPT ERROR|Parse Error" && { echo "$BOOT" | grep -E
 [ "$BOOT_RC" = 0 ] || fail "the exported game crashed as it closed (exit code $BOOT_RC)"
 ok "the exported game boots clean"
 if [ "$PATCH" = 1 ]; then
-	echo "$BOOT" | grep -q "PATCH PACK NDIV_patch.pck on NDIV.pck" || fail "the exported game didn't load its patch: is export_presets.cfg using godot-ndiv-radar? (tools/engine/README.md)"
+	echo "$BOOT" | grep -q "PATCH PACK NDIV_patch.pck on NDIV.pck" || fail "the exported game didn't load its patch: is export_presets.cfg using godot-ndiv-mem? (tools/engine/README.md)"
 	ok "... with its patch on the base"
 fi
 # NDIV-VR.exe (tools/release/vr_launcher): starts the NDIV.exe beside it in VR. Here with VR off again: no headset is woken.

@@ -2631,8 +2631,8 @@ func _own_paint_on(h: Node3D, mat: Material) -> void:
 			dmg_reg(zone[0], mi)
 
 
-## The meshes kept from one machine to the next, by its paint. Never let go: a mission's next machine finds its own there. (The
-## hangar does, for what it tried on: LoadoutEditor._rebuild_model.)
+## The meshes kept from one machine to the next, by its paint. Never let go in a mission: its next machine finds its own there. (The
+## hangar does, for what it tried on: LoadoutEditor._rebuild_model; and the way home, all of it: MissionLeftovers.)
 static func mesh_caches() -> Array[Dictionary]:
 	return [_part_cache, _sil_cache, _lod_meshes, MechV3._plate_cache, MechV3._pyl_cache, TsfHands._built, TsfPaint._made, TsfPaint._splits]
 

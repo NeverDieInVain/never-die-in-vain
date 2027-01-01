@@ -32,6 +32,10 @@ Changes
   from inside HIVE BEACH's cavern costs the CPU less too.
 
 Fixes
+- The game uses far less video memory. On DIRECTX 12, THE SEAWALL takes about 1 GB less. The
+  game also lets go of a mission's models and textures once you're back at base. Before, they
+  built up with every map you flew, which hurt most on 4 GB cards. Flying a second mission in
+  a row takes a few seconds longer to load.
 - A TSF braking in the air could set off an engine error many times a second, and the game
   stuttered until it stopped.
 - Tutorials put you in the Gekishin if you've picked the A-10, which can't do some of the
