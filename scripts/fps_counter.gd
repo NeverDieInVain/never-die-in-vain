@@ -10,7 +10,6 @@ extends CanvasLayer
 var _label: Label
 var _box: PanelContainer
 var _mode := 0
-var _t := 0.0
 var _frames := 0
 var _sum_us := 0
 var _worst_us := 0
@@ -50,6 +49,8 @@ func set_mode(m: int) -> void:
 	_mode = m
 	visible = m > 0
 	set_process(m > 0)
+	if m == 0:
+		_last_us = 0  # (the time it was off isn't a frame)
 	if m >= 2 and is_inside_tree():
 		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 
@@ -64,6 +65,8 @@ static func _read_gpu(vp: RID) -> void:
 	_gpu_ms = RenderingServer.viewport_get_measured_render_time_gpu(vp)
 
 
+## Timed by the wall clock alone: Godot holds _process's delta to the physics ticks it may run in one frame
+## (scripts/frame_guard.gd: 2 or 3), so frames over 33 or 50 ms would read as 30 or 20 FPS.
 func _process(_dt: float) -> void:
 	var now := Time.get_ticks_usec()
 	if _last_us > 0:
@@ -72,11 +75,10 @@ func _process(_dt: float) -> void:
 		_worst_us = maxi(_worst_us, f)
 		_frames += 1
 	_last_us = now
-	_t += _dt
-	if _t < 0.5 or _frames == 0:
+	if _sum_us < 500000:
 		return
 	var mean := _sum_us / 1000.0 / _frames
-	var txt := "%d FPS  %.1f ms  (worst %.1f)" % [roundi(_frames / _t), mean, _worst_us / 1000.0]
+	var txt := "%d FPS  %.1f ms  (worst %.1f)" % [roundi(1000.0 / mean), mean, _worst_us / 1000.0]
 	if _mode >= 2:
 		txt += "\nCPU process %.1f  physics %.1f ms   GPU %.1f ms   draws %d  objects %d" % [
 			Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0,
@@ -96,7 +98,6 @@ func _process(_dt: float) -> void:
 		_box.position = vs - _box.size - Vector2(4.0, 4.0)  # (the base: bottom right, its keys are along the top; a player's report on 0.7.11)
 	else:
 		_box.position = Vector2(roundf(240.0 * vs.y / 720.0), 4.0)  # (clear of the HUD's roster, top left)
-	_t = 0.0
 	_frames = 0
 	_sum_us = 0
 	_worst_us = 0
