@@ -572,10 +572,11 @@ func cue(c: Array) -> bool:
 			# [t, "heavy_raise", [{"x", "z", "first", "fort": [x, z] | null}, ...]]: Heavy Laser-class (each with its Fort-class
 			# guard) come up mid-mission, out of the BETA's drifts far off (OPERATION: BEACHHEAD, the Developer 2026-11-05: "then a
 			# ship gets hit and its the heavy laser, a small group has appeared with a fort / forts escort, maybe like 3 groups");
-			# every machine, in list order (the Net ids match). Once.
-			if _raised.is_empty() and c.size() > 2 and c[2] is Array:
+			# every machine, in list order (the Net ids match). Once; [t, "heavy_raise", [...], true]: more of them, each time (THE
+			# SEAWALL's surge). An entry's "wall": true burns THE SEAWALL first, "rise": s it takes to come up out of the surf.
+			if (_raised.is_empty() or (c.size() > 3 and bool(c[3]))) and c.size() > 2 and c[2] is Array:
 				var t0 := Time.get_ticks_usec()
-				_raised = m.spawn_heavy_late(c[2])
+				_raised.append_array(m.spawn_heavy_late(c[2]))
 				if _log:
 					LogBatch.out("SORTIE %.1f heavy_raise: %d Heavy Laser-class up in %.0f ms" % [m.mission_t, _raised.size(), (Time.get_ticks_usec() - t0) / 1000.0])
 		"heavy_kill_rest":
@@ -798,11 +799,11 @@ func cue(c: Array) -> bool:
 			if SeawallSite.current != null and evac != null:
 				SeawallSite.current.pour(evac.city_pts())
 		"wall_breakable":
-			# [t, "wall_breakable", bool]: THE SEAWALL: false, the wall's segments are cracked but never breached
-			# (SeawallSite.HOLD_FLOOR); true, they can go. The host's (SeawallSite.hurt).
+			# [t, "wall_breakable", bool(, k)]: THE SEAWALL: false, the wall's segments are cracked but never breached
+			# (SeawallSite.HOLD_FLOOR); true, they can go, the worn ones braced up to k of their HP. The host's (SeawallSite.hurt).
 			if SeawallSite.current != null:
 				if bool(c[2]):
-					SeawallSite.current.unlock()
+					SeawallSite.current.unlock(float(c[3]) if c.size() > 3 else SeawallSite.UNLOCK_K)
 				else:
 					SeawallSite.current.breakable = false
 				if _log:

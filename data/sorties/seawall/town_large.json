@@ -423,13 +423,14 @@
     ],
     [
      90.0,
-     "heavy_go",
-     6.0
+     "wall_breakable",
+     true,
+     0.4
     ],
     [
-     120.0,
-     "wall_breakable",
-     true
+     90.0,
+     "heavy_go",
+     6.0
     ],
     [
      120.0,
@@ -446,6 +447,20 @@
      "fort_keep",
      6,
      25.0
+    ],
+    [
+     170.0,
+     "heavy_raise",
+     [
+      {
+       "x": 2000,
+       "z": -9980.0,
+       "first": 35.0,
+       "wall": true,
+       "rise": 7.0
+      }
+     ],
+     true
     ],
     [
      180.0,
@@ -471,6 +486,41 @@
       -9600
      ],
      5000.0
+    ],
+    [
+     250.0,
+     "heavy_raise",
+     [
+      {
+       "x": 2700,
+       "z": -10190.0,
+       "first": 35.0,
+       "wall": true,
+       "rise": 7.0
+      }
+     ],
+     true
+    ],
+    [
+     320.0,
+     "heavy_raise",
+     [
+      {
+       "x": 1700,
+       "z": -9980.0,
+       "first": 35.0,
+       "wall": true,
+       "rise": 7.0
+      },
+      {
+       "x": 3000,
+       "z": -10280.0,
+       "first": 35.0,
+       "wall": true,
+       "rise": 7.0
+      }
+     ],
+     true
     ]
    ],
    "until": {

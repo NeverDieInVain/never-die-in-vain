@@ -17,6 +17,11 @@ New
 Changes
 - Terrain follow in NOE: Space lifts you at once now, even while the TSF is following the
   ground down.
+- THE SEAWALL is harder. More Laser-class come with the waves, then Heavy Laser-class wade
+  ashore east of the middle and burn the wall. CP calls the first and your HUD marks every
+  one, but if nobody hunts them down, they'll burn through. Damage from the first 8 minutes
+  counts for more, the wall can break 30 seconds sooner, and more Destroyer-class come in
+  the last 3 minutes.
 - THE SEAWALL runs better, most of all on weak graphics cards. The game was drawing the broken
   version of every piece of the wall from the start of the mission, too small to see. That was
   over a third of the triangles at POTATO.

@@ -491,11 +491,14 @@ func spawn_heavy_late(list: Array) -> Array:
 		var to := player.pos - at if player != null else Vector3.FORWARD
 		var hl := XinbaMake.heavy_laser(self, at, deg_to_rad(float(d["yaw"])) if d.has("yaw") else atan2(-to.x, -to.z))
 		hl.cool = float(d.get("first", 2.0))
+		hl.wall_first = bool(d.get("wall", false))
 		if d.has("op"):
 			hl.set_meta("op", String(d["op"]))
 		if d.has("own"):
 			hl.set_meta("own", String(d["own"]))
 		world_root.add_child(hl)
+		if float(d.get("rise", 0.0)) > 0.0:
+			hl.rise(float(d["rise"]))
 		out.append(hl)
 		if d.get("fort") is Array:
 			var fa := _strain_dry(Vector3(float(d["fort"][0]), 0.0, float(d["fort"][1])))

@@ -643,12 +643,13 @@ func in_band(i: int) -> bool:
 
 
 ## The story's "wall_breakable" true.
-func unlock() -> void:
+## (k: the share of its HP a worn stretch is braced back up to, the cue's own)
+func unlock(k := UNLOCK_K) -> void:
 	breakable = true
 	for i in seg_hp.size():
-		if in_band(i) and seg_broken[i] == 0 and seg_hp[i] < seg_max * UNLOCK_K:
-			seg_hp[i] = seg_max * UNLOCK_K
-			_mm.set_instance_color(i, Color.WHITE.lerp(DAMAGED, 1.0 - UNLOCK_K))
+		if in_band(i) and seg_broken[i] == 0 and seg_hp[i] < seg_max * k:
+			seg_hp[i] = seg_max * k
+			_mm.set_instance_color(i, Color.WHITE.lerp(DAMAGED, 1.0 - k))
 			if Net.online():
 				Net.send_fx("wall", Vector3(i, seg_hp[i], 0.0), Vector3.ZERO)
 
@@ -2367,9 +2368,9 @@ func _lz_drop(f) -> void:
 
 ## THE HEAVY LASER ON THE WALL (HeavyLaser.ship_src: the "ships" interface, as Evac's ships): its prey here is the wall's
 ## standing segments where the BETA press (the more hurt, the likelier: it finishes them) and the headlands' batteries.
-## A hit takes HL_SEG of a segment's HP (two burn a hole through it), or wrecks a battery (its casemate and every gun and
+## A hit takes HL_SEG of a segment's HP (four burn a hole through a sound one), or wrecks a battery (its casemate and every gun and
 ## crew within 45 m of it). Index: segments 0..; batteries CASE_I + their index.
-const HL_SEG := 0.55
+const HL_SEG := 0.3  # (0.55 till 2027-01-01: one Heavy Laser-class then; now they keep coming, the wall first, and a worn stretch went at the first shot)
 const CASE_I := 500
 var _case_pos: Array = []
 var _case_alive := PackedByteArray()
@@ -2410,6 +2411,21 @@ func hl_ships() -> Array:
 	for j in _case_pos.size():
 		if _case_alive[j] != 0:
 			out.append([CASE_I + j, _case_pos[j], 60.0])
+	return out
+
+
+## One's up (StrainWatch): CP's and One's calls, once.
+func burner_up() -> void:
+	_lines("hl", ["st_sw_cp_hl", "st_sw_01_hl"])
+
+
+## THE WALL BURNERS' prey (HeavyLaser.wall_first, the Developer 2027-01-01: "allow HL to target wall segments so if the player doesnt
+## hunt them down then the wall is kinda doomed"): the standing segments that can go (in_band), BETA at them or not, the most hurt first.
+func hl_wall() -> Array:
+	var out: Array = []
+	for i in seg_hp.size():
+		if seg_broken[i] == 0 and in_band(i):
+			out.append([i, hl_ship_pos(i), 100.0 * (1.0 - seg_hp[i] / seg_max) - 0.1 * absi(i - seg_mid.size() / 2)])  # (as sound as each other: the middle's)
 	return out
 
 
@@ -2528,8 +2544,8 @@ func hl_sink(i: int) -> void:
 		LogBatch.out("SEAWALL: the Heavy Laser-class burns out battery %d" % j)
 		_lines("battery", ["st_sw_bat_lost", "st_sw_cp_batt_lost"])
 		return
-	hurt(i, seg_max * HL_SEG)
-	_lines("burn", ["st_sw_wall_burn"])
+	if hurt(i, seg_max * HL_SEG):
+		_lines("burn", ["st_sw_wall_burn"])  # ("burned a hole right through the wall": only when it has)
 	LogBatch.out("SEAWALL: the Heavy Laser-class burns into segment %d (%.0f HP left)" % [i, seg_hp[i]])
 
 
