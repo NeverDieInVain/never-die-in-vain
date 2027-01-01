@@ -950,6 +950,7 @@ var _slip_log := "--sliplog" in OS.get_cmdline_user_args()  # (tests, a guest: i
 var _slip_t := 0.0
 var _ctest := -1
 var _ctest_t := 3.0
+var _lctest := 0  # (tests: --left-corpses=N, with --corpses: N left corpses round those, copies of them: _left_test)
 
 
 ## =============================================================================================
@@ -2184,8 +2185,33 @@ var _corpse_cap := CORPSE_CAP
 ## whole chunks of them, the oldest first, go once nobody can see them (_left_trim).
 const LEFT_CAP := 4000
 const LEFT_MAX := 12000  # ... and in sight or not, no more than about this many: a new one takes the place of the oldest near it
-var _left := {}  # _chunk_key -> {"mm", "mi", "rect", "n" (instances), "t" (its last addition, _bt)}
+var _left := {}  # _chunk_key (of LEFT_CELL cells) -> {"mm", "mi", "rect", "n" (instances), "t" (its last addition, ms), "xf", "cd" (our own copy of its instances)}
 var left_n := 0
+## What they cost to draw (perf 2027-01-01, a player's SEAWALL at POTATO on a Vega 8, 10-13 fps with 3976 of them; 12000 took 4.7 ms of a
+## 7.4 ms frame on an RTX 4090, the same at POTATO as at FARTHEST): a chunk's level of detail is picked by its nearest point, so in a CHUNK
+## (700 m) the flight hung over, every corpse was drawn in full. Hence cells of their own, a third the size; the far stand-in sooner than
+## the living's (_dead_lod_k: flat on the ground, a third as tall) and, below MODEL DETAIL STANDARD, fewer kept (_corpse_k).
+## --left-old: as before (A/B).
+const LEFT_TRIM_MS := 1000  # between two looks for chunks to drop
+var _left_old := OS.get_cmdline_user_args().has("--left-old")
+var LEFT_CELL := CHUNK if _left_old else CHUNK / 3.0
+var _left_trim_at := 0
+
+
+## The far stand-in's edge for the left corpses, of the living's: 0.3 at MODEL DETAIL SHORTEST (240 m, 3 pixels there), 0.55 at STANDARD, 1 at FARTHEST.
+func _dead_lod_k() -> float:
+	return 1.0 if _left_old else clampf(remap(_lod_mid_base, 800.0, 3000.0, 0.3, 1.0), 0.3, 1.0)
+
+
+## The most left corpses, in sight or not: LEFT_MAX from MODEL DETAIL STANDARD up, 7000 at SHORT, 2000 at SHORTEST.
+func _left_max() -> int:
+	return LEFT_MAX if _left_old else int(clampf(remap(_lod_mid_base, 800.0, 1600.0, 2000.0, LEFT_MAX), 2000.0, LEFT_MAX))
+
+
+## How many corpses are kept out of sight (LEFT_CAP) and how far ahead of the camera one counts as seen (SEEN_R), of the full figures: 0.3 at
+## MODEL DETAIL SHORTEST, 0.65 at SHORT, all from STANDARD up.
+func _corpse_k() -> float:
+	return 1.0 if _left_old else clampf(remap(_lod_mid_base, 800.0, 1600.0, 0.3, 1.0), 0.3, 1.0)
 
 
 ## THE TRAMPLED (THE SEAWALL's breach, the Developer 2026-11-08: "have old corpses get trampled and fade into the ground at the breach"): up to n of

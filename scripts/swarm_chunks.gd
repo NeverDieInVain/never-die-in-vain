@@ -781,10 +781,10 @@ func _splat(at: Vector3, size: float) -> void:
 
 ## mv: the mesh variant its creatures are drawn with (0 the live mesh, else a corpse mesh,
 ## CORPSE_MESHES).
-func _new_chunk(b: Dictionary, k: String, cell: Vector2i, members: Array, mv := 0) -> Dictionary:
+func _new_chunk(b: Dictionary, k: String, cell: Vector2i, members: Array, mv := 0, size := CHUNK) -> Dictionary:
 	var n := members.size()
 	var cap := n + 8 + n / 4
-	var rect := Rect2(cell.x * CHUNK - CHUNK_SLACK, cell.y * CHUNK - CHUNK_SLACK, CHUNK + 2.0 * CHUNK_SLACK, CHUNK + 2.0 * CHUNK_SLACK)
+	var rect := Rect2(cell.x * size - CHUNK_SLACK, cell.y * size - CHUNK_SLACK, size + 2.0 * CHUNK_SLACK, size + 2.0 * CHUNK_SLACK)
 	var ch := {"list": members, "rect": rect, "kind": k}
 	if mv == 0 and _chunk_out(b, k, rect):
 		ch["out"] = true
@@ -997,10 +997,10 @@ func _lod_band(mid: float) -> Vector2:
 ## stand-in's edge at `mid`. The near node ends at _lod_near, or nearer if a creature of a chunk
 ## that near could already be in the far stand-in's fade; the box node begins where none of its
 ## creatures can still be in it.
-func _chunk_lod(mis: Array, mid: float, near := -1.0) -> void:
+func _chunk_lod(mis: Array, mid: float, near := -1.0, rh := CHUNK_RH) -> void:
 	var f := _lod_fade(mid)
-	var sw := maxf(minf(_lod_near if near < 0.0 else near, mid - 0.5 * f - CHUNK_RH), 1.0)
-	var sb := mid + 0.5 * f + CHUNK_RH
+	var sw := maxf(minf(_lod_near if near < 0.0 else near, mid - 0.5 * f - rh), 1.0)
+	var sb := mid + 0.5 * f + rh
 	var band := _lod_band(mid)
 	(mis[0] as GeometryInstance3D).visibility_range_end = sw
 	(mis[0] as GeometryInstance3D).lod_bias = _crowd_k  # (the renderer's own LODs, crowd-scaled too)
@@ -1009,6 +1009,11 @@ func _chunk_lod(mis: Array, mid: float, near := -1.0) -> void:
 	(mis[2] as GeometryInstance3D).visibility_range_begin = sb
 	(mis[1] as GeometryInstance3D).set_instance_shader_parameter("lod_band", band)
 	(mis[2] as GeometryInstance3D).set_instance_shader_parameter("lod_band", band)
+
+
+## A left-corpse chunk's (THE LEFT CORPSES, swarm_state.gd): smaller cells, the far stand-in sooner.
+func _left_lod(mis: Array) -> void:
+	_chunk_lod(mis, _lod_mid * _dead_lod_k(), -1.0, (LEFT_CELL + 2.0 * CHUNK_SLACK) * 0.7071 + 10.0)
 
 
 ## (tests: --beta-lod=<near>:<mid> overrides the graphics page's, e.g. 150:300 to watch the bands up close)
@@ -1022,10 +1027,63 @@ func set_lod_ranges(near_r: float, mid_r: float) -> void:
 	_crowd_apply(_crowd_k)
 
 
-## Every chunk's and formation's LOD ranges from _lod_near / _lod_mid (and the zoom's on top).
+## THE CROWD'S STEPS, SPREAD (perf 2027-01-01): each CROWD_STEP of the easing set seven values on every chunk of the field in one
+## tick, near a thousand of them on HIVE BEACH: 4-6 ms, every sixth tick for seconds on end as a herd came up. Now a step goes round
+## them over LOD_SPREAD calls, the next one only once it's round; while the ranges stand still (a factor under 1 moves only the
+## renderer's own LODs) a chunk gets the one value. A zoomed formation is left to zoom_view. --crowd-old: all at once (A/B).
+const LOD_SPREAD := 12
+static var _lod_all_now := "--crowd-old" in OS.get_cmdline_user_args()
+var _lod_q: Array = []  # what's left of this round: [blob index (-1 the dead, -2 the left corpses), its chunks]
+var _lod_qn := 0  # chunks a call
+var _lod_done := Vector2(-1.0, -1.0)  # the near / mid ranges every chunk has
+
+
+func _lod_spread() -> void:
+	var n := _dead_chunks.size() + _left.size()
+	_lod_q = [[-1, _dead_chunks.values()], [-2, _left.values()]]
+	var moved := _lod_done != Vector2(_lod_near, _lod_mid)
+	for bi in blobs.size():
+		var b: Dictionary = blobs[bi]
+		if moved and not _zoomed.has(bi):
+			for k in _draw_i:
+				var fmi = b.get("ffar_" + k)
+				if fmi != null:
+					(fmi as GeometryInstance3D).visibility_range_begin = _lod_mid + float(fmi.get_meta("reach", CHUNK))
+		var cs: Array = b["chunks"].values()
+		if not cs.is_empty():
+			n += cs.size()
+			_lod_q.append([bi, cs])
+	_lod_qn = ceili(float(n) / LOD_SPREAD)
+
+
+func _lod_spread_step() -> void:
+	var left := _lod_qn
+	var moved := _lod_done != Vector2(_lod_near, _lod_mid)
+	while left > 0 and not _lod_q.is_empty():
+		var bi: int = _lod_q[-1][0]
+		var cs: Array = _lod_q[-1][1]
+		if cs.is_empty() or _zoomed.has(bi):
+			_lod_q.pop_back()
+			continue
+		var mis: Array = (cs.pop_back() as Dictionary)["mi"]
+		left -= 1
+		if not is_instance_valid(mis[0]):
+			continue  # (gone since the round began)
+		if not moved:
+			(mis[0] as GeometryInstance3D).lod_bias = _crowd_k
+		elif bi == -2:
+			_left_lod(mis)
+		else:
+			_chunk_lod(mis, _lod_mid)
+	if _lod_q.is_empty():
+		_lod_done = Vector2(_lod_near, _lod_mid)
+
+
+## Every chunk's and formation's LOD ranges from _lod_near / _lod_mid (and the zoom's on top), at once.
 func _lod_apply() -> void:
+	_lod_q.clear()
+	_lod_done = Vector2(_lod_near, _lod_mid)
 	var all: Array = _dead_chunks.values()
-	all.append_array(_left.values())  # (THE LEFT CORPSES: drawn as the corpse chunks)
 	for b in blobs:
 		for k in _draw_i:
 			var fmi = b.get("ffar_" + k)
@@ -1034,6 +1092,8 @@ func _lod_apply() -> void:
 		all.append_array(b["chunks"].values())
 	for ch in all:
 		_chunk_lod(ch["mi"], _lod_mid)
+	for ch in _left.values():
+		_left_lod(ch["mi"])
 	for bi in _zoomed:
 		if bi < blobs.size():
 			_zoom_lod(blobs[bi], float(_zoomed[bi]))
@@ -1070,23 +1130,31 @@ func crowd_lod(cam: Vector3, dt: float) -> void:
 		var want := clampf(sqrt(CROWD_REF / maxf(float(n), 1.0)), CROWD_K.x, CROWD_K.y)
 		if absf(log(want / _crowd_target)) > CROWD_HYST or (want != _crowd_target and (want == CROWD_K.x or want == CROWD_K.y)):
 			_crowd_target = want
+	if not _lod_q.is_empty():
+		_lod_spread_step()
+	var snap := _crowd_snap
 	var d := log(_crowd_target / _crowd_ease)
 	if absf(d) <= CROWD_RATE * dt or _crowd_snap:
 		_crowd_snap = false
 		_crowd_ease = _crowd_target
 	else:
 		_crowd_ease *= exp(signf(d) * CROWD_RATE * dt)
+	if not _lod_q.is_empty() and not snap:
+		return
 	if absf(_crowd_ease - _crowd_k) >= CROWD_STEP or (_crowd_ease == _crowd_target and _crowd_ease != _crowd_k):
 		if _crowd_log:
 			LogBatch.out("CROWD LOD x%.2f (target x%.2f, %d BETA near): boxes %.0f m" % [_crowd_ease, _crowd_target, crowd_n, _lod_mid_base * maxf(_crowd_ease, 1.0)])
-		_crowd_apply(_crowd_ease)
+		_crowd_apply(_crowd_ease, snap or _lod_all_now)
 
 
-func _crowd_apply(k: float) -> void:
+func _crowd_apply(k: float, now := true) -> void:
 	_crowd_k = k
 	_lod_mid = _lod_mid_base * maxf(_crowd_k, 1.0)
 	_lod_near = _lod_near_base * maxf(_crowd_k, 1.0)
-	_lod_apply()
+	if now:
+		_lod_apply()
+	else:
+		_lod_spread()
 
 
 ## Benches (MissionStyle --mstyle-bench crowd_off / crowd_on / crowd_<k>): the mode live, at once.

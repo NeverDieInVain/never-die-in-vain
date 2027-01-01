@@ -145,7 +145,7 @@ func _physics_process(dt: float) -> void:
 		_skid_v = _skid_v.move_toward(Vector3.ZERO, 14.0 * dt)
 	position = at
 	rig.position = rig.position.lerp(Vector3.ZERO, minf(1.0, dt * 16.0))
-	rig.basis = rig.basis.slerp(Basis(Vector3.BACK, roll * 1.5), minf(1.0, dt * 14.0))
+	rig.basis = rig.basis.orthonormalized().slerp(Basis(Vector3.BACK, roll * 1.5), minf(1.0, dt * 14.0))
 	rotation.y += dt * minf(2.6, _skid_v.length() * 0.25)
 	if _skid_t >= 8.0:
 		queue_free()

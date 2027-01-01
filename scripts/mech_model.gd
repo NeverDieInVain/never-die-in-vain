@@ -2753,7 +2753,7 @@ func _kneel_pose() -> void:
 	var tgt: Array[Vector3] = [al, ank[1]]
 	var fp := PackedFloat32Array([pl, lerpf(pitch[1], 0.0, we)])
 	var hd_now := lerpf(hd, 0.0, we)
-	hips.basis = hips.basis.slerp(Basis(), we)
+	hips.basis = hips.basis.orthonormalized().slerp(Basis(), we)
 	hips.position = Vector3(lerpf(hp.x, 0.0, we), hj.x + _hip_j, hj.y)
 	for i in 2:
 		var side := -1.0 if i == 0 else 1.0
