@@ -41211,6 +41211,11 @@ msgstr ""
 
 #. interface
 #: scripts/settings_rows.gd
+msgid "LOADING SCREEN"
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
 msgid "MOD SETTINGS"
 msgstr ""
 
@@ -41768,6 +41773,16 @@ msgstr ""
 #. interface
 #: scripts/settings_rows.gd
 msgid "ON: boosting along right over the ground, your TSF drops into a low, wide skating stance. OFF: the original pose.  Applies at once."
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "HATE MODE"
+msgstr ""
+
+#. interface
+#: scripts/settings_rows.gd
+msgid "ON: the loading screen shows real hate comments about this game instead of tips. Some of them swear."
 msgstr ""
 
 #. interface

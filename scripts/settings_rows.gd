@@ -20,7 +20,7 @@ const PAGES := [
 	["view", "CAMERA", "Field of view and camera shake. The speed effects are on the GRAPHICS page.",
 		["fov", "camshake", "cmotion", "chase_roll"]],
 	["looks", "AESTHETICS", "How your TSF looks and moves. Looks only: nothing here changes how it flies or fights.",
-		["# POSES", "ground_skate", "retro_pose", "# TSF", "tsftex", "casings", "# RADIO", "pilot_comms", "# COCKPIT", "camshake", "spin_view", "lore_seat", "hit_glitch", "death_scenes", "# ESCAPE RIDES", "scooter_style"]],
+		["# POSES", "ground_skate", "retro_pose", "# TSF", "tsftex", "casings", "# RADIO", "pilot_comms", "# COCKPIT", "camshake", "spin_view", "lore_seat", "hit_glitch", "death_scenes", "# ESCAPE RIDES", "scooter_style", "# LOADING SCREEN", "hate_mode"]],
 	["mods", "MOD SETTINGS", "Xinba's tech tree and lighting, and the settings of the mods you have on.",
 		["# XINBA'S MOD", "xinba", "xinba_light"]],
 	["pad", "CONTROLLER", "Untested: here for you to experiment with. The sticks, and which button does what.",
@@ -37,6 +37,7 @@ const EXTRA_GFX := []
 const SUB_NAMES := {"both": "JA + EN", "ja": "JAPANESE", "en": "ENGLISH"}
 const LangCheck := preload("res://scripts/lang_check.gd")
 const UpdateCheck := preload("res://scripts/update_check.gd")
+const HateMode := preload("res://scripts/hate_mode.gd")
 const TSF_NAMES := {"f4": "TYPE-77 / F-4J GEKISHIN", "f15": "TYPE-89 / F-15J KAGEROU", "k89": "TYPE-89 / F-15J KAGEROU (OLD)", "j16": "J-16 (TEST)", "f16": "F-16 (TEST)",
 	"t94": "TYPE-94 SHIRANUI", "s94": "TYPE-94 SHIRANUI (OLD)", "a10k": "A-10 THUNDERBOLT II (TSA)", "a10": "A-10 THUNDERBOLT II (OLD)", "v3": "V3", "v2": "V2 (OLD)", "v1": "V1 (OLD)",
 	"t89": "TYPE-89 KAGEROU (OLD TEST)"}
@@ -60,6 +61,7 @@ static func load_own() -> void:
 	OtherWing.roster_each_cache = -1
 	OwnPilot._shown = -1
 	preload("res://scripts/chase_roll.gd")._on = -1
+	HateMode._on = -1
 	preload("res://scripts/spin_view.gd")._on = -1
 	preload("res://scripts/evac_scooter.gd")._shown = -1
 	if XinbaLighting.node() != null:
@@ -397,6 +399,10 @@ static func row(id: String) -> Dictionary:
 				"step": func(_d: int):
 					GroundSkate.enabled = not GroundSkate.enabled
 					Game.save_setting("display", "ground_skate", GroundSkate.enabled)}
+		"hate_mode":
+			return {"label": "HATE MODE", "hint": "ON: the loading screen shows real hate comments about this game instead of tips. Some of them swear.",
+				"value": func() -> String: return _on(HateMode.on()),
+				"step": func(_d: int): HateMode.set_on(not HateMode.on())}
 		"casings":
 			return {"label": "36 MM CASINGS", "hint": "Spent cases flying from the 36 mm guns. The rounds are caseless in the lore, so it's OFF to start with. The 57 mm always throws its cases.  Applies at once.",
 				"value": func() -> String: return _on(Game.cases_36),
