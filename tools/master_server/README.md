@@ -108,7 +108,7 @@ To switch it off: `npx.cmd wrangler secret delete TURN_KEY_TOKEN`. That stops ne
 8 hours unless the TURN key itself is deleted in the dashboard.
 
 Cost (Cloudflare's docs, 2026-12-15): 1,000 GB a month free, then $0.05 per GB sent to the guest. They mention no
-spending cap. Our own limits are in `worker.js`: keys only for a listed game, 6 an hour per address, 400 a day. The daily
+spending cap. Our own limits are in `worker.js`: keys only for a listed game, 6 an hour per address, 800 a day. The daily
 count is stored, so a restart of the list keeps it; the hourly one is in memory. A key has no limit on data, so it's still
 a brake, not a guarantee: set a billing alert in the Cloudflare dashboard as well.
 
