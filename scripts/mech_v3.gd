@@ -2596,11 +2596,12 @@ static func set_hands(m: MechModel, want: Array) -> void:
 
 ## Pylon i's Type 87 off it (on false: `fall`, it drops to the ground; else it's moved) or one put on it (on: one already there falls
 ## first). The rack panel's and a supply rack's (every machine); a hand's own rifle goes by rack_hand.
+## A mod's gun there (never taken into a hand) falls for the Type 87 too (a player 2026-12-31: a pylon with another gun couldn't be swapped).
 static func pylon_rifle(m: MechModel, i: int, on: bool, fall: bool) -> void:
-	if pylon_can_give(m, i):
+	if pylon_has_gun(m, i):
 		if fall and m.is_inside_tree():
 			m._throw_debris((m.style_state["v3_t87"] as Array)[i], i, 90.0)
-			m._pdebris[-1]["what"] = "rifle"
+			m._pdebris[-1]["what"] = "rifle" if pylon_can_give(m, i) else "gun"
 		pylon_swap(m, i, false)
 	if on and pylon_can_take(m, i):
 		pylon_swap(m, i, true)
@@ -2909,8 +2910,13 @@ static func pylon_can_take(m: MechModel, i: int) -> bool:
 	var dm: Array = m.style_state.get("v3_t87_dormant", [])
 	return i < dm.size() and dm[i] != null
 static func pylon_can_give(m: MechModel, i: int) -> bool:
+	return pylon_has_gun(m, i) and not ((m.style_state["v3_t87"] as Array)[i] as Node3D).has_meta("mod")  # (a mod's pylon gun stays on its pylon: list item 6)
+
+
+## A gun out on pylon i that a Type 87 can take the place of: a Type 87, or a mod's gun in its place (not the 57 mm).
+static func pylon_has_gun(m: MechModel, i: int) -> bool:
 	var ys: Array = m.style_state.get("v3_t87", [])
-	return i < ys.size() and ys[i] != null and String((ys[i] as Node3D).get_meta("kind", "t87")) == "t87" and not (ys[i] as Node3D).has_meta("mod")  # (a mod's pylon gun stays on its pylon: list item 6)
+	return i >= 0 and i < ys.size() and ys[i] != null and String((ys[i] as Node3D).get_meta("kind", "t87")) == "t87"
 
 
 ## THE PYLON HOLSTER's swap on the machine: pylon i's gun shown (on: a hand's rifle racked there) or hidden (taken into a hand), the
@@ -2929,6 +2935,14 @@ static func pylon_swap(m: MechModel, i: int, on: bool) -> bool:
 	dm[i] = null if on else y
 	m.style_state["v3_t87_dormant"] = dm
 	y.visible = on
+	if not on and y.has_meta("mod"):  # (a mod's gun gone for good: the yoke is the game's own Type 87 again, for the next one put there)
+		dress_pylon_gun(y, "", jian(m))
+		var pg := Livery.pylon_guns(m.livery)
+		pg[i] = ""
+		if pg == ["", ""]:
+			m.livery.erase("pylon_guns")
+		else:
+			m.livery["pylon_guns"] = pg
 	m._pkick[i] = 0.0
 	m._pflash[i] = 0.0
 	m.livery["pintle"] = Livery.pylon_with(String(m.livery.get("pintle", Livery.PINTLE_DEFAULT)), i, "t87" if on else "none")

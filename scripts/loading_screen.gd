@@ -47,6 +47,7 @@ const TIPS := [
 ]
 
 const LAST_FILE := "user://loading_last.txt"  # the illustration shown last (one number)
+const HateMode := preload("res://scripts/hate_mode.gd")
 const TIP_EVERY := 6.0  # (s) a new tip
 const ACCENT := Color(0.45, 0.85, 1.0)
 const FADE := 0.45  # (s) the fade out once the mission draws
@@ -73,6 +74,7 @@ var _bar_back: ColorRect
 var _spin: Control
 var _frac := 0.0
 var _tip_i := 0
+var _hate_order: Array = []  # HATE MODE: HateMode.COMMENTS in this screen's order; empty: the usual tips
 var _tip_at := 0  # (msec) the tip went up (wall clock: the load's frames are seconds apart)
 var _closing := false
 var homeward := false  # put up by home(): the way back from a sortie
@@ -417,13 +419,18 @@ func _init() -> void:
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0, 8)
 	box.add_child(gap)
-	box.add_child(_label("PILOT'S NOTE", 13, Color(1.0, 0.72, 0.3)))
+	var hate := HateMode.on()  # (SETTINGS > AESTHETICS > HATE MODE: comments in the tips' place)
+	box.add_child(_label(HateMode.HEADING if hate else "PILOT'S NOTE", 13, Color(1.0, 0.72, 0.3)))
 	_tip = _label("", 18, Color(0.9, 0.92, 0.95))
 	_tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_tip.custom_minimum_size = Vector2(420, 0)
 	box.add_child(_tip)
+	if hate:
+		_tip.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED  # (quotes: as they were written)
+		_hate_order = range(HateMode.COMMENTS.size())
+		_hate_order.shuffle()
 	_tip_i = randi() % TIPS.size()
-	_tip.text = KeyBinds.layout_words(TIPS[_tip_i])
+	_tip.text = _tip_text()
 	_tip_at = Time.get_ticks_msec()
 
 	if custom:
@@ -517,13 +524,20 @@ func _shot(label: String) -> void:
 				img.save_png(a.substr(19).path_join("load_%02d_%s.png" % [_laps.size(), label.get_slice(":", 0).replace(" ", "_")]))
 
 
+## The tip that's up; with HATE MODE on, a comment (in a random order, none twice before all have been up).
+func _tip_text() -> String:
+	if not _hate_order.is_empty():
+		return HateMode.line(_hate_order[_tip_i % _hate_order.size()])
+	return KeyBinds.layout_words(TIPS[_tip_i % TIPS.size()])
+
+
 func _next_tip() -> void:
 	if not _tip.is_visible_in_tree():
 		return
 	if Time.get_ticks_msec() - _tip_at >= TIP_EVERY * 1000.0:
 		_tip_at = Time.get_ticks_msec()
-		_tip_i = (_tip_i + 1) % TIPS.size()
-		_tip.text = KeyBinds.layout_words(TIPS[_tip_i])
+		_tip_i += 1
+		_tip.text = _tip_text()
 
 
 func _set_progress(frac: float, label: String) -> void:

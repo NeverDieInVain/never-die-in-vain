@@ -230,12 +230,12 @@ func plan(f: String, to: String) -> Array:
 	if to.begins_with("p"):
 		if it != "rifle":
 			return [false, "SWORDS GO IN YOUR HANDS"]
-		if there != "" and there != "rifle":
-			return [false, "THAT'S THE SWORD'S PYLON" if there == "pylon_sword" else "CAN'T CARRY A TYPE 87"]
+		if there == "pylon_sword":
+			return [false, "THAT'S THE SWORD'S PYLON"]
 		if f.begins_with("h") and not m.weapons.rack_ok(i):
 			return [false, "120 MM SELECTED   [%s] FIRST" % KeyBinds.short("alt_weapon") if m.weapons.alt_mode else "THAT GUN CAN'T RIDE A PYLON"]
 		var block := rs._pylon_block(mo, j)
-		return [block == "", block if block != "" else ("SWAP" if there == "rifle" else "")]
+		return [block == "", block if block != "" else ("SWAP" if there == "rifle" else _drops(to))]
 	# (into a hand)
 	if there == it and it != "rifle":
 		return [false, "A %s'S THERE ALREADY" % it.to_upper()]
@@ -272,7 +272,7 @@ func _drops(to: String) -> String:
 	var there := item(to)
 	if there == "":
 		return ""
-	return "DROPS YOUR " + (SwordCqb.item_words(there, _n(to)) if to.begins_with("h") else "PYLON'S RIFLE")
+	return "DROPS YOUR " + (SwordCqb.item_words(there, _n(to)) if to.begins_with("h") else ("PYLON'S GUN" if there == "gun" else "PYLON'S RIFLE"))
 
 
 ## A move plan() said yes to.
@@ -302,10 +302,13 @@ func act(f: String, to: String) -> void:
 		want[i] = item(to)
 		m.sword.place_hands(want)
 	elif f.begins_with("h"):
+		if item(to) == "gun":  # (a mod's gun there: it falls)
+			_pylon(j, false, true)
+			m.weapons.clear_pylon(j)
 		m.weapons.rack(i, j)
 	elif to.begins_with("p"):
 		_pylon(i, false, false)
-		_pylon(j, true, false)
+		_pylon(j, true, item(to) == "gun")
 		m.weapons.move_pylon(i, j)
 	else:
 		if item(to) != "":

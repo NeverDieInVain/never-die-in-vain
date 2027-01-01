@@ -3319,7 +3319,7 @@ func _roster(f: Font) -> void:
 		_ci.draw_rect(Rect2(66 + px, y - 11, 14, 11), (out_col if out else CYAN) if r[2] else RED)
 		# A moved name runs to the rank, or to the panel's edge with none; an unmoved one has its 104 px.
 		var room := 104.0 if px == 0.0 else (104.0 if rc != "" or out else 136.0) - px
-		var fit := _roster_fit(f, Lang.t(String(r[1])), fs, room)
+		var fit := _roster_fit(f, Lang.who(String(r[1])), fs, room)
 		_ci.draw_string(f, Vector2(90 + px, y), fit[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fit[1], (out_col if out else CYAN) if r[2] else RED)
 		if rc != "" and not out:
 			_ci.draw_string(f, Vector2(196, y), Lang.t(PilotRanks.short(rc)), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(PilotRanks.colour(rc), 0.9))
@@ -3468,6 +3468,8 @@ func _by() -> String:
 	return String(p.hits[-1][0])
 
 
+const Rides = preload("res://scripts/evac_rides.gd")
+
 ## Out of the machine: in the ejected pod, then on foot. Almost nothing to read.
 func _outside(f: Font, w: float, h: float, blink: bool) -> void:
 	var lr = Game.last_resort
@@ -3484,7 +3486,14 @@ func _outside(f: Font, w: float, h: float, blink: bool) -> void:
 			if lr.can_leave_pod():
 				var hint := "[%s]  OPEN POD / LEAVE" % KeyBinds.short("eject")
 				if lr.can_deploy_scooter():
-					hint += "       [%s]  DEPLOY W.E.E.V. SCOOTER" % KeyBinds.short("embark")
+					var ride := p.pod_ride
+					var pick := "[%s]    ◀   %s    %d / %d   ▶    [%s]" % [KeyBinds.short("left"), Rides.TITLE[ride], ride + 1, Rides.IDS.size(), KeyBinds.short("right")]
+					var rack := Rect2(w * 0.5 - 292, h * 0.86 - 99, 584, 60)
+					_panel(rack)
+					_ci.draw_rect(rack, CYAN_DIM, false, 1.0)
+					_ci.draw_string(f, rack.position + Vector2(6, 24), pick, HORIZONTAL_ALIGNMENT_CENTER, 572, _fit_px(f, pick, 18, 572), CYAN)
+					_ci.draw_string(f, rack.position + Vector2(0, 47), Rides.TIP[ride], HORIZONTAL_ALIGNMENT_CENTER, 584, 15, Color.WHITE)
+					hint += "       [%s]  DEPLOY %s" % [KeyBinds.short("embark"), Rides.LABEL[ride]]
 				_ci.draw_string(f, Vector2(0, h * 0.955), Lang.t(hint), HORIZONTAL_ALIGNMENT_CENTER, w, 20, AMBER if blink and k < 0.35 else CYAN)
 		else:
 			_ci.draw_string(f, Vector2(0, h * 0.93), Lang.t("ALT %d m   %d km/h" % [roundi(p.agl), roundi(p.speed_kmh())]), HORIZONTAL_ALIGNMENT_CENTER, w, 20, CYAN)
@@ -3507,7 +3516,7 @@ func _outside(f: Font, w: float, h: float, blink: bool) -> void:
 		var ntxt := "NEAREST BETA  %d m" % roundi(near) if near < 600.0 else "NO BETA IN SIGHT"
 		_ci.draw_string(f, r.position + Vector2(12, 106), Lang.t(ntxt), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, RED if near < 60.0 and blink else (AMBER if near < 200.0 else CYAN))
 		if p.weev_recovery > 0.0:
-			var impact := "TANK IMPACT  /  THROWN FROM W.E.E.V."
+			var impact := "TANK IMPACT  /  THROWN FROM RIDE"
 			_ci.draw_string_outline(f, Vector2(0, 34), impact, HORIZONTAL_ALIGNMENT_CENTER, w, 18, 5, Color.BLACK)
 			_ci.draw_string(f, Vector2(0, 34), impact, HORIZONTAL_ALIGNMENT_CENTER, w, 18, AMBER)
 		else:
@@ -3526,19 +3535,40 @@ func _scooter_hud(f: Font, w: float, h: float, near: float) -> void:
 	_panel(r)
 	_ci.draw_rect(Rect2(r.position, Vector2(4, r.size.y)), AMBER)
 	var at := r.position + Vector2(15, 0)
-	_ci.draw_string(f, at + Vector2(0, 23), "W.E.E.V.    /    %d PTS" % s.score, HORIZONTAL_ALIGNMENT_LEFT, 218, 16, AMBER)
+	var kind := s.kind
+	var heading := String(Rides.LABEL[kind])
+	if kind != Rides.ELECTRIC and s.style_shown():
+		heading += "    /    %d PTS" % s.score
+	_ci.draw_string(f, at + Vector2(0, 23), heading, HORIZONTAL_ALIGNMENT_LEFT, 208, _fit_px(f, heading, 16, 208), AMBER)
 	_ci.draw_string(f, at + Vector2(0, 55), "%d km/h" % roundi(absf(s.speed) * 3.6), HORIZONTAL_ALIGNMENT_LEFT, 214, 27, Color.WHITE)
-	_ci.draw_string(f, at + Vector2(0, 78), "BOOST", HORIZONTAL_ALIGNMENT_LEFT, 60, 13, CYAN)
+	var meter := ["BOOST", "CHAIN", "LEGS", "CO₂", "DRIVE"]
+	var reserve := s.charge if s.battery_s > 0.0 else 0.0
+	var status := ""
+	var colour := Color.WHITE
+	match kind:
+		Rides.SCOOTER:
+			var seconds := ceili(s.battery_s)
+			status = "BATTERY    %d:%02d" % [floori(seconds / 60.0), seconds % 60]
+			if seconds == 0:
+				status = "EMPTY   /   " + ("BRAKE TO STOP" if absf(s.speed) > 2.0 else "%s  GET OFF" % KeyBinds.short("embark"))
+			colour = RED if seconds <= 30 else (AMBER if seconds <= 60 else Color.WHITE)
+		Rides.HOPPER:
+			reserve = s.bounce / 6.0
+			status = "REBOUND   %d / 6" % s.bounce
+		Rides.BMX:
+			status = "SPRINT" if p.boosting else "BUNNY HOP READY"
+		Rides.MANUAL:
+			status = "DISCHARGING" if p.boosting else "PRESSURE   %d%%" % roundi(reserve * 100)
+		Rides.ELECTRIC:
+			reserve = clampf(absf(s.speed) / Rides.CRUISE[kind], 0.0, 1.0)
+			status = "MOTOR   /   " + ("REVERSE" if s.speed < 0 else "READY")
+	_ci.draw_string(f, at + Vector2(0, 78), meter[kind], HORIZONTAL_ALIGNMENT_LEFT, 60, 13, CYAN)
 	_ci.draw_rect(Rect2(at + Vector2(60, 69), Vector2(150, 8)), CYAN_DIM)
-	var reserve: float = s.charge if s.battery_s > 0.0 else 0.0
 	_ci.draw_rect(Rect2(at + Vector2(60, 69), Vector2(150 * reserve, 8)), AMBER if reserve < s.JUMP_COST else CYAN)
-	for i in range(1, roundi(1.0 / s.JUMP_COST)):
-		_ci.draw_rect(Rect2(at + Vector2(59 + i * 150 * s.JUMP_COST, 68), Vector2(2, 10)), Color("162331"))
-	var seconds := ceili(s.battery_s)
-	var battery := "BATTERY    %d:%02d" % [floori(seconds / 60.0), seconds % 60]
-	if seconds == 0:
-		battery = "EMPTY   /   " + ("BRAKE TO STOP" if absf(s.speed) > 2.0 else "%s  GET OFF" % KeyBinds.short("embark"))
-	_ci.draw_string(f, at + Vector2(0, 103), battery, HORIZONTAL_ALIGNMENT_LEFT, 218, 15, RED if seconds <= 30 else (AMBER if seconds <= 60 else Color.WHITE))
+	var bars := 6 if kind == Rides.HOPPER else (roundi(1.0 / s.JUMP_COST) if kind == Rides.SCOOTER else 1)
+	for i in range(1, bars):
+		_ci.draw_rect(Rect2(at + Vector2(59 + i * 150.0 / bars, 68), Vector2(2, 10)), Color("162331"))
+	_ci.draw_string(f, at + Vector2(0, 103), status, HORIZONTAL_ALIGNMENT_LEFT, 218, 15, colour)
 	var threat := "NEAREST BETA   %d m" % roundi(near) if near < 600.0 else "NO BETA IN SIGHT"
 	_ci.draw_string(f, at + Vector2(0, 128), threat, HORIZONTAL_ALIGNMENT_LEFT, 218, 15, RED if near < 60.0 else CYAN)
 	var keys := [
@@ -3546,10 +3576,26 @@ func _scooter_hud(f: Font, w: float, h: float, near: float) -> void:
 		"%s BOOST    %s JUMP (1 BAR)    %s GET OFF" % [KeyBinds.short("boost"), KeyBinds.short("jump"), KeyBinds.short("embark")],
 		"%s/%s  BACK / FRONT FLIP     %s  DRIFT" % [KeyBinds.short("roll_left"), KeyBinds.short("roll_right"), KeyBinds.short("stance")],
 		"%s/%s SPIN    %s TAILWHIP    HOLD %s LOOK BACK" % [KeyBinds.short("fire_l"), KeyBinds.short("fire_r"), KeyBinds.short("descend"), KeyBinds.short("freelook")]]
+	if kind != Rides.SCOOTER:
+		var get_off := "%s GET OFF    HOLD %s LOOK BACK" % [KeyBinds.short("embark"), KeyBinds.short("freelook")]
+		var flips := "%s/%s FLIP    %s/%s " % [KeyBinds.short("roll_left"), KeyBinds.short("roll_right"), KeyBinds.short("fire_l"), KeyBinds.short("fire_r")]
+		keys[2] = flips + ("ROLL" if kind == Rides.MANUAL else "SPIN")
+		keys[3] = get_off
+		match kind:
+			Rides.HOPPER:
+				keys[1] = "HOLD %s OR %s TO BOUNCE" % [KeyBinds.short("fwd"), KeyBinds.short("jump")]
+			Rides.BMX:
+				keys[1] = "%s SPRINT   %s HOP   %s SKID" % [KeyBinds.short("boost"), KeyBinds.short("jump"), KeyBinds.short("stance")]
+			Rides.MANUAL:
+				keys[1] = "%s EXTINGUISHER    %s HOP" % [KeyBinds.short("boost"), KeyBinds.short("jump")]
+			Rides.ELECTRIC:
+				keys = [keys[0], get_off]
+		if kind != Rides.ELECTRIC:
+			keys[2] += "    %s %s" % [KeyBinds.short("descend"), Rides.TRICKS[kind][5]]
 	var key_w := minf(342.0, w * 0.46)
-	var legend := Rect2(w - key_w - 22, h - 163, key_w, 141)
+	var legend := Rect2(w - key_w - 22, h - 67 - keys.size() * 24, key_w, 45 + keys.size() * 24)
 	_panel(legend)
-	var title := "WARTIME EMERGENCY EGRESS VEHICLE"
+	var title := String(Rides.TITLE[kind])
 	if s.looking_back:
 		title = "REAR VIEW    /    RELEASE %s TO RETURN" % KeyBinds.short("freelook")
 	_ci.draw_string(f, legend.position + Vector2(12, 22), title, HORIZONTAL_ALIGNMENT_LEFT, key_w - 20, _fit_px(f, title, 14, key_w - 20), Color.WHITE)
@@ -3560,8 +3606,10 @@ func _scooter_hud(f: Font, w: float, h: float, near: float) -> void:
 	if not p.grounded:
 		var names: Array = s.combo.duplicate()
 		if s.trick != 0:
-			names.append(s.NAMES[s.trick])
+			names.append(Rides.TRICKS[kind][s.trick])
 		label = " + ".join(names) if not names.is_empty() else "AIR   %.1f m" % p.agl
+		if kind == Rides.HOPPER and names.is_empty() and s.result_t > 0:
+			label = s.result
 	elif s.drift_m > 0.0:
 		label = "DRIFT   %.1f m    %d°" % [s.drift_m, roundi(rad_to_deg(absf(s.slip)))]
 	elif s.result_t > 0.0:
@@ -3573,7 +3621,7 @@ func _scooter_hud(f: Font, w: float, h: float, near: float) -> void:
 		var line := Vector2(r.position.x, r.end.y + 32)
 		_ci.draw_string_outline(f, line, label, HORIZONTAL_ALIGNMENT_LEFT, width, fs, 6, Color.BLACK)
 		_ci.draw_string(f, line, label, HORIZONTAL_ALIGNMENT_LEFT, width, fs, col)
-	if s.style_shown():
+	if kind != Rides.ELECTRIC and s.style_shown():
 		# STYLE METER: fills with tricks and drifts, drains after a hold; its level is the score multiplier.
 		var mx: int = s.mult()
 		var bar := Rect2(r.position.x, r.end.y + 48, 232, 9)
@@ -4189,7 +4237,7 @@ func _radio_box(f: Font, h: float) -> void:
 		who = sp["name"]
 	if radio.current[1] == "ME":
 		who = _pilot_label(Net.my_slot) + "  " + _pilot_name(Net.my_slot)
-	_ci.draw_string(f, r.position + Vector2(left, 24), Lang.t(who), HORIZONTAL_ALIGNMENT_LEFT, -1, _fit_px(f, who, 18 if big else 16, width), sp["col"])  # (a long name: smaller)
+	_ci.draw_string(f, r.position + Vector2(left, 24), Lang.who(who), HORIZONTAL_ALIGNMENT_LEFT, -1, _fit_px(f, who, 18 if big else 16, width), sp["col"])  # (a long name: smaller)
 	var text := line.substr(0, int(radio.shown))
 	_ci.draw_multiline_string(f, r.position + Vector2(left, 50 if big else 48), text, HORIZONTAL_ALIGNMENT_LEFT, width, px, 5, AMBER if big else CYAN)
 

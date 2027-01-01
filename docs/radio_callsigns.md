@@ -121,6 +121,7 @@ The Developer's idea: build radio calls from parts instead of recording every co
 
 - In a sortie whose FLIGHT CALLSIGN is picked (or Story Mission 2's `flight_pick`), a radio line whose text names `Taka` / `タカ` shows the picked flight's name instead: `Radio._subtitle` translates the line first (the PO key and the audio keep the recorded take), then swaps the player's flight name in. Modular calls (`to: "flight"`) already do this by building the call from the picked name.
 - A line that names a separate unit called Taka sets `"flight_name": false` in its line data (the two `_taka` CP takes); it is left as written. Story missions whose wing is fixed (HOTARU, etc.) never swap.
+- The briefing does the same (`BriefingScreen._shown_line`, `Radio.as_flight`): a `data/briefing_lines.json` line that says Taka shows the picked flight's name. `"flight_name": false` on the line keeps it; a step's own `en` / `ja` is never touched.
 - `data/radio_flight_calls.json` is in the template (`make_template.py`), so the name-free bodies CP plays for a picked flight are translated too.
 
 ## The player's RADIO WHEEL (2026-10-22)

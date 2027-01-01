@@ -782,7 +782,8 @@ func setup(main) -> void:
 			p.dismounted = false  # as after an ejection, no boarding prompt
 			m.set_outside(true)
 			m.cockpit.set_screens("dark")
-			m.last_resort.mount_scooter()
+			var rides := PilotMech.EvacScooter.Rides.IDS
+			m.last_resort.mount_scooter(maxi(0, rides.find(pl.get("ride", "weev"))))
 		"foot":
 			# Out of the machine, a short walk off, the hatch open and the lift down.
 			var lf: Vector3 = m.embark.lift_foot()

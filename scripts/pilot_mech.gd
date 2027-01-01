@@ -2131,6 +2131,7 @@ const RIDE_CLIMB := 1.0  # s from the ground up onto the deck
 var ride_unit := -1
 const EvacScooter = preload("res://scripts/evac_scooter.gd")
 var scooter: EvacScooter
+var pod_ride := 0  # selected in a landed pod, retained for this pilot
 var weev_recovery := 0.0  # seconds left to regain footing after landing
 var _ride_in := 1.0
 var _ride_from := Vector3.ZERO
@@ -2355,6 +2356,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		# Out of the machine: just a head that looks around.
 		if scooter != null:
 			scooter.press(event)
+		elif phase == "pod" and Game.last_resort and Game.last_resort.can_deploy_scooter():
+			var step := int(event.is_action_pressed("right")) - int(event.is_action_pressed("left"))
+			pod_ride = posmod(pod_ride + step, EvacScooter.Rides.IDS.size())
 		if event is InputEventMouseMotion and PadInput.looks(event):
 			yaw_target -= event.screen_relative.x * sens * 1.4
 			aim_pitch = clampf(aim_pitch - event.screen_relative.y * sens * 1.4, deg_to_rad(-75.0), deg_to_rad(75.0))

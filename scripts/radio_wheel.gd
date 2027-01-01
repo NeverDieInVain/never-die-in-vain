@@ -661,7 +661,7 @@ func _draw() -> void:
 		var two := String(it["sub"]) != ""
 		draw_string(f, rr.position + Vector2(tx, 14 if two else 21), Lang.t(lab), HORIZONTAL_ALIGNMENT_LEFT, BOX.x - 26, 13 if lab.length() < 16 else 11, col)
 		if two:
-			draw_string(f, rr.position + Vector2(tx, 27), Lang.t(String(it["sub"]).substr(0, 16)), HORIZONTAL_ALIGNMENT_LEFT, BOX.x - 26, 10, Color(col, 0.75))
+			draw_string(f, rr.position + Vector2(tx, 27), Lang.who(String(it["sub"]).substr(0, 16)), HORIZONTAL_ALIGNMENT_LEFT, BOX.x - 26, 10, Color(col, 0.75))
 	var foot := Lang.t("[6] / [Esc] close")
 	if PadInput.using:
 		foot = "[%s] %s    [%s] %s" % [PadInput.code_name(JOY_BUTTON_A), Lang.t("PICK"), PadInput.code_name(JOY_BUTTON_B), Lang.t("BACK") if step > 1 and not _in_pod() else Lang.t("CLOSE")]

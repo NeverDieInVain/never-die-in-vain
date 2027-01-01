@@ -100,3 +100,6 @@ ASSET_MANIFEST.local.txt
 *.zip
 !/native/swarm/bin/*
 !/assets/ui/icon*
+
+# The copy Godot loads of the native library while the editor runs
+native/swarm/bin/~*

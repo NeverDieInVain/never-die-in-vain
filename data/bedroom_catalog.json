@@ -39,7 +39,7 @@
  },
  "poster_slots": [[-2.1, 1.65, 1.0], [-1.25, 1.75, 1.0], [-0.35, 1.9, 1.0], [1.95, 2.42, 0.8]],
  "equipment": {
-  "weev": {"name": "W.E.E.V.  -  Wartime Emergency Egress Vehicle", "price": 1800, "note": "Electric scooter for every pilot's escape pod. Deploy after landing. Ten minutes of riding per sortie."}
+  "weev": {"name": "W.E.E.V.  -  Wartime Emergency Egress Vehicle", "price": 1800, "note": "Escape pod fleet for every pilot. Pick the scooter, Mr Hoppy, BMX, manual or electric wheelchair after landing."}
  },
  "start_credits": 1250,
  "default_layout": {

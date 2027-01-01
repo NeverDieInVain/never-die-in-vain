@@ -54,6 +54,7 @@ static var _edge: RegEx
 static var _rank: RegEx
 static var _dist: RegEx
 static var _paren: RegEx
+static var _slot: RegEx  # "TAKA-2", "02", "LEAD 02": what stands before a pilot's callsign in a row
 static var _dense: RegEx  # letters of the scripts that are written without spaces
 static var _cuts := {}  # a run of them -> where it may be cut
 static var _names := {}  # callsigns (uppercase): they stay as entered when they fill a template
@@ -82,6 +83,11 @@ static func _read_names() -> void:
 static func _kept_name(s: String) -> bool:
 	_read_names()
 	return _names.has(s.strip_edges().to_upper())
+
+
+## Whose name it is, by itself (a roster row, who's on the radio): a callsign as it is ("BUNKER"), anybody else's as the file has it.
+static func who(s: String) -> String:
+	return s if not on or _kept_name(s) else t(s)
 
 
 ## Godot's way in: every Control's and Label3D's text comes through here while a language is on.
@@ -236,6 +242,7 @@ static func _read(tr: Translation, plurals := {}) -> void:
 		_rank = RegEx.create_from_string("^(1ST LT\\.|2ND LT\\.|CAPT\\.|COL\\.|CAPTAIN|CADET)( .+)$")
 		_paren = RegEx.create_from_string("^(.+) (\\([^()]+\\))$")
 		_gap = RegEx.create_from_string("\\n| {2,}")
+		_slot = RegEx.create_from_string("^(?:LEAD )?(?:\\p{L}+-)?\\d{1,2}$")
 	var made: Array = []
 	var often := {}  # word -> templates with it
 	var all := {}
@@ -479,12 +486,18 @@ static func _find(s: String, depth: int) -> String:
 	if not gaps.is_empty():
 		var out := ""
 		var at := 0
+		var pilot := false  # (the column after "TAKA-2" or "02": a callsign there is a name, "BUNKER" too)
 		for g in gaps:
-			out += _find(s.substr(at, g.get_start() - at), depth + 1) + g.get_string()
+			var col := s.substr(at, g.get_start() - at)
+			out += (col if pilot and _kept_name(col) else _find(col, depth + 1)) + g.get_string()
+			pilot = _slot.search(col) != null
 			at = g.get_end()
-		return out + _find(s.substr(at), depth + 1)
+		var last := s.substr(at)
+		return out + (last if pilot and _kept_name(last) else _find(last, depth + 1))
 	var e := _edge.search(s)  # "// AUDIO", "> AUDIO": the words without the marks round them
 	if e != null and e.get_string(2) != "" and e.get_string(2).length() < s.length():
+		if e.get_string(1).ends_with("\"") and e.get_string(3).begins_with("\"") and _kept_name(e.get_string(2)):
+			return s  # ("BUNKER" in quotes: a pilot's callsign, on their plaque or card)
 		return e.get_string(1) + _find(e.get_string(2), depth + 1) + e.get_string(3)
 	var b := _paren.search(s)  # "TYPE-79 SWORD (2H)"
 	if b != null:
@@ -583,6 +596,8 @@ static func _regex(src: String) -> RegEx:
 		var k := f.get_string()
 		if k == "%%":
 			out += "%"
+		elif k == "{body}":  # (a radio call's whole message, after the names: Radio._assemble)
+			out += "([^\\n]{0,600}?)"
 		elif k.begins_with("{") or k.ends_with("s") or k.ends_with("c"):
 			out += "([^\\n]{0,90}?)"
 		elif k.to_lower().ends_with("x"):
