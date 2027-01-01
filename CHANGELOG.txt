@@ -48,6 +48,15 @@ Fixes
   the flight you picked, in English too.
 - Damaged game files could crash the game on the way into the funeral. It carries on without
   the missing pieces now, and the main menu tells you to download the game again.
+- BLACK MARROW and the other Hive tunnels: the game could crash when your shield bash or parry
+  stunned a Grappler-class while others near it were attacking.
+- Kurenai names a new flight lead last when she welcomes new pilots. Before, it sounded as if
+  the rookies were the new lead.
+- The FPS counter is right at low frame rates. It could say 20 when the game ran at 9. Thanks
+  to Moistbobo.
+- No more pulsing red at the edge of the screen when you look down on foot, after ejecting.
+- Briefing maps: the places on SADO ISLAND, ASHFALL CITY and the air duel are where they
+  should be. They were all piled up on one spot.
 
 0.8.1
 -----

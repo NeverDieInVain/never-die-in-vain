@@ -506,6 +506,9 @@ func _pt(spec) -> Vector2:
 			return Vector2(float(st["x"]), float(st["z"]))
 		if String(st) != "":
 			return _pt(String(st))
+		var own_start = mission.get("story", {}).get("points", {}).get("start", null)
+		if own_start != null and not (own_start is String and String(own_start) == "start"):
+			return _pt("story:start")
 		return Vector2(_road_x(CORRIDOR_START_Z), CORRIDOR_START_Z)
 	if zd.get("waypoints", {}).has(s):
 		var w: Dictionary = zd["waypoints"][s]
@@ -517,6 +520,10 @@ func _pt(spec) -> Vector2:
 	for v in zd.get("villages", []):
 		if String(v["id"]) == s:
 			return Vector2(float(v["x"]), float(v["z"]))
+	# (the sortie's own place by its bare name: SADO ISLAND, ASHFALL CITY and the air duel name theirs so, and all landed on 0, 0)
+	var own = mission.get("story", {}).get("points", {}).get(s, null)
+	if own != null and not (own is String and String(own) == s):
+		return _pt("story:" + s)
 	push_warning("briefing: unknown point %s" % s)
 	return Vector2.ZERO
 

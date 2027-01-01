@@ -645,6 +645,7 @@ func set_outside(on: bool) -> void:
 	if on == _outside:
 		return
 	_outside = on
+	EnvFx.set_outside(env, on)
 	if on:
 		_chase_off()
 	_apply_view()

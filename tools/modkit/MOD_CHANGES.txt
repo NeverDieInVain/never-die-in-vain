@@ -5,6 +5,43 @@ listed here, check it. Made automatically by comparing the two versions.
 MODS in the main menu lists what the game left out of each mod you have on.
 
 
+0.8.2-alpha (since 0.8.1-alpha)
+-------------------------------
+What the game reads (MOD_REFERENCE.md)
+  data/missions/<id>.json
+    + story.beats[].cues[][][].wall: heavy_raise: this Heavy Laser-class goes for THE SEAWALL's wall before A-10s and ships.
+    + story.beats[].cues[][][].rise: heavy_raise: seconds it takes to come up out of the water (0: there at once).
+  data/sorties/<type>/<stage>_<variant>.json
+    + beats[].cues[][][].wall: heavy_raise: this Heavy Laser-class goes for THE SEAWALL's wall before A-10s and ships.
+    + beats[].cues[][][].rise: heavy_raise: seconds it takes to come up out of the water (0: there at once).
+  data/sorties/<type>/variant.json
+    + hold.end.cues[][][].wall: heavy_raise: this Heavy Laser-class goes for THE SEAWALL's wall before A-10s and ships.
+    + hold.end.cues[][][].rise: heavy_raise: seconds it takes to come up out of the water (0: there at once).
+  data/easter_egg_tips.json
+    + (the file): Loading screen easter eggs
+
+Values changed in the game's data files (a mod with its own whole copy keeps the old ones)
+  data/bedroom_catalog.json
+    ~ equipment.weev.note: "Electric scooter for every pilot's escape pod. Deploy af... -> "Escape pod fleet for every pilot. Pick the scooter, Mr H...
+  data/sorties/seawall/sortie.json
+    ~ grades.C.director.tiers: [{"pool": 3, "count": 168, "destroyers": 2, "mix": {"tank... -> [{"pool": 3, "count": 168, "destroyers": 2, "mix": {"tank...
+    ~ grades.B.director.tiers: [{"pool": 3, "count": 168, "destroyers": 2, "mix": {"tank... -> [{"pool": 3, "count": 168, "destroyers": 2, "mix": {"tank...
+    ~ grades.A.director.tiers: [{"pool": 3, "count": 168, "destroyers": 2, "mix": {"tank... -> [{"pool": 3, "count": 168, "destroyers": 2, "mix": {"tank...
+    ~ grades.S.director.tiers: [{"pool": 3, "count": 168, "destroyers": 2, "mix": {"tank... -> [{"pool": 3, "count": 168, "destroyers": 2, "mix": {"tank...
+    ~ director.tiers: [{"pool": 3, "count": 140, "destroyers": 2, "mix": {"tank... -> [{"pool": 3, "count": 140, "destroyers": 2, "mix": {"tank...
+    ~ director.pace.surge.waves: 30 -> 40
+    ~ director.pace.surge.ramp: [2, 3, 6, 3, 3, 6, 3, 3, 6, 3] -> [2, 3, 6, 3, 3, 6, 3, 3, 6, 3, 3, 6, 3, 6, 3, 6, 3, 6, 3,...
+    ~ director.pace.surge.every_ramp: [30.0, 27.0, 25.0, 23.0, 22.0] -> [30.0, 27.0, 25.0, 23.0, 22.0, 22.0, 22.0, 22.0, 22.0, 22...
+  data/sorties/seawall/town_large.json
+    ~ beats.town_surge.cues: [[0.0, "convoy_call"], [0.0, "ow_hold", false], [0.0, "ow... -> [[0.0, "convoy_call"], [0.0, "ow_hold", false], [0.0, "ow...
+
+New files
+  + audio/sfx/evac_boing.res
+  + audio/sfx/evac_spray.res
+  + audio/sfx/evac_terminal.res
+  + data/easter_egg_tips.json
+
+
 0.8.1-alpha (since 0.8.0-alpha)
 -------------------------------
 What the game reads (MOD_REFERENCE.md)

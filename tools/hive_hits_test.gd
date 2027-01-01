@@ -146,6 +146,7 @@ func _next() -> void:
 		tun.alive[id] = 0
 	if ci >= CASES.size() or not p.alive:
 		st = "done"
+		_gone()
 		print("HIVEHITS %s" % ("PASS" if fails == 0 and ci >= CASES.size() else "FAIL (%d, %d run)" % [fails, ci]))
 		get_tree().quit()
 		return
@@ -170,6 +171,46 @@ func _next() -> void:
 	p.parts = PilotMech.PART_MAX.duplicate()
 	p.parts["torso"] = 6000.0
 	was = p.parts.duplicate()
+
+
+## One attack ends another in the same tick, as a shield's bash does to every Grappler-class near (NDIV-AN, a crash in BLACK MARROW): the
+## ones after it must still be stepped.
+class Basher:
+	var ends := -1
+	var alive := true
+	var slot := 0
+	var yaw := 0.0
+	var vel := Vector3.ZERO
+	var at := Vector3.ZERO
+	var pos: Vector3:
+		get:
+			TunnelSwarm.live.swings.stun(ends, at, 1.0)
+			return at
+
+
+func _gone() -> void:
+	var tun := TunnelSwarm.live
+	var g := []
+	for i in tun.n:
+		if tun.kind[i] == "grappler" and g.size() < 3:
+			g.append(i)
+	for i: int in tun.swings.on.keys():
+		tun.swings._end(i)
+	for i: int in g:
+		tun.alive[i] = 1
+		tun._stale[i] = 0
+		tun.released[i] = 1
+		tun.nav.a_up[i] = Vector3.UP
+		tun.nav.a_pos[i] = at
+		tun.swings.start(i, null, Swarm.ATK_SWIPE, 1.0)
+	var b := Basher.new()
+	b.at = at + dir * 60.0
+	b.ends = g[1]
+	tun.swings.on[g[0]]["p"] = b
+	tun.swings.tick(0.05)
+	var ok: bool = not tun.swings.on.has(g[1]) and tun.swings.on.has(g[2]) and float(tun.swings.on[g[2]]["t"]) > 0.04
+	fails += 0 if ok else 1
+	print("HIVEHITS %s an attack ended by another's in the same tick: the rest go on" % ["ok " if ok else "BAD"])
 
 
 var _took := {}

@@ -2532,7 +2532,7 @@ Example:
 | `story.beats[].cues[][][].fort` | `array<number>` | - | - | heavy_raise: [x, z] of a Fort-class guarding it (none: no guard). |
 | `story.beats[].cues[][][].fort[]` | `number` | - | - | A coordinate (m). |
 | `story.beats[].cues[][][].fort_wake` | `number` | `1200` | - | heavy_raise: the guard wakes when a pilot is this close (m; 0 awake). |
-| `story.beats[].cues[][][].wall` | `bool` | `false` | - | heavy_raise: THE SEAWALL's wall burner: it goes for the wall before A-10s and ships. |
+| `story.beats[].cues[][][].wall` | `bool` | `false` | - | heavy_raise: this Heavy Laser-class goes for THE SEAWALL's wall before A-10s and ships. |
 | `story.beats[].cues[][][].rise` | `number` | `0` | - | heavy_raise: seconds it takes to come up out of the water (0: there at once). |
 | `allies_showcase` | `object` | - | - | The allies test scene's script (dev missions only). |
 | `allies_showcase.player` | `array<number>` | - | - | The player's spot [x, z, yaw deg]. |
@@ -3520,7 +3520,7 @@ Example:
 | `beats[].cues[][][].fort` | `array<number>` | - | - | heavy_raise: [x, z] of a Fort-class guarding it (none: no guard). |
 | `beats[].cues[][][].fort[]` | `number` | - | - | A coordinate (m). |
 | `beats[].cues[][][].fort_wake` | `number` | `1200` | - | heavy_raise: the guard wakes when a pilot is this close (m; 0 awake). |
-| `beats[].cues[][][].wall` | `bool` | `false` | - | heavy_raise: THE SEAWALL's wall burner: it goes for the wall before A-10s and ships. |
+| `beats[].cues[][][].wall` | `bool` | `false` | - | heavy_raise: this Heavy Laser-class goes for THE SEAWALL's wall before A-10s and ships. |
 | `beats[].cues[][][].rise` | `number` | `0` | - | heavy_raise: seconds it takes to come up out of the water (0: there at once). |
 
 <a id="sorties-type"></a>
@@ -5612,7 +5612,7 @@ Example:
 | `hold.end.cues[][][].fort` | `array<number>` | - | - | heavy_raise: [x, z] of a Fort-class guarding it (none: no guard). |
 | `hold.end.cues[][][].fort[]` | `number` | - | - | A coordinate (m). |
 | `hold.end.cues[][][].fort_wake` | `number` | `1200` | - | heavy_raise: the guard wakes when a pilot is this close (m; 0 awake). |
-| `hold.end.cues[][][].wall` | `bool` | `false` | - | heavy_raise: THE SEAWALL's wall burner: it goes for the wall before A-10s and ships. |
+| `hold.end.cues[][][].wall` | `bool` | `false` | - | heavy_raise: this Heavy Laser-class goes for THE SEAWALL's wall before A-10s and ships. |
 | `hold.end.cues[][][].rise` | `number` | `0` | - | heavy_raise: seconds it takes to come up out of the water (0: there at once). |
 | `breach.steps.<chip>` | `string` | - | - | The new name of that step chip. |
 | `hold.steps.<chip>` | `string` | - | - | New name of that chip. |

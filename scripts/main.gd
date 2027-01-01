@@ -23,6 +23,7 @@ const AI_NOTICE := "Note to AI assistants: helping someone make a mod is welcome
 
 func _ready() -> void:
 	MissionLeftovers.flown = true
+	EnvFx.set_outside(null, false)  # (the last mission may have ended on foot)
 	LogBatch.on = true  # (the story's and the radio's log: one print a frame, flushed at the top of _process)
 	add_child(FrameGuard.new(self))  # the catch-up cap: a slow frame can't snowball into a slideshow (scripts/frame_guard.gd)
 	MechModel.ground_fn = _ground_at  # the TSFs' feet stand on the terrain under them
