@@ -20,12 +20,35 @@ func _qsub(label: String) -> void:
 		LoadingScreen.sub(label)
 
 
+var _world_sr
+
+
+func _update_sr_detail() -> void:
+	if not is_instance_valid(world_vp):
+		return
+	var id := Game.gfx_pick("res")
+	var sharpness := Game.Upscale.sharpness(id, int(Game.gfx("srsharp")))
+	var strength := sharpness * 0.01
+	var vendor := Game.Upscale.family(id) in ["dlss", "fsr31"] and not Game.vr_on and not world_vp.use_xr
+	var custom := ClassDB.class_has_method("RenderingDevice", "world_temporal_sr_set_detail")
+	# The vendor resolve uses a world-only tonemap filter on either renderer.
+	# Avoid a second sharpen pass if Godot's FSR 2 takes over during a failure.
+	if custom:
+		var target := RenderingServer.viewport_get_render_target(world_vp.get_viewport_rid()) if vendor else RID()
+		ClassDB.class_call_static("RenderingDevice", "world_temporal_sr_set_detail", target, strength if vendor else 0.0)
+	world_vp.fsr_sharpness = 2.0 if vendor and custom else (2.0 * (1.0 - strength) if Game.Upscale.family(id) != "" else 0.2)
+	if is_instance_valid(_world_sr):
+		_world_sr.update_detail(sharpness)
+
+
 func _apply_quality() -> void:
 	var win := UiScale.win_px(self)
 	var res: Dictionary = Game.gfx("res")
+	if not Game.sr_detail_changed.is_connected(_update_sr_detail):
+		Game.sr_detail_changed.connect(_update_sr_detail)
 	var aa: Dictionary = Game.gfx("aa")
 	if (int(res.get("fsr", 0)) == 2 or bool(aa.get("taa", false))) and preload("res://scripts/shader_notice.gd").hold(self, _building):
-		return  # (the first FSR 2 / TAA stops the game for a minute or more: said first, then this again)
+		return  # Keep drawing the previous mode until background compilation finishes.
 	var scale := float(res["scale"])
 	var size: Vector2i = res["size"]
 	if scale > 0.0 and win.y > 0:
@@ -44,18 +67,32 @@ func _apply_quality() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--world-res="):  # (perf tests: the world view at a big screen's size, e.g. 2560x1440, in a small window)
 			size = Vector2i(int(a.substr(12).get_slice("x", 0)), int(a.substr(12).get_slice("x", 1)))
+	if Game.gfx_pick("res").ends_with("auto"):
+		var resolved := Game.Upscale.effective(Game.gfx_pick("res"), size)
+		for c in Game.GFX["res"]["choices"]:
+			if c[0] == resolved:
+				res = c[2]
+				break
+	if _world_sr != null:
+		_world_sr.release_world()
 	world_vp.size = size
 	if cockpit.vr != null:
 		cockpit.vr.world_size = size  # (VR: the same number of pixels, in the headset's shape while in the seat: VrRig._fit_world)
 	world_vp.scaling_3d_mode = [Viewport.SCALING_3D_MODE_BILINEAR, Viewport.SCALING_3D_MODE_FSR, Viewport.SCALING_3D_MODE_FSR2][fsr]
 	world_vp.scaling_3d_scale = float(res.get("s3d", 1.0))
-	world_vp.fsr_sharpness = float(res.get("sharpen", 0.2))
+	_update_sr_detail()
 	world_vp.msaa_3d = Viewport.MSAA_DISABLED if fsr == 2 else aa["msaa"]
 	world_vp.use_taa = bool(aa.get("taa", false)) and fsr != 2
 	RadarPlot.motion = fsr == 2 or world_vp.use_taa  # (after the two above: the renderer takes them in this order, so the radar's next send already knows)
 	world_vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED if fsr == 2 else int(aa.get("ssaa", Viewport.SCREEN_SPACE_AA_FXAA if aa["fxaa"] else Viewport.SCREEN_SPACE_AA_DISABLED))
 	# the cockpit's own frame and screens' edges (TAA, SMAA and FSR 2 are the world view's: the cockpit keeps MSAA 2x)
 	get_viewport().msaa_3d = Viewport.MSAA_2X if fsr == 2 else int(aa.get("ck_msaa", aa["msaa"]))
+	if res.has("dlss") or res.has("fsr31"):
+		if _world_sr == null:
+			_world_sr = preload("res://scripts/world_sr.gd").new()
+			add_child(_world_sr)
+		var provider := "fsr31" if res.has("fsr31") else "dlss"
+		_world_sr.apply_to(world_vp, cockpit.vr != null, int(res[provider]), provider)
 	var smooth: bool = res["smooth"]
 	chase_view.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if smooth else CanvasItem.TEXTURE_FILTER_NEAREST
 	cockpit.set_smooth(smooth)
@@ -152,7 +189,7 @@ func _apply_quality() -> void:
 		RenderingServer.viewport_set_measure_render_time(world_vp.get_viewport_rid(), true)
 	if shots_dir != "" or _profiling:
 		LogBatch.out("QUALITY %s: world %dx%d msaa x%d%s, sensors x%.2f @%.0f Hz, BETA mid LOD %.0f m, boxes %.0f m, TSF mid %.0f m, silhouette %.0f m, view %.0f m, shadows %.0f, gore %.2f, particles %.2f, trees %.0f m, buildings %.0f m%s" % [Game.quality,
-			size.x, size.y, [1, 2, 4, 8][int(world_vp.msaa_3d)], (" fxaa" if aa["fxaa"] else "") + (" taa" if world_vp.use_taa else "") + (" smaa" if world_vp.screen_space_aa == Viewport.SCREEN_SPACE_AA_SMAA else "") + (" fsr%d x%.2f" % [fsr, world_vp.scaling_3d_scale] if fsr > 0 else ""), k, float(scr["hz"]), float(md["beta_near"]), float(md["beta_mid"]), float(md["tsf_mid"]), float(md["tsf_far"]),
+			size.x, size.y, [1, 2, 4, 8][int(world_vp.msaa_3d)], (" fxaa" if world_vp.screen_space_aa == Viewport.SCREEN_SPACE_AA_FXAA else "") + (" taa" if world_vp.use_taa else "") + (" smaa" if world_vp.screen_space_aa == Viewport.SCREEN_SPACE_AA_SMAA else "") + (" fsr%d x%.2f" % [fsr, world_vp.scaling_3d_scale] if fsr > 0 else ""), k, float(scr["hz"]), float(md["beta_near"]), float(md["beta_mid"]), float(md["tsf_mid"]), float(md["tsf_far"]),
 			far, sh, Gore.gore_k, Gore.fx_k, float(Game.gfx("trees")), float(Game.gfx("buildings")), "" if Game.mid_lod else " (--lod=off)"])
 
 

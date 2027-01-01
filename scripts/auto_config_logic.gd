@@ -161,9 +161,9 @@ static func world_size(res: String, win: Vector2i) -> Vector2:
 		return Vector2(640, 360)
 	if res == "retro" or win.y <= 0:
 		return Vector2(854, 480)
-	if res.begins_with("fsr"):  # (FSR 1 / FSR 2: drawn at a share of the window inside, upscaled to it; never picked by the auto-configure)
-		var s := 2.0 / 3.0
-		return Vector2(roundi(win.x * s), roundi(win.y * s))
+	if res.begins_with("fsr") or res.begins_with("dlss"):  # Manual only. DLSS may refine these estimates for the actual GPU.
+		var s := preload("res://scripts/upscale_options.gd").scale_for(res, win)
+		return (Vector2(win) * s).floor().max(Vector2.ONE)  # Forward+ truncates the internal size
 	var h := clampi(roundi(win.y * float({"medium": 0.5, "sharp": 2.0 / 3.0}.get(res, 1.0))), mini(600 if res == "medium" else 720, win.y), win.y)
 	return Vector2(roundi(h * float(win.x) / win.y), h)
 
@@ -186,8 +186,10 @@ static func ref_cost(sel: Dictionary, env: Dictionary) -> Vector2:
 		if k == "screens" and String(sel.get("cockpitview", "new")) != "classic":
 			continue
 		f += float((EXTRA[k] as Dictionary).get(String(sel.get(k, "")), 0.0))
-	var mp := pixels(String(sel.get("res", "retro")), win)
-	var px := mp * float(AA_K.get(String(sel.get("aa", "off")), 1.0)) * PX_MS
+	var res := String(sel.get("res", "retro"))
+	var mp := pixels(res, win)
+	var aa := "off" if res.begins_with("fsr2") or res.begins_with("fsr31") or res.begins_with("dlss") else String(sel.get("aa", "off"))
+	var px := mp * float(AA_K.get(aa, 1.0)) * PX_MS
 	for k in PX_OFF:
 		if String(sel.get(k, "on")) == "off" or (k == "sky" and String(sel.get("skyfx", "")) == "low"):
 			px -= mp * float(PX_OFF[k])

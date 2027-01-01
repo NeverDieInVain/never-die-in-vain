@@ -112,6 +112,7 @@ func _ready() -> void:
 	# mission runs meanwhile (disabled, the multiplayer unpolled: restored at the end of _ready). Tests
 	# and headless runs: no screen, the steps return at once and _ready runs straight through.
 	LoadingScreen.start_build()
+	preload("res://scripts/shader_notice.gd").mission_started(self)
 	_bc_hits0 = BuildCache.hits
 	_bc_misses0 = BuildCache.misses
 	_loading = LoadingScreen.begin(String(mission_data.get("name", LoadingScreen.mission_title(Game.mission_id))))
@@ -750,6 +751,10 @@ func _ready() -> void:
 	if DebugScenes.current != "":
 		DebugScenes.attach(self)  # the debug scene's player state, wing, BETA and triggers
 	preload("res://scripts/frame_marks.gd").begin(self, hud, story)  # (a freeze's report names the node after the HUD it stopped in)
+	# Keep drawing the loading screen and servicing the link while cold
+	# motion shaders finish. Warm starts and non-temporal modes skip this.
+	while LoadingScreen.active() and preload("res://scripts/shader_notice.gd").preparing(self):
+		await LoadingScreen.idle()
 	LoadingScreen.finish()  # (the LOAD line; the screen fades once the mission has drawn a few frames)
 	_building = false
 	MeshLod.save_disk()  # (the LODs this load made, kept for the next session: written on a worker thread)

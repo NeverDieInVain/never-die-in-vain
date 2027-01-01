@@ -3450,6 +3450,7 @@ msgstr ""
 #. interface
 #: scripts/bug_note.gd
 #: scripts/stat_chart.gd
+#: scripts/upscale_options.gd
 msgid "PERFORMANCE"
 msgstr ""
 
@@ -20635,7 +20636,7 @@ msgstr ""
 #. interface
 #: scripts/fps_counter.gd
 #, c-format
-msgid "%d FPS  %.1f ms  (worst %.1f)"
+msgid "%s  %.1f ms  (worst %.1f)"
 msgstr ""
 
 #. interface
@@ -20653,7 +20654,16 @@ msgstr ""
 #, c-format
 msgid ""
 "\n"
-"GRAPHICS %s"
+"GRAPHICS %s  /  %s"
+msgstr ""
+
+#. interface
+#. Part of a longer text: joined to other words in the game.
+#: scripts/fps_counter.gd
+#, c-format
+msgid ""
+"\n"
+"SR  %s    FG  OFF"
 msgstr ""
 
 #. interface
@@ -20980,7 +20990,7 @@ msgstr ""
 
 #. interface
 #: scripts/game.gd
-msgid "The world view's resolution: the biggest GPU cost. The pixel modes keep the hard-pixel retro look. FSR 2 QUALITY: drawn at 2/3 and rebuilt to the window's size over several frames: steady thin lines, does its own anti-aliasing (ANTI-ALIASING set aside), but trails and grain on moving BETA and no faster than FULL WINDOW here (the upscale costs about what it saves). FSR 1: drawn at 2/3 and sharpened up to the window: SHARP's cost, crisper, edges a little harder."
+msgid "Resolution of the world without upscaling. To use an upscaler, choose one in the right column and set its quality there. The cockpit and HUD keep their detail."
 msgstr ""
 
 #. interface
@@ -21025,6 +21035,107 @@ msgstr ""
 
 #. interface
 #: scripts/game.gd
+msgid "FSR 2 BALANCED (59%)"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "FSR 2 PERFORMANCE (1/2)"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+#: scripts/world_sr.gd
+msgid "FSR 2 NATIVE AA"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "DLSS ULTRA QUALITY (75%)"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+#: scripts/world_sr.gd
+msgid "DLSS QUALITY"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+#: scripts/world_sr.gd
+msgid "DLSS BALANCED"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+#: scripts/world_sr.gd
+msgid "DLSS PERFORMANCE"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "DLAA (NATIVE)"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+#: scripts/world_sr.gd
+msgid "FSR 3.1 QUALITY"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+#: scripts/world_sr.gd
+msgid "FSR 3.1 BALANCED"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+#: scripts/world_sr.gd
+msgid "FSR 3.1 PERFORMANCE"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+#: scripts/world_sr.gd
+msgid "FSR 2 ULTRA PERFORMANCE"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "FSR 2 AUTO"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+#: scripts/world_sr.gd
+msgid "FSR 3.1 ULTRA PERFORMANCE"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "FSR 3.1 AUTO"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+#: scripts/world_sr.gd
+msgid "DLSS ULTRA PERFORMANCE"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "DLSS AUTO"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+#: scripts/world_sr.gd
+msgid "FSR 3.1 NATIVE AA"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
 msgid "Smooths jagged edges. MSAA costs GPU (4x the most) and only smooths the edges of shapes; FXAA is nearly free but softer; SMAA is nearly free and sharper than FXAA; MSAA 2X + SMAA (SHARP's): MSAA on the shapes' edges, SMAA on what it misses (wires, thin rails), at next to no extra cost. TAA blends over several frames: steady when still, but soft, and the BETA smear when they or you move fast. The cockpit keeps MSAA 2x with SMAA and TAA."
 msgstr ""
 
@@ -21055,6 +21166,7 @@ msgstr ""
 
 #. interface
 #: scripts/game.gd
+#: scripts/shader_notice.gd
 msgid "TAA"
 msgstr ""
 
@@ -21742,7 +21854,7 @@ msgstr ""
 
 #. interface
 #: scripts/game.gd
-msgid "A corner readout: FPS and frame time; DETAILED adds the CPU / GPU breakdown. In the base, F11 turns it on / off."
+msgid "FPS counts original game frames. With frame generation, FG shows total frames presented per second, including generated frames. A dash means no fresh measurement. DETAILED adds CPU, GPU and graphics data. In the base, F11 toggles the counter."
 msgstr ""
 
 #. interface
@@ -21804,6 +21916,105 @@ msgstr ""
 #. interface
 #: scripts/game.gd
 msgid "SEPARATE"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "SHARPNESS"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "Adjust world detail in 5% steps. High settings may produce halos on wires and moving targets. The cockpit and HUD stay untouched."
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+#: scripts/key_binds_page.gd
+#: scripts/loadout_editor.gd
+msgid "DEFAULT"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "DLSS MODEL"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "Auto follows the runtime. Try K on RTX 20 or 30. DLSS 4.5 presets M (Performance) and L (Ultra Performance) can cost more on these GPUs. Driver overrides may apply."
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "PRESET K"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "PRESET J"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "PRESET M"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "PRESET L"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "NVIDIA REFLEX"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "Reduce latency with DLSS on DirectX 12 or Vulkan. Boost may increase power use. DLSS Frame Generation requires at least ON. XeSS uses XeLL instead."
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+#: scripts/world_sr.gd
+msgid "ON + BOOST"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "FRAME GEN MODEL"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "Choose a frame generation model independently of the upscaler. The display may pause briefly during a switch."
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+#: scripts/upscale_options.gd
+msgid "NVIDIA DLSS"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "Intel XeSS"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "AMD FSR 3.1"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "FRAME GENERATION"
+msgstr ""
+
+#. interface
+#: scripts/game.gd
+msgid "OFF or a supported multiplier. VSync turns off temporarily and returns when disabled. Frame generation pauses outside gameplay. No VR."
 msgstr ""
 
 #. interface
@@ -22012,6 +22223,21 @@ msgstr ""
 
 #. interface
 #: scripts/gfx_options.gd
+msgid "UPSCALER"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "QUALITY MODE"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "INPUT > OUTPUT"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
 msgid "// GRAPHICS"
 msgstr ""
 
@@ -22043,6 +22269,11 @@ msgstr ""
 
 #. interface
 #: scripts/gfx_options.gd
+msgid "SUPER RESOLUTION  (world view)"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
 msgid "LOOK & STYLE"
 msgstr ""
 
@@ -22067,8 +22298,222 @@ msgstr ""
 
 #. interface
 #: scripts/gfx_options.gd
+msgid "RESTART"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "XeLL WITH FG"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+#: scripts/research.gd
+#: scripts/upscale_options.gd
+msgid "UNAVAILABLE"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "NO VR"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "USE DX12"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "SWITCHING"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "SAVE FAILED"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "RETRY FG"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "OFF WITH FG"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "BY UPSCALER"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "FSR 1"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+#: scripts/shader_notice.gd
+msgid "FSR 2"
+msgstr ""
+
+#. interface
+#. Part of a longer text: joined to other words in the game.
+#: scripts/gfx_options.gd
+msgid " (SAVED)"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+#, c-format
+msgid "AUTO (%s)"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "ON WITH FG"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "TRY XeSS / FSR"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
 #, c-format
 msgid "%s: %s. Click a preset, or use left / right. It sets the GPU and CPU options on the left (not the models, the motion effects or RENDER THREAD); change any of them and it reads CUSTOM."
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "Could not save the graphics choice. Check write access to the settings and the game folder."
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+#, c-format
+msgid "Frame generation turns VSync off temporarily. Switch it off to restore the saved setting (%s)."
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+#, c-format
+msgid "The upscaler handles anti-aliasing in the world. The cockpit uses MSAA 2x. Choose OFF to use your saved setting (%s)."
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "ULTRA QUALITY   NDIV renders at 75% of each output dimension with DLSS Quality. More detail and GPU work than Quality. DLAA uses the full resolution."
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "QUALITY MODE   Changes the input resolution. AUTO chooses by output size. DLAA and NATIVE AA use full resolution. The ~ marks an estimate until the first matching frame."
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "UPSCALER   Select FSR 3.1 or DLSS (RTX), then choose quality, sharpness and frame generation. The built-in FSR 2 path is retained for fallback."
+msgstr ""
+
+#. interface
+#. Part of a longer text: joined to other words in the game.
+#: scripts/gfx_options.gd
+msgid "  Restart to change the renderer."
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "SR DLL"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "DLSS Frame Generation needs DLSS or DLAA and Reflex. RTX 40 supports 2x. RTX 50 may also offer 3x and 4x."
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "XeSS uses XeLL. On Vulkan it shares GPU buffers with DirectX 12 for presentation. Use 2x on non-Intel GPUs."
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "FSR 3.1 adds one frame on compatible GPUs. Pair with DLSS or FSR 3.1 on Vulkan or DX12. Reflex is unavailable with this model."
+msgstr ""
+
+#. interface
+#. Part of a longer text: joined to other words in the game.
+#: scripts/gfx_options.gd
+msgid "Select DIRECTX 12 under RENDERER for this model. "
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "The driver or runtime did not enable frame generation. Check NDIV SR device in godot.log."
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "Frame generation stopped. Your VSync preference was restored. Turn frame generation off and on to retry."
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "Enable Hardware-accelerated GPU scheduling in Windows Graphics settings, then restart Windows."
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "Could not save the next launch choice. Check that the game folder is writable."
+msgstr ""
+
+#. interface
+#. Part of a longer text: joined to other words in the game.
+#: scripts/gfx_options.gd
+msgid "Switching the presentation method. The display may pause briefly. "
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "Restart to apply this model. "
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "Select 2x and restart to use this model. "
+msgstr ""
+
+#. interface
+#. Part of a longer text: joined to other words in the game.
+#: scripts/gfx_options.gd
+msgid "This runtime supports "
+msgstr ""
+
+#. interface
+#. Part of a longer text: joined to other words in the game.
+#: scripts/gfx_options.gd
+msgid ". Clear the saved choice, then select a supported multiplier."
+msgstr ""
+
+#. interface
+#. Part of a longer text: joined to other words in the game.
+#: scripts/gfx_options.gd
+#, c-format
+msgid "  Saved VSync: %s."
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "FG DLL"
+msgstr ""
+
+#. interface
+#: scripts/gfx_options.gd
+msgid "Streamline"
 msgstr ""
 
 #. interface
@@ -26815,12 +27260,6 @@ msgstr ""
 #. interface
 #: scripts/key_binds_page.gd
 msgid "MOUSE SENSITIVITY"
-msgstr ""
-
-#. interface
-#: scripts/key_binds_page.gd
-#: scripts/loadout_editor.gd
-msgid "DEFAULT"
 msgstr ""
 
 #. interface
@@ -32316,6 +32755,12 @@ msgstr ""
 #. Part of a longer text: joined to other words in the game.
 #: scripts/menu.gd
 msgid "REJECTED "
+msgstr ""
+
+#. interface
+#: scripts/menu.gd
+#, c-format
+msgid "Preparing motion shaders   %d%%"
 msgstr ""
 
 #. interface
@@ -39943,11 +40388,6 @@ msgid "RESEARCHED"
 msgstr ""
 
 #. interface
-#: scripts/research.gd
-msgid "UNAVAILABLE"
-msgstr ""
-
-#. interface
 #. Part of a longer text: joined to other words in the game.
 #: scripts/research.gd
 msgid "NOT ENOUGH "
@@ -42130,10 +42570,29 @@ msgstr ""
 
 #. interface
 #: scripts/shader_notice.gd
+#: scripts/upscale_options.gd
+#: scripts/world_sr.gd
+msgid "DLAA"
+msgstr ""
+
+#. interface
+#: scripts/shader_notice.gd
+#: scripts/upscale_options.gd
+msgid "DLSS"
+msgstr ""
+
+#. interface
+#: scripts/shader_notice.gd
+#: scripts/upscale_options.gd
+msgid "FSR 3.1"
+msgstr ""
+
+#. interface
+#: scripts/shader_notice.gd
+#, c-format
 msgid ""
-"PREPARING GRAPHICS FOR FSR 2 / TAA\n"
-"The game can stop for a few minutes here, longer on a slow PC. It hasn't crashed: please don't close it.\n"
-"This only happens the first time."
+"PREPARING MOTION SHADERS FOR %s%s\n"
+"The first use may take a moment. Compiled shaders are cached for later missions."
 msgstr ""
 
 #. interface
@@ -47138,6 +47597,95 @@ msgid "UPDATE OUT: %s, on itch.io"
 msgstr ""
 
 #. interface
+#: scripts/upscale_options.gd
+msgid "QUALITY"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+msgid "BALANCED"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+msgid "ULTRA PERFORMANCE"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+msgid "NATIVE AA"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+msgid "SHARPENED 67%"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+msgid "ULTRA QUALITY 75%"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+msgid "SELECT UPSCALER"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+msgid "SELECT DLSS"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+msgid "USE DX12 OR VULKAN"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+#, c-format
+msgid "%d FPS"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+#, c-format
+msgid "FG: --  FPS: %d"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+#, c-format
+msgid "FG: %d  FPS: %d"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+#, c-format
+msgid "UP TO %dx"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+msgid "ENABLE HAGS"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+msgid "UPDATE DRIVER"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+msgid "GPU UNSUPPORTED"
+msgstr ""
+
+#. interface
+#: scripts/upscale_options.gd
+msgid "CHECK RUNTIME"
+msgstr ""
+
+#. interface
 #: scripts/voxel_tunnels.gd
 msgid "HVS2"
 msgstr ""
@@ -47898,6 +48446,174 @@ msgstr ""
 #. interface
 #: scripts/wood_targets.gd
 msgid "SIM"
+msgstr ""
+
+#. interface
+#: scripts/world_fg.gd
+msgid "GPU or runtime unavailable"
+msgstr ""
+
+#. interface
+#. Part of a longer text: joined to other words in the game.
+#: scripts/world_fg.gd
+msgid "FG OFF   /   "
+msgstr ""
+
+#. interface
+#: scripts/world_fg.gd
+msgid "VSync still enabled"
+msgstr ""
+
+#. interface
+#: scripts/world_fg.gd
+msgid "use NEW cockpit view or LORE layout"
+msgstr ""
+
+#. interface
+#: scripts/world_fg.gd
+msgid "FG   /   checking presented frames"
+msgstr ""
+
+#. interface
+#: scripts/world_fg.gd
+#, c-format
+msgid "FG %dx   /   UI recomposed"
+msgstr ""
+
+#. interface
+#: scripts/world_fg.gd
+#, c-format
+msgid "FG %dx requested   /   %d presented"
+msgstr ""
+
+#. interface
+#: scripts/world_fg.gd
+#, c-format
+msgid "FG  %dx requested"
+msgstr ""
+
+#. interface
+#: scripts/world_fg.gd
+#, c-format
+msgid "FG  OFF (%s, %dx requested)"
+msgstr ""
+
+#. interface
+#: scripts/world_fg.gd
+msgid "DXGI"
+msgstr ""
+
+#. interface
+#: scripts/world_fg.gd
+msgid "SDK"
+msgstr ""
+
+#. interface
+#: scripts/world_fg.gd
+msgid "VK>DX12"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+msgid "DLSS ULTRA QUALITY 75%"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+msgid "FSR 2 QUALITY"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+msgid "FSR 2 BALANCED"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+msgid "FSR 2 PERFORMANCE"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+msgid "FSR 2 (75%)"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+msgid "VR or missing world viewport"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+msgid "requires Forward+"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+msgid "requires the NDIV D3D12 template"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+msgid "Vulkan extension unavailable"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+msgid "incompatible Vulkan extension"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+#, c-format
+msgid "Vulkan %s unavailable on this GPU or runtime"
+msgstr ""
+
+#. interface
+#. Part of a longer text: joined to other words in the game.
+#: scripts/world_sr.gd
+msgid "    FG  OFF"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+#, c-format
+msgid "SR  %s  /  %s    FG  OFF"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+#, c-format
+msgid "SR  %s    %s    sharp %d%%"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+msgid "FG  OFF"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+msgid "AUTO OFF"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+msgid "FG  switching"
+msgstr ""
+
+#. interface
+#: scripts/world_sr.gd
+msgid "FG  OFF / restart"
+msgstr ""
+
+#. interface
+#. Part of a longer text: joined to other words in the game.
+#: scripts/world_sr.gd
+#, c-format
+msgid ""
+"\n"
+"%s %s    VSync  %s    %s"
 msgstr ""
 
 #. interface

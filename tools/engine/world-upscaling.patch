@@ -1,0 +1,2242 @@
+diff --git a/drivers/d3d12/SCsub b/drivers/d3d12/SCsub
+index db2e9f8bd7c4b53c2b9677e0d7713cf12ae0903f..207d79f82634ba3ea21a7e276cb28fd06eaad5a4 100644
+--- a/drivers/d3d12/SCsub
++++ b/drivers/d3d12/SCsub
+@@ -16,6 +16,10 @@ req_version_minor = 3
+
+ Import("env")
+ env_d3d12_rdd = env.Clone()
++ffx_root = os.environ.get("NDIV_FFX_SDK")
++if not ffx_root or not os.path.isfile(os.path.join(ffx_root, "upscalers/include/ffx_upscale.h")):
++    raise RuntimeError("The NDIV D3D12 upscaling build requires NDIV_FFX_SDK=.../Kits/FidelityFX (SDK 2.4.0)")
++env_d3d12_rdd.Append(CPPPATH=[ffx_root])
+
+ # Agility SDK.
+ if env["agility_sdk_path"] != "" and os.path.exists(env["agility_sdk_path"]):
+diff --git a/drivers/d3d12/rendering_device_driver_d3d12.cpp b/drivers/d3d12/rendering_device_driver_d3d12.cpp
+index 1a299f6f9509ee88ec9fc7a62a261c9debcf06f8..39c34cd5a89b14977d83d92ffdc265cc07ca40f5 100644
+--- a/drivers/d3d12/rendering_device_driver_d3d12.cpp
++++ b/drivers/d3d12/rendering_device_driver_d3d12.cpp
+@@ -29,6 +29,7 @@
+ /**************************************************************************/
+
+ #include "rendering_device_driver_d3d12.h"
++#include "drivers/d3d12/world_present.h"
+
+ #include "core/config/engine.h"
+ #include "core/config/project_settings.h"
+@@ -552,7 +553,33 @@ static const D3D12_RESOURCE_DIMENSION RD_TEXTURE_TYPE_TO_D3D12_RESOURCE_DIMENSIO
+ 	D3D12_RESOURCE_DIMENSION_TEXTURE2D,
+ };
+
+-void RenderingDeviceDriverD3D12::_resource_transition_batch(CommandBufferInfo *p_command_buffer, ResourceInfo *p_resource, uint32_t p_subresource, uint32_t p_num_planes, D3D12_RESOURCE_STATES p_new_state) {
++// In the legacy path the graph still schedules dependencies, but the
++// driver transitions textures when it binds them. These callbacks bind
++// through external SDKs, so use the very same per-view state tracker here.
++// The SDKs receive exact entry states and return the resources to those
++// states. Include every plane of the tracked depth/stencil surface.
++void RenderingDeviceDriverD3D12::world_prepare_textures(CommandBufferID p_cmd, const TextureID (&p_textures)[4], bool p_for_present) {
++	if (barrier_capabilities.enhanced_barriers_supported) {
++		return;
++	}
++	CommandBufferInfo *cmd = reinterpret_cast<CommandBufferInfo *>(p_cmd.id);
++	_resource_transitions_flush(cmd);
++	for (int i = 0; i < 4; ++i) {
++		TextureInfo *tex = reinterpret_cast<TextureInfo *>(p_textures[i].id);
++		const uint32_t planes = (tex->desc.Flags & D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL) ? format_get_plane_count(tex->format) : 1;
++		const D3D12_RESOURCE_STATES state = p_for_present ? D3D12_RESOURCE_STATE_COPY_SOURCE :
++				(i == 3 ? D3D12_RESOURCE_STATE_UNORDERED_ACCESS : D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
++		for (uint32_t layer = 0; layer < tex->layers; ++layer) {
++			for (uint32_t mip = 0; mip < tex->mipmaps; ++mip) {
++				const uint32_t index = D3D12CalcSubresource(tex->base_mip + mip, tex->base_layer + layer, 0, tex->desc.MipLevels, tex->desc.ArraySize());
++				_resource_transition_batch(cmd, tex, index, planes, state, true);
++			}
++		}
++	}
++	_resource_transitions_flush(cmd);
++}
++
++void RenderingDeviceDriverD3D12::_resource_transition_batch(CommandBufferInfo *p_command_buffer, ResourceInfo *p_resource, uint32_t p_subresource, uint32_t p_num_planes, D3D12_RESOURCE_STATES p_new_state, bool p_exact) {
+ 	DEV_ASSERT(p_subresource != UINT32_MAX); // We don't support an "all-resources" command here.
+
+ 	ResourceInfo::States *res_states = p_resource->states_ptr;
+@@ -561,7 +588,7 @@ void RenderingDeviceDriverD3D12::_resource_transition_batch(CommandBufferInfo *p
+ 	// Transitions can be considered redundant if the current state has all the bits of the new state.
+ 	// This check does not apply to the common state however, which must resort to checking if the state is the same (0).
+ 	bool any_state_is_common = *curr_state == D3D12_RESOURCE_STATE_COMMON || p_new_state == D3D12_RESOURCE_STATE_COMMON;
+-	bool redundant_transition = any_state_is_common ? *curr_state == p_new_state : ((*curr_state) & p_new_state) == p_new_state;
++	bool redundant_transition = (p_exact || any_state_is_common) ? *curr_state == p_new_state : ((*curr_state) & p_new_state) == p_new_state;
+ 	if (redundant_transition) {
+ 		bool just_written = *curr_state == D3D12_RESOURCE_STATE_UNORDERED_ACCESS;
+ 		bool needs_uav_barrier = just_written && res_states->last_batch_with_uav_barrier != p_command_buffer->res_barriers_batch;
+@@ -2614,7 +2641,9 @@ Error RenderingDeviceDriverD3D12::command_queue_execute_and_present(CommandQueue
+ 	bool any_present_failed = false;
+ 	for (uint32_t i = 0; i < p_swap_chains.size(); i++) {
+ 		SwapChain *swap_chain = (SwapChain *)(p_swap_chains[i].id);
++		WorldPresent::begin_present(swap_chain, swap_chain->sync_interval);
+ 		res = swap_chain->d3d_swap_chain->Present(swap_chain->sync_interval, swap_chain->present_flags);
++		WorldPresent::end_present(swap_chain, int32_t(res), swap_chain->d3d_swap_chain.Get());
+ 		if (!SUCCEEDED(res)) {
+ 			_note_device_lost("showing the picture");
+ 			print_verbose(vformat("D3D12: Presenting swapchain failed with error 0x%08ux.", (uint64_t)res));
+@@ -2780,6 +2809,7 @@ void RenderingDeviceDriverD3D12::command_buffer_execute_secondary(CommandBufferI
+ /********************/
+
+ void RenderingDeviceDriverD3D12::_swap_chain_release(SwapChain *p_swap_chain) {
++	WorldPresent::suspend(p_swap_chain, true);
+ 	_swap_chain_release_buffers(p_swap_chain);
+
+ 	if (p_swap_chain->render_pass.id != 0) {
+@@ -2788,6 +2818,7 @@ void RenderingDeviceDriverD3D12::_swap_chain_release(SwapChain *p_swap_chain) {
+ 	}
+
+ 	p_swap_chain->d3d_swap_chain.Reset();
++	WorldPresent::released(p_swap_chain);
+ }
+
+ void RenderingDeviceDriverD3D12::_swap_chain_release_buffers(SwapChain *p_swap_chain) {
+@@ -2853,6 +2884,7 @@ Error RenderingDeviceDriverD3D12::swap_chain_resize(CommandQueueID p_cmd_queue,
+ 	CommandQueueInfo *command_queue = (CommandQueueInfo *)(p_cmd_queue.id);
+ 	SwapChain *swap_chain = (SwapChain *)(p_swap_chain.id);
+ 	RenderingContextDriverD3D12::Surface *surface = (RenderingContextDriverD3D12::Surface *)(swap_chain->surface);
++	WorldPresent::suspend(swap_chain, false);
+ 	if (surface->width == 0 || surface->height == 0) {
+ 		// Very likely the window is minimized, don't create a swap chain.
+ 		return ERR_SKIP;
+@@ -2887,10 +2919,27 @@ Error RenderingDeviceDriverD3D12::swap_chain_resize(CommandQueueID p_cmd_queue,
+ 	RDD::DataFormat new_data_format;
+ 	RDD::ColorSpace new_color_space;
+ 	_determine_swap_chain_format(swap_chain, new_data_format, new_color_space);
++	// RenderingDevice flushes all frames for a requested resize. Replace
++	// the primary DXGI owner here, never inside Present or a UI callback.
++	if (WorldPresent::change_due(swap_chain) && swap_chain->d3d_swap_chain) {
++		_swap_chain_release(swap_chain);
++	}
++	if (!D3D12Hooks::get_singleton()) {
++		WorldPresent::adopt(device.Get(), swap_chain);
++	}
++	const bool cross_fg = !D3D12Hooks::get_singleton() && WorldPresent::alternate() && new_data_format == DATA_FORMAT_R8G8B8A8_UNORM;
++	// Keep the proxy alive when only VSync changes. The creation flag allows
++	// tearing, but tearing is requested only by an unsynchronized Present.
++	if (cross_fg && is_tearing_supported) {
++		creation_flags |= DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING;
++	}
+
+ 	if (swap_chain->d3d_swap_chain != nullptr && (creation_flags != swap_chain->creation_flags || new_data_format != swap_chain->data_format)) {
+ 		// The swap chain must be recreated if the creation flags or data format are different.
+ 		_swap_chain_release(swap_chain);
++		if (!D3D12Hooks::get_singleton()) {
++			WorldPresent::adopt(device.Get(), swap_chain);
++		}
+ 	}
+
+ 	swap_chain->data_format = new_data_format;
+@@ -2924,6 +2973,14 @@ Error RenderingDeviceDriverD3D12::swap_chain_resize(CommandQueueID p_cmd_queue,
+ 		swap_chain_desc.SampleDesc.Count = 1;
+ 		swap_chain_desc.Flags = creation_flags;
+ 		swap_chain_desc.Scaling = DXGI_SCALING_STRETCH;
++#ifndef TOOLS_ENABLED
++		// Pair with _ndiv_surface_size on Windows. A padded borderless HWND
++		// must never stretch the last visible texels into the clipped strip.
++		// Set scaling at creation so ResizeBuffers also handles mode changes.
++		if (!OS::get_singleton()->is_layered_allowed() && swap_chain->surface == context_driver->surface_get_from_window(DisplayServerEnums::MAIN_WINDOW_ID)) {
++			swap_chain_desc.Scaling = DXGI_SCALING_NONE;
++		}
++#endif
+ 		if (create_for_composition) {
+ 			swap_chain_desc.AlphaMode = DXGI_ALPHA_MODE_PREMULTIPLIED;
+ 			has_comp_alpha[(uint64_t)p_cmd_queue.id] = true;
+@@ -2946,7 +3003,21 @@ Error RenderingDeviceDriverD3D12::swap_chain_resize(CommandQueueID p_cmd_queue,
+ 				res = context_driver->dxgi_factory_get()->CreateSwapChainForHwnd(command_queue->d3d_queue.Get(), surface->hwnd, &swap_chain_desc, nullptr, nullptr, swap_chain_1.GetAddressOf());
+ 			}
+ 		} else {
+-			res = context_driver->dxgi_factory_get()->CreateSwapChainForHwnd(command_queue->d3d_queue.Get(), surface->hwnd, &swap_chain_desc, nullptr, nullptr, swap_chain_1.GetAddressOf());
++			DXGI_ADAPTER_DESC desc{};
++			IDXGIFactory2 *factory = nullptr;
++			if (cross_fg) {
++				void *proxy = WorldPresent::create_swap(device.Get(), swap_chain, command_queue->d3d_queue.Get(), context_driver->dxgi_factory_get(), surface->hwnd, &swap_chain_desc);
++				swap_chain_1.Attach(static_cast<IDXGISwapChain1 *>(proxy));
++				res = proxy ? S_OK : E_FAIL;
++			} else if (!D3D12Hooks::get_singleton() && !WorldPresent::alternate() && SUCCEEDED(adapter->GetDesc(&desc)) && desc.VendorId == 0x10de) {
++				factory = static_cast<IDXGIFactory2 *>(WorldPresent::factory(device.Get(), swap_chain));
++			}
++			if (factory) {
++				res = factory->CreateSwapChainForHwnd(command_queue->d3d_queue.Get(), surface->hwnd, &swap_chain_desc, nullptr, nullptr, swap_chain_1.GetAddressOf());
++			}
++			if ((!factory && !swap_chain_1) || FAILED(res)) {
++				res = context_driver->dxgi_factory_get()->CreateSwapChainForHwnd(command_queue->d3d_queue.Get(), surface->hwnd, &swap_chain_desc, nullptr, nullptr, swap_chain_1.ReleaseAndGetAddressOf());
++			}
+ 		}
+
+ 		if (!SUCCEEDED(res)) {
+@@ -2956,6 +3027,7 @@ Error RenderingDeviceDriverD3D12::swap_chain_resize(CommandQueueID p_cmd_queue,
+
+ 		swap_chain_1.As(&swap_chain->d3d_swap_chain);
+ 		ERR_FAIL_NULL_V(swap_chain->d3d_swap_chain, ERR_CANT_CREATE);
++		WorldPresent::bind(swap_chain, swap_chain->d3d_swap_chain.Get(), surface->hwnd);
+
+ 		res = context_driver->dxgi_factory_get()->MakeWindowAssociation(surface->hwnd, DXGI_MWA_NO_ALT_ENTER | DXGI_MWA_NO_WINDOW_CHANGES);
+ 		ERR_FAIL_COND_V(!SUCCEEDED(res), ERR_CANT_CREATE);
+@@ -3061,7 +3133,7 @@ RDD::FramebufferID RenderingDeviceDriverD3D12::swap_chain_acquire_framebuffer(Co
+ 	DEV_ASSERT(p_swap_chain.id != 0);
+
+ 	const SwapChain *swap_chain = (const SwapChain *)(p_swap_chain.id);
+-	if (context_driver->surface_get_needs_resize(swap_chain->surface)) {
++	if (context_driver->surface_get_needs_resize(swap_chain->surface) || WorldPresent::change_due(swap_chain)) {
+ 		r_resize_required = true;
+ 		return FramebufferID();
+ 	}
+@@ -6113,6 +6185,7 @@ RenderingDeviceDriverD3D12::RenderingDeviceDriverD3D12(RenderingContextDriverD3D
+ }
+
+ RenderingDeviceDriverD3D12::~RenderingDeviceDriverD3D12() {
++	WorldPresent::shutdown(device.Get());
+ 	for (BufferPage *page : buffer_pages) {
+ 		page->block->Clear(); // Whatever leaked.
+ 		memdelete(page);
+@@ -6392,6 +6465,13 @@ Error RenderingDeviceDriverD3D12::_check_capabilities() {
+ 		format_capabilities.relaxed_casting_supported = options12.RelaxedFormatCastingSupported;
+ 		barrier_capabilities.enhanced_barriers_supported = options12.EnhancedBarriersSupported;
+ 	}
++#ifndef TOOLS_ENABLED
++	// Exercise the legacy path in a QA run on a recent driver.
++	if (OS::get_singleton()->get_cmdline_user_args().find("--sr-legacy-barriers") != nullptr) {
++		barrier_capabilities.enhanced_barriers_supported = false;
++	}
++	print_line(barrier_capabilities.enhanced_barriers_supported ? "NDIV DX12 barriers enhanced" : "NDIV DX12 barriers legacy");
++#endif
+
+ 	D3D12_FEATURE_DATA_D3D12_OPTIONS19 options19 = {};
+ 	res = device->CheckFeatureSupport(D3D12_FEATURE_D3D12_OPTIONS19, &options19, sizeof(options19));
+diff --git a/drivers/d3d12/rendering_device_driver_d3d12.h b/drivers/d3d12/rendering_device_driver_d3d12.h
+index 5a210a040f28b1eec5a6b3bab3d966bef606a99c..476114c9b676603cda13d9a1ef13fec5b5d9d165 100644
+--- a/drivers/d3d12/rendering_device_driver_d3d12.h
++++ b/drivers/d3d12/rendering_device_driver_d3d12.h
+@@ -242,7 +242,7 @@ private:
+
+ 	struct CommandBufferInfo;
+
+-	void _resource_transition_batch(CommandBufferInfo *p_command_buffer, ResourceInfo *p_resource, uint32_t p_subresource, uint32_t p_num_planes, D3D12_RESOURCE_STATES p_new_state);
++	void _resource_transition_batch(CommandBufferInfo *p_command_buffer, ResourceInfo *p_resource, uint32_t p_subresource, uint32_t p_num_planes, D3D12_RESOURCE_STATES p_new_state, bool p_exact = false);
+ 	void _resource_transitions_flush(CommandBufferInfo *p_command_buffer);
+
+ 	/*****************/
+@@ -535,6 +535,18 @@ private:
+ 	};
+
+ public:
++	void world_prepare_textures(CommandBufferID p_cmd, const TextureID (&p_textures)[4], bool p_for_present);
++	// Internal callback only. The graph owns resource transitions on enhanced
++	// barrier devices. Forget every pipeline/heap binding the provider can change.
++	ID3D12GraphicsCommandList *world_temporal_sr_command_list(CommandBufferID p_cmd) {
++		CommandBufferInfo *cmd = reinterpret_cast<CommandBufferInfo *>(p_cmd.id);
++		cmd->descriptor_heaps_set = false;
++		cmd->graphics_pso = nullptr;
++		cmd->compute_pso = nullptr;
++		cmd->compute_root_signature_crc = cmd->graphics_root_signature_crc = 0;
++		cmd->pending_dyn_params = true;
++		return cmd->cmd_list.Get();
++	}
+ 	virtual CommandBufferID command_buffer_create(CommandPoolID p_cmd_pool) override final;
+ 	virtual bool command_buffer_begin(CommandBufferID p_cmd_buffer) override final;
+ 	virtual bool command_buffer_begin_secondary(CommandBufferID p_cmd_buffer, RenderPassID p_render_pass, uint32_t p_subpass, FramebufferID p_framebuffer) override final;
+diff --git a/drivers/d3d12/world_ngx_abi.h b/drivers/d3d12/world_ngx_abi.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..3d912f95e92048f7a588c804432fbed9bab09cf0
+--- /dev/null
++++ b/drivers/d3d12/world_ngx_abi.h
+@@ -0,0 +1,18 @@
++// SPDX-License-Identifier: MIT
++#pragma once
++#include <cstdint>
++
++// A fixed C ABI keeps the optional NGX import library and its MSVC runtime
++// outside the engine. All pointers are borrowed for this call only.
++struct WorldNgxFrame {
++	void *command_list, *color, *depth, *motion, *output;
++	uint32_t w, h, out_w, out_h;
++	float jitter_x, jitter_y, dt_ms;
++	uint32_t reset, quality;
++	uint32_t recommended_w, recommended_h;
++	uint32_t preset; // 0 (default), 1..4 (J..M), shared with Vulkan.
++};
++using WorldNgxOpen = uint32_t (*)(void *, const wchar_t *, const wchar_t *);
++using WorldNgxRecord = uint32_t (*)(WorldNgxFrame *);
++using WorldNgxRelease = uint32_t (*)();
++using WorldNgxClose = void (*)();
+diff --git a/drivers/d3d12/world_present.cpp b/drivers/d3d12/world_present.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..3c22b9fe87185dc0be00fb1e7d2f1253dc704468
+--- /dev/null
++++ b/drivers/d3d12/world_present.cpp
+@@ -0,0 +1,673 @@
++// SPDX-License-Identifier: MIT
++#include "world_present.h"
++#include "world_present_abi.h"
++
++#include "core/config/project_settings.h"
++#include "core/object/callable_mp.h"
++#include "core/os/os.h"
++#include "drivers/d3d12/rendering_device_driver_d3d12.h"
++#include "servers/rendering/rendering_device.h"
++#include "servers/rendering/rendering_server_globals.h"
++#include "servers/rendering/rendering_server.h"
++#include "servers/rendering/storage/texture_storage.h"
++#include <atomic>
++#include <dxgi1_6.h>
++#include <mutex>
++#include <winver.h>
++
++namespace {
++NdPresentAPI api{};
++HMODULE module = nullptr;
++void *device = nullptr;
++void *primary = nullptr;
++enum Provider { NVIDIA, INTEL, AMD_FI };
++std::atomic<int> provider{ NVIDIA };
++std::atomic<uint32_t> create_error{ 0 };
++NdCreateSwap create_proxy = nullptr;
++bool cross_bound = false;
++// The primary proxy is replaced only at an idle resize boundary. Retain
++// adapter code and the Streamline device session across HWND handovers.
++struct Adapter {
++	NdPresentAPI table{};
++	HMODULE library = nullptr;
++	NdCreateSwap create = nullptr;
++};
++Adapter parked[3];
++std::recursive_mutex handoff;
++std::atomic<int> request{ -1 }, next_model{ -1 };
++std::atomic<bool> service{ false }, switching{ false };
++uint8_t epoch = 1;
++
++std::atomic<void *> window{ nullptr };
++std::atomic<bool> bound{ false };
++std::atomic<uint32_t> boot_error{ 0 }, ping_message{ 0 }, cooldown{ 0 }, reflex_mode{ 0 };
++std::atomic<uint64_t> target{ 0 }, display_tex{ 0 }, ui_tex{ 0 }, rejected{ 0 };
++std::atomic<uint32_t> multiplier{ 0 };
++std::atomic<bool> committed{ false }, resolved{ false }, reset{ true };
++
++void *simulation = nullptr; // main thread
++struct Draw {
++	void *token = nullptr;
++	bool submitted = false;
++	bool inspect = false;
++	bool camera = false;
++	bool scheduled = false;
++	RID depth, motion;
++	RDD::TextureID views[4];
++	NdPresentation inputs{};
++};
++Draw draw; // render thread, consumed immediately before the primary Present
++
++// One metadata sample per set of layers, resize or multiplier change. Only the
++// render thread accesses this flag. Never retain borrowed GPU resources or
++// read back pixels. Present and its latency markers have already completed.
++bool probe_pending = true;
++const char *const layer_names[] = { "depth", "motion", "scene", "ui" };
++
++void reject_layer(const char *p_reason, int p_index) {
++	++rejected;
++	if (probe_pending) {
++		print_line(vformat("NDIV FG probe | rejected=%s layer=%s", p_reason, p_index >= 0 ? layer_names[p_index] : "all"));
++		probe_pending = false;
++	}
++}
++
++void probe_layers(IDXGISwapChain3 *p_chain) {
++	probe_pending = false;
++	NdPresentState s{};
++	api.query(&s);
++	const NdCamera &c = draw.inputs.camera;
++	DXGI_SWAP_CHAIN_DESC1 sc{};
++	if (FAILED(p_chain->GetDesc1(&sc))) {
++		print_line("NDIV FG probe | swapchain description unavailable");
++		return;
++	}
++	RECT rect{};
++	GetClientRect(static_cast<HWND>(window.load()), &rect);
++	String row = vformat("NDIV FG probe | model=%s request=%d valid=%d client=%dx%d ",
++			provider.load() == INTEL ? "xess" : (provider.load() == AMD_FI ? "fsr31" : "dlss"),
++			multiplier.load(), s.layer_valid, rect.right, rect.bottom);
++	row += vformat("swap=%dx%d/%d scaling=%d input=%dx%d output=%dx%d",
++			sc.Width, sc.Height, int(sc.Format), int(sc.Scaling), c.width, c.height, c.output_width, c.output_height);
++	row += vformat(" camera=%.4f/%.1f/%.4f", c.near_z, c.far_z, c.fov_y);
++	for (int i = 0; i < 4; ++i) {
++		auto *texture = static_cast<ID3D12Resource *>(draw.inputs.textures[i]);
++		row += vformat(" %s=", layer_names[i]);
++		if (!texture) {
++			row += "null";
++			continue;
++		}
++		const auto d = texture->GetDesc();
++		row += vformat("%dx%d/%d", int64_t(d.Width), d.Height, int(d.Format));
++		if (d.SampleDesc.Count != 1 || d.DepthOrArraySize != 1 || d.Dimension != D3D12_RESOURCE_DIMENSION_TEXTURE2D) {
++			row += vformat("(samples=%d,array=%d,dim=%d)", d.SampleDesc.Count, d.DepthOrArraySize, int(d.Dimension));
++		}
++		for (int j = 0; j < i; ++j) {
++			if (texture == draw.inputs.textures[j]) {
++				row += vformat("(alias=%s)", layer_names[j]);
++			}
++		}
++	}
++	if (c.output_width != sc.Width || c.output_height != sc.Height) {
++		row += " mismatch=swapchain";
++	}
++	print_line(row);
++}
++
++// Godot stores column-vector matrices. Streamline expects row vectors, so a
++// column of a Godot transform is a row of the corresponding SL transform.
++void copy_matrix(float *r_rows, const Projection &p_matrix) {
++	for (int row = 0; row < 4; ++row) {
++		for (int col = 0; col < 4; ++col) {
++			r_rows[row * 4 + col] = float(p_matrix[row][col]);
++		}
++	}
++}
++
++void copy_vector(float *r_out, const Vector3 &p_v) {
++	for (int i = 0; i < 3; ++i) {
++		r_out[i] = float(p_v[i]);
++	}
++}
++
++void commit_layers(RDD *p_driver, RDD::CommandBufferID p_commands, void *) {
++	static_cast<RenderingDeviceDriverD3D12 *>(p_driver)->world_prepare_textures(p_commands, draw.views, true);
++	committed.store(true);
++}
++} // namespace
++
++bool WorldPresent::request_provider(const String &p_model) {
++	if (!service.load() || (p_model != "dlss" && p_model != "xess" && p_model != "fsr31")) {
++		return false;
++	}
++	const int next = p_model == "xess" ? INTEL : (p_model == "fsr31" ? AMD_FI : NVIDIA);
++	request.store(next);
++	return true;
++}
++
++bool WorldPresent::change_due(const void *p_owner) {
++	const int to = next_model.load();
++	return service.load() && primary == p_owner && to >= 0 && to != provider.load();
++}
++
++void WorldPresent::adopt(void *p_device, void *p_owner) {
++#ifndef TOOLS_ENABLED
++	if (primary || (device && device != p_device)) {
++		return;
++	}
++	std::lock_guard<std::recursive_mutex> lock(handoff);
++	int next = next_model.load();
++	if (next < 0) {
++		const String saved = ProjectSettings::get_singleton()->get_setting("ndiv/fg_provider", "dlss");
++		next = saved == "xess" ? INTEL : (saved == "fsr31" ? AMD_FI : NVIDIA);
++		next_model.store(next);
++	}
++	primary = p_owner;
++	device = p_device;
++	const int current = provider.load();
++	if (current != next) {
++		parked[current] = { api, module, create_proxy };
++		api = parked[next].table;
++		module = parked[next].library;
++		create_proxy = parked[next].create;
++		parked[next] = {};
++		provider.store(next);
++		boot_error.store(0);
++		create_error.store(0);
++		rejected.store(0);
++		reflex_mode.store(0);
++	}
++	switching.store(true);
++	service.store(true);
++#endif
++}
++
++bool WorldPresent::alternate() {
++	return provider.load() != NVIDIA;
++}
++
++void *WorldPresent::create_swap(void *p_device, void *p_owner, void *p_queue, void *p_factory, void *p_window, void *p_desc) {
++	if (!alternate() || (device && device != p_device) || (primary && primary != p_owner) || boot_error.load()) {
++		return nullptr;
++	}
++	device = p_device;
++	primary = p_owner;
++	const bool intel = provider.load() == INTEL;
++	const String dir = OS::get_singleton()->get_executable_path().get_base_dir().path_join(intel ? "intel" : "amd");
++	if (!module) {
++		// The Windows DLL_LOAD_DIR search mode requires native separators
++		// for dependencies imported from this exact SDK directory.
++		const String dll = dir.path_join(intel ? "ndiv_xess.dll" : "ndiv_fsr.dll").replace("/", "\\");
++		module = LoadLibraryExW((LPCWSTR)dll.utf16().get_data(), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
++		create_proxy = module ? reinterpret_cast<NdCreateSwap>(GetProcAddress(module, "ndiv_fg_create_v1")) : nullptr;
++	}
++	const Char16String path = dir.replace("/", "\\").utf16();
++	NdSwapDesc args{ (LPCWSTR)path.get_data(), p_device, p_queue, p_factory, p_window, p_desc };
++	void *chain = nullptr;
++	NdPresentAPI table{};
++	const uint32_t rc = create_proxy ? create_proxy(&table, sizeof(table), &args, &chain) : 1;
++	if (rc || !chain) {
++		boot_error.store(rc ? rc : 2);
++		create_error.store(GetLastError());
++		print_line(vformat("NDIV DX12 %s | stage=%d error=%d | using native DXGI", intel ? "XeSS-FG" : "FSR FG", boot_error.load(), int64_t(create_error.load())));
++		return nullptr;
++	}
++	if (!api.close) {
++		api = table;
++	}
++	cross_bound = true;
++	return chain;
++}
++
++// XeSS requires that references to its proxy are released before destroying
++// the context. Keep the DLL resident until device shutdown for game-thread calls.
++void WorldPresent::released(void *p_owner) {
++	if (p_owner == primary) {
++		if (cross_bound) {
++			api.close();
++			cross_bound = false;
++		}
++		primary = nullptr;
++	}
++}
++
++void *WorldPresent::factory(void *p_device, void *p_owner) {
++#ifdef TOOLS_ENABLED
++	return nullptr;
++#else
++	if (device && device != p_device) {
++		return nullptr;
++	}
++	if (primary && primary != p_owner) {
++		return nullptr;
++	}
++	device = p_device;
++	primary = p_owner;
++	if (api.factory) {
++		return api.factory();
++	}
++	if (boot_error.load()) {
++		return nullptr;
++	}
++	const String dir = OS::get_singleton()->get_executable_path().get_base_dir().path_join("nvidia");
++	const String dll = dir.path_join("ndiv_present.dll");
++	module = LoadLibraryExW((LPCWSTR)dll.utf16().get_data(), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
++	auto open = module ? reinterpret_cast<NdOpenPresent>(GetProcAddress(module, "ndiv_present_open_v2")) : nullptr;
++	// Preload on supported devices. Each validated world opts in separately.
++	const bool fg = bool(ProjectSettings::get_singleton()->get_setting("ndiv/preload_frame_generation", true));
++	const uint32_t rc = open ? open(&api, sizeof(api), (LPCWSTR)dir.utf16().get_data(), p_device, fg) : 1;
++	if (rc) {
++		boot_error.store(rc);
++		if (module) {
++			print_line(vformat("NDIV DX12 Streamline | initialization failed at stage %d, using native DXGI", rc));
++			FreeLibrary(module);
++			module = nullptr;
++		}
++		return nullptr;
++	}
++	return api.factory();
++#endif
++}
++
++void WorldPresent::bind(void *p_owner, void *p_chain, void *p_window) {
++	if (primary != p_owner) {
++		return;
++	}
++	if (!api.bind_chain || (provider.load() != NVIDIA && !cross_bound)) {
++		switching.store(false);
++		return;
++	}
++	if (!api.bind_chain(p_chain, p_window)) {
++		boot_error.store(8);
++		switching.store(false);
++		return;
++	}
++	NdPresentState state{};
++	api.query(&state);
++	window.store(p_window);
++	ping_message.store(state.ping_message);
++	api.set_mode(reflex_mode.load());
++	bound.store(true);
++	switching.store(false);
++	print_line(vformat("NDIV DX12 %s | swapchain=%d reflex=%d fg_supported=%d fg_loaded=%d fg_available=%d support_code=%d hint=%s",
++			provider.load() == INTEL ? "XeSS-FG" : (provider.load() == AMD_FI ? "FSR FG" : "Streamline"), state.proxy, state.reflex_supported, state.supported, state.provisioned, state.available, state.support_result, String::utf8(state.support_hint)));
++}
++
++void WorldPresent::suspend(void *p_owner, bool p_release) {
++	if (primary != p_owner) {
++		return;
++	}
++	cooldown.store(3);
++	probe_pending = true;
++	if (p_release) {
++		std::lock_guard<std::recursive_mutex> lock(handoff);
++		switching.store(true);
++		bound.store(false);
++		window.store(nullptr);
++		ping_message.store(0);
++		simulation = nullptr;
++		draw = {};
++		++epoch;
++	}
++	if (api.suspend && (provider.load() == NVIDIA || cross_bound)) {
++		api.suspend(p_release);
++	}
++}
++
++void WorldPresent::shutdown(void *p_device) {
++	if (device != p_device) {
++		return;
++	}
++	std::lock_guard<std::recursive_mutex> lock(handoff);
++	service.store(false);
++	switching.store(false);
++	request.store(-1);
++	next_model.store(-1);
++	bound.store(false);
++	window.store(nullptr);
++	if (api.close) {
++		api.close();
++		api = {};
++	}
++	if (module) {
++		FreeLibrary(module);
++		module = nullptr;
++	}
++	for (Adapter &other : parked) {
++		if (other.table.close) {
++			other.table.close();
++		}
++		if (other.library) {
++			FreeLibrary(other.library);
++		}
++		other = {};
++	}
++	create_proxy = nullptr;
++	cross_bound = false;
++	create_error.store(0);
++	provider.store(NVIDIA);
++	device = primary = simulation = nullptr;
++	draw = {};
++	boot_error.store(0);
++	reflex_mode.store(0);
++	target.store(0);
++	multiplier.store(0);
++}
++
++void WorldPresent::window_message(void *p_window, uint32_t p_message, bool p_active) {
++	if (!p_window || window.load() != p_window) {
++		return;
++	}
++	if (p_message == WM_SIZE || p_message == WM_ENTERSIZEMOVE || p_message == WM_KILLFOCUS ||
++			(p_message == WM_ACTIVATEAPP && !p_active)) {
++		cooldown.store(3);
++	}
++	if (p_message != 0 && p_message == ping_message.load() && Thread::is_main_thread()) {
++		std::lock_guard<std::recursive_mutex> lock(handoff);
++		if (simulation && bound.load()) {
++			api.marker(simulation, 8);
++		}
++	}
++}
++
++void WorldPresent::simulation_begin() {
++	if (!service.load()) {
++		return;
++	}
++	std::lock_guard<std::recursive_mutex> lock(handoff);
++	const int next = request.exchange(-1);
++	if (bound.load() && !simulation) {
++		if (next >= 0 && next != provider.load()) {
++			// Apply Reflex Off on the simulation thread before switching to
++			// the Intel latency path. No UI action calls either SDK directly.
++			api.set_mode(0);
++		}
++		simulation = api.start();
++	}
++	if (next >= 0) {
++		next_model.store(next);
++	}
++}
++
++uint64_t WorldPresent::simulation_end(bool p_submit) {
++	std::lock_guard<std::recursive_mutex> lock(handoff);
++	void *token = simulation;
++	simulation = nullptr;
++	if (!bound.load() || !token) {
++		return 0;
++	}
++	api.marker(token, 1);
++	// Queue an epoch with the Windows user-space pointer. Reject a stale
++	// token even if the proxy changed twice while rendering was queued.
++	const uint64_t raw = uint64_t(uintptr_t(token));
++	return p_submit && raw <= (UINT64_MAX >> 8) ? (raw << 8) | epoch : 0;
++}
++
++void WorldPresent::render_begin(uint64_t p_token) {
++	draw = {};
++	committed.store(false);
++	resolved.store(false);
++	if (bound.load() && p_token && uint8_t(p_token) == epoch) {
++		draw.token = reinterpret_cast<void *>(uintptr_t(p_token >> 8));
++		api.marker(draw.token, 2);
++	}
++}
++
++void WorldPresent::render_end() {
++	if (draw.token && !draw.submitted) {
++		api.marker(draw.token, 3);
++	}
++	draw = {};
++}
++
++void WorldPresent::begin_present(void *p_owner, uint32_t p_sync_interval) {
++	if (!bound.load() || primary != p_owner) {
++		return;
++	}
++	bool complete = draw.token && draw.scheduled && committed.load() && resolved.load();
++	if (draw.token && !draw.submitted) {
++		api.marker(draw.token, 3);
++		draw.submitted = true;
++	} else {
++		complete = false;
++	}
++	draw.inspect = complete && probe_pending;
++	const uint32_t wait = cooldown.load();
++	if (wait > 0) {
++		cooldown.store(wait - 1);
++	}
++	draw.inputs.camera.reset = uint32_t(reset.load());
++	api.before_present(draw.token, complete ? &draw.inputs : nullptr, complete && !wait ? multiplier.load() : 0, p_sync_interval);
++	if (draw.token) {
++		api.marker(draw.token, 4);
++	}
++}
++
++void WorldPresent::end_present(void *p_owner, int32_t p_result, void *p_chain) {
++	if (bound.load() && primary == p_owner) {
++		api.after_present(draw.token, p_result);
++		if (draw.inspect && SUCCEEDED(p_result)) {
++			probe_layers(static_cast<IDXGISwapChain3 *>(p_chain));
++		}
++		draw.token = nullptr;
++	}
++}
++
++void WorldPresent::set_mode(int p_mode) {
++	const uint32_t mode = uint32_t(CLAMP(p_mode, 0, 2));
++	std::lock_guard<std::recursive_mutex> lock(handoff);
++	reflex_mode.store(mode);
++	if (bound.load()) {
++		api.set_mode(mode);
++	}
++}
++
++void WorldPresent::set_layers(RID p_world, RID p_display, RID p_ui, int p_multiplier) {
++	// Queue changes beside Godot's viewport updates. A main-thread switch
++	// must never change the pair used by a draw already being submitted.
++	RS *rs = RS::get_singleton();
++	if (rs && !rs->is_on_render_thread()) {
++		rs->call_on_render_thread(callable_mp_static(&WorldPresent::set_layers).bind(p_world, p_display, p_ui, p_multiplier));
++		return;
++	}
++	if (p_world.is_null() || p_display.is_null() || p_ui.is_null() || p_display == p_ui) {
++		target.store(0);
++		multiplier.store(0);
++		return;
++	}
++	if (target.load() != p_world.get_id() || display_tex.load() != p_display.get_id() ||
++			ui_tex.load() != p_ui.get_id() || multiplier.load() != uint32_t(p_multiplier)) {
++		probe_pending = true;
++	}
++	display_tex.store(p_display.get_id());
++	ui_tex.store(p_ui.get_id());
++	multiplier.store(p_multiplier >= 2 && p_multiplier <= 4 ? uint32_t(p_multiplier) : 0);
++	target.store(p_world.get_id());
++}
++
++void WorldPresent::clear_world() {
++	set_layers(RID(), RID(), RID(), 0);
++	set_mode(0);
++}
++
++void WorldPresent::evaluated(bool p_reset, float p_delta_ms) {
++	draw.inputs.delta_ms = p_delta_ms;
++	reset.store(p_reset);
++	resolved.store(true);
++}
++
++void WorldPresent::camera(RID p_world, RID p_depth, RID p_motion, const Size2i &p_input, const Size2i &p_output,
++		const Vector2 &p_jitter, float p_near, float p_far, float p_fov, const Projection &p_projection,
++		const Projection &p_previous, const Transform3D &p_transform, const Transform3D &p_old_transform) {
++	// Camera, layer bindings, and Present are ordered on the rendering queue.
++	if (!draw.token || !p_world.is_valid() || target.load() != p_world.get_id()) {
++		return;
++	}
++	Projection depth_correction;
++	depth_correction.set_depth_correction(false, true, true); // NDC Y up, reverse Z in [0,1]
++	const Projection view_to_clip = depth_correction * p_projection;
++	const Projection clip_to_view = view_to_clip.inverse();
++	const Projection clip_to_prev = depth_correction * p_previous * Projection(p_old_transform.affine_inverse() * p_transform) * clip_to_view;
++	NdCamera &c = draw.inputs.camera;
++	copy_matrix(draw.inputs.view, Projection(p_transform.affine_inverse()));
++	copy_matrix(c.projection, view_to_clip);
++	copy_matrix(c.inverse, clip_to_view);
++	copy_matrix(c.reprojection, clip_to_prev);
++	copy_matrix(c.inverse_reprojection, clip_to_prev.inverse());
++	copy_vector(c.eye, p_transform.origin);
++	copy_vector(c.right, p_transform.basis.get_column(0).normalized());
++	copy_vector(c.up, p_transform.basis.get_column(1).normalized());
++	copy_vector(c.forward, -p_transform.basis.get_column(2).normalized());
++	c.width = p_input.x;
++	c.height = p_input.y;
++	c.output_width = p_output.x;
++	c.output_height = p_output.y;
++	c.near_z = p_near;
++	c.far_z = p_far;
++	c.fov_y = p_fov;
++	c.jitter_x = p_jitter.x;
++	c.jitter_y = p_jitter.y;
++	draw.depth = p_depth;
++	draw.motion = p_motion;
++	draw.camera = true;
++}
++
++void WorldPresent::finish_views() {
++	if (!draw.camera || !target.load()) {
++		return;
++	}
++	RD *rd = RD::get_singleton();
++	const RID scene = RSG::texture_storage->texture_get_rd_texture(RID::from_uint64(display_tex.load()));
++	const RID overlay = RSG::texture_storage->texture_get_rd_texture(RID::from_uint64(ui_tex.load()));
++	const RID inputs[] = { draw.depth, draw.motion, scene, overlay };
++	RD::CallbackResource reads[4]{};
++	const bool legacy = !rd->get_device_driver()->api_trait_get(RDD::API_TRAIT_HONORS_PIPELINE_BARRIERS);
++	for (int i = 0; i < 4; ++i) {
++		if (inputs[i].is_null() || !rd->texture_is_valid(inputs[i])) {
++			reject_layer("missing texture", i);
++			return;
++		}
++		if (legacy) {
++			draw.views[i] = rd->texture_get_driver_id(inputs[i]);
++			if (!draw.views[i].id) {
++				reject_layer("missing D3D12 view", i);
++				return;
++			}
++		}
++		draw.inputs.textures[i] = reinterpret_cast<void *>(rd->get_driver_resource(RD::DRIVER_RESOURCE_TEXTURE, inputs[i]));
++		reads[i] = { inputs[i], RD::CALLBACK_RESOURCE_TYPE_TEXTURE, RD::CALLBACK_RESOURCE_USAGE_COPY_FROM };
++	}
++	// Establish a known final state after all world, cockpit and UI draws.
++	// The SDK consumes these in Present. There is no CPU texture readback.
++	draw.scheduled = rd->driver_callback_add(commit_layers, nullptr, VectorView<RD::CallbackResource>(reads, 4)) == OK;
++	if (!draw.scheduled) {
++		reject_layer("render callback unavailable", -1);
++	}
++}
++
++Dictionary WorldPresent::versions() {
++	Dictionary out;
++	const String base = OS::get_singleton()->get_executable_path().get_base_dir();
++	const char *keys[] = { "sr", "fg", "streamline", "xess_fg", "xell", "fsr_fg" };
++	const bool vulkan = OS::get_singleton()->get_current_rendering_driver_name() == "vulkan";
++	const wchar_t *files[] = { L"nvngx_dlss.dll", L"nvngx_dlssg.dll", L"sl.interposer.dll", L"libxess_fg.dll", L"libxell.dll",
++		vulkan ? L"amd_fidelityfx_framegeneration_vk.dll" : L"amd_fidelityfx_framegeneration_dx12.dll" };
++	for (int i = 0; i < 6; ++i) {
++		const String dir = base.path_join(i < 3 ? "nvidia" : (i < 5 ? "intel" : "amd"));
++		const String key = String::utf8(keys[i]);
++		String path = dir.path_join(String(files[i]));
++		HMODULE loaded = nullptr;
++		bool resident = false;
++		if (GetModuleHandleExW(0, files[i], &loaded)) {
++			Vector<wchar_t> buffer;
++			buffer.resize(32768);
++			const DWORD n = GetModuleFileNameW(loaded, buffer.ptrw(), DWORD(buffer.size()));
++			FreeLibrary(loaded); // balance GetModuleHandleEx
++			if (n > 0 && n < DWORD(buffer.size())) {
++				path = String(buffer.ptr());
++				resident = true;
++			}
++		}
++		const Char16String native_path = path.utf16();
++		const LPCWSTR file = reinterpret_cast<LPCWSTR>(native_path.get_data());
++		DWORD ignored = 0;
++		const DWORD size = GetFileVersionInfoSizeW(file, &ignored);
++		if (size == 0 || size > 1024 * 1024) {
++			continue;
++		}
++		Vector<uint8_t> bytes;
++		bytes.resize(int(size));
++		if (!GetFileVersionInfoW(file, 0, size, bytes.ptrw())) {
++			continue;
++		}
++		VS_FIXEDFILEINFO *info = nullptr;
++		UINT len = 0;
++		if (!VerQueryValueW(bytes.ptr(), L"\\", reinterpret_cast<void **>(&info), &len) ||
++				!info || len < sizeof(VS_FIXEDFILEINFO) || info->dwSignature != 0xfeef04bd) {
++			continue;
++		}
++		out[key] = vformat("%d.%d.%d", int(HIWORD(info->dwFileVersionMS)), int(LOWORD(info->dwFileVersionMS)), int(HIWORD(info->dwFileVersionLS)));
++		out[key + "_loaded"] = resident;
++	}
++	return out;
++}
++
++Dictionary WorldPresent::status() {
++	NdPresentState s{};
++	std::lock_guard<std::recursive_mutex> lock(handoff);
++	if (bound.load()) {
++		api.query(&s);
++	}
++	Dictionary out, fg, reflex, counters;
++	counters["presents_stamped"] = int64_t(s.presents);
++	counters["sleeps"] = int64_t(s.sleeps);
++	counters["markers"] = int64_t(s.markers);
++	counters["errors"] = int64_t(s.errors);
++	reflex["supported"] = bool(s.reflex_supported && s.proxy);
++	reflex["active"] = bool(s.proxy && s.reflex_supported && s.applied_mode);
++	reflex["mode"] = int(s.applied_mode);
++	reflex["sleep_enabled"] = bool(s.applied_mode && s.sleeps);
++	reflex["latency_reporting"] = bool(s.latency_reporting);
++	reflex["counters"] = counters;
++	const int model = provider.load();
++	fg["can_switch"] = service.load();
++	fg["switching"] = switching.load() || next_model.load() != model || (request.load() >= 0 && request.load() != model);
++	fg["provider"] = model == INTEL ? "xess" : (model == AMD_FI ? "fsr31" : "dlss");
++	fg["xell"] = model == INTEL && bool(s.proxy && s.latency_reporting);
++	if (model == INTEL) {
++		fg["xell_sleeps"] = int64_t(s.sleeps);
++		fg["xell_markers"] = int64_t(s.markers);
++	}
++	fg["supported"] = bool(s.supported && s.proxy && (model != NVIDIA || s.reflex_supported));
++	fg["support_code"] = int64_t(create_error.load() ? create_error.load() : s.support_result);
++	fg["support_hint"] = (model != NVIDIA && boot_error.load()) ? String(boot_error.load() == 1 ? "CHECK RUNTIME" : "CHECK GPU / DRIVER") : String::utf8(s.support_hint);
++	fg["permitted"] = bool(s.provisioned);
++	fg["available"] = bool(s.available);
++	fg["active"] = bool(s.active);
++	fg["max_multiplier"] = int(s.max_multiplier);
++	fg["configured_multiplier"] = int(s.configured_multiplier);
++	fg["num_frames_to_generate"] = s.configured_multiplier > 1 ? int(s.configured_multiplier - 1) : 0;
++	fg["min_dimension"] = int(s.min_dimension);
++	fg["num_frames_presented"] = int(s.last_presented);
++	fg["generated_presents"] = int64_t(s.generated_presents);
++	fg["report_count"] = int64_t(s.report_count);
++	fg["reported_frames"] = int64_t(s.reported_frames);
++	fg["report_time_us"] = int64_t(s.report_time_us);
++	fg["recomposition_engaged"] = bool(s.active && s.layer_valid);
++	fg["hudless_source_valid"] = bool(s.layer_valid);
++	fg["ui_layer_valid"] = bool(s.layer_valid);
++	fg["tagged_frames"] = int64_t(s.tags);
++	fg["status_flags"] = int(s.fg_status);
++	fg["api_error"] = int64_t(s.last_error);
++	fg["error_stage"] = int(s.reason);
++	fg["status"] = !s.proxy ? "presentation runtime unavailable" : !s.supported ? "adapter or driver unsupported" :
++			!s.provisioned && s.reason != 20 ? "frame generation runtime not loaded" : !s.available ? "runtime unavailable" :
++			s.active ? "presented" : "ready";
++	out["frame_generation"] = fg;
++	out["reflex"] = reflex;
++	out["layers_ok"] = int64_t(s.pairs);
++	out["layers_invalid"] = int64_t(s.invalid + rejected.load());
++	out["proxy"] = bool(s.proxy);
++	out["setup_error"] = int(boot_error.load());
++	return out;
++}
+diff --git a/drivers/d3d12/world_present.h b/drivers/d3d12/world_present.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..d6f59f51f68e84f8210f8d4432c0b9e9e5979f4a
+--- /dev/null
++++ b/drivers/d3d12/world_present.h
+@@ -0,0 +1,41 @@
++// SPDX-License-Identifier: MIT
++#pragma once
++
++#include "core/math/projection.h"
++#include "core/math/transform_3d.h"
++#include "core/math/vector2i.h"
++#include "core/templates/rid.h"
++#include "core/variant/dictionary.h"
++
++// Only the labelled world and the main HWND participate. No vendor types
++// or Windows headers in the engine's cross-platform rendering entry points.
++class WorldPresent {
++public:
++	static bool request_provider(const String &p_model);
++	static bool change_due(const void *p_owner);
++	static void adopt(void *p_device, void *p_owner);
++	static bool alternate();
++	static void *create_swap(void *p_device, void *p_owner, void *p_queue, void *p_factory, void *p_window, void *p_desc);
++	static void released(void *p_owner);
++	static void *factory(void *p_device, void *p_owner);
++	static void bind(void *p_owner, void *p_chain, void *p_window);
++	static void suspend(void *p_owner, bool p_release);
++	static void shutdown(void *p_device);
++	static void window_message(void *p_window, uint32_t p_message, bool p_active);
++	static void simulation_begin();
++	static uint64_t simulation_end(bool p_submit);
++	static void render_begin(uint64_t p_token);
++	static void render_end();
++	static void begin_present(void *p_owner, uint32_t p_sync_interval);
++	static void end_present(void *p_owner, int32_t p_result, void *p_chain);
++	static void set_mode(int p_mode);
++	static void set_layers(RID p_world, RID p_display, RID p_ui, int p_multiplier);
++	static Dictionary versions();
++	static Dictionary status();
++	static void clear_world();
++	static void evaluated(bool p_reset, float p_delta_ms);
++	static void camera(RID p_world, RID p_depth, RID p_motion, const Size2i &p_input, const Size2i &p_output,
++			const Vector2 &p_jitter, float p_near, float p_far, float p_fov, const Projection &p_projection,
++			const Projection &p_previous, const Transform3D &p_transform, const Transform3D &p_old_transform);
++	static void finish_views();
++};
+diff --git a/drivers/d3d12/world_present_abi.h b/drivers/d3d12/world_present_abi.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..56f9eaf93f95058b9be36a2ec60fc1c54cc3beac
+--- /dev/null
++++ b/drivers/d3d12/world_present_abi.h
+@@ -0,0 +1,56 @@
++// SPDX-License-Identifier: MIT
++#pragma once
++
++#include <stdint.h>
++
++// Interface between the renderer and the optional Windows runtime. No SDK
++// headers or Godot types cross this boundary. All pointers are borrowed.
++struct NdCamera {
++	float projection[16], inverse[16], reprojection[16], inverse_reprojection[16];
++	float eye[3], right[3], up[3], forward[3];
++	float jitter_x, jitter_y, near_z, far_z, fov_y;
++	uint32_t width, height, output_width, output_height, reset;
++};
++
++struct NdPresentation {
++	NdCamera camera;
++	void *textures[4]; // depth, UV motion, HUD-less display, premultiplied UI
++	// Extra inputs for the optional D3D12 Intel/AMD bridges. Preserve
++	// the v2 NVIDIA prefix and the frame token table.
++	float view[16], delta_ms;
++};
++
++struct NdPresentState {
++	uint64_t sleeps, markers, presents, errors, pairs, invalid, tags, generated_presents;
++	uint64_t report_count, reported_frames, report_time_us; // continuous SDK reports only
++	uint32_t reflex_supported, applied_mode, latency_reporting, proxy;
++	uint32_t supported, provisioned, available, active, last_presented, max_multiplier, min_dimension;
++	uint32_t layer_valid, fg_status, last_error, reason, ping_message, support_result;
++	uint32_t configured_multiplier; // 0 while off, otherwise the accepted fixed multiplier
++	char support_hint[24];
++};
++
++// Record simulation markers on the game thread. Pass the same frame token
++// through the render queue and bracket the actual DXGI Present on its owner.
++struct NdPresentAPI {
++	void (*close)();
++	void *(*factory)();
++	bool (*bind_chain)(void *chain, void *window);
++	void (*suspend)(bool release_chain);
++	void (*set_mode)(uint32_t mode);
++	void *(*start)();
++	void (*marker)(void *token, uint32_t marker);
++	void (*before_present)(void *token, const NdPresentation *frame, uint32_t multiplier, uint32_t interval);
++	void (*after_present)(void *token, int32_t result);
++	void (*query)(NdPresentState *state);
++};
++
++using NdOpenPresent = uint32_t (*)(NdPresentAPI *, uint32_t, const wchar_t *, void *, bool);
++
++// Installed beside its own SDK. The selected module owns exactly one proxy.
++// The engine releases the returned IDXGISwapChain1 before calling close.
++struct NdSwapDesc {
++	const wchar_t *folder;
++	void *device, *queue, *factory, *hwnd, *desc;
++};
++using NdCreateSwap = uint32_t (*)(NdPresentAPI *, uint32_t, const NdSwapDesc *, void **);
+diff --git a/drivers/d3d12/world_temporal_sr.cpp b/drivers/d3d12/world_temporal_sr.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..0467df6b882d1312258f9150d8fe2c25c04cc49e
+--- /dev/null
++++ b/drivers/d3d12/world_temporal_sr.cpp
+@@ -0,0 +1,396 @@
++// SPDX-License-Identifier: MIT
++// World viewport upscaling for Godot 4.7.2, Windows D3D12, one world target.
++// External SDK and signed binaries are local build/run prerequisites.
++#include "world_temporal_sr.h"
++#include "world_ngx_abi.h"
++#include "drivers/d3d12/world_present.h"
++
++#include "core/os/os.h"
++#include "drivers/d3d12/rendering_device_driver_d3d12.h"
++#include "servers/rendering/rendering_device.h"
++#include <atomic>
++#include <cstring>
++
++#define PLATFORM_WINDOWS
++#include <api/include/ffx_api_loader.h>
++#include <api/include/dx12/ffx_api_dx12.h>
++#include <upscalers/include/ffx_upscale.h>
++
++namespace {
++enum Failure {
++	OKAY, UNTRACKED_VIEW, FILE_MISSING, LOADER, ENTRYPOINT, PROVIDER, CONTEXT,
++	VERSION, UNSUPPORTED_IMAGE, SCHEDULE, DISPATCH, RETIREMENT, NGX_MISSING, NGX_START
++};
++
++struct Backend {
++	// Only these fields are shared with the main thread. Contexts and dispatch
++	// descriptors always stay on the render thread.
++	std::atomic<uint64_t> submitted{ 0 }, evaluated{ 0 }, resets{ 0 }, contexts{ 0 };
++	std::atomic<bool> reset{ true };
++	std::atomic<int> failure{ OKAY };
++	std::atomic<uint32_t> result{ 0 };
++	int provider;
++	explicit Backend(int p_provider) : provider(p_provider) {}
++	std::atomic<uint32_t> in_w{ 0 }, in_h{ 0 }, out_w{ 0 }, out_h{ 0 };
++	int active_mode = 0; // render thread only
++	std::atomic<uint32_t> recommended_w{ 0 }, recommended_h{ 0 };
++	WorldNgxRecord ngx_record = nullptr;
++	WorldNgxRelease ngx_release = nullptr;
++	WorldNgxClose ngx_close = nullptr;
++	bool has_size = false;
++
++	HMODULE module = nullptr;
++	ffxFunctions api{};
++	ffxContext ctx = nullptr;
++	ffxCreateContextDescUpscale create{};
++	ffxCreateBackendDX12Desc backend{};
++	ffxCreateContextDescUpscaleVersion api_version{};
++	ffxOverrideVersion selected{};
++	ID3D12CommandQueue *queue = nullptr;
++
++	bool fail(Failure p_failure, uint32_t p_result = 0) {
++		result.store(p_result);
++		failure.store(p_failure);
++		return false;
++	}
++
++	bool open(RD *p_rd) {
++		if (module) {
++			return true;
++		}
++		const String folder = OS::get_singleton()->get_executable_path().get_base_dir().path_join(provider == 2 ? "nvidia" : "amd");
++		backend.device = reinterpret_cast<ID3D12Device *>(p_rd->get_driver_resource(RD::DRIVER_RESOURCE_LOGICAL_DEVICE));
++		queue = reinterpret_cast<ID3D12CommandQueue *>(p_rd->get_driver_resource(RD::DRIVER_RESOURCE_COMMAND_QUEUE));
++		if (!backend.device || !queue) {
++			return fail(LOADER);
++		}
++		if (provider == 2) {
++			const String bridge = folder.path_join("ndiv_ngx.dll");
++			const String runtime = folder.path_join("nvngx_dlss.dll");
++			if (GetFileAttributesW((LPCWSTR)runtime.utf16().get_data()) == INVALID_FILE_ATTRIBUTES ||
++					GetFileAttributesW((LPCWSTR)bridge.utf16().get_data()) == INVALID_FILE_ATTRIBUTES) {
++				return fail(NGX_MISSING);
++			}
++			module = LoadLibraryExW((LPCWSTR)bridge.utf16().get_data(), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
++			if (!module) {
++				return fail(LOADER, GetLastError());
++			}
++			auto ngx_open = reinterpret_cast<WorldNgxOpen>(GetProcAddress(module, "ndiv_ngx_open"));
++			ngx_record = reinterpret_cast<WorldNgxRecord>(GetProcAddress(module, "ndiv_ngx_record_v2"));
++			ngx_release = reinterpret_cast<WorldNgxRelease>(GetProcAddress(module, "ndiv_ngx_release"));
++			ngx_close = reinterpret_cast<WorldNgxClose>(GetProcAddress(module, "ndiv_ngx_close"));
++			if (!ngx_open || !ngx_record || !ngx_release || !ngx_close) {
++				return fail(ENTRYPOINT);
++			}
++			const String data_dir = OS::get_singleton()->get_user_data_dir();
++			const uint32_t code = ngx_open(backend.device, (LPCWSTR)folder.utf16().get_data(), (LPCWSTR)data_dir.utf16().get_data());
++			return code == 0 || fail(NGX_START, code);
++		}
++		const String binary = folder.path_join("amd_fidelityfx_upscaler_dx12.dll");
++		const String loader = folder.path_join("amd_fidelityfx_loader_dx12.dll");
++		if (GetFileAttributesW((LPCWSTR)binary.utf16().get_data()) == INVALID_FILE_ATTRIBUTES) {
++			return fail(FILE_MISSING);
++		}
++		module = LoadLibraryExW((LPCWSTR)loader.utf16().get_data(), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
++		if (!module) {
++			return fail(LOADER, GetLastError());
++		}
++		ffxLoadFunctions(&api, module);
++		if (!api.Query || !api.CreateContext || !api.DestroyContext || !api.Dispatch) {
++			return fail(ENTRYPOINT);
++		}
++		ffxQueryDescGetVersions query{};
++		query.header.type = FFX_API_QUERY_DESC_TYPE_GET_VERSIONS;
++		query.device = backend.device;
++		query.createDescType = FFX_API_CREATE_CONTEXT_DESC_TYPE_UPSCALE;
++		uint64_t ids[32] = {};
++		const char *names[32] = {};
++		uint64_t count = 32;
++		query.outputCount = &count;
++		query.versionIds = ids;
++		query.versionNames = names;
++		uint32_t code = api.Query(nullptr, &query.header);
++		if (code || count > 32) {
++			return fail(PROVIDER, code);
++		}
++		for (uint64_t i = 0; i < count; i++) {
++			if (names[i] && std::strcmp(names[i], "3.1.6") == 0 && ids[i]) {
++				selected.versionId = ids[i];
++				return true;
++			}
++		}
++		return fail(PROVIDER);
++	}
++
++	bool retire() {
++		// Keep resources alive through completed work. Only a resolution or mode
++		// change retires a context. Normal frames do not wait for the GPU.
++		Microsoft::WRL::ComPtr<ID3D12Fence> fence;
++		if (FAILED(backend.device->CreateFence(0, D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&fence))) ||
++				FAILED(queue->Signal(fence.Get(), 1)) || FAILED(fence->SetEventOnCompletion(1, nullptr))) {
++			return fail(RETIREMENT);
++		}
++		const uint32_t code = ngx_release ? ngx_release() : api.DestroyContext(&ctx, nullptr);
++		has_size = false;
++		ctx = nullptr;
++		return code == 0 || fail(RETIREMENT, code);
++	}
++
++	bool prepare(const WorldTemporalSR::Input &p, int p_mode) {
++		if (has_size && active_mode == p_mode && create.maxRenderSize.width == uint32_t(p.input.x) && create.maxRenderSize.height == uint32_t(p.input.y) &&
++				create.maxUpscaleSize.width == uint32_t(p.output.x) && create.maxUpscaleSize.height == uint32_t(p.output.y)) {
++			return true;
++		}
++		if (has_size && !retire()) {
++			return false;
++		}
++		active_mode = p_mode;
++		in_w.store(p.input.x);
++		in_h.store(p.input.y);
++		out_w.store(p.output.x);
++		out_h.store(p.output.y);
++		selected.header = { FFX_API_DESC_TYPE_OVERRIDE_VERSION, nullptr };
++		api_version.header = { FFX_API_CREATE_CONTEXT_DESC_TYPE_UPSCALE_VERSION, &selected.header };
++		api_version.version = FFX_UPSCALER_VERSION;
++		backend.header = { FFX_API_CREATE_CONTEXT_DESC_TYPE_BACKEND_DX12, &api_version.header };
++		create.header = { FFX_API_CREATE_CONTEXT_DESC_TYPE_UPSCALE, &backend.header };
++		create.flags = FFX_UPSCALE_ENABLE_AUTO_EXPOSURE | FFX_UPSCALE_ENABLE_DEPTH_INVERTED | FFX_UPSCALE_ENABLE_HIGH_DYNAMIC_RANGE;
++		create.maxRenderSize = { uint32_t(p.input.x), uint32_t(p.input.y) };
++		create.maxUpscaleSize = { uint32_t(p.output.x), uint32_t(p.output.y) };
++		if (ngx_record) {
++			has_size = true;
++			reset.store(true);
++			++contexts;
++			return true;
++		}
++		uint32_t code = api.CreateContext(&ctx, &create.header, nullptr);
++		if (code || !ctx) {
++			return fail(CONTEXT, code);
++		}
++		ffxQueryGetProviderVersion actual{};
++		actual.header.type = FFX_API_QUERY_DESC_TYPE_GET_PROVIDER_VERSION;
++		code = api.Query(&ctx, &actual.header);
++		if (code || !actual.versionName || std::strcmp(actual.versionName, "3.1.6") || actual.versionId != selected.versionId) {
++			return fail(VERSION, code);
++		}
++		has_size = true;
++		++contexts;
++		reset.store(true);
++		return true;
++	}
++};
++// Only the selected world RID is eligible. Keep independent contexts so an
++// unavailable NVIDIA provider never disables AMD, or vice versa.
++Backend amd(1);
++Backend nvidia(2);
++std::atomic<uint64_t> target{ 0 };
++std::atomic<int> request{ 0 }; // provider, preset and quality, one byte each
++std::atomic<uint64_t> detail_target{ 0 };
++std::atomic<float> detail_amount{ 0.0f };
++uint64_t last_output = 0; // render thread only
++
++Backend &backend(int p_request) {
++	return (p_request >> 16) == 2 ? nvidia : amd;
++}
++
++struct DispatchJob {
++	RDD::TextureID views[4];
++	ffxDispatchDescUpscale desc;
++	Backend *owner;
++	uint32_t mode;
++};
++
++FfxApiResource as_resource(RD *p_rd, RID p_rid, bool p_output = false) {
++	auto *tex = reinterpret_cast<ID3D12Resource *>(p_rd->get_driver_resource(RD::DRIVER_RESOURCE_TEXTURE, p_rid));
++	if (!tex || tex->GetDesc().DepthOrArraySize != 1 || tex->GetDesc().SampleDesc.Count != 1) {
++		return {};
++	}
++	return ffxApiGetResourceDX12(tex, p_output ? FFX_API_RESOURCE_STATE_UNORDERED_ACCESS : FFX_API_RESOURCE_STATE_COMPUTE_READ);
++}
++
++void record(RDD *p_driver, RDD::CommandBufferID p_commands, void *p_user) {
++	auto *work = static_cast<DispatchJob *>(p_user);
++	auto *desc = &work->desc;
++	Backend &state = *work->owner;
++	auto *driver = static_cast<RenderingDeviceDriverD3D12 *>(p_driver);
++	driver->world_prepare_textures(p_commands, work->views, false);
++	desc->commandList = driver->world_temporal_sr_command_list(p_commands);
++	uint32_t code = 0;
++	if (state.ngx_record) {
++		WorldNgxFrame job{ desc->commandList, desc->color.resource, desc->depth.resource, desc->motionVectors.resource,
++			desc->output.resource, desc->renderSize.width, desc->renderSize.height, desc->upscaleSize.width, desc->upscaleSize.height,
++			desc->jitterOffset.x, desc->jitterOffset.y, desc->frameTimeDelta, uint32_t(desc->reset), work->mode & 255U, 0, 0, work->mode >> 8 };
++		code = state.ngx_record(&job);
++		state.recommended_w.store(job.recommended_w);
++		state.recommended_h.store(job.recommended_h);
++	} else {
++		code = state.api.Dispatch(&state.ctx, &desc->header);
++	}
++	if (code == 0) {
++		// Interpolation consumes the same successfully resolved world on both backends.
++		WorldPresent::evaluated(bool(desc->reset), desc->frameTimeDelta);
++		++state.evaluated;
++		if (desc->reset) {
++			++state.resets;
++		}
++	} else {
++		// The graph is already recording. A late failure invalidates this frame.
++		// The next visit gets a fresh builtin FSR2 history.
++		state.fail(DISPATCH, code);
++	}
++	memdelete(work);
++}
++} // namespace
++
++// Pass the scene target separately. The Vulkan provider also resolves
++// before tonemapping, and neither provider should sharpen the HUD.
++void WorldTemporalSR::set_detail(RID p_target, float p_sharpness) {
++	detail_amount.store(CLAMP(p_sharpness, 0.0f, 1.0f));
++	detail_target.store(p_target.get_id());
++}
++
++float WorldTemporalSR::detail_for(RID p_target) {
++	return p_target.is_valid() && detail_target.load() == p_target.get_id() ? detail_amount.load() : 0.0f;
++}
++
++bool WorldTemporalSR::set_target(RID p_target, const String &p_provider, int p_quality, int p_preset) {
++	if (!p_target.is_valid()) {
++		target.store(0);
++		WorldPresent::clear_world();
++		return true;
++	}
++	const int id = p_provider == "fsr31" ? 1 : (p_provider == "dlss" ? 2 : 0);
++	if (OS::get_singleton()->get_current_rendering_driver_name() != "d3d12" || !id || p_quality < 1 || p_quality > (id == 2 ? 6 : 5) || p_preset < 0 || p_preset > 4) {
++		return false;
++	}
++	int mode = (id << 16) | ((id == 2 ? p_preset : 0) << 8) | p_quality;
++	backend(mode).reset.store(true);
++	request.store(mode);
++	target.store(p_target.get_id());
++	return true;
++}
++
++void WorldTemporalSR::reset_history() {
++	backend(request.load()).reset.store(true);
++}
++
++Dictionary WorldTemporalSR::get_status() {
++	const int mode = request.load();
++	Backend &state = backend(mode);
++	static const char *reasons[] = { "", "untracked texture view", "missing AMD upscaler", "loader or device",
++		"missing entrypoint", "3.1.6 unavailable", "context creation", "provider not 3.1.6", "unsupported input format",
++		"graph scheduling", "late dispatch failure", "context retirement", "missing NVIDIA upscaler", "NGX initialization" };
++	Dictionary d;
++	d["target"] = int64_t(target.load());
++	d["backend"] = state.provider == 2 ? "dlss" : "fsr31";
++	d["mode"] = mode & 255;
++	d["preset_hint"] = (mode >> 8) & 255;
++	d["sharpness"] = detail_amount.load();
++	d["render_size"] = Size2i(state.in_w.load(), state.in_h.load());
++	d["target_size"] = Size2i(state.out_w.load(), state.out_h.load());
++	d["submitted"] = int64_t(state.submitted.load());
++	d["evaluated"] = int64_t(state.evaluated.load());
++	d["resets"] = int64_t(state.resets.load());
++	d["contexts"] = int64_t(state.contexts.load());
++	d["runtime"] = state.evaluated.load() ? (state.provider == 2 ? "DLSS via NGX" : "3.1.6") : "";
++	d["recommended_w"] = int64_t(state.recommended_w.load());
++	d["recommended_h"] = int64_t(state.recommended_h.load());
++	d["error"] = reasons[state.failure.load()];
++	d["result"] = int64_t(state.result.load());
++	return d;
++}
++
++bool WorldTemporalSR::wants(RID p_target) {
++	return p_target.is_valid() && p_target.get_id() == target.load() && !backend(request.load()).failure.load() &&
++			OS::get_singleton()->get_current_rendering_driver_name() == "d3d12";
++}
++
++bool WorldTemporalSR::reset_builtin(RID p_target) {
++	if (last_output && p_target.get_id() == last_output) {
++		last_output = 0;
++		reset_history();
++		return true;
++	}
++	return false;
++}
++
++bool WorldTemporalSR::enqueue(RID p_target, const Input &p) {
++	RD *rd = RD::get_singleton();
++	const int mode = request.load();
++	Backend &state = backend(mode);
++	if (!wants(p_target) || request.load() != mode || !state.open(rd) || !state.prepare(p, mode & 65535)) {
++		return false;
++	}
++	ffxDispatchDescUpscale dispatch{};
++	dispatch.header.type = FFX_API_DISPATCH_DESC_TYPE_UPSCALE;
++	dispatch.color = as_resource(rd, p.color);
++	dispatch.depth = as_resource(rd, p.depth);
++	dispatch.motionVectors = as_resource(rd, p.motion);
++	dispatch.output = as_resource(rd, p.destination, true);
++	if (!dispatch.color.resource || !dispatch.depth.resource || !dispatch.motionVectors.resource || !dispatch.output.resource ||
++			dispatch.color.description.format == FFX_API_SURFACE_FORMAT_UNKNOWN ||
++			dispatch.depth.description.format == FFX_API_SURFACE_FORMAT_UNKNOWN ||
++			dispatch.motionVectors.description.format == FFX_API_SURFACE_FORMAT_UNKNOWN ||
++			dispatch.output.description.format == FFX_API_SURFACE_FORMAT_UNKNOWN) {
++		return state.fail(UNSUPPORTED_IMAGE);
++	}
++	dispatch.jitterOffset = { p.jitter.x, p.jitter.y };
++	dispatch.motionVectorScale = { float(p.input.x), float(p.input.y) };
++	dispatch.renderSize = state.create.maxRenderSize;
++	dispatch.upscaleSize = state.create.maxUpscaleSize;
++	dispatch.reset = state.reset.exchange(false);
++	dispatch.frameTimeDelta = CLAMP(p.dt_seconds * 1000.0f, 0.01f, 250.0f);
++	dispatch.preExposure = 1.0f;
++	dispatch.cameraNear = p.z_near;
++	dispatch.cameraFar = p.z_far;
++	dispatch.cameraFovAngleVertical = p.fovy_radians;
++	dispatch.viewSpaceToMetersFactor = 1.0f;
++	RD::CallbackResource resources[4] = {
++		{ p.color, RD::CALLBACK_RESOURCE_TYPE_TEXTURE, RD::CALLBACK_RESOURCE_USAGE_TEXTURE_SAMPLE },
++		{ p.depth, RD::CALLBACK_RESOURCE_TYPE_TEXTURE, RD::CALLBACK_RESOURCE_USAGE_TEXTURE_SAMPLE },
++		{ p.motion, RD::CALLBACK_RESOURCE_TYPE_TEXTURE, RD::CALLBACK_RESOURCE_USAGE_TEXTURE_SAMPLE },
++		{ p.destination, RD::CALLBACK_RESOURCE_TYPE_TEXTURE, RD::CALLBACK_RESOURCE_USAGE_STORAGE_IMAGE_READ_WRITE },
++	};
++	auto *copy = memnew(DispatchJob);
++	if (!rd->get_device_driver()->api_trait_get(RDD::API_TRAIT_HONORS_PIPELINE_BARRIERS)) {
++		for (int i = 0; i < 4; ++i) {
++			copy->views[i] = rd->texture_get_driver_id(resources[i].rid);
++			if (!copy->views[i].id) {
++				memdelete(copy);
++				return state.fail(UNTRACKED_VIEW);
++			}
++		}
++	}
++	copy->desc = dispatch;
++	copy->owner = &state;
++	copy->mode = uint32_t(mode & 65535);
++	if (rd->driver_callback_add(record, copy, VectorView<RD::CallbackResource>(resources, 4)) != OK) {
++		memdelete(copy);
++		return state.fail(SCHEDULE);
++	}
++	last_output = p_target.get_id();
++	++state.submitted;
++	return true;
++}
++
++static void shutdown_backend(Backend &state) {
++	if (state.ngx_close) {
++		state.ngx_close();
++		state.ngx_close = nullptr;
++	}
++	if (state.ctx) {
++		state.api.DestroyContext(&state.ctx, nullptr);
++		state.ctx = nullptr;
++	}
++	if (state.module) {
++		FreeLibrary(state.module);
++		state.module = nullptr;
++	}
++}
++
++void WorldTemporalSR::shutdown() {
++	detail_target.store(0);
++	target.store(0);
++	shutdown_backend(nvidia);
++	shutdown_backend(amd);
++}
+diff --git a/drivers/d3d12/world_temporal_sr.h b/drivers/d3d12/world_temporal_sr.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..e800986a21232be0180416e3e47b08d6106b97df
+--- /dev/null
++++ b/drivers/d3d12/world_temporal_sr.h
+@@ -0,0 +1,29 @@
++// SPDX-License-Identifier: MIT
++#pragma once
++
++#include "core/math/vector2.h"
++#include "core/math/vector2i.h"
++#include "core/templates/rid.h"
++#include "core/variant/dictionary.h"
++
++// The world viewport supplies RenderingServer.viewport_get_render_target().
++// No global replacement of the FSR2 mode. No other render target is eligible.
++class WorldTemporalSR {
++public:
++	struct Input {
++		Size2i input;
++		Size2i output;
++		RID color, depth, motion, destination;
++		Vector2 jitter;
++		float z_near, z_far, fovy_radians, dt_seconds;
++	};
++	static bool set_target(RID p_target, const String &p_provider, int p_quality, int p_preset);
++	static void set_detail(RID p_target, float p_sharpness);
++	static float detail_for(RID p_target);
++	static void reset_history();
++	static Dictionary get_status();
++	static bool wants(RID p_target);
++	static bool reset_builtin(RID p_target);
++	static bool enqueue(RID p_target, const Input &p_input);
++	static void shutdown();
++};
+diff --git a/drivers/vulkan/rendering_context_driver_vulkan.cpp b/drivers/vulkan/rendering_context_driver_vulkan.cpp
+index fdb6b4a1ac6728027d81f22c94f9790a561f7430..5aad6012f33b982c9fd3c86d2806e51363186621 100644
+--- a/drivers/vulkan/rendering_context_driver_vulkan.cpp
++++ b/drivers/vulkan/rendering_context_driver_vulkan.cpp
+@@ -899,11 +899,34 @@ Error RenderingContextDriverVulkan::_create_vulkan_instance(const VkInstanceCrea
+ 	return OK;
+ }
+
++#if defined(WINDOWS_ENABLED) && defined(USE_VOLK)
++// One optional graphics extension can provide a Vulkan dispatch table at CORE startup.
++// An absent or unsupported provider leaves the normal Godot loader intact. The extension
++// must remain resident until after the final Vulkan device has been destroyed.
++using NdivVulkanProvider = PFN_vkGetInstanceProcAddr (*)();
++static NdivVulkanProvider ndiv_vulkan_provider = nullptr;
++extern "C" __declspec(dllexport) bool ndiv_register_vulkan_provider_v1(NdivVulkanProvider p_provider) {
++	if (!p_provider || ndiv_vulkan_provider || vkGetInstanceProcAddr) {
++		return false;
++	}
++	ndiv_vulkan_provider = p_provider;
++	return true;
++}
++#endif
++
+ Error RenderingContextDriverVulkan::initialize() {
+ 	Error err;
+
+ #ifdef USE_VOLK
+-	if (volkInitialize() != VK_SUCCESS) {
++	PFN_vkGetInstanceProcAddr provider = nullptr;
++#ifdef WINDOWS_ENABLED
++	if (ndiv_vulkan_provider) {
++		provider = ndiv_vulkan_provider();
++	}
++#endif
++	if (provider) {
++		volkInitializeCustom(provider);
++	} else if (volkInitialize() != VK_SUCCESS) {
+ 		return FAILED;
+ 	}
+ #endif
+diff --git a/platform/windows/display_server_windows.cpp b/platform/windows/display_server_windows.cpp
+index e8217861662c37e076e033b99bb882ec56c8595f..03da37d53d19c5e530cb445a51458acdd920cf2c 100644
+--- a/platform/windows/display_server_windows.cpp
++++ b/platform/windows/display_server_windows.cpp
+@@ -29,6 +29,9 @@
+ /**************************************************************************/
+
+ #include "display_server_windows.h"
++#ifdef D3D12_ENABLED
++#include "drivers/d3d12/world_present.h"
++#endif
+
+ #include "drop_target_windows.h"
+ #include "key_mapping_windows.h"
+@@ -217,6 +220,63 @@ Vector2i _logical_to_physical(const Vector2i &p_point) {
+ 	return Vector2i(p1.x, p1.y);
+ }
+
++// Both the Win32 clip region and the presenter use client-space pixels.
++// The world starts at the client origin in this backend.
++static RECT _ndiv_game_rect(int p_width, int p_height) {
++	return { 0, 0, p_width, p_height };
++}
++
++#if defined(VULKAN_ENABLED) && !defined(TOOLS_ENABLED)
++// The window thread publishes both sizes together. Never call DisplayServer
++// from vkQueuePresentKHR: changing mode can be waiting for the render thread.
++static SRWLOCK ndiv_view_lock = SRWLOCK_INIT;
++static HWND ndiv_view_window = nullptr;
++static SIZE ndiv_surface = {};
++static RECT ndiv_view = {};
++
++static void _ndiv_publish_vulkan_view(HWND p_window, const Size2i &p_surface, const Size2i &p_visible) {
++	AcquireSRWLockExclusive(&ndiv_view_lock);
++	ndiv_view_window = p_window;
++	ndiv_surface = { p_surface.x, p_surface.y };
++	ndiv_view = _ndiv_game_rect(p_visible.x, p_visible.y);
++	ReleaseSRWLockExclusive(&ndiv_view_lock);
++}
++
++// Versioned Windows ABI. No engine objects or borrowed pointers cross it.
++extern "C" __declspec(dllexport) BOOL ndiv_vulkan_view_v1(HWND p_window, SIZE *r_surface, RECT *r_view) {
++	if (!p_window || !r_surface || !r_view) {
++		return FALSE;
++	}
++	AcquireSRWLockShared(&ndiv_view_lock);
++	const bool match = ndiv_view_window == p_window;
++	if (match) {
++		*r_surface = ndiv_surface;
++		*r_view = ndiv_view;
++	}
++	ReleaseSRWLockShared(&ndiv_view_lock);
++	return match ? TRUE : FALSE;
++}
++#endif
++
++#ifdef RD_ENABLED
++// Borderless Windows can be larger than their visible region. Keep the HWND
++// and clipping logic intact. Only the main opaque D3D12 game swapchain uses
++// DXGI_SCALING_NONE and must match the visible world and UI pixel for pixel.
++static Size2i _ndiv_surface_size(DisplayServerEnums::WindowID p_id, const String &p_driver, HWND p_window, const Size2i &p_visible, const Vector2i &p_padding, bool p_minimized) {
++#if defined(VULKAN_ENABLED) && !defined(TOOLS_ENABLED)
++	if (p_id == DisplayServerEnums::MAIN_WINDOW_ID && p_driver == "vulkan") {
++		_ndiv_publish_vulkan_view(p_minimized ? nullptr : p_window, p_visible + p_padding, p_visible);
++	}
++#endif
++#if defined(D3D12_ENABLED) && !defined(TOOLS_ENABLED)
++	if (p_id == DisplayServerEnums::MAIN_WINDOW_ID && p_driver == "d3d12" && !OS::get_singleton()->is_layered_allowed()) {
++		return p_visible;
++	}
++#endif
++	return p_visible + p_padding;
++}
++#endif
++
+ Vector2i DisplayServerWindows::_get_screen_expand_offset(int p_screen) const {
+ 	Vector2i p1 = _logical_to_physical(screen_get_position(p_screen));
+ 	Vector2i p2 = _logical_to_physical(screen_get_position(p_screen) + screen_get_size(p_screen));
+@@ -2217,6 +2277,7 @@ void DisplayServerWindows::_update_window_mouse_passthrough(DisplayServerEnums::
+ 	if (!clip_pixel && !pass_set) {
+ 		SetWindowRgn(wd.hWnd, nullptr, TRUE);
+ 	} else {
++		const RECT view = _ndiv_game_rect(wd.width, wd.height);
+ 		HRGN region = nullptr;
+ 		if (pass_set) {
+ 			Vector<POINT> points;
+@@ -2233,10 +2294,10 @@ void DisplayServerWindows::_update_window_mouse_passthrough(DisplayServerEnums::
+ 			}
+ 			region = CreatePolygonRgn(points.ptr(), points.size(), ALTERNATE);
+ 		} else {
+-			region = CreateRectRgn(0, 0, wd.width, wd.height);
++			region = CreateRectRgnIndirect(&view);
+ 		}
+ 		if (clip_pixel) {
+-			HRGN region_clip = CreateRectRgn(0, 0, wd.width, wd.height);
++			HRGN region_clip = CreateRectRgnIndirect(&view);
+ 			CombineRgn(region, region, region_clip, RGN_AND);
+ 			DeleteObject(region_clip);
+ 		}
+@@ -5622,6 +5683,9 @@ LRESULT DisplayServerWindows::_handle_early_window_message(HWND hWnd, UINT uMsg,
+ // The window procedure for our window class "Engine", used to handle processing of window-related system messages/events.
+ // See: https://docs.microsoft.com/en-us/windows/win32/winmsg/window-procedures
+ LRESULT DisplayServerWindows::WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
++#ifdef D3D12_ENABLED
++	WorldPresent::window_message(hWnd, uMsg, wParam != 0);
++#endif
+ 	if (drop_events) {
+ 		if (user_proc) {
+ 			return CallWindowProcW(user_proc, hWnd, uMsg, wParam, lParam);
+@@ -6673,7 +6737,8 @@ LRESULT DisplayServerWindows::WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARA
+ #if defined(RD_ENABLED)
+ 				if (window.create_completed && rendering_context && window.rendering_context_window_created) {
+ 					// Note: Trigger resize event to update swapchains when window is minimized/restored, even if size is not changed.
+-					rendering_context->window_set_size(window_id, window.width + off.x, window.height + off.y);
++					const Size2i surface_size = _ndiv_surface_size(window_id, rendering_driver, window.hWnd, Size2i(window.width, window.height), off, window.minimized);
++					rendering_context->window_set_size(window_id, surface_size.x, surface_size.y);
+ 				}
+ #endif
+ #if defined(GLES3_ENABLED)
+@@ -6887,6 +6952,11 @@ LRESULT DisplayServerWindows::WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARA
+
+ 		} break;
+ 		case WM_DESTROY: {
++#if defined(VULKAN_ENABLED) && !defined(TOOLS_ENABLED)
++			if (window_id == DisplayServerEnums::MAIN_WINDOW_ID) {
++				_ndiv_publish_vulkan_view(nullptr, Size2i(), Size2i());
++			}
++#endif
+ 			AccessibilityServer::get_singleton()->window_destroy(window_id);
+
+ 			Input::get_singleton()->flush_buffered_events();
+@@ -7504,7 +7574,8 @@ Error DisplayServerWindows::_create_rendering_context_window(DisplayServerEnums:
+ 	ERR_FAIL_COND_V_MSG(err != OK, err, vformat("Failed to create %s window.", p_rendering_driver));
+
+ 	Vector2i off = (wd.multiwindow_fs || (!wd.fullscreen && wd.borderless && wd.maximized)) ? _get_screen_expand_offset(window_get_current_screen(p_window_id)) : Vector2i();
+-	rendering_context->window_set_size(p_window_id, wd.width + off.x, wd.height + off.y);
++	const Size2i surface_size = _ndiv_surface_size(p_window_id, p_rendering_driver, wd.hWnd, Size2i(wd.width, wd.height), off, wd.minimized);
++	rendering_context->window_set_size(p_window_id, surface_size.x, surface_size.y);
+ 	wd.rendering_context_window_created = true;
+
+ 	return OK;
+diff --git a/platform/windows/os_windows.cpp b/platform/windows/os_windows.cpp
+index 1cf034bf48e6f72d8bee9fd1e799d54e9bf9ad5c..2137357d5ca43230d164852b6e4acd8ca5fc9a20 100644
+--- a/platform/windows/os_windows.cpp
++++ b/platform/windows/os_windows.cpp
+@@ -29,6 +29,9 @@
+ /**************************************************************************/
+
+ #include "os_windows.h"
++#ifdef D3D12_ENABLED
++#include "drivers/d3d12/world_present.h"
++#endif
+
+ #include "display_server_windows.h"
+ #include "lang_table.h"
+@@ -2349,8 +2352,15 @@ void OS_Windows::run() {
+ 	while (true) {
+ 		GodotProfileFrameMark;
+ 		GodotProfileZone("OS_Windows::run");
++#ifdef D3D12_ENABLED
++		WorldPresent::simulation_begin();
++#endif
+ 		DisplayServer::get_singleton()->process_events(); // get rid of pending events
+-		if (Main::iteration()) {
++		const bool quit = Main::iteration();
++#ifdef D3D12_ENABLED
++		WorldPresent::simulation_end(false); // Also close frames skipped while minimized.
++#endif
++		if (quit) {
+ 			break;
+ 		}
+ 	}
+diff --git a/servers/rendering/renderer_rd/effects/tone_mapper.cpp b/servers/rendering/renderer_rd/effects/tone_mapper.cpp
+index 3ee5b78aa9dc1d28f834ca7fa70ed0052f41af55..22e00be552c249799e35c0092439b3a7497500a2 100644
+--- a/servers/rendering/renderer_rd/effects/tone_mapper.cpp
++++ b/servers/rendering/renderer_rd/effects/tone_mapper.cpp
+@@ -124,6 +124,8 @@ void ToneMapper::tonemapper(RID p_source_color, RID p_dst_framebuffer, const Ton
+ 	memset(&tonemap.push_constant, 0, sizeof(TonemapPushConstant));
+
+ 	tonemap.push_constant.flags |= p_settings.use_bcs ? TONEMAP_FLAG_USE_BCS : 0;
++	// The next byte is free on the desktop path. Keep the push constant layout.
++	tonemap.push_constant.flags |= uint32_t(p_settings.world_sharpness * 255.0f + 0.5f) << 8;
+ 	tonemap.push_constant.bcs[0] = p_settings.brightness;
+ 	tonemap.push_constant.bcs[1] = p_settings.contrast;
+ 	tonemap.push_constant.bcs[2] = p_settings.saturation;
+diff --git a/servers/rendering/renderer_rd/effects/tone_mapper.h b/servers/rendering/renderer_rd/effects/tone_mapper.h
+index 68b6da1758c7db24284297b97da671988f0559da..84915e6c6e992af3938df6f9f4aa26a52ae06b21 100644
+--- a/servers/rendering/renderer_rd/effects/tone_mapper.h
++++ b/servers/rendering/renderer_rd/effects/tone_mapper.h
+@@ -184,6 +184,7 @@ public:
+ 		float auto_exposure_scale = 0.5;
+ 		RID exposure_texture;
+ 		float luminance_multiplier = 1.0;
++		float world_sharpness = 0.0;
+
+ 		bool use_bcs = false;
+ 		float brightness = 1.0;
+diff --git a/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp b/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp
+index 370d3b66ce817d9accf17f6339625e7120a6f238..a221113c9c1148bc8514073e8fba96acbce10d4c 100644
+--- a/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp
++++ b/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp
+@@ -29,6 +29,10 @@
+ /**************************************************************************/
+
+ #include "render_forward_clustered.h"
++#ifdef D3D12_ENABLED
++#include "drivers/d3d12/world_temporal_sr.h"
++#include "drivers/d3d12/world_present.h"
++#endif
+
+ #include "core/config/project_settings.h"
+ #include "servers/rendering/renderer_rd/environment/fog.h"
+@@ -1802,6 +1806,15 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
+ 	}
+
+ 	bool using_upscaling = scale_type != SCALE_NONE;
++#ifdef D3D12_ENABLED
++	// FSR2 handles static (-1, -1) vectors itself. External temporal providers
++	// need a dense field, including camera motion, before dynamic objects draw.
++	const bool use_world_temporal_sr = scale_type == SCALE_FSR2 && rb_data.is_valid() &&
++			rb->get_view_count() == 1 && !p_render_data->scene_data->cam_projection.is_orthogonal() &&
++			WorldTemporalSR::wants(rb->get_render_target());
++#else
++	const bool use_world_temporal_sr = false;
++#endif
+
+ 	// check if we need motion vectors
+ 	bool motion_vectors_required;
+@@ -1862,7 +1875,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
+
+ 		if (p_render_data->scene_data->calculate_motion_vectors) {
+ 			color_pass_flags |= COLOR_PASS_FLAG_MOTION_VECTORS;
+-			scene_shader.enable_advanced_shader_group();
++			scene_shader.enable_motion_shader_group();
+
+ 			// Indicate pipelines for motion vectors are required.
+ 			global_pipeline_data_required.use_motion_vectors = true;
+@@ -1979,8 +1992,11 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
+ 		rb_data->ensure_normal_roughness_texture();
+ 	}
+
+-	if (using_sss || using_separate_specular || scene_state.used_lightmap || using_voxelgi || global_surface_data.sss_used) {
+-		scene_shader.enable_advanced_shader_group(p_render_data->scene_data->view_count > 1);
++	// Pipeline precompilation also combines flags seen in different views.
++	// Once both stereo and motion have been observed keep all combinations.
++	const bool stereo_motion = global_pipeline_data_required.use_motion_vectors && global_pipeline_data_required.use_multiview;
++	if (stereo_motion || using_sss || using_separate_specular || scene_state.used_lightmap || scene_state.lightmaps_used > 0 || using_voxelgi || global_surface_data.sss_used) {
++		scene_shader.enable_advanced_shader_group(stereo_motion || p_render_data->scene_data->view_count > 1);
+ 	}
+
+ 	// Update the global pipeline requirements with all the features found to be in use in this scene.
+@@ -2227,7 +2243,10 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
+ 		RD::get_singleton()->draw_command_end_label();
+
+ 		if (using_motion_pass) {
+-			if (scale_type == SCALE_MFX) {
++			if (scale_type == SCALE_MFX || use_world_temporal_sr) {
++				if (!motion_vectors_store) {
++					motion_vectors_store = memnew(RendererRD::MotionVectorsStore);
++				}
+ 				motion_vectors_store->process(rb,
+ 						p_render_data->scene_data->cam_projection, p_render_data->scene_data->cam_transform,
+ 						p_render_data->scene_data->prev_cam_projection, p_render_data->scene_data->prev_cam_transform);
+@@ -2460,15 +2479,18 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
+
+ 	if (rb_data.is_valid() && (using_upscaling || using_taa)) {
+ 		if (scale_type == SCALE_FSR2) {
+-			rb_data->ensure_fsr2(fsr2_effect);
+-
+ 			RID exposure;
+ 			if (RSG::camera_attributes->camera_attributes_uses_auto_exposure(p_render_data->camera_attributes)) {
+ 				exposure = luminance->get_current_luminance_buffer(rb);
+ 			}
+
+-			RD::get_singleton()->draw_command_begin_label("FSR2");
+-			RENDER_TIMESTAMP("FSR2");
++			if (use_world_temporal_sr) {
++				RD::get_singleton()->draw_command_begin_label("World temporal SR");
++				RENDER_TIMESTAMP("World temporal SR");
++			} else {
++				RD::get_singleton()->draw_command_begin_label("FSR2");
++				RENDER_TIMESTAMP("FSR2");
++			}
+
+ 			for (uint32_t v = 0; v < rb->get_view_count(); v++) {
+ 				real_t fov = p_render_data->scene_data->cam_projection.get_fov();
+@@ -2476,7 +2498,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
+ 				real_t fovy = p_render_data->scene_data->cam_projection.get_fovy(fov, 1.0 / aspect);
+ 				Vector2 jitter = p_render_data->scene_data->taa_jitter * Vector2(rb->get_internal_size()) * 0.5f;
+ 				RendererRD::FSR2Effect::Parameters params;
+-				params.context = rb_data->get_fsr2_context();
++				params.context = nullptr;
+ 				params.internal_size = rb->get_internal_size();
+ 				params.sharpness = CLAMP(1.0f - (rb->get_fsr_sharpness() / 2.0f), 0.0f, 1.0f);
+ 				params.color = rb->get_internal_texture(v);
+@@ -2501,6 +2523,22 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
+ 				const Transform3D &cur_transform = p_render_data->scene_data->cam_transform;
+ 				params.reprojection = (correction * prev_proj) * prev_transform.affine_inverse() * cur_transform * (correction * cur_proj).inverse();
+
++#ifdef D3D12_ENABLED
++				if (use_world_temporal_sr) {
++					const Projection &projection = p_render_data->scene_data->cam_projection;
++					WorldTemporalSR::Input input{ params.internal_size, rb->get_target_size(),
++						params.color, params.depth, params.velocity, params.output, params.jitter,
++						params.z_near, params.z_far, float(2.0 * Math::atan(1.0 / Math::abs(projection[1][1]))), params.delta_time };
++					if (WorldTemporalSR::enqueue(rb->get_render_target(), input)) {
++						WorldPresent::camera(rb->get_render_target(), params.depth, params.velocity, input.input, input.output,
++								params.jitter, params.z_near, params.z_far, input.fovy_radians, cur_proj, prev_proj, cur_transform, prev_transform);
++						continue;
++					}
++				}
++				params.reset_accumulation = WorldTemporalSR::reset_builtin(rb->get_render_target());
++#endif
++				rb_data->ensure_fsr2(fsr2_effect);
++				params.context = rb_data->get_fsr2_context();
+ 				fsr2_effect->upscale(params);
+ 			}
+
+@@ -5266,12 +5304,12 @@ RenderForwardClustered::~RenderForwardClustered() {
+ 		memdelete(mfx_temporal_effect);
+ 		mfx_temporal_effect = nullptr;
+ 	}
++#endif
+
+ 	if (motion_vectors_store) {
+ 		memdelete(motion_vectors_store);
+ 		motion_vectors_store = nullptr;
+ 	}
+-#endif
+
+ 	RD::get_singleton()->free_rid(shadow_sampler);
+ 	RSG::light_storage->directional_shadow_atlas_set_size(0);
+diff --git a/servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp b/servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp
+index 44a97f359431e0500fe318278763bc4163a76cdb..a2b2fabd450140ff6899d147477fb18acf32935a 100644
+--- a/servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp
++++ b/servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp
+@@ -32,6 +32,7 @@
+
+ #include "core/config/project_settings.h"
+ #include "core/math/math_defs.h"
++#include "servers/rendering/rendering_server.h"
+ #include "servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.h"
+ #include "servers/rendering/renderer_rd/renderer_compositor_rd.h"
+ #include "servers/rendering/renderer_rd/storage_rd/material_storage.h"
+@@ -634,6 +635,7 @@ SceneShaderForwardClustered::~SceneShaderForwardClustered() {
+ 	material_storage->material_free(overdraw_material);
+ 	material_storage->material_free(default_material);
+ 	material_storage->material_free(debug_shadow_splits_material);
++	singleton = nullptr;
+ }
+
+ void SceneShaderForwardClustered::init(const String p_defines) {
+@@ -676,7 +678,11 @@ void SceneShaderForwardClustered::init(const String p_defines) {
+ 			ShaderGroup group = SHADER_GROUP_BASE;
+ 			bool advanced_group = (i & SHADER_COLOR_PASS_FLAG_SEPARATE_SPECULAR) || (i & SHADER_COLOR_PASS_FLAG_LIGHTMAP) || (i & SHADER_COLOR_PASS_FLAG_MOTION_VECTORS);
+ 			bool multiview_group = i & SHADER_COLOR_PASS_FLAG_MULTIVIEW;
+-			if (advanced_group && multiview_group) {
++			// A monitor using temporal AA or upscaling commonly needs just these
++			// two permutations. Keep the shader text and every variant index intact.
++			if ((i & ~SHADER_COLOR_PASS_FLAG_UBERSHADER) == SHADER_COLOR_PASS_FLAG_MOTION_VECTORS) {
++				group = SHADER_GROUP_MOTION;
++			} else if (advanced_group && multiview_group) {
+ 				group = SHADER_GROUP_ADVANCED_MULTIVIEW;
+ 			} else if (advanced_group) {
+ 				group = SHADER_GROUP_ADVANCED;
+@@ -1024,7 +1030,24 @@ void SceneShaderForwardClustered::enable_multiview_shader_group() {
+ 	shader.enable_group(SHADER_GROUP_MULTIVIEW);
+ }
+
++// Keep all shader-version access on the render thread. The polling
++// caller can continue drawing the loading screen or the previous mode.
++int SceneShaderForwardClustered::prepare_world_motion() {
++	if (!singleton || !RS::get_singleton() || !RS::get_singleton()->is_on_render_thread()) {
++		return -1;
++	}
++	singleton->enable_motion_shader_group();
++	return singleton->shader.group_compilation_progress(SHADER_GROUP_MOTION);
++}
++
++void SceneShaderForwardClustered::enable_motion_shader_group() {
++	shader.enable_group(SHADER_GROUP_MOTION, true);
++}
++
+ void SceneShaderForwardClustered::enable_advanced_shader_group(bool p_needs_multiview) {
++	// Preserve the entire advanced set for XR, GI, lightmaps, separate
++	// specular and the shader baker, including the two variants moved out.
++	enable_motion_shader_group();
+ 	if (p_needs_multiview || RendererCompositorRD::get_singleton()->is_xr_enabled()) {
+ 		shader.enable_group(SHADER_GROUP_ADVANCED_MULTIVIEW);
+ 	}
+diff --git a/servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.h b/servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.h
+index a9d78890a36b79005e07027a6195ac354e138f6d..80d830a6d07ba49ac97e93981eb2f3bfafd482a6 100644
+--- a/servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.h
++++ b/servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.h
+@@ -48,6 +48,7 @@ public:
+ 		SHADER_GROUP_ADVANCED,
+ 		SHADER_GROUP_MULTIVIEW,
+ 		SHADER_GROUP_ADVANCED_MULTIVIEW,
++		SHADER_GROUP_MOTION, // Single-view colour with motion vectors, with and without the ubershader.
+ 	};
+
+ 	// Not an enum because these values are constants that are processed as numbers
+@@ -381,6 +382,8 @@ public:
+ 	void init(const String p_defines);
+ 	void set_default_specialization(const ShaderSpecialization &p_specialization);
+ 	void enable_multiview_shader_group();
++	static int prepare_world_motion();
++	void enable_motion_shader_group();
+ 	void enable_advanced_shader_group(bool p_needs_multiview = false);
+ 	bool is_multiview_shader_group_enabled() const;
+ 	bool is_advanced_shader_group_enabled(bool p_multiview) const;
+diff --git a/servers/rendering/renderer_rd/renderer_scene_render_rd.cpp b/servers/rendering/renderer_rd/renderer_scene_render_rd.cpp
+index fb4d422858337475b3e36613a1eb2b301a543362..8f1de045bcd52d0518ae18028a3141b53763b145 100644
+--- a/servers/rendering/renderer_rd/renderer_scene_render_rd.cpp
++++ b/servers/rendering/renderer_rd/renderer_scene_render_rd.cpp
+@@ -29,6 +29,9 @@
+ /**************************************************************************/
+
+ #include "renderer_scene_render_rd.h"
++#ifdef D3D12_ENABLED
++#include "drivers/d3d12/world_temporal_sr.h"
++#endif
+
+ #include "core/config/project_settings.h"
+ #include "core/io/image.h"
+@@ -722,6 +725,11 @@ void RendererSceneRenderRD::_render_buffers_post_process_and_tonemap(const Rende
+
+ 		tonemap.use_fxaa = use_fxaa;
+ 		tonemap.texture_size = Vector2i(color_size.x, color_size.y);
++#ifdef D3D12_ENABLED
++		if (rb->get_view_count() == 1 && scale_mode == RSE::VIEWPORT_SCALING_3D_MODE_FSR2) {
++			tonemap.world_sharpness = WorldTemporalSR::detail_for(render_target);
++		}
++#endif
+
+ 		if (p_render_data->environment.is_valid()) {
+ 			// When we are using RGB10A2 render buffer format, our scene
+diff --git a/servers/rendering/renderer_rd/shader_rd.cpp b/servers/rendering/renderer_rd/shader_rd.cpp
+index a9739f255060d9eccbaaa49b78cd7fa97b7287b9..5f0ca03260af85cbc3927508c801a5724abc1519 100644
+--- a/servers/rendering/renderer_rd/shader_rd.cpp
++++ b/servers/rendering/renderer_rd/shader_rd.cpp
+@@ -713,7 +713,7 @@ void ShaderRD::_allocate_placeholders(Version *p_version, int p_group) {
+
+ // Try to compile all variants for a given group.
+ // Will skip variants that are disabled.
+-void ShaderRD::_compile_version_start(Version *p_version, int p_group) {
++void ShaderRD::_compile_version_start(Version *p_version, int p_group, bool p_background) {
+ 	if (!group_enabled[p_group]) {
+ 		return;
+ 	}
+@@ -732,7 +732,13 @@ void ShaderRD::_compile_version_start(Version *p_version, int p_group) {
+ 	compile_data.version = p_version;
+ 	compile_data.group = p_group;
+
+-	WorkerThreadPool::GroupID group_task = WorkerThreadPool::get_singleton()->add_template_group_task(this, &ShaderRD::_compile_variant, compile_data, group_to_variant_map[p_group].size(), -1, true, SNAME("ShaderCompilation"));
++	// A newly enabled group can queue every material at once. Use the pool's
++	// bounded low-priority queue for that burst only. Later material changes
++	// and groups required at startup keep their original priority.
++	WorkerThreadPool *pool = WorkerThreadPool::get_singleton();
++	const int count = group_to_variant_map[p_group].size();
++	const bool background = p_background && pool->get_thread_count() >= 4;
++	WorkerThreadPool::GroupID group_task = pool->add_template_group_task(this, &ShaderRD::_compile_variant, compile_data, count, background ? MIN(count, pool->get_thread_count()) : -1, !background, SNAME("ShaderCompilation"));
+ 	p_version->group_compilation_tasks.write[p_group] = group_task;
+ }
+
+@@ -928,7 +934,7 @@ int ShaderRD::get_variant_to_group(int p_variant) const {
+ 	return variant_to_group[p_variant];
+ }
+
+-void ShaderRD::enable_group(int p_group) {
++void ShaderRD::enable_group(int p_group, bool p_background) {
+ 	ERR_FAIL_INDEX(p_group, group_enabled.size());
+
+ 	if (group_enabled[p_group]) {
+@@ -942,11 +948,38 @@ void ShaderRD::enable_group(int p_group) {
+ 	for (const RID &version_rid : version_owner.get_owned_list()) {
+ 		Version *version = version_owner.get_or_null(version_rid);
+ 		version->mutex->lock();
+-		_compile_version_start(version, p_group);
++		_compile_version_start(version, p_group, p_background);
+ 		version->mutex->unlock();
+ 	}
+ }
+
++// Render-thread poll. The regular first use or free still owns completion
++// and caching. Avoid waiting here, including when material code is changing.
++int ShaderRD::group_compilation_progress(int p_group) {
++	ERR_FAIL_INDEX_V(p_group, group_enabled.size(), 100);
++	int total = 0;
++	int pending = 0;
++	for (const RID &id : version_owner.get_owned_list()) {
++		Version *version = version_owner.get_or_null(id);
++		if (!version) {
++			continue;
++		}
++		++total;
++		if (!version->mutex->try_lock()) {
++			++pending;
++			continue;
++		}
++		if (p_group < version->group_compilation_tasks.size()) {
++			const auto task = version->group_compilation_tasks[p_group];
++			if (task != 0 && !WorkerThreadPool::get_singleton()->is_group_task_completed(task)) {
++				++pending;
++			}
++		}
++		version->mutex->unlock();
++	}
++	return pending ? (total - pending) * 100 / total : 100;
++}
++
+ bool ShaderRD::is_group_enabled(int p_group) const {
+ 	return group_enabled[p_group];
+ }
+diff --git a/servers/rendering/renderer_rd/shader_rd.h b/servers/rendering/renderer_rd/shader_rd.h
+index 9ec4cbd0c8823330fbabec2cde808179cbb87075..b220a0aa363eb3576d9d2a7fc03698aaa2f1cea5 100644
+--- a/servers/rendering/renderer_rd/shader_rd.h
++++ b/servers/rendering/renderer_rd/shader_rd.h
+@@ -102,7 +102,7 @@ private:
+
+ 	void _initialize_version(Version *p_version);
+ 	void _clear_version(Version *p_version);
+-	void _compile_version_start(Version *p_version, int p_group);
++	void _compile_version_start(Version *p_version, int p_group, bool p_background = false);
+ 	void _compile_version_end(Version *p_version, int p_group);
+ 	void _compile_ensure_finished(Version *p_version);
+ 	void _allocate_placeholders(Version *p_version, int p_group);
+@@ -238,7 +238,8 @@ public:
+ 	int get_variant_to_group(int p_variant) const;
+
+ 	// Enable/disable groups for things that might be enabled at run time.
+-	void enable_group(int p_group);
++	void enable_group(int p_group, bool p_background = false);
++	int group_compilation_progress(int p_group);
+ 	bool is_group_enabled(int p_group) const;
+ 	int64_t get_group_count() const;
+ 	const LocalVector<int> &get_group_to_variants(int p_group) const;
+diff --git a/servers/rendering/renderer_rd/shaders/effects/tonemap.glsl b/servers/rendering/renderer_rd/shaders/effects/tonemap.glsl
+index 0d6659251056122585ee372f616d282be5848b4c..e06acc2134d37ff2fbf5eaca45f17ef5532379fb 100644
+--- a/servers/rendering/renderer_rd/shaders/effects/tonemap.glsl
++++ b/servers/rendering/renderer_rd/shaders/effects/tonemap.glsl
+@@ -856,6 +856,23 @@ void main() {
+ 	vec4 color = textureLod(source_color, vec3(uv_interp, ViewIndex), 0.0f);
+ #else
+ 	vec4 color = textureLod(source_color, uv_interp, 0.0f);
++	// NDIV: sharpen reconstructed scene luminance, before cockpit and UI.
++	// Limit contrast gain near hard silhouettes and leave chromaticity alone.
++	float sharpness = float((params.flags >> 8u) & 255u) / 255.0;
++	if (sharpness > 0.0) {
++		const vec3 weights = vec3(0.2126, 0.7152, 0.0722);
++		float n = dot(textureLodOffset(source_color, uv_interp, 0.0, ivec2(0, -1)).rgb, weights);
++		float s = dot(textureLodOffset(source_color, uv_interp, 0.0, ivec2(0, 1)).rgb, weights);
++		float e = dot(textureLodOffset(source_color, uv_interp, 0.0, ivec2(1, 0)).rgb, weights);
++		float w = dot(textureLodOffset(source_color, uv_interp, 0.0, ivec2(-1, 0)).rgb, weights);
++		float mid = dot(color.rgb, weights);
++		float hi = max(mid, max(max(n, s), max(e, w)));
++		float lo = min(mid, min(min(n, s), min(e, w)));
++		float contrast = (hi - lo) / max(hi + lo, 0.006);
++		float high_pass = mid - (n + s + e + w) * 0.25;
++		float boost = (1.7 - 1.15 * contrast) * high_pass / max(mid, 0.015);
++		color.rgb *= 1.0 + sharpness * clamp(boost, -0.36, 0.36);
++	}
+ #endif
+ 	color.rgb *= params.luminance_multiplier;
+
+diff --git a/servers/rendering/rendering_device.cpp b/servers/rendering/rendering_device.cpp
+index 408e3fa0c214d27640473e43eaf71cefc6308c32..6c235265afc42c225ad4a6c69d61a79073dc05c6 100644
+--- a/servers/rendering/rendering_device.cpp
++++ b/servers/rendering/rendering_device.cpp
+@@ -29,6 +29,11 @@
+ /**************************************************************************/
+
+ #include "rendering_device.h"
++#ifdef D3D12_ENABLED
++#include "drivers/d3d12/world_temporal_sr.h"
++#include "drivers/d3d12/world_present.h"
++#include "servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.h"
++#endif
+ #include "rendering_device.compat.inc"
+
+ #include "core/config/engine.h"
+@@ -8875,6 +8880,11 @@ void RenderingDevice::finalize() {
+ 		_flush_and_stall_for_all_frames(false);
+ 	}
+
++#ifdef D3D12_ENABLED
++	if (this == get_singleton()) {
++		WorldTemporalSR::shutdown();
++	}
++#endif
+ 	// Wait for transfer workers to finish.
+ 	_submit_transfer_workers();
+ 	_wait_for_transfer_workers();
+@@ -9059,6 +9069,18 @@ bool RenderingDevice::has_feature(const Features p_feature) const {
+ }
+
+ void RenderingDevice::_bind_methods() {
++#ifdef D3D12_ENABLED
++	ClassDB::bind_static_method("RenderingDevice", D_METHOD("world_prepare_motion_shaders"), &RendererSceneRenderImplementation::SceneShaderForwardClustered::prepare_world_motion);
++	ClassDB::bind_static_method("RenderingDevice", D_METHOD("world_temporal_sr_set_target", "render_target", "provider", "quality", "preset"), &WorldTemporalSR::set_target, DEFVAL(0));
++	ClassDB::bind_static_method("RenderingDevice", D_METHOD("world_temporal_sr_set_detail", "render_target", "sharpness"), &WorldTemporalSR::set_detail);
++	ClassDB::bind_static_method("RenderingDevice", D_METHOD("world_temporal_sr_reset_history"), &WorldTemporalSR::reset_history);
++	ClassDB::bind_static_method("RenderingDevice", D_METHOD("world_temporal_sr_get_status"), &WorldTemporalSR::get_status);
++	ClassDB::bind_static_method("RenderingDevice", D_METHOD("world_runtime_versions"), &WorldPresent::versions);
++	ClassDB::bind_static_method("RenderingDevice", D_METHOD("world_present_get_status"), &WorldPresent::status);
++	ClassDB::bind_static_method("RenderingDevice", D_METHOD("world_present_request_provider", "model"), &WorldPresent::request_provider);
++	ClassDB::bind_static_method("RenderingDevice", D_METHOD("world_present_set_reflex", "mode"), &WorldPresent::set_mode);
++	ClassDB::bind_static_method("RenderingDevice", D_METHOD("world_present_set_layers", "target", "display", "ui", "multiplier"), &WorldPresent::set_layers);
++#endif
+ 	ClassDB::bind_method(D_METHOD("texture_create", "format", "view", "data"), &RenderingDevice::_texture_create, DEFVAL(Array()));
+ 	ClassDB::bind_method(D_METHOD("texture_create_shared", "view", "with_texture"), &RenderingDevice::_texture_create_shared);
+ 	ClassDB::bind_method(D_METHOD("texture_create_shared_from_slice", "view", "with_texture", "layer", "mipmap", "mipmaps", "slice_type"), &RenderingDevice::_texture_create_shared_from_slice, DEFVAL(1), DEFVAL(TEXTURE_SLICE_2D));
+diff --git a/servers/rendering/rendering_device.h b/servers/rendering/rendering_device.h
+index d58821873a933428ec634afbb1872829e860d39d..e0baa43f45c4c4d843d8339e4ff668402bf24849 100644
+--- a/servers/rendering/rendering_device.h
++++ b/servers/rendering/rendering_device.h
+@@ -472,6 +472,12 @@ public:
+ 	bool texture_is_format_supported_for_usage(DataFormat p_format, BitField<TextureUsageBits> p_usage) const;
+ 	bool texture_is_shared(RID p_texture);
+ 	bool texture_is_valid(RID p_texture);
++	// Engine-only. Keep the tracked view for a graph callback that declares
++	// this texture in its resource list. Do not retain it across frames.
++	RDD::TextureID texture_get_driver_id(RID p_texture) {
++		Texture *texture = texture_owner.get_or_null(p_texture);
++		return texture ? texture->driver_id : RDD::TextureID();
++	}
+ 	TextureFormat texture_get_format(RID p_texture);
+ 	Size2i texture_size(RID p_texture);
+ #ifndef DISABLE_DEPRECATED
+diff --git a/servers/rendering/rendering_server_default.cpp b/servers/rendering/rendering_server_default.cpp
+index 99490b85830bd61a70f082125c604a9a5997dbc9..5617f5f22c3247bf75229da9e5aea0fdcd9b97cc 100644
+--- a/servers/rendering/rendering_server_default.cpp
++++ b/servers/rendering/rendering_server_default.cpp
+@@ -29,6 +29,9 @@
+ /**************************************************************************/
+
+ #include "rendering_server_default.h"
++#ifdef D3D12_ENABLED
++#include "drivers/d3d12/world_present.h"
++#endif
+
+ #include "core/object/callable_mp.h"
+ #include "core/object/message_queue.h"
+@@ -74,7 +77,10 @@ void RenderingServerDefault::request_frame_drawn_callback(const Callable &p_call
+ 	frame_drawn_callbacks.push_back(p_callable);
+ }
+
+-void RenderingServerDefault::_draw(bool p_swap_buffers, double frame_step) {
++void RenderingServerDefault::_draw(bool p_swap_buffers, double frame_step, uint64_t p_present_token) {
++#ifdef D3D12_ENABLED
++	WorldPresent::render_begin(p_present_token);
++#endif
+ 	GodotProfileZoneGroupedFirst(_profile_zone, "rasterizer->begin_frame");
+ 	RSG::rasterizer->begin_frame(frame_step);
+
+@@ -113,7 +119,13 @@ void RenderingServerDefault::_draw(bool p_swap_buffers, double frame_step) {
+ 	RSG::canvas_render->update();
+
+ 	GodotProfileZoneGrouped(_profile_zone, "rasterizer->end_frame");
++#ifdef D3D12_ENABLED
++	WorldPresent::finish_views();
++#endif
+ 	RSG::rasterizer->end_frame(p_swap_buffers);
++#ifdef D3D12_ENABLED
++	WorldPresent::render_end();
++#endif
+
+ #ifndef XR_DISABLED
+ 	if (xr_server != nullptr) {
+@@ -310,6 +322,11 @@ void RenderingServerDefault::finish() {
+ 			server_task_id = WorkerThreadPool::INVALID_TASK_ID;
+ 		}
+ 		server_thread = Thread::MAIN_ID;
++		// Reverse _assign_mt_ids() after the render worker has stopped. The display
++		// server destroys the main RD on this thread, including its final GPU wait.
++		if (RenderingDevice *rd = RenderingDevice::get_singleton()) {
++			rd->make_current();
++		}
+ 	} else {
+ 		_finish();
+ 	}
+@@ -458,10 +475,14 @@ void RenderingServerDefault::draw(bool p_present, double frame_step) {
+ 	// Needs to be done before changes is reset to 0, to not force the editor to redraw.
+ 	RS::get_singleton()->emit_signal(SNAME("frame_pre_draw"));
+ 	changes = 0;
++	uint64_t token = 0;
++#ifdef D3D12_ENABLED
++	token = WorldPresent::simulation_end(p_present);
++#endif
+ 	if (create_thread) {
+-		command_queue.push(this, &RenderingServerDefault::_draw, p_present, frame_step);
++		command_queue.push(this, &RenderingServerDefault::_draw, p_present, frame_step, token);
+ 	} else {
+-		_draw(p_present, frame_step);
++		_draw(p_present, frame_step, token);
+ 	}
+ }
+
+diff --git a/servers/rendering/rendering_server_default.h b/servers/rendering/rendering_server_default.h
+index 30d52d8e891a17c488111a72dd9b48418c1ab762..47c1f3b415bc38cee99b5dfe768a910289f9c783 100644
+--- a/servers/rendering/rendering_server_default.h
++++ b/servers/rendering/rendering_server_default.h
+@@ -88,7 +88,7 @@ class RenderingServerDefault : public RenderingServer {
+ 	void _thread_exit();
+ 	void _thread_loop();
+
+-	void _draw(bool p_swap_buffers, double frame_step);
++	void _draw(bool p_swap_buffers, double frame_step, uint64_t p_present_token);
+ 	void _run_post_draw_steps();
+ 	void _init();
+ 	void _finish();

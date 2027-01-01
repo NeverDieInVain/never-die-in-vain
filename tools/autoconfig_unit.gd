@@ -84,6 +84,7 @@ func _initialize() -> void:
 	r = run(desk, 60, orig)
 	check(r, "desktop LOOK ORIGINAL", r["sel"]["skyfx"] == "low", "SKY / WEATHER FX left LOW")
 	laptop_real()
+	fsr_modes()
 	tester_3050()
 	testers_two_pass()
 	step_down_rung()
@@ -105,6 +106,160 @@ func _initialize() -> void:
 	advice_lines()
 	print("AUTOCONFIG UNIT %s %s" % ["PASS" if fails.is_empty() else "FAIL", "" if fails.is_empty() else str(fails)])
 	quit()
+
+
+## A manual FSR choice can be the starting point of the benchmark. Count the pixels and AA it actually draws.
+func fsr_modes() -> void:
+	var win := Vector2i(1920, 1080)
+	var sizes := {"dlssuq": Vector2(1440, 810), "fsr1": Vector2(1280, 720), "fsr2q": Vector2(1280, 720), "fsr2b": Vector2(1129, 635),
+		"fsr2p": Vector2(960, 540), "fsr2aa": Vector2(1920, 1080), "fsr2u": Vector2(640, 360), "fsr2auto": Vector2(1280, 720)}
+	for provider in ["dlss", "fsr31"]:
+		sizes[provider + "q"] = Vector2(1280, 720)
+		sizes[provider + "b"] = Vector2(1113, 626) if provider == "dlss" else Vector2(1129, 635)
+		sizes[provider + "p"] = Vector2(960, 540)
+		sizes[provider + "aa"] = Vector2(win)
+		sizes[provider + "u"] = Vector2(640, 360)
+		sizes[provider + "auto"] = Vector2(1280, 720)
+	for choice in G.GFX["res"]["choices"]:
+		var id := String(choice[0])
+		if not sizes.has(id):
+			continue
+		var res: Dictionary = choice[2]
+		check({}, id, (Vector2(win) * float(res["s3d"])).floor() == sizes[id] and L.world_size(id, win) == sizes[id], "render and benchmark sizes agree at 1080p")
+		var off: Vector2 = L.ref_cost({"res": id, "aa": "off"}, {"window": win})
+		var msaa: Vector2 = L.ref_cost({"res": id, "aa": "msaa4"}, {"window": win})
+		check({}, id, off == msaa if res["fsr"] == 2 else off.y < msaa.y, "only FSR 1 counts the selected world AA")
+		sizes.erase(id)
+	check({}, "FSR", sizes.is_empty(), "all choices present")
+	check({}, "dlssuq", G.Upscale.next_level("dlssq", -1) == "dlssuq" and G.Upscale.next_level("dlssuq", -1) == "dlssaa", "between DLAA and Quality")
+	check({}, "dlssuq", G.Upscale.next_family("dlssuq", -1, "native") == "fsr31q", "no phantom FSR Ultra Quality")
+	check({}, "dlssuq", L.world_size("dlssuq", Vector2i(3440, 1440)) == Vector2(2580, 1080), "ultrawide 75%")
+	check({}, "dlssuq", L.world_size("dlssuq", Vector2i(3840, 2160)) == Vector2(2880, 1620), "4K 75%")
+	check({}, "dlssauto", L.world_size("dlssauto", Vector2i(3840, 2160)) == Vector2(1920, 1080), "4K auto uses Performance")
+	check({}, "dlssauto", L.world_size("dlssauto", Vector2i(7680, 4320)) == Vector2(2560, 1440), "8K auto uses Ultra Performance")
+	for driver in ["d3d12", "vulkan"]:
+		var sel := {"res":"dlssb", "renderer":driver, "renderthread":"single", "vsync":"off"}
+		check({}, driver, G.Upscale.fg_requirement(sel).is_empty(), "allow DLSS 2x with SINGLE and VSync off")
+		var status := {"supported":true, "permitted":true, "available":true, "max_multiplier":4}
+		for saved in ["on", "adaptive", "off"]:
+			sel.vsync = saved
+			for choice in ["2x", "3x", "4x"]:
+				sel.dlssg = choice
+				check({}, driver, G.Upscale.fg_pacing(sel, status, driver, false) and sel.vsync == saved, "temporary VSync override preserves " + saved)
+				check({}, driver, not G.Upscale.fg_pacing(sel, status, driver, true), "restore on failure or VR")
+				check({}, driver, not G.Upscale.fg_pacing(sel, status, "other", false), "wait for the selected renderer")
+				check({}, driver, not G.Upscale.fg_pacing(sel, {}, driver, false), "leave VSync alone without support")
+			sel.dlssg = "off"
+			check({}, driver, not G.Upscale.fg_pacing(sel, status, driver, false) and sel.vsync == saved, "release the override on Off")
+		sel.vsync = "off"
+		sel.renderthread = "separate"
+		check({}, driver, G.Upscale.fg_requirement(sel).is_empty(), "allow DLSS 2x with SEPARATE and VSync off")
+		sel.res = "fsr31b"
+		check({}, driver, G.Upscale.fg_requirement(sel) == "SELECT DLSS", "require DLSS for frame generation")
+	for model in ["xess", "fsr31"]:
+		var runtime := {"supported":true, "permitted":true, "available":true, "max_multiplier":2, "provider":model}
+		for sr in ["dlssq", "dlssaa", "fsr31b", "fsr31aa"]:
+			var pair := {"res":sr,"fgmodel":model,"renderer":"d3d12","dlssg":"2x"}
+			check({}, sr, G.Upscale.fg_pacing(pair, runtime, "d3d12", false), "independent " + model + " interpolation")
+			var cfg := ConfigFile.new()
+			G.Upscale.configure_boot(cfg, pair)
+			check({}, model, cfg.get_value("ndiv", "fg_provider", "") == model, "record DXGI owner")
+			pair.fgmodel = "dlss"
+			check({}, sr, not G.Upscale.fg_pacing(pair, runtime, "d3d12", false), "reject stale provider")
+			pair.fgmodel = model
+			pair.renderer = "vulkan"
+			check({}, sr, not G.Upscale.fg_pacing(pair, runtime, "vulkan", false), "old extension cannot take over VSync")
+			var vk := runtime.duplicate()
+			vk["vulkan_xess" if model == "xess" else "vulkan_fsr"] = true
+			check({}, sr, G.Upscale.fg_pacing(pair, vk, "vulkan", false), "Vulkan " + model + " generation")
+			var earlier := vk.duplicate()
+			earlier.provider = "dlss"
+			check({}, sr, not G.Upscale.fg_restore_boot(pair, {}) and not G.Upscale.fg_restore_boot(pair, vk), "skip missing or already live Vulkan provider")
+			check({}, sr, G.Upscale.fg_restore_boot(pair, earlier), "restore a saved Vulkan provider on upgrade")
+			check({}, sr, not G.Upscale.fg_pacing(pair, earlier, "vulkan", false), "leave VSync alone while pending")
+			check({}, sr, not G.Upscale.fg_can_switch(pair, earlier, "vulkan"), "cold Vulkan extension still requires a restart")
+			earlier.can_switch = true
+			check({}, sr, G.Upscale.fg_can_switch(pair, earlier, "vulkan"), "live Vulkan provider change")
+			check({}, sr, not G.Upscale.fg_can_switch(pair, earlier, "d3d12"), "renderer change still requires a restart")
+			check({}, sr, not G.Upscale.fg_can_switch(pair, {"can_switch":true}, "vulkan"), "skip a missing Vulkan provider")
+			vk.switching = true
+			check({}, sr, not G.Upscale.fg_matches(pair, vk) and not G.Upscale.fg_pacing(pair, vk, "vulkan", false), "ignore old provider evidence during the switch")
+			cfg.erase_section("ndiv")
+			cfg.set_value("custom", "keep", 42)
+			G.Upscale.configure_boot(cfg, pair)
+			check({}, model, cfg.get_value("ndiv", "fg_provider", "") == model and cfg.get_value("ndiv", "world_fg", false), "record Vulkan presentation owner")
+			check({}, model, not G.Upscale.configure_boot(cfg, pair) and cfg.get_value("custom", "keep", 0) == 42, "idempotent migration preserves other sections")
+			pair.dlssg = "off"
+			check({}, sr, not G.Upscale.fg_restore_boot(pair, earlier), "never migrate an Off request")
+			G.Upscale.configure_boot(cfg, pair)
+			check({}, model, not cfg.get_value("ndiv", "world_fg", false), "release Vulkan presentation on next cold launch")
+	check({}, "SR", G.Upscale.next_family("native", 1, "native") == "fsr31q" and G.Upscale.next_family("fsr31b", -1, "native") == "native", "two methods plus Off")
+	var prepared := {"supported":true, "permitted":true, "available":true, "max_multiplier":2}
+	check({}, "FG", G.Upscale.fg_ready(prepared), "check all runtime gates")
+	var stale := {"renderer":"d3d12", "res":"dlssaa", "vsync":"adaptive", "dlssg":"4x"}
+	check({}, "FG", not G.Upscale.fg_pacing(stale, prepared, "d3d12", false) and stale.vsync == "adaptive", "keep VSync for unsupported multipliers")
+	stale.dlssg = "2x"
+	check({}, "FG", G.Upscale.fg_pacing(stale, prepared, "d3d12", false), "allow DLAA")
+	stale.res = "fsr31q"
+	check({}, "FG", not G.Upscale.fg_pacing(stale, prepared, "d3d12", false), "restore on provider change")
+	for key in ["supported","permitted","available","max_multiplier"]:
+		var blocked := prepared.duplicate()
+		blocked.erase(key)
+		check({}, "FG", not G.Upscale.fg_ready(blocked), "require " + key)
+	# Exercise both directions and stale saved values on smaller devices.
+	for limit: int in [0, 1, 2, 3, 4, 6]:
+		var caps := prepared.duplicate()
+		caps.max_multiplier = limit
+		var allowed := ["off", "2x", "3x", "4x"].slice(0, clampi(limit, 1, 4))
+		var cap := int(G.Upscale.fg_limit(caps))
+		for i in allowed.size():
+			var id: String = allowed[i]
+			check({}, "FG", G.Upscale.fg_allowed(id, caps) == (i > 0), "validate choice at runtime")
+			for step: int in [-1, 1]:
+				check({}, "FG", G.Upscale.fg_next(id, step, cap) == allowed[posmod(i + step, allowed.size())], "cycle available multipliers")
+	check({}, "FG", G.Upscale.fg_next("4x", 1, 2) == "off" and G.Upscale.fg_reason(prepared, "4x") == "UP TO 2x", "allow clearing an unsupported saved choice")
+	check({}, "FG", not G.Upscale.fg_allowed("4x", prepared) and not G.Upscale.fg_allowed("auto", prepared), "do not silently lower a multiplier")
+	var observed := {"active":true, "hudless_source_valid":true, "ui_layer_valid":true, "recomposition_engaged":true, "num_frames_to_generate":3, "num_frames_presented":2}
+	check({}, "FG", G.Upscale.fg_observed(observed, 4) == 2, "report dropped generated frames honestly")
+	check({}, "FG", G.Upscale.fg_observed(observed, 2) == 0, "reject counters for a different multiplier")
+	observed.num_frames_presented = 4
+	check({}, "FG", G.Upscale.fg_observed(observed, 4) == 4, "recognise a complete sample")
+	for key in observed:
+		var missing := observed.duplicate()
+		missing.erase(key)
+		check({}, "FG", G.Upscale.fg_observed(missing, 4) == 0, "reject incomplete measurements")
+	var previous := {"report_count":10, "reported_frames":40, "report_time_us":1000000, "num_frames_to_generate":3}
+	var current := {"report_count":40, "reported_frames":136, "report_time_us":1500000, "num_frames_to_generate":3}
+	var rates: Dictionary = G.Upscale.fg_rates(previous, current)
+	check({}, "FG", rates.get("fps", 0) == 192 and is_equal_approx(float(rates.get("ratio", 0)), 3.2), "count SDK reports including drops instead of multiplying by four")
+	check({}, "FG", G.Upscale.fps_line(58, true, rates) == "FG: 192  FPS: 60", "measure both rates over one interval including dropped frames")
+	var end_pair := {"report_count":45, "reported_frames":110, "report_time_us":1500000, "num_frames_to_generate":1, "provider":"xess"}
+	var start_pair := {"report_count":10, "reported_frames":40, "report_time_us":1000000, "num_frames_to_generate":1, "provider":"xess"}
+	var measured: Dictionary = G.Upscale.fg_rates(start_pair, end_pair)
+	check({}, "FG", G.Upscale.fps_line(70, true, measured) == "FG: 140  FPS: 70", "show total presented FPS first and original FPS second")
+	check({}, "FG", G.Upscale.fps_line(70, false, measured) == "70 FPS" and G.Upscale.fps_line(70, true, {}) == "FG: --  FPS: 70", "hide disabled or stale generation counts")
+	end_pair.provider = "fsr31"
+	check({}, "FG", G.Upscale.fg_rates(start_pair, end_pair).is_empty(), "do not span a provider switch")
+	check({}, "FG", G.Upscale.fg_rates({}, current).is_empty() and G.Upscale.fg_rates(previous, previous).is_empty(), "no rate without a second fresh report")
+	current.num_frames_to_generate = 1
+	check({}, "FG", G.Upscale.fg_rates(previous, current).is_empty(), "discard old multiplier statistics")
+	# Switching APIs must keep the FG boot flag independent of the Vulkan provider.
+	var boot := ConfigFile.new()
+	boot.set_value("ndiv", "renderer_set", "d3d12")
+	var pick := {"res":"dlssb", "renderer":"vulkan", "renderthread":"single", "vsync":"adaptive", "dlssg":"2x"}
+	G.Upscale.configure_boot(boot, pick)
+	check({}, "FG Vulkan", boot.get_value("ndiv", "world_sr", "") == "dlss" and boot.get_value("ndiv", "world_fg", false), "save both plugins")
+	for id in ["3x", "4x"]:
+		pick.dlssg = id
+		check({}, "FG Vulkan", not G.Upscale.configure_boot(boot, pick) and boot.get_value("ndiv", "world_fg", false), "keep FG prepared across multiplier changes")
+	pick.renderer = "d3d12"
+	G.Upscale.configure_boot(boot, pick)
+	check({}, "FG DX12", not boot.has_section_key("ndiv", "world_sr") and boot.get_value("ndiv", "world_fg", false), "keep FG when removing the Vulkan provider")
+	check({}, "FG DX12", not G.Upscale.configure_boot(boot, pick), "do not rewrite unchanged settings")
+	pick.dlssg = "off"
+	G.Upscale.configure_boot(boot, pick)
+	check({}, "FG OFF", not boot.has_section_key("ndiv", "world_fg") and boot.get_value("ndiv", "renderer_set", "") == "d3d12", "keep unrelated settings")
+	check({}, "fsr2p", L.world_size("fsr2p", Vector2i(1365, 767)) == Vector2(682, 383), "odd window dimensions round down")
 
 
 ## The Developer's laptop (i7-7700HQ / GTX 1060, 0.6.8, 2026-10-23), its own benchmark files

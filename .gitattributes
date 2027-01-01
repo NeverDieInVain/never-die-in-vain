@@ -4,3 +4,8 @@
 *.tscn text eol=lf
 *.tres text eol=lf
 project.godot text eol=lf
+# The original game patches and the new renderer patch both target Godot's LF sources.
+tools/engine/*.patch text eol=lf
+# Nested diffs prefix tab-indented context with a space. Check the inner changes with git apply --whitespace=error.
+tools/engine/world-upscaling.patch whitespace=-space-before-tab
+native/upscaling/vulkan.patch text eol=lf whitespace=-space-before-tab
