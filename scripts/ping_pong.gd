@@ -316,7 +316,7 @@ func _draw() -> void:
 			draw_rect(face, Color(0.08, 0.1, 0.12))
 		draw_rect(face, CYAN if who == 0 else AMBER, false, 2.0)
 		var nm := me_name if who == 0 else String(opp["name"])
-		draw_string(f, Vector2(face.position.x - 40, face.end.y + 22), Lang.t(nm.to_upper()), HORIZONTAL_ALIGNMENT_CENTER, face.size.x + 80, 18, CYAN if who == 0 else AMBER)
+		draw_string(f, Vector2(face.position.x - 40, face.end.y + 22), Lang.who(nm.to_upper()), HORIZONTAL_ALIGNMENT_CENTER, face.size.x + 80, 18, CYAN if who == 0 else AMBER)
 		# the bat: at the ball's height as it comes to it, a flick forward as it swings
 		var by := 0.3
 		if state in ["fly", "toss"] and (1 - hitter == who or state == "toss" and who == 0):

@@ -134,7 +134,7 @@ func add_radio(speaker: String, text: String) -> void:
 	var who := String(sp.get("name", speaker))
 	if who != speaker and not sp.get("solo", false) and speaker.is_valid_int():  # "03 HAYABUSA"; story cast ids stay hidden
 		who = "%s %s" % [speaker, who]
-	_wrapped("[%s]" % Lang.t(who), Lang.t(text).replace("\n", "  /  "), RADIO_COL)
+	_wrapped("[%s]" % Lang.who(who), Lang.t(text).replace("\n", "  /  "), RADIO_COL)
 	while _log.size() > KEEP:
 		_log.pop_front()
 	queue_redraw()
