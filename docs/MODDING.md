@@ -1509,6 +1509,39 @@ One loading tip in 1000 is an easter egg, picked evenly from `data/easter_egg_ti
 repeated one changes that egg instead of adding one. `{"id": "taka_4", "__remove": true}` drops an egg. The file is
 not in the multiplayer key, so a player with their own eggs can still join anyone.
 
+## Translating the game
+
+A translation is one `.po` file, not a mod. Make it from the kit's `ndiv.pot` (any `.po` editor will do), name it after
+the language (`de.po`, `ja.po`) and put it in the `user-dropbox` folder beside the game. Then pick the language in
+SETTINGS > GAMEPLAY > LANGUAGE. If the game couldn't make that folder, it uses `Documents/NeverDieInVain/` instead. A mod folder
+can't carry a translation. Text you leave untranslated stays English.<!-- project only --> The
+template is `localisation/ndiv.pot` (`python tools/localisation/make_template.py`), and `--lang=de --lang-dir=<dir>`
+tries a file without moving it.<!-- /project only -->
+
+### BWS World News
+
+The lounge TV's BWS World News draws its subtitles, headlines, ticker, picture labels and restricted-picture notice
+through the same file. The voice stays English. Its picture is small and most of its text doesn't wrap, so keep each
+translation short. These are about how many characters fit:
+
+| Text | Latin letters | Japanese | Past that |
+|---|---|---|---|
+| Subtitle | 96 | 46 | cut off at both edges |
+| Headline (in capitals) | 50 | 27 | shrinks, then runs out of the red bar |
+| Line under the headline | 65 | 31 | the end is cut off, with nothing to show it |
+| Picture label | 54 | 25 | its box grows wider than the picture |
+| First line of the restricted notice | 34 | 15 | spills out of the box |
+| Its other two lines | 65 | 31 | spill out of the box |
+
+The ticker scrolls, so any length works there. The figures for Latin letters are for ordinary sentences. Wide letters,
+such as a line all in capitals, fit fewer.
+
+- Don't add line breaks. On the news they aren't drawn, and the words on each side run together.
+- One English sentence is often several subtitles, cut where the anchor pauses. Read the entries around it and split
+  your sentence so each part still goes with the audio.
+- The same English text is one entry, so it gets the same translation everywhere it appears.
+- Small Japanese text is hard to read on the TV. Shorter is better than the limit.
+
 ## Other data files
 
 The sections above cover the hooks made for mods. The rest of `data/` is the game's own content: a mod may replace a

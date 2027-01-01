@@ -335,7 +335,7 @@ DATA_RULES = [
     ("data/sidearms.json", ["name", "desc"], "shop"),
     ("data/loadouts.json", ["name", "guns", "about"], "loadout"), ("data/equipment/*.json", ["name", "label", "about"], "loadout"),
     ("data/allies.json", ["name"], "interface"), ("data/orbital_divers.json", ["/note"], "interface"),
-    ("data/cutscenes/news_*.json", "text items title sub".split(), "television"),
+    ("data/cutscenes/*news_*.json", "text items title sub label withheld".split(), "television"),  # (Teito News and BWS World News)
     ("data/cutscenes/frog_squad_ep1_alt.json", ["text", "who"], "television"),
     ("xinba/NDIV_Research/fleet.json", ["en", "desc_en"], "TSF research"),
     ("xinba/NDIV_Research/weapons.json", "en short_en role_en line_en trait_en".split(), "TSF research"),
