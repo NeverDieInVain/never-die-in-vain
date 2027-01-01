@@ -5,7 +5,8 @@ extends CanvasLayer
 ## frame of the last half second. DETAILED adds the CPU's process and physics time, the GPU time of
 ## the window (and of the mission's world view), draw calls and objects, and the mission's own
 ## profiler breakdown (main.gd's _prof sections, the costliest first: Game.prof_detail). Refreshed
-## twice a second; costs next to nothing when off (no node until it's first switched on).
+## twice a second. Both modes show measured FG and original FPS together when requested.
+## DETAILED also shows the actual world upscaler, Reflex and presentation data.
 
 var _label: Label
 var _box: PanelContainer
@@ -78,7 +79,12 @@ func _process(_dt: float) -> void:
 	if _sum_us < 500000:
 		return
 	var mean := _sum_us / 1000.0 / _frames
-	var txt := "%d FPS  %.1f ms  (worst %.1f)" % [roundi(1000.0 / mean), mean, _worst_us / 1000.0]
+	var requested := bool(Game.gfx("dlssg")) and Game.sr_detail.is_valid()
+	var graphics := {}
+	if Game.sr_detail.is_valid() and (_mode >= 2 or requested):
+		graphics = Game.sr_detail.call(_mode >= 2)
+	var fps := Game.Upscale.fps_line(roundi(1000.0 / mean), requested, graphics.get("rates", {}))
+	var txt := "%s  %.1f ms  (worst %.1f)" % [fps, mean, _worst_us / 1000.0]
 	if _mode >= 2:
 		txt += "\nCPU process %.1f  physics %.1f ms   GPU %.1f ms   draws %d  objects %d" % [
 			Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0,
@@ -89,7 +95,16 @@ func _process(_dt: float) -> void:
 			var extra := String(Game.prof_detail.call())
 			if extra != "":
 				txt += "\n" + extra
-		txt += "\nGRAPHICS %s" % Game.quality_label()
+		txt += "\nGRAPHICS %s  /  %s" % [Game.quality_label(), RenderingServer.get_current_rendering_driver_name().to_upper()]
+		if not graphics.is_empty():
+			txt += "\n" + str(graphics.text)
+		else:
+			var id := Game.gfx_pick("res")
+			var alg := Game.Upscale.family(id)
+			var sr := "OFF" if alg == "" else Game.gfx_name("res")
+			if alg in ["dlss", "fsr31"]:
+				sr += " (waiting for world)"
+			txt += "\nSR  %s    FG  OFF" % sr
 	_label.text = txt
 	var vs := get_viewport().get_visible_rect().size
 	_box.reset_size()
@@ -97,7 +112,7 @@ func _process(_dt: float) -> void:
 	if cs != null and cs.scene_file_path == LobbyLayout.ISO_SCENE:
 		_box.position = vs - _box.size - Vector2(4.0, 4.0)  # (the base: bottom right, its keys are along the top; a player's report on 0.7.11)
 	else:
-		_box.position = Vector2(roundf(240.0 * vs.y / 720.0), 4.0)  # (clear of the HUD's roster, top left)
+		_box.position = Vector2(clampf(roundf(240.0 * vs.y / 720.0), 4.0, maxf(4.0, vs.x - _box.size.x - 4.0)), 4.0)  # (clear of the HUD's roster, top left)
 	_frames = 0
 	_sum_us = 0
 	_worst_us = 0

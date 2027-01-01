@@ -1,0 +1,5 @@
+# Developer-local SDK runtimes, extension descriptor and build outputs.
+/local/
+/.stage-*/
+/build-ngx/
+/build-fg/

@@ -3,6 +3,9 @@
 Exported builds run on our own build of Godot 4.7.2 (official tag, `ed1daf0`) with `ndiv-4.7.2.patch` on top.
 The editor and runs from the project use the official Godot 4.7.2 as it is.
 
+The optional [world upscaling build](../../native/upscaling/BUILDING.md) applies `world-upscaling.patch`
+after `d3d12-small-buffers.patch`. It also needs the FidelityFX headers and local runtime staging.
+
 ## What the patch fixes
 
 1. **Text drawn while the render thread is busy** (godot #122206, #126109). Godot gives the separate render thread the

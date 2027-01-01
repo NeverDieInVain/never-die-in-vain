@@ -93,6 +93,7 @@ var settings := {"shake": 1.0}
 ## vegetation only stop drawing; gore / particles thin cosmetics). Defaults = RETRO = the look and
 ## cost from before this page existed. The one exception: TREE DESTRUCTION RANGE (CPU), which trees can be shot down (0.7.8).
 signal quality_changed
+signal sr_detail_changed  # Live details do not require a new history or scene reload.
 const QUALITIES := ["potato", "low", "retro", "medium", "sharp", "native"]
 const QUALITY := {
 	"potato": {"label": "POTATO", "blurb": "for very weak PCs (integrated graphics, old CPUs): ~480x270, the least of everything, the CPU's visual work cut furthest; the same fight"},
@@ -102,10 +103,12 @@ const QUALITY := {
 	"sharp": {"label": "SHARP", "blurb": "2/3 res, MSAA 2x + SMAA, more detail at range"},
 	"native": {"label": "NATIVE", "blurb": "full res, MSAA 4x, the most detail (close-up animation the furthest out)"},
 }
+const Upscale := preload("res://scripts/upscale_options.gd")
+var sr_boot_error := false
 const GFX_ORDER := ["res", "aa", "shadows", "view", "models", "swarm", "buildings", "gore", "particles", "crowd", "trees", "screens", "skyfx", "sky", "clarity", "shafts", "ssao", "vfog", "haze", "litground", "cpufx", "tsfanim", "treehits", "look", "gfxmenu",
-	"vsync", "fps_cap", "window", "fov", "screenlook", "cockpitview", "cklayout", "cmotion", "camshake", "mblur", "smear", "speedfx", "anime", "mstyle", "ground", "grass", "grounddetail", "treestyle", "streettrees", "armymodels", "skystyle", "propstyle", "betalook", "tonetrial", "fps", "modefig", "dmgdisp", "hudstyle", "renderthread", "renderer"]
+	"vsync", "fps_cap", "window", "fov", "screenlook", "cockpitview", "cklayout", "cmotion", "camshake", "mblur", "smear", "speedfx", "anime", "mstyle", "ground", "grass", "grounddetail", "treestyle", "streettrees", "armymodels", "skystyle", "propstyle", "betalook", "tonetrial", "fps", "modefig", "dmgdisp", "hudstyle", "renderthread", "renderer", "srsharp", "srmodel", "fgmodel", "dlssg", "srreflex"]
 const GFX := {
-	"res": {"label": "RENDER RESOLUTION", "hint": "The world view's resolution: the biggest GPU cost. The pixel modes keep the hard-pixel retro look. FSR 2 QUALITY: drawn at 2/3 and rebuilt to the window's size over several frames: steady thin lines, does its own anti-aliasing (ANTI-ALIASING set aside), but trails and grain on moving BETA and no faster than FULL WINDOW here (the upscale costs about what it saves). FSR 1: drawn at 2/3 and sharpened up to the window: SHARP's cost, crisper, edges a little harder.", "choices": [
+	"res": {"label": "RENDER RESOLUTION", "hint": "Resolution of the world without upscaling. To use an upscaler, choose one in the right column and set its quality there. The cockpit and HUD keep their detail.", "choices": [
 		["potato", "~480x270 PIXELS", {"scale": 0.0, "size": Vector2i(480, 270), "div_h": 270, "smooth": false, "zoom": 1.0}],
 		["low", "640x360 PIXELS", {"scale": 0.0, "size": Vector2i(640, 360), "smooth": false, "zoom": 1.0}],
 		["retro", "854x480 PIXELS", {"scale": 0.0, "size": Vector2i(854, 480), "smooth": false, "zoom": 1.0}],
@@ -115,7 +118,26 @@ const GFX := {
 		# (the Developer 2026-11-11, "a clean image": drawn below the window's size and upscaled to it. FSR 2 is temporal
 		# (its own anti-aliasing, ANTI-ALIASING set aside); FSR 1 a sharpened spatial upscale. docs/shots/image_quality)
 		["fsr1", "FSR 1 (2/3, SHARPENED)", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 1, "s3d": 2.0 / 3.0, "sharpen": 0.2}],
-		["fsr2q", "FSR 2 QUALITY (2/3)", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 2.0 / 3.0, "sharpen": 0.2}]]},
+		["fsr2q", "FSR 2 QUALITY (2/3)", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 2.0 / 3.0, "sharpen": 0.2}],
+		["fsr2b", "FSR 2 BALANCED (59%)", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 1.0 / 1.7, "sharpen": 0.2}],
+		["fsr2p", "FSR 2 PERFORMANCE (1/2)", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 0.5, "sharpen": 0.2}],
+		["fsr2aa", "FSR 2 NATIVE AA", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 2.0, "fsr": 2, "s3d": 1.0, "sharpen": 0.2}],
+		# Each vendor mode keeps the matching built-in FSR 2 fallback.
+		["dlssuq", "DLSS ULTRA QUALITY (75%)", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 0.75, "dlss": 6}],
+		["dlssq", "DLSS QUALITY", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 2.0 / 3.0, "dlss": 2}],
+		["dlssb", "DLSS BALANCED", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 0.58, "dlss": 3}],
+		["dlssp", "DLSS PERFORMANCE", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 0.5, "dlss": 4}],
+		["dlssaa", "DLAA (NATIVE)", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 2.0, "fsr": 2, "s3d": 1.0, "dlss": 1}],
+		["fsr31q", "FSR 3.1 QUALITY", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 2.0 / 3.0, "fsr31": 2}],
+		["fsr31b", "FSR 3.1 BALANCED", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 1.0 / 1.7, "fsr31": 3}],
+		["fsr31p", "FSR 3.1 PERFORMANCE", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 0.5, "fsr31": 4}],
+		["fsr2u", "FSR 2 ULTRA PERFORMANCE", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 1.0 / 3.0}],
+		["fsr2auto", "FSR 2 AUTO", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 2.0 / 3.0}],
+		["fsr31u", "FSR 3.1 ULTRA PERFORMANCE", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 1.0 / 3.0, "fsr31": 5}],
+		["fsr31auto", "FSR 3.1 AUTO", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 2.0 / 3.0, "fsr31": 2}],
+		["dlssu", "DLSS ULTRA PERFORMANCE", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 1.0 / 3.0, "dlss": 5}],
+		["dlssauto", "DLSS AUTO", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 1.5, "fsr": 2, "s3d": 2.0 / 3.0, "dlss": 2}],
+		["fsr31aa", "FSR 3.1 NATIVE AA", {"scale": 1.0, "size": Vector2i(854, 480), "smooth": true, "zoom": 2.0, "fsr": 2, "s3d": 1.0, "fsr31": 1}]]},
 	"aa": {"label": "ANTI-ALIASING", "hint": "Smooths jagged edges. MSAA costs GPU (4x the most) and only smooths the edges of shapes; FXAA is nearly free but softer; SMAA is nearly free and sharper than FXAA; MSAA 2X + SMAA (SHARP's): MSAA on the shapes' edges, SMAA on what it misses (wires, thin rails), at next to no extra cost. TAA blends over several frames: steady when still, but soft, and the BETA smear when they or you move fast. The cockpit keeps MSAA 2x with SMAA and TAA.", "choices": [
 		["off", "OFF", {"msaa": Viewport.MSAA_DISABLED, "fxaa": false}],
 		["fxaa", "FXAA", {"msaa": Viewport.MSAA_DISABLED, "fxaa": true}],
@@ -240,7 +262,7 @@ const GFX := {
 		["new", "NEW", 1], ["old", "ORIGINAL", 0]]},
 	"tonetrial": {"label": "TONEMAP (TRIAL)", "display": true, "hint": "A test grade: AGX swaps the filmic tonemap for AgX, with slightly cooler shadows and warmer highlights (the sand). Only with SKY / WEATHER FX MEDIUM or HIGH. OFF is the game's look. No cost.", "choices": [
 		["off", "OFF", 0], ["agx", "AGX", 1]]},
-	"fps": {"label": "FPS COUNTER", "display": true, "hint": "A corner readout: FPS and frame time; DETAILED adds the CPU / GPU breakdown. In the base, F11 turns it on / off.", "choices": [
+	"fps": {"label": "FPS COUNTER", "display": true, "hint": "FPS counts original game frames. With frame generation, FG shows total frames presented per second, including generated frames. A dash means no fresh measurement. DETAILED adds CPU, GPU and graphics data. In the base, F11 toggles the counter.", "choices": [
 		["off", "OFF", 0], ["simple", "ON", 1], ["detailed", "DETAILED", 2]]},
 	"modefig": {"label": "HUD MODE FIGURE", "display": true, "hint": "The little TSF hologram beside the SPEED readout: walking, on the jump units, NOE, HAF, down, on foot at a glance. Next to no cost.", "choices": [
 		["on", "ON", true], ["off", "OFF", false]]},
@@ -255,6 +277,22 @@ const GFX := {
 	"renderthread": {"label": "RENDER THREAD", "display": true, "restart": true, "hint": "SEPARATE (the default): the renderer runs on its own CPU thread, drawing one frame while the game works out the next: far more frames on most PCs, most of all when the CPU is the limit. The BETA, the army, the defences and effects then move at the game's 60 Hz step instead of being smoothed between steps (only visible above 60 fps). SINGLE: everything on one thread, the old way. The engine calls SEPARATE experimental.", "choices": [
 		["single", "SINGLE", 1], ["separate", "SEPARATE", 2]]},
 	# (2026-12-12: scripts/render_api.gd, saved and read as RENDER THREAD is)
+	"srsharp": {"label": "SHARPNESS", "display": true, "hint": "Adjust world detail in 5% steps. High settings may produce halos on wires and moving targets. The cockpit and HUD stay untouched.", "choices": [
+		["stock", "DEFAULT", -1],
+		["0", "0%", 0], ["5", "5%", 5], ["10", "10%", 10], ["15", "15%", 15],
+		["20", "20%", 20], ["25", "25%", 25], ["30", "30%", 30], ["35", "35%", 35],
+		["40", "40%", 40], ["45", "45%", 45], ["50", "50%", 50], ["55", "55%", 55],
+		["60", "60%", 60], ["65", "65%", 65], ["70", "70%", 70], ["75", "75%", 75],
+		["80", "80%", 80], ["85", "85%", 85], ["90", "90%", 90], ["95", "95%", 95],
+		["100", "100%", 100]]},
+	"srmodel": {"label": "DLSS MODEL", "display": true, "hint": "Auto follows the runtime. Try K on RTX 20 or 30. DLSS 4.5 presets M (Performance) and L (Ultra Performance) can cost more on these GPUs. Driver overrides may apply.", "choices": [
+		["auto", "AUTO", 0], ["k", "PRESET K", 2], ["j", "PRESET J", 1], ["m", "PRESET M", 4], ["l", "PRESET L", 3]]},
+	"srreflex": {"label": "NVIDIA REFLEX", "display": true, "hint": "Reduce latency with DLSS on DirectX 12 or Vulkan. Boost may increase power use. DLSS Frame Generation requires at least ON. XeSS uses XeLL instead.", "choices": [
+		["off", "OFF", 0], ["on", "ON", 1], ["boost", "ON + BOOST", 2]]},
+	"fgmodel": {"label": "FRAME GEN MODEL", "display": true, "hint": "Choose a frame generation model independently of the upscaler. The display may pause briefly during a switch.", "choices": [
+		["dlss", "NVIDIA DLSS", "dlss"], ["xess", "Intel XeSS", "xess"], ["fsr31", "AMD FSR 3.1", "fsr31"]]},
+	"dlssg": {"label": "FRAME GENERATION", "display": true, "hint": "OFF or a supported multiplier. VSync turns off temporarily and returns when disabled. Frame generation pauses outside gameplay. No VR.", "choices": [
+		["off", "OFF", false], ["2x", "2x", true], ["3x", "3x", true], ["4x", "4x", true]]},
 	"renderer": {"label": "RENDERER", "display": true, "restart": true, "hint": "Which part of your graphics driver draws the game. DIRECTX 12: the default. VULKAN: the old default, try it if DirectX 12 gives you trouble. It crashes on some AMD cards while a mission loads. The first load after changing it takes longer.", "choices": [
 		["vulkan", "VULKAN", 0], ["d3d12", "DIRECTX 12", 1]]},
 }
@@ -279,7 +317,7 @@ const GROUND_DEFAULT := "painterly"
 const TREES_DEFAULT := "painterly"
 ## PROPS STYLE's default (and LOOK MAIN GRAPHICS'): PAINTERLY.
 const PROPS_STYLE_DEFAULT := "painterly"
-const GFX_DISPLAY_DEFAULTS := {"vsync": "on", "fps_cap": "0", "window": "windowed", "fov": "74", "screenlook": "scanline", "cockpitview": "new", "cklayout": "classic", "cmotion": "subtle", "camshake": "full", "mblur": "full", "smear": "subtle", "speedfx": "subtle", "anime": "off", "mstyle": "classic", "ground": GROUND_DEFAULT, "grass": "off", "grounddetail": "on", "treestyle": TREES_DEFAULT, "streettrees": "light", "armymodels": "light", "skystyle": "painterly", "propstyle": PROPS_STYLE_DEFAULT, "look": "overhaul", "gfxmenu": "simple", "betalook": "new", "tonetrial": "off", "fps": "off", "modefig": "on", "dmgdisp": "auto", "hudstyle": "standard"}
+const GFX_DISPLAY_DEFAULTS := {"srsharp": "stock", "srmodel": "auto", "srreflex": "on", "fgmodel": "dlss", "dlssg": "off", "vsync": "on", "fps_cap": "0", "window": "windowed", "fov": "74", "screenlook": "scanline", "cockpitview": "new", "cklayout": "classic", "cmotion": "subtle", "camshake": "full", "mblur": "full", "smear": "subtle", "speedfx": "subtle", "anime": "off", "mstyle": "classic", "ground": GROUND_DEFAULT, "grass": "off", "grounddetail": "on", "treestyle": TREES_DEFAULT, "streettrees": "light", "armymodels": "light", "skystyle": "painterly", "propstyle": PROPS_STYLE_DEFAULT, "look": "overhaul", "gfxmenu": "simple", "betalook": "new", "tonetrial": "off", "fps": "off", "modefig": "on", "dmgdisp": "auto", "hudstyle": "standard"}
 ## Choices still on trial: offered running from the project (Play.bat), stepped past in an exported build.
 const TRIAL_CHOICES := ["body"]
 ## LOOK: what ORIGINAL and OVERHAUL set (OVERHAUL's SKY / WEATHER FX: the last preset's).
@@ -348,6 +386,8 @@ func set_quality(q: String) -> void:
 	if not _quality_arg:
 		XinbaLighting.choose(XinbaLighting.fits(q))
 	_log_gfx("preset %s" % q)
+	if fg_vsync_override:
+		apply_sr_pacing()
 	quality_changed.emit()
 	LogBatch.out("GFX change done")
 
@@ -414,8 +454,9 @@ func nearest_preset() -> String:
 				continue
 			var ids: Array = (GFX[k]["choices"] as Array).map(func(c): return c[0])
 			var mine := String(gfx_sel.get(k, ""))
-			if k == "res" and mine.begins_with("fsr"):
-				mine = "sharp"  # (drawn at 2/3, as SHARP's)
+			if k == "res" and (mine.begins_with("fsr") or mine.begins_with("dlss")):
+				var mode := mine.trim_prefix(Upscale.family(mine))
+				mine = {"u": "retro", "p": "medium", "aa": "native"}.get(mode, "sharp")
 			var top := 5.0 if k == "res" else maxf(ids.size() - 1.0, 1.0)
 			sum += absf(ids.find(mine) - ids.find(PRESETS[q][k])) / top * float({"res": 4.0, "cpufx": 2.0}.get(k, 1.0))
 		if sum < best_d - 0.001:
@@ -455,6 +496,12 @@ func set_gfx(key: String, id: String, d := 0) -> void:
 		return
 	_log_gfx("%s %s -> %s" % [key, gfx_sel.get(key, "?"), id])
 	gfx_sel[key] = id
+	if key in ["fgmodel", "dlssg", "res", "renderer"]:
+		fg_failed = false
+	if key in ["srsharp", "srreflex"]:
+		_save_gfx()
+		sr_detail_changed.emit()
+		return
 	if key == "cklayout" and not cklayout_set:
 		cklayout_set = true
 		save_setting("display", "cklayout_set", true)
@@ -472,6 +519,9 @@ func set_gfx(key: String, id: String, d := 0) -> void:
 	_save_gfx()
 	if GFX[key].get("display", false):
 		_apply_display()
+	elif key == "res":
+		_present_model()
+		apply_sr_pacing()
 	quality_changed.emit()
 	LogBatch.out("GFX change done")
 
@@ -597,7 +647,11 @@ func _save_gfx() -> void:
 	cf.set_value("graphics", IGPU_LOW_KEY, true)
 	for k in GFX_ORDER:
 		cf.set_value("graphics", k, _anime_saved if k == "anime" and _anime_saved != "" else gfx_sel.get(k, ""))
-	cf.save(_settings_file)
+	sr_boot_error = cf.save(_settings_file) != OK
+	if not sr_boot_error:
+		sr_boot_error = Upscale.save_boot(gfx_sel) != OK
+	if sr_boot_error:
+		LogBatch.out("GFX upscaler choice could not be saved")
 
 
 ## The settings file's graphics (none: RETRO and the display defaults), then --quality / --gfx.
@@ -704,6 +758,15 @@ func _load_gfx(cf: ConfigFile, loaded: bool) -> void:
 						cklayout_set = true
 	gfx_sel["renderthread"] = RenderThread.chosen()  # (its own file, read by the engine at startup: never settings.cfg's copy)
 	gfx_sel["renderer"] = RenderApi.chosen()  # (the same)
+	# Earlier Vulkan builds persisted the selected model in settings.cfg
+	# but dropped its launch preference. Only migrate an explicit saved FG
+	# request, never a command line override, trial, VR or server session.
+	if loaded and not _quality_arg and not vr_on and not Crash.testing and OS.get_cmdline_user_args().is_empty() \
+			and DisplayServer.get_name() != "headless" and RenderingServer.get_current_rendering_driver_name() == "vulkan":
+		var live := Upscale.fg_status()
+		if Upscale.fg_restore_boot(gfx_sel, live):
+			sr_boot_error = Upscale.save_boot(gfx_sel) != OK
+			LogBatch.out("NDIV FG launch preference " + ("save failed" if sr_boot_error else "saved for next start") + " " + Upscale.fg_model(gfx_sel))
 	quality = _match_preset()
 	_last_preset = quality if quality in QUALITIES else "retro"
 	gfx_sel["look"] = _match_look()
@@ -727,16 +790,81 @@ func _integrated_gpu() -> bool:
 	return AutoConfig._integrated()
 
 
+# Frame generation may temporarily take over VSync. The saved value, including
+# ADAPTIVE, is never overwritten. Changing multiplier must not rebuild the chain.
+var fg_vsync_override := false
+var fg_failed := false
+var _fg_switch := 0
+
+
+func _present_model() -> void:
+	_fg_switch += 1
+	if vr_on or VrPace.on or DisplayServer.get_name() == "headless":
+		return
+	var ticket := _fg_switch
+	var status := Upscale.fg_status()
+	if not Upscale.fg_can_switch(gfx_sel, status, RenderApi.running()):
+		return
+	# Keep plain Vulkan presentation if no SR world can use this model.
+	var wanted := Upscale.fg_model(gfx_sel)
+	if RenderApi.running() == "vulkan" and Upscale.provider(gfx_sel).is_empty():
+		if status.get("switching", false) or status.get("provider", "dlss") != "dlss":
+			Upscale.request_fg_model("dlss")
+		return
+	if Upscale.fg_matches(gfx_sel, status) or not Upscale.request_fg_model(wanted):
+		return
+	fg_failed = false
+	print("NDIV FG switching ", status.get("provider", "dlss"), " -> ", wanted, " ", RenderApi.running())
+	# The engine changes the owner at its next safe resize. Coalesce
+	# rapid clicks and restore pacing only for the latest request.
+	for frame in 60:
+		await RenderingServer.frame_post_draw
+		if ticket != _fg_switch or wanted != Upscale.fg_model(gfx_sel):
+			return
+		status = Upscale.fg_status()
+		if Upscale.fg_matches(gfx_sel, status):
+			Upscale.versions(true)
+			print("NDIV FG switched ", wanted, " available=", status.get("available", false), " ", status.get("reason", ""))
+			apply_sr_pacing()
+			quality_changed.emit()
+			return
+	print("NDIV FG switch pending ", wanted, " at next visible frame")
+
+
+func apply_sr_pacing() -> void:
+	var previous := fg_vsync_override
+	var requested := Upscale.fg_multiplier(gfx_pick("dlssg")) > 0
+	var status := Upscale.fg_status() if requested else {}
+	var blocked := fg_failed or vr_on or VrPace.on
+	# A live transition between two eligible models should not rebuild
+	# the swap chain twice just to restore and then disable VSync.
+	var hold: bool = previous and not blocked and requested and Upscale.fg_requirement(gfx_sel).is_empty() \
+			and status.get("switching", false) and Upscale.fg_can_switch(gfx_sel, status, RenderApi.running())
+	fg_vsync_override = hold or (requested and Upscale.fg_pacing(gfx_sel, status, RenderApi.running(), blocked))
+	if DisplayServer.get_name() == "headless" or VrPace.on:
+		return
+	var mode: int = DisplayServer.VSYNC_DISABLED if fg_vsync_override else int(gfx("vsync"))
+	# Godot rebuilds the swap chain and flushes the GPU even for a redundant set.
+	if DisplayServer.window_get_vsync_mode() != mode:
+		DisplayServer.window_set_vsync_mode(mode)
+	if previous != fg_vsync_override:
+		print("NDIV FG vsync ", "auto-off" if fg_vsync_override else "restored", " saved=", gfx_pick("vsync"), " mode=", DisplayServer.window_get_vsync_mode())
+
+
+func suspend_fg() -> void:
+	if gfx("dlssg"):
+		fg_failed = true
+		if fg_vsync_override:
+			apply_sr_pacing()
+
+
 ## VSync, the FPS cap and the window mode (the whole game, any scene), and the FPS counter.
 ## Automated runs (helpers' tests) never touch the window: the Developer's screen stays theirs.
 func _apply_display() -> void:
 	Engine.max_fps = 0 if VrPace.on else int(gfx("fps_cap"))  # (VR: the headset paces the frames, scripts/vr_pace.gd)
 	if DisplayServer.get_name() != "headless":
-		# (only when VSYNC itself differs: Godot rebuilds the swap chain at every window_set_vsync_mode, the same mode too, with
-		# a full GPU flush on the render thread. Every "display" row ran it: HUD STYLE (Insert), HUD MODE FIGURE ... mid-sortie,
-		# and a player's 0.7.8 closed at once on those two in a mission, never on the main menu; F6's presets never came here)
-		if not VrPace.on and DisplayServer.window_get_vsync_mode() != gfx("vsync"):
-			DisplayServer.window_set_vsync_mode(gfx("vsync"))
+		_present_model()
+		apply_sr_pacing()
 		var wm := DisplayServer.window_get_mode()
 		# (WINDOWED: a maximized window stays maximized. Every graphics change, the auto-configure's trial
 		# passes too, used to drop it back to its windowed size: the passes measured a smaller window than the
@@ -754,6 +882,7 @@ func _apply_display() -> void:
 var fps_counter  # FpsCounter (scripts/fps_counter.gd), made the first time it's switched on
 ## The mission's profiler breakdown for the DETAILED counter (main.gd sets it; returns "" when none).
 var prof_detail := Callable()
+var sr_detail := Callable()  # The mission supplies one rate sample and optional graphics text per FPS refresh.
 
 
 ## Subtitle language for radio barks and briefings: "both", "ja" or "en". Saved in

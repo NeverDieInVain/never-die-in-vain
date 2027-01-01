@@ -86,6 +86,7 @@ static func reset_all() -> bool:
 	cf.save(Game._settings_file)
 	RenderThread.reset()
 	RenderApi.reset()
+	Game.Upscale.save_boot({})
 	Game.load_settings()
 	load_own()
 	MechModel.set_surf_on(MechModel.surf_on)  # (the machines already standing)

@@ -145,6 +145,7 @@ func _ready() -> void:
 		if _test:
 			print("TEST host: rejected a pilot: " + msg))
 	_refresh()
+	_start_shader_prep()
 	Mods.reached_menu()  # (this launch's mods let the game start: no safe mode next time)
 	if _menu_test != "" and not Array(OS.get_cmdline_user_args()).any(func(x): return String(x).begins_with("--map-import-page=")):
 		_run_menu_test()
@@ -157,7 +158,37 @@ func _ready() -> void:
 		_run_net_test()
 
 
+var _shader_progress: Label
+var _last_progress := -1
+
+
+func _start_shader_prep() -> void:
+	if DisplayServer.get_name() == "headless" or Game.vr_on:
+		return
+	await RenderingServer.frame_post_draw
+	if not is_inside_tree():
+		return
+	print("NDIV SR menu visible ", Time.get_ticks_msec())
+	# Give the first responsive menu frame priority over background work.
+	await get_tree().create_timer(0.4, true, false, true).timeout
+	if not is_inside_tree():
+		return
+	Game.quality_changed.connect(_prepare_menu_shaders)
+	_prepare_menu_shaders()
+
+
+func _prepare_menu_shaders() -> void:
+	preload("res://scripts/shader_notice.gd").prime("menu")
+
+
 func _process(d: float) -> void:
+	if _shader_progress != null:
+		var progress := preload("res://scripts/shader_notice.gd").menu_progress()
+		if progress != _last_progress:
+			_last_progress = progress
+			_shader_progress.visible = progress >= 0
+			if progress >= 0:
+				_shader_progress.text = "Preparing motion shaders   %d%%" % progress
 	_drift(d)
 	if _music != null:  # (MY MUSIC: a song in user-dropbox/menu holds the title theme)
 		_music.stream_paused = MyMusic.menu(self, MUSIC_DB) == "mine"
@@ -467,6 +498,18 @@ void fragment() {
 	upd.offset_bottom = -28
 	upd.add_theme_color_override("font_shadow_color", Color.BLACK)
 	add_child(upd)
+	_shader_progress = _label("", 14, CYAN)
+	_shader_progress.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_shader_progress.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_shader_progress.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_shader_progress.offset_left = -10
+	_shader_progress.offset_right = -10
+	_shader_progress.offset_top = -50
+	_shader_progress.offset_bottom = -50
+	_shader_progress.add_theme_color_override("font_shadow_color", Color.BLACK)
+	_shader_progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_shader_progress.hide()
+	add_child(_shader_progress)
 	var updates: Node = preload("res://scripts/update_check.gd").new()
 	add_child(updates)
 	updates.start(upd)
@@ -2584,6 +2627,124 @@ func _run_menu_gfx_test(out: String) -> void:
 		await get_tree().create_timer(0.4).timeout
 		DirAccess.make_dir_recursive_absolute(out)
 		_save_shot(out.path_join("menu_gfx_simple.png"))
+	# Exercise resolution, the runtime multiplier limit and temporary VSync ownership.
+	var before_sr := Game.gfx_pick("res")
+	var before_aa := Game.gfx_pick("aa")
+	for k in GfxOptions.SR_OPTIONS:
+		if not gfx_page.rows[k].disabled or gfx_page.rows[k] in gfx_page._chain:
+			fails.append("inactive upscaler control in navigation: %s" % k)
+		gfx_page.step(k, 1)
+	if Game.gfx_pick("res") != before_sr or Game.gfx_pick("srsharp") != "stock":
+		fails.append("disabled controls changed the settings")
+	gfx_page.step("upscaler", -1)
+	gfx_page.rows["upscaler"].grab_focus()
+	await _gfx_key(KEY_DOWN)
+	if get_viewport().gui_get_focus_owner() != gfx_page.rows["srlevel"]:
+		fails.append("DLSS quality is not below UPSCALER")
+	await _gfx_key(KEY_LEFT)
+	if Game.gfx_pick("res") != "dlssuq" or not gfx_page._value_of("srlevel").contains("75%"):
+		fails.append("DLSS Ultra Quality missing above Quality")
+	if DisplayServer.get_name() != "headless":
+		await get_tree().create_timer(0.2).timeout
+		_save_shot(out.path_join("menu_gfx_ultra_quality.png"))
+	await _gfx_key(KEY_RIGHT)
+	await _gfx_key(KEY_RIGHT)  # Quality to Balanced.
+	gfx_page.step("aa", 1)
+	var vsync_before := Game.gfx_pick("vsync")
+	var can_generate: bool = not gfx_page.rows["dlssg"].disabled
+	gfx_page.step("dlssg", 1)
+	if can_generate:
+		if Game.gfx_pick("dlssg") != "2x" or not gfx_page.rows["vsync"].disabled or gfx_page._value_of("vsync") != "OFF WITH FG":
+			fails.append("frame generation did not take over VSync")
+		gfx_page.step("vsync", 1)
+		if Game.gfx_pick("vsync") != vsync_before:
+			fails.append("frame generation overwrote the saved VSync preference")
+		gfx_page.step("dlssg", -1)
+	if Game.gfx_pick("dlssg") != "off" or Game.fg_vsync_override or gfx_page.rows["vsync"].disabled or Game.gfx_pick("vsync") != vsync_before:
+		fails.append("frame generation did not return VSync control")
+	var sr_version := str(Game.Upscale.versions().get("sr", ""))
+	if not sr_version.is_empty() and not RenderApi.restart_due() and not gfx_page._value_of("upscaler").contains(sr_version):
+		fails.append("DLSS file version missing from the upscaler selector")
+	var has_reflex := bool(Game.Upscale.dx_status().get("reflex", {}).get("supported", false))
+	if RenderApi.running() == "vulkan" and Engine.has_singleton("LatencyUpscaling"):
+		has_reflex = bool(Engine.get_singleton("LatencyUpscaling").is_reflex_supported())
+	if has_reflex:
+		var reflex_before := Game.gfx_pick("srreflex")
+		gfx_page.step("srreflex", 1)
+		if gfx_page.rows["srreflex"].disabled or Game.gfx_pick("srreflex") != "boost":
+			fails.append("Reflex Boost is unreachable")
+		gfx_page.step("srreflex", 1)
+		if Game.gfx_pick("srreflex") != "off":
+			fails.append("Reflex Off is unreachable")
+		gfx_page.step("srreflex", 1)
+		if Game.gfx_pick("srreflex") != reflex_before:
+			fails.append("Reflex did not return to its original mode")
+	gfx_page.step("srmodel", 1)
+	gfx_page._sharp_bar.value = 35
+	if not gfx_page._sharp_bar.editable or gfx_page.rows["srmodel"].disabled or not gfx_page.rows["res"].disabled:
+		fails.append("the DLSS group isn't active or RESOLUTION is still editable")
+	if DisplayServer.get_name() != "headless":
+		gfx_page.rows["srsharp"].grab_focus()
+		await get_tree().create_timer(0.3).timeout
+		_save_shot(out.path_join("menu_gfx_upscaler.png"))
+	gfx_page.rows["preset"].grab_focus()
+	Game.load_settings()
+	if Game.gfx_pick("srmodel") != "k" or Game.gfx_pick("srsharp") != "35":
+		fails.append("preset K or sharpness did not survive a reload")
+	if Game.gfx_pick("res") != "dlssb" or Game.gfx_pick("dlssg") != "off":
+		fails.append("DLSS BALANCED or the frame generation guard did not survive a reload")
+	gfx_page.step("upscaler", -1)
+	if Game.gfx_pick("res") != "fsr31b" or not gfx_page.rows["srmodel"].disabled or not gfx_page.rows["dlssg"].disabled:
+		fails.append("switching to FSR 3.1 lost Balanced or left a DLSS control on")
+	gfx_page.step("srlevel", 1)
+	gfx_page.step("srlevel", 1)
+	if Game.gfx_pick("res") != "fsr31u":
+		fails.append("Ultra Performance not reachable")
+	gfx_page.step("fgmodel", 1)
+	if Game.Upscale.fg_status().get("can_switch", false):
+		for frame in 30:
+			await get_tree().process_frame
+			if not Game.Upscale.fg_switching(Game.gfx_sel):
+				break
+		if not Game.Upscale.fg_matches(Game.gfx_sel, Game.Upscale.fg_status()):
+			fails.append("XeSS selection did not reach the active presentation backend")
+		if not gfx_page.rows["dlssg"].disabled:
+			gfx_page.step("dlssg", 1)
+			if not Game.fg_vsync_override:
+				fails.append("XeSS did not take over VSync after a live switch")
+			await get_tree().create_timer(0.3).timeout
+			_save_shot(out.path_join("menu_gfx_xess.png"))
+			gfx_page.step("dlssg", -1)
+	if Game.gfx_pick("fgmodel") != "xess" or not gfx_page.rows["srreflex"].disabled:
+		fails.append("XeSS was not independently selectable or left Reflex available")
+	gfx_page.step("fgmodel", 1)
+	if Game.Upscale.fg_status().get("can_switch", false):
+		for frame in 30:
+			await get_tree().process_frame
+			if not Game.Upscale.fg_switching(Game.gfx_sel):
+				break
+		if not Game.Upscale.fg_matches(Game.gfx_sel, Game.Upscale.fg_status()):
+			fails.append("FSR selection did not reach the active presentation backend")
+	if Game.gfx_pick("fgmodel") != "fsr31" or Game.gfx_pick("res") != "fsr31u":
+		fails.append("frame generation model changed super resolution")
+	gfx_page.step("fgmodel", 1)
+	if Game.Upscale.fg_status().get("can_switch", false):
+		for frame in 30:
+			await get_tree().process_frame
+			if not Game.Upscale.fg_switching(Game.gfx_sel):
+				break
+		var restored := bool(Game.Upscale.dx_status().get("reflex", {}).get("supported", false))
+		if RenderApi.running() == "vulkan" and Engine.has_singleton("LatencyUpscaling"):
+			restored = bool(Engine.get_singleton("LatencyUpscaling").is_reflex_supported())
+		if not Game.Upscale.fg_matches(Game.gfx_sel, Game.Upscale.fg_status()) or (has_reflex and not restored):
+			fails.append("did not recover the original NVIDIA runtime")
+	gfx_page.step("upscaler", -1)
+	if gfx_page._sharp_bar.editable or not gfx_page.rows["srlevel"].disabled:
+		fails.append("upscaler controls still active after switching off")
+	if Game.gfx_pick("res") != before_sr or Game.sr_boot_error:
+		fails.append("UPSCALER OFF did not restore the original resolution")
+	if Game.gfx_pick("aa") != before_aa:
+		fails.append("a temporal method changed the saved AA")
 	gfx_page.step("gfxmenu", 1)  # SIMPLE -> ADVANCED: every row
 	if not (gfx_page.rows["res"].visible and gfx_page.rows["anime"].visible):
 		fails.append("STYLE OPTIONS ADVANCED doesn't show every row")
