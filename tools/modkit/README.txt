@@ -266,7 +266,8 @@ to change a look everywhere (every hairstyle of the female casual outfit, say) r
     Skin that shows goes in a mesh named skin..., so it takes the player's skin tone. More: MODDING.txt, "Pilot outfits".
   * A new hardsuit, beside the game's, in the base, in missions and on the comms: the same with "slot": "hardsuit" and no "covers",
     the whole suit modelled over hardsuit_hd_rigged.glb (a man's: male_hardsuit_rigged.glb), its collar closed round the neck up to
-    1.51 m (a man's: 1.53 m at the nape). "under_jacket" can name a slimmer model for each body, worn under a jacket. More: MODDING.txt, "Hardsuits".
+    1.51 m, in front too (a man's: 1.53 m at the nape). "under_jacket" can name a slimmer model for each body, worn under a jacket.
+    More: MODDING.txt, "Hardsuits".
   * The walks, idles and sitting are Quaternius UAL1 clips (assets/quaternius/ual/UAL1_Standard.glb) played on these bones,
     so any model on this skeleton moves with them. Size: a pilot is about 1.44 m tall in the lobby (the game scales them).
   * Animations of your own, the women's and the men's apart: add assets/quaternius/ual/UAL1_Female.glb and/or UAL1_Male.glb

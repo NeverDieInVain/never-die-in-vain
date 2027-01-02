@@ -139,7 +139,8 @@ static func _cuts(it: Dictionary) -> bool:
 
 
 ## An outfit's or a garment's models, one for each body, those the game can use; the parts it "covers", and whether "jackets" go over it, as said or the usual.
-## A hardsuit takes the place of the whole suit, and can have models of its own "under_jacket".
+## A hardsuit takes the place of the whole suit, and can have models of its own "under_jacket": after this the model that each body wears there,
+## for those a jacket goes over.
 static func _outfit(it: Dictionary) -> bool:
 	it.models = _bodies(it, "models")
 	if it.models.is_empty():
@@ -147,7 +148,14 @@ static func _outfit(it: Dictionary) -> bool:
 	if it.slot == "hardsuit":
 		if it.has("covers"):
 			_drop(it, "covers", "isn't for a hardsuit, which takes the place of the whole suit")
-		it.under_jacket = _bodies(it, "under_jacket")
+		var under := _bodies(it, "under_jacket")
+		for body: String in under:
+			if not it.models.has(body):
+				_note(it, "under_jacket", "under_jacket \"%s\" needs a model in \"models\" too: left out" % body)
+		it.under_jacket = {}
+		for body: String in it.models:
+			if it.get("jackets", under.has(body)):
+				it.under_jacket[body] = under.get(body, it.models[body])
 	var known: Array = Set4Pilot.OUTFIT.PARTS.keys()
 	if it.has("covers") and not (it.covers is Array and it.covers.all(func(p): return p in known)):
 		_drop(it, "covers", "must be a list of %s" % ", ".join(known))

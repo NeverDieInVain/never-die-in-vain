@@ -73,7 +73,7 @@ static func _wear_suit(p: Set4Pilot, look: Dictionary) -> bool:
 		for m: MeshInstance3D in body:
 			_leave_out(m, p._sk, PARTS.keys(), WAIST[Set4Pilot.FIT.body_of(look)])
 	_put(p, ps)
-	return Set4Pilot.FIT.worn(look, "hardsuit").jackets
+	return Set4Pilot.FIT.worn(look, "hardsuit").under_jacket.has(Set4Pilot.FIT.body_of(look))
 
 
 ## The model of the mod's hardsuit that a look wears on one of the game's hardsuit models, "" for none. On the slimmer one, which the game
@@ -84,7 +84,7 @@ static func suit(look: Dictionary, path: String) -> String:
 	var item := Set4Pilot.FIT.worn(look, "hardsuit") if slim or path.get_file().begins_with(Set4Pilot.PREFIX[body].hardsuit) else {}
 	if item.is_empty():
 		return ""
-	return item.under_jacket.get(body, item.models[body]) if slim and item.jackets else item.models[body]
+	return item.under_jacket.get(body, item.models[body]) if slim else item.models[body]
 
 
 ## An item's meshes on the pilot's skeleton.
@@ -94,7 +94,7 @@ static func _put(p: Set4Pilot, ps: PackedScene) -> Array:
 	for m: MeshInstance3D in src.find_children("*", "MeshInstance3D", true, false):
 		var mi := MeshInstance3D.new()
 		mi.name = "%s_%d" % ["skin" if m.name.to_lower().begins_with("skin") else "outfit", p._sk.get_child_count()]
-		mi.set_meta("worn", true)  # (a player's own character can have a mesh called "skin" or "outfit" too)
+		mi.set_meta("worn", ps)  # (a player's own character can have a mesh called "skin" or "outfit" too. The model stays loaded while it's worn)
 		mi.mesh = m.mesh
 		mi.skin = _skin(m.skin, m.get_node(m.skeleton), p._sk)
 		p._sk.add_child(mi)

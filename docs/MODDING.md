@@ -949,15 +949,17 @@ the comms. It works as the clothes above do, and replaces the whole suit, so it 
 | Key | What it is |
 |---|---|
 | `models` | as above: a GLB for each body |
-| `under_jacket` | a slimmer model for each body, worn under a jacket, as the game's own suit comes without its armour there. A body without one wears its `models` there too |
-| `jackets` | whether a jacket goes over it. Left out: yes with an `under_jacket`, else no, as armour comes through it |
+| `under_jacket` | a slimmer model for each body, worn under a jacket, as the game's own suit comes without its armour there. A body without `models` can't have one |
+| `jackets` | whether a jacket goes over it. Left out: only on a body with an `under_jacket`, as armour comes through a jacket (in the example: over hers, not over his). `true`: on both, and a body without an `under_jacket` wears its `models` there. `false`: on neither |
 
 - **Model it over the pilot in the hardsuit**: `assets/pilots/set4/hardsuit_hd_rigged.glb`, a man's `male_hardsuit_rigged.glb` (both in
-  the modding kit). Delete the head, keep the armature, and bring the whole body: the gloves, the boots and all between.
-- **Close the collar round the neck up to 1.51 m, a man's up to 1.53 m at the nape.** There the heads end that the game wears on a
-  hardsuit: the neck stops, and its edge is ragged. Nothing of the game's suit stays, the guard at its jaw neither.
+  the modding kit). Each is one mesh, the pilot's head with the game's suit: delete what isn't yours, keep the armature, and bring the
+  whole body: the gloves, the boots and all between.
+- **Close the collar round the neck, in front too, up to 1.51 m, a man's up to 1.53 m at the nape.** There the heads end that the game
+  wears on a hardsuit: the neck stops, its edge is ragged, and a dark ring of the game's own collar is still on it (a man's has an
+  orange stripe). Nothing else of the game's suit stays.
 - Materials, a `skin` mesh, bones, draw calls, the picture and multiplayer are as above. A player without the mod sees the game's suit.
-- The pilot's own arms and body in the cockpit are another model and stay the game's.
+- The pilot's own arms and body in the cockpit are another model and stay the game's, as do the suits of the mourners at a funeral.
 
 ## Pilot skill and AI behaviour
 
