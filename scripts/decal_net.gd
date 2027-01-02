@@ -196,23 +196,24 @@ func _worn(slot: int) -> Array:
 	return _codes[code]
 
 
-## The custom images on the wingmates the host has painted (WingLiveries): a guest's, on the machines they fly; the host's, on any.
+## The custom images on the wingmates the host has painted (WingLiveries): the host's, on any machine. A
+## guest isn't told of a research-tree TSF till the spawn (WingFit), too late to ask: on the machine its record says first, then on any.
 func _wing_worn() -> Array:
 	var out := []
 	if Net.role == "client" and not Pilots.server_foreign:
 		return out
-	for m: Dictionary in PilotGen.living():
-		if not m.has(PilotGen.WingLiveries.KEY):
-			continue
-		var st := "" if Net.is_host() else PilotGen.tsf_of(m)
-		var k := "wing|%s|%d" % [st, hash(m[PilotGen.WingLiveries.KEY])]
-		if not _codes.has(k):
-			if _codes.size() > 64:
-				_codes.clear()
-			_codes[k] = TsfDecals.images_in(PilotGen.WingLiveries.look_of(m), st)
-		for h: String in _codes[k]:
-			if not h in out:
-				out.append(h)
+	var crew := PilotGen.living().filter(func(m): return m.has(PilotGen.WingLiveries.KEY))
+	for any: bool in ([true] if Net.is_host() else [false, true]):
+		for m: Dictionary in crew:
+			var st := "" if any else PilotGen.tsf_of(m)
+			var k := "wing|%s|%d" % [st, hash(m[PilotGen.WingLiveries.KEY])]
+			if not _codes.has(k):
+				if _codes.size() > 64:
+					_codes.clear()
+				_codes[k] = TsfDecals.images_in(PilotGen.WingLiveries.look_of(m), st)
+			for h: String in _codes[k]:
+				if not h in out:
+					out.append(h)
 	return out if Net.is_host() else out.slice(0, PilotGen.WingLiveries.IMAGES)
 
 

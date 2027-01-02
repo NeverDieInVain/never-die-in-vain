@@ -1362,15 +1362,14 @@ func _wing_row(g: GridContainer, title: String, who: Array) -> void:
 	ob.add_item(Lang.t("DEFAULT"))
 	var picks := [""]
 	var worn := []  # what each of them has on: a place in the list
-	var had := []
-	for e: Dictionary in SavedLiveries.all():
+	var saved := SavedLiveries.all()
+	for e: Dictionary in saved:
 		ob.add_item(String(e["name"]))
 		picks.append(String(e["name"]))
-		had.append(WingLiveries.entry(String(e["name"]), e["liv"]))
 	for m: Dictionary in who:
 		var at := 0
 		if m.has(WingLiveries.KEY):
-			at = had.find(m[WingLiveries.KEY]) + 1
+			at = saved.find_custom(func(e): return WingLiveries.wears(m, String(e["name"]), e["liv"])) + 1
 			if at == 0 and one:  # (one that's been deleted since: still on them)
 				ob.add_item(WingLiveries.name_of(m))
 				at = ob.item_count - 1
@@ -1397,7 +1396,7 @@ func _paint_wing(ids: Array, nm: String, who: String) -> void:
 	elif nm == "":
 		_say_note("DEFAULT PAINT:  %s" % who)
 	else:
-		var look: Dictionary = SavedLiveries.all()[SavedLiveries.index_of(nm)]["liv"]  # (the saved one: what they keep is only for machines they may fly)
+		var look: Dictionary = SavedLiveries.all()[SavedLiveries.index_of(nm)]["liv"]  # (the saved one: what they keep may be fewer machines)
 		var miss := WingLiveries.crew().any(func(m): return String(m["id"]) in ids and WingLiveries.misses(m, look))
 		_say_note(("PAINTED:  %s   (MADE ON ANOTHER TSF: COLOURS ONLY)" if miss else "PAINTED:  %s") % who)
 	refresh.call_deferred()  # (not under the list being picked from)

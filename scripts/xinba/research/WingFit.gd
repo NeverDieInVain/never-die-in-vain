@@ -31,6 +31,7 @@ func setup(owner_node):
 	if FileAccess.file_exists(CONFIG):
 		var saved=JSON.parse_string(FileAccess.get_file_as_string(CONFIG))
 		if saved is Dictionary:choices=saved
+	PG.tsf_pick=frame_of
 	get_tree().node_added.connect(_observe)
 	if multiplayer is SceneMultiplayer:multiplayer.peer_packet.connect(_packet)
 
@@ -104,6 +105,13 @@ func _saved(m:Dictionary)->Dictionary:
 	var r:=str(raw.get("rack","t87")) if raw is Dictionary else "t87"
 	if not _rack(k,r):r="t87" if _rack(k,"t87") else "bare"
 	return {"frame":k,"gun":g,"rack":r}
+
+# The machine _spawn puts this pilot in, "" when it leaves them in the native one.
+func frame_of(m:Dictionary)->String:
+	if not m.has("id") or PG.is_merc(m):return ""
+	if not choices.has(_key(str(m.id))) and _tsf(PG.tsf_of(m)):return ""
+	var fit:=_saved(m)
+	return fit.frame if _tsf(fit.frame) and _gun(fit.frame,fit.gun) else ""
 
 func _gun_label(g:String)->String:
 	return xp.board._gun_name(g) if g!="" else ("Fixed armament" if ac.data.en else "固定武装")
@@ -203,6 +211,9 @@ func _confirm(ref:WeakRef,id:String,s:int,frames:OptionButton,guns:OptionButton,
 		out.store_string(JSON.stringify(choices))
 		out.close()
 	else:push_warning("WingFit | unable to save AI preferences")
+	# A livery with more machines than a pilot keeps must keep the new one.
+	var worn:String=PG.WingLiveries.name_of(PG.by_id(id))
+	if worn!="":PG.WingLiveries.give([id],worn)
 	_caption(b,id)
 
 # A refit recreates the native body as well as both weapon pools. Do it once

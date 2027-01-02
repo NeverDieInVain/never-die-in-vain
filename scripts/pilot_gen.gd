@@ -957,6 +957,15 @@ static func tsf_of(m: Dictionary) -> String:
 	return st if st != "" and st in PilotRanks.machines(PilotRanks.of(m)) and MechModel.known(st) and MechModel.in_build(st) else MechModel.AI_STYLE
 
 
+## (host) The machine they'll be in on a sortie: the research tree's pick for them (WingFit, which swaps it in at the spawn), else tsf_of.
+static var tsf_pick := Callable()  # WingFit.frame_of: member -> style, "" none
+
+
+static func tsf_flown(m: Dictionary) -> String:
+	var st := String(tsf_pick.call(m)) if tsf_pick.is_valid() else ""
+	return st if st != "" else tsf_of(m)
+
+
 ## What the board offers for this pilot: their class's machines that this build has and no mod's research tree still locks.
 static func tsf_choices(m: Dictionary) -> Array:
 	return PilotRanks.machines(PilotRanks.of(m)).filter(func(st): return MechModel.known(st) and MechModel.in_build(st) and not Research.style_locked(st))
