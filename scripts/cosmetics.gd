@@ -160,7 +160,7 @@ static func _outfit(it: Dictionary) -> bool:
 	var known: Array = Set4Pilot.OUTFIT.PARTS.keys()
 	if it.has("covers") and not (it.covers is Array and it.covers.all(func(p): return p in known)):
 		_drop(it, "covers", "must be a list of %s" % ", ".join(known))
-	it.covers = it.get("covers", Set4Pilot.OUTFIT.COVERS)
+	it.covers = known.filter(func(p): return p in it.get("covers", Set4Pilot.OUTFIT.COVERS))  # (in one order: the cut bodies are kept by it)
 	it.jackets = it.get("jackets", false)
 	return true
 

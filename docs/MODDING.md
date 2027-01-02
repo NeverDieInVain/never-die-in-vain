@@ -903,8 +903,9 @@ the slot only when a mod has an outfit. The mod needs a model for each body and 
   modding kit). Delete what isn't yours, keep the armature, skin your meshes to it, and export them with it. All their meshes are
   worn, so leave no head or hair in the file.
 - **What `covers` names is gone**, clothes and skin, so your model has to fill it. What it doesn't name stays as it is: an outfit
-  that leaves the arms out shows the casual clothes' bare arms. Each part ends where its bones do (`neck_01`, the `spine` and
-  `clavicle` bones, `upperarm` and `lowerarm`, ...), so let your mesh go on a centimetre or two past the joint.
+  that leaves the arms out shows the casual clothes' bare arms, one without `feet` their boots. The parts end where the casual
+  clothes do: the boots at 0.25 m, the trousers at the waist, 1.09 m (men 1.05). The others end at their bones (`neck_01`,
+  `upperarm`, `hand`), so let your mesh go on a centimetre or two past the joint.
 - **An open collar** has to cover the `neck`, as the casual clothes have a high one. Make the neck up to the jaw in front and up to
   1.51 m at the nape, where the head begins.
 - **Skin that shows** goes in a mesh whose name begins with `skin`, painted `#fac4a1`: it takes the player's skin tone, as the

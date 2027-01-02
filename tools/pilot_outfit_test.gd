@@ -52,11 +52,12 @@ func _run() -> void:
 
 	_add(GOOD.merged({"id": "t_all"}, true), ["covers", "jackets"])
 	_add(GOOD.merged({"id": "t_top"}, true))
+	_add(GOOD.merged({"id": "t_trousers", "covers": ["hips", "legs"]}, true))
 	_add(GOOD.merged({"id": "t_hers", "models": {"female": MODELS.female}}, true), ["jackets"])
 	_ok(S4.FIT.made_for(Cos.item("t_hers")) == "For women. " and S4.FIT.made_for(Cos.item("t_all")) == "", "the COMMISSARY's label")
 	for body: String in MODELS:
 		for h: String in S4.hairs(body == "male") + ["cap"]:
-			for id in ["t_all", "t_top"]:
+			for id in ["t_all", "t_top"] + (["t_trousers"] if h == "cap" else []):
 				_worn(body, h, id)
 	_others()
 	_jackets()
@@ -79,11 +80,11 @@ func _worn(body: String, h: String, id: String) -> void:
 	var now := _body(_p)
 	var mine := _outfit()
 	_ok(mine.size() == 2 and mine.all(func(m): return m.skin != null and m.get_node(m.skeleton) == _p._sk), "%s on %s: %s" % [id, path, mine])
-	for bone: String in was:
-		var part: String = O._part(_p._sk, _p._sk.find_bone(bone)) if bone != "collar" else "neck"
-		var left := int(now.get(bone, 0))
-		_ok(left == 0 if part in item.covers else left == was[bone], "%s on %s: %d of %d triangles on %s" % [id, path, left, was[bone], bone])
-	_ok(now.has("Head") and now.Head == was.Head, "%s on %s: the head" % [id, path])
+	for at: Array in was:
+		var part: String = O._worn_part(O._part(_p._sk, _p._sk.find_bone(at[0])), at[1])
+		var left := int(now.get(at, 0))
+		_ok(left == 0 if part in item.covers else left == was[at], "%s on %s: %d of %d triangles on %s (%s)" % [id, path, left, was[at], at, part])
+	_ok(now.has(["Head", 3]) and now[["Head", 3]] == was[["Head", 3]], "%s on %s: the head" % [id, path])
 	for m: MeshInstance3D in _p.model.find_children("*", "MeshInstance3D", true, false):
 		if m.skin != null and not m.name.begins_with("hair") and not m.name.begins_with("outfit_"):
 			for s in m.mesh.get_surface_count():
@@ -123,6 +124,9 @@ func _bones() -> void:
 		var b := sk.add_bone(t[0])
 		sk.set_bone_parent(b, sk.find_bone(t[1]))
 		_ok(O._part(sk, b) == t[2], "%s on %s is part of \"%s\"" % [t[0], t[1], O._part(sk, b)])
+	for t in [["feet", 0, "feet"], ["legs", 0, "feet"], ["legs", 1, "legs"], ["hips", 1, "hips"], ["torso", 1, "hips"], ["hips", 2, "torso"], ["legs", 2, "torso"],
+			["torso", 3, "torso"], ["arms", 1, "arms"], ["hands", 1, "hands"], ["neck", 2, "neck"], ["neck", 3, "neck"], ["head", 2, "neck"], ["head", 3, "head"], ["", 1, ""]]:
+		_ok(O._worn_part(t[0], t[1]) == t[2], "%s at level %d is \"%s\"" % [t[0], t[1], O._worn_part(t[0], t[1])])
 	# an outfit with a joint of its own between two of the pilots', and then with other bones than theirs
 	var src: Node = (load(MODELS.female) as PackedScene).instantiate()
 	var own: Skeleton3D = src.find_children("*", "Skeleton3D", true, false)[0]
@@ -165,13 +169,23 @@ func _skins() -> void:
 	for m: MeshInstance3D in on:
 		var mat := m.get_active_material(0) as ShaderMaterial
 		_ok(mat != null and mat.shader == S4.SKIN_SHADER and mat.get_shader_parameter("skin") == Tones[3] if m.name.begins_with("skin_") else mat == null, "the skin tone on %s" % m.name)
+	var hand := MeshInstance3D.new()
+	hand.name = "skin_plain"
+	hand.mesh = BoxMesh.new()
+	hand.mesh.material = StandardMaterial3D.new()
+	hand.mesh.material.albedo_color = S4.SHEET_SKIN
+	_p._sk.add_child(hand)
+	_p.set_skin(Tones[3], hand)
+	var toned := hand.get_active_material(0) as ShaderMaterial
+	_ok(toned != null and toned.get_shader_parameter("skin") == Tones[3] and toned.get_shader_parameter("albedo_tex").get_image().get_pixel(0, 0).is_equal_approx(S4.SHEET_SKIN), "skin in one plain colour")
+	hand.free()
 	_p.set_skin(Tones[0])
 	_ok(_outfit().filter(func(m): return m.get_active_material(0) is ShaderMaterial).size() == 1, "the clothes take a skin tone set later")
 
 
 ## The WARDROBE: who is offered what, and the casual clothes in the preview of an outfit.
 func _terminal() -> void:
-	for t in [["female", "human", ["t_all", "t_hers", "t_top"]], ["male", "human", ["t_all", "t_top"]], ["male", "doge", []], ["female", "frog", []]]:
+	for t in [["female", "human", ["t_all", "t_hers", "t_top", "t_trousers"]], ["male", "human", ["t_all", "t_top", "t_trousers"]], ["male", "doge", []], ["female", "frog", []]]:
 		var w = _wardrobe({"body": t[0], "head": t[1], "base_outfit": "hardsuit"})
 		_ok(w._slot_btns.has("outfit") and String(w.preview.look.set4).get_file().begins_with("hsd_") == (t[0] == "female" and t[1] == "human"), "%s: the preview %s" % [t, w.preview.look.set4])
 		w.select_slot("outfit")
@@ -219,9 +233,11 @@ func _outfit() -> Array:
 	return _p._sk.find_children("outfit_*", "MeshInstance3D", true, false) + _p._sk.find_children("skin_*", "MeshInstance3D", true, false)
 
 
-## The triangles of the pilot's own body by the bone that carries all three corners ("collar": the head's at the nape, below its height).
+## The triangles of the pilot's own body by the bone that carries all three corners and the level they're at (below the top of the boots,
+## the waist, and for the head the collar at the nape): [bone, level] -> how many.
 func _body(p: Node3D) -> Dictionary:
 	var out := {}
+	var waist: float = O.WAIST["male" if p._path.get_file().begins_with("m_") else "female"]
 	for m: MeshInstance3D in p.model.find_children("*", "MeshInstance3D", true, false):
 		if m.skin == null or m.name.begins_with("hair") or m.name.begins_with("outfit_") or m.name.begins_with("skin_"):
 			continue
@@ -243,9 +259,9 @@ func _body(p: Node3D) -> Dictionary:
 				var b := main[ix[t]]
 				if b == main[ix[t + 1]] and b == main[ix[t + 2]]:
 					var bone := String(m.skin.get_bind_name(b))
-					if bone == "Head" and [vs[ix[t]], vs[ix[t + 1]], vs[ix[t + 2]]].all(func(v): return v.y < O.COLLAR and v.z < 0.0):
-						bone = "collar"
-					out[bone] = out.get(bone, 0) + 1
+					var levels := [vs[ix[t]], vs[ix[t + 1]], vs[ix[t + 2]]].map(func(v): return 0 if v.y < O.BOOTS else 1 if v.y < waist else 2 if bone != "Head" or v.y < O.COLLAR and v.z < 0.0 else 3)
+					if levels[0] == levels[1] and levels[0] == levels[2]:
+						out[[bone, levels[0]]] = out.get([bone, levels[0]], 0) + 1
 	return out
 
 
@@ -282,6 +298,8 @@ func _entries() -> void:
 			_on({"body": "female", "cos": {"outfit": it.id}}, DIR + "master_bob.glb")
 			_ok(_outfit().size() == 2, "\"%s\" isn't on" % what)
 			Cos._items.erase(it.id)
+	var mixed: Dictionary = GOOD.merged({"covers": ["arms", "torso", "arms"]}, true)
+	_ok(Cos._usable(mixed) and mixed.covers == GOOD.covers, "the covered parts in one order: %s" % [mixed.covers])
 	for it in [GOOD.merged({"models": {"female": MODELS.female, "male": HAT}}, true), GOOD.merged({"models": {"female": MODELS.female, "x": HAT}}, true)]:
 		it = it.duplicate(true)
 		_ok(Cos._usable(it) and it.models == {"female": MODELS.female}, "one good model of two: %s" % it.models)

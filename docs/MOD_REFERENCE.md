@@ -6312,7 +6312,7 @@ Example:
 | `items[].models` | `object` | - | - | An outfit's models, one for each body it's made for. The WARDROBE offers it to those pilots only. |
 | `items[].models.<body>` | `res_path` | - | one of `female`, `male` | A GLB (res://...) with the clothes alone, skinned to the casual pilots' skeleton (assets/pilots/set4/apose_web_rigged.glb, a man's male_casual_rigged.glb). All its meshes are worn; one named skin... takes the player's skin tone. What hangs on a bone the pilots haven't got goes with the nearest one above it that they have. |
 | `items[].covers` | `array<string>` | `["neck", "torso", "arms", "hips", "legs", "feet"]` | - | The parts of the casual body that are left out under an outfit, clothes and skin. |
-| `items[].covers[]` | `string` | - | one of `neck`, `torso`, `arms`, `hands`, `hips`, `legs`, `feet` | A part of the body, by the bones that carry it. |
+| `items[].covers[]` | `string` | - | one of `neck`, `torso`, `arms`, `hands`, `hips`, `legs`, `feet` | A part of the body, by the bones that carry it; the feet, the legs, the hips and the torso end where the casual clothes do (the top of the boots at 0.25 m, the waist at 1.09 m, men 1.05). |
 | `items[].jackets` | `bool` | `false` | - | An outfit that a jacket goes over. Left out, a pilot who wears it has no jacket on. |
 | `items[].story` | `id` | `""` | - | Tier 'story' items: the mission whose name the WARDROBE shows in 'Complete `<name>` for the first time'. |
 | `items[].render` | `string` | `""` | one of `overlay`, `hair`, `mesh` | The old pixel-head art (mothballed): how the old chibi drew it. The Set 4 pilots ignore it. |

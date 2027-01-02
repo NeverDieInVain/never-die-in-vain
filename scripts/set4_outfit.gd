@@ -7,8 +7,10 @@ extends RefCounted
 ## The parts of a body, each by how the names of its bones begin.
 const PARTS := {"neck": ["neck_"], "torso": ["spine_", "clavicle_"], "arms": ["upperarm_", "lowerarm_"],
 	"hands": ["hand_", "thumb_", "index_", "middle_", "ring_", "pinky_"], "hips": ["pelvis"], "legs": ["thigh_", "calf_"], "feet": ["foot_", "ball_"]}
-## The nape of the casual clothes' collar hangs on the head's bone. What that bone carries below this height (m), behind the middle of
-## the neck (the chin is in front), goes with the neck.
+## The casual clothes don't end where the bones do, but each of their edges is level. Heights on the models (m): the top of the boots, the
+## waist of the trousers, and the collar at the nape (behind the middle of the neck: the chin is in front).
+const BOOTS := 0.254
+const WAIST := {"female": 1.087, "male": 1.045}
 const COLLAR := 1.505
 ## What an outfit that doesn't say covers: the hands show.
 const COVERS := ["neck", "torso", "arms", "hips", "legs", "feet"]
@@ -27,7 +29,7 @@ static func wear(p: Set4Pilot, look: Dictionary) -> Dictionary:
 		return {}
 	for m: MeshInstance3D in p.model.find_children("*", "MeshInstance3D", true, false):
 		if m.skin != null and not m.name.begins_with("hair"):
-			_leave_out(m, p._sk, item.covers)
+			_leave_out(m, p._sk, item.covers, WAIST[body])
 	var src := ps.instantiate()
 	for m: MeshInstance3D in src.find_children("*", "MeshInstance3D", true, false):
 		var mi := MeshInstance3D.new()
@@ -88,19 +90,20 @@ static func _skin(skin: Skin, own: Skeleton3D, sk: Skeleton3D) -> Skin:
 
 ## Draws a mesh without the triangles that lie in these parts of the body, its blend shapes and materials kept. Made once for a mesh and
 ## a set of parts: everyone with this hairstyle shares it.
-static func _leave_out(m: MeshInstance3D, sk: Skeleton3D, parts: Array) -> void:
+static func _leave_out(m: MeshInstance3D, sk: Skeleton3D, parts: Array, waist: float) -> void:
 	var key := [m.mesh, parts]
 	if not _bodies.has(key):
-		var below := PackedFloat32Array()  # a bone of the skin -> what it carries is left out below this height
+		var out := PackedByteArray()  # for each bone of the skin: is what it carries left out, at each of the four levels
 		for i in m.skin.get_bind_count():
 			var bind := m.skin.get_bind_name(i)
 			var part := _part(sk, sk.find_bone(bind) if bind != "" else m.skin.get_bind_bone(i))
-			below.append(INF if part in parts else COLLAR if part == "head" and "neck" in parts else -INF)
+			for level in 4:
+				out.append(int(_worn_part(part, level) in parts))
 		var left := Set4Pilot.FIT._blank(m.mesh)
 		var at := PackedInt32Array()
 		for s in m.mesh.get_surface_count():
 			var arr := m.mesh.surface_get_arrays(s)
-			arr[Mesh.ARRAY_INDEX] = _still_seen(arr, below)
+			arr[Mesh.ARRAY_INDEX] = _still_seen(arr, out, waist)
 			if not arr[Mesh.ARRAY_INDEX].is_empty():
 				Set4Pilot.FIT._surface(left, m.mesh, s, arr, Set4Pilot.FIT._shapes(left, m.mesh, s, arr[Mesh.ARRAY_VERTEX], arr[Mesh.ARRAY_VERTEX]))
 				at.append(s)
@@ -112,7 +115,7 @@ static func _leave_out(m: MeshInstance3D, sk: Skeleton3D, parts: Array) -> void:
 
 
 ## A surface's triangles with a corner that isn't left out (each goes by the bone that weighs most on it).
-static func _still_seen(arr: Array, below: PackedFloat32Array) -> PackedInt32Array:
+static func _still_seen(arr: Array, out: PackedByteArray, waist: float) -> PackedInt32Array:
 	var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
 	var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
 	var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
@@ -125,14 +128,24 @@ static func _still_seen(arr: Array, below: PackedFloat32Array) -> PackedInt32Arr
 		for k in range(best + 1, best + per):
 			if weights[k] > weights[best]:
 				best = k
-		var top := below[bones[best]]
-		gone[i] = int(vs[i].y < top and (top == INF or vs[i].z < 0.0))
+		var y := vs[i].y
+		gone[i] = out[bones[best] * 4 + (0 if y < BOOTS else 1 if y < waist else 2 if y < COLLAR and vs[i].z < 0.0 else 3)]
 	var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
 	var seen := PackedInt32Array()
 	for t in range(0, ix.size(), 3):
 		if gone[ix[t]] + gone[ix[t + 1]] + gone[ix[t + 2]] < 3:
 			seen.append_array([ix[t], ix[t + 1], ix[t + 2]])
 	return seen
+
+
+## The part of the casual clothes that a part of the body wears at a level: 0 up to the top of the boots, 1 to the waist, 2 above it, 3 above
+## the collar and in front of it.
+static func _worn_part(part: String, level: int) -> String:
+	if part == "head":
+		return "neck" if level < 3 else part
+	if not part in ["torso", "hips", "legs", "feet"]:
+		return part
+	return "feet" if level == 0 else "torso" if level > 1 else "hips" if part == "torso" else part
 
 
 ## The part of the body a bone belongs to, "head" for the head, "" for the root: its own, or for a bone with another name (a model's

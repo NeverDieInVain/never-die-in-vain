@@ -300,11 +300,16 @@ func set_skin(tone: Color, on: MeshInstance3D = null) -> void:
 			var sm := cur as ShaderMaterial
 			if sm == null or sm.shader != SKIN_SHADER:
 				var bm := cur as BaseMaterial3D
-				if bm == null or bm.albedo_texture == null:
+				if bm == null or bm.albedo_texture == null and not mi.name.begins_with("skin"):
 					continue
+				var tex := bm.albedo_texture
+				if tex == null:  # (an outfit's skin in one plain colour)
+					var dot := Image.create_empty(1, 1, false, Image.FORMAT_RGB8)
+					dot.fill(bm.albedo_color)
+					tex = ImageTexture.create_from_image(dot)
 				sm = ShaderMaterial.new()
 				sm.shader = SKIN_SHADER
-				sm.set_shader_parameter("albedo_tex", bm.albedo_texture)
+				sm.set_shader_parameter("albedo_tex", tex)
 				sm.set_shader_parameter("has_normal", bm.normal_enabled and bm.normal_texture != null)
 				sm.set_shader_parameter("normal_tex", bm.normal_texture)
 				sm.set_shader_parameter("has_orm", bm.roughness_texture != null)
