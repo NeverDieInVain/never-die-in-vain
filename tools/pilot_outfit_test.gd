@@ -47,7 +47,7 @@ func _run() -> void:
 	Tones = load("res://scripts/chibi.gd").SKIN_TONES
 	OS.add_logger(errors)
 	_ok(Cos.by_slot("outfit").is_empty(), "the game has an outfit of its own")
-	_ok(not _wardrobe({"body": "female"})._slot_btns.has("outfit"), "the WARDROBE lists an empty OUTFIT slot")
+	_ok(_wardrobe({"body": "female"})._slot_btns.keys() == ["jacket", "head", "eyes", "acc"], "the WARDROBE's slots without a mod: %s" % [_w._slot_btns.keys()])
 	_entries()
 
 	_add(GOOD.merged({"id": "t_all"}, true), ["covers", "jackets"])
@@ -64,6 +64,7 @@ func _run() -> void:
 	_holds()
 	_bones()
 	_skins()
+	_slots()
 	_terminal()
 	for e in errors.got:
 		_ok(false, "error " + e)
@@ -181,14 +182,7 @@ func _bones() -> void:
 
 ## Only a mesh called "skin.." takes the skin tone; the others keep the materials they came with.
 func _skins() -> void:
-	var src: Node = (load(MODELS.female) as PackedScene).instantiate()
-	src.find_children("Mesh_0", "MeshInstance3D", true, false)[0].name = "Skin_body"
-	for m in src.find_children("*", "", true, false):
-		m.owner = src
-	var ps := PackedScene.new()
-	ps.pack(src)
-	src.free()
-	ps.take_over_path("res://t_skin.scn")
+	_scene = _skin_scene("res://t_skin.scn")
 	Cos._items["t_skin"] = Cos.item("t_all").merged({"id": "t_skin", "models": {"female": "res://t_skin.scn"}}, true)
 	_on({"body": "female", "set4_skin": 3, "cos": {"outfit": "t_skin"}}, DIR + "master_bob.glb")
 	var on := _outfit()
@@ -211,11 +205,72 @@ func _skins() -> void:
 	_ok(_outfit().filter(func(m): return m.get_active_material(0) is ShaderMaterial).size() == 1, "the clothes take a skin tone set later")
 
 
+## The uniform with its body named as skin.
+var _scene: PackedScene  # (kept, or its path is gone)
+func _skin_scene(path: String) -> PackedScene:
+	var src: Node = (load(MODELS.female) as PackedScene).instantiate()
+	src.find_children("Mesh_0", "MeshInstance3D", true, false)[0].name = "Skin_body"
+	for m in src.find_children("*", "", true, false):
+		m.owner = src
+	var ps := PackedScene.new()
+	ps.pack(src)
+	src.free()
+	ps.take_over_path(path)
+	return ps
+
+
+## The garments on their own slots: each covers its part, under an outfit only where it leaves room; legwear on bare legs alone.
+func _slots() -> void:
+	for slot: String in ["top", "bottom", "legwear", "shoes"]:
+		_add(GOOD.merged({"id": "t_" + slot + "s", "slot": slot}, true), ["covers", "jackets"])
+	_add(GOOD.merged({"id": "t_skirt", "slot": "bottom", "models": {"female": "res://t_skin.scn"}}, true), ["covers", "jackets"])
+	var casual := _body(_on({"body": "female"}, DIR + "master_bob.glb"))
+	for t in [  # what is picked, what of the casual body is gone, how many items show, a jacket over them
+		[{"top": "t_tops"}, ["neck", "torso", "arms"], 1, false],
+		[{"bottom": "t_bottoms"}, ["hips", "legs"], 1, true],
+		[{"shoes": "t_shoess"}, ["feet"], 1, true],
+		[{"legwear": "t_legwears"}, [], 0, true],
+		[{"legwear": "t_legwears", "bottom": "t_bottoms"}, ["hips", "legs"], 1, true],
+		[{"legwear": "t_legwears", "bottom": "t_skirt"}, ["hips", "legs"], 2, true],
+		[{"legwear": "t_legwears", "bottom": "t_skirt", "shoes": "t_shoess"}, ["hips", "legs", "feet"], 3, true],
+		[{"top": "t_tops", "bottom": "t_bottoms", "shoes": "t_shoess"}, ["neck", "torso", "arms", "hips", "legs", "feet"], 3, false],
+		[{"outfit": "t_all", "top": "t_tops", "bottom": "t_skirt", "shoes": "t_shoess", "legwear": "t_legwears"}, ["neck", "torso", "arms", "hips", "legs", "feet"], 1, false],
+		[{"outfit": "t_top", "top": "t_tops", "bottom": "t_skirt", "shoes": "t_shoess", "legwear": "t_legwears"}, ["torso", "arms", "hips", "legs", "feet"], 4, true]]:
+		_on({"body": "female", "cos": t[0].merged({"jacket": "jacket_varsity"})}, DIR + "master_bob.glb")
+		_ok((_p._sk.get_node_or_null("jacket_mesh") != null) == t[3], "%s: a jacket: %s" % [t[0], not t[3]])
+		_on({"body": "female", "set4_skin": 2, "cos": t[0]}, DIR + "master_bob.glb")
+		_ok(_outfit().size() == 2 * t[2], "%s: %d meshes" % [t[0], _outfit().size()])
+		var now := _body(_p)
+		for at: Array in casual:
+			var part: String = O._worn_part(O._part(_p._sk, _p._sk.find_bone(at[0])), at[1])
+			_ok(now.get(at, 0) == (0 if part in t[1] else casual[at]), "%s: %d of %d triangles on %s (%s)" % [t[0], now.get(at, 0), casual[at], at, part])
+	# together the pieces leave out what an outfit of the same parts does: no rag where two of them meet
+	var left := func(cos): return _on({"body": "female", "cos": cos}, DIR + "master_bob.glb").model.find_children("*", "MeshInstance3D", true, false).filter(
+		func(m): return m.skin != null and not m.name.get_slice("_", 0) in ["hair", "outfit", "skin"]).map(func(m): return m.mesh)
+	_ok(left.call({"top": "t_tops", "bottom": "t_bottoms", "shoes": "t_shoess"}) == left.call({"outfit": "t_all"}), "the pieces leave more of the casual clothes than an outfit")
+	# the skirt's own legs, with and without legwear; its cloth stays
+	var bare := _triangles({"bottom": "t_skirt"})
+	var worn := _triangles({"bottom": "t_skirt", "legwear": "t_legwears"})
+	_ok(worn.size() == 2 and worn[0] < bare[0] and worn[1] == bare[1], "the legs under the legwear: %s, %s without" % [worn, bare])
+	var kept: int = O._bodies.size()
+	_triangles({"bottom": "t_skirt", "legwear": "t_legwears"})
+	_ok(O._bodies.size() == kept, "the same clothes are cut again")
+
+
+## The triangles of the meshes of the first item put on.
+func _triangles(cos: Dictionary) -> Array:
+	_on({"body": "female", "cos": cos}, DIR + "master_bob.glb")
+	var first: Array = _p._sk.get_children().filter(func(m): return m is MeshInstance3D and (m.name.begins_with("skin_") or m.name.begins_with("outfit_"))).slice(0, 2)
+	first.sort_custom(func(a, _b): return a.name.begins_with("skin_"))
+	return first.map(func(m): return range(m.mesh.get_surface_count()).reduce(func(t, s): return t + m.mesh.surface_get_arrays(s)[Mesh.ARRAY_INDEX].size() / 3, 0))
+
+
 ## The WARDROBE: who is offered what, and the casual clothes in the preview of an outfit.
 func _terminal() -> void:
 	for t in [["female", "human", ["t_all", "t_hers", "t_top", "t_trousers"]], ["male", "human", ["t_all", "t_top", "t_trousers"]], ["male", "doge", []], ["female", "frog", []]]:
 		var w = _wardrobe({"body": t[0], "head": t[1], "base_outfit": "hardsuit"})
 		_ok(w._slot_btns.has("outfit") and String(w.preview.look.set4).get_file().begins_with("hsd_") == (t[0] == "female" and t[1] == "human"), "%s: the preview %s" % [t, w.preview.look.set4])
+		_ok(w._slot_btns.size() == 9 and w.get_child(0).get_combined_minimum_size().y <= w.get_child(1).get_combined_minimum_size().y, "%s: %d slots make the window higher" % [t, w._slot_btns.size()])
 		w.select_slot("outfit")
 		var ids: Array = w._grid.get_children().filter(func(c): return not c.is_queued_for_deletion() and c.get_meta("id") != "").map(func(c): return String(c.get_meta("id")))
 		ids.sort()
@@ -225,7 +280,7 @@ func _terminal() -> void:
 			w.pick("t_all")
 			_p = null
 			_ok(String(w.preview.look.set4).get_file().begins_with(S4.PREFIX[t[0]].casual) and w.preview._s4._sk.find_children("outfit_*", "MeshInstance3D", true, false).size() == 2, "%s: the preview %s" % [t, w.preview.look.set4])
-			_ok(String(w._info.text).contains("no jacket over it"), "%s: %s" % [t, w._info.text])
+			_ok(String(w._info.text).contains("No jacket over it"), "%s: %s" % [t, w._info.text])
 
 
 var _w: Control

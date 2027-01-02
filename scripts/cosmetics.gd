@@ -31,7 +31,7 @@ const CATALOGUE := "res://data/wardrobe.json"
 const ATLAS_INDEX := "res://data/cosmetics_atlas.json"  # (the old pixel art's, mothballed)
 const OVERLAY_ATLAS := "res://assets/sprites/pilot_cosmetics.png"
 const HAIR_ATLAS := "res://assets/sprites/pilot_hair_cos.png"
-const SLOTS := ["jacket", "outfit", "head", "eyes", "acc"]
+const SLOTS := ["jacket", "outfit", "top", "bottom", "legwear", "shoes", "head", "eyes", "acc"]
 const ROLL_TIERS := ["D", "C", "B", "A", "S"]
 const TIERS := ["starter", "D", "C", "B", "A", "S", "story"]
 const TIER_COLOURS := {"starter": Color(0.7, 0.74, 0.8), "D": Color(0.5, 0.85, 1.0), "C": Color(0.5, 1.0, 0.5), "B": Color(1.0, 0.8, 0.3),
@@ -107,7 +107,7 @@ static func _usable(it) -> bool:
 			_note(it, "bodies", "\"bodies\" can hold \"female\" and \"male\": the rest left out")
 	if it.slot == "jacket":
 		return _cuts(it)
-	if it.slot == "outfit":
+	if it.slot in Set4Pilot.OUTFIT.COVERS:
 		return _outfit(it)
 	if it.slot in ["head", "eyes"] and not _model(it.get("model"), it.slot):
 		return _note(it, "model", "\"model\": %s isn't there, or isn't a model: left out" % _short(it.get("model")), _short(it.get("model")))
@@ -138,7 +138,7 @@ static func _cuts(it: Dictionary) -> bool:
 	return true
 
 
-## An outfit's models, one for each body, those the game can use; the parts it "covers", and whether "jackets" go over it, as said or the usual.
+## An outfit's or a garment's models, one for each body, those the game can use; the parts it "covers", and whether "jackets" go over it, as said or the usual.
 static func _outfit(it: Dictionary) -> bool:
 	var models := {}
 	for body: String in (it.models if it.get("models") is Dictionary else {}):
@@ -155,13 +155,13 @@ static func _outfit(it: Dictionary) -> bool:
 			else:
 				_note(it, "models", "models \"%s\": %s %s: left out" % [body, _short(it.models[body]), why], _short(it.models[body]))
 	if models.is_empty():
-		return _note(it, "models", "an outfit with no \"models\" the game can use: left out")
+		return _note(it, "models", "no \"models\" the game can use: left out")
 	it.models = models
 	var known: Array = Set4Pilot.OUTFIT.PARTS.keys()
 	if it.has("covers") and not (it.covers is Array and it.covers.all(func(p): return p in known)):
 		_drop(it, "covers", "must be a list of %s" % ", ".join(known))
-	it.covers = known.filter(func(p): return p in it.get("covers", Set4Pilot.OUTFIT.COVERS))  # (in one order: the cut bodies are kept by it)
-	it.jackets = it.get("jackets", false)
+	it.covers = known.filter(func(p): return p in it.get("covers", Set4Pilot.OUTFIT.COVERS[it.slot]))  # (in one order: the cut bodies are kept by it)
+	it.jackets = it.get("jackets", not it.slot in ["outfit", "top"])
 	return true
 
 

@@ -272,8 +272,7 @@ func build(path: String) -> void:
 func wear(look: Dictionary) -> void:
 	if CustomPilots.is_path(_path):
 		return
-	var outfit := OUTFIT.wear(self, look)
-	if outfit.is_empty() or outfit.jackets:
+	if OUTFIT.wear(self, look):
 		FIT.dress(self, look)
 	HAIR.wear(self, look)
 	Set4Hat.wear(self, look)

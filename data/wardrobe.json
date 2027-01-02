@@ -3,6 +3,10 @@
   "slots": [
     "jacket",
     "outfit",
+    "top",
+    "bottom",
+    "legwear",
+    "shoes",
     "head",
     "eyes",
     "acc"
@@ -10,6 +14,10 @@
   "slot_names": {
     "jacket": "JACKET",
     "outfit": "OUTFIT",
+    "top": "TOP",
+    "bottom": "BOTTOM",
+    "legwear": "LEGWEAR",
+    "shoes": "SHOES",
     "head": "HEADWEAR",
     "eyes": "EYEWEAR",
     "acc": "ACCESSORY"

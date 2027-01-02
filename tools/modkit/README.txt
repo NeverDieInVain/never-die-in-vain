@@ -262,6 +262,7 @@ to change a look everywhere (every hairstyle of the female casual outfit, say) r
          "models": {"female": "res://assets/pilots/outfits/mymod_coveralls_f.glb", "male": "res://.../mymod_coveralls_m.glb"},
          "covers": ["torso", "arms", "hips", "legs", "feet"]}]}}
     "covers" names the parts of the casual body that are left out under them (neck, torso, arms, hands, hips, legs, feet).
+    The slots "top", "bottom", "legwear" and "shoes" are the same in pieces, each worn with the casual clothes or with another mod's.
     Skin that shows goes in a mesh named skin..., so it takes the player's skin tone. More: MODDING.txt, "Pilot outfits".
   * The walks, idles and sitting are Quaternius UAL1 clips (assets/quaternius/ual/UAL1_Standard.glb) played on these bones,
     so any model on this skeleton moves with them. Size: a pilot is about 1.44 m tall in the lobby (the game scales them).
@@ -694,7 +695,7 @@ and patches/example_patch/data/wardrobe.json adds a hat to the COMMISSARY:
     and "msm_" for the men. Each file (imported in Godot: 3a) has a mesh object named "jacket..", modelled over a base pilot's
     body (4b) and skinned to it. "fitted": true wears it as you modelled it; without it the game makes it a little wider and
     higher at the shoulders.
-  * An outfit ("slot": "outfit") has "models" and "covers": 4b.
+  * An outfit, a top, a bottom, legwear or shoes have "models" and "covers": 4b.
   * The wardrobe offers a jacket only to pilots it has a cut for. For a hat or eyewear: "bodies": ["female"] or ["male"].
   * An item the game can't show (no "name", a model that isn't there ..) is left out, and so is a field of the wrong kind: the
     MODS page names each, under your mod.

@@ -1,7 +1,7 @@
 extends RefCounted
-## OUTFITS FROM MODS (slot "outfit" of data/wardrobe.json, docs/MODDING.md "Pilot outfits"): clothes in the place of a pilot's casual ones,
-## about the base. The pilot wears the same casual model as ever, so the head, the hair, the hats and the clips are that one's: the
-## parts of its body the outfit "covers" are left out, and the outfit's meshes go on its skeleton by the names of the bones.
+## CLOTHES FROM MODS (the slots "outfit", "top", "bottom", "legwear" and "shoes" of data/wardrobe.json, docs/MODDING.md "Pilot outfits"), in the
+## place of a pilot's casual ones, about the base. The pilot wears the same casual model as ever, so the head, the hair, the hats and the
+## clips are that one's: the parts of its body an item "covers" are left out, and the item's meshes go on its skeleton by the names of the bones.
 ## Only ever on the casual models: the hardsuit, the uniforms, the dog, the frog and the named cast stay as they are.
 
 ## The parts of a body, each by how the names of its bones begin.
@@ -12,25 +12,54 @@ const PARTS := {"neck": ["neck_"], "torso": ["spine_", "clavicle_"], "arms": ["u
 const BOOTS := 0.254
 const WAIST := {"female": 1.087, "male": 1.045}
 const COLLAR := 1.505
-## What an outfit that doesn't say covers: the hands show.
-const COVERS := ["neck", "torso", "arms", "hips", "legs", "feet"]
+## The slots, and what an item of each covers if it doesn't say.
+const COVERS := {"outfit": ["neck", "torso", "arms", "hips", "legs", "feet"], "top": ["neck", "torso", "arms"], "bottom": ["hips", "legs"],
+	"shoes": ["feet"], "legwear": ["legs", "feet"]}
 
 static var _bones := {}  # a body -> the names of its casual pilots' bones
 static var _bodies := {}  # [a mesh, the parts left out of it] -> [what's left, its surfaces' places in the mesh]
 
 
-## Puts the look's outfit on: the item, {} for none (none picked, another body's, or not a casual model).
-static func wear(p: Set4Pilot, look: Dictionary) -> Dictionary:
-	var item := Set4Pilot.FIT.worn(look, "outfit")
+## Puts the look's clothes on, and says whether a jacket goes over them. An outfit leaves no room for an item that covers one of the same
+## parts. Legwear is worn on the legs that a skirt or shorts bring, never under trousers, and covers only skin.
+static func wear(p: Set4Pilot, look: Dictionary) -> bool:
 	var body := Set4Pilot.FIT.body_of(look)
-	if item.is_empty() or not p._path.get_file().begins_with(Set4Pilot.PREFIX[body].casual):
-		return {}
-	var ps := load(item.models[body]) as PackedScene
-	if ps == null:
-		return {}
-	for m: MeshInstance3D in p.model.find_children("*", "MeshInstance3D", true, false):
-		if m.skin != null and not m.name.begins_with("hair"):
-			_leave_out(m, p._sk, item.covers, WAIST[body])
+	var jackets := true
+	if not p._path.get_file().begins_with(Set4Pilot.PREFIX[body].casual):
+		return jackets
+	var casual := p.model.find_children("*", "MeshInstance3D", true, false).filter(func(m): return m.skin != null and not m.name.begins_with("hair"))
+	var gone := []  # what the items leave out of the casual body, in one cut: a triangle between two of them would stay in each
+	var skin := []  # what the legwear goes on: the bare legs of the bottom, the ankles of the shoes
+	var legs := false
+	var full := []
+	for slot: String in COVERS:
+		var item := Set4Pilot.FIT.worn(look, slot)
+		if item.is_empty() or item.covers.any(func(part): return part in full) or slot == "legwear" and not legs:
+			continue
+		var ps := load(item.models[body]) as PackedScene
+		if ps == null:
+			continue
+		if slot == "legwear":
+			for m: MeshInstance3D in skin:
+				_leave_out(m, p._sk, item.covers, WAIST[body])
+		else:
+			gone += item.covers
+		var bare := _put(p, ps, look).filter(func(m): return m.name.begins_with("skin"))
+		if slot in ["bottom", "shoes"]:
+			skin.append_array(bare)
+			legs = legs or slot == "bottom" and not bare.is_empty()
+		jackets = jackets and item.jackets
+		if slot == "outfit":
+			full = item.covers
+	if not gone.is_empty():
+		for m: MeshInstance3D in casual:
+			_leave_out(m, p._sk, PARTS.keys().filter(func(part): return part in gone), WAIST[body])
+	return jackets
+
+
+## An item's meshes on the pilot's skeleton.
+static func _put(p: Set4Pilot, ps: PackedScene, look: Dictionary) -> Array:
+	var put := []
 	var src := ps.instantiate()
 	for m: MeshInstance3D in src.find_children("*", "MeshInstance3D", true, false):
 		var mi := MeshInstance3D.new()
@@ -42,8 +71,9 @@ static func wear(p: Set4Pilot, look: Dictionary) -> Dictionary:
 		mi.skeleton = NodePath("..")
 		if look.has("set4_skin") and mi.name.begins_with("skin"):  # (the rest keeps its materials as made: a skirt seen from inside, lace, orange cloth)
 			p.set_skin(Chibi.SKIN_TONES[clampi(int(look.set4_skin), 0, Chibi.SKIN_TONES.size() - 1)], mi)
+		put.append(mi)
 	src.free()
-	return item
+	return put
 
 
 ## Why a model can't be worn by a body, "" if it can: it has meshes, all on bones that body's casual pilots have, or on ones below those.
