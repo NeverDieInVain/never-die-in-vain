@@ -9,9 +9,11 @@ static var _garments := {}
 static var _accessories := {}
 static var _roots := {}
 
-## Whether an item is made for a body ("female", "male"): a jacket by the cuts it has, anything else by its "bodies" (left
-## out: both).
+## Whether an item is made for a body ("female", "male"): a jacket by the cuts it has, clothes by their models, anything else by
+## its "bodies" (left out: both).
 static func fits(item: Dictionary, body: String) -> bool:
+	if item.get("slot") in Set4Pilot.OUTFIT.COVERS:
+		return item.models.has(body)
 	if item.get("slot") == "jacket" and item.get("cuts") is Dictionary:
 		return item.cuts.keys().any(func(k): return Set4Pilot.PREFIX[body].values().any(func(prefix): return k.begins_with(prefix)))
 	return not item.get("bodies") is Array or body in item.bodies
@@ -21,6 +23,13 @@ static func fits(item: Dictionary, body: String) -> bool:
 static func made_for(item: Dictionary) -> String:
 	var women := fits(item, "female")
 	return "" if women == fits(item, "male") else ("For women. " if women else "For men. ")
+
+
+## What an item does to the rest of the clothes; "" for a hat, a jacket ..
+static func how_worn(item: Dictionary) -> String:
+	if not item.get("slot") in Set4Pilot.OUTFIT.COVERS:
+		return ""
+	return ("Replaces the casual clothes. " if item.slot == "outfit" else "Shows under a skirt or shorts. " if item.slot == "legwear" else "") + ("" if item.jackets else "No jacket over it. ")
 
 
 ## The dog and the frog have the men's body, whatever the look says.

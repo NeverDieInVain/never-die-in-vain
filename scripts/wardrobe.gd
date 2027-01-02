@@ -22,6 +22,7 @@ var preview: Chibi
 var _stand: Node3D
 var _shown := ""
 var _slot_btns := {}
+var _one_line := false  # the slots, when there are many: the window has to fit a 720p screen
 var _grid: GridContainer
 var _title: Label
 var _info: Label
@@ -40,9 +41,12 @@ func _ready() -> void:
 	left.add_theme_constant_override("separation", 6)
 	add_child(left)
 	left.add_child(_label("SLOTS", 13, AMBER))
-	for s in Cosmetics.SLOTS:
+	var slots := Cosmetics.SLOTS.filter(func(s): return not (s in Set4Pilot.OUTFIT.COVERS and Cosmetics.by_slot(s).is_empty()))  # (only mods have those)
+	_one_line = slots.size() > 6
+	for s in slots:
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(200, 52)
+		b.custom_minimum_size = Vector2(200, 30 if _one_line else 52)
+		b.clip_text = _one_line
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.add_theme_font_override("font", Game.font)
 		b.add_theme_font_size_override("font_size", 14)
@@ -143,7 +147,12 @@ func _stage() -> Control:
 func _look() -> Dictionary:
 	var lk: Dictionary = (Pilots.me.get("look", {}) as Dictionary).duplicate(true)
 	Cosmetics.apply_to(lk, draft if not draft.is_empty() else {"_": ""}, Pilots.me)
-	return load("res://scripts/chibi_lobby.gd").iso_look(lk)
+	return _about_base(lk)
+
+
+## As the pilot goes about the base, in the casual clothes or the hardsuit; a mod's clothes are picked in the casual ones, which they replace.
+func _about_base(lk: Dictionary) -> Dictionary:
+	return load("res://scripts/chibi_lobby.gd").iso_look(lk, "casual" if slot in Set4Pilot.OUTFIT.COVERS else "")
 
 
 func select_slot(s: String) -> void:
@@ -164,8 +173,9 @@ func select_slot(s: String) -> void:
 	_info.text = "Pick an item. NONE takes it off."
 	if its.is_empty():
 		_info.text = "Nothing here yet. New gear for this slot comes in later updates." if all.is_empty() else "Nothing here for this pilot."
-	if its.size() < all.size():
-		_info.text += "\n%d more made for the %s." % [all.size() - its.size(), "women" if _body() == "male" else "men"]
+	var others := all.filter(func(it): return not Set4Pilot.FIT.fits(it, _body())).size()
+	if others > 0:
+		_info.text += "\n%d more made for the %s." % [others, "women" if _body() == "male" else "men"]
 	_refresh()
 
 
@@ -174,7 +184,7 @@ func _body() -> String:
 
 
 func _fits(it: Dictionary) -> bool:
-	return Set4Pilot.FIT.fits(it, _body())
+	return Set4Pilot.FIT.fits(it, _body()) and not (it.get("slot") in Set4Pilot.OUTFIT.COVERS and Chibi.head_of(Pilots.me.get("look", {})) in Set4Pilot.PETS)
 
 
 ## The draft's item in a slot, "" for none or one that isn't made for this pilot.
@@ -195,7 +205,7 @@ func pick(id: String) -> void:
 			try_on[slot] = id
 			var lk: Dictionary = (Pilots.me.get("look", {}) as Dictionary).duplicate(true)
 			lk["cos"] = try_on
-			var fitted: Dictionary = load("res://scripts/chibi_lobby.gd").iso_look(lk)
+			var fitted := _about_base(lk)
 			_shown = JSON.stringify(fitted)
 			preview.setup(fitted)
 			_status.text = "Preview only. Buy at the Commissary."
@@ -217,7 +227,7 @@ func _refresh() -> void:
 	_status.text = ""
 	for s in _slot_btns:
 		var id := _worn(s)
-		(_slot_btns[s] as Button).text = "%s%s\n   %s" % ["> " if s == slot else "  ", Cosmetics.slot_name(s), String(Cosmetics.item(id).get("name", "-")) if id != "" else "-"]
+		(_slot_btns[s] as Button).text = "%s%s%s%s" % ["> " if s == slot else "  ", Cosmetics.slot_name(s), ": " if _one_line else "\n   ", String(Cosmetics.item(id).get("name", "-")) if id != "" else "-"]
 	for t in _grid.get_children():
 		if t.is_queued_for_deletion():
 			continue
@@ -312,7 +322,7 @@ func _tile(it: Dictionary, own: bool) -> Button:
 
 ## The info line: what it is, and whether it's yours or where to get it.
 func _about(it: Dictionary) -> String:
-	return "%s\n%s\n%s" % [String(it["name"]), String(it.get("desc", "")), "OWNED" if Cosmetics.owned(String(it["id"])) else Cosmetics.how_to_get(it)]
+	return "%s\n%s\n%s" % [String(it["name"]), Set4Pilot.FIT.how_worn(it) + String(it.get("desc", "")), "OWNED" if Cosmetics.owned(String(it["id"])) else Cosmetics.how_to_get(it)]
 
 
 func _label(t: String, fs: int, c: Color) -> Label:
