@@ -254,6 +254,8 @@ men's. The WARDROBE offers a jacket only to pilots it has a cut for, so this one
 modelled it; without it the game makes it a little wider and higher at the shoulders. The dog and the frog wear the men's cut,
 always reshaped to them.
 
+An outfit takes the place of the casual clothes: [Pilot outfits](#pilot-outfits).
+
 A mistake never closes the WARDROBE: an item with no `name`, `slot` or `tier`, or with no model the game can show, is left out,
 and so is a field of the wrong kind. Each is named under your mod on the MODS page, and in the log (`WARDROBE: ...`).
 
@@ -828,6 +830,99 @@ only `<id>.png` and yours is used for all of them; give the others too and each 
 to `g35`, `f0` to `f4`, `m0` to `m4`) are still in the game but no longer given to recruits, unless a mod replaces that face's
 picture or patches its entry in `data/pilot_pool.json`'s `portraits`: then it's drawn from again, and pilots who have it keep
 it. Otherwise a living pilot with one gets the closest new face, once.
+
+## Pilot hairstyles
+
+Code: `scripts/set4_hair.gd`. A mod can add hairstyles to the pilot creator's HAIR list, after the game's own. Each is one GLB
+with the hair alone: the game puts it on the pilot in every outfit, in the base, in a mission and on the comms. The game's
+hairstyles stay as they are. The mod needs the model and a patch file ([Patch files](#patch-files)),
+`patches/<mod id>/data/hairstyles.json`:
+
+```json
+{"styles": {"mymod_hime": {
+	"name": "Hime",
+	"body": "female",
+	"model": "res://assets/pilots/hair/mymod_hime.glb",
+	"like": "medium",
+	"color": "#1d1a20"
+}}}
+```
+
+| Key | What it is |
+|---|---|
+| `name` | the name in the HAIR list |
+| `body` | `"female"` or `"male"` |
+| `model` | the GLB. Its meshes named `hair...` are the hair, and nothing else in it is used |
+| `like` | the game's hairstyle whose head it goes on: `bob`, `ponytail`, `pigtails`, `medium`, `pixie`, `braid`, `twintails`, `topbun`, `spacebuns`; for a man `crewcut`, `spiky`, `medium`, `sidepart`, `slickback`, `messy` |
+| `color` | the hair's own colour in its texture, `#rrggbb`. Left out: the colour of `like` |
+| `ears` | only for hair made over another head than the game's: that head's left and right ear, `[[x, y, z], [x, y, z]]` in metres (`ear_l` and `ear_r` of its entry in `assets/wardrobe/eyes/face_points.json`) |
+
+- **Model it over the bald head of the casual pilot**: `assets/pilots/set4/apose_web_rigged.glb`, a man's
+  `male_casual_rigged.glb` (both in the modding kit; every hairstyle's head has that shape, less what its hair hides). Export your
+  mesh alone. It needs no bones: the game hangs it on the head, where it stays stiff as the game's own hair does.
+  `master_bob.glb` and `m_crewcut.glb`, beside them, show how the game's own hair sits on it.
+- **Take a `like` with about the same hairline.** Each of the game's heads is open or painted in the hair's colour where its
+  hair covers it, and that shows wherever yours doesn't cover it. The paint comes lowest on `bob` and `pixie`; `pigtails`,
+  `braid`, `twintails`, `topbun` and `spacebuns` have none, so they suit hair that leaves the forehead free.
+- **The other outfits' heads have other sizes**, so the game carries the hair from ear to ear and sizes it by the outfit's entry
+  in `heads`, in the same file. Leave a few millimetres between the hair and the head, and look at yours in the hardsuit and
+  the uniform too. A mod that replaces the pilots' bodies can patch `heads` for its own:
+  `{"heads": {"hsd_": {"scale": 1.0, "move": [0, 0, 0]}}}`, by the start of the model's file name.
+- **Colour:** the player can dye it like any other. In its own `color` it shows as you painted it. Hair cards, cut out by their
+  texture's alpha, work too.
+- **Make it dyeable:** give every hair surface an image texture, not only a base colour: a surface without one comes out darker
+  than the picked colour, as the roots under the game's strands. Keep all UVs within 0 to 1: the dye doesn't repeat a texture, so
+  hair that relies on tiling turns flat or patchy.
+- **Under a hat** a pilot has the game's hat hair, as with every hairstyle.
+- **Multiplayer:** the mod still joins an unmodded host. A player without it sees the hairstyle `like`, in the same colour.
+- A wrong value is named on the MODS page. An entry without a usable `name`, `body`, `model` or `like` is left out.
+- **Tests:** `tools/pilot_hair_test.gd`, on every hairstyle and outfit of the game.
+
+## Pilot outfits
+
+Code: `scripts/set4_outfit.gd`. A mod can add clothes that a pilot wears about the base in place of the casual ones. They are
+items of the wardrobe with the slot `outfit`: bought at the COMMISSARY, put on at the WARDROBE, for every hairstyle at once. The
+head, the hair, the hat and the glasses stay. The hardsuit, the uniforms and the missions stay as they are, and the WARDROBE shows
+the slot only when a mod has an outfit. The mod needs a model for each body and a patch file ([Patch files](#patch-files)),
+`patches/<mod id>/data/wardrobe.json`:
+
+```json
+{"items": {"__merge_by_id": [
+	{"id": "mymod_coveralls", "name": "Hangar Coveralls", "slot": "outfit", "tier": "C", "price": 120,
+	 "desc": "Orange, so the forklift sees you.",
+	 "models": {"female": "res://assets/pilots/outfits/mymod_coveralls_f.glb",
+	            "male": "res://assets/pilots/outfits/mymod_coveralls_m.glb"},
+	 "covers": ["torso", "arms", "hips", "legs", "feet"], "jackets": true}
+]}}
+```
+
+| Key | What it is |
+|---|---|
+| `models` | a GLB for each body, `female` and `male`. Give only one, and only those pilots are offered it |
+| `covers` | the parts of the casual body that are left out under it: `neck`, `torso`, `arms`, `hands`, `hips`, `legs`, `feet`. Left out: all but `hands` |
+| `jackets` | `true`: a jacket goes over it. Left out, a pilot who wears it has no jacket on: jackets are cut to the casual clothes, so a wide outfit comes through them |
+
+- **Model it over the casual pilot**: `assets/pilots/set4/apose_web_rigged.glb`, a man's `male_casual_rigged.glb` (both in the
+  modding kit). Delete what isn't yours, keep the armature, skin your meshes to it, and export them with it. All their meshes are
+  worn, so leave no head or hair in the file.
+- **What `covers` names is gone**, clothes and skin, so your model has to fill it. What it doesn't name stays as it is: an outfit
+  that leaves the arms out shows the casual clothes' bare arms, one without `feet` their boots. The parts end where the casual
+  clothes do: the boots at 0.25 m, the trousers at the waist, 1.09 m (men 1.05). The others end at their bones (`neck_01`,
+  `upperarm`, `hand`), so let your mesh go on a centimetre or two past the joint.
+- **An open collar** has to cover the `neck`, as the casual clothes have a high one. Make the neck up to the jaw in front and up to
+  1.51 m at the nape, where the head begins.
+- **Skin that shows** goes in a mesh whose name begins with `skin`, painted `#fac4a1`: it takes the player's skin tone, as the
+  pilots' own bodies do. A mesh with skin and cloth in one picture can be named so too; cloth of about that colour changes with it.
+  Keep its UVs within 0 to 1: the skin tone doesn't repeat a texture.
+  Every other mesh keeps its materials as you made them, cut-out and two-sided ones too.
+- **Bones of your own** (a knee's helper, a skirt's) don't move by themselves: what hangs on one goes with the nearest bone above it
+  that the pilots have.
+- **Draw calls:** each material is one more for each pilot who wears it. One or two are enough.
+- A picture for the shop: `assets/wardrobe/thumbs/<id>.png`.
+- **Multiplayer:** the mod still joins an unmodded host. A player without it sees the casual clothes.
+- The dog, the frog, the named cast and a player's own character (Custom pilots) don't wear outfits.
+- A wrong value is named on the MODS page. An outfit with no model the game can use is left out.
+- **Tests:** `tools/pilot_outfit_test.gd`, on every casual model of the game.
 
 ## Pilot skill and AI behaviour
 
@@ -1586,7 +1681,7 @@ copy). A 120 MB model takes about 5 s to check, once.<!-- /project only -->
   its player out of every unmodded host's game): `data/player_callsigns.json` (the enlist screen's callsign picks),
   `data/controls_card.json` (the F1 card's words), `data/mission_builder_manual.txt`, `data/research/`, `data/operations/` (since 0.8.0: the mission that's primed is sent whole), and the cosmetic-only
   files: `data/wardrobe.json` (the clothing catalogue and COMMISSARY prices), `data/prop_holds.json` (the CLOTHING STUDIO's
-  hand props), `data/pilot_motion.json` (how the base's pilots blend from clip to clip), `data/clothing_clip/`, and the retired `data/cosmetics.json` / `data/cosmetics_atlas.json`. A mod that only
+  hand props), `data/hairstyles.json` (the mods' hairstyles), `data/pilot_motion.json` (how the base's pilots blend from clip to clip), `data/clothing_clip/`, and the retired `data/cosmetics.json` / `data/cosmetics_atlas.json`. A mod that only
   changes what you wear or hold joins an unmodded host: others get your worn item's id only, and a machine without that
   item draws nothing for it (no error). Every other `data/` file must match,
   even one that only changes what your own machine shows or says: the radio, briefing and PA lines, the intro's talks,
