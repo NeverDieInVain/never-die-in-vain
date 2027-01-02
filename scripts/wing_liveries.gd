@@ -27,7 +27,7 @@ static func crew() -> Array:
 	return all.filter(func(m): return int(m.get("flight", 0)) != 2) + all.filter(func(m): return int(m.get("flight", 0)) == 2)
 
 
-## The machines a class may fly: what a livery's decals and paint by part are kept for.
+## The machines a class may fly: a livery's decals and paint by part are kept for these before any other.
 static func _styles() -> Array:
 	var out := [MechModel.AI_STYLE]
 	for id: String in PilotRanks.ids():
@@ -37,11 +37,25 @@ static func _styles() -> Array:
 	return out.slice(0, MACHINES)
 
 
-## A look as a member keeps it.
-static func entry(nm: String, look: Dictionary) -> Dictionary:
+## The machines whose decals and paint are kept, MACHINES at most: the one flown, what a class may fly, then the livery's others.
+static func _kept(l: Dictionary, flown: String) -> Array:
+	var all := _styles()
+	for k in ["marks", "paint"]:
+		for st: String in l.get(k, {}):
+			if not st in all:
+				all.append(st)
+	all = all.filter(func(st): return (l.get("marks", {}) as Dictionary).has(st) or (l.get("paint", {}) as Dictionary).has(st))
+	var out := all.slice(0, MACHINES)
+	if flown in all and not flown in out:
+		out[-1] = flown
+	return out
+
+
+## A look as a member flying `flown` keeps it.
+static func entry(nm: String, look: Dictionary, flown := "") -> Dictionary:
 	var l := Livery.normalize(look)
 	var out := {"name": nm, "code": Livery.pack(l, false), "lights": l["lights"], "marks": [], "paint": []}
-	for st: String in _styles():
+	for st: String in _kept(l, flown):
 		var mk := TsfDecals.pack_marks(l.get("marks", {}), st)
 		if mk != "":
 			(out["marks"] as Array).append(mk)
@@ -92,6 +106,11 @@ static func name_of(m: Dictionary) -> String:
 	return String(e["name"]).left(SavedLiveries.Saves.NAME_MAX) if e is Dictionary and e.get("name") is String else ""
 
 
+## Is this member in the saved livery nm as it is now?
+static func wears(m: Dictionary, nm: String, look: Dictionary) -> bool:
+	return name_of(m) == nm and m[KEY] == entry(nm, look, PilotGen.tsf_flown(m))
+
+
 ## liv (an AI slot's, its guns) in a given look.
 static func dress(liv: Dictionary, look: Dictionary) -> Dictionary:
 	if look.is_empty():
@@ -106,23 +125,22 @@ static func dress(liv: Dictionary, look: Dictionary) -> Dictionary:
 static func give(ids: Array, nm: String) -> String:
 	if Net.role == "client":
 		return "THE HOST PAINTS THE WING"
-	var e := {}
+	var look := {}
 	if nm != "":
 		var i := SavedLiveries.index_of(nm)
 		if i < 0:
 			return "NO SUCH LIVERY"
-		var look: Dictionary = SavedLiveries.all()[i]["liv"]
-		e = entry(nm, look)
+		look = SavedLiveries.all()[i]["liv"]
 		for h: String in TsfDecals.images_in(Livery.normalize(look)):
 			DecalImages.keep(h)  # (the player's own images: their files may go)
 	var any := false
 	for m: Dictionary in crew():
 		if String(m["id"]) in ids:
 			any = true
-			if e.is_empty():
+			if nm == "":
 				m.erase(KEY)
 			else:
-				m[KEY] = e.duplicate(true)
+				m[KEY] = entry(nm, look, PilotGen.tsf_flown(m))
 	if not any:
 		return "NOT ON THE ROSTER"
 	Pilots.save_server()
@@ -140,7 +158,7 @@ static func renew(nm: String) -> void:
 
 ## Placed decals or paint by part in this look, none of it for the machine this pilot flies?
 static func misses(m: Dictionary, look: Dictionary) -> bool:
-	var st := PilotGen.tsf_of(m)
+	var st := PilotGen.tsf_flown(m)
 	for k in ["marks", "paint"]:
 		var d: Dictionary = look.get(k, {})
 		if not d.has(st) and d.values().any(func(l): return not (l as Array).is_empty()):
