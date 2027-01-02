@@ -29,7 +29,7 @@ static func made_for(item: Dictionary) -> String:
 static func how_worn(item: Dictionary) -> String:
 	if not item.get("slot") in Set4Pilot.OUTFIT.COVERS:
 		return ""
-	return ("Replaces the casual clothes. " if item.slot == "outfit" else "Shows under a skirt or shorts. " if item.slot == "legwear" else "") + ("" if item.jackets else "No jacket over it. ")
+	return ("Replaces the casual clothes. " if item.slot == "outfit" else "Shows under a skirt or shorts. " if item.slot == "legwear" else "Replaces the hardsuit, in missions too. " if item.slot == "hardsuit" else "") + ("" if item.jackets else "No jacket over it. ")
 
 
 ## The dog and the frog have the men's body, whatever the look says.

@@ -264,6 +264,9 @@ to change a look everywhere (every hairstyle of the female casual outfit, say) r
     "covers" names the parts of the casual body that are left out under them (neck, torso, arms, hands, hips, legs, feet).
     The slots "top", "bottom", "legwear" and "shoes" are the same in pieces, each worn with the casual clothes or with another mod's.
     Skin that shows goes in a mesh named skin..., so it takes the player's skin tone. More: MODDING.txt, "Pilot outfits".
+  * A new hardsuit, beside the game's, in the base, in missions and on the comms: the same with "slot": "hardsuit" and no "covers",
+    the whole suit modelled over hardsuit_hd_rigged.glb (a man's: male_hardsuit_rigged.glb), its collar closed round the neck up to
+    1.51 m (a man's: 1.53 m at the nape). "under_jacket" can name a slimmer model for each body, worn under a jacket. More: MODDING.txt, "Hardsuits".
   * The walks, idles and sitting are Quaternius UAL1 clips (assets/quaternius/ual/UAL1_Standard.glb) played on these bones,
     so any model on this skeleton moves with them. Size: a pilot is about 1.44 m tall in the lobby (the game scales them).
   * Animations of your own, the women's and the men's apart: add assets/quaternius/ual/UAL1_Female.glb and/or UAL1_Male.glb
@@ -699,7 +702,7 @@ and patches/example_patch/data/wardrobe.json adds a hat to the COMMISSARY:
     and "msm_" for the men. Each file (imported in Godot: 3a) has a mesh object named "jacket..", modelled over a base pilot's
     body (4b) and skinned to it. "fitted": true wears it as you modelled it; without it the game makes it a little wider and
     higher at the shoulders.
-  * An outfit, a top, a bottom, legwear or shoes have "models" and "covers": 4b.
+  * An outfit, a top, a bottom, legwear or shoes have "models" and "covers", a hardsuit "models" and "under_jacket": 4b.
   * The wardrobe offers a jacket only to pilots it has a cut for. For a hat or eyewear: "bodies": ["female"] or ["male"].
   * An item the game can't show (no "name", a model that isn't there ..) is left out, and so is a field of the wrong kind: the
     MODS page names each, under your mod.

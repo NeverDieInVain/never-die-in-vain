@@ -126,7 +126,7 @@ static func warm_more(looks: Array) -> int:
 	for look in looks:
 		if not wears(look):
 			continue
-		var key := model_of(look) + "|" + str(look.get("hair_style", "")) + "|" + str(look.get("set4_hair", "")) + "|" + str(look.get("hair_part", ""))
+		var key := model_of(look) + "|" + str(look.get("hair_style", "")) + "|" + str(look.get("set4_hair", "")) + "|" + str(look.get("hair_part", "")) + "|" + Set4Pilot.OUTFIT.suit(look, model_of(look))
 		if _warm_keys.has(key):
 			continue
 		_warm_keys[key] = true
@@ -157,11 +157,11 @@ static func request(looks: Array) -> void:
 	for look in looks:
 		if not wears(look):
 			continue
-		var p := model_of(look)
-		if p in _pending or ResourceLoader.has_cached(p) or not ResourceLoader.exists(p):
-			continue
-		if ResourceLoader.load_threaded_request(p, "PackedScene") == OK:
-			_pending.append(p)
+		for p in [model_of(look), Set4Pilot.OUTFIT.suit(look, model_of(look))]:
+			if p in _pending or ResourceLoader.has_cached(p) or not ResourceLoader.exists(p):
+				continue
+			if ResourceLoader.load_threaded_request(p, "PackedScene") == OK:
+				_pending.append(p)
 
 
 ## The figure for a look: a Set4Figure where there's a set 4 model for it, else PilotFigure's.

@@ -13,7 +13,9 @@ var head := -1
 var path := ""
 var rest: Quaternion
 var mat: ShaderMaterial
-var _hair: PackedScene  # a mod's hairstyle (Set4Hair), loaded on the worker for finish()
+var suit := ""  # the model of a mod's hardsuit (Set4Pilot.OUTFIT), "" the game's own
+var _suit: PackedScene  # it, and a mod's hairstyle (Set4Hair), loaded on the worker for finish()
+var _hair: PackedScene
 var _lums := {}  # a hair texture's path -> its mean brightness (Set4Pilot._mean_lum reads the picture back: done on the worker)
 
 
@@ -44,6 +46,8 @@ func prepare(index: int, look: Dictionary, scene: PackedScene) -> bool:
 				_clear_lashes(mesh)
 	if mat == null:
 		return false
+	if suit != "":
+		_suit = load(suit)
 	var part: Dictionary = Set4Pilot.HAIR.of(look)
 	if not part.is_empty():
 		_hair = load(part.model)
@@ -72,6 +76,9 @@ func finish(look: Dictionary) -> void:
 		painter.set_hair_tint(Color(tint))
 	Set4Pilot.HAIR.wear(painter, look)
 	_hair = null
+	painter.tone = Chibi.SKIN_TONES[clampi(int(look.get("skin", 1)), 0, Chibi.SKIN_TONES.size() - 1)]
+	Set4Pilot.OUTFIT.wear(painter, look)
+	_suit = null
 	painter.model = null
 	painter.free()
 

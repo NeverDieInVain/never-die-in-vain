@@ -1,8 +1,8 @@
 extends SceneTree
 ## OUTFITS FROM MODS (scripts/set4_outfit.gd): on every casual model, the covered parts of the body left out and the outfit on its bones,
-## the head, the hair and the materials as they were; none on the hardsuit, a uniform, the named cast, the dog, the frog or the other
-## body; jackets, the WARDROBE's list, and every field of an item left out or given each wrong kind of value. The outfits are the
-## game's own uniforms, put in as a mod's would be.
+## the head, the hair and the materials as they were; a hardsuit in the place of the game's on every model of it, in the base, a mission and
+## the comms; none on a uniform, the named cast, the dog, the frog or the other body; jackets, the WARDROBE's list, and every field of an
+## item left out or given each wrong kind of value. The clothes are the game's own uniforms, put in as a mod's would be.
 ##   godot --headless --audio-driver Dummy --path . -s tools/pilot_outfit_test.gd
 ## Prints PILOT OUTFIT lines and PASS or FAIL last; exit 1 on a failure.
 
@@ -16,6 +16,7 @@ const DIR := "res://assets/pilots/set4/"
 const HAT := "res://assets/wardrobe/hats/hat_boonie.glb"
 const JACKET := "res://assets/wardrobe/jackets/jacket_varsity_f.glb"
 const MODELS := {"female": DIR + "fu_cap.glb", "male": DIR + "mu_cap.glb"}
+const UNDER := {"female": DIR + "fu_bob.glb", "male": DIR + "mu_crewcut.glb"}
 const GOOD := {"id": "good", "name": "Z", "slot": "outfit", "tier": "starter", "price": 5.0, "desc": "", "models": MODELS, "covers": ["torso", "arms"], "jackets": true}
 const WRONG := [null, true, 0.0, 1.5, "", "x", "torso", "res://no_such.glb", HAT, [], ["x"], ["torso", 5.0], [null], {}, {"x": 1.0}, {"female": null}, {"female": 5.0},
 	{"female": "res://no_such.glb"}, {"female": "res://data/wardrobe.json"}, {"female": DIR + "masks/apose_web_rigged_iris.png"}, {"female": HAT}, {"her": MODELS.female}]
@@ -65,6 +66,7 @@ func _run() -> void:
 	_bones()
 	_skins()
 	_slots()
+	_suits()
 	_terminal()
 	for e in errors.got:
 		_ok(false, "error " + e)
@@ -266,6 +268,104 @@ func _slots() -> void:
 	_ok(hers != his and _triangles(kilt, "male") == his, "a kilt on a man after a woman: %s, %s alone, hers %s" % [_triangles(kilt, "male"), his, hers])
 
 
+## A hardsuit on every model of the game's: that suit gone, the head, the hair and the skin as they were, and the slimmer model under a jacket.
+func _suits() -> void:
+	var held := (MODELS.values() + UNDER.values()).map(func(m): return load(m))  # (let go and read again they'd be other meshes)
+	var suit: Dictionary = GOOD.merged({"slot": "hardsuit"}, true)
+	_add(suit.merged({"id": "t_suit", "under_jacket": UNDER}, true), ["covers", "jackets"])
+	_add(suit.merged({"id": "t_wide"}, true), ["covers", "jackets"])
+	_add(suit.merged({"id": "t_closed", "under_jacket": UNDER, "jackets": false}, true), ["covers"])
+	_add(suit.merged({"id": "t_open", "jackets": true}, true), ["covers"])
+	_add(suit.merged({"id": "t_bare", "models": {"female": "res://t_skin.scn"}}, true), ["covers", "jackets"])
+	for body: String in MODELS:
+		for h: String in S4.hairs(body == "male") + ["cap"]:
+			for kind in ["hardsuit", "mediumsuit"]:
+				var path: String = DIR + S4.PREFIX[body][kind] + h + ".glb"
+				_ok(ResourceLoader.exists(path), path + " isn't there")
+				_on({"body": body, "set4_skin": 2}, path)
+				var of_suit: Array = _p.model.find_children("suit*", "MeshInstance3D", true, false)
+				_ok(of_suit.is_empty() == (kind == "mediumsuit"), "%s: the suit's meshes %s" % [path, of_suit])
+				var hair := _hair_of(_p)
+				for m in of_suit:
+					m.hide()
+				var was := _body(_p)
+				_on({"body": body, "set4_skin": 2, "cos": {"hardsuit": "t_suit", "outfit": "t_all", "top": "t_tops"}}, path)
+				_ok(_meshes() == _meshes_in(MODELS[body] if kind == "hardsuit" else UNDER[body]), "a hardsuit on %s: %s" % [path, _outfit()])
+				_ok(_p.model.find_children("suit*", "MeshInstance3D", true, false).all(func(m): return not m.is_visible_in_tree()), "the game's suit under a mod's on " + path)
+				_ok(_hair_of(_p) == hair, "the hair with a hardsuit on " + path)
+				var now := _body(_p)
+				_ok(now.has(["Head", 3]), "no head on " + path)
+				for at: Array in was:
+					var part: String = O._worn_part(O._part(_p._sk, _p._sk.find_bone(at[0])), at[1])
+					_ok(now.get(at, 0) == (was[at] if kind == "hardsuit" or part == "head" else 0), "a hardsuit on %s: %d of %d triangles on %s (%s)" % [path, now.get(at, 0), was[at], at, part])
+				for m: MeshInstance3D in _p.model.find_children("Head*", "MeshInstance3D", true, false):
+					_ok(m.get_active_material(0) is ShaderMaterial and m.get_active_material(0).get_shader_parameter("skin") == Tones[2], "the skin of the head on " + path)
+	# where it isn't worn
+	for f in ["master_bob.glb", "fu_bob.glb", "flightf_bob.glb", S4.KURENAI, S4.KUZE, S4.YASHIRO] + S4.PETS.values():
+		_on({"body": "female", "cos": {"hardsuit": "t_suit"}}, DIR + f)
+		_ok(_outfit().is_empty(), "a hardsuit on " + f)
+	for pet: String in S4.PETS:
+		_on({"body": "female", "head": pet, "cos": {"hardsuit": "t_suit"}}, DIR + S4.PETS[pet])
+		_ok(_outfit().is_empty(), "a hardsuit on the " + pet)
+	for t in [["male", "t_bare"], ["female", "gone"], ["female", ["t_suit"]], ["female", "t_all"]]:
+		_on({"body": t[0], "cos": {"hardsuit": t[1]}}, DIR + S4.PREFIX[t[0]].hardsuit + "cap.glb")
+		_ok(_outfit().is_empty() and _p.model.find_children("suit*", "MeshInstance3D", true, false).all(func(m): return m.is_visible_in_tree()), "%s wears the hardsuit %s" % t)
+	# under a jacket, which draws in what's below it: which of its models (by their sizes), and whether the jacket shows
+	var sizes := func(meshes): return meshes.map(func(m): return range(m.get_surface_count()).map(m.surface_get_array_len))
+	_ok(MODELS.keys().all(func(b): return sizes.call(_meshes_in(MODELS[b])) != sizes.call(_meshes_in(UNDER[b]))), "the two suits are as big")
+	for t in [["t_suit", UNDER, true], ["t_wide", MODELS, false], ["t_closed", MODELS, false], ["t_open", MODELS, true]]:
+		for body: String in MODELS:
+			var look := {"body": body, "cos": {"hardsuit": t[0], "jacket": "jacket_varsity"}}
+			var path: String = S4.path_for(look, "hardsuit")
+			_ok(path.get_file().begins_with(S4.PREFIX[body].mediumsuit), "under a jacket: " + path)
+			_on(look, path)
+			_ok(sizes.call(_meshes()) == sizes.call(_meshes_in(t[1][body])) and (_p._sk.get_node_or_null("jacket_mesh") != null) == t[2], "%s under a jacket, %s: %s" % [t[0], body, _outfit()])
+	# in a mission and on the comms, where it's made on a worker: its skin has the pilot's tone too
+	var hers := {"body": "female", "set4_hair": "bob", "skin": 3, "cos": {"hardsuit": "t_bare", "jacket": "jacket_varsity"}}
+	var Figure = load("res://scripts/set4_figure.gd")
+	var figure: Node3D = Figure.make(hers)
+	root.add_child(figure)
+	_bare(figure.s4._sk, "in a mission")
+	figure.free()
+	_ok(Figure.warm([hers, hers, hers.merged({"cos": {}}, true)]) == 2, "the figures made ahead: one for each suit")
+	Figure._let_go()
+	var face: RefCounted = load("res://scripts/pilot_comms/face.gd").new()
+	face.suit = O.suit(hers, DIR + "hsd_bob.glb")
+	_ok(face.prepare(0, hers, load(DIR + "hsd_bob.glb")), "the comms' head")
+	face.finish(hers)
+	_bare(face.sk, "on the comms")
+	_ok(not face.sk.find_children("suit*", "MeshInstance3D", true, false).any(func(m): return m.visible), "the game's suit on the comms")
+	face.model.free()
+	held.clear()
+
+
+func _bare(sk: Skeleton3D, where: String) -> void:
+	var skin := sk.find_children("skin_*", "MeshInstance3D", false, false)
+	_ok(skin.size() == 1 and sk.find_children("outfit_*", "MeshInstance3D", false, false).size() == 1, "a hardsuit %s: %s" % [where, sk.get_children()])
+	_ok(skin.all(func(m): return m.get_active_material(0) is ShaderMaterial and m.get_active_material(0).get_shader_parameter("skin") == Tones[3]), "the skin tone of a hardsuit " + where)
+
+
+## The meshes put on, and those of a model.
+func _meshes() -> Array:
+	return _p._sk.get_children().filter(func(m): return m is MeshInstance3D and m.has_meta("worn")).map(func(m): return m.mesh)
+
+
+func _meshes_in(path: String) -> Array:
+	var src: Node = (load(path) as PackedScene).instantiate()
+	var out := src.find_children("*", "MeshInstance3D", true, false).map(func(m): return m.mesh)
+	src.free()
+	return out
+
+
+func _hair_of(p: Node3D) -> Array:
+	return p.model.find_children("hair*", "MeshInstance3D", true, false).map(func(m): return [m.mesh, m.visible, range(m.mesh.get_surface_count()).map(func(s): return _looks(m.get_active_material(s)))])
+
+
+## A material by what it shows (some are made for each pilot).
+func _looks(mat: Material) -> Array:
+	return [mat.albedo_texture, mat.albedo_color] if mat is BaseMaterial3D else [mat.shader, mat.shader.get_shader_uniform_list().map(func(u): return mat.get_shader_parameter(u.name))] if mat is ShaderMaterial else [mat]
+
+
 ## The triangles of the meshes of the first item put on.
 func _triangles(cos: Dictionary, body := "female") -> Array:
 	_on({"body": body, "cos": cos}, DIR + ("master_bob.glb" if body == "female" else "m_crewcut.glb"))
@@ -279,7 +379,7 @@ func _terminal() -> void:
 	for t in [["female", "human", ["t_all", "t_hers", "t_top", "t_trousers"]], ["male", "human", ["t_all", "t_top", "t_trousers"]], ["male", "doge", []], ["female", "frog", []]]:
 		var w = _wardrobe({"body": t[0], "head": t[1], "base_outfit": "hardsuit"})
 		_ok(w._slot_btns.has("outfit") and String(w.preview.look.set4).get_file().begins_with("hsd_") == (t[0] == "female" and t[1] == "human"), "%s: the preview %s" % [t, w.preview.look.set4])
-		_ok(w._slot_btns.size() == 9 and w.get_child(0).get_combined_minimum_size().y <= w.get_child(1).get_combined_minimum_size().y, "%s: %d slots make the window higher" % [t, w._slot_btns.size()])
+		_ok(w._slot_btns.size() == 10 and w.get_child(0).get_combined_minimum_size().y <= w.get_child(1).get_combined_minimum_size().y, "%s: %d slots make the window higher" % [t, w._slot_btns.size()])
 		w.select_slot("outfit")
 		var ids: Array = w._grid.get_children().filter(func(c): return not c.is_queued_for_deletion() and c.get_meta("id") != "").map(func(c): return String(c.get_meta("id")))
 		ids.sort()
@@ -329,9 +429,9 @@ func _outfit() -> Array:
 ## the waist, and for the head the collar at the nape): [bone, level] -> how many.
 func _body(p: Node3D) -> Dictionary:
 	var out := {}
-	var waist: float = O.WAIST["male" if p._path.get_file().begins_with("m_") else "female"]
+	var waist: float = O.WAIST["male" if p._male() else "female"]
 	for m: MeshInstance3D in p.model.find_children("*", "MeshInstance3D", true, false):
-		if m.skin == null or m.name.begins_with("hair") or m.name.begins_with("outfit_") or m.name.begins_with("skin_"):
+		if m.skin == null or not m.visible or m.name.begins_with("hair") or m.name.begins_with("outfit_") or m.name.begins_with("skin_"):
 			continue
 		for s in m.mesh.get_surface_count():
 			var a := m.mesh.surface_get_arrays(s)
@@ -391,6 +491,14 @@ func _entries() -> void:
 			Cos._items.erase(it.id)
 	var mixed: Dictionary = GOOD.merged({"covers": ["arms", "torso", "arms"]}, true)
 	_ok(Cos._usable(mixed) and mixed.covers == GOOD.covers, "the covered parts in one order: %s" % [mixed.covers])
+	for v in WRONG + [UNDER]:  # (what a hardsuit has of its own, and what it hasn't)
+		for k in ["under_jacket", "jackets", "covers"]:
+			var suit: Dictionary = GOOD.merged({"id": "w_suit", "slot": "hardsuit", k: v}, true).duplicate(true)
+			_ok(Cos._usable(suit) and suit.covers == [] and suit.jackets is bool and suit.under_jacket == (UNDER if k == "under_jacket" and v is Dictionary and v == UNDER else {}), "a hardsuit's %s = %s: %s" % [k, v, suit])
+			Cos._items["w_suit"] = suit
+			_on({"body": "female", "cos": {"hardsuit": "w_suit", "jacket": "jacket_varsity"}}, DIR + "msf_bob.glb")
+			_ok(_outfit().size() == 2, "a hardsuit with %s = %s isn't on" % [k, v])
+	Cos._items.erase("w_suit")
 	for it in [GOOD.merged({"models": {"female": MODELS.female, "male": HAT}}, true), GOOD.merged({"models": {"female": MODELS.female, "x": HAT}}, true)]:
 		it = it.duplicate(true)
 		_ok(Cos._usable(it) and it.models == {"female": MODELS.female}, "one good model of two: %s" % it.models)

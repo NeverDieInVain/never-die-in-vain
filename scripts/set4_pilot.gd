@@ -110,6 +110,7 @@ var _sit_shift := Vector3.INF
 var _sit_k := 0.0
 var _model_at := Vector3.ZERO
 var _path := ""
+var tone := Color()  # the skin tone she was given last, for the skin of clothes put on after it (Color(): none)
 ## A Mixamo dance over everything else (LobbyDance: G in the base), its name or "" none; dance_t its clock (s).
 var dance := ""
 var dance_t := 0.0
@@ -290,7 +291,8 @@ static func _eye_part(mi: MeshInstance3D, s: int, pre: Array = ["eye", "iris"]) 
 
 ## The skin re-toned (shaders/set4_skin.gdshader: the texture's peach moved to this colour) on every body surface; the
 ## hair keeps its own material. On: only this mesh (the skin of a mod's outfit, put on after the rest).
-func set_skin(tone: Color, on: MeshInstance3D = null) -> void:
+func set_skin(col: Color, on: MeshInstance3D = null) -> void:
+	tone = col
 	for m in model.find_children("*", "MeshInstance3D", true, false) if on == null else [on]:
 		var mi := m as MeshInstance3D
 		if mi.has_meta("worn") and mi.name.begins_with("outfit") or mi.name.begins_with("hair") or mi.name.begins_with("jacket") or String(mi.name).to_lower().begins_with("suit"):  # ("suit*": Codex's palette-textured hardsuit, no skin on it, 2026-12-15)
@@ -320,7 +322,7 @@ func set_skin(tone: Color, on: MeshInstance3D = null) -> void:
 				sm.set_shader_parameter("metallic", bm.metallic)
 				sm.set_shader_parameter("sheet_skin", SHEET_SKIN)
 				mi.set_surface_override_material(s, sm)
-			sm.set_shader_parameter("skin", tone)
+			sm.set_shader_parameter("skin", col)
 
 
 ## The hair in this colour (shaders/set4_hair_tint.gdshader: the strands' shading kept, the hue this), for a look with a

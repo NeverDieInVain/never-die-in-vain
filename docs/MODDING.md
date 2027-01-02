@@ -254,7 +254,8 @@ men's. The WARDROBE offers a jacket only to pilots it has a cut for, so this one
 modelled it; without it the game makes it a little wider and higher at the shoulders. The dog and the frog wear the men's cut,
 always reshaped to them.
 
-An outfit, a top, a bottom, legwear or shoes take the place of the casual clothes: [Pilot outfits](#pilot-outfits).
+An outfit, a top, a bottom, legwear or shoes take the place of the casual clothes, a hardsuit that of the game's hardsuit:
+[Pilot outfits](#pilot-outfits).
 
 A mistake never closes the WARDROBE: an item with no `name`, `slot` or `tier`, or with no model the game can show, is left out,
 and so is a field of the wrong kind. Each is named under your mod on the MODS page, and in the log (`WARDROBE: ...`).
@@ -882,9 +883,9 @@ hairstyles stay as they are. The mod needs the model and a patch file ([Patch fi
 
 Code: `scripts/set4_outfit.gd`. A mod can add clothes that a pilot wears about the base in place of the casual ones. They are
 items of the wardrobe with the slot `outfit`, in one piece, or `top`, `bottom`, `legwear` or `shoes`: bought at the COMMISSARY, put
-on at the WARDROBE, for every hairstyle at once. The head, the hair, the hat and the glasses stay. The hardsuit, the uniforms and the
-missions stay as they are, and the WARDROBE shows a slot only when a mod has an item for it. The mod needs a model for each body and
-a patch file ([Patch files](#patch-files)), `patches/<mod id>/data/wardrobe.json`:
+on at the WARDROBE, for every hairstyle at once. The head, the hair, the hat and the glasses stay. The uniforms stay as they are, and
+so does the hardsuit, which has a slot of its own: [Hardsuits](#hardsuits). The WARDROBE shows a slot only when a mod has an item for
+it. The mod needs a model for each body and a patch file ([Patch files](#patch-files)), `patches/<mod id>/data/wardrobe.json`:
 
 ```json
 {"items": {"__merge_by_id": [
@@ -933,6 +934,30 @@ In a `bottom` or `shoes`, keep cloth and leather out of the `skin` mesh: legwear
 - The dog, the frog, the named cast and a player's own character (Custom pilots) don't wear any of it.
 - A wrong value is named on the MODS page. An item with no model the game can use is left out.
 - **Tests:** `tools/pilot_outfit_test.gd`, on every casual model of the game.
+
+### Hardsuits
+
+An item with the slot `hardsuit` takes the place of the game's hardsuit wherever a pilot wears it: in the base, in a mission and on
+the comms. It works as the clothes above do, and replaces the whole suit, so it has no `covers`:
+
+```json
+{"id": "mymod_type99", "name": "Type 99", "slot": "hardsuit", "tier": "B", "price": 300, "desc": "Made to measure.",
+ "models": {"female": "res://assets/pilots/suits/mymod_type99_f.glb", "male": "res://assets/pilots/suits/mymod_type99_m.glb"},
+ "under_jacket": {"female": "res://assets/pilots/suits/mymod_type99_slim_f.glb"}}
+```
+
+| Key | What it is |
+|---|---|
+| `models` | as above: a GLB for each body |
+| `under_jacket` | a slimmer model for each body, worn under a jacket, as the game's own suit comes without its armour there. A body without one wears its `models` there too |
+| `jackets` | whether a jacket goes over it. Left out: yes with an `under_jacket`, else no, as armour comes through it |
+
+- **Model it over the pilot in the hardsuit**: `assets/pilots/set4/hardsuit_hd_rigged.glb`, a man's `male_hardsuit_rigged.glb` (both in
+  the modding kit). Delete the head, keep the armature, and bring the whole body: the gloves, the boots and all between.
+- **Close the collar round the neck up to 1.51 m, a man's up to 1.53 m at the nape.** There the heads end that the game wears on a
+  hardsuit: the neck stops, and its edge is ragged. Nothing of the game's suit stays, the guard at its jaw neither.
+- Materials, a `skin` mesh, bones, draw calls, the picture and multiplayer are as above. A player without the mod sees the game's suit.
+- The pilot's own arms and body in the cockpit are another model and stay the game's.
 
 ## Pilot skill and AI behaviour
 

@@ -1,8 +1,9 @@
 extends RefCounted
-## CLOTHES FROM MODS (the slots "outfit", "top", "bottom", "legwear" and "shoes" of data/wardrobe.json, docs/MODDING.md "Pilot outfits"), in the
-## place of a pilot's casual ones, about the base. The pilot wears the same casual model as ever, so the head, the hair, the hats and the
-## clips are that one's: the parts of its body an item "covers" are left out, and the item's meshes go on its skeleton by the names of the bones.
-## Only ever on the casual models: the hardsuit, the uniforms, the dog, the frog and the named cast stay as they are.
+## CLOTHES FROM MODS (the slots "outfit", "top", "bottom", "legwear", "shoes" and "hardsuit" of data/wardrobe.json, docs/MODDING.md "Pilot
+## outfits"): a hardsuit in the place of the game's, wherever that is worn, and the others in the place of the casual clothes, about the base.
+## The pilot wears the same model as ever, so the head, the hair, the hats and the clips are that one's: the parts of its body an item "covers"
+## are left out, and the item's meshes go on its skeleton by the names of the bones.
+## Only ever on the casual and the hardsuit models: the uniforms, the dog, the frog and the named cast stay as they are.
 
 ## The parts of a body, each by how the names of its bones begin.
 const PARTS := {"neck": ["neck_"], "torso": ["spine_", "clavicle_"], "arms": ["upperarm_", "lowerarm_"],
@@ -14,7 +15,7 @@ const WAIST := {"female": 1.087, "male": 1.045}
 const COLLAR := 1.505
 ## The slots, and what an item of each covers if it doesn't say.
 const COVERS := {"outfit": ["neck", "torso", "arms", "hips", "legs", "feet"], "top": ["neck", "torso", "arms"], "bottom": ["hips", "legs"],
-	"shoes": ["feet"], "legwear": ["legs", "feet"]}
+	"shoes": ["feet"], "legwear": ["legs", "feet"], "hardsuit": []}  # (the hardsuit takes the place of the whole suit: _wear_suit)
 
 static var _bones := {}  # a body -> the names of its casual pilots' bones
 static var _bodies := {}  # [a mesh, the parts left out of it, the height of the waist] -> [what's left, its surfaces' places in the mesh]
@@ -26,7 +27,7 @@ static func wear(p: Set4Pilot, look: Dictionary) -> bool:
 	var body := Set4Pilot.FIT.body_of(look)
 	var jackets := true
 	if not p._path.get_file().begins_with(Set4Pilot.PREFIX[body].casual):
-		return jackets
+		return _wear_suit(p, look)
 	var casual := p.model.find_children("*", "MeshInstance3D", true, false).filter(func(m): return m.skin != null and not m.name.begins_with("hair"))
 	var gone := []  # what the items leave out of the casual body, in one cut: a triangle between two of them would stay in each
 	var skin := []  # what the legwear goes on: the bare legs of the bottom, the ankles of the shoes
@@ -34,7 +35,7 @@ static func wear(p: Set4Pilot, look: Dictionary) -> bool:
 	var full := []
 	for slot: String in COVERS:
 		var item := Set4Pilot.FIT.worn(look, slot)
-		if item.is_empty() or item.covers.any(func(part): return part in full) or slot == "legwear" and not legs:
+		if slot == "hardsuit" or item.is_empty() or item.covers.any(func(part): return part in full) or slot == "legwear" and not legs:
 			continue
 		var ps := load(item.models[body]) as PackedScene
 		if ps == null:
@@ -44,7 +45,7 @@ static func wear(p: Set4Pilot, look: Dictionary) -> bool:
 				_leave_out(m, p._sk, item.covers, WAIST[body])
 		else:
 			gone += item.covers
-		var bare := _put(p, ps, look).filter(func(m): return m.name.begins_with("skin"))
+		var bare := _put(p, ps).filter(func(m): return m.name.begins_with("skin"))
 		if slot in ["bottom", "shoes"]:
 			skin.append_array(bare)
 			legs = legs or slot == "bottom" and not bare.is_empty()
@@ -57,8 +58,37 @@ static func wear(p: Set4Pilot, look: Dictionary) -> bool:
 	return jackets
 
 
+## A mod's hardsuit in the place of the game's: that one's mesh isn't drawn, and a model in one piece with its head (the slimmer suit under a
+## jacket) is cut off at the collar.
+static func _wear_suit(p: Set4Pilot, look: Dictionary) -> bool:
+	var path := suit(look, p._path)
+	var ps := load(path) as PackedScene if path != "" else null
+	if ps == null:
+		return true
+	var body := p.model.find_children("*", "MeshInstance3D", true, false).filter(func(m): return m.skin != null and not m.name.begins_with("hair"))
+	var own := body.filter(func(m): return m.name.begins_with("suit"))
+	for m: MeshInstance3D in own:
+		m.hide()
+	if own.is_empty():
+		for m: MeshInstance3D in body:
+			_leave_out(m, p._sk, PARTS.keys(), WAIST[Set4Pilot.FIT.body_of(look)])
+	_put(p, ps)
+	return Set4Pilot.FIT.worn(look, "hardsuit").jackets
+
+
+## The model of the mod's hardsuit that a look wears on one of the game's hardsuit models, "" for none. On the slimmer one, which the game
+## takes under a jacket (Set4Pilot.path_for), it's the item's own for there, if it has one.
+static func suit(look: Dictionary, path: String) -> String:
+	var body := Set4Pilot.FIT.body_of(look)
+	var slim := path.get_file().begins_with(Set4Pilot.PREFIX[body].mediumsuit)
+	var item := Set4Pilot.FIT.worn(look, "hardsuit") if slim or path.get_file().begins_with(Set4Pilot.PREFIX[body].hardsuit) else {}
+	if item.is_empty():
+		return ""
+	return item.under_jacket.get(body, item.models[body]) if slim and item.jackets else item.models[body]
+
+
 ## An item's meshes on the pilot's skeleton.
-static func _put(p: Set4Pilot, ps: PackedScene, look: Dictionary) -> Array:
+static func _put(p: Set4Pilot, ps: PackedScene) -> Array:
 	var put := []
 	var src := ps.instantiate()
 	for m: MeshInstance3D in src.find_children("*", "MeshInstance3D", true, false):
@@ -69,8 +99,8 @@ static func _put(p: Set4Pilot, ps: PackedScene, look: Dictionary) -> Array:
 		mi.skin = _skin(m.skin, m.get_node(m.skeleton), p._sk)
 		p._sk.add_child(mi)
 		mi.skeleton = NodePath("..")
-		if look.has("set4_skin") and mi.name.begins_with("skin"):  # (the rest keeps its materials as made: a skirt seen from inside, lace, orange cloth)
-			p.set_skin(Chibi.SKIN_TONES[clampi(int(look.set4_skin), 0, Chibi.SKIN_TONES.size() - 1)], mi)
+		if p.tone != Color() and mi.name.begins_with("skin"):  # (the rest keeps its materials as made: a skirt seen from inside, lace, orange cloth)
+			p.set_skin(p.tone, mi)
 		put.append(mi)
 	src.free()
 	return put

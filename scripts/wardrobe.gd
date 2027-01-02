@@ -150,9 +150,9 @@ func _look() -> Dictionary:
 	return _about_base(lk)
 
 
-## As the pilot goes about the base, in the casual clothes or the hardsuit; a mod's clothes are picked in the casual ones, which they replace.
+## As the pilot goes about the base, in the casual clothes or the hardsuit; a mod's clothes are picked in the ones they replace.
 func _about_base(lk: Dictionary) -> Dictionary:
-	return load("res://scripts/chibi_lobby.gd").iso_look(lk, "casual" if slot in Set4Pilot.OUTFIT.COVERS else "")
+	return load("res://scripts/chibi_lobby.gd").iso_look(lk, "hardsuit" if slot == "hardsuit" else "casual" if slot in Set4Pilot.OUTFIT.COVERS else "")
 
 
 func select_slot(s: String) -> void:
