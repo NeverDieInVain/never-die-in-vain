@@ -119,26 +119,28 @@ static func _leave_out(m: MeshInstance3D, sk: Skeleton3D, parts: Array, waist: f
 		m.set_surface_override_material(s, was[_bodies[key][1][s]])
 
 
-## A surface's triangles with a corner that isn't left out (each goes by the bone that weighs most on it).
+## A surface's triangles without those left out: where all three corners are, by the bone that weighs most on each. The level is that of the
+## triangle's middle: an edge of the clothes runs through the triangles, and by their corners a rag of the trousers stays on the boots.
 static func _still_seen(arr: Array, out: PackedByteArray, waist: float) -> PackedInt32Array:
 	var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
 	var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
 	var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 	var n := vs.size()
 	var per := bones.size() / n
-	var gone := PackedByteArray()
-	gone.resize(n)
+	var bone := PackedInt32Array()
+	bone.resize(n)
 	for i in n:
 		var best := i * per
 		for k in range(best + 1, best + per):
 			if weights[k] > weights[best]:
 				best = k
-		var y := vs[i].y
-		gone[i] = out[bones[best] * 4 + (0 if y < BOOTS else 1 if y < waist else 2 if y < COLLAR and vs[i].z < 0.0 else 3)]
+		bone[i] = bones[best] * 4
 	var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
 	var seen := PackedInt32Array()
 	for t in range(0, ix.size(), 3):
-		if gone[ix[t]] + gone[ix[t + 1]] + gone[ix[t + 2]] < 3:
+		var mid := (vs[ix[t]] + vs[ix[t + 1]] + vs[ix[t + 2]]) / 3.0
+		var level := 0 if mid.y < BOOTS else 1 if mid.y < waist else 2 if mid.y < COLLAR and mid.z < 0.0 else 3
+		if out[bone[ix[t]] + level] + out[bone[ix[t + 1]] + level] + out[bone[ix[t + 2]] + level] < 3:
 			seen.append_array([ix[t], ix[t + 1], ix[t + 2]])
 	return seen
 

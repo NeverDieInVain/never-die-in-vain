@@ -254,7 +254,7 @@ func _outfit() -> Array:
 	return _p._sk.find_children("outfit_*", "MeshInstance3D", true, false) + _p._sk.find_children("skin_*", "MeshInstance3D", true, false)
 
 
-## The triangles of the pilot's own body by the bone that carries all three corners and the level they're at (below the top of the boots,
+## The triangles of the pilot's own body by the bone that carries all three corners and the level of its middle (below the top of the boots,
 ## the waist, and for the head the collar at the nape): [bone, level] -> how many.
 func _body(p: Node3D) -> Dictionary:
 	var out := {}
@@ -280,9 +280,9 @@ func _body(p: Node3D) -> Dictionary:
 				var b := main[ix[t]]
 				if b == main[ix[t + 1]] and b == main[ix[t + 2]]:
 					var bone := String(m.skin.get_bind_name(b))
-					var levels := [vs[ix[t]], vs[ix[t + 1]], vs[ix[t + 2]]].map(func(v): return 0 if v.y < O.BOOTS else 1 if v.y < waist else 2 if bone != "Head" or v.y < O.COLLAR and v.z < 0.0 else 3)
-					if levels[0] == levels[1] and levels[0] == levels[2]:
-						out[[bone, levels[0]]] = out.get([bone, levels[0]], 0) + 1
+					var mid := (vs[ix[t]] + vs[ix[t + 1]] + vs[ix[t + 2]]) / 3.0
+					var at := [bone, 0 if mid.y < O.BOOTS else 1 if mid.y < waist else 2 if bone != "Head" or mid.y < O.COLLAR and mid.z < 0.0 else 3]
+					out[at] = out.get(at, 0) + 1
 	return out
 
 
