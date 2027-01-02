@@ -868,6 +868,9 @@ hairstyles stay as they are. The mod needs the model and a patch file ([Patch fi
   `{"heads": {"hsd_": {"scale": 1.0, "move": [0, 0, 0]}}}`, by the start of the model's file name.
 - **Colour:** the player can dye it like any other. In its own `color` it shows as you painted it. Hair cards, cut out by their
   texture's alpha, work too.
+- **Make it dyeable:** give every hair surface an image texture, not only a base colour: a surface without one comes out darker
+  than the picked colour, as the roots under the game's strands. Keep all UVs within 0 to 1: the dye doesn't repeat a texture, so
+  hair that relies on tiling turns flat or patchy.
 - **Under a hat** a pilot has the game's hat hair, as with every hairstyle.
 - **Multiplayer:** the mod still joins an unmodded host. A player without it sees the hairstyle `like`, in the same colour.
 - A wrong value is named on the MODS page. An entry without a usable `name`, `body`, `model` or `like` is left out.
