@@ -255,11 +255,20 @@ func _slots() -> void:
 	var kept: int = O._bodies.size()
 	_triangles({"bottom": "t_skirt", "legwear": "t_legwears"})
 	_ok(O._bodies.size() == kept, "the same clothes are cut again")
+	# one model for both bodies, whose waists aren't as high: who wears it first changes nothing for the other
+	_add(GOOD.merged({"id": "t_kilt", "slot": "bottom", "models": {"female": "res://t_skin.scn", "male": "res://t_skin.scn"}}, true), ["covers", "jackets"])
+	_add(GOOD.merged({"id": "t_tights", "slot": "legwear", "covers": ["hips", "legs", "feet"]}, true), ["jackets"])
+	var kilt := {"bottom": "t_kilt", "legwear": "t_tights"}
+	O._bodies.clear()
+	var his := _triangles(kilt, "male")
+	O._bodies.clear()
+	var hers := _triangles(kilt)
+	_ok(hers != his and _triangles(kilt, "male") == his, "a kilt on a man after a woman: %s, %s alone, hers %s" % [_triangles(kilt, "male"), his, hers])
 
 
 ## The triangles of the meshes of the first item put on.
-func _triangles(cos: Dictionary) -> Array:
-	_on({"body": "female", "cos": cos}, DIR + "master_bob.glb")
+func _triangles(cos: Dictionary, body := "female") -> Array:
+	_on({"body": body, "cos": cos}, DIR + ("master_bob.glb" if body == "female" else "m_crewcut.glb"))
 	var first: Array = _p._sk.get_children().filter(func(m): return m is MeshInstance3D and (m.name.begins_with("skin_") or m.name.begins_with("outfit_"))).slice(0, 2)
 	first.sort_custom(func(a, _b): return a.name.begins_with("skin_"))
 	return first.map(func(m): return range(m.mesh.get_surface_count()).reduce(func(t, s): return t + m.mesh.surface_get_arrays(s)[Mesh.ARRAY_INDEX].size() / 3, 0))

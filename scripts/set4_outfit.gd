@@ -17,7 +17,7 @@ const COVERS := {"outfit": ["neck", "torso", "arms", "hips", "legs", "feet"], "t
 	"shoes": ["feet"], "legwear": ["legs", "feet"]}
 
 static var _bones := {}  # a body -> the names of its casual pilots' bones
-static var _bodies := {}  # [a mesh, the parts left out of it] -> [what's left, its surfaces' places in the mesh]
+static var _bodies := {}  # [a mesh, the parts left out of it, the height of the waist] -> [what's left, its surfaces' places in the mesh]
 
 
 ## Puts the look's clothes on, and says whether a jacket goes over them. An outfit leaves no room for an item that covers one of the same
@@ -127,7 +127,7 @@ static func _skin(skin: Skin, own: Skeleton3D, sk: Skeleton3D) -> Skin:
 ## Draws a mesh without the triangles that lie in these parts of the body, its blend shapes and materials kept. Made once for a mesh and
 ## a set of parts: everyone with this hairstyle shares it.
 static func _leave_out(m: MeshInstance3D, sk: Skeleton3D, parts: Array, waist: float) -> void:
-	var key := [m.mesh, parts]
+	var key := [m.mesh, parts, waist]  # (one skirt may be for both bodies)
 	if not _bodies.has(key):
 		var out := PackedByteArray()  # for each bone of the skin: is what it carries left out, at each of the four levels
 		for i in m.skin.get_bind_count():

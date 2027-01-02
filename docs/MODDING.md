@@ -904,8 +904,10 @@ a patch file ([Patch files](#patch-files)), `patches/<mod id>/data/wardrobe.json
 | `outfit` | all but `hands` | no top, bottom, legwear or shoes that cover one of the same parts are worn with it |
 | `top` | `neck`, `torso`, `arms` | let it hang a few centimetres over the waist, outside the trousers. With short sleeves `"covers": ["neck", "torso"]` is less work: the pilot's own bare arms stay |
 | `bottom` | `hips`, `legs` | start a centimetre or two above the waist. A skirt or shorts bring the bare legs too, down into the boots (0.22 m), in a mesh of their own |
-| `legwear` | `legs`, `feet` | worn only with a `bottom` that has a `skin` mesh, never under trousers. It takes the place of that skin and of the shoes', and of no clothes: bring the skin above its edge |
+| `legwear` | `legs`, `feet` | worn only with a `bottom` that has a `skin` mesh, never under trousers. It takes the place of that skin and of the shoes', and of no other mesh: bring the skin above its edge |
 | `shoes` | `feet` | everything up to 0.25 m, where the casual trousers end: low shoes bring the sock or the ankle |
+
+In a `bottom` or `shoes`, keep cloth and leather out of the `skin` mesh: legwear takes the place of all of it that lies on the legs and feet.
 
 - **Model it over the casual pilot**: `assets/pilots/set4/apose_web_rigged.glb`, a man's `male_casual_rigged.glb` (both in the
   modding kit). Delete what isn't yours, keep the armature, skin your meshes to it, and export them with it. All their meshes are
