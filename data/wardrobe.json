@@ -2,12 +2,24 @@
   "_doc": "Set 4 wardrobe. Jackets use the fitted casual and medium suit cuts for each human rig. The animal flight suits use reshaped male cuts. See scripts/wardrobe_fit.gd.",
   "slots": [
     "jacket",
+    "outfit",
+    "top",
+    "bottom",
+    "legwear",
+    "shoes",
+    "hardsuit",
     "head",
     "eyes",
     "acc"
   ],
   "slot_names": {
     "jacket": "JACKET",
+    "outfit": "OUTFIT",
+    "top": "TOP",
+    "bottom": "BOTTOM",
+    "legwear": "LEGWEAR",
+    "shoes": "SHOES",
+    "hardsuit": "HARDSUIT",
     "head": "HEADWEAR",
     "eyes": "EYEWEAR",
     "acc": "ACCESSORY"

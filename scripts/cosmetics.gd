@@ -31,7 +31,7 @@ const CATALOGUE := "res://data/wardrobe.json"
 const ATLAS_INDEX := "res://data/cosmetics_atlas.json"  # (the old pixel art's, mothballed)
 const OVERLAY_ATLAS := "res://assets/sprites/pilot_cosmetics.png"
 const HAIR_ATLAS := "res://assets/sprites/pilot_hair_cos.png"
-const SLOTS := ["jacket", "head", "eyes", "acc"]
+const SLOTS := ["jacket", "outfit", "top", "bottom", "legwear", "shoes", "hardsuit", "head", "eyes", "acc"]
 const ROLL_TIERS := ["D", "C", "B", "A", "S"]
 const TIERS := ["starter", "D", "C", "B", "A", "S", "story"]
 const TIER_COLOURS := {"starter": Color(0.7, 0.74, 0.8), "D": Color(0.5, 0.85, 1.0), "C": Color(0.5, 1.0, 0.5), "B": Color(1.0, 0.8, 0.3),
@@ -95,7 +95,7 @@ static func _usable(it) -> bool:
 			_drop(it, k, "must be text")
 	if it.has("price") and not (it.price is float or it.price is int):
 		_drop(it, "price", "must be a number")
-	for k in ["fitted", "clip"]:
+	for k in ["fitted", "clip", "jackets"]:
 		if it.has(k) and not it[k] is bool:
 			_drop(it, k, "must be true or false")
 	if it.has("bodies"):
@@ -107,6 +107,8 @@ static func _usable(it) -> bool:
 			_note(it, "bodies", "\"bodies\" can hold \"female\" and \"male\": the rest left out")
 	if it.slot == "jacket":
 		return _cuts(it)
+	if it.slot in Set4Pilot.OUTFIT.COVERS:
+		return _outfit(it)
 	if it.slot in ["head", "eyes"] and not _model(it.get("model"), it.slot):
 		return _note(it, "model", "\"model\": %s isn't there, or isn't a model: left out" % _short(it.get("model")), _short(it.get("model")))
 	if it.slot == "head" and Set4Hat.fit_of(it).is_empty():
@@ -136,11 +138,58 @@ static func _cuts(it: Dictionary) -> bool:
 	return true
 
 
+## An outfit's or a garment's models, one for each body, those the game can use; the parts it "covers", and whether "jackets" go over it, as said or the usual.
+## A hardsuit takes the place of the whole suit, and can have models of its own "under_jacket": after this the model that each body wears there,
+## for those a jacket goes over.
+static func _outfit(it: Dictionary) -> bool:
+	it.models = _bodies(it, "models")
+	if it.models.is_empty():
+		return _note(it, "models", "no \"models\" the game can use: left out")
+	if it.slot == "hardsuit":
+		if it.has("covers"):
+			_drop(it, "covers", "isn't for a hardsuit, which takes the place of the whole suit")
+		var under := _bodies(it, "under_jacket")
+		for body: String in under:
+			if not it.models.has(body):
+				_note(it, "under_jacket", "under_jacket \"%s\" needs a model in \"models\" too: left out" % body)
+		it.under_jacket = {}
+		for body: String in it.models:
+			if it.get("jackets", under.has(body)):
+				it.under_jacket[body] = under.get(body, it.models[body])
+	var known: Array = Set4Pilot.OUTFIT.PARTS.keys()
+	if it.has("covers") and not (it.covers is Array and it.covers.all(func(p): return p in known)):
+		_drop(it, "covers", "must be a list of %s" % ", ".join(known))
+	it.covers = known.filter(func(p): return p in it.get("covers", Set4Pilot.OUTFIT.COVERS[it.slot]))  # (in one order: the cut bodies are kept by it)
+	it.jackets = it.get("jackets", not it.slot in ["outfit", "top"] and (it.slot != "hardsuit" or not it.under_jacket.is_empty()))
+	return true
+
+
+## The models in an item's field, by body, that the game can use.
+static func _bodies(it: Dictionary, key: String) -> Dictionary:
+	var out := {}
+	if it.has(key) and not it[key] is Dictionary:
+		_note(it, key, "\"%s\" must be an object with \"female\" or \"male\": left out" % key)
+	for body: String in (it[key] if it.get(key) is Dictionary else {}):
+		if not Set4Pilot.PREFIX.has(body):
+			_note(it, key, "\"%s\" can hold \"female\" and \"male\", not \"%s\": left out" % [key, _short(body)])
+		elif not _model(it[key][body], "outfit"):
+			_note(it, key, "%s \"%s\": %s isn't there, or isn't a model: left out" % [key, body, _short(it[key][body])], _short(it[key][body]))
+		else:
+			var src := (load(it[key][body]) as PackedScene).instantiate()
+			var why := Set4Pilot.OUTFIT.misfit(src, body)
+			src.free()
+			if why == "":
+				out[body] = it[key][body]
+			else:
+				_note(it, key, "%s \"%s\": %s %s: left out" % [key, body, _short(it[key][body]), why], _short(it[key][body]))
+	return out
+
+
 ## Whether there's a model for a slot at a path; a jacket's has a mesh named "jacket..". Any but the game's own is opened to see (all of those: over a second).
 static func _model(path, slot: String) -> bool:
 	if not path is String or not ResourceLoader.exists(path, "PackedScene"):
 		return false
-	if path.ends_with(".glb") and MODELS[slot].any(func(own): return path.begins_with(own)) and not Mods.replaces(path):
+	if path.ends_with(".glb") and MODELS.get(slot, []).any(func(own): return path.begins_with(own)) and not Mods.replaces(path):
 		return true
 	var ps := load(path) as PackedScene  # (a picture or a sound passes for one until it's loaded)
 	if ps == null or not ps.can_instantiate():

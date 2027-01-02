@@ -235,6 +235,7 @@ func _make_step() -> void:
 			return
 		var lk: Dictionary = _looks[_making][0]
 		_new = Face.new()
+		_new.suit = Set4Pilot.OUTFIT.suit(lk, _looks[_making][1])
 		_task = WorkerThreadPool.add_task(_prepare.bind(_new, lk, _scene), false, "pilot comms face")
 		return
 	if _making == "" and not _todo.is_empty():
