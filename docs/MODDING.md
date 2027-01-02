@@ -913,6 +913,7 @@ the slot only when a mod has an outfit. The mod needs a model for each body and 
   1.51 m at the nape, where the head begins.
 - **Skin that shows** goes in a mesh whose name begins with `skin`, painted `#fac4a1`: it takes the player's skin tone, as the
   pilots' own bodies do. A mesh with skin and cloth in one picture can be named so too; cloth of about that colour changes with it.
+  Keep its UVs within 0 to 1: the skin tone doesn't repeat a texture.
   Every other mesh keeps its materials as you made them, cut-out and two-sided ones too.
 - **Bones of your own** (a knee's helper, a skirt's) don't move by themselves: what hangs on one goes with the nearest bone above it
   that the pilots have.
