@@ -5825,7 +5825,7 @@ Example:
 | `styles.<id>` | `object` | - | - | One hairstyle, listed after the game's own in the pilot creator's HAIR list. |
 | `styles.<id>.name` | `string` | required | - | Its name in the HAIR list. |
 | `styles.<id>.body` | `string` | required | one of `female`, `male` | Whose list it is in. |
-| `styles.<id>.model` | `string` | required | - | res:// path of a GLB with the hair alone, in meshes named "hair.." (nothing else in it is used, and it needs no bones), made over the head of a casual pilot: assets/pilots/set4/master_bob.glb, a man's m_crewcut.glb. |
+| `styles.<id>.model` | `string` | required | - | res:// path of a GLB with the hair alone, in meshes named "hair.." (nothing else in it is used, and it needs no bones), made over the bald head of the casual pilot: assets/pilots/set4/apose_web_rigged.glb, a man's male_casual_rigged.glb. |
 | `styles.<id>.like` | `string` | required | - | The game's hairstyle whose head it goes on, and the one that a player without the mod sees. Female: bob, ponytail, pigtails, medium, pixie, braid, twintails, topbun, spacebuns. Male: crewcut, spiky, medium, sidepart, slickback, messy. |
 | `styles.<id>.color` | `color` | - | - | The hair's own colour in its texture. In this colour it shows as painted, in any other it is tinted. Left out: the colour of "like". |
 | `styles.<id>.ears` | `array` | - | - | Only for hair made over another head than the game's: that head's left ear and right ear, as ear_l and ear_r in assets/wardrobe/eyes/face_points.json. |

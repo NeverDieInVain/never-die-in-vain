@@ -855,9 +855,10 @@ hairstyles stay as they are. The mod needs the model and a patch file ([Patch fi
 | `color` | the hair's own colour in its texture, `#rrggbb`. Left out: the colour of `like` |
 | `ears` | only for hair made over another head than the game's: that head's left and right ear, `[[x, y, z], [x, y, z]]` in metres (`ear_l` and `ear_r` of its entry in `assets/wardrobe/eyes/face_points.json`) |
 
-- **Model it over the head of one of the game's casual pilots**: `assets/pilots/set4/master_bob.glb`, a man's `m_crewcut.glb`
-  (the modding kit has both; the other hairstyles' heads have the same shape). Hide the `hair` mesh there, put yours in its place
-  and export your mesh alone. It needs no bones: the game hangs it on the head, where it stays stiff as the game's own hair does.
+- **Model it over the bald head of the casual pilot**: `assets/pilots/set4/apose_web_rigged.glb`, a man's
+  `male_casual_rigged.glb` (both in the modding kit; every hairstyle's head has that shape, less what its hair hides). Export your
+  mesh alone. It needs no bones: the game hangs it on the head, where it stays stiff as the game's own hair does.
+  `master_bob.glb` and `m_crewcut.glb`, beside them, show how the game's own hair sits on it.
 - **Take a `like` with about the same hairline.** Each of the game's heads is open or painted in the hair's colour where its
   hair covers it, and that shows wherever yours doesn't cover it. The paint comes lowest on `bob` and `pixie`; `pigtails`,
   `braid`, `twintails`, `topbun` and `spacebuns` have none, so they suit hair that leaves the forehead free.

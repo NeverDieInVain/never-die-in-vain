@@ -339,7 +339,7 @@ func set_hair_tint(col: Color, on: Node = model) -> void:
 			sm.shader = HAIR_SHADER
 			if bm.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
 				sm.shader = HAIR_CUT_SHADER
-				sm.set_shader_parameter("cut", bm.alpha_scissor_threshold)
+				sm.set_shader_parameter("cut", bm.alpha_scissor_threshold / maxf(bm.albedo_color.a, 0.01))  # (the material's own alpha counts too)
 			sm.set_shader_parameter("albedo_tex", bm.albedo_texture)
 			sm.set_shader_parameter("has_normal", bm.normal_enabled and bm.normal_texture != null)
 			sm.set_shader_parameter("normal_tex", bm.normal_texture)

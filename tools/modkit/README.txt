@@ -245,14 +245,14 @@ to change a look everywhere (every hairstyle of the female casual outfit, say) r
   * Keep the 7 hand clips the base carries (Grip_can, fingers, fist, mug, open, pinch, thumb: pilot_skeleton.txt). The game
     plays them for the hands; export with Animation on.
   * Hair: a mesh named hair_mesh, skinned to Head. Each of the game's hairstyles is its own file.
-  * A new hairstyle, beside the game's: one GLB with the hair alone, in a mesh named hair_mesh, for every outfit at once. Open
-    game_files/assets/pilots/set4/master_bob.glb (a man's: m_crewcut.glb), hide its hair, make yours over that head, and export
-    your mesh alone; it needs no bones. Put it in your Godot project, let it import (3a), and list it in a patch (5a),
-    patches/<your mod id>/data/hairstyles.json:
+  * A new hairstyle, beside the game's: one GLB with the hair alone, in a mesh named hair_mesh, for every outfit at once. Make
+    it over the bald head of game_files/assets/pilots/set4/apose_web_rigged.glb (a man's: male_casual_rigged.glb) and export
+    your mesh alone; it needs no bones. master_bob.glb and m_crewcut.glb show how the game's own hair sits there. Put it in
+    your Godot project, let it import (3a), and list it in a patch (5a), patches/<your mod id>/data/hairstyles.json:
       {"styles": {"mymod_hime": {"name": "Hime", "body": "female", "like": "medium", "color": "#1d1a20",
                                  "model": "res://assets/pilots/hair/mymod_hime.glb"}}}
-    "like" is the nearest of the game's hairstyles: yours goes on that one's head, and players without your mod see that one. The
-    casual heads are all alike, but each is open or painted where its own hair covers it. "color" is the hair's own colour.
+    "like" is the nearest of the game's hairstyles: yours goes on that one's head, which is open or painted where its own hair
+    covers it, and players without your mod see that one. "color" is the hair's own colour.
     The list of the hairstyles and more: MODDING.txt, "Pilot hairstyles".
   * The walks, idles and sitting are Quaternius UAL1 clips (assets/quaternius/ual/UAL1_Standard.glb) played on these bones,
     so any model on this skeleton moves with them. Size: a pilot is about 1.44 m tall in the lobby (the game scales them).
