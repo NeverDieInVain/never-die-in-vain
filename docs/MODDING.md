@@ -254,6 +254,8 @@ men's. The WARDROBE offers a jacket only to pilots it has a cut for, so this one
 modelled it; without it the game makes it a little wider and higher at the shoulders. The dog and the frog wear the men's cut,
 always reshaped to them.
 
+An outfit takes the place of the casual clothes: [Pilot outfits](#pilot-outfits).
+
 A mistake never closes the WARDROBE: an item with no `name`, `slot` or `tier`, or with no model the game can show, is left out,
 and so is a field of the wrong kind. Each is named under your mod on the MODS page, and in the log (`WARDROBE: ...`).
 
@@ -872,6 +874,50 @@ hairstyles stay as they are. The mod needs the model and a patch file ([Patch fi
 - **Multiplayer:** the mod still joins an unmodded host. A player without it sees the hairstyle `like`, in the same colour.
 - A wrong value is named on the MODS page. An entry without a usable `name`, `body`, `model` or `like` is left out.
 - **Tests:** `tools/pilot_hair_test.gd`, on every hairstyle and outfit of the game.
+
+## Pilot outfits
+
+Code: `scripts/set4_outfit.gd`. A mod can add clothes that a pilot wears about the base in place of the casual ones. They are
+items of the wardrobe with the slot `outfit`: bought at the COMMISSARY, put on at the WARDROBE, for every hairstyle at once. The
+head, the hair, the hat and the glasses stay. The hardsuit, the uniforms and the missions stay as they are, and the WARDROBE shows
+the slot only when a mod has an outfit. The mod needs a model for each body and a patch file ([Patch files](#patch-files)),
+`patches/<mod id>/data/wardrobe.json`:
+
+```json
+{"items": {"__merge_by_id": [
+	{"id": "mymod_coveralls", "name": "Hangar Coveralls", "slot": "outfit", "tier": "C", "price": 120,
+	 "desc": "Orange, so the forklift sees you.",
+	 "models": {"female": "res://assets/pilots/outfits/mymod_coveralls_f.glb",
+	            "male": "res://assets/pilots/outfits/mymod_coveralls_m.glb"},
+	 "covers": ["torso", "arms", "hips", "legs", "feet"], "jackets": true}
+]}}
+```
+
+| Key | What it is |
+|---|---|
+| `models` | a GLB for each body, `female` and `male`. Give only one, and only those pilots are offered it |
+| `covers` | the parts of the casual body that are left out under it: `neck`, `torso`, `arms`, `hands`, `hips`, `legs`, `feet`. Left out: all but `hands` |
+| `jackets` | `true`: a jacket goes over it. Left out, a pilot who wears it has no jacket on: jackets are cut to the casual clothes, so a wide outfit comes through them |
+
+- **Model it over the casual pilot**: `assets/pilots/set4/apose_web_rigged.glb`, a man's `male_casual_rigged.glb` (both in the
+  modding kit). Delete what isn't yours, keep the armature, skin your meshes to it, and export them with it. All their meshes are
+  worn, so leave no head or hair in the file.
+- **What `covers` names is gone**, clothes and skin, so your model has to fill it. What it doesn't name stays as it is: an outfit
+  that leaves the arms out shows the casual clothes' bare arms. Each part ends where its bones do (`neck_01`, the `spine` and
+  `clavicle` bones, `upperarm` and `lowerarm`, ...), so let your mesh go on a centimetre or two past the joint.
+- **An open collar** has to cover the `neck`, as the casual clothes have a high one. Make the neck up to the jaw in front and up to
+  1.51 m at the nape, where the head begins.
+- **Skin that shows** goes in a mesh whose name begins with `skin`, painted `#fac4a1`: it takes the player's skin tone, as the
+  pilots' own bodies do. A mesh with skin and cloth in one picture can be named so too; cloth of about that colour changes with it.
+  Every other mesh keeps its materials as you made them, cut-out and two-sided ones too.
+- **Bones of your own** (a knee's helper, a skirt's) don't move by themselves: what hangs on one goes with the nearest bone above it
+  that the pilots have.
+- **Draw calls:** each material is one more for each pilot who wears it. One or two are enough.
+- A picture for the shop: `assets/wardrobe/thumbs/<id>.png`.
+- **Multiplayer:** the mod still joins an unmodded host. A player without it sees the casual clothes.
+- The dog, the frog, the named cast and a player's own character (Custom pilots) don't wear outfits.
+- A wrong value is named on the MODS page. An outfit with no model the game can use is left out.
+- **Tests:** `tools/pilot_outfit_test.gd`, on every casual model of the game.
 
 ## Pilot skill and AI behaviour
 

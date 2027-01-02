@@ -254,6 +254,15 @@ to change a look everywhere (every hairstyle of the female casual outfit, say) r
     "like" is the nearest of the game's hairstyles: yours goes on that one's head, which is open or painted where its own hair
     covers it, and players without your mod see that one. "color" is the hair's own colour.
     The list of the hairstyles and more: MODDING.txt, "Pilot hairstyles".
+  * New clothes for the base, beside the casual ones: a GLB for each body, for every hairstyle at once. Model them over the bald
+    base body, delete its head and what isn't yours, skin your meshes to its armature and export them with it. Put them in your
+    Godot project, let it import (3a), and list them in a patch (5a), patches/<your mod id>/data/wardrobe.json:
+      {"items": {"__merge_by_id": [
+        {"id": "mymod_coveralls", "name": "Hangar Coveralls", "slot": "outfit", "tier": "C", "price": 120, "desc": "...",
+         "models": {"female": "res://assets/pilots/outfits/mymod_coveralls_f.glb", "male": "res://.../mymod_coveralls_m.glb"},
+         "covers": ["torso", "arms", "hips", "legs", "feet"]}]}}
+    "covers" names the parts of the casual body that are left out under them (neck, torso, arms, hands, hips, legs, feet).
+    Skin that shows goes in a mesh named skin..., so it takes the player's skin tone. More: MODDING.txt, "Pilot outfits".
   * The walks, idles and sitting are Quaternius UAL1 clips (assets/quaternius/ual/UAL1_Standard.glb) played on these bones,
     so any model on this skeleton moves with them. Size: a pilot is about 1.44 m tall in the lobby (the game scales them).
   * Animations of your own, the women's and the men's apart: add assets/quaternius/ual/UAL1_Female.glb and/or UAL1_Male.glb
@@ -685,6 +694,7 @@ and patches/example_patch/data/wardrobe.json adds a hat to the COMMISSARY:
     and "msm_" for the men. Each file (imported in Godot: 3a) has a mesh object named "jacket..", modelled over a base pilot's
     body (4b) and skinned to it. "fitted": true wears it as you modelled it; without it the game makes it a little wider and
     higher at the shoulders.
+  * An outfit ("slot": "outfit") has "models" and "covers": 4b.
   * The wardrobe offers a jacket only to pilots it has a cut for. For a hat or eyewear: "bodies": ["female"] or ["male"].
   * An item the game can't show (no "name", a model that isn't there ..) is left out, and so is a field of the wrong kind: the
     MODS page names each, under your mod.

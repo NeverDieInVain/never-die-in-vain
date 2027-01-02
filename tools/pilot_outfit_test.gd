@@ -1,0 +1,287 @@
+extends SceneTree
+## OUTFITS FROM MODS (scripts/set4_outfit.gd): on every casual model, the covered parts of the body left out and the outfit on its bones,
+## the head, the hair and the materials as they were; none on the hardsuit, a uniform, the named cast, the dog, the frog or the other
+## body; jackets, the WARDROBE's list, and every field of an item left out or given each wrong kind of value. The outfits are the
+## game's own uniforms, put in as a mod's would be.
+##   godot --headless --audio-driver Dummy --path . -s tools/pilot_outfit_test.gd
+## Prints PILOT OUTFIT lines and PASS or FAIL last; exit 1 on a failure.
+
+class Errors extends Logger:
+	var got := {}
+	func _log_error(function: String, file: String, line: int, code: String, rationale: String, _e: bool, type: int, _b: Array[ScriptBacktrace]) -> void:
+		if type != ERROR_TYPE_WARNING:
+			got["%s:%d %s: %s" % [file.get_file(), line, function, rationale if rationale != "" else code]] = true
+
+const DIR := "res://assets/pilots/set4/"
+const HAT := "res://assets/wardrobe/hats/hat_boonie.glb"
+const JACKET := "res://assets/wardrobe/jackets/jacket_varsity_f.glb"
+const MODELS := {"female": DIR + "fu_cap.glb", "male": DIR + "mu_cap.glb"}
+const GOOD := {"id": "good", "name": "Z", "slot": "outfit", "tier": "starter", "price": 5.0, "desc": "", "models": MODELS, "covers": ["torso", "arms"], "jackets": true}
+const WRONG := [null, true, 0.0, 1.5, "", "x", "torso", "res://no_such.glb", HAT, [], ["x"], ["torso", 5.0], [null], {}, {"x": 1.0}, {"female": null}, {"female": 5.0},
+	{"female": "res://no_such.glb"}, {"female": "res://data/wardrobe.json"}, {"female": DIR + "masks/apose_web_rigged_iris.png"}, {"female": HAT}, {"her": MODELS.female}]
+var S4: GDScript
+var Cos: GDScript
+var O: GDScript
+var Tones: Array
+var errors := Errors.new()
+var bad := 0
+var n := 0
+var _p: Node3D
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _ok(good: bool, what: String) -> void:
+	n += 1
+	if not good:
+		bad += 1
+		print("PILOT OUTFIT FAIL: ", what)
+
+
+func _run() -> void:
+	S4 = load("res://scripts/set4_pilot.gd")
+	Cos = load("res://scripts/cosmetics.gd")
+	O = S4.OUTFIT
+	Tones = load("res://scripts/chibi.gd").SKIN_TONES
+	OS.add_logger(errors)
+	_ok(Cos.by_slot("outfit").is_empty(), "the game has an outfit of its own")
+	_ok(not _wardrobe({"body": "female"})._slot_btns.has("outfit"), "the WARDROBE lists an empty OUTFIT slot")
+	_entries()
+
+	_add(GOOD.merged({"id": "t_all"}, true), ["covers", "jackets"])
+	_add(GOOD.merged({"id": "t_top"}, true))
+	_add(GOOD.merged({"id": "t_hers", "models": {"female": MODELS.female}}, true), ["jackets"])
+	_ok(S4.FIT.made_for(Cos.item("t_hers")) == "For women. " and S4.FIT.made_for(Cos.item("t_all")) == "", "the COMMISSARY's label")
+	for body: String in MODELS:
+		for h: String in S4.hairs(body == "male") + ["cap"]:
+			for id in ["t_all", "t_top"]:
+				_worn(body, h, id)
+	_others()
+	_jackets()
+	_bones()
+	_skins()
+	_terminal()
+	for e in errors.got:
+		_ok(false, "error " + e)
+	_clear()
+	print("PILOT OUTFIT %d checks, %d failed: %s" % [n, bad, "FAIL" if bad else "PASS"])
+	quit(1 if bad else 0)
+
+
+## On a casual model: what it covers is gone, the rest of the body and the hair are as they were.
+func _worn(body: String, h: String, id: String) -> void:
+	var path: String = DIR + S4.PREFIX[body].casual + h + ".glb"
+	var was := _body(_on({"body": body}, path))
+	_on({"body": body, "set4_skin": 2, "cos": {"outfit": id}}, path)
+	var item: Dictionary = Cos.item(id)
+	var now := _body(_p)
+	var mine := _outfit()
+	_ok(mine.size() == 2 and mine.all(func(m): return m.skin != null and m.get_node(m.skeleton) == _p._sk), "%s on %s: %s" % [id, path, mine])
+	for bone: String in was:
+		var part: String = O._part(_p._sk, _p._sk.find_bone(bone)) if bone != "collar" else "neck"
+		var left := int(now.get(bone, 0))
+		_ok(left == 0 if part in item.covers else left == was[bone], "%s on %s: %d of %d triangles on %s" % [id, path, left, was[bone], bone])
+	_ok(now.has("Head") and now.Head == was.Head, "%s on %s: the head" % [id, path])
+	for m: MeshInstance3D in _p.model.find_children("*", "MeshInstance3D", true, false):
+		if m.skin != null and not m.name.begins_with("hair") and not m.name.begins_with("outfit_"):
+			for s in m.mesh.get_surface_count():
+				var mat := m.get_active_material(s) as ShaderMaterial
+				_ok(mat != null and mat.shader == S4.SKIN_SHADER and mat.get_shader_parameter("skin") == Tones[2], "%s on %s: the skin of %s" % [id, path, m.name])
+
+
+## Who doesn't wear one.
+func _others() -> void:
+	var on := {"body": "female", "set4_hair": "bob", "cos": {"outfit": "t_all"}}
+	_ok(S4.path_for(on, "casual") == DIR + "master_bob.glb" and S4.path_for(on, "hardsuit") == DIR + "hsd_bob.glb", "the model under an outfit")
+	_ok(load("res://scripts/net_guard.gd").clean_look(on) == on, "over the network")
+	for f in ["hsd_bob.glb", "msf_bob.glb", "fu_bob.glb", "flightf_bob.glb", S4.KURENAI, S4.KUZE, S4.YASHIRO] + S4.PETS.values():
+		_on(on, DIR + f)
+		_ok(_outfit().is_empty(), "an outfit on " + f)
+	for pet: String in S4.PETS:
+		_on(on.merged({"head": pet}, true), DIR + S4.PETS[pet])
+		_ok(_outfit().is_empty(), "an outfit on the " + pet)
+	for t in [["male", {"outfit": "t_hers"}], ["female", {"outfit": "gone"}], ["female", {"outfit": ["t_all"]}], ["female", {"outfit": "jacket_varsity"}], ["female", {"jacket": "t_all"}]]:
+		_on({"body": t[0], "cos": t[1]}, DIR + ("master_bob.glb" if t[0] == "female" else "m_crewcut.glb"))
+		_ok(_outfit().is_empty(), "%s wears an outfit by %s" % t)
+
+
+func _jackets() -> void:
+	for t in [["t_top", true], ["t_all", false]]:
+		_on({"body": "female", "cos": {"outfit": t[0], "jacket": "jacket_varsity"}}, DIR + "master_bob.glb")
+		_ok((_p._sk.get_node_or_null("jacket_mesh") != null) == t[1] and _outfit().size() == 2, "a jacket over %s: %s" % [t[0], not t[1]])
+		_on({"body": "female", "cos": {"outfit": t[0], "jacket": "jacket_varsity"}}, S4.path_for({"body": "female", "cos": {"jacket": "jacket_varsity"}}, "hardsuit"))
+		_ok(_p._sk.get_node_or_null("jacket_mesh") != null, "no jacket in the hardsuit with %s picked" % t[0])
+
+
+## Bones of other names, and a model that can't be worn.
+func _bones() -> void:
+	_on({"body": "female"}, DIR + "master_bob.glb")
+	var sk: Skeleton3D = _p._sk
+	for t in [["calf_knee_l", "calf_l", "legs"], ["spine_03_helper", "spine_03", "torso"], ["jaw", "Head", "head"], ["other", "root", ""]]:
+		var b := sk.add_bone(t[0])
+		sk.set_bone_parent(b, sk.find_bone(t[1]))
+		_ok(O._part(sk, b) == t[2], "%s on %s is part of \"%s\"" % [t[0], t[1], O._part(sk, b)])
+	# an outfit with a joint of its own between two of the pilots', and then with other bones than theirs
+	var src: Node = (load(MODELS.female) as PackedScene).instantiate()
+	var own: Skeleton3D = src.find_children("*", "Skeleton3D", true, false)[0]
+	var m: MeshInstance3D = src.find_children("Mesh_0", "MeshInstance3D", true, false)[0]
+	_ok(O.misfit(src, "female") == "" and O.misfit(src, "male") == "", "the uniform: " + O.misfit(src, "female"))
+	_ok(O._skin(m.skin, own, sk) == m.skin, "a skin on the pilots' own bones is made anew")
+	var calf := own.find_bone("calf_l")
+	var knee := own.add_bone("knee_helper")
+	own.set_bone_parent(knee, calf)
+	own.set_bone_rest(knee, Transform3D(Basis(Vector3.UP, 0.7), Vector3(0.02, 0.1, 0.0)))
+	m.skin = m.skin.duplicate()
+	var i: int = range(m.skin.get_bind_count()).filter(func(k): return m.skin.get_bind_name(k) == "calf_l")[0]
+	var was: Transform3D = m.skin.get_bind_pose(i)
+	m.skin.set_bind_name(i, "knee_helper")
+	m.skin.set_bind_pose(i, own.get_bone_global_rest(knee).affine_inverse())
+	_ok(O.misfit(src, "female") == "", "a helper joint: " + O.misfit(src, "female"))
+	var skin: Skin = O._skin(m.skin, own, sk)
+	_ok(skin.get_bind_name(i) == "calf_l" and skin.get_bind_pose(i).is_equal_approx(was), "a helper joint's mesh goes with %s, %s from %s" % [skin.get_bind_name(i), skin.get_bind_pose(i), was])
+	own.set_bone_parent(knee, own.find_bone("root"))
+	_ok(O.misfit(src, "female").contains("\"knee_helper\""), "a bone that's only on the root: " + O.misfit(src, "female"))
+	m.skin = null
+	_ok(O.misfit(src, "female").contains("\"Mesh_0\""), "a mesh with no bones: " + O.misfit(src, "female"))
+	src.free()
+
+
+## Only a mesh called "skin.." takes the skin tone; the others keep the materials they came with.
+func _skins() -> void:
+	var src: Node = (load(MODELS.female) as PackedScene).instantiate()
+	src.find_children("Mesh_0", "MeshInstance3D", true, false)[0].name = "Skin_body"
+	for m in src.find_children("*", "", true, false):
+		m.owner = src
+	var ps := PackedScene.new()
+	ps.pack(src)
+	src.free()
+	ps.take_over_path("res://t_skin.scn")
+	Cos._items["t_skin"] = Cos.item("t_all").merged({"id": "t_skin", "models": {"female": "res://t_skin.scn"}}, true)
+	_on({"body": "female", "set4_skin": 3, "cos": {"outfit": "t_skin"}}, DIR + "master_bob.glb")
+	var on := _outfit()
+	_ok(on.size() == 2 and on.filter(func(m): return m.name.begins_with("skin_")).size() == 1, "the meshes %s" % [on])
+	for m: MeshInstance3D in on:
+		var mat := m.get_active_material(0) as ShaderMaterial
+		_ok(mat != null and mat.shader == S4.SKIN_SHADER and mat.get_shader_parameter("skin") == Tones[3] if m.name.begins_with("skin_") else mat == null, "the skin tone on %s" % m.name)
+	_p.set_skin(Tones[0])
+	_ok(_outfit().filter(func(m): return m.get_active_material(0) is ShaderMaterial).size() == 1, "the clothes take a skin tone set later")
+
+
+## The WARDROBE: who is offered what, and the casual clothes in the preview of an outfit.
+func _terminal() -> void:
+	for t in [["female", "human", ["t_all", "t_hers", "t_top"]], ["male", "human", ["t_all", "t_top"]], ["male", "doge", []], ["female", "frog", []]]:
+		var w = _wardrobe({"body": t[0], "head": t[1], "base_outfit": "hardsuit"})
+		_ok(w._slot_btns.has("outfit") and String(w.preview.look.set4).get_file().begins_with("hsd_") == (t[0] == "female" and t[1] == "human"), "%s: the preview %s" % [t, w.preview.look.set4])
+		w.select_slot("outfit")
+		var ids: Array = w._grid.get_children().filter(func(c): return not c.is_queued_for_deletion() and c.get_meta("id") != "").map(func(c): return String(c.get_meta("id")))
+		ids.sort()
+		_ok(ids == t[2], "%s: the list %s" % [t, ids])
+		_ok(String(w._info.text).contains("more made for the women") == (t[0] == "male" or t[1] != "human"), "%s: %s" % [t, w._info.text])
+		if t[1] == "human":
+			w.pick("t_all")
+			_p = null
+			_ok(String(w.preview.look.set4).get_file().begins_with(S4.PREFIX[t[0]].casual) and w.preview._s4._sk.find_children("outfit_*", "MeshInstance3D", true, false).size() == 2, "%s: the preview %s" % [t, w.preview.look.set4])
+			_ok(String(w._info.text).contains("no jacket over it"), "%s: %s" % [t, w._info.text])
+
+
+var _w: Control
+func _wardrobe(look: Dictionary) -> Control:
+	if _w != null:
+		_w.free()
+	var pilots := root.get_node("Pilots")
+	pilots.account = {"wardrobe": {}}
+	pilots.me = {"look": look}
+	_w = load("res://scripts/wardrobe.gd").new()
+	root.add_child(_w)
+	return _w
+
+
+func _clear() -> void:
+	if _p != null:
+		_p.free()
+		_p = null
+
+
+func _on(look: Dictionary, path: String) -> Node3D:
+	_clear()
+	_p = S4.new()
+	root.add_child(_p)
+	_p.build(path)
+	if look.has("set4_skin"):
+		_p.set_skin(Tones[look.set4_skin])
+	_p.wear(look)
+	return _p
+
+
+func _outfit() -> Array:
+	return _p._sk.find_children("outfit_*", "MeshInstance3D", true, false) + _p._sk.find_children("skin_*", "MeshInstance3D", true, false)
+
+
+## The triangles of the pilot's own body by the bone that carries all three corners ("collar": the head's at the nape, below its height).
+func _body(p: Node3D) -> Dictionary:
+	var out := {}
+	for m: MeshInstance3D in p.model.find_children("*", "MeshInstance3D", true, false):
+		if m.skin == null or m.name.begins_with("hair") or m.name.begins_with("outfit_") or m.name.begins_with("skin_"):
+			continue
+		for s in m.mesh.get_surface_count():
+			var a := m.mesh.surface_get_arrays(s)
+			var bones: PackedInt32Array = a[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = a[Mesh.ARRAY_WEIGHTS]
+			var vs: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+			var ix: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+			var per := bones.size() / vs.size()
+			var main := PackedInt32Array()
+			for i in vs.size():
+				var w := weights.slice(i * per, i * per + per)
+				var most := 0.0
+				for x in w:
+					most = maxf(most, x)
+				main.append(bones[i * per + w.find(most)])
+			for t in range(0, ix.size(), 3):
+				var b := main[ix[t]]
+				if b == main[ix[t + 1]] and b == main[ix[t + 2]]:
+					var bone := String(m.skin.get_bind_name(b))
+					if bone == "Head" and [vs[ix[t]], vs[ix[t + 1]], vs[ix[t + 2]]].all(func(v): return v.y < O.COLLAR and v.z < 0.0):
+						bone = "collar"
+					out[bone] = out.get(bone, 0) + 1
+	return out
+
+
+func _add(it: Dictionary, without := []) -> void:
+	it = it.duplicate(true)
+	for k in without:
+		it.erase(k)
+	_ok(Cos._usable(it), "%s isn't usable" % it.id)
+	Cos.items().append(it)
+	Cos._items[it.id] = it
+
+
+## Every mistake in an item: what can't be used is left out, what can be is worn.
+func _entries() -> void:
+	var all := {}
+	for k: String in GOOD:
+		var e := GOOD.duplicate(true)
+		e.erase(k)
+		all["without " + k] = e
+		for v in WRONG:
+			e = GOOD.duplicate(true)
+			e[k] = v
+			all["%s = %s" % [k, JSON.stringify(v)]] = e
+	for what: String in all:
+		var it: Dictionary = all[what]
+		it.id = it.id if it.get("id") is String and it.id == "" else it.get("id")
+		var usable: bool = not what.begins_with("without ") and not what.contains("models") and not what.contains("slot") or what in ["without price", "without desc", "without covers", "without jackets"]
+		if what.begins_with("id = ") or what.begins_with("name = ") or what.begins_with("tier = "):
+			usable = WRONG.any(func(v): return v is String and (v != "" or not what.begins_with("id")) and what.ends_with("= " + JSON.stringify(v)))
+		_ok(Cos._usable(it) == usable, "the item \"%s\" is %s" % [what, "left out" if usable else "used"])
+		if usable:
+			_ok(it.covers is Array and it.jackets is bool and it.models == MODELS, "\"%s\": %s" % [what, it])
+			Cos._items[it.id] = it
+			_on({"body": "female", "cos": {"outfit": it.id}}, DIR + "master_bob.glb")
+			_ok(_outfit().size() == 2, "\"%s\" isn't on" % what)
+			Cos._items.erase(it.id)
+	for it in [GOOD.merged({"models": {"female": MODELS.female, "male": HAT}}, true), GOOD.merged({"models": {"female": MODELS.female, "x": HAT}}, true)]:
+		it = it.duplicate(true)
+		_ok(Cos._usable(it) and it.models == {"female": MODELS.female}, "one good model of two: %s" % it.models)

@@ -9,6 +9,7 @@ extends Node3D
 
 const FIT := preload("res://scripts/wardrobe_fit.gd")
 const HAIR := preload("res://scripts/set4_hair.gd")
+const OUTFIT := preload("res://scripts/set4_outfit.gd")
 const DIR := "res://assets/pilots/set4/"
 const WALK_LIB := "res://assets/quaternius/ual/UAL1_Standard.glb"
 const LIB2 := "res://assets/quaternius/ual2/UAL2.glb"  # (IsoLife's "ual2/<name>" clips)
@@ -271,7 +272,9 @@ func build(path: String) -> void:
 func wear(look: Dictionary) -> void:
 	if CustomPilots.is_path(_path):
 		return
-	FIT.dress(self, look)
+	var outfit := OUTFIT.wear(self, look)
+	if outfit.is_empty() or outfit.jackets:
+		FIT.dress(self, look)
 	HAIR.wear(self, look)
 	Set4Hat.wear(self, look)
 	Set4Hat.wear_eyes(self, look)
@@ -284,11 +287,11 @@ static func _eye_part(mi: MeshInstance3D, s: int, pre: Array = ["eye", "iris"]) 
 
 
 ## The skin re-toned (shaders/set4_skin.gdshader: the texture's peach moved to this colour) on every body surface; the
-## hair keeps its own material.
-func set_skin(tone: Color) -> void:
-	for m in model.find_children("*", "MeshInstance3D", true, false):
+## hair keeps its own material. On: only this mesh (the skin of a mod's outfit, put on after the rest).
+func set_skin(tone: Color, on: MeshInstance3D = null) -> void:
+	for m in model.find_children("*", "MeshInstance3D", true, false) if on == null else [on]:
 		var mi := m as MeshInstance3D
-		if mi.name.begins_with("hair") or mi.name.begins_with("jacket") or String(mi.name).to_lower().begins_with("suit"):  # ("suit*": Codex's palette-textured hardsuit, no skin on it, 2026-12-15)
+		if mi.name.begins_with("outfit") or mi.name.begins_with("hair") or mi.name.begins_with("jacket") or String(mi.name).to_lower().begins_with("suit"):  # ("suit*": Codex's palette-textured hardsuit, no skin on it, 2026-12-15)
 			continue
 		for s in mi.mesh.get_surface_count():
 			if _eye_part(mi, s):

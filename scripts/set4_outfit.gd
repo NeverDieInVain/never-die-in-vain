@@ -1,0 +1,148 @@
+extends RefCounted
+## OUTFITS FROM MODS (slot "outfit" of data/wardrobe.json, docs/MODDING.md "Pilot outfits"): clothes in the place of a pilot's casual ones,
+## about the base. The pilot wears the same casual model as ever, so the head, the hair, the hats and the clips are that one's: the
+## parts of its body the outfit "covers" are left out, and the outfit's meshes go on its skeleton by the names of the bones.
+## Only ever on the casual models: the hardsuit, the uniforms, the dog, the frog and the named cast stay as they are.
+
+## The parts of a body, each by how the names of its bones begin.
+const PARTS := {"neck": ["neck_"], "torso": ["spine_", "clavicle_"], "arms": ["upperarm_", "lowerarm_"],
+	"hands": ["hand_", "thumb_", "index_", "middle_", "ring_", "pinky_"], "hips": ["pelvis"], "legs": ["thigh_", "calf_"], "feet": ["foot_", "ball_"]}
+## The nape of the casual clothes' collar hangs on the head's bone. What that bone carries below this height (m), behind the middle of
+## the neck (the chin is in front), goes with the neck.
+const COLLAR := 1.505
+## What an outfit that doesn't say covers: the hands show.
+const COVERS := ["neck", "torso", "arms", "hips", "legs", "feet"]
+
+static var _bodies := {}  # [a mesh, the parts left out of it] -> [what's left, its surfaces' places in the mesh]
+
+
+## Puts the look's outfit on: the item, {} for none (none picked, another body's, or not a casual model).
+static func wear(p: Set4Pilot, look: Dictionary) -> Dictionary:
+	var item := Set4Pilot.FIT.worn(look, "outfit")
+	var body := Set4Pilot.FIT.body_of(look)
+	if item.is_empty() or not p._path.get_file().begins_with(Set4Pilot.PREFIX[body].casual):
+		return {}
+	var ps := load(item.models[body]) as PackedScene
+	if ps == null:
+		return {}
+	for m: MeshInstance3D in p.model.find_children("*", "MeshInstance3D", true, false):
+		if m.skin != null and not m.name.begins_with("hair"):
+			_leave_out(m, p._sk, item.covers)
+	var src := ps.instantiate()
+	for m: MeshInstance3D in src.find_children("*", "MeshInstance3D", true, false):
+		var mi := MeshInstance3D.new()
+		mi.name = "%s_%d" % ["skin" if m.name.to_lower().begins_with("skin") else "outfit", p._sk.get_child_count()]
+		mi.mesh = m.mesh
+		mi.skin = _skin(m.skin, m.get_node(m.skeleton), p._sk)
+		p._sk.add_child(mi)
+		mi.skeleton = NodePath("..")
+		if look.has("set4_skin") and mi.name.begins_with("skin"):  # (the rest keeps its materials as made: a skirt seen from inside, lace, orange cloth)
+			p.set_skin(Chibi.SKIN_TONES[clampi(int(look.set4_skin), 0, Chibi.SKIN_TONES.size() - 1)], mi)
+	src.free()
+	return item
+
+
+## Why a model can't be worn by a body, "" if it can: it has meshes, all on bones that body's casual pilots have, or on ones below those.
+static func misfit(src: Node, body: String) -> String:
+	var meshes := src.find_children("*", "MeshInstance3D", true, false)
+	if meshes.is_empty():
+		return "has no mesh"
+	var pilot := (load(Set4Pilot.path_for({"body": body}, "casual")) as PackedScene).instantiate()
+	var sk := pilot.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var why := ""
+	for m: MeshInstance3D in meshes:
+		var own := m.get_node_or_null(m.skeleton) as Skeleton3D
+		if m.skin == null or own == null:
+			why = "has a mesh with no bones, \"%s\"" % m.name
+			break
+		for i in m.skin.get_bind_count():
+			var bone := String(m.skin.get_bind_name(i))
+			if _shared(own, own.find_bone(bone), sk) < 0:
+				why = "has a bone that isn't one of the pilots' or below one, \"%s\"" % bone
+	pilot.free()
+	return why
+
+
+## An outfit's bone that the pilot has too: this one, or for one of its own (a helper joint, a skirt's) the nearest above it. -1 for none,
+## and where only the root is left.
+static func _shared(own: Skeleton3D, bone: int, sk: Skeleton3D) -> int:
+	var at := bone
+	while at >= 0 and sk.find_bone(own.get_bone_name(at)) < 0:
+		at = own.get_bone_parent(at)
+	return at if at == bone or at >= 0 and own.get_bone_parent(at) >= 0 else -1
+
+
+## An outfit's skin for the pilot's skeleton: what hangs on a bone the pilot hasn't got moves with the one above it.
+static func _skin(skin: Skin, own: Skeleton3D, sk: Skeleton3D) -> Skin:
+	var out := skin
+	for i in skin.get_bind_count():
+		var bone := own.find_bone(skin.get_bind_name(i))
+		var to := _shared(own, bone, sk)
+		if to != bone:
+			if out == skin:
+				out = skin.duplicate()
+			out.set_bind_name(i, own.get_bone_name(to))
+			out.set_bind_pose(i, own.get_bone_global_rest(to).affine_inverse() * own.get_bone_global_rest(bone) * skin.get_bind_pose(i))
+	return out
+
+
+## Draws a mesh without the triangles that lie in these parts of the body, its blend shapes and materials kept. Made once for a mesh and
+## a set of parts: everyone with this hairstyle shares it.
+static func _leave_out(m: MeshInstance3D, sk: Skeleton3D, parts: Array) -> void:
+	var key := [m.mesh, parts]
+	if not _bodies.has(key):
+		var below := PackedFloat32Array()  # a bone of the skin -> what it carries is left out below this height
+		for i in m.skin.get_bind_count():
+			var bind := m.skin.get_bind_name(i)
+			var part := _part(sk, sk.find_bone(bind) if bind != "" else m.skin.get_bind_bone(i))
+			below.append(INF if part in parts else COLLAR if part == "head" and "neck" in parts else -INF)
+		var left := Set4Pilot.FIT._blank(m.mesh)
+		var at := PackedInt32Array()
+		for s in m.mesh.get_surface_count():
+			var arr := m.mesh.surface_get_arrays(s)
+			arr[Mesh.ARRAY_INDEX] = _still_seen(arr, below)
+			if not arr[Mesh.ARRAY_INDEX].is_empty():
+				Set4Pilot.FIT._surface(left, m.mesh, s, arr, Set4Pilot.FIT._shapes(left, m.mesh, s, arr[Mesh.ARRAY_VERTEX], arr[Mesh.ARRAY_VERTEX]))
+				at.append(s)
+		_bodies[key] = [left, at]
+	var was := range(m.mesh.get_surface_count()).map(func(s): return m.get_surface_override_material(s))
+	m.mesh = _bodies[key][0]
+	for s in _bodies[key][1].size():
+		m.set_surface_override_material(s, was[_bodies[key][1][s]])
+
+
+## A surface's triangles with a corner that isn't left out (each goes by the bone that weighs most on it).
+static func _still_seen(arr: Array, below: PackedFloat32Array) -> PackedInt32Array:
+	var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+	var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var n := vs.size()
+	var per := bones.size() / n
+	var gone := PackedByteArray()
+	gone.resize(n)
+	for i in n:
+		var best := i * per
+		for k in range(best + 1, best + per):
+			if weights[k] > weights[best]:
+				best = k
+		var top := below[bones[best]]
+		gone[i] = int(vs[i].y < top and (top == INF or vs[i].z < 0.0))
+	var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var seen := PackedInt32Array()
+	for t in range(0, ix.size(), 3):
+		if gone[ix[t]] + gone[ix[t + 1]] + gone[ix[t + 2]] < 3:
+			seen.append_array([ix[t], ix[t + 1], ix[t + 2]])
+	return seen
+
+
+## The part of the body a bone belongs to, "head" for the head, "" for the root: its own, or for a bone with another name (a model's
+## helper joints) that of the nearest one above it.
+static func _part(sk: Skeleton3D, bone: int) -> String:
+	while bone >= 0:
+		if sk.get_bone_name(bone) == "Head":
+			return "head"
+		for part: String in PARTS:
+			if PARTS[part].any(func(b): return sk.get_bone_name(bone).begins_with(b)):
+				return part
+		bone = sk.get_bone_parent(bone)
+	return ""

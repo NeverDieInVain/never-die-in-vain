@@ -1,6 +1,6 @@
 # NEVER DIE IN VAIN: mod reference
 
-Every file a mod can add, replace or patch, and every key the game reads in it, read from the game's code (game version 0.7.10, 114 files, 10219 keys).
+Every file a mod can add, replace or patch, and every key the game reads in it, read from the game's code (game version 0.7.10, 114 files, 10224 keys).
 The guides are [MODDING.md](MODDING.md) and the modding kit's README.txt: start there. This is the full list.
 
 Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference.py --write-md`. Don't edit it by hand: change the JSON, then run that. The full key tables of the 12 largest files are in [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md).
@@ -128,7 +128,7 @@ Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference
 | `data/iso_rooms/<room>.json` | content | yes | yes | 105 | [Base rooms (the iso lobby's layouts)](#lobby-iso-room) |
 | `data/iso_rooms/base.json` | content | yes | yes | 11 | [Base floor plan](#lobby-iso-base) |
 | `data/iso_rooms/prop_keep.json` | content | yes | yes | 7 | [Base props kept in their older look](#lobby-iso-prop-keep) |
-| `data/wardrobe.json` | content | yes | no | 34 | [Wardrobe catalogue (clothing at the COMMISSARY)](#lobby-wardrobe) |
+| `data/wardrobe.json` | content | yes | no | 39 | [Wardrobe catalogue (clothing at the COMMISSARY)](#lobby-wardrobe) |
 | `data/bodies/<name>.json` | dev | no | yes | 21 | [Measured pilot bodies (trial)](#lobby-bodies) |
 | `data/clothing_clip/<build>.json` | dev | no | no | 9 | [Clothing clip scans (dev)](#lobby-clothing-clip) |
 | `data/cosmetics.json` | dev | no | no | 29 | [Old pixel-head cosmetics (mothballed)](#lobby-cosmetics-old) |
@@ -6244,15 +6244,15 @@ Notes:
 - **Patchable:** yes
 - **Multiplayer key:** no (Mods.LOCAL_ONLY)
 - **New files:** no
-- **Read by:** `scripts/cosmetics.gd:_load`, `scripts/wardrobe.gd`, `scripts/iso_quarters.gd:shop_items`, `scripts/set4_hat.gd:of`, `scripts/set4_hat.gd:wear_eyes`, `scripts/main_debrief.gd (Cosmetics.debrief_rewards)`
-- **Docs:** `docs/MODDING.md#patch-files`, `tools/modkit/README.txt 5a`, `mods_example/example_patch/README.txt`
+- **Read by:** `scripts/cosmetics.gd:_load`, `scripts/wardrobe.gd`, `scripts/iso_quarters.gd:shop_items`, `scripts/set4_hat.gd:of`, `scripts/set4_hat.gd:wear_eyes`, `scripts/set4_outfit.gd:wear`, `scripts/main_debrief.gd (Cosmetics.debrief_rewards)`
+- **Docs:** `docs/MODDING.md#patch-files`, `docs/MODDING.md#pilot-outfits`, `tools/modkit/README.txt 4b, 5a`, `mods_example/example_patch/README.txt`
 
-The clothing a pilot can wear about the base: hats, eyewear, jackets, accessories. Items are bought at the COMMISSARY (the CLOTHING tab on your room's computer) and worn from the WARDROBE; they belong to the account and outlive pilots. Also holds how many Beta-Bash cards a won sortie rolls and the story missions' signature items.
+The clothing a pilot can wear about the base: hats, eyewear, jackets, outfits, accessories. Items are bought at the COMMISSARY (the CLOTHING tab on your room's computer) and worn from the WARDROBE; they belong to the account and outlive pilots. Also holds how many Beta-Bash cards a won sortie rolls and the story missions' signature items.
 
 Notes:
 
 - Every game reader goes through Mods.read_json (tools/patch_check.gd reads it raw only to compare).
-- The COMMISSARY lists every item of the four slots with its price; an item with no price shows but can't be bought.
+- The COMMISSARY lists every item of the five slots with its price; an item with no price shows but can't be bought.
 - An item with no name, slot or tier, or with no model the game can show, is left out, and so is a field of the wrong kind; the MODS page names each.
 - Acc items can be bought and put on in the WARDROBE, but nothing draws them on the pilot yet.
 - A new hat model carries its fit on the item: an items[].fit object (same keys as assets/wardrobe/hats/hat_fits.json, which holds the built-in hats' fits), so a hat mod is a plain patch and two hat mods don't clash. A hat with no usable fit is left out.
@@ -6283,12 +6283,12 @@ Example:
 | Key | Type | Default | Range | Meaning |
 |---|---|---|---|---|
 | `_doc` | `any` | - | - | A comment: not read. |
-| `slots` | `array<string>` | - | - | Not read by the game (a note / leftover): the slots are fixed in code (jacket, head, eyes, acc). |
+| `slots` | `array<string>` | - | - | Not read by the game (a note / leftover): the slots are fixed in code (jacket, outfit, head, eyes, acc). |
 | `slots[]` | `string` | - | - | Not read by the game (a note / leftover). |
 | `tiers` | `array<string>` | - | - | Not read by the game (a note / leftover): the tiers are fixed in code. |
 | `tiers[]` | `string` | - | - | Not read by the game (a note / leftover). |
 | `slot_names` | `object` | `{}` | - | The name each slot shows in the WARDROBE and as the COMMISSARY's category. |
-| `slot_names.<slot>` | `string` | - | one of `jacket`, `head`, `eyes`, `acc` | A slot's shown name; a slot left out shows its id in capitals. |
+| `slot_names.<slot>` | `string` | - | one of `jacket`, `outfit`, `head`, `eyes`, `acc` | A slot's shown name; a slot left out shows its id in capitals. |
 | `rolls` | `object` | `{"victory": 2, "pyrrhic": 1, "bump_chance": 0.0}` | - | The debrief's reward rolls (Beta-Bash cards only: clothing is bought, not rolled). |
 | `rolls.victory` | `int` | `2` | - | Cards rolled after a VICTORY. |
 | `rolls.pyrrhic` | `int` | `1` | - | Cards rolled after a PYRRHIC VICTORY. |
@@ -6300,15 +6300,20 @@ Example:
 | `items` | `array<object>` | `[]` | - | Every wearable item. |
 | `items[].id` | `id` | required | - | The item's id; owning it is the account unlock '`cos:<id>`'. Its thumbnail: `assets/wardrobe/thumbs/<id>.png`. |
 | `items[].name` | `string` | required | - | The name shown in the WARDROBE and the COMMISSARY. |
-| `items[].slot` | `string` | required | one of `jacket`, `head`, `eyes`, `acc` | Where it's worn. An item with any other slot is left out. An acc item is not drawn on the pilot today. |
+| `items[].slot` | `string` | required | one of `jacket`, `outfit`, `head`, `eyes`, `acc` | Where it's worn. An item with any other slot is left out. An acc item is not drawn on the pilot today. |
 | `items[].tier` | `string` | required | one of `starter`, `D`, `C`, `B`, `A`, `S`, `story` | Grade: 'starter' is everyone's for free; 'story' comes from story_rewards; D..S are colour grades (clothing is bought, not rolled). |
 | `items[].price` | `int` | `0` | at least 0 | Commissary credits it costs. 0 or left out: not for sale (shown, but BUY does nothing). |
 | `items[].desc` | `string` | `""` | - | The line under its name in the WARDROBE and the COMMISSARY. |
 | `items[].model` | `res_path` | - | - | The item's GLB (res://...). A head item also needs a fit: its own 'fit' object, or the entry in assets/wardrobe/hats/hat_fits.json under the file's name without 'hat_' and '.glb' (the built-in hats'), or it is left out. Eyewear is placed by its origin at the bridge of the nose. |
-| `items[].bodies` | `array<string>` | - | - | Who it's made for: ["female"] or ["male"]; left out, both. The WARDROBE offers it to those pilots only, and it isn't drawn on the others. A jacket goes by its cuts instead. |
+| `items[].bodies` | `array<string>` | - | - | Who it's made for: ["female"] or ["male"]; left out, both. The WARDROBE offers it to those pilots only, and it isn't drawn on the others. A jacket goes by its cuts instead, an outfit by its models. |
 | `items[].cuts` | `object` | - | - | A jacket's models, one per body it's made for. The WARDROBE offers it to a pilot when their body has a cut here (master_ or msf_: women, m_ or msm_: men). |
 | `items[].cuts.<prefix>` | `res_path` | - | - | A GLB (res://...) with a mesh object named jacket..., skinned to the pilots' skeleton. The prefix is the pilot model's: master_ a woman in casual clothes, msf_ a woman in the hardsuit (its armour comes off under a jacket), m_ and msm_ the men's. An outfit without a cut shows no jacket. Dog and Frog wear msm_, or m_ if there is none. |
 | `items[].fitted` | `bool` | `false` | - | A jacket worn exactly as modelled (not by Dog and Frog: always reshaped to them). Left out, the game reshapes it to the body: a little wider, higher at the shoulders. The body under it is drawn in either way. |
+| `items[].models` | `object` | - | - | An outfit's models, one for each body it's made for. The WARDROBE offers it to those pilots only. |
+| `items[].models.<body>` | `res_path` | - | one of `female`, `male` | A GLB (res://...) with the clothes alone, skinned to the casual pilots' skeleton (assets/pilots/set4/apose_web_rigged.glb, a man's male_casual_rigged.glb). All its meshes are worn; one named skin... takes the player's skin tone. What hangs on a bone the pilots haven't got goes with the nearest one above it that they have. |
+| `items[].covers` | `array<string>` | `["neck", "torso", "arms", "hips", "legs", "feet"]` | - | The parts of the casual body that are left out under an outfit, clothes and skin. |
+| `items[].covers[]` | `string` | - | one of `neck`, `torso`, `arms`, `hands`, `hips`, `legs`, `feet` | A part of the body, by the bones that carry it. |
+| `items[].jackets` | `bool` | `false` | - | An outfit that a jacket goes over. Left out, a pilot who wears it has no jacket on. |
 | `items[].story` | `id` | `""` | - | Tier 'story' items: the mission whose name the WARDROBE shows in 'Complete `<name>` for the first time'. |
 | `items[].render` | `string` | `""` | one of `overlay`, `hair`, `mesh` | The old pixel-head art (mothballed): how the old chibi drew it. The Set 4 pilots ignore it. |
 | `items[].a` | `color` | `"#8a8e96"` | - | Old pixel art's first colour (#rrggbb); also the WARDROBE tile's swatch colour when there is no thumbnail. |
