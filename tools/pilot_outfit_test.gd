@@ -186,7 +186,7 @@ func _gloves() -> void:
 		var src: Node = (load(DIR + t[1]) as PackedScene).instantiate()
 		var own: Skeleton3D = src.find_children("*", "Skeleton3D", true, false)[0]
 		var m: MeshInstance3D = src.find_children("*", "MeshInstance3D", true, false).filter(func(x): return x.skin != null)[0]
-		for h: String in S4.hairs(t[0] == "male") + ["cap"]:
+		for h: String in S4.hairs(t[0] == "male") + (S4.SPECIAL_M if t[0] == "male" else []) + ["cap"]:
 			_on({"body": t[0]}, DIR + S4.PREFIX[t[0]].casual + h + ".glb")
 			var off := _off(m.skin, own, _p._sk)
 			_ok(off.is_empty(), "%s on %s: away from where they were made %s" % [t[1], h, off])
@@ -198,6 +198,11 @@ func _gloves() -> void:
 		own.set_bone_rest(arm, own.get_bone_rest(arm) * Transform3D(Basis(Vector3.RIGHT, -0.5), Vector3.ZERO))
 		var now: Skin = O._skin(m.skin, own, _p._sk)
 		_ok(range(now.get_bind_count()).all(func(i): return now.get_bind_pose(i).origin.distance_to(was.get_bind_pose(i).origin) < 0.001), "the %s's fingers go by the arm" % t[0])
+		# (one whose hand has another name, which then goes with the arm)
+		own.set_bone_name(own.find_bone("hand_l"), "wrist")
+		m.skin = m.skin.duplicate()
+		m.skin.set_bind_name(range(m.skin.get_bind_count()).filter(func(i): return m.skin.get_bind_name(i) == "hand_l")[0], "wrist")
+		_ok(_off(m.skin, own, _p._sk).is_empty(), "%s with a wrist for a hand: away from where they were made %s" % [t[1], _off(m.skin, own, _p._sk)])
 		src.free()
 
 
