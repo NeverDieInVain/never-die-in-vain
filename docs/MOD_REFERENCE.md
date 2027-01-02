@@ -4504,6 +4504,10 @@ Example:
 | `lines[].en` | `string` | required | - | English subtitle (pa_primed's is replaced by one naming the mission). |
 | `lines[].speaker` | `id` | `""` | - | A radio_lines.json speakers id whose name and portrait show; left out: CAPT. KURENAI, no face. |
 | `lines[].ambient` | `bool` | `false` | - | One of the routine announcements picked at random in the lobby (never twice running). |
+| `lines[].parts` | `array<object>` | - | - | A long line's subtitle in pieces, shown one after another in place of ja / en. |
+| `lines[].parts[].at` | `float` | - | - | Seconds into the recording when the piece shows (until the next one's). |
+| `lines[].parts[].ja` | `string` | - | - | The piece's Japanese. |
+| `lines[].parts[].en` | `string` | - | - | The piece's English. |
 | `lines[].mission` | `id` | - | - | Not read by the game (a note / leftover): the id's pa_&lt;mission id> is what's matched. |
 | `lines[].tags` | `string` | - | - | Not read by the game (a note / leftover): the voice tools' recording direction (tools/voice/lines.mjs). |
 | `lines[].say` | `string` | - | - | Not read by the game (a note / leftover): the voice tools' recording direction (tools/voice/lines.mjs). |
