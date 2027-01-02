@@ -64,6 +64,7 @@ func _run() -> void:
 	_jackets()
 	_holds()
 	_bones()
+	_gloves()
 	_skins()
 	_slots()
 	_suits()
@@ -158,7 +159,6 @@ func _bones() -> void:
 	var own: Skeleton3D = src.find_children("*", "Skeleton3D", true, false)[0]
 	var m: MeshInstance3D = src.find_children("Mesh_0", "MeshInstance3D", true, false)[0]
 	_ok(O.misfit(src, "female") == "" and O.misfit(src, "male") == "", "the uniform: " + O.misfit(src, "female"))
-	_ok(O._skin(m.skin, own, sk) == m.skin, "a skin on the pilots' own bones is made anew")
 	var calf := own.find_bone("calf_l")
 	var knee := own.add_bone("knee_helper")
 	own.set_bone_parent(knee, calf)
@@ -180,6 +180,38 @@ func _bones() -> void:
 		_ok(O.misfit(src, "female").contains("\"Mesh_0\""), "a mesh without its %s: %s" % [part, O.misfit(src, "female")])
 		m.set(part, had)
 	src.free()
+
+
+## A glove's fingers stay on the hand: with the pilot at rest, all of a base body is where it was made, on every model.
+func _gloves() -> void:
+	for t in [["female", "apose_web_rigged.glb"], ["male", "male_casual_rigged.glb"], ["female", "female_uniform_rigged.glb"], ["male", "male_uniform_rigged.glb"]]:
+		var src: Node = (load(DIR + t[1]) as PackedScene).instantiate()
+		var own: Skeleton3D = src.find_children("*", "Skeleton3D", true, false)[0]
+		var m: MeshInstance3D = src.find_children("*", "MeshInstance3D", true, false).filter(func(x): return x.skin != null)[0]
+		for h: String in S4.hairs(t[0] == "male") + ["cap"]:
+			_on({"body": t[0]}, DIR + S4.PREFIX[t[0]].casual + h + ".glb")
+			var off := _off(m.skin, own, _p._sk)
+			_ok(off.is_empty(), "%s on %s: away from where they were made %s" % [t[1], h, off])
+			_ok(h == "cap" or t[1].contains("uniform") or O._skin(m.skin, own, _p._sk) == m.skin, "%s on %s: a skin on the same bones is made anew" % [t[1], h])
+		# (an outfit made with the arms another way: the fingers still go by the hand)
+		var arm := own.find_bone("upperarm_l")
+		own.set_bone_rest(arm, own.get_bone_rest(arm) * Transform3D(Basis(Vector3.RIGHT, 0.5), Vector3.ZERO))
+		var was: Skin = O._skin(m.skin, own, _p._sk)
+		own.set_bone_rest(arm, own.get_bone_rest(arm) * Transform3D(Basis(Vector3.RIGHT, -0.5), Vector3.ZERO))
+		var now: Skin = O._skin(m.skin, own, _p._sk)
+		_ok(range(now.get_bind_count()).all(func(i): return now.get_bind_pose(i).origin.distance_to(was.get_bind_pose(i).origin) < 0.001), "the %s's fingers go by the arm" % t[0])
+		src.free()
+
+
+## The bones of a skin that put what hangs on them elsewhere (by 1 mm) on a pilot at rest than on the model it was made on.
+func _off(skin: Skin, own: Skeleton3D, sk: Skeleton3D) -> Array:
+	var on: Skin = O._skin(skin, own, sk)
+	return range(skin.get_bind_count()).filter(func(i):
+		var bone := own.find_bone(skin.get_bind_name(i))
+		var made := own.get_bone_global_rest(bone) * skin.get_bind_pose(i)
+		var worn := sk.get_bone_global_rest(sk.find_bone(on.get_bind_name(i))) * on.get_bind_pose(i)
+		return [Vector3.ZERO, Vector3(0.1, 0.1, 0.0)].any(func(d): return (made * (own.get_bone_global_rest(bone).origin + d)).distance_to(worn * (own.get_bone_global_rest(bone).origin + d)) > 0.001)
+	).map(func(i): return skin.get_bind_name(i))
 
 
 ## Only a mesh called "skin.." takes the skin tone; the others keep the materials they came with.
