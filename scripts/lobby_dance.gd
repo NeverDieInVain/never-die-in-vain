@@ -17,7 +17,8 @@ const BLEND_OUT := 0.25  # s back into her own clips when it ends
 ## the fast run/sprint" off a Mixamo running animation). Mixamo's Sprint (Asset Packs Purchased/mixamo/Sprint.fbx ->
 ## assets/anim/dance/sprint.json) on the same path as a dance, its own travel dropped (the walker moves her) and played at
 ## the rate that puts her feet down at SPRINT_SPEED (Set4Pilot works it out from her own legs). Chibi.move SPRINT_MOVE marks
-## it, here and on the wire (IsoNet's move: an older game sees a run); nobody else's walk is above SPRINT_AT.
+## it, here and on the wire (IsoNet's move: an older game sees a run); nobody else's walk is above SPRINT_AT. SPRINT_AT and
+## SPRINT_BLEND are the game's own: what counts is data/pilot_motion.json's (Set4Motion).
 const SPRINT := "sprint"
 const SPRINT_SPEED := 4.6  # m/s (16.6 km/h; the old Shift run was 2.7, the walk 1.25)
 const SPRINT_MOVE := 1.3
@@ -25,13 +26,9 @@ const SPRINT_AT := 1.15
 const SPRINT_BLEND := 0.12
 
 
-## How much of the clip's own wander she keeps, and how long it takes to blend in.
+## How much of the clip's own wander she keeps.
 static func travel(c: String) -> float:
 	return 0.0 if c == SPRINT else TRAVEL
-
-
-static func blend(c: String) -> float:
-	return SPRINT_BLEND if c == SPRINT else BLEND
 
 
 ## The clip's own travel, leg lengths a second (DanceClip's "h", start to end): the sprint's stride.

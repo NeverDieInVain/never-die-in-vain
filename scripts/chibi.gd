@@ -102,7 +102,7 @@ var washing := false  # at a basin: hands low and forward under the tap, rubbing
 var dance := ""      # a dance floor move (ChibiDance.MOVES; "" = none), on the beat:
 var dance_beat := 0.0  # the music's beat count (continuous) the move loops on (scripts/dance_floor.gd)
 var dance_clip := ""  # a Mixamo dance on a set 4 pilot (LobbyDance: G in the base), "" none; not while sat or lying
-## (move above LobbyDance.SPRINT_AT: the base's Shift sprint, Mixamo's Sprint on a set 4 pilot)
+## (move above data/pilot_motion.json's Sprint "above": the base's Shift sprint, Mixamo's Sprint on a set 4 pilot)
 var _dw := 0.0
 var _dance_cur := ""
 var _dance_prev := ""
@@ -2698,7 +2698,7 @@ func _head_chad(hm: MB, skin: Color, _officer: bool) -> void:
 # ---------------------------------------------------------------- animation
 func _process(dt: float) -> void:
 	if _s4 != null:  # (a dance or the sprint: Set4Pilot.dance_tick lays it on, after her clips)
-		var d := dance_clip if dance_clip != "" else (LobbyDance.SPRINT if move > LobbyDance.SPRINT_AT and not _s4.ap.has_animation("sprint") else "")
+		var d := dance_clip if dance_clip != "" else (LobbyDance.SPRINT if move > Set4Motion.above("sprint") and not _s4.ap.has_animation("sprint") else "")
 		_s4.dance = d if not (sitting or dangle or legs_out or lying or dead) else ""
 		_s4.drive(move, sitting or dangle or legs_out or lying, talking)
 		_s4.face_tick(dt, talking, dead)

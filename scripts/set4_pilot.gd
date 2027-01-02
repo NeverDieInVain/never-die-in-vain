@@ -37,7 +37,6 @@ const HAIR_SHADER := preload("res://shaders/set4_hair_tint.gdshader")
 const HAIR_CUT_SHADER := preload("res://shaders/set4_hair_tint_cut.gdshader")  # (a mod's hair cards)
 static var _hair_lum := {}  # a hair texture's path -> its texels' mean brightness (linear), for the tint
 const SHEET_SKIN := Color(0.98, 0.77, 0.63)  # the peach Meshy paints the skin (sRGB)
-const WALK_AT := 0.62             # Chibi.move above this jogs (the lounge's walk is ~0.55, its run 1.0)
 ## Seated (the Developer 2026-11-02: "fix seats ... so that they align properly, dont move around when you talk to them,
 ## maybe play a resting upper body idle"): the pack's Sitting_Idle eased towards rest above the hips and slowed, so she
 ## sits still; spoken to, its Sitting_Talking (a little calmer too).
@@ -118,10 +117,14 @@ var _dance_on := ""  # the one on her now
 var _dance_in := 0.0  # s since it (or the one before it) began
 var _dance_from := []  # [bone: [position, rotation]]: the pose it began from
 var _dance_rate := 1.0  # (the clip's speed: the sprint's, her legs' own)
+var _dance_blend := 0.0  # s it takes to blend in, and once it has ended, out
 var _dance_out := -1.0  # s since it ended (blended back into her clips), < 0 not
 var _dance_home := []  # her pose before it began: what the bones her clips never move go back to
 var _dance_free := PackedInt32Array()  # those bones (spine_01, the fingers, ..: a dance left them bent, the Developer
                                        # 2026-12-19 "slight lean" after the sprint)
+var _seen := ""  # what she was doing last frame, and where in it (s): the clip, or the sprint laid over it (Set4Motion's names)
+var _seen_at := 0.0
+var _fade := 0.0  # how long what she did before still shows in her clips (s): held, as they are, while the sprint is laid over them
 var _face: Set4Face = null  # (her model's own blink and mouth shapes; null none: face_tick)
 var _face_read := false
 var _keep_mats: Array[Material] = []  # (her meshes' own materials, held till she's gone: _notification)
@@ -428,12 +431,37 @@ func _iris_mask() -> Texture2D:
 
 ## Each frame from the Chibi: the clip for how it moves (the sprint only where a mod brings one: _own_clip; else the Chibi's).
 func drive(move: float, sitting: bool, talking := false) -> void:
-	var want := ("sitting_talking" if talking else "sitting_idle") if sitting else ("sprint" if move > LobbyDance.SPRINT_AT and ap.has_animation("sprint") else "jog_fwd" if move > WALK_AT else ("walk" if move > 0.05 else ("idle_talking" if talking and smoke == null else "idle")))
-	if clip != "" and not sitting and move <= 0.05:
+	var want := ("sitting_talking" if talking else "sitting_idle") if sitting else ("sprint" if move > Set4Motion.above("sprint") and ap.has_animation("sprint") else "jog_fwd" if move > Set4Motion.above("jog_fwd") else ("walk" if move > Set4Motion.above("walk") else ("idle_talking" if talking and smoke == null else "idle")))
+	if clip != "" and want.begins_with("idle"):
 		want = clip
-	if ap.assigned_animation != want or (want == clip and _clip_new):
+	if _seen == "":  # (the idle she was built with, at the table's speed)
+		_seen = ap.assigned_animation
+		ap.play(_seen, 0.0, Set4Motion.num(Set4Motion.key(_seen), "", "speed"))
+	var goes := ap.assigned_animation != want or (want == clip and _clip_new)
+	var off := _dance_on == LobbyDance.SPRINT and dance != _dance_on  # (the sprint laid over her lets go: her jog was on under it)
+	if goes or off:
 		_clip_new = false
-		ap.play(want, 0.2 if sitting == ap.assigned_animation.begins_with("sitting") else 0.0)  # (in or out of a chair: at once, as she's moved onto or off it)
+		var to := Set4Motion.key(want)
+		var speed := Set4Motion.num(to, Set4Motion.key(_seen), "speed")
+		var out := Set4Motion.num(to, LobbyDance.SPRINT, "blend")
+		if off and _fade > out:  # (nothing under the sprint shows for longer than she takes out of it)
+			ap.play(ap.assigned_animation, 0.0, ap.get_playing_speed())
+			_fade = 0.0
+		if goes:
+			var blend := Set4Motion.num(to, Set4Motion.key(ap.assigned_animation), "blend")
+			if sitting != ap.assigned_animation.begins_with("sitting"):  # (in or out of a chair: at once, as she's moved onto or off it)
+				blend = 0.0
+			elif off:
+				blend = minf(blend, out)
+			elif dance == LobbyDance.SPRINT:  # (the jog under the sprint: the game's own, so that it never shows before the sprint does)
+				blend = Set4Motion.GAME[Set4Motion.ANY]["blend"]
+			ap.play(want, blend, speed)
+			_fade = maxf(_fade, blend) if blend > 0.0 else 0.0
+		elif speed != ap.get_playing_speed():
+			ap.play(want, 0.0, speed)
+		var at := Set4Motion.start(self, to, ap.get_animation(want).length)
+		if at > 0.0:
+			_skip_to(at)
 	var k := 1.0 if sitting else 0.0
 	if k != _sit_k:
 		_sit_k = k
@@ -451,7 +479,25 @@ func face_tick(dt: float, talking: bool, dead: bool) -> void:
 
 
 func _process(dt: float) -> void:
+	if ap.active:
+		_fade -= dt
 	dance_tick(dt)
+	var laid := _dance_on == LobbyDance.SPRINT
+	_seen = LobbyDance.SPRINT if laid else ap.assigned_animation
+	_seen_at = dance_t if laid else (ap.current_animation_position if ap.is_playing() else 0.0)
+
+
+## Her clip at this point of it (s), her pose as it was: a seek in a clip that has just begun poses her in it at once, and the
+## sprint begins and ends from the pose she's in.
+func _skip_to(at: float) -> void:
+	var was := _pose()
+	var on := ap.active
+	ap.active = true  # (off while the sprint is laid over her, and then a seek does nothing)
+	ap.seek(at)
+	ap.active = on
+	for b in was.size():
+		_sk.set_bone_pose_position(b, was[b][0])
+		_sk.set_bone_pose_rotation(b, was[b][1])
 
 
 ## Each frame after the clips (process_priority): a dance or the sprint (LobbyDance; `dance`, set by the Chibi) laid over her,
@@ -461,24 +507,19 @@ func dance_tick(dt: float) -> void:
 		_dance_rig = DanceClip.figure_rig(_sk, _chain(_sk).basis)
 	if dance == "" or _dance_rig.is_empty():
 		if _dance_on != "":
+			_dance_blend = Set4Motion.num(Set4Motion.key(ap.assigned_animation), _dance_on, "blend") if _dance_on == LobbyDance.SPRINT else LobbyDance.BLEND_OUT
 			_dance_on = ""
 			_dance_out = 0.0
 			_dance_from = _pose()
 			for a: AnimationPlayer in [ap, ap_up, ap_grip]:
 				a.active = true
 		elif _dance_out >= 0.0:
-			_dance_out += dt
-			var ko := smoothstep(0.0, LobbyDance.BLEND_OUT, _dance_out)
-			if _dance_home.size() == _sk.get_bone_count():
-				for b in _dance_free:
-					_sk.set_bone_pose_position(b, _dance_home[b][0])
-					_sk.set_bone_pose_rotation(b, _dance_home[b][1])
-			_blend_from(ko)
-			if ko >= 1.0:
-				_dance_out = -1.0
+			_ease_out(dt)
 		return
 	if dance != _dance_on:
 		if _dance_on == "":
+			if _dance_out >= 0.0 and _dance_blend > LobbyDance.BLEND_OUT:  # (again before a mod's longer way out is over: on from the pose it had reached; the game's own starts from her clips')
+				_ease_out(dt)
 			if _dance_out < 0.0:  # (from her own pose, not one still blending back)
 				_dance_home = _pose()
 				_dance_free = _free_bones()
@@ -490,9 +531,14 @@ func dance_tick(dt: float) -> void:
 		_dance_out = -1.0
 		_dance_from = _pose()
 		_dance_rate = 1.0
+		_dance_blend = LobbyDance.BLEND
 		if dance == LobbyDance.SPRINT:  # (her feet down at the walker's speed: her legs, in the world)
 			var legs := LobbyDance.stride(dance) * float(_dance_rig["leg"]) * _sk.global_transform.basis.get_scale().y
 			_dance_rate = clampf(LobbyDance.SPRINT_SPEED / legs, 0.5, 2.0) if legs > 0.0 else 1.0
+			var from := Set4Motion.key(_seen)
+			_dance_rate *= Set4Motion.num(dance, from, "speed")
+			_dance_blend = Set4Motion.num(dance, from, "blend")
+			dance_t = Set4Motion.start(self, dance, DanceClip.length(dance))
 	dance_t += dt * _dance_rate
 	_dance_in += dt
 	var s := DanceClip.sample(dance, dance_t)
@@ -501,7 +547,20 @@ func dance_tick(dt: float) -> void:
 	var tr := LobbyDance.travel(dance)
 	s["h"] = (s["h"] as Vector3) * Vector3(tr, 1.0, tr)
 	DanceClip.apply_figure(_sk, _dance_rig, s)
-	_blend_from(smoothstep(0.0, LobbyDance.blend(dance), _dance_in))
+	_blend_from(smoothstep(0.0, _dance_blend, _dance_in))
+
+
+## A frame of the way back into her clips, from the pose a dance left her in.
+func _ease_out(dt: float) -> void:
+	_dance_out += dt
+	var ko := smoothstep(0.0, _dance_blend, _dance_out)
+	if _dance_home.size() == _sk.get_bone_count():
+		for b in _dance_free:
+			_sk.set_bone_pose_position(b, _dance_home[b][0])
+			_sk.set_bone_pose_rotation(b, _dance_home[b][1])
+	_blend_from(ko)
+	if ko >= 1.0:
+		_dance_out = -1.0
 
 
 ## The bones no clip of hers keys (her players' every animation): a dance moves them, nothing else puts them back.
@@ -651,6 +710,13 @@ func own_grip(n: String) -> String:
 		if not p.has_animation_library("x"):
 			p.add_animation_library("x", lib)
 	return "x/" + key
+
+
+## Whether a pack has a clip that plays over the whole of her, by pack_clip's name for it, any case.
+static func has_clip(n: String) -> bool:
+	var lib := "ual2/" if n.to_lower().begins_with("ual2/") else ""
+	var sap: AnimationPlayer = _source(LIB2 if lib != "" else WALK_LIB)[0]
+	return sap != null and Array(sap.get_animation_list()).any(func(c): return String(c).get_file().to_lower() == n.to_lower().trim_prefix(lib))
 
 
 static func _source(file: String) -> Array:

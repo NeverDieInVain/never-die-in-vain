@@ -266,6 +266,10 @@ to change a look everywhere (every hairstyle of the female casual outfit, say) r
     clips come out with the head down, and its fingers are left out (a pilot's hand is a mitten). Export with the armature
     named "Armature" and a mesh skinned to it: with no mesh Godot imports no skeleton, and the game leaves the file out (it
     says so in the log). A player's own character (ADD A CHARACTER, a .vrm or .glb) keeps the game's clips.
+    How she goes from one clip to the next (the blend's length, where the new clip starts, its speed, when she walks, jogs or
+    sprints) is in data/pilot_motion.json: patch it (5a; docs/MODDING.md, "Pilot motion"). This gives a longer blend into the
+    walk, and keeps the legs in step when she comes out of a jog:
+      {"clips": {"Walk": {"blend": 0.35, "from": {"Jog_Fwd": {"start": "step"}}}}}
     The other packs work the same way (_Female.glb / _Male.glb):
       assets/quaternius/ual2/UAL2         Idle_FoldArms, Idle_Rail, Idle_Rail_Call, Idle_TalkingPhone, OverhandThrow
       assets/quaternius/hand/UAL_Hand     Hold_R (a cup or can held), Sip_R_f (the women's sip), Sip_R_m (the men's)
@@ -991,7 +995,7 @@ FOLDER). The game reads the folder each time a list opens, so there's no restart
     sounds, pilots and TSF models aren't compared: each player sees their own. A few data files are left out:
     data/player_callsigns.json (the enlist screen's callsign list), data/controls_card.json (the F1 card's words),
     data/mission_builder_manual.txt, data/research/, and the cosmetic ones (data/wardrobe.json, data/prop_holds.json,
-    data/hairstyles.json: what you wear or hold; others only get the item's id). Every other one must match, even one that only changes your own screens or radio.
+    data/hairstyles.json: what you wear or hold; others only get the item's id; data/pilot_motion.json). Every other one must match, even one that only changes your own screens or radio.
   * Two mods with the same file: only the one lower in the MODS list is used, and MODS says FILE CLASH. Start the ids of
     your new items with your mod's id (mymod_rifle), so yours never land on another mod's. Patches (5a) never clash.
   * Bug reports and crash reports list the mods you had on. If something breaks, try with the mods off first
