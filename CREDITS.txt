@@ -32,6 +32,8 @@ Xinba: tech tree mod (TSFs, weapons, research board, lighting)
 
 Sound effects: moistbobo
 
+Cockpit performance: ebolite
+
 Animations and props: Quaternius
   https://quaternius.com
 
