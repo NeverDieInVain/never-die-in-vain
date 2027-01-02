@@ -93,6 +93,26 @@ static func _ghost(alpha: float, alb: String = "", nrm: String = "", vcol := fal
 	return m
 
 
+## The room's shell in the retinal view: the faded material's own look, but what's past ROOM_FAR (nothing to see, and most of the
+## screen) is dropped before it's lit. Lit for nothing it was 3.2 ms of GPU a frame (RTX 3050 Ti laptop, 1080p), the HUD 0.1.
+const LINER := """
+shader_type spatial;
+render_mode blend_mix, depth_draw_always, cull_back, diffuse_burley, specular_schlick_ggx;
+uniform float alpha = 0.2;
+uniform float near = 0.7;
+uniform float far = 1.3;
+void fragment() {
+	float d = length(VERTEX);
+	if (d >= far) {
+		discard;
+	}
+	ALBEDO = COLOR.rgb;
+	ROUGHNESS = 0.59;
+	ALPHA = alpha * (1.0 - smoothstep(near, far, d));
+}
+"""
+
+
 ## The faded materials: [material, its alpha in the retinal view, a room one (its distance fade too)].
 static func _keep(ck: Cockpit, m: StandardMaterial3D, a: float, room: bool) -> StandardMaterial3D:
 	ck.lore_mats.append([m, a, room])
@@ -120,6 +140,8 @@ static func fade(ck: Cockpit, k: float) -> void:
 	if ck.body:
 		for gm: ShaderMaterial in ck.ghost_mats:
 			gm.set_shader_parameter(&"k", k)
+	if not ck.lore_liner.is_empty():
+		(ck.lore_liner[0] as MeshInstance3D).material_override = ck.lore_liner[2 if k >= 0.999 else 1]
 	for e: Array in ck.lore_mats:
 		var m: StandardMaterial3D = e[0]
 		var a := lerpf(1.0, 0.0 if gone else float(e[1]), k)
@@ -162,6 +184,14 @@ static func build(ck: Cockpit) -> void:
 			var room_part := kind in ["liner", "glow"]
 			mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALWAYS
 			_keep(ck, mat, ROOM_A * 2.0 if room_part else SEAT_A, room_part)
+		var thin := ShaderMaterial.new()
+		thin.shader = Shader.new()
+		thin.shader.code = LINER
+		thin.set_shader_parameter(&"alpha", ROOM_A * 2.0)
+		thin.set_shader_parameter(&"near", ROOM_NEAR)
+		thin.set_shader_parameter(&"far", ROOM_FAR)
+		thin.get_rid()  # (built with the load, as _keep's spares)
+		ck.lore_liner = [rig.mesh["liner"], rig.materials["liner"], thin]
 		for mi: MeshInstance3D in rig.pilot.find_children("*", "MeshInstance3D", true, false):
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			if not mi.visible:
