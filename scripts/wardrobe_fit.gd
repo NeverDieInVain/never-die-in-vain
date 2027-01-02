@@ -29,7 +29,7 @@ static func made_for(item: Dictionary) -> String:
 static func how_worn(item: Dictionary) -> String:
 	if not item.get("slot") in Set4Pilot.OUTFIT.COVERS:
 		return ""
-	var open: Dictionary = item.get("under_jacket", item.models if item.jackets else {})
+	var open: Dictionary = item.under_jacket if item.slot == "hardsuit" else item.models if item.jackets else {}
 	var closed: Array = item.models.keys().filter(func(body): return not open.has(body))
 	return ("Replaces the casual clothes. " if item.slot == "outfit" else "Shows under a skirt or shorts. " if item.slot == "legwear" else "Replaces the hardsuit, in missions too. " if item.slot == "hardsuit" else "") + ("" if closed.is_empty() else "No jacket over it. " if closed.size() == item.models.size() else "No jacket over the %s's. " % ("woman" if closed[0] == "female" else "man"))
 

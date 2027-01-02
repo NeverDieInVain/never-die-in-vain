@@ -369,6 +369,12 @@ func _suits() -> void:
 			_ok(Comms.model_for(look) == ("" if over else path), "the comms of %s with a jacket: %s" % [t[0], Comms.model_for(look)])
 			_on(look, path)
 			_ok(sizes.call(_meshes()) == sizes.call(_meshes_in(t[1][body])) and (_p._sk.get_node_or_null("jacket_mesh") != null) == over, "%s under a jacket, %s: %s" % [t[0], body, _outfit()])
+	# (a mod's jacket cut for the full suit: that stays on, as the game's own does)
+	_add({"id": "t_over", "name": "Z", "slot": "jacket", "tier": "starter", "cuts": {"hsd_": JACKET}})
+	for t in [["t_suit", MODELS.female, true], ["t_open", MODELS.female, true], ["t_wide", MODELS.female, false]]:
+		var look := {"body": "female", "cos": {"hardsuit": t[0], "jacket": "t_over"}}
+		_on(look, S4.path_for(look, "hardsuit"))
+		_ok(_p._path.get_file().begins_with("hsd_") and sizes.call(_meshes()) == sizes.call(_meshes_in(t[1])) and (_p._sk.get_node_or_null("jacket_mesh") != null) == t[2], "%s under a jacket for the full suit: %s %s" % [t[0], _p._path, _outfit()])
 	# in a mission and on the comms, where it's made on a worker: its skin has the pilot's tone too
 	var hers := {"body": "female", "set4_hair": "bob", "skin": 3, "cos": {"hardsuit": "t_bare", "jacket": "jacket_varsity"}}
 	var Figure = load("res://scripts/set4_figure.gd")
@@ -555,6 +561,9 @@ func _entries() -> void:
 			Cos._items["w_suit"] = suit
 			_on({"body": "female", "cos": {"hardsuit": "w_suit", "jacket": "jacket_varsity"}}, DIR + "msf_bob.glb")
 			_ok(_outfit().size() == 2, "a hardsuit with %s = %s isn't on" % [k, v])
+		for slot in ["outfit", "bottom"]:  # (and on clothes, which have no such field)
+			var it: Dictionary = GOOD.merged({"slot": slot, "under_jacket": v}, true).duplicate(true)
+			_ok(Cos._usable(it) and not S4.FIT.how_worn(it).contains("jacket"), "the %s with under_jacket = %s in the shop: %s" % [slot, v, S4.FIT.how_worn(it)])
 	Cos._items.erase("w_suit")
 	for t in [[["female", "male"], ["female"]], [["male"], []]]:  # (a slimmer suit for a body that has no other)
 		var suit: Dictionary = GOOD.merged({"slot": "hardsuit", "models": {"female": MODELS.female}, "under_jacket": {}}, true).duplicate(true)
