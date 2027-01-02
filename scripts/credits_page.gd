@@ -93,7 +93,7 @@ func run_test(dir: String) -> void:
 	await get_tree().create_timer(2.0).timeout
 	_shot(dir, "credits_top")
 	var shown := text.get_parsed_text()
-	for n in ["EXcaliburK117", "Giovanni Rossi", "moistbobo", "Kiyodio", "Kaco Kamen", "Nemo", "Richard the Rat", "CHECK OUT OTHER PROJECTS", "Dead in 8 Minutes", "God Engine", "TSF Forefront", "Godot Engine"]:
+	for n in ["EXcaliburK117", "Giovanni Rossi", "moistbobo", "ebolite", "Kiyodio", "Kaco Kamen", "Nemo", "Richard the Rat", "CHECK OUT OTHER PROJECTS", "Dead in 8 Minutes", "God Engine", "TSF Forefront", "Godot Engine"]:
 		if not shown.contains(n):
 			fails.append("%s isn't on the page" % n)
 	if shown.contains("[url") or shown.contains("[color"):

@@ -30,6 +30,8 @@ Changes
 - Less stutter with big herds about, most of all at HIVE BEACH. The BETA's detail used to be
   reset for the whole field in one go, several times a second, as a herd came up. Fighting
   from inside HIVE BEACH's cavern costs the CPU less too.
+- The LORE cockpit is lighter on the graphics card. Parts of the interior that had faded out of
+  sight were still being lit. By ebolite.
 
 Fixes
 - The game uses far less video memory. On DIRECTX 12, THE SEAWALL takes about 1 GB less. The
