@@ -121,8 +121,14 @@ func _jackets() -> void:
 func _holds() -> void:
 	var Hold = load("res://scripts/set4_hold.gd")
 	var frames := []
-	for cos in [{}, {"outfit": "t_all"}]:
-		_on({"body": "female", "cos": cos}, DIR + "master_bob.glb")
+	for t in [[{}, ""], [{"outfit": "t_all"}, ""], [{}, "skin_body"], [{}, "outfit_body"]]:  # (the last two: a player's own character with such a mesh)
+		_on({"body": "female", "cos": t[0]}, DIR + "master_bob.glb")
+		if t[1] != "":
+			var own: MeshInstance3D = _p.model.find_children("*", "MeshInstance3D", true, false).filter(func(m): return m.skin != null and not m.name.begins_with("hair"))[0]
+			own.name = t[1]
+			_p.set_skin(Tones[3])
+			var mat := own.get_active_material(0) as ShaderMaterial
+			_ok(mat != null and mat.get_shader_parameter("skin") == Tones[3], "the skin tone on a pilot's own mesh \"%s\"" % t[1])
 		var h = Hold.new()
 		h._p = _p
 		Hold._frames.clear()
@@ -130,7 +136,7 @@ func _holds() -> void:
 		frames.append(h._hf)
 		h.free()
 	Hold._frames.clear()
-	_ok(frames[0] == frames[1], "the hand with an outfit %s, without %s" % [frames[1], frames[0]])
+	_ok(frames.all(func(f): return f == frames[0]), "the hand without an outfit, with one, and of a mesh called skin and outfit: %s" % [frames])
 
 
 ## Bones of other names, and a model that can't be worn.
@@ -192,6 +198,7 @@ func _skins() -> void:
 		_ok(mat != null and mat.shader == S4.SKIN_SHADER and mat.get_shader_parameter("skin") == Tones[3] if m.name.begins_with("skin_") else mat == null, "the skin tone on %s" % m.name)
 	var hand := MeshInstance3D.new()
 	hand.name = "skin_plain"
+	hand.set_meta("worn", true)
 	hand.mesh = BoxMesh.new()
 	hand.mesh.material = StandardMaterial3D.new()
 	hand.mesh.material.albedo_color = S4.SHEET_SKIN

@@ -291,7 +291,7 @@ static func _eye_part(mi: MeshInstance3D, s: int, pre: Array = ["eye", "iris"]) 
 func set_skin(tone: Color, on: MeshInstance3D = null) -> void:
 	for m in model.find_children("*", "MeshInstance3D", true, false) if on == null else [on]:
 		var mi := m as MeshInstance3D
-		if mi.name.begins_with("outfit") or mi.name.begins_with("hair") or mi.name.begins_with("jacket") or String(mi.name).to_lower().begins_with("suit"):  # ("suit*": Codex's palette-textured hardsuit, no skin on it, 2026-12-15)
+		if mi.has_meta("worn") and mi.name.begins_with("outfit") or mi.name.begins_with("hair") or mi.name.begins_with("jacket") or String(mi.name).to_lower().begins_with("suit"):  # ("suit*": Codex's palette-textured hardsuit, no skin on it, 2026-12-15)
 			continue
 		for s in mi.mesh.get_surface_count():
 			if _eye_part(mi, s):
@@ -300,7 +300,7 @@ func set_skin(tone: Color, on: MeshInstance3D = null) -> void:
 			var sm := cur as ShaderMaterial
 			if sm == null or sm.shader != SKIN_SHADER:
 				var bm := cur as BaseMaterial3D
-				if bm == null or bm.albedo_texture == null and not mi.name.begins_with("skin"):
+				if bm == null or bm.albedo_texture == null and not mi.has_meta("worn"):
 					continue
 				var tex := bm.albedo_texture
 				if tex == null:  # (an outfit's skin in one plain colour)

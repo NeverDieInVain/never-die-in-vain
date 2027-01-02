@@ -35,6 +35,7 @@ static func wear(p: Set4Pilot, look: Dictionary) -> Dictionary:
 	for m: MeshInstance3D in src.find_children("*", "MeshInstance3D", true, false):
 		var mi := MeshInstance3D.new()
 		mi.name = "%s_%d" % ["skin" if m.name.to_lower().begins_with("skin") else "outfit", p._sk.get_child_count()]
+		mi.set_meta("worn", true)  # (a player's own character can have a mesh called "skin" or "outfit" too)
 		mi.mesh = m.mesh
 		mi.skin = _skin(m.skin, m.get_node(m.skeleton), p._sk)
 		p._sk.add_child(mi)
