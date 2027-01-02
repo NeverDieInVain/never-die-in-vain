@@ -8,6 +8,7 @@ const TsfPaint := preload("res://scripts/tsf_paint.gd")
 ##   --decal-late=<mode>   10 s in, OTHER PLAYERS' DECALS set to this, and then they must arrive
 ##   --decal-fly           then a sortie together: the other's machine must fly with its decals, and nothing more is sent
 ##   --decal-wing          the host puts two liveries on its AI wingmates (WingLiveries), one with another image of its own: the guest sees the same
+##   --decal-wing-tsf=<id>  ... those wingmates picked to fly this research-tree TSF (--xinba=on), the liveries made on it
 ##   --decal-tsf=<id>      fly this machine (a custom TSF's id, its mod loaded with --mods)
 ##   --decal-without       this side hasn't got the other's custom TSF: it must show as its base machine in plain markings, its image never asked for
 ##   --decal-abuse         a guest that breaks the rules: the host must refuse it all
@@ -17,6 +18,7 @@ var role := ""
 var want := "get"
 var late := ""
 var abuse := false
+var wing_tsf := ""
 var fails := 0
 
 
@@ -29,6 +31,8 @@ func _ready() -> void:
 			want = a.get_slice("=", 1)
 		elif a.begins_with("--decal-late="):
 			late = a.get_slice("=", 1)
+		elif a.begins_with("--decal-wing-tsf="):
+			wing_tsf = a.get_slice("=", 1)
 		elif a == "--decal-abuse":
 			abuse = true
 	_run.call_deferred()
@@ -191,19 +195,37 @@ func _wing() -> void:
 		DecalImages._mine[id] = img
 		var crew: Array = PilotGen.WingLiveries.crew()
 		var saved := PilotGen.WingLiveries.SavedLiveries
-		saved.keep("ONE", {"main": "#c02a8a", "lights": "cyan", "pattern": "digital", "marks": {"f4": [{"d": "c:" + id, "p": "padl", "at": [-0.4, 0.35, 0.9], "n": [0, 0.15, 0.98], "r": 0.0, "s": 0.8}]},
-			"paint": {"f4": _coat("wing")}, "palette": ["#ff0001", "#00ff02", "#0000f3", "#f0f0f0", "#010203"]})
-		saved.keep("TWO", {"main": "#e8c020", "lights": "green", "pattern": "stripes", "marks": {"f4": []}})
+		var on := wing_tsf if wing_tsf != "" else "f4"
+		if wing_tsf != "":
+			_pick(crew)
+		saved.keep("ONE", {"main": "#c02a8a", "lights": "cyan", "pattern": "digital", "marks": {on: [{"d": "c:" + id, "p": "padl", "at": [-0.4, 0.35, 0.9], "n": [0, 0.15, 0.98], "r": 0.0, "s": 0.8}]},
+			"paint": {on: _coat("wing")}, "palette": ["#ff0001", "#00ff02", "#0000f3", "#f0f0f0", "#010203"]})
+		saved.keep("TWO", {"main": "#e8c020", "lights": "green", "pattern": "stripes", "marks": {on: []}})
 		_ok("the wing painted", PilotGen.WingLiveries.give([crew[0]["id"], crew[2]["id"]], "ONE") == "" and PilotGen.WingLiveries.give([crew[1]["id"]], "TWO") == "")
 		return
 	_ok("the wing's image arrives", await _until(func(): return DecalImages.has_net(id), 40.0))
 	_ok("a guest can't paint the host's wing", PilotGen.WingLiveries.give(["x"], "") != "")
 
 
+## (host) The whole wing in wing_tsf, as WingFit's dialog keeps it, without its file.
+func _pick(crew: Array) -> void:
+	for tid: String in Research.tree_ids():
+		for nd: String in Research.trees[tid]["nodes"]:
+			Pilots.grant_unlock("tech:" + nd, "test")
+	var x := get_node("/root/Xinba/XinbaResearch")
+	x.account.sync_native()
+	var wf := x.get_node("WingFit")
+	for m: Dictionary in crew:
+		wf.choices[wf._key(String(m["id"]))] = {"frame": wing_tsf, "gun": "type87v3", "rack": "t87"}
+
+
 func _wing_flown() -> void:
 	var ai := get_tree().root.find_children("*", "MechModel", true, false).filter(func(m): return m.number in PilotGen.AI_SLOTS and m.livery.has("given"))
 	ai.sort_custom(func(a, b): return a.number < b.number)
 	_ok("the AI wing flies in the host's liveries", ai.size() == 2, str(ai.size()))
+	if wing_tsf != "":
+		_ok("... on the TSF picked, one with the custom image on it", ai.all(func(m): return m.style_id() == wing_tsf) and ai.any(func(m): return m.style_state["decal_mis"].size() == 1 \
+			and TsfDecals.images_in(m.livery, wing_tsf).all(func(h): return DecalImages.mine(h) != null or DecalImages.has_net(h))), str(ai.map(func(m): return [m.style_id(), m.style_state["decal_mis"].size()])))
 	for m in ai:
 		print("DECAL WING %02d %s %s %s, %d decal meshes, %d parts painted" % [m.number, m.style, m.livery["lights"], Livery.pack(m.livery).md5_text(), m.style_state["decal_mis"].size(),
 			(m.style_state["v3_parts"] as Dictionary).values().filter(func(k): return k.has_meta("paint")).size()])

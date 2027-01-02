@@ -2,6 +2,8 @@ extends Node
 ## The wingmates' paint (scripts/wing_liveries.gd): kept, loaded, deleted, taken off, picked in the hangar, worn in a sortie.
 ##   godot --headless --path . res://tools/wing_liveries/test.tscn -- --wing-liveries [--only=data,ui,fly] [--wl-shots=<folder>] [--wl-plain]
 ## --wl-shots needs a window (--resolution 1280x720). --wl-plain: the sortie with nobody painted (the memory figures' other half).
+## --only=tree --xinba=on: a wingmate on a research-tree TSF, picked in WingFit's own dialog. It writes that mod's file, so it only runs
+## with APPDATA set to a folder with "wing_tree" in its name.
 ## Test saves only. In co-op: tools/decals/net_test.sh wing. Prints "WINGLIV PASS / FAIL: ..." and "WINGLIV: PASS" last.
 const WL := preload("res://scripts/wing_liveries.gd")
 const SL := preload("res://scripts/saved_liveries.gd")
@@ -63,6 +65,8 @@ func _run(only: PackedStringArray) -> void:
 		await _mem()
 	if "fly" in only:
 		await _fly()
+	if "tree" in only:
+		await _tree()
 	print("WINGLIV: %s" % ("PASS" if fails == 0 else "FAIL (%d)" % fails))
 	get_tree().quit(0 if fails == 0 else 1)
 
@@ -216,19 +220,8 @@ func _mem() -> void:
 	vp.queue_free()
 
 
-func _fly() -> void:
-	var plain := "--wl-plain" in OS.get_cmdline_user_args()
-	Game.mission_id = "hunt_laser_v2"
-	var who := PilotGen.assign(PilotGen.ai_slots())
-	print("WINGLIV wing: %s" % str(who.keys().map(func(s): return [s, PilotGen.shown_callsign(who[s])])))
-	(who[2] as Dictionary)["class"] = "VETERAN"
-	who = PilotGen.assign(PilotGen.ai_slots())
-	var alt: int = who.keys().filter(func(s): return PilotRanks.of(who[s]) == "VETERAN")[0]
-	_ok("one of them in an F-15", PilotGen.set_tsf(String(who[alt]["id"]), "f15") == "")
-	var rest: Array = who.keys().filter(func(s): return s != alt)
-	if not plain:
-		WL.give([String(who[rest[0]]["id"])], "PINK")
-		WL.give([String(who[alt]["id"])], "WASP")
+## The mission, up: AI slot -> its wingman.
+func _launch() -> Dictionary:
 	get_tree().root.add_child.call_deferred(Node.new())
 	reparent.call_deferred(get_tree().root)
 	await get_tree().process_frame
@@ -244,6 +237,97 @@ func _fly() -> void:
 	for w in Game.wing:
 		if int(w.slot) in PilotGen.AI_SLOTS:  # (the other flight's too, 21 on)
 			by[int(w.slot)] = w
+	return by
+
+
+## A wingmate the research tree's own dialog put in a Type-00A.
+func _tree() -> void:
+	if not OS.get_user_data_dir().contains("wing_tree"):
+		_ok("a user folder of its own", false, OS.get_user_data_dir())
+		return
+	for tid: String in Research.tree_ids():
+		for nd: String in Research.trees[tid]["nodes"]:
+			Pilots.grant_unlock("tech:" + nd, "test")
+	var x := get_node("/root/Xinba/XinbaResearch")
+	x.account.sync_native()
+	Game.mission_id = "hunt_laser_v2"
+	var who := PilotGen.assign(PilotGen.ai_slots())
+	var slot: int = who.keys()[0]
+	var id := String(who[slot]["id"])
+	var at := {"p": "shinl", "k": "lt", "z": "part", "c": 4, "at": [0, 0, 0]}
+	SL.keep("TAKE", {"main": "#c02a8a", "marks": {"type00a": [mark("c:" + img_id, "padl", -1.0), mark("frog", "padr", 1.0)]}, "paint": {"type00a": [at]}})
+	SL.keep("BOTH", {"main": "#c02a8a", "marks": {"f4": [mark("skull", "padl", -1.0)], "type00a": [mark("frog", "padr", 1.0)]}})
+	var many := {}  # (more machines than a wingmate keeps: theirs is the last)
+	for i in WL.MACHINES + 3:
+		many["tsf%d" % i] = [mark("skull", "padl", -1.0)]
+	many["type00a"] = [mark("frog", "padr", 1.0)]
+	SL.keep("MANY", {"main": "#c02a8a", "marks": many})
+	_ok("given before the TSF is picked", WL.give([id], "MANY") == "")
+	await _pick_tsf(x.get_node("WingFit"), id, slot, "type00a")
+	_ok("the TSF picked after: its decals are theirs", WL.look_of(PilotGen.by_id(id)).get("marks", {}).has("type00a"))
+	_ok("no more machines than they keep", (PilotGen.by_id(id)[WL.KEY]["marks"] as Array).size() <= WL.MACHINES)
+	var ed := LoadoutEditor.new(Livery.normalize({}), 4)
+	ed.tab = "paint"
+	add_child(ed)
+	for i in 8:
+		await get_tree().process_frame
+	for row: Array in [["PINK", true], ["WASP", true], ["MANY", false], ["BOTH", false], ["TAKE", false]]:
+		var ob := ed.find_child("Wing_" + id, true, false) as OptionButton
+		var k := range(ob.item_count).filter(func(i): return ob.get_item_text(i) == row[0])
+		ob.select(k[0])
+		ob.item_selected.emit(k[0])
+		var note := String(ed._note)
+		_ok("%s: COLOURS ONLY %s" % [row[0], "said" if row[1] else "not said"], note.contains("COLOURS ONLY") == row[1] and note.contains("PAINTED"), note)
+		for i in 3:
+			await get_tree().process_frame
+		ob = ed.find_child("Wing_" + id, true, false) as OptionButton
+		_ok("%s: shown as the one picked" % row[0], ob.selected == k[0] and ob.item_count == 1 + SL.all().size())
+	if shots != "":  # (the last one picked, its note still up)
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(shots.path_join("tree_note.png"))
+	ed.queue_free()
+	var by := await _launch()
+	var w = by.get(slot)
+	_ok("flown in the Type-00A", w != null and w.model.style_id() == "type00a")
+	if w == null:
+		return
+	_ok("... with both its decals", w.model.style_state["decal_mis"].size() == 2, "%d meshes" % w.model.style_state["decal_mis"].size())
+	_ok("... and its painted part", (w.model.style_state["v3_parts"] as Dictionary).values().any(func(p): return p.has_meta("paint")))
+	if shots != "":
+		await _squad(by)
+
+
+## WingFit's dialog as the player uses it: opened, a TSF selected, Apply.
+func _pick_tsf(wf: Node, id: String, slot: int, tsf: String) -> void:
+	var b := Button.new()
+	add_child(b)
+	wf._open(weakref(b), id, slot)
+	await get_tree().process_frame
+	var frames := wf.dialog.find_children("*", "OptionButton", true, false)[0] as OptionButton
+	for i in frames.item_count:
+		if frames.get_item_metadata(i) == tsf:
+			frames.select(i)
+			frames.item_selected.emit(i)
+	wf.dialog.get_ok_button().pressed.emit()
+	await get_tree().process_frame
+	_ok("picked in the dialog", String(wf._saved(PilotGen.by_id(id)).frame) == tsf)
+	b.queue_free()
+
+
+func _fly() -> void:
+	var plain := "--wl-plain" in OS.get_cmdline_user_args()
+	Game.mission_id = "hunt_laser_v2"
+	var who := PilotGen.assign(PilotGen.ai_slots())
+	print("WINGLIV wing: %s" % str(who.keys().map(func(s): return [s, PilotGen.shown_callsign(who[s])])))
+	(who[2] as Dictionary)["class"] = "VETERAN"
+	who = PilotGen.assign(PilotGen.ai_slots())
+	var alt: int = who.keys().filter(func(s): return PilotRanks.of(who[s]) == "VETERAN")[0]
+	_ok("one of them in an F-15", PilotGen.set_tsf(String(who[alt]["id"]), "f15") == "")
+	var rest: Array = who.keys().filter(func(s): return s != alt)
+	if not plain:
+		WL.give([String(who[rest[0]]["id"])], "PINK")
+		WL.give([String(who[alt]["id"])], "WASP")
+	var by := await _launch()
 	_ok("the wing is up", by.size() == 3, str(by.keys()))
 	print("WINGLIV memory: static %.1f MB, video %.1f MB, textures %.1f MB, objects %d" % [Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
 		Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0, Performance.get_monitor(Performance.OBJECT_COUNT)])
