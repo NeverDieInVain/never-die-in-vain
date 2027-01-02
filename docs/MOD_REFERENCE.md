@@ -1,6 +1,6 @@
 # NEVER DIE IN VAIN: mod reference
 
-Every file a mod can add, replace or patch, and every key the game reads in it, read from the game's code (game version 0.7.10, 113 files, 10203 keys).
+Every file a mod can add, replace or patch, and every key the game reads in it, read from the game's code (game version 0.7.10, 114 files, 10216 keys).
 The guides are [MODDING.md](MODDING.md) and the modding kit's README.txt: start there. This is the full list.
 
 Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference.py --write-md`. Don't edit it by hand: change the JSON, then run that. The full key tables of the 12 largest files are in [MOD_REFERENCE_LARGE.md](MOD_REFERENCE_LARGE.md).
@@ -121,6 +121,7 @@ Made from `tools/modkit/mod_reference.json` by `python tools/check_mod_reference
 | `data/romance.json` | content | yes | yes | 66 | [Romance: Zero wing's lines and the rules](#romance) |
 | `data/romance_gen.json` | content | yes | yes | 31 | [Romance: generated pilots](#romance-gen) |
 | `data/terminal_lore.json` | content | yes | yes | 48 | [TSF-NET terminal documents](#terminal-lore) |
+| `data/pilot_motion.json` | mod | yes | no | 13 | [Pilot motion: from one clip to the next](#lobby-pilot-motion) |
 | `data/prop_holds.json` | tool | yes | no | 15 | [Prop holds (a pilot's hand props)](#lobby-prop-holds) |
 | `data/bedroom_catalog.json` | content | yes | yes | 64 | [Bedroom catalogue (COMMISSARY furniture and posters)](#lobby-bedroom-catalog) |
 | `data/beta_bash.json` | content | yes | yes | 35 | [BETA-BASH cards](#lobby-beta-bash) |
@@ -5779,6 +5780,60 @@ Example:
 | `entries[].before.illus.fit` | `string` | `"cover"` | one of `cover`, `contain` | As illus.fit. |
 
 ## Lobby and wardrobe
+
+<a id="lobby-pilot-motion"></a>
+
+### Pilot motion: from one clip to the next: `data/pilot_motion.json`
+
+- **Path:** `data/pilot_motion.json`
+- **Status:** mod
+- **Patchable:** yes
+- **Multiplayer key:** no (Mods.LOCAL_ONLY)
+- **New files:** no
+- **Read by:** `scripts/set4_motion.gd:_load`
+- **Docs:** `docs/MODDING.md#pilot-motion`, `tools/modkit/README.txt 4b`
+
+How a pilot in the base goes from one clip to the next: how long the blend is, where the new clip starts, how fast it plays, and the speeds she walks, jogs and sprints above.
+
+Notes:
+
+- Read once, through Mods.read_json: whole-file mods and patch files both work, and what a file leaves out is the game's.
+- A value out of range goes to the nearest; one of the wrong kind, an unknown key or a clip no pack has is left out. Each is named on the MODS page.
+- Only changes how this machine draws the pilots, and is in Mods.LOCAL_ONLY: the mod still joins an unmodded host.
+- The base only: the pilots on foot in a mission have their own.
+
+Example:
+
+```json
+{
+  "clips": {
+    "Walk": {
+      "blend": 0.35,
+      "from": {
+        "Jog_Fwd": {
+          "start": "step"
+        }
+      }
+    }
+  }
+}
+```
+
+| Key | Type | Default | Range | Meaning |
+|---|---|---|---|---|
+| `about` | `string` | - | - | Not read by the game (a note). |
+| `_<comment>` | `any` | - | - | A comment: not read. |
+| `clips` | `object` | - | - | By the clip she goes to. |
+| `clips.<clip>` | `object` | - | - | A clip by its name in the pack, written as here: Idle, Idle_Talking, Walk, Jog_Fwd, Sprint (Shift), Sitting_Idle, Sitting_Talking, or one a routine plays (Interact, ual2/Idle_FoldArms). "*": every clip. The nearest row that has a value gives it: the clip's "from", the clip, "*"'s "from", "*". |
+| `clips.<clip>.blend` | `number` | `0.2` | 0 to 3 | s the old clip takes to go over into the new one. Into and out of a chair is always at once. |
+| `clips.<clip>.start` | `number` or `string` | `0` | 0 to 1 | Where the new clip starts, as a part of it (0: its first frame); or "step", for Walk, Jog_Fwd and Sprint: at the point of the step she's in, so the legs go on from where they were (from any other clip: the first frame). |
+| `clips.<clip>.speed` | `number` | `1` | 0.1 to 4 | How fast the clip plays (1: as made). The pilot crosses the room at the same speed. |
+| `clips.<clip>.above` | `number` | - | 0 to 5 | Walk, Jog_Fwd and Sprint only: she does it above this speed (the game's: 0.05, 0.62, 1.15). Standing is 0, a walk 0.55, a run 1, Shift 1.3. |
+| `clips.<clip>.from` | `object` | - | - | The same values for one clip she comes from, by its name. |
+| `clips.<clip>.from.<clip>` | `object` | - | - | One pair: blend, start and speed. |
+| `clips.<clip>.from.<clip>.blend` | `number` | - | 0 to 3 | As `clips.<clip>.blend`, for this pair. |
+| `clips.<clip>.from.<clip>.start` | `number` or `string` | - | 0 to 1 | As `clips.<clip>.start`, for this pair. |
+| `clips.<clip>.from.<clip>.speed` | `number` | - | 0.1 to 4 | As `clips.<clip>.speed`, for this pair. |
 
 <a id="lobby-prop-holds"></a>
 

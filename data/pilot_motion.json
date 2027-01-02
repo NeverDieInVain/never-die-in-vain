@@ -1,0 +1,9 @@
+{
+	"about": "HOW A PILOT IN THE BASE GOES FROM ONE CLIP TO THE NEXT (scripts/set4_motion.gd, docs/MODDING.md 'Pilot motion'). By the clip she goes to, \"*\" for every clip; \"from\": the same for one clip she comes from. blend: s. start: where the clip starts, 0 to 1 of it, or \"step\" (Walk, Jog_Fwd and Sprint: the point of the step she's in). speed: 1 as made. above: she walks, jogs or sprints above this speed (standing 0, a walk 0.55, a run 1, Shift 1.3). Into and out of a chair is always at once.",
+	"clips": {
+		"*": {"blend": 0.2, "start": 0, "speed": 1, "from": {"Sprint": {"blend": 0.25}}},
+		"Walk": {"above": 0.05},
+		"Jog_Fwd": {"above": 0.62},
+		"Sprint": {"above": 1.15, "blend": 0.12}
+	}
+}
