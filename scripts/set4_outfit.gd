@@ -109,19 +109,29 @@ static func _shared(own: Skeleton3D, bone: int, pilots: PackedStringArray) -> in
 	return at if at == bone or at >= 0 and own.get_bone_parent(at) >= 0 else -1
 
 
-## An outfit's skin for the pilot's skeleton: what hangs on a bone the pilot hasn't got moves with the one above it.
+## An outfit's skin for the pilot's skeleton: what hangs on a bone the pilot hasn't got moves with the one above it. A glove's fingers go
+## where they lie from the hand: the finger bones don't point the same way on all the pilots' models.
 static func _skin(skin: Skin, own: Skeleton3D, sk: Skeleton3D) -> Skin:
 	var out := skin
 	var pilots := _names(sk)
 	for i in skin.get_bind_count():
 		var bone := own.find_bone(skin.get_bind_name(i))
 		var to := _shared(own, bone, pilots)
-		if to != bone:
+		var turn := Transform3D()
+		if Set4Pilot.FINGERS.any(func(f): return own.get_bone_name(to).begins_with(f)):
+			turn = _from_hand(sk, own.get_bone_name(to)).affine_inverse() * _from_hand(own, own.get_bone_name(to))
+		if to != bone or not turn.is_equal_approx(Transform3D()):
 			if out == skin:
 				out = skin.duplicate()
 			out.set_bind_name(i, own.get_bone_name(to))
-			out.set_bind_pose(i, own.get_bone_global_rest(to).affine_inverse() * own.get_bone_global_rest(bone) * skin.get_bind_pose(i))
+			out.set_bind_pose(i, turn * own.get_bone_global_rest(to).affine_inverse() * own.get_bone_global_rest(bone) * skin.get_bind_pose(i))
 	return out
+
+
+## How a finger's bone lies at rest, from its hand.
+static func _from_hand(sk: Skeleton3D, finger: String) -> Transform3D:
+	var hand := sk.find_bone("hand_" + finger.right(1))
+	return (sk.get_bone_global_rest(hand).affine_inverse() if hand >= 0 else Transform3D()) * sk.get_bone_global_rest(sk.find_bone(finger))
 
 
 ## Draws a mesh without the triangles that lie in these parts of the body, its blend shapes and materials kept. Made once for a mesh and
