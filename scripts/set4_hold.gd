@@ -173,7 +173,7 @@ func _hand_frame() -> void:
 	var inv := sk.get_bone_global_rest(hb).affine_inverse()
 	var pts := PackedVector3Array()
 	for mi: MeshInstance3D in _p.model.find_children("*", "MeshInstance3D", true, false):
-		if mi.skin == null or mi.mesh == null or mi.name.begins_with("hair"):
+		if mi.skin == null or mi.mesh == null or mi.name.begins_with("hair") or mi.name.begins_with("outfit") or mi.name.begins_with("skin"):  # (a mod's outfit: not the model's own)
 			continue
 		var bis := []  # (the hand and, where the model has them, its fingers: pilot_fingers.py moved their skin off hand_r)
 		for i in mi.skin.get_bind_count():

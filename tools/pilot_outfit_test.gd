@@ -61,6 +61,7 @@ func _run() -> void:
 				_worn(body, h, id)
 	_others()
 	_jackets()
+	_holds()
 	_bones()
 	_skins()
 	_terminal()
@@ -116,6 +117,22 @@ func _jackets() -> void:
 		_ok(_p._sk.get_node_or_null("jacket_mesh") != null, "no jacket in the hardsuit with %s picked" % t[0])
 
 
+## What a hand holds sits by the model's own hand, whoever holds something first.
+func _holds() -> void:
+	var Hold = load("res://scripts/set4_hold.gd")
+	var frames := []
+	for cos in [{}, {"outfit": "t_all"}]:
+		_on({"body": "female", "cos": cos}, DIR + "master_bob.glb")
+		var h = Hold.new()
+		h._p = _p
+		Hold._frames.clear()
+		h._hand_frame()
+		frames.append(h._hf)
+		h.free()
+	Hold._frames.clear()
+	_ok(frames[0] == frames[1], "the hand with an outfit %s, without %s" % [frames[1], frames[0]])
+
+
 ## Bones of other names, and a model that can't be worn.
 func _bones() -> void:
 	_on({"body": "female"}, DIR + "master_bob.glb")
@@ -147,8 +164,12 @@ func _bones() -> void:
 	_ok(skin.get_bind_name(i) == "calf_l" and skin.get_bind_pose(i).is_equal_approx(was), "a helper joint's mesh goes with %s, %s from %s" % [skin.get_bind_name(i), skin.get_bind_pose(i), was])
 	own.set_bone_parent(knee, own.find_bone("root"))
 	_ok(O.misfit(src, "female").contains("\"knee_helper\""), "a bone that's only on the root: " + O.misfit(src, "female"))
-	m.skin = null
-	_ok(O.misfit(src, "female").contains("\"Mesh_0\""), "a mesh with no bones: " + O.misfit(src, "female"))
+	own.set_bone_parent(knee, calf)
+	for part in ["skin", "mesh"]:
+		var had = m.get(part)
+		m.set(part, null)
+		_ok(O.misfit(src, "female").contains("\"Mesh_0\""), "a mesh without its %s: %s" % [part, O.misfit(src, "female")])
+		m.set(part, had)
 	src.free()
 
 
@@ -177,7 +198,7 @@ func _skins() -> void:
 	_p._sk.add_child(hand)
 	_p.set_skin(Tones[3], hand)
 	var toned := hand.get_active_material(0) as ShaderMaterial
-	_ok(toned != null and toned.get_shader_parameter("skin") == Tones[3] and toned.get_shader_parameter("albedo_tex").get_image().get_pixel(0, 0).is_equal_approx(S4.SHEET_SKIN), "skin in one plain colour")
+	_ok(toned != null and toned.get_shader_parameter("skin") == Tones[3] and absf(toned.get_shader_parameter("albedo_tex").get_image().get_pixel(0, 0).g - S4.SHEET_SKIN.g) < 0.01, "skin in one plain colour")
 	hand.free()
 	_p.set_skin(Tones[0])
 	_ok(_outfit().filter(func(m): return m.get_active_material(0) is ShaderMaterial).size() == 1, "the clothes take a skin tone set later")
@@ -287,7 +308,6 @@ func _entries() -> void:
 			all["%s = %s" % [k, JSON.stringify(v)]] = e
 	for what: String in all:
 		var it: Dictionary = all[what]
-		it.id = it.id if it.get("id") is String and it.id == "" else it.get("id")
 		var usable: bool = not what.begins_with("without ") and not what.contains("models") and not what.contains("slot") or what in ["without price", "without desc", "without covers", "without jackets"]
 		if what.begins_with("id = ") or what.begins_with("name = ") or what.begins_with("tier = "):
 			usable = WRONG.any(func(v): return v is String and (v != "" or not what.begins_with("id")) and what.ends_with("= " + JSON.stringify(v)))

@@ -15,6 +15,7 @@ const COLLAR := 1.505
 ## What an outfit that doesn't say covers: the hands show.
 const COVERS := ["neck", "torso", "arms", "hips", "legs", "feet"]
 
+static var _bones := {}  # a body -> the names of its casual pilots' bones
 static var _bodies := {}  # [a mesh, the parts left out of it] -> [what's left, its surfaces' places in the mesh]
 
 
@@ -49,27 +50,30 @@ static func misfit(src: Node, body: String) -> String:
 	var meshes := src.find_children("*", "MeshInstance3D", true, false)
 	if meshes.is_empty():
 		return "has no mesh"
-	var pilot := (load(Set4Pilot.path_for({"body": body}, "casual")) as PackedScene).instantiate()
-	var sk := pilot.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	var why := ""
+	if not _bones.has(body):
+		var pilot := (load(Set4Pilot.path_for({"body": body}, "casual")) as PackedScene).instantiate()
+		_bones[body] = _names(pilot.find_children("*", "Skeleton3D", true, false)[0])
+		pilot.free()
 	for m: MeshInstance3D in meshes:
 		var own := m.get_node_or_null(m.skeleton) as Skeleton3D
-		if m.skin == null or own == null:
-			why = "has a mesh with no bones, \"%s\"" % m.name
-			break
+		if m.mesh == null or m.skin == null or own == null:
+			return "has a mesh with nothing in it or no bones, \"%s\"" % m.name
 		for i in m.skin.get_bind_count():
 			var bone := String(m.skin.get_bind_name(i))
-			if _shared(own, own.find_bone(bone), sk) < 0:
-				why = "has a bone that isn't one of the pilots' or below one, \"%s\"" % bone
-	pilot.free()
-	return why
+			if _shared(own, own.find_bone(bone), _bones[body]) < 0:
+				return "has a bone that isn't one of the pilots' or below one, \"%s\"" % bone
+	return ""
+
+
+static func _names(sk: Skeleton3D) -> PackedStringArray:
+	return PackedStringArray(range(sk.get_bone_count()).map(sk.get_bone_name))
 
 
 ## An outfit's bone that the pilot has too: this one, or for one of its own (a helper joint, a skirt's) the nearest above it. -1 for none,
 ## and where only the root is left.
-static func _shared(own: Skeleton3D, bone: int, sk: Skeleton3D) -> int:
+static func _shared(own: Skeleton3D, bone: int, pilots: PackedStringArray) -> int:
 	var at := bone
-	while at >= 0 and sk.find_bone(own.get_bone_name(at)) < 0:
+	while at >= 0 and not own.get_bone_name(at) in pilots:
 		at = own.get_bone_parent(at)
 	return at if at == bone or at >= 0 and own.get_bone_parent(at) >= 0 else -1
 
@@ -77,9 +81,10 @@ static func _shared(own: Skeleton3D, bone: int, sk: Skeleton3D) -> int:
 ## An outfit's skin for the pilot's skeleton: what hangs on a bone the pilot hasn't got moves with the one above it.
 static func _skin(skin: Skin, own: Skeleton3D, sk: Skeleton3D) -> Skin:
 	var out := skin
+	var pilots := _names(sk)
 	for i in skin.get_bind_count():
 		var bone := own.find_bone(skin.get_bind_name(i))
-		var to := _shared(own, bone, sk)
+		var to := _shared(own, bone, pilots)
 		if to != bone:
 			if out == skin:
 				out = skin.duplicate()
